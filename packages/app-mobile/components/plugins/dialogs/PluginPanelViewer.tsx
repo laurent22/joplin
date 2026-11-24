@@ -1,7 +1,7 @@
 
 import { PluginHtmlContents, PluginStates, ViewInfo } from '@joplin/lib/services/plugins/reducer';
 import * as React from 'react';
-import { Button, Portal, SegmentedButtons, Text } from 'react-native-paper';
+import { Button, Icon, IconButton, Portal, SegmentedButtons, Text } from 'react-native-paper';
 import useViewInfos from './hooks/useViewInfos';
 import { ContainerType } from '@joplin/lib/services/plugins/WebviewController';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -12,7 +12,8 @@ import PluginUserWebView from './PluginUserWebView';
 import { View, StyleSheet, AccessibilityInfo } from 'react-native';
 import { _ } from '@joplin/lib/locale';
 import Setting from '@joplin/lib/models/Setting';
-import DismissibleDialog, { DialogVariant } from '../../../components/DismissibleDialog';
+import Modal from '../../../components/Modal';
+import { themeStyle } from '../../../components/global-style';
 import CommandService from '@joplin/lib/services/CommandService';
 
 interface Props {
@@ -26,6 +27,19 @@ interface Props {
 
 
 const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+	},
+	header: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		minHeight: 48,
+		paddingLeft: 12,
+	},
+	title: {
+		flex: 1,
+		marginLeft: 8,
+	},
 	webView: {
 		backgroundColor: 'transparent',
 		display: 'flex',
@@ -135,6 +149,12 @@ const PluginPanelViewer: React.FC<Props> = props => {
 		);
 	};
 
+	const onClose = useCallback(() => {
+		void CommandService.instance().execute('dismissPluginPanels');
+	}, []);
+
+	const theme = themeStyle(props.themeId);
+
 	const renderTabSelector = () => {
 		// SegmentedButtons doesn't display correctly when there's only one button.
 		// As such, we include a special case:
@@ -156,23 +176,43 @@ const PluginPanelViewer: React.FC<Props> = props => {
 		);
 	};
 
-	const onClose = useCallback(() => {
-		void CommandService.instance().execute('dismissPluginPanels');
-	}, []);
+	const renderHeader = () => {
+		return (
+			<View style={styles.header}>
+				<Icon source='puzzle' size={22} color={theme.color}/>
+				<Text variant='titleMedium' numberOfLines={1} style={styles.title}>
+					{getTabLabel(viewInfo)}
+				</Text>
+				<IconButton
+					icon='close'
+					accessibilityLabel={_('Close')}
+					onPress={onClose}
+				/>
+			</View>
+		);
+	};
 
 	return (
 		<Portal>
-			<DismissibleDialog
-				themeId={props.themeId}
+			<Modal
 				visible={props.visible}
-				size={DialogVariant.Large}
-				onDismiss={onClose}
+				onClose={props.inert ? null : onClose}
+				containerStyle={styles.container}
+				backgroundColor={theme.backgroundColor}
+				statusBarTranslucent
 				useNativeModal={false}
-				inert={props.inert}
 			>
-				{renderTabContent()}
-				{renderTabSelector()}
-			</DismissibleDialog>
+				<View
+					style={styles.container}
+					pointerEvents={props.inert ? 'none' : 'auto'}
+					importantForAccessibility={props.inert ? 'no-hide-descendants' : 'auto'}
+					accessibilityElementsHidden={props.inert}
+				>
+					{renderHeader()}
+					{renderTabContent()}
+					{renderTabSelector()}
+				</View>
+			</Modal>
 		</Portal>
 	);
 };
