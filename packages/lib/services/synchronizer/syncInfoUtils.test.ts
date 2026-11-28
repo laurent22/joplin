@@ -240,6 +240,7 @@ describe('syncInfoUtils', () => {
 	test.each([
 		['no local key, remote key without an id', null, '', noteLockKey('1', 200), '', null],
 		['the same key without an id on both sides', noteLockKey('1', 200), '', noteLockKey('1', 200), '', null],
+		['the same key without an id, newer on one side', noteLockKey('1', 300), '', noteLockKey('1', 200), '', null],
 		['keys with ids', noteLockKey('2', 300), 'L2', noteLockKey('1', 200), 'L1', null],
 		['a local key without an id', noteLockKey('2', 300), '', noteLockKey('1', 200), 'L1', 'on this device'],
 		['a remote key without an id', noteLockKey('2', 300), 'L2', noteLockKey('1', 200), '', 'on the sync target'],

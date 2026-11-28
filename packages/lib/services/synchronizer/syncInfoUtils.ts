@@ -805,9 +805,10 @@ export const checkRemoteNoteLockKeyUnchanged = (fetched: SyncInfo, latest: SyncI
 
 // Sync migration ids predate the release of the note lock feature, so a key without one comes from a
 // development build and cannot take part in the reset and migration handling. With no local key, or the same
-// key on both sides, there is nothing to reset or migrate, so a new profile can still download from the target.
+// key on both sides (a newer timestamp on one side does not matter), there is nothing to reset or migrate, so a new
+// profile can still download from the target.
 export const checkNoteLockKeyMigrationId = (local: SyncInfo, remote: SyncInfo) => {
-	if (!local.noteLockKey || sameNoteLockKey(local, remote)) return;
+	if (!local.noteLockKey || (local.noteLockKey.id === remote.noteLockKey?.id && local.noteLockKey.syncMigrationId === remote.noteLockKey?.syncMigrationId)) return;
 	if (!local.noteLockKey.syncMigrationId) throw new Error(_('Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.'));
 	if (remote.noteLockKey && !remote.noteLockKey.syncMigrationId) throw new Error(_('Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.'));
 };
