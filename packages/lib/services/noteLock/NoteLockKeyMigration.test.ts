@@ -230,12 +230,13 @@ describe('NoteLockKeyMigration', () => {
 		expect(await bodyDecryptedWith(note.id, decryptedTargetKey)).toBe('one');
 	});
 
-	it('should not start while a bulk note lock change is running', async () => {
+	it('should not start while a bulk note lock change or a backup export is running', async () => {
 		const note = await Note.save({ title: 'one', body: 'one', is_locked: 1 }, { useNoteLock: true });
 		const bodyBefore = (await Note.load(note.id)).body;
 		const dispatch = jest.fn();
 
 		await expect(startNoteLockKeyMigration(localPassword, targetPassword, dispatch, jest.fn(), true)).rejects.toThrow('Please wait until the current note lock change has finished.');
+		await expect(startNoteLockKeyMigration(localPassword, targetPassword, dispatch, jest.fn(), false, true)).rejects.toThrow('Please wait until the current export has finished.');
 		expect(dispatch).not.toHaveBeenCalled();
 		expect((await Note.load(note.id)).body).toBe(bodyBefore);
 	});

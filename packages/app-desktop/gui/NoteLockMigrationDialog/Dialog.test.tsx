@@ -24,7 +24,7 @@ const skipMock = confirmAndSkipNoteLockKeyMigration as jest.Mock;
 
 const renderDialog = () => {
 	const dispatch = jest.fn();
-	const store = createStore(() => ({ noteLockBulkChangeRunning: false }));
+	const store = createStore(() => ({ noteLockBulkChangeRunning: false, noteLockBackupExportRunning: false }));
 	render(<Provider store={store}><NoteLockMigrationDialog themeId={1} dispatch={dispatch}/></Provider>);
 	fireEvent.change(screen.getByLabelText('Note lock password on this device'), { target: { value: 'local' } });
 	fireEvent.change(screen.getByLabelText('Note lock password on the sync target'), { target: { value: 'target' } });
@@ -43,7 +43,7 @@ describe('NoteLockMigrationDialog/Dialog', () => {
 		fireEvent.click(screen.getByText('Migrate'));
 
 		await waitFor(() => expect(dispatch).toHaveBeenCalledWith({ type: 'DIALOG_CLOSE', name: 'noteLockMigration' }));
-		expect(startMock).toHaveBeenCalledWith('local', 'target', dispatch, expect.any(Function), false);
+		expect(startMock).toHaveBeenCalledWith('local', 'target', dispatch, expect.any(Function), false, false);
 		expect(skipMock).not.toHaveBeenCalled();
 	});
 

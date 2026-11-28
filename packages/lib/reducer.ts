@@ -203,6 +203,7 @@ export interface State extends WindowState {
 	hasEncryptedItems: boolean;
 	noteLockSessionUnlocked: boolean;
 	noteLockBulkChangeRunning: boolean;
+	noteLockBackupExportRunning: boolean;
 	noteLockMigrationStatus: NoteLockMigrationStatus|null;
 	needApiAuth: boolean;
 	profileConfig: ProfileConfig;
@@ -280,6 +281,7 @@ export const defaultState: State = {
 	hasEncryptedItems: false,
 	noteLockSessionUnlocked: false,
 	noteLockBulkChangeRunning: false,
+	noteLockBackupExportRunning: false,
 	noteLockMigrationStatus: null,
 	needApiAuth: false,
 	profileConfig: null,
@@ -1607,6 +1609,10 @@ const reducer = produce((draft: Draft<State> = defaultState, action: any) => {
 
 		case 'NOTE_LOCK_BULK_CHANGE_RUNNING_SET':
 			draft.noteLockBulkChangeRunning = action.value;
+			break;
+
+		case 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET':
+			draft.noteLockBackupExportRunning = action.value;
 			break;
 
 		case 'NOTE_LOCK_MIGRATION_STATUS_SET':

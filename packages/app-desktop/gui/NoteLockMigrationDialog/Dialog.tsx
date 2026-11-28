@@ -22,6 +22,7 @@ export default function(props: Props) {
 	const [migrating, setMigrating] = useState(false);
 	const [errorMessage, setErrorMessage] = useState('');
 	const bulkChangeRunning = useSelector((state: AppState) => state.noteLockBulkChangeRunning);
+	const backupExportRunning = useSelector((state: AppState) => state.noteLockBackupExportRunning);
 
 	const onClose = useCallback(() => {
 		props.dispatch({
@@ -53,13 +54,13 @@ export default function(props: Props) {
 			setMigrating(true);
 			setErrorMessage('');
 			try {
-				await startNoteLockKeyMigration(localPassword, targetPassword, props.dispatch, onClose, bulkChangeRunning);
+				await startNoteLockKeyMigration(localPassword, targetPassword, props.dispatch, onClose, bulkChangeRunning, backupExportRunning);
 			} catch (error) {
 				setErrorMessage(noteLockPasswordErrorMessage(error, true));
 				setMigrating(false);
 			}
 		}
-	}, [localPassword, targetPassword, onClose, props.dispatch, bulkChangeRunning]);
+	}, [localPassword, targetPassword, onClose, props.dispatch, bulkChangeRunning, backupExportRunning]);
 
 	return (
 		<Dialog onCancel={migrating ? undefined : onClose} className="note-lock-migration-dialog">

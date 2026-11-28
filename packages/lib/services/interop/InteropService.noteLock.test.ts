@@ -11,6 +11,8 @@ import Resource from '../../models/Resource';
 import { createNoteAndResource, encryptionService, exportDir, setupDatabaseAndSynchronizer, switchClient } from '../../testing/test-utils';
 import shim from '../../shim';
 import * as fs from 'fs-extra';
+import BaseModel from '../../BaseModel';
+import { withBackupExportRunning } from '../noteLock/NoteLockKeyMigration';
 
 const setUpUnlockedSession = async (password = '123456') => {
 	await NoteLockKey.instance().create(password);
@@ -232,6 +234,34 @@ describe('InteropService.noteLock', () => {
 
 		expect(await fs.pathExists(`${exportDir()}/${noteLockKeyFileName}`)).toBe(false);
 		expect(await fs.pathExists(`${exportDir()}/${syncedNoteLockKeyFileName}`)).toBe(false);
+	});
+
+	it('should refuse an export while a migration runs', async () => {
+		NoteLockSession.instance().setMigrating(true);
+		try {
+			await expect(InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw })).rejects.toThrow('This cannot be done while a migration is in progress.');
+		} finally {
+			NoteLockSession.instance().setMigrating(false);
+		}
+	});
+
+	test.each([
+		[ExportModuleOutputFormat.Jex, true],
+		[ExportModuleOutputFormat.Raw, true],
+		[ExportModuleOutputFormat.Markdown, false],
+	])('should flag a %s export as a running backup only while it runs: %s', async (format, flagged) => {
+		const originalDispatch = BaseModel.dispatch;
+		const dispatch = jest.fn();
+		BaseModel.dispatch = dispatch;
+		try {
+			await withBackupExportRunning(format, async () => {
+				expect(dispatch.mock.calls).toEqual(flagged ? [[{ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true }]] : []);
+			});
+			expect(dispatch.mock.calls.length).toBe(flagged ? 2 : 0);
+			if (flagged) expect(dispatch).toHaveBeenLastCalledWith({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+		} finally {
+			BaseModel.dispatch = originalDispatch;
+		}
 	});
 
 	it('should write the key file for a note locked with the profile key even with note lock disabled', async () => {

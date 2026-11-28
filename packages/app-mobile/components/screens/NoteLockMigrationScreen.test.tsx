@@ -24,7 +24,7 @@ const renderScreen = () => {
 	const dispatch = jest.fn();
 	render(
 		<TestProviderStack store={store}>
-			<NoteLockMigrationScreenComponent themeId={Setting.THEME_LIGHT} dispatch={dispatch} noteLockBulkChangeRunning={false}/>
+			<NoteLockMigrationScreenComponent themeId={Setting.THEME_LIGHT} dispatch={dispatch} noteLockBulkChangeRunning={false} noteLockBackupExportRunning={false}/>
 		</TestProviderStack>,
 	);
 	fireEvent.changeText(screen.getByLabelText('Note lock password on this device'), 'local');
@@ -51,7 +51,7 @@ describe('NoteLockMigrationScreen', () => {
 		fireEvent.press(screen.getByText('Migrate'));
 
 		await waitFor(() => expect(dispatch).toHaveBeenCalledWith({ type: 'NAV_BACK' }));
-		expect(startMock).toHaveBeenCalledWith('local', 'target', dispatch, expect.any(Function), false);
+		expect(startMock).toHaveBeenCalledWith('local', 'target', dispatch, expect.any(Function), false, false);
 		expect(skipMock).not.toHaveBeenCalled();
 	});
 

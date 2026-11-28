@@ -4,6 +4,8 @@ import { _, _n } from '../../locale';
 import type { NoteLockMigrationStatus } from '../../reducer';
 import Note from '../../models/Note';
 import Revision from '../../models/Revision';
+import BaseModel from '../../BaseModel';
+import { ExportModuleOutputFormat } from '../interop/types';
 import time from '../../time';
 import shim, { MessageBoxType } from '../../shim';
 import EncryptionService from '../e2ee/EncryptionService';
@@ -114,11 +116,24 @@ export const confirmAndSkipNoteLockKeyMigration = async (dispatch: Dispatch) => 
 	return true;
 };
 
+// A JEX or RAW backup writes the note lock keys its locked notes need, so a migration must not start while one runs.
+export const withBackupExportRunning = async <T>(format: string, run: ()=> Promise<T>) => {
+	if (!isNoteLockEnabled() || (format !== ExportModuleOutputFormat.Jex && format !== ExportModuleOutputFormat.Raw)) return run();
+	BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true });
+	try {
+		return await run();
+	} finally {
+		BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+	}
+};
+
 // Runs in the background once both passwords are accepted, so the app stays usable, and reports its progress for the
 // banners. A run with failures keeps the target key parked for a retry or a skip.
-export const startNoteLockKeyMigration = async (localPassword: string, targetPassword: string, dispatch: Dispatch, onStarted: ()=> void, bulkChangeRunning: boolean) => {
+export const startNoteLockKeyMigration = async (localPassword: string, targetPassword: string, dispatch: Dispatch, onStarted: ()=> void, bulkChangeRunning: boolean, backupExportRunning = false) => {
 	// A note locked by the bulk change after the migration passed it would stay under the local key.
 	if (bulkChangeRunning) throw new Error(_('Please wait until the current note lock change has finished.'));
+	// The backup would hold notes under the new key without the key file for it.
+	if (backupExportRunning) throw new Error(_('Please wait until the current export has finished.'));
 	let started = false;
 	let result: NoteLockKeyMigrationResult;
 	try {
