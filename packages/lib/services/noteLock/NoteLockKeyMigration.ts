@@ -17,6 +17,9 @@ import NoteLockService from './NoteLockService';
 
 const logger = Logger.create('NoteLockKeyMigration');
 
+// JEX or RAW backups running now. Counted, since two can run at once and the first to finish must not clear the flag.
+let backupExportsRunning = 0;
+
 export interface NoteLockKeyMigrationResult {
 	migrated: number;
 	// Locked with a key that is neither the local nor the sync target one, so nothing here can read them.
@@ -44,6 +47,8 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 	const result: NoteLockKeyMigrationResult = { migrated: 0, skipped: 0, failed: 0, awaitingDecryption: 0, failedRevisions: 0 };
 	// A sync may have replaced the parked key while the passwords were checked. From here the sync leaves it alone.
 	if (noteLockKeyConflict()?.noteLockKey.id !== targetKey.id) throw new Error(_('The note lock key on the sync target changed. Please try again.'));
+	// Checked again in the same tick as the start, since a backup can start while the passwords are checked.
+	if (backupExportsRunning) throw new Error(_('Please wait until the current export has finished.'));
 	NoteLockSession.instance().setMigrating(true);
 	try {
 		onStarted?.();
@@ -119,11 +124,11 @@ export const confirmAndSkipNoteLockKeyMigration = async (dispatch: Dispatch) => 
 // A JEX or RAW backup writes the note lock keys its locked notes need, so a migration must not start while one runs.
 export const withBackupExportRunning = async <T>(format: string, run: ()=> Promise<T>) => {
 	if (!isNoteLockEnabled() || (format !== ExportModuleOutputFormat.Jex && format !== ExportModuleOutputFormat.Raw)) return run();
-	BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true });
+	if (backupExportsRunning++ === 0) BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true });
 	try {
 		return await run();
 	} finally {
-		BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+		if (--backupExportsRunning === 0) BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
 	}
 };
 

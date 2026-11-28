@@ -10,10 +10,11 @@ import NoteLockKey, { DecryptedNoteLockKey } from './NoteLockKey';
 import NoteLockNote from './NoteLockNote';
 import NoteLockService from './NoteLockService';
 import NoteLockSession from './NoteLockSession';
-import { confirmAndSkipNoteLockKeyMigration, finishNoteLockKeyMigration, migrateLockedNotes, parkedNoteLockKeyInUse, notMigratedMessage, startNoteLockKeyMigration } from './NoteLockKeyMigration';
+import { confirmAndSkipNoteLockKeyMigration, finishNoteLockKeyMigration, migrateLockedNotes, parkedNoteLockKeyInUse, notMigratedMessage, startNoteLockKeyMigration, withBackupExportRunning } from './NoteLockKeyMigration';
 import eventManager, { EventName, NoteLockSessionChangeEvent } from '../../eventManager';
 import shim from '../../shim';
 import { LogLevel } from '@joplin/utils/Logger';
+import { ExportModuleOutputFormat } from '../interop/types';
 
 const localPassword = '111111';
 const targetPassword = '222222';
@@ -237,6 +238,10 @@ describe('NoteLockKeyMigration', () => {
 
 		await expect(startNoteLockKeyMigration(localPassword, targetPassword, dispatch, jest.fn(), true)).rejects.toThrow('Please wait until the current note lock change has finished.');
 		await expect(startNoteLockKeyMigration(localPassword, targetPassword, dispatch, jest.fn(), false, true)).rejects.toThrow('Please wait until the current export has finished.');
+		// A backup that starts while the passwords are checked is caught at the start of the run itself.
+		await withBackupExportRunning(ExportModuleOutputFormat.Jex, async () => {
+			await expect(startNoteLockKeyMigration(localPassword, targetPassword, dispatch, jest.fn(), false, false)).rejects.toThrow('Please wait until the current export has finished.');
+		});
 		expect(dispatch).not.toHaveBeenCalled();
 		expect((await Note.load(note.id)).body).toBe(bodyBefore);
 	});

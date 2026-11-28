@@ -264,6 +264,24 @@ describe('InteropService.noteLock', () => {
 		}
 	});
 
+	it('should keep the backup flag set until the last of two overlapping backups ends', async () => {
+		const originalDispatch = BaseModel.dispatch;
+		const dispatch = jest.fn();
+		BaseModel.dispatch = dispatch;
+		try {
+			let finishFirst: ()=> void;
+			const first = withBackupExportRunning(ExportModuleOutputFormat.Jex, () => new Promise<void>(resolve => { finishFirst = resolve; }));
+			await withBackupExportRunning(ExportModuleOutputFormat.Raw, async () => {
+				finishFirst();
+				await first;
+				expect(dispatch.mock.calls).toEqual([[{ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true }]]);
+			});
+			expect(dispatch).toHaveBeenLastCalledWith({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+		} finally {
+			BaseModel.dispatch = originalDispatch;
+		}
+	});
+
 	it('should write the key file for a note locked with the profile key even with note lock disabled', async () => {
 		await setUpUnlockedSession();
 		const folder = await Folder.save({ title: 'folder' });
