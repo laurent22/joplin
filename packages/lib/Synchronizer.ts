@@ -17,6 +17,7 @@ import BaseModel, { DeleteOptions, ModelType } from './BaseModel';
 import time from './time';
 import ResourceService from './services/ResourceService';
 import RevisionService from './services/RevisionService';
+import Revision from './models/Revision';
 import isNoteLockEnabled from './services/noteLock/isNoteLockEnabled';
 import NoteLockNote from './services/noteLock/NoteLockNote';
 import EncryptionService from './services/e2ee/EncryptionService';
@@ -581,7 +582,8 @@ export default class Synchronizer {
 				// Checked again with the latest remote info, which may have been fetched again since the first check.
 				checkNoteLockKeyMigrationId(localInfo, remoteInfo);
 
-				const hasLockedNotes = await Note.hasLockedNotes();
+				// Locked history depends on the local key as much as locked notes, so either needs a migration.
+				const hasLockedItems = await Note.hasLockedNotes() || await Revision.hasLockedRevisions();
 				// A reset only overwrites the target key it replaced, so a target reset elsewhere since then wins.
 				const resetPropagates = noteLockPasswordReset && (!remoteInfo.noteLockKey || remoteInfo.noteLockKey.id === noteLockKeyIdToReset);
 				const staleReset = noteLockPasswordReset && !resetPropagates;
@@ -589,7 +591,7 @@ export default class Synchronizer {
 				const hadParkedKey = !!noteLockKeyConflict();
 				// Read again after the await: a migration may have finished meanwhile. A running one is checked in the same tick
 				// as the conflict, so it cannot start in between.
-				checkNoteLockKeyConflict(localSyncInfo(), remoteInfo, hasLockedNotes, staleReset, notesUseParkedKey || NoteLockSession.instance().isMigrating());
+				checkNoteLockKeyConflict(localSyncInfo(), remoteInfo, hasLockedItems, staleReset, notesUseParkedKey || NoteLockSession.instance().isMigrating());
 				// The target no longer conflicts, so a banner left by an earlier run with nothing moved has nothing to retry.
 				if (hadParkedKey) this.dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: null });
 
@@ -628,7 +630,7 @@ export default class Synchronizer {
 							lastS1: loadLastSyncInfo('lastLocalSyncInfo'),
 							lastS2: loadLastSyncInfo('lastRemoteSyncInfo'),
 							resetPropagates,
-							hasLocalLockedNotes: hasLockedNotes,
+							hasLocalLockedNotes: hasLockedItems,
 						});
 					} catch (error) {
 						saveLastSyncInfo(localInfo, remoteInfo);

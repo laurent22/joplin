@@ -419,6 +419,10 @@ export default class Revision extends BaseItem {
 		await this.batchDelete(revisions.map(item => item.id), options);
 	}
 
+	public static async hasLockedRevisions() {
+		return !!(await this.db().selectOne('SELECT 1 FROM revisions WHERE is_locked = 1 LIMIT 1'));
+	}
+
 	public static async lockedRevisionIds() {
 		const rows = await this.db().selectAll<{ id: string }>('SELECT id FROM revisions WHERE is_locked = 1');
 		return rows.map(row => row.id);
