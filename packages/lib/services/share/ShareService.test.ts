@@ -787,11 +787,11 @@ describe('ShareService', () => {
 		expect(acceptedShareUserIds).toEqual(['share_user_1']);
 	});
 
-	it('should treat declining an invitation that no longer exists as success', async () => {
+	it('should treat rejecting an invitation that no longer exists as success', async () => {
 		const { service, share, deletedShareUserIds } = await setUpInvitationTest();
 		deletedShareUserIds.push('share_user_1');
 
-		await service.respondInvitation('share_user_1', share('share_1'), null, false);
+		await expect(service.respondInvitation('share_user_1', share('share_1'), null, false)).resolves.not.toThrow();
 	});
 
 	it.each([
