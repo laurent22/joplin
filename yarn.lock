@@ -13063,7 +13063,7 @@ __metadata:
     jest-environment-jsdom: "npm:29.7.0"
     json-stringify-safe: "npm:5.0.1"
     json5: "npm:2.2.3"
-    katex: "npm:0.18.4"
+    katex: "npm:0.18.5"
     markdown-it: "npm:13.0.2"
     markdown-it-abbr: "npm:1.0.4"
     markdown-it-anchor: "npm:5.3.0"
@@ -37558,14 +37558,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:0.18.4":
-  version: 0.18.4
-  resolution: "katex@npm:0.18.4"
+"katex@npm:0.18.5":
+  version: 0.18.5
+  resolution: "katex@npm:0.18.5"
   dependencies:
-    commander: "npm:^8.3.0"
+    commander: "npm:^15.0.0"
   bin:
     katex: cli.js
-  checksum: 10/cf760043aaccba10aa2a1f73905b2922fa9bf471eb79f779f10680e77feba2edfdf7067a67123ef1b61bbb4c083af26a83ab91394a62f9b14ec7745df5393dfa
+  checksum: 10/0e31ea2ad8263cad69a0948aa80e376c72c91aaa3d6d942af2a759f07f955a2df7863f4bcf0bd4ec473c9387229adb1754be135479cd8a9c1853d1ba5714c6f5
   languageName: node
   linkType: hard
 
