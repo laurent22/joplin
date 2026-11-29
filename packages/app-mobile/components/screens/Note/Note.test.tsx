@@ -588,10 +588,11 @@ describe('screens/Note/Note', () => {
 		await setupUnlockedNoteLock('123456');
 		const noteId = await openNewNote({ title: 'To lock', body: 'plain body' });
 		store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: true });
-		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
 		// Mocked, since only the confirmation is under test and a real lock would keep saving after the test.
 		const enableNoteLockSpy = jest.spyOn(setNoteLockState, 'enableNoteLock').mockResolvedValue(undefined);
 		const { unmount } = render(<WrappedNoteScreen />);
+		// After the render, since the dialog manager installs its own showMessageBox when it mounts.
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
 		try {
 			await openNoteActionsMenu();
 			fireEvent.press(await screen.findByText('Lock this note'));
@@ -616,9 +617,9 @@ describe('screens/Note/Note', () => {
 		await setupUnlockedNoteLock('123456');
 		const noteId = await openNewNote({ title: 'To lock', body: 'plain body' });
 		NoteLockSession.instance().lock();
-		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
 		const enableNoteLockSpy = jest.spyOn(setNoteLockState, 'enableNoteLock').mockResolvedValue(undefined);
 		const { unmount } = render(<WrappedNoteScreen />);
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
 		try {
 			await openNoteActionsMenu();
 			fireEvent.press(await screen.findByText('Lock this note'));
