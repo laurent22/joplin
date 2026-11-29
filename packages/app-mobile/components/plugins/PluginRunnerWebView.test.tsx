@@ -6,7 +6,7 @@ import createMockReduxStore from '../../utils/testing/createMockReduxStore';
 import setupGlobalStore from '../../utils/testing/setupGlobalStore';
 import PluginRunnerWebView from './PluginRunnerWebView';
 import TestProviderStack from '../testing/TestProviderStack';
-import { act, render, screen, waitFor } from '../../utils/testing/testingLibrary';
+import { act, fireEvent, render, screen, waitFor } from '../../utils/testing/testingLibrary';
 import createTestPlugin from '@joplin/lib/testing/plugins/createTestPlugin';
 import getWebViewDomById from '../../utils/testing/getWebViewDomById';
 import Setting from '@joplin/lib/models/Setting';
@@ -130,5 +130,50 @@ describe('PluginRunnerWebView', () => {
 		// Should show the panel again
 		await act(() => CommandService.instance().execute('showTestPanel'));
 		await expectPanelVisible();
+	});
+	test('should switch plugin panels with the tabs and close the viewer from the header', async () => {
+		const plugins = [];
+		for (const name of ['First', 'Second']) {
+			plugins.push(await createTestPlugin({
+				...defaultManifestProperties,
+				id: `org.joplinapp.panel-${name.toLowerCase()}`,
+				name,
+			}, {
+				onStart: `
+					const panels = joplin.views.panels;
+					const handle = await panels.create('test-panel');
+					await panels.setHtml(handle, '<h1>${name} panel content</h1>');
+				`,
+			}));
+		}
+
+		render(<WrappedPluginRunnerWebView/>);
+		for (const plugin of plugins) {
+			await waitForPluginToLoad(plugin);
+		}
+
+		act(() => {
+			store.dispatch({ type: 'SET_PLUGIN_PANELS_DIALOG_VISIBLE', visible: true });
+		});
+
+		const firstTab = await screen.findByRole('button', { name: 'First' });
+		const secondTab = await screen.findByRole('button', { name: 'Second' });
+
+		const expectPanelContent = async (content: string) => {
+			await waitFor(async () => {
+				const dom = await getUserWebViewDom();
+				expect(dom.querySelector('h1')?.textContent).toBe(content);
+			});
+		};
+
+		fireEvent.press(firstTab);
+		await expectPanelContent('First panel content');
+		fireEvent.press(secondTab);
+		await expectPanelContent('Second panel content');
+
+		fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+		await waitFor(() => {
+			expect(screen.queryByTestId('plugin-tab-content')).toBeNull();
+		});
 	});
 });
