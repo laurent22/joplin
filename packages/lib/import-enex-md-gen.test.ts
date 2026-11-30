@@ -288,6 +288,16 @@ describe('import-enex-md-gen', () => {
 		expect(withoutTimestamp.created_time).toBeGreaterThanOrEqual(importStart);
 	});
 
+	it('should take the source URL of web clips from the clip if the note has none', async () => {
+		await importEnexFile('web_clips.enex');
+		const notes = await Note.all();
+		const sourceUrl = (title: string) => notes.find(n => n.title === title).source_url;
+
+		expect(sourceUrl('Article clip')).toBe('https://example.com/search?q=a%3Ab&page=2');
+		expect(sourceUrl('Full page clip')).toBe('https://example.com/from-attributes');
+		expect(sourceUrl('Plain note')).toBe('');
+	});
+
 	it('should resolve note links', async () => {
 		await importEnexFile('linked_notes.enex', { batchSize: 1 });
 		const notes: NoteEntity[] = await Note.all();

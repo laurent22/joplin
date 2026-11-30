@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd">
+<en-export export-date="20260101T000000Z" application="Evernote" version="10.100.0">
+<note>
+	<title>Article clip</title>
+	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><div style="--en-clipped-content:article; --en-clipped-source-url:https://example.com/search?q=a%253Ab&amp;page=2; --en-clipped-source-title:Example article;"><table style="width:100%"><tr><td style="color:#336699">Left column</td><td>Right column</td></tr></table><div><a href="evernote:///view/123/s1/aaaa-bbbb/aaaa-bbbb/">Plain note</a></div></div></en-note>
+]]>
+	</content>
+	<created>20260101T000000Z</created>
+	<note-attributes><source>web.clip7</source><source-application>webclipper.evernote</source-application></note-attributes>
+</note>
+<note>
+	<title>Full page clip</title>
+	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><div style="--en-clipped-content:fullPage; --en-clipped-source-url:https://example.com/from-style; --en-clipped-source-title:Full page;"><div style="font-size:20px">Full page content</div></div></en-note>
+]]>
+	</content>
+	<created>20260101T000000Z</created>
+	<note-attributes><source>web.clip7</source><source-url>https://example.com/from-attributes</source-url></note-attributes>
+</note>
+<note>
+	<title>Simplified clip</title>
+	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><div style="--en-clipped-content:simplified; --en-clipped-source-url:https://example.com/simplified;"><div>Simplified content</div></div></en-note>
+]]>
+	</content>
+	<created>20260101T000000Z</created>
+	<note-attributes><source>web.clip7</source></note-attributes>
+</note>
+<note>
+	<title>Plain note</title>
+	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><div>Plain content</div></en-note>
+]]>
+	</content>
+	<created>20260101T000000Z</created>
+</note>
+</en-export>

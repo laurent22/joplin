@@ -83,6 +83,18 @@ const taskFromFields = (fields: Record<string, string>): ExtractedTask => {
 	};
 };
 
+// The Evernote web clipper marks clips with properties such as `--en-clipped-content:article` in the style of the outer div
+const webClipProperty = (bodyXml: string, name: string) => {
+	const match = bodyXml.match(new RegExp(`--en-clipped-${name}:([^"]*)`));
+	if (!match) return '';
+	const value = htmlentitiesDecode(match[1]).split(';')[0].trim();
+	try {
+		return decodeURIComponent(value);
+	} catch {
+		return value;
+	}
+};
+
 const logger = Logger.create('import-enex');
 
 // Failing to delete a temporary file should not fail the import
@@ -642,6 +654,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// otherwise append them again as attachments
 					const enexResources = note.resources.slice();
 					const bodyXml = await extractDataUrlImages(note.bodyXml, note.resources);
+					if (!note.source_url) note.source_url = webClipProperty(bodyXml, 'source-url');
 					const body: string = importOptions.outputFormat === 'html' ?
 						await enexXmlToHtml(bodyXml, enexResources, note.tasks) :
 						await enexXmlToMd(bodyXml, enexResources, note.tasks);
