@@ -1,4 +1,4 @@
-import { NoteEntity, ResourceEntity, TagEntity } from './services/database/types';
+import { NoteEntity, ResourceEntity, ResourceOcrStatus, TagEntity } from './services/database/types';
 import shim from './shim';
 
 import { readFile, stat } from 'fs/promises';
@@ -260,6 +260,19 @@ describe('import-enex-md-gen', () => {
 		expect(resource.size).toBe(0);
 		expect(await readFile(Resource.fullPath(resource), 'utf-8')).toBe('');
 		expect((await Note.all())[0].body).toBe(`Text\n\n[hello.txt](:/${resource.id})`);
+	});
+
+	it('should keep the text recognised in images', async () => {
+		await importEnexFile('resource_recognition.enex');
+		const resources = await Resource.all();
+		const image = resources.find(r => r.mime === 'image/png');
+		const pdf = resources.find(r => r.mime === 'application/pdf');
+
+		expect(image.id).toBe('e9dd2797018cad79186e03e8c5aec8dc');
+		expect(image.ocr_text).toBe('Shop & Café');
+		expect(image.ocr_status).toBe(ResourceOcrStatus.Done);
+		expect(pdf.ocr_text).toBe('');
+		expect(pdf.ocr_status).toBe(ResourceOcrStatus.Todo);
 	});
 
 	it('should resolve note links', async () => {

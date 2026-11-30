@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd">
+<en-export export-date="20260101T000000Z" application="Evernote" version="10.100.0">
+<note>
+	<title>Image with recognition</title>
+	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><en-media hash="e9dd2797018cad79186e03e8c5aec8dc" type="image/png"/><en-media hash="5d41402abc4b2a76b9719d911017c592" type="application/pdf"/></en-note>
+]]>
+	</content>
+	<created>20260101T000000Z</created>
+	<resource>
+		<data encoding="base64">iVBORw0KGgo=</data>
+		<mime>image/png</mime>
+		<recognition><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE recoIndex PUBLIC "SYSTEM" "http://xml.evernote.com/pub/recoIndex.dtd"><recoIndex docType="unknown" objType="image" objID="e9dd2797018cad79186e03e8c5aec8dc" engineVersion="7.0.24.1" recoType="service" lang="en" objWidth="100" objHeight="20"><item x="1" y="1" w="20" h="10"><t w="31">5hop</t><t w="87">Shop</t></item><item x="2" y="2" w="5" h="5"/><item x="30" y="1" w="20" h="10"><t w="80">&amp;</t></item><item x="60" y="1" w="30" h="10"><t w="75">Café</t><t w="12">Cafe</t></item></recoIndex>]]></recognition>
+	</resource>
+	<resource>
+		<data encoding="base64">aGVsbG8=</data>
+		<mime>application/pdf</mime>
+		<recognition><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE recoIndex PUBLIC "SYSTEM" "http://xml.evernote.com/pub/recoIndex.dtd"><recoIndex docType="unknown" objType="pdf" objID="5d41402abc4b2a76b9719d911017c592" engineVersion="7.0.24.1" recoType="service" lang="en"><item x="1" y="1" w="20" h="10"><t w="80">Cover</t></item></recoIndex>]]></recognition>
+	</resource>
+</note>
+</en-export>

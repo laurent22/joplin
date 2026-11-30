@@ -4,11 +4,11 @@ import Tag from './models/Tag';
 import Resource from './models/Resource';
 import Setting from './models/Setting';
 import shim from './shim';
-import { NoteEntity, ResourceEntity, TagEntity } from './services/database/types';
+import { NoteEntity, ResourceEntity, ResourceOcrStatus, TagEntity } from './services/database/types';
 import { enexXmlToMd, ExtractedTask } from './import-enex-md-gen';
 import { MarkupToHtml } from '@joplin/renderer';
 import { fileExtension, friendlySafeFilename, safeFileExtension } from './path-utils';
-import { extractUrls as extractUrlsFromHtml } from '@joplin/utils/html';
+import { extractUrls as extractUrlsFromHtml, htmlentitiesDecode } from '@joplin/utils/html';
 import { extractUrls as extractUrlsFromMarkdown } from '@joplin/utils/markdown';
 import moment from 'moment';
 import { wrapError } from './errorUtils';
@@ -41,10 +41,28 @@ function dateToTimestamp(s: string, defaultValue: number = null): number {
 	return m.toDate().getTime();
 }
 
-function extractRecognitionObjId(recognitionXml: string) {
-	const r = recognitionXml.match(/objID="(.*?)"/);
-	return r && r.length >= 2 ? r[1] : null;
-}
+// Each <item> is one word on the image, with alternative readings in <t> weighted by "w"
+const parseRecognition = (recognitionXml: string) => {
+	const objIdMatch = recognitionXml.match(/objID="(.*?)"/);
+
+	const words: string[] = [];
+	for (const item of recognitionXml.split('</item>')) {
+		let bestWord = '';
+		let bestWeight = -1;
+		for (const [, weight, word] of item.matchAll(/<t\b[^>]*?\bw="(\d+)"[^>]*>([^<]*)<\/t>/g)) {
+			if (Number(weight) > bestWeight) {
+				bestWeight = Number(weight);
+				bestWord = word;
+			}
+		}
+		if (bestWord.trim()) words.push(htmlentitiesDecode(bestWord.trim()));
+	}
+
+	return {
+		objID: objIdMatch ? objIdMatch[1] : null,
+		text: words.join(' '),
+	};
+};
 
 const logger = Logger.create('import-enex');
 
@@ -119,6 +137,7 @@ interface ExtractedResource {
 	sourceUrl?: string;
 	mime?: string;
 	title?: string;
+	ocrText?: string;
 }
 
 interface ExtractedNote extends NoteEntity {
@@ -227,10 +246,11 @@ async function saveNoteResources(note: ExtractedNote) {
 	for (let i = 0; i < note.resources.length; i++) {
 		const resource = note.resources[i];
 
-		const toSave: ResourceEntity & Partial<Pick<ExtractedResource, 'dataFilePath' | 'dataEncoding' | 'hasData'>> = { ...resource };
+		const toSave: ResourceEntity & Partial<Pick<ExtractedResource, 'dataFilePath' | 'dataEncoding' | 'hasData' | 'ocrText'>> = { ...resource };
 		delete toSave.dataFilePath;
 		delete toSave.dataEncoding;
 		delete toSave.hasData;
+		delete toSave.ocrText;
 		toSave.file_extension = resource.filename ? safeFileExtension(fileExtension(resource.filename)) : '';
 
 		// ENEX resource filenames can contain slashes, which may confuse other
@@ -243,6 +263,13 @@ async function saveNoteResources(note: ExtractedNote) {
 		// same resource.
 		const existingResource = await Resource.load(toSave.id);
 		if (existingResource) continue;
+
+		// Evernote's recognition data can make images searchable without running OCR again. PDFs
+		// are left to Joplin's OCR, since Evernote doesn't include their full text.
+		if (resource.ocrText && resource.mime?.startsWith('image/')) {
+			toSave.ocr_text = resource.ocrText;
+			toSave.ocr_status = ResourceOcrStatus.Done;
+		}
 
 		await shim.fsDriver().move(resource.dataFilePath, Resource.fullPath(toSave));
 		await Resource.save(toSave, { isNew: true });
@@ -308,10 +335,6 @@ async function saveNoteToStorage(note: ExtractedNote, tagsByTitle: Map<string, T
 interface Node {
 	name: string;
 	attributes: Record<string, string>;
-}
-
-interface NoteResourceRecognition {
-	objID?: string;
 }
 
 interface SaxParser {
@@ -519,7 +542,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 		let noteResource: ExtractedResource = null;
 		let noteTask: ExtractedTask = null;
 		let noteResourceAttributes: Record<string, string> = null;
-		let noteResourceRecognition: NoteResourceRecognition = null;
+		let noteResourceRecognitionXml: string = null;
 		const notes: ExtractedNote[] = [];
 		let processingNotes = false;
 		const savedNotes: SavedNote[] = [];
@@ -742,7 +765,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 			} else if (n === 'resource-attributes') {
 				noteResourceAttributes = {};
 			} else if (n === 'recognition') {
-				if (noteResource) noteResourceRecognition = {};
+				if (noteResource) noteResourceRecognitionXml = '';
 			} else if (n === 'note-attributes') {
 				noteAttributes = {};
 			} else if (n === 'resource') {
@@ -761,8 +784,9 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 		saxStream.on('cdata', handleSaxStreamEvent((data: string) => {
 			const n = currentNodeName();
 
-			if (noteResourceRecognition) {
-				noteResourceRecognition.objID = extractRecognitionObjId(data);
+			if (noteResourceRecognitionXml !== null) {
+				// Large CDATA blocks arrive in several chunks
+				noteResourceRecognitionXml += data;
 			} else if (note) {
 				if (n === 'content') {
 					note.bodyXml += data;
@@ -789,8 +813,10 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 				}
 				note = null;
 			} else if (n === 'recognition' && noteResource) {
-				noteResource.id = noteResourceRecognition.objID;
-				noteResourceRecognition = null;
+				const recognition = parseRecognition(noteResourceRecognitionXml);
+				noteResource.id = recognition.objID;
+				noteResource.ocrText = recognition.text;
+				noteResourceRecognitionXml = null;
 			} else if (n === 'resource-attributes') {
 				noteResource.filename = noteResourceAttributes['file-name'];
 				if (noteResourceAttributes['source-url']) noteResource.sourceUrl = noteResourceAttributes['source-url'];
@@ -837,6 +863,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					title: noteResource.filename ? noteResource.filename.trim() : '',
 					filename: noteResource.filename ? noteResource.filename.trim() : '',
 					hasData: noteResource.hasData,
+					ocrText: noteResource.ocrText,
 				});
 
 				noteResource = null;
