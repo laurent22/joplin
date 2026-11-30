@@ -4,6 +4,8 @@ import { ImportModuleOutputFormat, ImportOptions } from './types';
 import InteropService from './InteropService';
 import Folder from '../../models/Folder';
 import { isRecoverableError } from '../../import-enex';
+import Setting from '../../models/Setting';
+import { MarkupToHtml } from '@joplin/renderer';
 
 const importFolder = async (path: string, onError: ImportOptions['onError'] = null) => {
 	const importOptions: ImportOptions = {
@@ -73,6 +75,15 @@ describe('InteropService_Importer_EnexToMd', () => {
 
 		const notes = await Note.all();
 		expect(notes.find(n => n.title === 'Note B').parent_id).toBe(folderByTitle('Notebook B').id);
+	});
+
+	it('should import web clips as HTML if the setting is enabled', async () => {
+		Setting.setValue('import.enexWebClipsAsHtml', true);
+		await importTestFile('web_clips.enex');
+
+		const notes = await Note.all();
+		expect(notes.find(n => n.title === 'Article clip').markup_language).toBe(MarkupToHtml.MARKUP_LANGUAGE_HTML);
+		expect(notes.find(n => n.title === 'Plain note').markup_language).toBe(MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN);
 	});
 
 	it('should import notes even if the file contains unescaped ampersands', async () => {

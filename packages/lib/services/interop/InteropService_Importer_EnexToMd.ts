@@ -7,6 +7,7 @@ import { fileExtension, rtrimSlashes } from '../../path-utils';
 import shim from '../../shim';
 import { filename } from '../../path-utils';
 import Note from '../../models/Note';
+import Setting from '../../models/Setting';
 
 const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, parentFolderId = '') => {
 	if (!destFolder) {
@@ -17,11 +18,11 @@ const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, option
 	return await importEnex(destFolder.id, sourcePath, options);
 };
 
-const restoreCrossFolderLinks = async (noteIds: string[], importedFolderIds: string[], importOptions: ImportOptions) => {
+const restoreCrossFolderLinks = async (noteIds: string[], importedFolderIds: string[]) => {
 	const readNotes = async function*() {
 		for (const id of noteIds) {
-			const note = await Note.load(id, { fields: ['id', 'body'] });
-			yield { id: note.id, body: note.body };
+			const note = await Note.load(id, { fields: ['id', 'body', 'markup_language'] });
+			yield { id: note.id, body: note.body, markup_language: note.markup_language };
 		}
 	};
 	const titleToIds = async (title: string) => {
@@ -32,7 +33,6 @@ const restoreCrossFolderLinks = async (noteIds: string[], importedFolderIds: str
 	await restoreEnexNoteLinks(
 		readNotes(),
 		titleToIds,
-		importOptions,
 	);
 };
 
@@ -75,7 +75,7 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 			}
 		}
 
-		await restoreCrossFolderLinks(notesWithUnresolvedLinks, [...importedFolderIds], options);
+		await restoreCrossFolderLinks(notesWithUnresolvedLinks, [...importedFolderIds]);
 	} else {
 		await doImportEnex(destinationFolder, sourcePath, options);
 	}
@@ -91,7 +91,7 @@ export default class InteropService_Importer_EnexToMd extends InteropService_Imp
 			this.options_.destinationFolder,
 			this.sourcePath_,
 			this.metadata().fileExtensions,
-			this.options_,
+			{ ...this.options_, webClipsAsHtml: this.options_.webClipsAsHtml ?? Setting.value('import.enexWebClipsAsHtml') },
 		);
 	}
 

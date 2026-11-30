@@ -187,6 +187,7 @@ interface ExtractedNote extends NoteEntity {
 interface SavedNote {
 	id: string;
 	body: string;
+	markup_language: number;
 }
 
 // At this point we have the resource as it's been parsed from the XML, but
@@ -344,6 +345,7 @@ export interface ImportOptions {
 	onProgress?: (progressState: ImportProgressState)=> void;
 	onError?: (error: Error)=> void;
 	outputFormat?: string;
+	webClipsAsHtml?: boolean;
 	batchSize?: number;
 }
 
@@ -482,7 +484,7 @@ const isEvernoteUrl = (url: string) => {
 type NoteId = string;
 type OnLoadNoteIdsByTitle = (title: string)=> NoteId[]|Promise<NoteId[]>;
 
-export const restoreEnexNoteLinks = async (notes: AsyncIterable<SavedNote>, noteTitlesToIds: OnLoadNoteIdsByTitle, importOptions: ImportOptions) => {
+export const restoreEnexNoteLinks = async (notes: AsyncIterable<SavedNote>, noteTitlesToIds: OnLoadNoteIdsByTitle) => {
 	// --------------------------------------------------------
 	// Convert the Evernote note links to Joplin note links. If
 	// we don't find a matching note, or if there are multiple
@@ -491,7 +493,7 @@ export const restoreEnexNoteLinks = async (notes: AsyncIterable<SavedNote>, note
 
 	const noteIdsWithUnresolvedLinks = [];
 	for await (const note of notes) {
-		const links = importOptions.outputFormat === 'html' ?
+		const links = note.markup_language === MarkupToHtml.MARKUP_LANGUAGE_HTML ?
 			extractUrlsFromHtml(note.body) :
 			extractUrlsFromMarkdown(note.body);
 
@@ -655,7 +657,10 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					const enexResources = note.resources.slice();
 					const bodyXml = await extractDataUrlImages(note.bodyXml, note.resources);
 					if (!note.source_url) note.source_url = webClipProperty(bodyXml, 'source-url');
-					const body: string = importOptions.outputFormat === 'html' ?
+					// Converting these to Markdown would lose the layout of the page
+					const isPageClip = ['article', 'fullPage'].includes(webClipProperty(bodyXml, 'content'));
+					const outputHtml = importOptions.outputFormat === 'html' || (importOptions.webClipsAsHtml && isPageClip);
+					const body: string = outputHtml ?
 						await enexXmlToHtml(bodyXml, enexResources, note.tasks) :
 						await enexXmlToMd(bodyXml, enexResources, note.tasks);
 					delete note.bodyXml;
@@ -665,7 +670,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// --------------------------------------------------------
 
 					note.id = uuid.create();
-					note.markup_language = importOptions.outputFormat === 'html' ?
+					note.markup_language = outputHtml ?
 						MarkupToHtml.MARKUP_LANGUAGE_HTML :
 						MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN;
 
@@ -691,6 +696,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					savedNotes.push({
 						id: note.id,
 						body: note.body,
+						markup_language: note.markup_language,
 					});
 
 					progressState.created++;
@@ -950,7 +956,6 @@ export default async function importEnex(parentFolderId: string, filePath: strin
 	const { noteIdsWithUnresolvedLinks } = await restoreEnexNoteLinks(
 		noteIterator,
 		titleToIds,
-		importOptions,
 	);
 	return { noteIdsWithUnresolvedLinks, parentFolderId };
 }

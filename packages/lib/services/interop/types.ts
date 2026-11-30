@@ -57,6 +57,9 @@ export interface ImportOptions {
 
 	defaultFolderTitle?: string;
 
+	// Only supported by the ENEX importer. Imports full-page and article web clips as HTML notes when importing as Markdown.
+	webClipsAsHtml?: boolean;
+
 	// Called when a backup carries a note lock key. Return it decrypted to re-encrypt the imported
 	// locked notes for this profile, or null to import them unchanged.
 	onNoteLockKey?: (key: MasterKeyEntity)=> Promise<DecryptedNoteLockKey|null>;

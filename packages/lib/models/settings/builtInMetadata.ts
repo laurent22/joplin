@@ -1965,6 +1965,18 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			};
 		} },
 
+		'import.enexWebClipsAsHtml': {
+			value: false,
+			type: SettingItemType.Bool,
+			storage: SettingStorage.File,
+			isGlobal: true,
+			public: true,
+			advanced: true,
+			appTypes: [AppType.Desktop, AppType.Cli],
+			label: () => _('Import Evernote web clips as HTML'),
+			description: () => _('When importing Evernote files as Markdown, full-page and article web clips are imported as HTML notes instead, which keeps their layout.'),
+		},
+
 		useCustomPdfViewer: {
 			value: false,
 			type: SettingItemType.Bool,

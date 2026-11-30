@@ -11,6 +11,7 @@ import Note from './models/Note';
 import Tag from './models/Tag';
 import Resource from './models/Resource';
 import Setting from './models/Setting';
+import { MarkupToHtml } from '@joplin/renderer';
 
 const enexSampleBaseDir = `${supportDir}/../enex_to_md`;
 
@@ -296,6 +297,21 @@ describe('import-enex-md-gen', () => {
 		expect(sourceUrl('Article clip')).toBe('https://example.com/search?q=a%3Ab&page=2');
 		expect(sourceUrl('Full page clip')).toBe('https://example.com/from-attributes');
 		expect(sourceUrl('Plain note')).toBe('');
+	});
+
+	it.each([false, true])('should import full-page and article web clips as HTML if enabled: %s', async (webClipsAsHtml) => {
+		await importEnexFile('web_clips.enex', { webClipsAsHtml });
+		const notes = await Note.all();
+		const noteByTitle = (title: string) => notes.find(n => n.title === title);
+		const html = MarkupToHtml.MARKUP_LANGUAGE_HTML;
+		const markdown = MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN;
+
+		expect(noteByTitle('Article clip').markup_language).toBe(webClipsAsHtml ? html : markdown);
+		expect(noteByTitle('Full page clip').markup_language).toBe(webClipsAsHtml ? html : markdown);
+		expect(noteByTitle('Simplified clip').markup_language).toBe(markdown);
+		expect(noteByTitle('Plain note').markup_language).toBe(markdown);
+		expect(noteByTitle('Article clip').body).toContain(`:/${noteByTitle('Plain note').id}`);
+		if (webClipsAsHtml) expect(noteByTitle('Article clip').body).toContain('color:#336699">Left column</td>');
 	});
 
 	it('should resolve note links', async () => {
