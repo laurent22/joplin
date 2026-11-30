@@ -10,6 +10,7 @@ import importEnex, { ImportOptions } from './import-enex';
 import Note from './models/Note';
 import Tag from './models/Tag';
 import Resource from './models/Resource';
+import Setting from './models/Setting';
 
 const enexSampleBaseDir = `${supportDir}/../enex_to_md`;
 
@@ -230,6 +231,16 @@ describe('import-enex-md-gen', () => {
 		expect(resource.filename).toBe('08.06.2014165855');
 		expect(resource.file_extension).toBe('2014165855');
 		expect(resource.title).toBe('08.06.2014 16:58:55');
+	});
+
+	it('should delete temporary resource files after import', async () => {
+		const tempFiles = async () => (await shim.fsDriver().readDirStats(Setting.value('tempDir'))).map(s => s.path);
+		const before = await tempFiles();
+		const errors: string[] = [];
+		await importEnexFile('resource_temp_files.enex', { onError: error => errors.push(error.message) });
+		expect(errors).toEqual([]);
+		expect(await Note.count()).toBe(3);
+		expect((await tempFiles()).filter(f => !before.includes(f))).toEqual([]);
 	});
 
 	it('should resolve note links', async () => {

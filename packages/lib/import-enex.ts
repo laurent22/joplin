@@ -17,6 +17,7 @@ const md5 = require('md5');
 const { Base64Decode } = require('base64-stream');
 import * as mime from './mime-utils';
 import type * as FsExtra from 'fs-extra';
+import Logger from '@joplin/utils/Logger';
 
 let fs_: typeof FsExtra = null;
 const fs = () => {
@@ -44,6 +45,17 @@ function extractRecognitionObjId(recognitionXml: string) {
 	const r = recognitionXml.match(/objID="(.*?)"/);
 	return r && r.length >= 2 ? r[1] : null;
 }
+
+const logger = Logger.create('import-enex');
+
+// Failing to delete a temporary file should not fail the import
+const removeTempFile = async (path: string) => {
+	try {
+		await shim.fsDriver().remove(path);
+	} catch (error) {
+		logger.warn(`Could not delete temporary file ${path}:`, error);
+	}
+};
 
 async function decodeBase64File(sourceFilePath: string, destFilePath: string) {
 	// When something goes wrong with streams you can get an error "EBADF, Bad file descriptor"
@@ -132,6 +144,7 @@ interface SavedNote {
 async function processNoteResource(resource: ExtractedResource) {
 	const handleNoDataResource = async (resource: ExtractedResource, setId: boolean) => {
 		if (setId) resource.id = md5(Date.now() + Math.random());
+		if (resource.dataFilePath) await removeTempFile(resource.dataFilePath);
 		resource.size = 0;
 		resource.dataFilePath = `${Setting.value('tempDir')}/${resource.id}.empty`;
 		await shim.fsDriver().writeFile(resource.dataFilePath, '');
@@ -146,9 +159,13 @@ async function processNoteResource(resource: ExtractedResource) {
 		const dataEncoding = resource.dataEncoding ? resource.dataEncoding : 'base64';
 
 		if (dataEncoding === 'base64') {
-			const decodedFilePath = `${resource.dataFilePath}.decoded`;
-			await decodeBase64File(resource.dataFilePath, decodedFilePath);
-			resource.dataFilePath = decodedFilePath;
+			const base64FilePath = resource.dataFilePath;
+			resource.dataFilePath = `${base64FilePath}.decoded`;
+			try {
+				await decodeBase64File(base64FilePath, resource.dataFilePath);
+			} finally {
+				await removeTempFile(base64FilePath);
+			}
 		} else if (dataEncoding) {
 			throw new Error(`Cannot decode resource with encoding: ${dataEncoding}`);
 		}
@@ -545,6 +562,11 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 				} catch (error) {
 					const newError = wrapError(`Error on note "${note.title}"`, error);
 					importOptions.onError(createErrorWithNoteTitle(null, newError));
+				} finally {
+					// Saved resources have been moved out of tempDir, so this only deletes the files of duplicate resources and failed notes
+					for (const resource of note.resources) {
+						if (resource.dataFilePath) await removeTempFile(resource.dataFilePath);
+					}
 				}
 			}
 
