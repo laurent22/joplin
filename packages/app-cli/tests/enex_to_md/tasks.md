@@ -5,7 +5,7 @@ b
 List 1
 
 - [x] Clara
-- [ ] Bob
+- [ ] Bob \*urgent\*
 
 List 2
 

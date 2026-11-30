@@ -366,6 +366,21 @@ function collapseWhiteSpaceAndAppend(lines: string[], state: ParserState, text: 
 	return lines;
 }
 
+// Block markers are escaped at the start of every text node, not only at the
+// start of a line, since that isn't known yet. The extra escapes are harmless.
+const escapeMdText = (text: string, inLink: boolean) => {
+	return text
+		.replace(/\\(?![\p{L}\p{N}])/gu, '\\\\')
+		.replace(/[`*]/g, '\\$&')
+		.replace(inLink ? /[[\]]/g : /\](?=[([:]|$)/g, '\\$&')
+		.replace(/(?<=^[ \t]*)\[(?=[ xX]\])/gm, '\\[')
+		.replace(/<(?=[a-zA-Z/!?]|$)/g, '\\<')
+		.replace(/(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu, '\\_')
+		.replace(/&(?=#?\w+;)/g, '\\&')
+		.replace(/^([ \t]*)(#{1,6}(?=[ \t]|$)|\+(?=[ \t]|$)|[-=>]|~(?=~~))/gm, '$1\\$2')
+		.replace(/^([ \t]*\d{1,9})([.)])(?=[ \t]|$)/gm, '$1\\$2');
+};
+
 function tagAttributeToMdText(attr: string): string {
 	// HTML attributes may contain newlines so remove them.
 	// https://github.com/laurent22/joplin/issues/1583
@@ -729,6 +744,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			}
 
 			text = !state.inPre ? unwrapInnerText(text) : text;
+			if (!state.inCode.length) text = escapeMdText(text, !!state.anchorAttributes.length);
 			section.lines = collapseWhiteSpaceAndAppend(section.lines, state, text);
 		});
 
@@ -857,7 +873,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					section.lines.push(BLOCK_OPEN);
 					for (const t of tasks) {
 						if (t.groupId === todoGroup) {
-							section.lines.push(`- [${t.completed ? 'x' : ' '}] ${t.title}\n`);
+							section.lines.push(`- [${t.completed ? 'x' : ' '}] ${escapeMdText(t.title, false)}\n`);
 						}
 					}
 					tagInfo.name = ListTag.TaskList;
