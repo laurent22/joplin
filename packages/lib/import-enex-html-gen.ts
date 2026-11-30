@@ -1,5 +1,5 @@
 import * as resourceUtils from './resourceUtils';
-import { createEnMediaResolver, cssValue, ExtractedTask } from './import-enex-md-gen';
+import { createEnMediaResolver, cssValue, EnCrypt, enCryptToText, ExtractedTask } from './import-enex-md-gen';
 import htmlUtils from './htmlUtils';
 import { AllHtmlEntities } from 'html-entities';
 import { fixAttributes } from '@joplin/utils/html';
@@ -83,6 +83,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 
 		// Depth inside an Evernote task group, whose children are only a "Content not supported" placeholder
 		let skipDepth = 0;
+		let enCrypt: EnCrypt = null;
 
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- sax error is untyped
 		saxStream.on('error', (e: any) => {
@@ -92,6 +93,10 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 
 		saxStream.on('text', (text: string) => {
 			if (skipDepth) return;
+			if (enCrypt) {
+				enCrypt.data += text;
+				return;
+			}
 			section.lines.push(htmlentities(text));
 		});
 
@@ -113,6 +118,8 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				});
 				if (items.length) section.lines.push(`<ul>${items.join('')}</ul>`);
 				skipDepth = 1;
+			} else if (tagName === 'en-crypt') {
+				enCrypt = { attributes: nodeAttributes, data: '' };
 			} else if (tagName === 'en-media') {
 				const nodeAttributes = attributeToLowerCase(node);
 				const hash = nodeAttributes.hash;
@@ -144,6 +151,11 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				return;
 			}
 			const tagName = node ? node.toLowerCase() : node;
+			if (tagName === 'en-crypt') {
+				section.lines.push(`<pre class="evernote-encrypted">${htmlentities(enCryptToText(enCrypt))}</pre>`);
+				enCrypt = null;
+				return;
+			}
 			if (!htmlUtils.isSelfClosingTag(tagName) && tagName !== 'en-media' && tagName !== 'en-todo') section.lines.push(`</${tagName}>`);
 		});
 

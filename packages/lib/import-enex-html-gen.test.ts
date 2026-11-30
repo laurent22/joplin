@@ -117,6 +117,10 @@ describe('import-enex-html-gen', () => {
 	});
 
 	compareOutputToExpected({
+		testName: 'en-crypt',
+	});
+
+	compareOutputToExpected({
 		testName: 'task-group',
 		tasks: [
 			{ title: 'Done <task>', completed: true, groupId: 'group-1' },

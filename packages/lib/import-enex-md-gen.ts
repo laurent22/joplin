@@ -60,7 +60,24 @@ interface ParserState {
 	spanAttributes: Record<string, string>[];
 	tags: ParserStateTag[];
 	currentCode?: string;
+	enCrypt?: EnCrypt;
 }
+
+interface EnCrypt {
+	attributes: Record<string, string>;
+	data: string;
+}
+
+// Keeps Evernote's encrypted text, which we cannot decrypt, readable and
+// complete, so that it can still be decrypted later.
+const enCryptToText = (enCrypt: EnCrypt) => {
+	const lines = ['hint', 'cipher', 'length']
+		.filter(name => enCrypt.attributes[name])
+		.map(name => `${name}: ${enCrypt.attributes[name].replace(/\s+/g, ' ')}`);
+	if (lines.length) lines.push('');
+	lines.push(enCrypt.data.replace(/\s+/g, ''));
+	return lines.join('\n');
+};
 
 
 export interface ExtractedTask {
@@ -735,6 +752,10 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 		};
 
 		saxStream.on('text', (text: string) => {
+			if (state.enCrypt) {
+				state.enCrypt.data += text;
+				return;
+			}
 			if (['table', 'tr', 'tbody'].indexOf(section.type) >= 0) return;
 
 			const currentList = state.lists && state.lists.length ? state.lists[state.lists.length - 1] : null;
@@ -977,6 +998,8 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				} else {
 					section.lines.push(NEWLINE);
 				}
+			} else if (n === 'en-crypt') {
+				state.enCrypt = { attributes: nodeAttributes, data: '' };
 			} else if (n === 'en-media') {
 				const hash = nodeAttributes.hash;
 
@@ -1196,6 +1219,9 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						section.lines.push(`](${url})`);
 					}
 				}
+			} else if (n === 'en-crypt') {
+				section.lines.push(`\n\n\`\`\`evernote-encrypted\n${enCryptToText(state.enCrypt)}\n\`\`\`\n\n`);
+				state.enCrypt = null;
 			} else if (n === 'en-media') {
 				// Skip
 			} else if (n === 'span') {
@@ -1508,4 +1534,4 @@ async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks
 	return output.join('\n');
 }
 
-export { enexXmlToMd, processMdArrayNewLines, NEWLINE, cssValue, createEnMediaResolver };
+export { enexXmlToMd, processMdArrayNewLines, NEWLINE, cssValue, createEnMediaResolver, EnCrypt, enCryptToText };
