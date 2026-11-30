@@ -42,7 +42,24 @@ export interface ImportCommandOptions {
 	destinationFolderId: string|null;
 	importFormat: string;
 	outputFormat: ImportModuleOutputFormat;
+	webClipsAsHtml?: boolean;
 }
+
+// Returns null if cancelled. The choice is saved so that it's the default next time.
+const promptForWebClipFormat = () => {
+	const asHtml = Setting.value('import.enexWebClipsAsHtml');
+	const response = bridge().showMessageBox(
+		_('Full-page and article web clips lose their layout when they are converted to Markdown. Imported as HTML notes, they keep it, and you can still convert them to Markdown later.\n\nHow do you want to import web clips?'),
+		{
+			buttons: [_('Convert to Markdown'), _('Import as HTML'), _('Cancel')],
+			defaultId: asHtml ? 1 : 0,
+			cancelId: 2,
+		},
+	);
+	if (response === 2) return null;
+	Setting.setValue('import.enexWebClipsAsHtml', response === 1);
+	return response === 1;
+};
 
 const findImportModule = async (commandOptions: ImportCommandOptions|null, control: WindowControl) => {
 	if (commandOptions) {
@@ -135,6 +152,11 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 				if (response === 1) return null;
 			}
 
+			if (options.importFormat === 'enex' && options.outputFormat !== ImportModuleOutputFormat.Html) {
+				options.webClipsAsHtml ??= promptForWebClipFormat();
+				if (options.webClipsAsHtml === null) return null;
+			}
+
 			const modalMessage = _('Importing from "%s" as "%s" format. Please wait...', sourcePath, options.importFormat);
 			void CommandService.instance().execute('showModalMessage', modalMessage);
 
@@ -144,6 +166,7 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 				path: sourcePath,
 				format: options.importFormat,
 				outputFormat: options.outputFormat,
+				webClipsAsHtml: options.webClipsAsHtml,
 				onProgress: (status: Record<string, unknown>) => {
 					const statusStrings: string[] = Object.keys(status).map((key: string) => {
 						return `${key}: ${status[key]}`;
