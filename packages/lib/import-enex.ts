@@ -193,6 +193,28 @@ async function processNoteResource(resource: ExtractedResource) {
 	return resource;
 }
 
+// Images embedded as data URLs would otherwise end up in the note body as is.
+const extractDataUrlImages = async (bodyXml: string, resources: ExtractedResource[]) => {
+	const urls = new Map<string, string>();
+	for (const [, dataUrl] of bodyXml.matchAll(/<img\b[^>]*?\ssrc\s*=\s*["'](data:[^"']*)/gi)) {
+		const match = dataUrl.match(/^data:(image\/[\w.+-]+)[^,]*;base64,/i);
+		if (!match || urls.has(dataUrl)) continue;
+
+		const resource: ExtractedResource = {
+			mime: match[1].toLowerCase(),
+			dataFilePath: `${Setting.value('tempDir')}/${md5(Date.now() + Math.random())}`,
+		};
+		resources.push(resource);
+		await shim.fsDriver().writeFile(resource.dataFilePath, dataUrl.substring(match[0].length), 'base64');
+		resource.id = await shim.fsDriver().md5File(resource.dataFilePath);
+		resource.size = (await shim.fsDriver().stat(resource.dataFilePath)).size;
+		urls.set(dataUrl, `:/${resource.id}`);
+	}
+
+	for (const [dataUrl, url] of urls) bodyXml = bodyXml.split(dataUrl).join(url);
+	return bodyXml;
+};
+
 async function saveNoteResources(note: ExtractedNote) {
 	let resourcesCreated = 0;
 	for (let i = 0; i < note.resources.length; i++) {
@@ -558,9 +580,13 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// Convert the ENEX body to either Markdown or HTML
 					// --------------------------------------------------------
 
+					// Data URL images are not passed to the converters, which would
+					// otherwise append them again as attachments
+					const enexResources = note.resources.slice();
+					const bodyXml = await extractDataUrlImages(note.bodyXml, note.resources);
 					const body: string = importOptions.outputFormat === 'html' ?
-						await enexXmlToHtml(note.bodyXml, note.resources, note.tasks) :
-						await enexXmlToMd(note.bodyXml, note.resources, note.tasks);
+						await enexXmlToHtml(bodyXml, enexResources, note.tasks) :
+						await enexXmlToMd(bodyXml, enexResources, note.tasks);
 					delete note.bodyXml;
 
 					// --------------------------------------------------------

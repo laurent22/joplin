@@ -267,6 +267,18 @@ describe('import-enex-md-gen', () => {
 		expect((await Tag.tagsByNoteId(note.id)).map(t => t.title)).toEqual(['Façade']);
 	});
 
+	it.each(['md', 'html'])('should save data URL images as resources (%s)', async (outputFormat) => {
+		await importEnexFile('data_url_image.enex', { outputFormat });
+		const resources = await Resource.all();
+		expect(resources).toHaveLength(1);
+		expect(resources[0].mime).toBe('image/png');
+		expect(await readFile(Resource.fullPath(resources[0]))).toEqual(Buffer.from('iVBORw0KGgo=', 'base64'));
+
+		const note = (await Note.all())[0];
+		expect(note.body).not.toContain('data:');
+		expect(note.body.split(`:/${resources[0].id}`)).toHaveLength(3);
+	});
+
 	it('should look up each tag only once per import', async () => {
 		const loadByTitle = jest.spyOn(Tag, 'loadByTitle');
 		await importEnexFile('shared_tags.enex');
