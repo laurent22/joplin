@@ -134,6 +134,8 @@ describe('import-enex-html-gen', () => {
 		const note: NoteEntity = (await Note.all())[0];
 		expect(note.body).toContain('Clara</li>');
 		expect(note.body).toContain('Jeff</li>');
+		expect(note.body.indexOf('Bob')).toBeLessThan(note.body.indexOf('Clara'));
+		expect(note.body).toContain('Flagged task (flagged, due 2023-07-28)</li>');
 		expect(note.body).not.toContain('Content not supported');
 	});
 

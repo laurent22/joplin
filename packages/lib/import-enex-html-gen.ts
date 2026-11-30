@@ -1,5 +1,5 @@
 import * as resourceUtils from './resourceUtils';
-import { createEnMediaResolver, cssValue, EnCrypt, enCryptToText, ExtractedTask } from './import-enex-md-gen';
+import { createEnMediaResolver, cssValue, EnCrypt, enCryptToText, ExtractedTask, taskDetails } from './import-enex-md-gen';
 import htmlUtils from './htmlUtils';
 import { AllHtmlEntities } from 'html-entities';
 import { fixAttributes } from '@joplin/utils/html';
@@ -114,7 +114,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				const groupId = cssValue(this, nodeAttributes.style, '--en-id');
 				const items = tasks.filter(t => t.groupId === groupId).map(t => {
 					const checkedHtml = t.completed ? ' checked="checked" ' : ' ';
-					return `<li><input${checkedHtml}type="checkbox" onclick="return false;" />${htmlentities(t.title)}</li>`;
+					return `<li><input${checkedHtml}type="checkbox" onclick="return false;" />${htmlentities(t.title + taskDetails(t))}</li>`;
 				});
 				if (items.length) section.lines.push(`<ul>${items.join('')}</ul>`);
 				skipDepth = 1;

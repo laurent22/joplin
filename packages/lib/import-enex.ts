@@ -5,7 +5,7 @@ import Resource from './models/Resource';
 import Setting from './models/Setting';
 import shim from './shim';
 import { NoteEntity, ResourceEntity, ResourceOcrStatus, TagEntity } from './services/database/types';
-import { enexXmlToMd, ExtractedTask } from './import-enex-md-gen';
+import { enexXmlToMd, ExtractedTask, TaskDate } from './import-enex-md-gen';
 import { MarkupToHtml } from '@joplin/renderer';
 import { fileExtension, friendlySafeFilename, safeFileExtension } from './path-utils';
 import { extractUrls as extractUrlsFromHtml, htmlentitiesDecode } from '@joplin/utils/html';
@@ -61,6 +61,25 @@ const parseRecognition = (recognitionXml: string) => {
 	return {
 		objID: objIdMatch ? objIdMatch[1] : null,
 		text: words.join(' '),
+	};
+};
+
+const taskDate = (date: string, uiOption: string, timeZone: string): TaskDate => {
+	const time = dateToTimestamp(date, 0);
+	if (!time) return null;
+	return { time, timeZone: timeZone ?? '', withTime: uiOption !== 'date_only' };
+};
+
+const taskFromFields = (fields: Record<string, string>): ExtractedTask => {
+	return {
+		title: fields.title ?? '',
+		completed: fields.taskStatus === 'completed',
+		groupId: fields.taskGroupNoteLevelID ?? '',
+		// Evernote shows tasks ordered by this, not in the order they are exported
+		sortWeight: fields.sortWeight ?? '',
+		flagged: fields.taskFlag === 'true',
+		dueDate: taskDate(fields.dueDate, fields.dueDateUIOption, fields.timeZone),
+		reminderDate: taskDate(fields.reminderDate, fields.reminderDateUIOption, fields.reminderTimeZone),
 	};
 };
 
@@ -546,7 +565,8 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 		let note: ExtractedNote = null;
 		let noteAttributes: Record<string, string> = null;
 		let noteResource: ExtractedResource = null;
-		let noteTask: ExtractedTask = null;
+		let noteTaskFields: Record<string, string> = null;
+		let noteTaskReminderFields: Record<string, string> = null;
 		let noteResourceAttributes: Record<string, string> = null;
 		let noteResourceRecognitionXml: string = null;
 		const notes: ExtractedNote[] = [];
@@ -730,14 +750,10 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					if (!(n in r)) r[n] = '';
 					r[n] += text;
 				}
-			} else if (noteTask) {
-				if (n === 'title') {
-					noteTask.title = text;
-				} else if (n === 'taskStatus') {
-					noteTask.completed = text === 'completed';
-				} else if (n === 'taskGroupNoteLevelID') {
-					noteTask.groupId = text;
-				}
+			} else if (noteTaskReminderFields) {
+				noteTaskReminderFields[n] = text;
+			} else if (noteTaskFields) {
+				noteTaskFields[n] = text;
 			} else if (note) {
 				if (n === 'title') {
 					note.title = text;
@@ -779,11 +795,9 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					hasData: false,
 				};
 			} else if (n === 'task') {
-				noteTask = {
-					title: '',
-					completed: false,
-					groupId: '',
-				};
+				noteTaskFields = {};
+			} else if (n === 'reminder') {
+				if (noteTaskFields) noteTaskReminderFields = {};
 			}
 		}));
 
@@ -805,6 +819,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 
 			if (n === 'note') {
 				note = removeUndefinedProperties(note);
+				note.tasks.sort((a, b) => a.sortWeight < b.sortWeight ? -1 : a.sortWeight > b.sortWeight ? 1 : 0);
 
 				progressState.loaded++;
 				importOptions.onProgress(progressState);
@@ -841,9 +856,14 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 				note.source_url = noteAttributes['source-url'] ? noteAttributes['source-url'].trim() : '';
 
 				noteAttributes = null;
+			} else if (n === 'reminder' && noteTaskReminderFields) {
+				noteTaskFields.reminderDate = noteTaskReminderFields.reminderDate;
+				noteTaskFields.reminderDateUIOption = noteTaskReminderFields.reminderDateUIOption;
+				noteTaskFields.reminderTimeZone = noteTaskReminderFields.timeZone;
+				noteTaskReminderFields = null;
 			} else if (n === 'task') {
-				note.tasks.push(noteTask);
-				noteTask = null;
+				note.tasks.push(taskFromFields(noteTaskFields));
+				noteTaskFields = null;
 			} else if (n === 'resource') {
 				let mimeType = noteResource.mime ? noteResource.mime.trim() : '';
 

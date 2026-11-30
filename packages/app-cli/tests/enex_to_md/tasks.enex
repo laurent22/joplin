@@ -53,5 +53,43 @@
       <creator>73671305</creator>
       <lastEditor>73671305</lastEditor>
     </task>
+    <task>
+      <title>Reminder task</title>
+      <created>20230709T080300Z</created>
+      <updated>20230709T080302Z</updated>
+      <taskStatus>open</taskStatus>
+      <taskFlag>false</taskFlag>
+      <sortWeight>D</sortWeight>
+      <noteLevelID>4b0e5c2a-6a55-4d55-9a29-3d6c1f0e7b21</noteLevelID>
+      <taskGroupNoteLevelID>b89e9766-5afc-47b8-9c54-e42962d69421</taskGroupNoteLevelID>
+      <statusUpdated>20230709T080300Z</statusUpdated>
+      <creator>73671305</creator>
+      <lastEditor>73671305</lastEditor>
+      <reminder>
+        <created>20230709T080300Z</created>
+        <updated>20230709T080300Z</updated>
+        <noteLevelID>1f3d0c7e-2b8a-4e57-8c1d-5a9e6b7f4c30</noteLevelID>
+        <reminderDate>20230722T070000Z</reminderDate>
+        <reminderDateUIOption>date_time</reminderDateUIOption>
+        <timeZone>Europe/Berlin</timeZone>
+        <reminderStatus>active</reminderStatus>
+      </reminder>
+    </task>
+    <task>
+      <title>Flagged task</title>
+      <created>20230709T080300Z</created>
+      <updated>20230709T080302Z</updated>
+      <taskStatus>open</taskStatus>
+      <taskFlag>true</taskFlag>
+      <sortWeight>C</sortWeight>
+      <noteLevelID>9d2c4e1b-7f3a-4c8e-b5d6-0a1e2f3c4d5e</noteLevelID>
+      <taskGroupNoteLevelID>b89e9766-5afc-47b8-9c54-e42962d69421</taskGroupNoteLevelID>
+      <dueDate>20230729T065959Z</dueDate>
+      <dueDateUIOption>date_only</dueDateUIOption>
+      <timeZone>America/Los_Angeles</timeZone>
+      <statusUpdated>20230709T080300Z</statusUpdated>
+      <creator>73671305</creator>
+      <lastEditor>73671305</lastEditor>
+    </task>
   </note>
 </en-export>

@@ -80,11 +80,44 @@ const enCryptToText = (enCrypt: EnCrypt) => {
 };
 
 
+export interface TaskDate {
+	time: number;
+	timeZone: string;
+	withTime: boolean;
+}
+
 export interface ExtractedTask {
 	title: string;
 	completed: boolean;
 	groupId: string;
+	sortWeight?: string;
+	flagged?: boolean;
+	dueDate?: TaskDate;
+	reminderDate?: TaskDate;
 }
+
+// In the task's own time zone, since a date-only due date is stored as the end of that day
+const formatTaskDate = (date: TaskDate) => {
+	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+	let format: Intl.DateTimeFormat;
+	try {
+		format = new Intl.DateTimeFormat('en-US', { ...options, timeZone: date.timeZone || undefined });
+	} catch {
+		// Unknown time zone
+		format = new Intl.DateTimeFormat('en-US', options);
+	}
+	const parts = Object.fromEntries(format.formatToParts(date.time).map(p => [p.type, p.value]));
+	const day = `${parts.year}-${parts.month}-${parts.day}`;
+	return date.withTime ? `${day} ${parts.hour}:${parts.minute}` : day;
+};
+
+export const taskDetails = (task: ExtractedTask) => {
+	const details = [];
+	if (task.flagged) details.push('flagged');
+	if (task.dueDate) details.push(`due ${formatTaskDate(task.dueDate)}`);
+	if (task.reminderDate) details.push(`reminder ${formatTaskDate(task.reminderDate)}`);
+	return details.length ? ` (${details.join(', ')})` : '';
+};
 
 interface EnexXmlToMdArrayResult {
 	content: Section;
@@ -894,7 +927,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					section.lines.push(BLOCK_OPEN);
 					for (const t of tasks) {
 						if (t.groupId === todoGroup) {
-							section.lines.push(`- [${t.completed ? 'x' : ' '}] ${escapeMdText(t.title, false)}\n`);
+							section.lines.push(`- [${t.completed ? 'x' : ' '}] ${escapeMdText(t.title, false)}${taskDetails(t)}\n`);
 						}
 					}
 					tagInfo.name = ListTag.TaskList;
