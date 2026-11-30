@@ -250,6 +250,18 @@ describe('import-enex-md-gen', () => {
 		expect((await tempFiles()).filter(f => !before.includes(f))).toEqual([]);
 	});
 
+	it('should not save the encoded data of resources with an unsupported encoding', async () => {
+		const errors: string[] = [];
+		await importEnexFile('resource_unsupported_encoding.enex', { onError: error => errors.push(error.message) });
+		expect(errors).toEqual(['Cannot decode resource with encoding: hex']);
+
+		const resource: ResourceEntity = (await Resource.all())[0];
+		expect(resource.title).toBe('hello.txt');
+		expect(resource.size).toBe(0);
+		expect(await readFile(Resource.fullPath(resource), 'utf-8')).toBe('');
+		expect((await Note.all())[0].body).toBe(`Text\n\n[hello.txt](:/${resource.id})`);
+	});
+
 	it('should resolve note links', async () => {
 		await importEnexFile('linked_notes.enex', { batchSize: 1 });
 		const notes: NoteEntity[] = await Note.all();

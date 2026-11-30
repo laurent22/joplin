@@ -141,15 +141,15 @@ interface SavedNote {
 // At this point we have the resource as it's been parsed from the XML, but
 // additional processing needs to be done to get the final resource file, its
 // size, MD5, etc.
-async function processNoteResource(resource: ExtractedResource) {
-	const handleNoDataResource = async (resource: ExtractedResource, setId: boolean) => {
-		if (setId) resource.id = md5(Date.now() + Math.random());
-		if (resource.dataFilePath) await removeTempFile(resource.dataFilePath);
-		resource.size = 0;
-		resource.dataFilePath = `${Setting.value('tempDir')}/${resource.id}.empty`;
-		await shim.fsDriver().writeFile(resource.dataFilePath, '');
-	};
+const handleNoDataResource = async (resource: ExtractedResource, setId: boolean) => {
+	if (setId) resource.id = md5(Date.now() + Math.random());
+	if (resource.dataFilePath) await removeTempFile(resource.dataFilePath);
+	resource.size = 0;
+	resource.dataFilePath = `${Setting.value('tempDir')}/${resource.id}.empty`;
+	await shim.fsDriver().writeFile(resource.dataFilePath, '');
+};
 
+async function processNoteResource(resource: ExtractedResource) {
 	if (!resource.hasData) {
 		// Some resources have no data, go figure, so we need a special case for this.
 		await handleNoDataResource(resource, true);
@@ -577,6 +577,8 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 							resource = await processNoteResource(resource);
 						} catch (error) {
 							importOptions.onError(createErrorWithNoteTitle(null, error));
+							// Otherwise the still encoded data would be saved as the attachment
+							await handleNoDataResource(resource, !resource.id);
 							continue;
 						}
 
