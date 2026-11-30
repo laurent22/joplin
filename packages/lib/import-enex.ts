@@ -331,7 +331,7 @@ export const isRecoverableError = (error: Error | string) => {
 
 const isEvernoteUrl = (url: string) => {
 	url = url.toLowerCase();
-	return url.startsWith('evernote://') || url.startsWith('https://share.evernote.com/note/');
+	return url.startsWith('evernote://') || url.startsWith('https://share.evernote.com/note/') || /^https:\/\/(www\.)?evernote\.com\/shard\/s\d+\/nl\//.test(url);
 };
 
 type NoteId = string;
