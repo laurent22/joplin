@@ -432,7 +432,12 @@ function isStrikeTag(n: string) {
 }
 
 function isEmTag(n: string) {
-	return n === 'em' || n === 'i' || n === 'u';
+	return n === 'em' || n === 'i';
+}
+
+// Markdown has no syntax for these, so they are kept as HTML
+function isInlineHtmlTag(n: string) {
+	return n === 'u' || n === 'sup' || n === 'sub';
 }
 
 function isAnchor(n: string) {
@@ -440,7 +445,7 @@ function isAnchor(n: string) {
 }
 
 function isIgnoredEndTag(n: string) {
-	return ['en-note', 'en-todo', 'body', 'html', 'font', 'br', 'hr', 'tbody', 'sup', 'img', 'abbr', 'cite', 'thead', 'small', 'tt', 'sub', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0;
+	return ['en-note', 'en-todo', 'body', 'html', 'font', 'br', 'hr', 'tbody', 'img', 'abbr', 'cite', 'thead', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0;
 }
 
 function isListTag(n: string) {
@@ -834,6 +839,8 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				section.lines.push('**');
 			} else if (isStrikeTag(n)) {
 				section.lines.push('<s>');
+			} else if (isInlineHtmlTag(n)) {
+				section.lines.push(`<${n}>`);
 			} else if (isInlineCodeTag(n)) {
 				section.lines.push('`');
 			} else if (n === 'q') {
@@ -988,7 +995,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						section.lines.push('*');
 					}
 				}
-			} else if (['font', 'sup', 'cite', 'abbr', 'small', 'tt', 'sub', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0) {
+			} else if (['font', 'cite', 'abbr', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0) {
 				// Inline tags that can be ignored in Markdown
 			} else {
 				console.warn(`Unsupported start tag: ${n}`);
@@ -1048,6 +1055,8 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				section.lines.push('**');
 			} else if (isStrikeTag(n)) {
 				section.lines.push('</s>');
+			} else if (isInlineHtmlTag(n)) {
+				section.lines.push(`</${n}>`);
 			} else if (isInlineCodeTag(n)) {
 				section.lines.push('`');
 			} else if (isEmTag(n)) {
