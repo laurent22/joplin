@@ -326,6 +326,44 @@ const preProcessFile = async (filePath: string): Promise<string> => {
 	// return newFilePath;
 };
 
+// The SAX parser always decodes UTF-8, but some older exports declare another
+// encoding in the XML declaration.
+const declaredEncoding = async (filePath: string) => {
+	const fd = await fs().open(filePath, 'r');
+	try {
+		const { buffer, bytesRead } = await fs().read(fd, Buffer.alloc(512), 0, 512, 0);
+		const match = buffer.toString('latin1', 0, bytesRead).match(/<\?xml[^>]*?\sencoding\s*=\s*["']([^"']+)["']/);
+		return match ? match[1] : '';
+	} finally {
+		await fs().close(fd);
+	}
+};
+
+const createFileStream = (filePath: string, encoding: string) => {
+	const fileStream = fs().createReadStream(filePath);
+
+	let decoder: TextDecoder;
+	try {
+		decoder = new TextDecoder(encoding || 'utf-8');
+	} catch (error) {
+		logger.warn(`Unsupported encoding "${encoding}", reading the file as UTF-8`, error);
+		return fileStream;
+	}
+	if (decoder.encoding === 'utf-8') return fileStream;
+
+	const { Transform } = shim.requireDynamic('stream');
+	const decodingStream = new Transform({
+		transform(chunk: Buffer, _encoding: string, callback: (error: Error, data: string)=> void) {
+			callback(null, decoder.decode(chunk, { stream: true }));
+		},
+		flush(callback: (error: Error, data: string)=> void) {
+			callback(null, decoder.decode());
+		},
+	});
+	fileStream.on('error', (error: Error) => decodingStream.destroy(error));
+	return fileStream.pipe(decodingStream);
+};
+
 // Evernote doesn't escape "&" in the "evernote.caption" fields. The parser
 // recovers from this on its own, but in strict mode it's fatal, so one stray
 // character would prevent the whole file from being imported.
@@ -428,6 +466,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 
 	const fileToProcess = await preProcessFile(filePath);
 	const needToDeleteFileToProcess = fileToProcess !== filePath;
+	const encoding = await declaredEncoding(fileToProcess);
 
 	return new Promise((resolve, reject) => {
 		const progressState = {
@@ -439,7 +478,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 			notesTagged: 0,
 		};
 
-		const stream = fs().createReadStream(fileToProcess);
+		const stream = createFileStream(fileToProcess, encoding);
 
 		const options = {};
 		const strict = true;

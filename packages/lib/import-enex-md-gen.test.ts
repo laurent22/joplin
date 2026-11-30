@@ -259,6 +259,14 @@ describe('import-enex-md-gen', () => {
 		expect(note4.body).toBe('[Note 5](https://joplinapp.org)');
 	});
 
+	it('should import ENEX files that are not UTF-8', async () => {
+		await importEnexFile('latin1_encoding.enex');
+		const note = (await Note.all())[0];
+		expect(note.title).toBe('Café');
+		expect(note.body).toBe('Résumé');
+		expect((await Tag.tagsByNoteId(note.id)).map(t => t.title)).toEqual(['Façade']);
+	});
+
 	it('should look up each tag only once per import', async () => {
 		const loadByTitle = jest.spyOn(Tag, 'loadByTitle');
 		await importEnexFile('shared_tags.enex');
