@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd">
+<en-export export-date="20260101T000000Z" application="Evernote" version="10.100.0">
+<note>
+	<title>Resource with timestamp</title>
+	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><en-media hash="5d41402abc4b2a76b9719d911017c592" type="text/plain"/><en-media hash="e9dd2797018cad79186e03e8c5aec8dc" type="image/png"/></en-note>
+]]>
+	</content>
+	<created>20260101T000000Z</created>
+	<resource><data encoding="base64">aGVsbG8=</data><mime>text/plain</mime><resource-attributes><timestamp>20180306T091108Z</timestamp><file-name>hello.txt</file-name></resource-attributes></resource>
+	<resource><data encoding="base64">iVBORw0KGgo=</data><mime>image/png</mime><resource-attributes><file-name>image.png</file-name></resource-attributes></resource>
+</note>
+</en-export>

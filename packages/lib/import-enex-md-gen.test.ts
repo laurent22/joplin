@@ -275,6 +275,19 @@ describe('import-enex-md-gen', () => {
 		expect(pdf.ocr_status).toBe(ResourceOcrStatus.Todo);
 	});
 
+	it('should use the timestamp of resources as their creation time', async () => {
+		const importStart = Date.now();
+		await importEnexFile('resource_timestamp.enex');
+		const resources = await Resource.all();
+		const withTimestamp = resources.find(r => r.mime === 'text/plain');
+		const withoutTimestamp = resources.find(r => r.mime === 'image/png');
+
+		expect(withTimestamp.created_time).toBe(Date.UTC(2018, 2, 6, 9, 11, 8));
+		expect(withTimestamp.user_created_time).toBe(withTimestamp.created_time);
+		expect(withTimestamp.updated_time).toBeGreaterThanOrEqual(importStart);
+		expect(withoutTimestamp.created_time).toBeGreaterThanOrEqual(importStart);
+	});
+
 	it('should resolve note links', async () => {
 		await importEnexFile('linked_notes.enex', { batchSize: 1 });
 		const notes: NoteEntity[] = await Note.all();

@@ -138,6 +138,7 @@ interface ExtractedResource {
 	mime?: string;
 	title?: string;
 	ocrText?: string;
+	createdTime?: number;
 }
 
 interface ExtractedNote extends NoteEntity {
@@ -246,11 +247,16 @@ async function saveNoteResources(note: ExtractedNote) {
 	for (let i = 0; i < note.resources.length; i++) {
 		const resource = note.resources[i];
 
-		const toSave: ResourceEntity & Partial<Pick<ExtractedResource, 'dataFilePath' | 'dataEncoding' | 'hasData' | 'ocrText'>> = { ...resource };
+		const toSave: ResourceEntity & Partial<Pick<ExtractedResource, 'dataFilePath' | 'dataEncoding' | 'hasData' | 'ocrText' | 'createdTime'>> = { ...resource };
 		delete toSave.dataFilePath;
 		delete toSave.dataEncoding;
 		delete toSave.hasData;
 		delete toSave.ocrText;
+		delete toSave.createdTime;
+		if (resource.createdTime) {
+			toSave.created_time = resource.createdTime;
+			toSave.user_created_time = resource.createdTime;
+		}
 		toSave.file_extension = resource.filename ? safeFileExtension(fileExtension(resource.filename)) : '';
 
 		// ENEX resource filenames can contain slashes, which may confuse other
@@ -820,6 +826,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 			} else if (n === 'resource-attributes') {
 				noteResource.filename = noteResourceAttributes['file-name'];
 				if (noteResourceAttributes['source-url']) noteResource.sourceUrl = noteResourceAttributes['source-url'];
+				noteResource.createdTime = dateToTimestamp(noteResourceAttributes.timestamp, 0);
 				noteResourceAttributes = null;
 			} else if (n === 'note-attributes') {
 				note.latitude = noteAttributes.latitude as unknown as number;
@@ -864,6 +871,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					filename: noteResource.filename ? noteResource.filename.trim() : '',
 					hasData: noteResource.hasData,
 					ocrText: noteResource.ocrText,
+					createdTime: noteResource.createdTime,
 				});
 
 				noteResource = null;
