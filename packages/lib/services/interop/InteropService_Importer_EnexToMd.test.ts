@@ -57,6 +57,24 @@ describe('InteropService_Importer_EnexToMd', () => {
 		expect(notes[4].body).toContain(`[Test](:/${notes[2].id})`);
 	});
 
+	it('should import subdirectories as parent notebooks', async () => {
+		const errors: Error[] = [];
+		await importTestFile('stacks', error => errors.push(error));
+		expect(errors).toEqual([]);
+
+		const folders = await Folder.all();
+		const folderByTitle = (title: string) => folders.find(f => f.title === title);
+		expect(folders.map(f => f.title).sort()).toEqual(['Notebook A', 'Notebook B', 'Stack', 'Sub', 'Top']);
+		expect(folderByTitle('Top').parent_id).toBe('');
+		expect(folderByTitle('Stack').parent_id).toBe('');
+		expect(folderByTitle('Notebook A').parent_id).toBe(folderByTitle('Stack').id);
+		expect(folderByTitle('Sub').parent_id).toBe(folderByTitle('Stack').id);
+		expect(folderByTitle('Notebook B').parent_id).toBe(folderByTitle('Sub').id);
+
+		const notes = await Note.all();
+		expect(notes.find(n => n.title === 'Note B').parent_id).toBe(folderByTitle('Notebook B').id);
+	});
+
 	it('should import notes even if the file contains unescaped ampersands', async () => {
 		const errors: Error[] = [];
 		await importTestFile('unescaped_ampersand.enex', error => errors.push(error));

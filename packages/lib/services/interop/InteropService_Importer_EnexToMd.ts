@@ -8,10 +8,10 @@ import shim from '../../shim';
 import { filename } from '../../path-utils';
 import Note from '../../models/Note';
 
-const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions) => {
+const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, parentFolderId = '') => {
 	if (!destFolder) {
-		const folderTitle = await Folder.findUniqueItemTitle(filename(sourcePath));
-		destFolder = await Folder.save({ title: folderTitle });
+		const folderTitle = await Folder.findUniqueItemTitle(filename(sourcePath), parentFolderId || null);
+		destFolder = await Folder.save({ title: folderTitle, parent_id: parentFolderId });
 	}
 
 	return await importEnex(destFolder.id, sourcePath, options);
@@ -44,13 +44,30 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 		const notesWithUnresolvedLinks = [];
 		const importedFolderIds = new Set<string>();
 
-		const stats = await shim.fsDriver().readDirStats(sourcePath);
+		// Subdirectories, such as notebook stacks, become parent notebooks. They are created only
+		// once they turn out to contain a file to import.
+		const folderIdsByDir = new Map<string, string>([['', '']]);
+		const folderIdForDir = async (dir: string): Promise<string> => {
+			if (folderIdsByDir.has(dir)) return folderIdsByDir.get(dir);
+			const separatorIndex = dir.lastIndexOf('/');
+			const parentId = await folderIdForDir(separatorIndex >= 0 ? dir.substring(0, separatorIndex) : '');
+			const title = dir.substring(separatorIndex + 1);
+			const folder = await Folder.save({ title: await Folder.findUniqueItemTitle(title, parentId || null), parent_id: parentId });
+			folderIdsByDir.set(dir, folder.id);
+			return folder.id;
+		};
+
+		const stats = await shim.fsDriver().readDirStats(sourcePath, { recursive: true });
 		for (const stat of stats) {
 			const fullPath = `${sourcePath}/${stat.path}`;
-			if (!fileExtensions.includes(fileExtension(fullPath).toLowerCase())) continue;
+			if (stat.isDirectory() || !fileExtensions.includes(fileExtension(fullPath).toLowerCase())) continue;
+			// Skips hidden directories and the "._" files that macOS adds to archives
+			const pathParts = stat.path.split('/');
+			if (pathParts.some(p => p.startsWith('.'))) continue;
 
 			try {
-				const importResult = await doImportEnex(null, fullPath, options);
+				const parentFolderId = await folderIdForDir(pathParts.slice(0, -1).join('/'));
+				const importResult = await doImportEnex(null, fullPath, options, parentFolderId);
 				notesWithUnresolvedLinks.push(...importResult.noteIdsWithUnresolvedLinks);
 				importedFolderIds.add(importResult.parentFolderId);
 			} catch (error) {
