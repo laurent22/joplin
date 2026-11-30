@@ -63,7 +63,7 @@ interface ParserState {
 }
 
 
-interface ExtractedTask {
+export interface ExtractedTask {
 	title: string;
 	completed: boolean;
 	groupId: string;

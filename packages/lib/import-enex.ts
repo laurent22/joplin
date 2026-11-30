@@ -5,7 +5,7 @@ import Resource from './models/Resource';
 import Setting from './models/Setting';
 import shim from './shim';
 import { NoteEntity, ResourceEntity } from './services/database/types';
-import { enexXmlToMd } from './import-enex-md-gen';
+import { enexXmlToMd, ExtractedTask } from './import-enex-md-gen';
 import { MarkupToHtml } from '@joplin/renderer';
 import { fileExtension, friendlySafeFilename, safeFileExtension } from './path-utils';
 import { extractUrls as extractUrlsFromHtml } from '@joplin/utils/html';
@@ -107,12 +107,6 @@ interface ExtractedResource {
 	sourceUrl?: string;
 	mime?: string;
 	title?: string;
-}
-
-interface ExtractedTask {
-	title: string;
-	completed: boolean;
-	groupId: string;
 }
 
 interface ExtractedNote extends NoteEntity {
@@ -507,7 +501,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// --------------------------------------------------------
 
 					const body: string = importOptions.outputFormat === 'html' ?
-						await enexXmlToHtml(note.bodyXml, note.resources) :
+						await enexXmlToHtml(note.bodyXml, note.resources, note.tasks) :
 						await enexXmlToMd(note.bodyXml, note.resources, note.tasks);
 					delete note.bodyXml;
 

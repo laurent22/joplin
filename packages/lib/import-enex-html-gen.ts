@@ -1,5 +1,5 @@
 import * as resourceUtils from './resourceUtils';
-import { cssValue } from './import-enex-md-gen';
+import { cssValue, ExtractedTask } from './import-enex-md-gen';
 import htmlUtils from './htmlUtils';
 import { AllHtmlEntities } from 'html-entities';
 import { fixAttributes } from '@joplin/utils/html';
@@ -67,7 +67,7 @@ interface EnexXmlToHtmlResult {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream-to-stream output is untyped
-const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexXmlToHtmlResult> => {
+const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToHtmlResult> => {
 	const remainingResources = resources.slice();
 
 	const removeRemainingResource = (id: string) => {
@@ -90,6 +90,9 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 			parent: null,
 		};
 
+		// Depth inside an Evernote task group, whose children are only a "Content not supported" placeholder
+		let skipDepth = 0;
+
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- sax error is untyped
 		saxStream.on('error', (e: any) => {
 			console.warn(e);
@@ -97,15 +100,29 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 
 
 		saxStream.on('text', (text: string) => {
+			if (skipDepth) return;
 			section.lines.push(htmlentities(text));
 		});
 
 		saxStream.on('opentag', function(node: SaxNode) {
+			if (skipDepth) {
+				skipDepth++;
+				return;
+			}
+
 			const tagName = node.name.toLowerCase();
 			const attributesStr = resourceUtils.attributesToStr(node.attributes);
 			const nodeAttributes = attributeToLowerCase(node);
 
-			if (tagName === 'en-media') {
+			if (tagName === 'div' && cssValue(this, nodeAttributes.style, '--en-task-group') === 'true') {
+				const groupId = cssValue(this, nodeAttributes.style, '--en-id');
+				const items = tasks.filter(t => t.groupId === groupId).map(t => {
+					const checkedHtml = t.completed ? ' checked="checked" ' : ' ';
+					return `<li><input${checkedHtml}type="checkbox" onclick="return false;" />${htmlentities(t.title)}</li>`;
+				});
+				if (items.length) section.lines.push(`<ul>${items.join('')}</ul>`);
+				skipDepth = 1;
+			} else if (tagName === 'en-media') {
 				const nodeAttributes = attributeToLowerCase(node);
 				const hash = nodeAttributes.hash;
 
@@ -158,6 +175,10 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 		});
 
 		saxStream.on('closetag', (node: string) => {
+			if (skipDepth) {
+				skipDepth--;
+				return;
+			}
 			const tagName = node ? node.toLowerCase() : node;
 			if (!htmlUtils.isSelfClosingTag(tagName) && tagName !== 'en-media' && tagName !== 'en-todo') section.lines.push(`</${tagName}>`);
 		});
@@ -165,6 +186,15 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 		saxStream.on('attribute', () => {});
 
 		saxStream.on('end', () => {
+			const attachmentLines: string[] = [];
+			for (const r of remainingResources) {
+				attachmentLines.push('<div>');
+				addResourceTag(attachmentLines, r, {});
+				attachmentLines.push('</div>');
+			}
+			const noteEndIndex = section.lines.lastIndexOf('</en-note>');
+			section.lines.splice(noteEndIndex >= 0 ? noteEndIndex : section.lines.length, 0, ...attachmentLines);
+
 			resolve({
 				content: section,
 				resources: remainingResources,
@@ -176,9 +206,9 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 };
 
 // eslint-disable-next-line import/prefer-default-export -- file is named after its functional area, default-export of `enexXmlToHtml` would diverge from the file name
-export const enexXmlToHtml = async (xmlString: string, resources: ResourceEntity[]): Promise<string> => {
+export const enexXmlToHtml = async (xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<string> => {
 	const stream = stringToStream(xmlString);
-	const result = await enexXmlToHtml_(stream, resources);
+	const result = await enexXmlToHtml_(stream, resources, tasks);
 
 	const preCleaning = result.content.lines.join('');
 	const final = await beautifyHtml(preCleaning);

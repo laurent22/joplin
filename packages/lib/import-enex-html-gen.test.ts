@@ -1,11 +1,15 @@
 import { setupDatabaseAndSynchronizer, switchClient, supportDir } from './testing/test-utils';
 import shim from './shim';
 import { enexXmlToHtml } from './import-enex-html-gen';
-import { ResourceEntity } from './services/database/types';
+import { ExtractedTask } from './import-enex-md-gen';
+import { NoteEntity, ResourceEntity } from './services/database/types';
+import importEnex from './import-enex';
+import Note from './models/Note';
 
 interface CompareOutputOptions {
 	testName: string;
 	resources?: ResourceEntity[];
+	tasks?: ExtractedTask[];
 }
 
 const fileWithPath = (filename: string) =>
@@ -39,7 +43,7 @@ const compareOutputToExpected = (options: CompareOutputOptions) => {
 	it(testTitle, (async () => {
 		const enexInput = await shim.fsDriver().readFile(inputFile);
 		const expectedOutput = await shim.fsDriver().readFile(outputFile);
-		const actualOutput = (await enexXmlToHtml(enexInput, resources)).trim();
+		const actualOutput = (await enexXmlToHtml(enexInput, resources, options.tasks ?? [])).trim();
 		expect(actualOutput).toEqual(expectedOutput);
 	}));
 };
@@ -100,6 +104,33 @@ describe('import-enex-html-gen', () => {
 
 	compareOutputToExpected({
 		testName: 'quoted-attributes',
+	});
+
+	compareOutputToExpected({
+		testName: 'attachment-unreferenced',
+		resources: [{
+			filename: 'document.pdf',
+			id: '21ca2b948f222a38802940ec7e2e5de3',
+			mime: 'application/pdf',
+			size: 1000,
+		}],
+	});
+
+	compareOutputToExpected({
+		testName: 'task-group',
+		tasks: [
+			{ title: 'Done <task>', completed: true, groupId: 'group-1' },
+			{ title: 'Open task', completed: false, groupId: 'group-1' },
+			{ title: 'Other group', completed: false, groupId: 'group-2' },
+		],
+	});
+
+	it('should import Evernote tasks in HTML mode', async () => {
+		await importEnex('', `${supportDir}/../enex_to_md/tasks.enex`, { outputFormat: 'html' });
+		const note: NoteEntity = (await Note.all())[0];
+		expect(note.body).toContain('Clara</li>');
+		expect(note.body).toContain('Jeff</li>');
+		expect(note.body).not.toContain('Content not supported');
 	});
 
 	// it('fails when not given a matching resource', (async () => {
