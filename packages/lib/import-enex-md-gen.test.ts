@@ -259,6 +259,14 @@ describe('import-enex-md-gen', () => {
 		expect(note4.body).toBe('[Note 5](https://joplinapp.org)');
 	});
 
+	it.each([
+		['by hash', { id: 'abc', mime: 'image/png', title: 'a.png' }],
+		['without id', { mime: 'image/png', title: 'a.png' }],
+	])('should resolve en-media resources %s', async (_label, resource: ResourceEntity) => {
+		const md = await enexXmlToMd('<en-note><en-media hash="abc" type="image/png"/></en-note>', [resource], []);
+		expect(md).toBe('![a.png](:/abc)');
+	});
+
 	it('should remove empty hidden divs from imported notes', async () => {
 		const empty = await enexXmlToMd('<div style="display:none;--en-chs:&quot;metadata&quot;"> </div><div>Test content</div>', [], []);
 		const withContent = await enexXmlToMd('<div style="display:none;">Important data</div><div>Visible text</div>', [], []);

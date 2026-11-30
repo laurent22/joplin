@@ -599,8 +599,8 @@ function isHighlight(context: SaxContext, _nodeName: string, attributes: { style
 	return false;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream is a node Readable; sax-stream consumes it and reuses the underlying handle
-function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToMdArrayResult> {
+// Resources that no <en-media> tag resolves stay in remainingResources and are added as attachments
+const createEnMediaResolver = (resources: ResourceEntity[]) => {
 	const remainingResources = resources.slice();
 
 	const removeRemainingResource = (id: string) => {
@@ -611,6 +611,64 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			}
 		}
 	};
+
+	const resolveEnMedia = (hash: string) => {
+		const resource = resources.find(r => r.id === hash);
+		if (resource) {
+			removeRemainingResource(resource.id);
+			return resource;
+		}
+
+		// This is a bit of a hack. Notes sometime have resources attached to it, but those <resource> tags don't contain
+		// an "objID" tag, making it impossible to reference the resource. However, in this case the content of the note
+		// will contain a corresponding <en-media/> tag, which has the ID in the "hash" attribute. All this information
+		// has been collected above so we now set the resource ID to the hash attribute of the en-media tags. Here's an
+		// example of note that shows this problem:
+
+		//	<?xml version="1.0" encoding="UTF-8"?>
+		//	<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export2.dtd">
+		//	<en-export export-date="20161221T203133Z" application="Evernote/Windows" version="6.x">
+		//		<note>
+		//			<title>Command</title>
+		//			<content>
+		//				<![CDATA[
+		//					<?xml version="1.0" encoding="UTF-8"?>
+		//					<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+		//					<en-note>
+		//						<en-media alt="your QR code" hash="216a16a1bbe007fba4ccf60b118b4ccc" type="image/png"></en-media>
+		//					</en-note>
+		//				]]>
+		//			</content>
+		//			<created>20160921T203424Z</created>
+		//			<updated>20160921T203438Z</updated>
+		//			<note-attributes>
+		//				<reminder-order>20160902T140445Z</reminder-order>
+		//				<reminder-done-time>20160924T101120Z</reminder-done-time>
+		//			</note-attributes>
+		//			<resource>
+		//				<data encoding="base64">........</data>
+		//				<mime>image/png</mime>
+		//				<width>150</width>
+		//				<height>150</height>
+		//			</resource>
+		//		</note>
+		//	</en-export>
+
+		// Note that there's also the case of resources with no ID where the ID is actually the MD5 of the content.
+		// This is handled in import-enex.js
+
+		const index = remainingResources.findIndex(r => !r.id);
+		if (index < 0) return null;
+		const [idLessResource] = remainingResources.splice(index, 1);
+		return { ...idLessResource, id: hash };
+	};
+
+	return { remainingResources, resolveEnMedia };
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream is a node Readable; sax-stream consumes it and reuses the underlying handle
+function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToMdArrayResult> {
+	const { remainingResources, resolveEnMedia } = createEnMediaResolver(resources);
 
 	return new Promise((resolve) => {
 		const state: ParserState = {
@@ -906,71 +964,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			} else if (n === 'en-media') {
 				const hash = nodeAttributes.hash;
 
-				let resource = null;
-				for (let i = 0; i < resources.length; i++) {
-					const r = resources[i];
-					if (r.id === hash) {
-						resource = r;
-						removeRemainingResource(r.id);
-						break;
-					}
-				}
-
-				if (!resource) {
-					// This is a bit of a hack. Notes sometime have resources attached to it, but those <resource> tags don't contain
-					// an "objID" tag, making it impossible to reference the resource. However, in this case the content of the note
-					// will contain a corresponding <en-media/> tag, which has the ID in the "hash" attribute. All this information
-					// has been collected above so we now set the resource ID to the hash attribute of the en-media tags. Here's an
-					// example of note that shows this problem:
-
-					//	<?xml version="1.0" encoding="UTF-8"?>
-					//	<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export2.dtd">
-					//	<en-export export-date="20161221T203133Z" application="Evernote/Windows" version="6.x">
-					//		<note>
-					//			<title>Command</title>
-					//			<content>
-					//				<![CDATA[
-					//					<?xml version="1.0" encoding="UTF-8"?>
-					//					<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
-					//					<en-note>
-					//						<en-media alt="your QR code" hash="216a16a1bbe007fba4ccf60b118b4ccc" type="image/png"></en-media>
-					//					</en-note>
-					//				]]>
-					//			</content>
-					//			<created>20160921T203424Z</created>
-					//			<updated>20160921T203438Z</updated>
-					//			<note-attributes>
-					//				<reminder-order>20160902T140445Z</reminder-order>
-					//				<reminder-done-time>20160924T101120Z</reminder-done-time>
-					//			</note-attributes>
-					//			<resource>
-					//				<data encoding="base64">........</data>
-					//				<mime>image/png</mime>
-					//				<width>150</width>
-					//				<height>150</height>
-					//			</resource>
-					//		</note>
-					//	</en-export>
-
-					// Note that there's also the case of resources with no ID where the ID is actually the MD5 of the content.
-					// This is handled in import-enex.js
-
-					let found = false;
-					for (let i = 0; i < remainingResources.length; i++) {
-						const r = remainingResources[i];
-						if (!r.id) {
-							resource = { ...r };
-							resource.id = hash;
-							remainingResources.splice(i, 1);
-							found = true;
-							break;
-						}
-					}
-
-					if (!found) {
-						// console.warn(`Hash with no associated resource: ${hash}`);
-					}
-				}
+				const resource = resolveEnMedia(hash);
 
 				// If the resource does not appear among the note's resources, it
 				// means it's an attachment. It will be appended along with the
@@ -1498,4 +1492,4 @@ async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks
 	return output.join('\n');
 }
 
-export { enexXmlToMd, processMdArrayNewLines, NEWLINE, cssValue };
+export { enexXmlToMd, processMdArrayNewLines, NEWLINE, cssValue, createEnMediaResolver };

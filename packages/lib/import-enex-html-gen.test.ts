@@ -133,6 +133,14 @@ describe('import-enex-html-gen', () => {
 		expect(note.body).not.toContain('Content not supported');
 	});
 
+	it.each([
+		['by hash', { id: 'abc', mime: 'image/png', title: 'a.png' }],
+		['without id', { mime: 'image/png', title: 'a.png' }],
+	])('should resolve en-media resources %s', async (_label, resource: ResourceEntity) => {
+		const html = await enexXmlToHtml('<en-note><en-media hash="abc" type="image/png"/></en-note>', [resource], []);
+		expect(html.match(/:\/abc/g)).toHaveLength(1);
+	});
+
 	// it('fails when not given a matching resource', (async () => {
 	// 	// To test the promise-unexpectedly-resolved case, add `audioResource` to the array.
 	// 	const resources = [];

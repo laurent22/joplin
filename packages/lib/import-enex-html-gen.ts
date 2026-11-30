@@ -1,5 +1,5 @@
 import * as resourceUtils from './resourceUtils';
-import { cssValue, ExtractedTask } from './import-enex-md-gen';
+import { createEnMediaResolver, cssValue, ExtractedTask } from './import-enex-md-gen';
 import htmlUtils from './htmlUtils';
 import { AllHtmlEntities } from 'html-entities';
 import { fixAttributes } from '@joplin/utils/html';
@@ -68,16 +68,7 @@ interface EnexXmlToHtmlResult {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream-to-stream output is untyped
 const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToHtmlResult> => {
-	const remainingResources = resources.slice();
-
-	const removeRemainingResource = (id: string) => {
-		for (let i = 0; i < remainingResources.length; i++) {
-			const r = remainingResources[i];
-			if (r.id === id) {
-				remainingResources.splice(i, 1);
-			}
-		}
-	};
+	const { remainingResources, resolveEnMedia } = createEnMediaResolver(resources);
 
 	return new Promise((resolve) => {
 		const options = {};
@@ -126,34 +117,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				const nodeAttributes = attributeToLowerCase(node);
 				const hash = nodeAttributes.hash;
 
-				let resource = null;
-				for (let i = 0; i < resources.length; i++) {
-					const r = resources[i];
-					if (r.id === hash) {
-						resource = r;
-						removeRemainingResource(r.id);
-						break;
-					}
-				}
-
-				if (!resource) {
-					// TODO: Extract this duplicate of code in ./import-enex-md-gen.js
-					let found = false;
-					for (let i = 0; i < remainingResources.length; i++) {
-						const r = remainingResources[i];
-						if (!r.id) {
-							resource = { ...r };
-							resource.id = hash;
-							remainingResources.splice(i, 1);
-							found = true;
-							break;
-						}
-					}
-
-					if (!found) {
-						// console.warn(`Hash with no associated resource: ${hash}`);
-					}
-				}
+				const resource = resolveEnMedia(hash);
 
 				// If the resource does not appear among the note's resources, it
 				// means it's an attachment. It will be appended along with the
