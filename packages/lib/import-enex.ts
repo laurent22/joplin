@@ -4,7 +4,7 @@ import Tag from './models/Tag';
 import Resource from './models/Resource';
 import Setting from './models/Setting';
 import shim from './shim';
-import { NoteEntity, ResourceEntity } from './services/database/types';
+import { NoteEntity, ResourceEntity, TagEntity } from './services/database/types';
 import { enexXmlToMd, ExtractedTask } from './import-enex-md-gen';
 import { MarkupToHtml } from '@joplin/renderer';
 import { fileExtension, friendlySafeFilename, safeFileExtension } from './path-utils';
@@ -222,13 +222,14 @@ async function saveNoteResources(note: ExtractedNote) {
 	return resourcesCreated;
 }
 
-async function saveNoteTags(note: ExtractedNote) {
+async function saveNoteTags(note: ExtractedNote, tagsByTitle: Map<string, TagEntity>) {
 	let notesTagged = 0;
 	for (let i = 0; i < note.tags.length; i++) {
 		const tagTitle = note.tags[i];
 
-		let tag = await Tag.loadByTitle(tagTitle);
+		let tag = tagsByTitle.get(tagTitle) ?? await Tag.loadByTitle(tagTitle);
 		if (!tag) tag = await Tag.save({ title: tagTitle });
+		tagsByTitle.set(tagTitle, tag);
 
 		await Tag.addNote(tag.id, note.id);
 
@@ -253,7 +254,7 @@ export interface ImportOptions {
 	batchSize?: number;
 }
 
-async function saveNoteToStorage(note: ExtractedNote) {
+async function saveNoteToStorage(note: ExtractedNote, tagsByTitle: Map<string, TagEntity>) {
 	note = Note.filter(note) as ExtractedNote;
 
 	const result = {
@@ -264,7 +265,7 @@ async function saveNoteToStorage(note: ExtractedNote) {
 	const resourcesCreated = await saveNoteResources(note);
 	result.resourcesCreated += resourcesCreated;
 
-	const notesTagged = await saveNoteTags(note);
+	const notesTagged = await saveNoteTags(note, tagsByTitle);
 	result.notesTagged += notesTagged;
 
 	await Note.save(note, {
@@ -456,6 +457,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 		const savedNotes: SavedNote[] = [];
 		const createdNoteIds: string[] = [];
 		const noteTitlesToIds = new Map<string, string[]>();
+		const tagsByTitle = new Map<string, TagEntity>();
 
 		const createErrorWithNoteTitle = (fnThis: { _parser?: SaxParser } | null, error: Error) => {
 			const line = [];
@@ -545,7 +547,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// that case
 					if (!note.updated_time) note.updated_time = note.created_time;
 
-					const result = await saveNoteToStorage(note);
+					const result = await saveNoteToStorage(note, tagsByTitle);
 
 					createdNoteIds.push(note.id);
 					if (!noteTitlesToIds.has(note.title)) noteTitlesToIds.set(note.title, []);

@@ -259,6 +259,17 @@ describe('import-enex-md-gen', () => {
 		expect(note4.body).toBe('[Note 5](https://joplinapp.org)');
 	});
 
+	it('should look up each tag only once per import', async () => {
+		const loadByTitle = jest.spyOn(Tag, 'loadByTitle');
+		await importEnexFile('shared_tags.enex');
+		expect(loadByTitle.mock.calls.map(c => c[0])).toEqual(['one', 'two', 'One']);
+		loadByTitle.mockRestore();
+
+		expect((await Tag.all()).map(t => t.title).sort()).toEqual(['one', 'two']);
+		const note3 = (await Note.all()).find(n => n.title === 'Note 3');
+		expect((await Tag.tagsByNoteId(note3.id)).map(t => t.title).sort()).toEqual(['one', 'two']);
+	});
+
 	it.each([
 		['by hash', { id: 'abc', mime: 'image/png', title: 'a.png' }],
 		['without id', { mime: 'image/png', title: 'a.png' }],
