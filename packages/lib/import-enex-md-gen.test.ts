@@ -203,6 +203,13 @@ describe('import-enex-md-gen', () => {
 		expect(Resource.fullPath(resource).endsWith('.mscz')).toBe(true);
 	});
 
+	it('should detect the type of resources that have a generic mime type and no filename', async () => {
+		await importEnexFile('resource_generic_mime_type.enex');
+		const resource: ResourceEntity = (await Resource.all())[0];
+		expect(resource.mime).toBe('image/png');
+		expect((await Note.all())[0].body).toBe(`![](:/${resource.id})`);
+	});
+
 	it('should handle resources without encoding', async () => {
 		// Handle case where the resource has a certain extension, eg. "mscz"
 		// and a mime type that doesn't really match (application/zip). In that

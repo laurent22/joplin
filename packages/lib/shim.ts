@@ -628,6 +628,10 @@ const shim = {
 		throw new Error('Not implemented');
 	},
 
+	fileTypeFromFile: async (_path: string): Promise<{ ext: string; mime: string }|undefined> => {
+		throw new Error('Not implemented');
+	},
+
 	// In general all imports should be static, but for cases where dynamic
 	// require is needed, we should use the shim so that the code can build in
 	// React Native. In React Native that code path will throw an error, but at

@@ -767,6 +767,8 @@ function shimInit(options: ShimInitOptions = null) {
 		return keytar;
 	};
 
+	shim.fileTypeFromFile = fileTypeFromFile;
+
 	shim.requireDynamic = (path) => {
 		if (path.indexOf('.') === 0) {
 			const sites = callsites();

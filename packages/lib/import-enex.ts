@@ -173,6 +173,13 @@ async function processNoteResource(resource: ExtractedResource) {
 		const stats = await shim.fsDriver().stat(resource.dataFilePath);
 		resource.size = stats.size;
 
+		// Still generic at this point if neither <mime> nor the filename tell the
+		// type, in which case images would show up as attachments.
+		if (resource.size && (!resource.mime || resource.mime === 'application/octet-stream')) {
+			const detectedType = await shim.fileTypeFromFile(resource.dataFilePath);
+			if (detectedType) resource.mime = detectedType.mime;
+		}
+
 		if (!resource.id) {
 			// If no resource ID is present, the resource ID is actually the MD5
 			// of the data. This ID will match the "hash" attribute of the
