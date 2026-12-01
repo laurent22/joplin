@@ -1082,7 +1082,9 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					state.lists.push({ tag: ListTag.TaskList, counter: 1, startedText: false });
 				} else if (richLink) {
 					section.lines.push(BLOCK_OPEN);
-					section.lines.push(richLink.title ? `[${escapeMdText(richLink.title, true)}](${richLink.href})` : richLink.href);
+					// Spaces and parentheses would end the link target early
+					const href = richLink.href.replace(/\s/g, c => encodeURIComponent(c)).replace(/\(/g, '%28').replace(/\)/g, '%29');
+					section.lines.push(richLink.title ? `[${escapeMdText(richLink.title, true)}](${href})` : href);
 					state.skipDepth = 1;
 				} else {
 					section.lines.push(BLOCK_OPEN);
