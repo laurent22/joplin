@@ -27,7 +27,7 @@ interface LoadedDocument {
 const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount }: Props) => {
 	const [loaded, setLoaded] = useState<LoadedDocument|null>(null);
 	const [installFailedFor, setInstallFailedFor] = useState<string|null>(null);
-	const [installedDocument, setInstalledDocument] = useState<ConflictDocument|null>(null);
+	const [installed, setInstalled] = useState<{ noteId: string; text: string }|null>(null);
 
 	const conflictDocument = loaded && loaded.noteId === noteId ? loaded.document : null;
 
@@ -81,6 +81,8 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 	}, [noteId, inView, contentMarkupLanguage, reloadCount]);
 
 	useEffect(() => {
+		setInstalled(null);
+
 		if (!conflictDocument) {
 			editorRef.current?.editor.dispatch({
 				effects: setConflictRegions.of({ regions: [], forText: null }),
@@ -114,7 +116,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 					forText: conflictDocument.text,
 				}),
 			});
-			setInstalledDocument(conflictDocument);
+			setInstalled({ noteId, text: conflictDocument.text });
 			return true;
 		};
 
@@ -140,7 +142,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 
 	return {
 		conflictContent: conflictDocument ? conflictDocument.text : null,
-		conflictRemoteUpdatedTime: conflictDocument && installedDocument === conflictDocument ? loaded.remoteUpdatedTime : 0,
+		conflictRemoteUpdatedTime: conflictDocument && installed?.noteId === noteId && installed.text === conflictDocument.text ? loaded.remoteUpdatedTime : 0,
 		conflictInstallFailed: installFailedFor === noteId,
 	};
 };
