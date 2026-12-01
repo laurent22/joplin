@@ -694,6 +694,7 @@ export default class EncryptionService {
 			const plainText = await this.decrypt(header.encryptionMethod, masterKeyPlainText, block);
 			await destination.append(plainText);
 		}
+		await destination.append('');
 	}
 
 	private async masterKeyPlainText_(masterKeyId: string, options: EncryptOptions) {

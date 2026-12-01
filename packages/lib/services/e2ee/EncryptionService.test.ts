@@ -6,6 +6,7 @@ import BaseItem from '../../models/BaseItem';
 import MasterKey from '../../models/MasterKey';
 import EncryptionService, { EncryptionMethod, isValidNoteLockHeader } from './EncryptionService';
 import { setEncryptionEnabled } from '../synchronizer/syncInfoUtils';
+import shim from '../../shim';
 
 let service: EncryptionService = null;
 
@@ -349,6 +350,30 @@ describe('EncryptionService', () => {
 		await service.decryptFile(encryptedPath, decryptedPath);
 
 		expect(fileContentEqual(sourcePath, encryptedPath)).toBe(false);
+		expect(fileContentEqual(sourcePath, decryptedPath)).toBe(true);
+	}));
+
+	it.each([
+		EncryptionMethod.SJCL1a,
+		EncryptionMethod.SJCL1b,
+		EncryptionMethod.FileV1,
+		EncryptionMethod.StringV1,
+	])('should encrypt and decrypt 0-byte files', (async (fileEncryptionMethod) => {
+		let masterKey = await service.generateMasterKey('123456');
+		masterKey = await MasterKey.save(masterKey);
+		await service.loadMasterKey(masterKey, '123456', true);
+
+		const sourcePath = `${supportDir}/photo.jpg`;
+		const encryptedPath = `${Setting.value('tempDir')}/photo.crypted`;
+		const decryptedPath = `${Setting.value('tempDir')}/photo.jpg`;
+
+		await shim.fsDriver().writeFile(sourcePath, '', 'utf8');
+
+		service.defaultFileEncryptionMethod_ = fileEncryptionMethod;
+		await service.encryptFile(sourcePath, encryptedPath);
+		await service.decryptFile(encryptedPath, decryptedPath);
+
+		expect(await shim.fsDriver().exists(decryptedPath)).toBe(true);
 		expect(fileContentEqual(sourcePath, decryptedPath)).toBe(true);
 	}));
 
