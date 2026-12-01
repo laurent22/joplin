@@ -57,6 +57,9 @@
       "signtoolOptions": {
         "sign": "./sign.js",
         "rfc3161TimeStampServer": "http://timestamp.digicert.com",
+        "signingHashAlgorithms": [
+          "sha256"
+        ],
         "publisherName": [
           "Joplin"
         ]
