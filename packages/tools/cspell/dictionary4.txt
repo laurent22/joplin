@@ -388,3 +388,7 @@ unsynced
 ponyfill
 привет
 xcarchive
+nsis
+pluginsdir
+osslsigncode
+sigin

@@ -1,6 +1,7 @@
 import { execCommand } from '@joplin/utils';
 import { versionPatch } from '@joplin/utils/version';
 import { gitCurrentBranch, githubRelease, gitPullTry, rootDir } from './tool-utils';
+import updateSignedBinaries from './updateSignedBinaries';
 
 const appDir = `${rootDir}/packages/app-desktop`;
 
@@ -15,6 +16,12 @@ async function main() {
 	const tagName = version;
 
 	console.info(`New version number: ${version}`);
+
+	try {
+		await updateSignedBinaries(version);
+	} catch (error) {
+		console.warn('Could not update the signed binaries - CI will sign the missing ones:', error);
+	}
 
 	await execCommand('git add -A');
 	await execCommand(`git commit -m "Desktop release ${version}"`);
