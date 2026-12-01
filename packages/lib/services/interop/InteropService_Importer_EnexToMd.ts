@@ -8,41 +8,45 @@ import shim from '../../shim';
 import { filename } from '../../path-utils';
 import Note from '../../models/Note';
 import Setting from '../../models/Setting';
+import { EnexImportReport, saveImportReport } from '../../import-enex-report';
+import { _ } from '../../locale';
 
-const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, parentFolderId = '') => {
+const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, report: EnexImportReport, parentFolderId = '') => {
 	if (!destFolder) {
 		const folderTitle = await Folder.findUniqueItemTitle(filename(sourcePath), parentFolderId || null);
 		destFolder = await Folder.save({ title: folderTitle, parent_id: parentFolderId });
 	}
 
-	return await importEnex(destFolder.id, sourcePath, options);
+	return await importEnex(destFolder.id, sourcePath, { ...options, report });
 };
 
-const restoreCrossFolderLinks = async (noteIds: string[], importedFolderIds: string[]) => {
+const restoreCrossFolderLinks = async (noteIds: string[], noteTitlesToIds: Map<string, string[]>) => {
 	const readNotes = async function*() {
 		for (const id of noteIds) {
 			const note = await Note.load(id, { fields: ['id', 'body', 'markup_language'] });
 			yield { id: note.id, body: note.body, markup_language: note.markup_language };
 		}
 	};
-	const titleToIds = async (title: string) => {
-		const notes = await Note.allByTitleAndParent({ title, whereParentIn: importedFolderIds, fields: ['id'] });
-		return notes.map(n => n.id);
-	};
+	const titleToIds = (title: string) => noteTitlesToIds.get(title) ?? [];
 
-	await restoreEnexNoteLinks(
+	const { noteIdsWithUnresolvedLinks } = await restoreEnexNoteLinks(
 		readNotes(),
 		titleToIds,
 	);
+	return noteIdsWithUnresolvedLinks;
 };
 
 export const enexImporterExec = async (result: ImportExportResult, destinationFolder: FolderEntity, sourcePath: string, fileExtensions: string[], options: ImportOptions) => {
 	sourcePath = rtrimSlashes(sourcePath);
 
+	const report = new EnexImportReport();
+	let unresolvedNoteIds: string[] = [];
+	const reportFolderIds = [options.reportFolderId];
 
 	if (await shim.fsDriver().isDirectory(sourcePath)) {
 		const notesWithUnresolvedLinks = [];
 		const importedFolderIds = new Set<string>();
+		const noteTitlesToIds = new Map<string, string[]>();
 
 		// Subdirectories, such as notebook stacks, become parent notebooks. They are created only
 		// once they turn out to contain a file to import.
@@ -67,19 +71,38 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 
 			try {
 				const parentFolderId = await folderIdForDir(pathParts.slice(0, -1).join('/'));
-				const importResult = await doImportEnex(null, fullPath, options, parentFolderId);
+				const importResult = await doImportEnex(null, fullPath, options, report, parentFolderId);
 				notesWithUnresolvedLinks.push(...importResult.noteIdsWithUnresolvedLinks);
 				importedFolderIds.add(importResult.parentFolderId);
+				for (const [title, ids] of importResult.noteTitlesToIds) {
+					noteTitlesToIds.set(title, [...(noteTitlesToIds.get(title) ?? []), ...ids]);
+				}
 			} catch (error) {
+				report.addFailure(fullPath, error);
 				result.warnings.push(`When importing "${fullPath}": ${error.message}`);
 			}
 		}
 
-		await restoreCrossFolderLinks(notesWithUnresolvedLinks, [...importedFolderIds]);
+		unresolvedNoteIds = await restoreCrossFolderLinks(notesWithUnresolvedLinks, noteTitlesToIds);
+		reportFolderIds.push(...importedFolderIds);
 	} else {
-		await doImportEnex(destinationFolder, sourcePath, options);
+		const importResult = await doImportEnex(destinationFolder, sourcePath, options, report);
+		unresolvedNoteIds = importResult.noteIdsWithUnresolvedLinks;
+		reportFolderIds.push(importResult.parentFolderId);
 	}
 
+	// byIds() returns the notes in no particular order, so this restores the import order
+	const unresolvedNotes = await Note.byIds(unresolvedNoteIds, { fields: ['id', 'title'] });
+	report.setUnresolvedLinks(unresolvedNotes.sort((a, b) => unresolvedNoteIds.indexOf(a.id) - unresolvedNoteIds.indexOf(b.id)));
+
+	const reportNote = await saveImportReport(report, sourcePath, reportFolderIds);
+	if (reportNote) {
+		result.reportNoteId = reportNote.id;
+		const reportFolder = await Folder.load(reportNote.parent_id);
+		result.warnings.push(reportFolder
+			? _('The import report was saved as the note "%s" in the notebook "%s".', reportNote.title, reportFolder.title)
+			: _('The import report was saved as the note "%s".', reportNote.title));
+	}
 
 	return result;
 };

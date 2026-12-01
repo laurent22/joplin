@@ -6,6 +6,7 @@ import Setting from './models/Setting';
 import shim from './shim';
 import { NoteEntity, ResourceEntity, ResourceOcrStatus, TagEntity } from './services/database/types';
 import { enexXmlToMd, ExtractedTask, TaskDate } from './import-enex-md-gen';
+import { EnexImportReport, newConversionStats } from './import-enex-report';
 import { MarkupToHtml } from '@joplin/renderer';
 import { fileExtension, friendlySafeFilename, safeFileExtension } from './path-utils';
 import { extractUrls as extractUrlsFromHtml, htmlentitiesDecode } from '@joplin/utils/html';
@@ -347,6 +348,8 @@ export interface ImportOptions {
 	outputFormat?: string;
 	webClipsAsHtml?: boolean;
 	batchSize?: number;
+	reportFolderId?: string;
+	report?: EnexImportReport;
 }
 
 async function saveNoteToStorage(note: ExtractedNote, tagsByTitle: Map<string, TagEntity>) {
@@ -536,6 +539,10 @@ interface ParseNotesResult {
 }
 
 const parseNotes = async (parentFolderId: string, filePath: string, importOptions: ImportOptions = null): Promise<ParseNotesResult> => {
+	const reportError = (what: string, error: Error) => {
+		if (!isRecoverableError(error)) importOptions.report?.addFailure(what, error);
+	};
+
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- sax event handlers receive heterogeneous payloads (Node, Tag, string, Error); wrapped here so any throw is funnelled to onError
 	function handleSaxStreamEvent(fn: (...args: any[])=> void) {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See above
@@ -546,6 +553,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 			try {
 				fn.call(this, ...args);
 			} catch (error) {
+				reportError(filePath, error);
 				if (importOptions.onError) {
 					importOptions.onError(error);
 				} else {
@@ -610,6 +618,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 		};
 
 		stream.on('error', function(error: Error) {
+			reportError(filePath, error);
 			importOptions.onError(createErrorWithNoteTitle(this as { _parser?: SaxParser }, error));
 		});
 
@@ -639,6 +648,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 						try {
 							resource = await processNoteResource(resource);
 						} catch (error) {
+							reportError(note.title, error);
 							importOptions.onError(createErrorWithNoteTitle(null, error));
 							// Otherwise the still encoded data would be saved as the attachment
 							await handleNoDataResource(resource, !resource.id);
@@ -660,9 +670,10 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// Converting these to Markdown would lose the layout of the page
 					const isPageClip = ['article', 'fullPage'].includes(webClipProperty(bodyXml, 'content'));
 					const outputHtml = importOptions.outputFormat === 'html' || (importOptions.webClipsAsHtml && isPageClip);
+					const stats = newConversionStats();
 					const body: string = outputHtml ?
-						await enexXmlToHtml(bodyXml, enexResources, note.tasks) :
-						await enexXmlToMd(bodyXml, enexResources, note.tasks);
+						await enexXmlToHtml(bodyXml, enexResources, note.tasks, stats) :
+						await enexXmlToMd(bodyXml, enexResources, note.tasks, stats);
 					delete note.bodyXml;
 
 					// --------------------------------------------------------
@@ -690,6 +701,8 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 
 					const result = await saveNoteToStorage(note, tagsByTitle);
 
+					importOptions.report?.addConversionStats({ id: note.id, title: note.title }, stats);
+
 					createdNoteIds.push(note.id);
 					if (!noteTitlesToIds.has(note.title)) noteTitlesToIds.set(note.title, []);
 					noteTitlesToIds.get(note.title).push(note.id);
@@ -705,6 +718,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					importOptions.onProgress(progressState);
 				} catch (error) {
 					const newError = wrapError(`Error on note "${note.title}"`, error);
+					importOptions.report?.addFailure(note.title, newError);
 					importOptions.onError(createErrorWithNoteTitle(null, newError));
 				} finally {
 					// Saved resources have been moved out of tempDir, so this only deletes the files of duplicate resources and failed notes
@@ -726,6 +740,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 			// So that the caller can log it without reporting a failed import.
 			error.recoverable = canRecover;
 
+			reportError(filePath, error);
 			importOptions.onError(createErrorWithNoteTitle(this as { _parser?: SaxParser }, error));
 
 			if (canRecover) {
@@ -848,6 +863,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 				if (notes.length >= importOptions.batchSize) {
 					// eslint-disable-next-line promise/prefer-await-to-then -- Old code before rule was applied
 					processNotes().catch(error => {
+						reportError(filePath, error);
 						importOptions.onError(createErrorWithNoteTitle(this as { _parser?: SaxParser }, error));
 					});
 				}
@@ -957,5 +973,5 @@ export default async function importEnex(parentFolderId: string, filePath: strin
 		noteIterator,
 		titleToIds,
 	);
-	return { noteIdsWithUnresolvedLinks, parentFolderId };
+	return { noteIdsWithUnresolvedLinks, parentFolderId, noteTitlesToIds: result.noteTitlesToIds };
 }

@@ -1,11 +1,12 @@
 import Note from '../../models/Note';
-import { setupDatabaseAndSynchronizer, supportDir, switchClient } from '../../testing/test-utils';
+import { createTempDir, setupDatabaseAndSynchronizer, supportDir, switchClient } from '../../testing/test-utils';
 import { ImportModuleOutputFormat, ImportOptions } from './types';
 import InteropService from './InteropService';
 import Folder from '../../models/Folder';
 import { isRecoverableError } from '../../import-enex';
 import Setting from '../../models/Setting';
 import { MarkupToHtml } from '@joplin/renderer';
+import shim from '../../shim';
 
 const importFolder = async (path: string, onError: ImportOptions['onError'] = null) => {
 	const importOptions: ImportOptions = {
@@ -21,6 +22,25 @@ const importFolder = async (path: string, onError: ImportOptions['onError'] = nu
 const importTestFile = async (name: string, onError: ImportOptions['onError'] = null) => {
 	const enexSampleBaseDir = `${supportDir}/../enex_to_md`;
 	await importFolder(`${enexSampleBaseDir}/${name}`, onError);
+};
+
+interface EnexNote {
+	title: string;
+	body: string;
+	created: string;
+	updated?: string;
+	source?: string;
+}
+
+const makeEnex = (notes: EnexNote[]) => {
+	const noteXml = notes.map(n => `<note>
+		<title>${n.title}</title>
+		<content><![CDATA[<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd"><en-note>${n.body}</en-note>]]></content>
+		<created>${n.created}</created>
+		${n.updated ? `<updated>${n.updated}</updated>` : ''}
+		${n.source ? `<note-attributes><source-url>${n.source}</source-url></note-attributes>` : ''}
+	</note>`);
+	return `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd"><en-export export-date="20200101T000000Z" application="Evernote" version="10">${noteXml.join('')}</en-export>`;
 };
 
 describe('InteropService_Importer_EnexToMd', () => {
@@ -101,5 +121,51 @@ describe('InteropService_Importer_EnexToMd', () => {
 		// Reported, but flagged so it's not presented as a failed import.
 		expect(errors.length).toBe(2);
 		expect(errors.every(isRecoverableError)).toBe(true);
+	});
+
+	it('should create no report for a clean import', async () => {
+		const result = await InteropService.instance().import({ path: `${supportDir}/../enex_to_md/web_clips.enex`, format: 'enex' });
+
+		expect((await Note.all()).some(n => n.title.startsWith('Import report'))).toBe(false);
+		expect(result.reportNoteId).toBeUndefined();
+		expect(result.warnings).toEqual([]);
+	});
+
+	it('should create a report for a note with a missing attachment', async () => {
+		const dir = await createTempDir();
+		const path = `${dir}/missing.enex`;
+		await shim.fsDriver().writeFile(path, makeEnex([{
+			title: 'Needs attachment',
+			body: '<en-media hash="0123456789abcdef0123456789abcdef" type="image/png"/>',
+			created: '20200101T000000Z',
+		}]), 'utf8');
+		const folder = await Folder.save({ title: 'Report folder' });
+
+		const result = await InteropService.instance().import({ path, format: 'enex', reportFolderId: folder.id });
+
+		const imported = (await Note.all()).find(n => n.title === 'Needs attachment');
+		const report = await Note.load(result.reportNoteId);
+		expect(report.parent_id).toBe(folder.id);
+		expect(report.title).toBe('Import report: missing.enex');
+		expect(report.body).toContain(`[Needs attachment](:/${imported.id})`);
+		expect(result.warnings).toEqual(['The import report was saved as the note "Import report: missing.enex" in the notebook "Report folder".']);
+	});
+
+	it('should list unresolved note links in import order', async () => {
+		const dir = await createTempDir();
+		const path = `${dir}/unresolved.enex`;
+		const titles = ['E', 'A', 'D', 'B', 'C'].map(t => `Links ${t}`);
+		await shim.fsDriver().writeFile(path, makeEnex(titles.map(title => ({
+			title,
+			body: '<div><a href="evernote:///view/1/s1/aaaa/aaaa/">Missing note</a></div>',
+			created: '20200101T000000Z',
+		}))), 'utf8');
+
+		const result = await InteropService.instance().import({ path, format: 'enex' });
+
+		const reportBody = (await Note.load(result.reportNoteId)).body;
+		const positions = titles.map(t => reportBody.indexOf(`[${t}]`));
+		expect(positions.every(p => p >= 0)).toBe(true);
+		expect(positions).toEqual([...positions].sort((a, b) => a - b));
 	});
 });

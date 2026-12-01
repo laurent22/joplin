@@ -12,6 +12,7 @@ import Tag from './models/Tag';
 import Resource from './models/Resource';
 import Setting from './models/Setting';
 import { MarkupToHtml } from '@joplin/renderer';
+import { EnexImportReport, newConversionStats } from './import-enex-report';
 
 const enexSampleBaseDir = `${supportDir}/../enex_to_md`;
 
@@ -263,6 +264,14 @@ describe('import-enex-md-gen', () => {
 		expect((await Note.all())[0].body).toBe(`Text\n\n[hello.txt](:/${resource.id})`);
 	});
 
+	it('should list resources that cannot be decoded in the import report', async () => {
+		const report = new EnexImportReport();
+		await importEnexFile('resource_unsupported_encoding.enex', { report });
+
+		expect(report.isEmpty()).toBe(false);
+		expect(report.toMarkdown()).toContain('Cannot decode resource with encoding: hex');
+	});
+
 	it('should keep the text recognised in images', async () => {
 		await importEnexFile('resource_recognition.enex');
 		const resources = await Resource.all();
@@ -377,5 +386,15 @@ describe('import-enex-md-gen', () => {
 		expect(empty).toContain('Test content');
 		expect(withContent).toContain('<div style="display: none;">');
 		expect(withContent).toContain('Important data');
+	});
+
+	it.each([
+		['missing attachments', '<en-note><en-media hash="0123456789abcdef0123456789abcdef" type="image/png"/></en-note>', { missingResources: 1 }],
+		['encrypted blocks', '<en-note><en-crypt hint="h" cipher="AES" length="128">RU5DMA==</en-crypt><en-crypt>QQ==</en-crypt></en-note>', { encryptedBlocks: 2 }],
+		['unsupported tags', '<en-note><blink>a</blink><blink>b</blink><marquee>c</marquee></en-note>', { unsupportedTags: new Map([['blink', 2], ['marquee', 1]]) }],
+	])('should count %s', async (_label, xml, expected) => {
+		const stats = newConversionStats();
+		await enexXmlToMd(xml, [], [], stats);
+		expect(stats).toMatchObject(expected);
 	});
 });

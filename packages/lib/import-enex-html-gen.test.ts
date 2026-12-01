@@ -5,6 +5,7 @@ import { ExtractedTask } from './import-enex-md-gen';
 import { NoteEntity, ResourceEntity } from './services/database/types';
 import importEnex from './import-enex';
 import Note from './models/Note';
+import { newConversionStats } from './import-enex-report';
 
 interface CompareOutputOptions {
 	testName: string;
@@ -162,5 +163,14 @@ describe('import-enex-html-gen', () => {
 	// 			.toBe('Hash with no associated resource: 89ce7da62c6b2832929a6964237e98e9');
 	// 	});
 	// }));
+
+	it.each([
+		['missing attachments', '<en-note><en-media hash="0123456789abcdef0123456789abcdef" type="image/png"/></en-note>', { missingResources: 1 }],
+		['encrypted blocks', '<en-note><en-crypt hint="h" cipher="AES" length="128">RU5DMA==</en-crypt><en-crypt>QQ==</en-crypt></en-note>', { encryptedBlocks: 2 }],
+	])('should count %s', async (_label, xml, expected) => {
+		const stats = newConversionStats();
+		await enexXmlToHtml(xml, [], [], stats);
+		expect(stats).toMatchObject(expected);
+	});
 
 });

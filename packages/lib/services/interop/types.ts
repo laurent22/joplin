@@ -60,6 +60,9 @@ export interface ImportOptions {
 	// Only supported by the ENEX importer. Imports full-page and article web clips as HTML notes when importing as Markdown.
 	webClipsAsHtml?: boolean;
 
+	// Only supported by the ENEX importer. Notebook for the import report note when there is no Joplin Cloud inbox.
+	reportFolderId?: string;
+
 	// Called when a backup carries a note lock key. Return it decrypted to re-encrypt the imported
 	// locked notes for this profile, or null to import them unchanged.
 	onNoteLockKey?: (key: MasterKeyEntity)=> Promise<DecryptedNoteLockKey|null>;
@@ -96,6 +99,7 @@ export interface ExportOptions {
 
 export interface ImportExportResult {
 	warnings: string[];
+	reportNoteId?: string;
 }
 
 // These are the fields that will be included in an exported Md+Front Matter note

@@ -181,12 +181,15 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 					console.warn(error);
 				},
 				destinationFolderId: options.destinationFolderId,
+				reportFolderId: context.state.selectedFolderId,
 				onNoteLockKey: makeImportNoteLockKeyHandler(modalMessage, context.dispatch),
 			};
 
 			const service = InteropService.instance();
+			let reportNoteId: string|undefined;
 			try {
 				const result = await service.import(importOptions);
+				reportNoteId = result.reportNoteId;
 				// eslint-disable-next-line no-console
 				console.info('Import result: ', result);
 			} catch (error) {
@@ -198,12 +201,17 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 
 			void CommandService.instance().execute('hideModalMessage');
 
+			if (reportNoteId) void CommandService.instance().execute('openNote', reportNoteId);
+
 			if (errors.length) {
-				const response = bridge().showErrorMessageBox('There were some errors importing the notes - check the console for more details.\n\nPlease consider sending a bug report to the forum!', {
+				const errorMessage = reportNoteId ?
+					_('There were some errors importing the notes. They are listed in the import report note.\n\nPlease consider sending a bug report to the forum!') :
+					'There were some errors importing the notes - check the console for more details.\n\nPlease consider sending a bug report to the forum!';
+				const response = bridge().showErrorMessageBox(errorMessage, {
 					buttons: [_('Close'), _('Send bug report')],
 				});
 
-				context.dispatch({ type: 'NOTE_DEVTOOLS_SET', value: true });
+				if (!reportNoteId) context.dispatch({ type: 'NOTE_DEVTOOLS_SET', value: true });
 
 				if (response === 1) {
 					const url = makeDiscourseDebugUrl(

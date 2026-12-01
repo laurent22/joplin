@@ -43,6 +43,7 @@ class Command extends BaseCommand {
 		importOptions.path = args.path;
 		importOptions.format = args.options.format ? args.options.format : 'auto';
 		importOptions.destinationFolderId = destinationFolder ? destinationFolder.id : null;
+		importOptions.reportFolderId = destinationFolder?.id;
 
 		let lastProgress = '';
 

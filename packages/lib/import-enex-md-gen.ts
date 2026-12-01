@@ -1,5 +1,6 @@
 import markdownUtils from './markdownUtils';
 import { ResourceEntity } from './services/database/types';
+import { EnexConversionStats } from './import-enex-report';
 import { htmlentities } from '@joplin/utils/html';
 const stringPadding = require('string-padding');
 const stringToStream = require('string-to-stream');
@@ -732,7 +733,7 @@ const createEnMediaResolver = (resources: ResourceEntity[]) => {
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream is a node Readable; sax-stream consumes it and reuses the underlying handle
-function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToMdArrayResult> {
+function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats): Promise<EnexXmlToMdArrayResult> {
 	const { remainingResources, resolveEnMedia } = createEnMediaResolver(resources);
 
 	return new Promise((resolve) => {
@@ -1032,6 +1033,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					section.lines.push(NEWLINE);
 				}
 			} else if (n === 'en-crypt') {
+				if (stats) stats.encryptedBlocks++;
 				state.enCrypt = { attributes: nodeAttributes, data: '' };
 			} else if (n === 'en-media') {
 				const hash = nodeAttributes.hash;
@@ -1047,6 +1049,8 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						width: nodeAttributes.width ? Number(nodeAttributes.width) : 0,
 						height: nodeAttributes.height ? Number(nodeAttributes.height) : 0,
 					});
+				} else if (stats) {
+					stats.missingResources++;
 				}
 			} else if (n === 'span') {
 				if (isSpanWithStyle(nodeAttributes)) {
@@ -1064,7 +1068,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			} else if (['font', 'cite', 'abbr', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0) {
 				// Inline tags that can be ignored in Markdown
 			} else {
-				console.warn(`Unsupported start tag: ${n}`);
+				if (stats) stats.unsupportedTags.set(n, (stats.unsupportedTags.get(n) ?? 0) + 1);
 			}
 		});
 
@@ -1269,8 +1273,6 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						section.lines.push('*');
 					}
 				}
-			} else {
-				console.warn(`Unsupported end tag: ${n}`);
 			}
 		});
 
@@ -1543,9 +1545,9 @@ function renderLines(lines: any[]) {
 	return mdLines;
 }
 
-async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[]) {
+async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats = null) {
 	const stream = stringToStream(xmlString);
-	const result = await enexXmlToMdArray(stream, resources, tasks);
+	const result = await enexXmlToMdArray(stream, resources, tasks, stats);
 
 	let mdLines = renderLines(result.content.lines);
 

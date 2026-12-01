@@ -4,6 +4,7 @@ import htmlUtils from './htmlUtils';
 import { AllHtmlEntities } from 'html-entities';
 import { fixAttributes } from '@joplin/utils/html';
 import { ResourceEntity } from './services/database/types';
+import { EnexConversionStats } from './import-enex-report';
 const stringToStream = require('string-to-stream');
 
 const htmlentities = new AllHtmlEntities().encode;
@@ -67,7 +68,7 @@ interface EnexXmlToHtmlResult {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream-to-stream output is untyped
-const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToHtmlResult> => {
+const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats): Promise<EnexXmlToHtmlResult> => {
 	const { remainingResources, resolveEnMedia } = createEnMediaResolver(resources);
 
 	return new Promise((resolve) => {
@@ -119,6 +120,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				if (items.length) section.lines.push(`<ul>${items.join('')}</ul>`);
 				skipDepth = 1;
 			} else if (tagName === 'en-crypt') {
+				if (stats) stats.encryptedBlocks++;
 				enCrypt = { attributes: nodeAttributes, data: '' };
 			} else if (tagName === 'en-media') {
 				const nodeAttributes = attributeToLowerCase(node);
@@ -131,6 +133,8 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				// other remaining resources at the bottom of the markdown text.
 				if (resource && !!resource.id) {
 					section.lines = addResourceTag(section.lines, resource, nodeAttributes);
+				} else if (stats) {
+					stats.missingResources++;
 				}
 			} else if (tagName === 'en-todo') {
 				const checkedHtml = nodeAttributes.checked && nodeAttributes.checked.toLowerCase() === 'true' ? ' checked="checked" ' : ' ';
@@ -182,9 +186,9 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 };
 
 // eslint-disable-next-line import/prefer-default-export -- file is named after its functional area, default-export of `enexXmlToHtml` would diverge from the file name
-export const enexXmlToHtml = async (xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<string> => {
+export const enexXmlToHtml = async (xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats = null): Promise<string> => {
 	const stream = stringToStream(xmlString);
-	const result = await enexXmlToHtml_(stream, resources, tasks);
+	const result = await enexXmlToHtml_(stream, resources, tasks, stats);
 
 	const preCleaning = result.content.lines.join('');
 	const final = await beautifyHtml(preCleaning);
