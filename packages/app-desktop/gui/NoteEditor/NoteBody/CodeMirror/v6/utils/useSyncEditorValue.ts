@@ -10,10 +10,11 @@ interface Props {
 	editorRef: RefObject<CodeMirrorControl>;
 	noteId: string;
 	initialCursorLocationRef: RefObject<number>;
+	reloadCount: number;
 }
 
 // Updates the editor's value as necessary
-const useSyncEditorValue = ({ content, visiblePanes, onMessage, editorRef, noteId, initialCursorLocationRef }: Props) => {
+const useSyncEditorValue = ({ content, visiblePanes, onMessage, editorRef, noteId, initialCursorLocationRef, reloadCount }: Props) => {
 	const visiblePanesRef = useRef(visiblePanes);
 	visiblePanesRef.current = visiblePanes;
 	const onMessageRef = useRef(onMessage);
@@ -46,7 +47,7 @@ const useSyncEditorValue = ({ content, visiblePanes, onMessage, editorRef, noteI
 				onMessageRef.current({ channel: 'noteRenderComplete' });
 			}
 		}
-	}, [content, noteId, editorRef, initialCursorLocationRef]);
+	}, [content, noteId, editorRef, initialCursorLocationRef, reloadCount]);
 };
 
 export default useSyncEditorValue;

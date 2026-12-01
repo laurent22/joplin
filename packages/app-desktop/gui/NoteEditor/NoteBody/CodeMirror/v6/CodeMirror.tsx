@@ -394,6 +394,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		editorRef,
 		noteId: props.noteId,
 		initialCursorLocationRef,
+		reloadCount: props.conflictReloadCount ?? 0,
 	});
 
 	const settings = useEditorSettings({

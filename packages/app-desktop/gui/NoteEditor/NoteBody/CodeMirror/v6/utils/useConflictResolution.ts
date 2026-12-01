@@ -129,9 +129,10 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 		let attemptsLeft = 100;
 		const interval = setInterval(() => {
 			attemptsLeft--;
-			if (install() || attemptsLeft <= 0) {
+			const installedNow = install();
+			if (installedNow || attemptsLeft <= 0) {
 				clearInterval(interval);
-				if (attemptsLeft <= 0) {
+				if (!installedNow) {
 					logger.warn('Gave up installing the conflict regions for note', noteId);
 					setInstallFailedFor(noteId);
 				}
