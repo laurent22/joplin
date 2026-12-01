@@ -42,8 +42,8 @@
   },
   "devDependencies": {
     "@types/fs-extra": "11.0.4",
-    "@types/jest": "29.5.14",
-    "jest": "29.7.0",
-    "typescript": "5.9.3"
+    "@types/jest": "30.0.0",
+    "jest": "30.4.2",
+    "typescript": "6.0.3"
   }
 }
