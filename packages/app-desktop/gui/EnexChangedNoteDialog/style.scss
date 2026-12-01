@@ -1,0 +1,59 @@
+.enex-changed-note-dialog {
+	.dialog-root {
+		min-width: 500px;
+		max-width: 800px;
+	}
+
+	.dialog-content {
+		background-color: var(--joplin-background-color3);
+		padding: 1em;
+	}
+
+	.note-title {
+		font-weight: bold;
+		margin-top: 0;
+	}
+
+	.diff {
+		max-height: 50vh;
+		overflow: auto;
+		margin: 0 0 1em;
+		padding: 0.5em;
+		background-color: var(--joplin-background-color);
+		white-space: pre-wrap;
+		word-break: break-word;
+
+		> div {
+			min-height: 1lh;
+		}
+
+		> .same {
+			color: var(--joplin-color-faded);
+		}
+
+		> .removed {
+			color: var(--joplin-color-error);
+
+			&::before {
+				content: '- ';
+			}
+		}
+
+		> .added {
+			color: var(--joplin-color-correct);
+
+			&::before {
+				content: '+ ';
+			}
+		}
+	}
+
+	.option {
+		display: flex;
+		align-items: center;
+
+		> input {
+			margin-right: 8px;
+		}
+	}
+}

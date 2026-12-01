@@ -268,6 +268,8 @@ packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.js
 packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.js
 packages/app-desktop/gui/EncryptionConfigScreen/enableFlow.test.js
 packages/app-desktop/gui/EncryptionConfigScreen/enableFlow.js
+packages/app-desktop/gui/EnexChangedNoteDialog/Dialog.test.js
+packages/app-desktop/gui/EnexChangedNoteDialog/Dialog.js
 packages/app-desktop/gui/EnexImportDialog/Dialog.test.js
 packages/app-desktop/gui/EnexImportDialog/Dialog.js
 packages/app-desktop/gui/ErrorBoundary.js
@@ -1786,6 +1788,8 @@ packages/lib/services/conflict/diffNotes.test.js
 packages/lib/services/conflict/diffNotes.js
 packages/lib/services/conflict/isAutoMergeEnabled.js
 packages/lib/services/conflict/isConflictResolutionEnabled.js
+packages/lib/services/conflict/lineDiff.test.js
+packages/lib/services/conflict/lineDiff.js
 packages/lib/services/conflict/loadConflictData.test.js
 packages/lib/services/conflict/loadConflictData.js
 packages/lib/services/conflict/wordDiff.test.js

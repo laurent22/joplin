@@ -78,7 +78,7 @@ export default function(props: Props) {
 						/>
 						{_('Update notes from an earlier import')}
 					</label>
-					<p className="hint">{_('Notes imported before from the same files are updated instead of imported again. For notes you changed since then, both versions are kept.')}</p>
+					<p className="hint">{_('Notes imported before from the same files are updated instead of imported again. Notes you changed since then are shown to you first.')}</p>
 				</div>
 				<DialogButtonRow
 					themeId={props.themeId}

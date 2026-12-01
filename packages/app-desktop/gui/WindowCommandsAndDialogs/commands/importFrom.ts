@@ -18,6 +18,9 @@ import { promptForImportedNoteLockKey } from '@joplin/lib/services/noteLock/note
 import noteLockPrompts from '../../../utils/noteLockPrompts';
 import { ErrorCode } from '@joplin/lib/errors';
 import { EnexImportChoice } from '../../EnexImportDialog/Dialog';
+import { EnexChangedNoteChoice } from '../../EnexChangedNoteDialog/Dialog';
+import { OnChangedNote } from '@joplin/lib/import-enex-reimport';
+import { NoteEntity } from '@joplin/lib/services/database/types';
 const packageInfo: PackageInfo = require('../../../packageInfo.js');
 
 const logger = Logger.create('importFrom');
@@ -30,6 +33,41 @@ const makeImportNoteLockKeyHandler = (modalMessage: string, dispatch: Dispatch) 
 	} finally {
 		void CommandService.instance().execute('showModalMessage', modalMessage);
 	}
+};
+
+const makeChangedNoteHandler = (modalMessage: string, dispatch: Dispatch): OnChangedNote => {
+	let rememberedAction: EnexChangedNoteChoice['action']|null = null;
+
+	return async (existing: NoteEntity, incoming: NoteEntity) => {
+		if (rememberedAction) return rememberedAction;
+
+		// The dialog would render behind the import modal overlay.
+		void CommandService.instance().execute('hideModalMessage');
+		try {
+			const choice = await new Promise<EnexChangedNoteChoice>(resolve => {
+				const onClose = (choice: EnexChangedNoteChoice) => {
+					dispatch({ type: 'DIALOG_CLOSE', name: 'enexChangedNote' });
+					resolve(choice);
+				};
+
+				dispatch({
+					type: 'DIALOG_OPEN',
+					name: 'enexChangedNote',
+					isOpen: true,
+					props: {
+						title: incoming.title,
+						joplinBody: existing.body,
+						importedBody: incoming.body,
+						onClose,
+					},
+				});
+			});
+			if (choice.applyToAll) rememberedAction = choice.action;
+			return choice.action;
+		} finally {
+			void CommandService.instance().execute('showModalMessage', modalMessage);
+		}
+	};
 };
 
 export const declaration: CommandDeclaration = {
@@ -194,6 +232,7 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 				destinationFolderId: options.destinationFolderId,
 				reportFolderId: context.state.selectedFolderId,
 				onNoteLockKey: makeImportNoteLockKeyHandler(modalMessage, context.dispatch),
+				onChangedNote: options.updateEarlierImport ? makeChangedNoteHandler(modalMessage, context.dispatch) : undefined,
 			};
 
 			const service = InteropService.instance();
