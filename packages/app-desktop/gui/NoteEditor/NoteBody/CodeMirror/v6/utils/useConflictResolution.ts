@@ -22,6 +22,7 @@ interface LoadedDocument {
 	noteId: string;
 	document: ConflictDocument;
 	remoteUpdatedTime: number;
+	loadCount: number;
 }
 
 const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount }: Props) => {
@@ -33,6 +34,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 
 	const extension = useMemo(() => conflictResolutionExtension(), []);
 	const installedRef = useRef(false);
+	const loadCountRef = useRef(0);
 
 	useEffect(() => {
 		setInstallFailedFor(null);
@@ -63,7 +65,8 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 					return;
 				}
 
-				setLoaded({ noteId, document: buildConflictDocument(data.sections), remoteUpdatedTime: data.remoteUpdatedTime });
+				loadCountRef.current++;
+				setLoaded({ noteId, document: buildConflictDocument(data.sections), remoteUpdatedTime: data.remoteUpdatedTime, loadCount: loadCountRef.current });
 			} catch (error) {
 				logger.warn('Could not load the conflict data for note', noteId, error);
 				if (!cancelled) {
@@ -145,6 +148,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 		conflictContent: conflictDocument ? conflictDocument.text : null,
 		conflictRemoteUpdatedTime: conflictDocument && installed?.noteId === noteId && installed.text === conflictDocument.text ? loaded.remoteUpdatedTime : 0,
 		conflictInstallFailed: installFailedFor === noteId,
+		conflictLoadCount: conflictDocument ? loaded.loadCount : 0,
 	};
 };
 

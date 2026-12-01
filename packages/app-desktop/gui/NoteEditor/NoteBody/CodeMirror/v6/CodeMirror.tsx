@@ -80,7 +80,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	usePluginServiceRegistration(ref);
 
-	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed } = useConflictResolution({
+	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed, conflictLoadCount } = useConflictResolution({
 		noteId: props.noteId,
 		inView: props.conflictIsInView,
 		contentMarkupLanguage: props.contentMarkupLanguage,
@@ -394,7 +394,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		editorRef,
 		noteId: props.noteId,
 		initialCursorLocationRef,
-		reloadCount: props.conflictReloadCount ?? 0,
+		conflictLoadCount,
 	});
 
 	const settings = useEditorSettings({
