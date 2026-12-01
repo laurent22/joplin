@@ -310,16 +310,40 @@
 			"extends": ["schedule:monthly"],
 			"matchPackagePatterns": [
 				// If the apps build and all tests pass, we can assume that Yarn
-				// and TypeScript are safe to upgrade. They are frequently
-				// updated so having them here reduces noise.
+				// is safe to upgrade. It is frequently updated so having it here
+				// reduces noise.
 				"eslint",
-				"eslint-*",
-				"jest",
-				"jest-*",
-				"@typescript-eslint/*",
 				"yarn",
-				"typescript",
 				"prettier",
+			],
+		},
+
+		// TypeScript and Jest have their own groups so that a difficult major upgrade of
+		// one doesn't block the others. Patterns are regexes, hence the anchors.
+		{
+			"matchUpdateTypes": ["major", "minor", "patch"],
+			"automerge": true,
+			"groupName": "typescript",
+			"labels": ["automerge"],
+			"extends": ["schedule:monthly"],
+			"matchPackagePatterns": [
+				"^typescript$",
+			],
+		},
+
+		{
+			"matchUpdateTypes": ["major", "minor", "patch"],
+			"automerge": true,
+			"groupName": "jest",
+			"labels": ["automerge"],
+			"extends": ["schedule:monthly"],
+			"matchPackagePatterns": [
+				"^jest$",
+				"^jest-",
+				"^@jest/",
+				"^babel-jest$",
+				"^ts-jest$",
+				"^@types/jest",
 			],
 		},
 
