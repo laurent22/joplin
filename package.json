@@ -10,7 +10,7 @@
   },
   "engines": {
     "node": ">=22.19",
-    "yarn": "4.17.0"
+    "yarn": "4.18.0"
   },
   "scripts": {
     "buildApiDoc": "yarn workspace joplin start apidoc ../../readme/api/references/rest_api.md",
@@ -77,13 +77,13 @@
     "@seiyab/eslint-plugin-react-hooks": "4.5.1-beta.0",
     "@stylistic/eslint-plugin": "5.10.0",
     "@types/jest": "29.5.14",
-    "@typescript-eslint/eslint-plugin": "8.62.1",
-    "@typescript-eslint/parser": "8.62.1",
+    "@typescript-eslint/eslint-plugin": "8.65.0",
+    "@typescript-eslint/parser": "8.65.0",
     "cspell": "5.21.2",
     "eslint": "9.39.5",
     "eslint-interactive": "14.0.0",
     "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-jest": "29.15.5",
+    "eslint-plugin-jest": "29.16.0",
     "eslint-plugin-promise": "7.3.0",
     "eslint-plugin-react": "7.37.5",
     "execa": "5.1.1",
@@ -104,7 +104,7 @@
     "node-gyp": "12.4.0",
     "nodemon": "3.1.14"
   },
-  "packageManager": "yarn@4.17.0",
+  "packageManager": "yarn@4.18.0",
   "resolutions": {
     "@codemirror/view": "6.43.14",
     "@codemirror/state": "6.7.1",
