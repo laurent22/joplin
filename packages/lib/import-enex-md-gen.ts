@@ -64,6 +64,7 @@ interface ParserState {
 	enCrypt?: EnCrypt;
 	// Depth inside an element whose content is replaced, such as a rich link
 	skipDepth: number;
+	inlineCodeDepth: number;
 	// One entry per open span or font element, for those that got a coloured <span>
 	colorSpans: (ColorSpan|null)[];
 	emphasisOpeners: EmphasisOpener[];
@@ -814,6 +815,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			spanAttributes: [],
 			tags: [],
 			skipDepth: 0,
+			inlineCodeDepth: 0,
 			colorSpans: [],
 			emphasisOpeners: [],
 		};
@@ -931,7 +933,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			if (!state.inPre && !state.inCode.length && (last === BLOCK_OPEN || last === BLOCK_CLOSE) && [...text].every(isWhiteSpace)) return;
 
 			text = !state.inPre ? unwrapInnerText(text) : text;
-			if (!state.inCode.length) text = escapeMdText(text, !!state.anchorAttributes.length);
+			if (!state.inCode.length && !state.inlineCodeDepth) text = escapeMdText(text, !!state.anchorAttributes.length);
 			if (text.trim()) {
 				for (const colorSpan of state.colorSpans) {
 					if (colorSpan) colorSpan.hasText = true;
@@ -1118,6 +1120,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				section.lines.push(`<${n}>`);
 			} else if (isInlineCodeTag(n)) {
 				section.lines.push('`');
+				state.inlineCodeDepth++;
 			} else if (n === 'q') {
 				section.lines.push('"');
 			} else if (n === 'img') {
@@ -1211,7 +1214,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						openEmphasis('*');
 					}
 				}
-				const style = mdOptions.keepColors && !state.inCode.length && !state.anchorAttributes.length ? colorStyle(this, nodeAttributes) : '';
+				const style = mdOptions.keepColors && !state.inCode.length && !state.inlineCodeDepth && !state.anchorAttributes.length ? colorStyle(this, nodeAttributes) : '';
 				const tag = style ? `<span style="${style}">` : '';
 				state.colorSpans.push(tag ? { section, index: section.lines.length, tag, hasText: false } : null);
 				if (tag) section.lines.push(tag);
@@ -1286,6 +1289,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				section.lines.push(`</${n}>`);
 			} else if (isInlineCodeTag(n)) {
 				section.lines.push('`');
+				if (state.inlineCodeDepth) state.inlineCodeDepth--;
 			} else if (isEmTag(n)) {
 				closeEmphasis('*');
 			} else if (n === 'q') {

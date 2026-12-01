@@ -1,0 +1,1 @@
+Press `Ctrl+*` or run `__init__ [x] <b>`, then 2 \* 3 \* 4.
