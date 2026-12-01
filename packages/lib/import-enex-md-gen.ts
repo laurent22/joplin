@@ -66,6 +66,13 @@ interface ParserState {
 	skipDepth: number;
 	// One entry per open span or font element, for those that got a coloured <span>
 	colorSpans: (ColorSpan|null)[];
+	emphasisOpeners: EmphasisOpener[];
+}
+
+interface EmphasisOpener {
+	section: Section;
+	index: number;
+	marker: string;
 }
 
 interface ColorSpan {
@@ -808,6 +815,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			tags: [],
 			skipDepth: 0,
 			colorSpans: [],
+			emphasisOpeners: [],
 		};
 
 		const options = {};
@@ -858,6 +866,50 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			} else {
 				colorSpan.section.lines.splice(colorSpan.index, 1);
 			}
+		};
+
+		const openEmphasis = (marker: string) => {
+			state.emphasisOpeners.push({ section, index: section.lines.length, marker });
+			section.lines.push(marker);
+		};
+
+		// Markdown ignores emphasis markers with whitespace on the inside, as in "**bold **", so the whitespace is moved outside
+		const closeEmphasis = (marker: string) => {
+			const opener = state.emphasisOpeners[state.emphasisOpeners.length - 1];
+			const lines = section.lines;
+			if (!opener || opener.marker !== marker || opener.section !== section || lines[opener.index] !== marker) {
+				lines.push(marker);
+				return;
+			}
+			state.emphasisOpeners.pop();
+
+			const isBlank = (l: string) => l === SPACE || (typeof l === 'string' && !l.trim());
+			const trailing: string[] = [];
+			while (lines.length > opener.index + 1 && isBlank(lines[lines.length - 1])) trailing.unshift(lines.pop());
+			if (lines.length === opener.index + 1) {
+				lines.pop();
+				if (trailing.length && !isBlank(lines[lines.length - 1])) lines.push(SPACE);
+				return;
+			}
+			const last = lines[lines.length - 1];
+			const lastText = typeof last === 'string' ? last.match(/^([\s\S]*?)(\s+)$/) : null;
+			if (lastText) {
+				lines[lines.length - 1] = lastText[1];
+				trailing.unshift(lastText[2]);
+			}
+
+			let leadingCount = 0;
+			while (isBlank(lines[opener.index + 1 + leadingCount])) leadingCount++;
+			const leading = lines.splice(opener.index + 1, leadingCount);
+			const first = lines[opener.index + 1];
+			const firstText = typeof first === 'string' ? first.match(/^(\s+)([\s\S]*)$/) : null;
+			if (firstText) {
+				lines[opener.index + 1] = firstText[2];
+				leading.push(firstText[1]);
+			}
+			lines.splice(opener.index, 0, ...leading);
+
+			lines.push(marker, ...trailing);
 		};
 
 		saxStream.on('text', (text: string) => {
@@ -1057,9 +1109,9 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					container.counter++;
 				}
 			} else if (tagInfo.isHighlight) {
-				section.lines.push('==');
+				openEmphasis('==');
 			} else if (isStrongTag(n)) {
-				section.lines.push('**');
+				openEmphasis('**');
 			} else if (isStrikeTag(n)) {
 				section.lines.push('<s>');
 			} else if (isInlineHtmlTag(n)) {
@@ -1084,7 +1136,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				// are handled correctly.
 				collapseWhiteSpaceAndAppend(section.lines, state, '[');
 			} else if (isEmTag(n)) {
-				section.lines.push('*');
+				openEmphasis('*');
 			} else if (n === 'en-todo') {
 				const x = nodeAttributes.checked && nodeAttributes.checked.toLowerCase() === 'true' ? 'X' : ' ';
 				section.lines.push(`- [${x}] `);
@@ -1152,11 +1204,11 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					// Found style(s) in span tag
 					if (isSpanStyleBold(nodeAttributes)) {
 						// Applying style found in span tag: bold'
-						section.lines.push('**');
+						openEmphasis('**');
 					}
 					if (isSpanStyleItalic(nodeAttributes)) {
 						// Applying style found in span tag: italic'
-						section.lines.push('*');
+						openEmphasis('*');
 					}
 				}
 				const style = mdOptions.keepColors && !state.inCode.length && !state.anchorAttributes.length ? colorStyle(this, nodeAttributes) : '';
@@ -1185,7 +1237,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			} else if (!poppedTag.visible) {
 				if (section && section.parent) section = section.parent;
 			} else if (poppedTag.isHighlight) {
-				section.lines.push('==');
+				closeEmphasis('==');
 			} else if (poppedTag.isCodeBlock) {
 				state.inCode.pop();
 
@@ -1227,7 +1279,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				section.lines.push(BLOCK_CLOSE);
 				state.lists.pop();
 			} else if (isStrongTag(n)) {
-				section.lines.push('**');
+				closeEmphasis('**');
 			} else if (isStrikeTag(n)) {
 				section.lines.push('</s>');
 			} else if (isInlineHtmlTag(n)) {
@@ -1235,7 +1287,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			} else if (isInlineCodeTag(n)) {
 				section.lines.push('`');
 			} else if (isEmTag(n)) {
-				section.lines.push('*');
+				closeEmphasis('*');
 			} else if (n === 'q') {
 				section.lines.push('"');
 			} else if (n === 'blockquote') {
@@ -1370,13 +1422,13 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				closeColorSpan();
 				const attributes = state.spanAttributes.pop();
 				if (isSpanWithStyle(attributes)) {
-					if (isSpanStyleBold(attributes)) {
-						// Applying style found in span tag (closing): bold'
-						section.lines.push('**');
-					}
 					if (isSpanStyleItalic(attributes)) {
 						// Applying style found in span tag (closing): italic'
-						section.lines.push('*');
+						closeEmphasis('*');
+					}
+					if (isSpanStyleBold(attributes)) {
+						// Applying style found in span tag (closing): bold'
+						closeEmphasis('**');
 					}
 				}
 			}

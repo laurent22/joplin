@@ -16,8 +16,8 @@
 
 **singleline bold text** next to normal text with leading space.
 
-**singleline bold text with trailing space **next to normal text.
+**singleline bold text with trailing space** next to normal text.
 
-**singleline bold text**** next to more bold text with leading space.**
+**singleline bold text** **next to more bold text with leading space.**
 
-**singleline bold text with trailing space ****next to more bold text.**
+**singleline bold text with trailing space** **next to more bold text.**
