@@ -363,9 +363,9 @@ describe('EncryptionService', () => {
 		masterKey = await MasterKey.save(masterKey);
 		await service.loadMasterKey(masterKey, '123456', true);
 
-		const sourcePath = `${supportDir}/photo.jpg`;
-		const encryptedPath = `${Setting.value('tempDir')}/photo.crypted`;
-		const decryptedPath = `${Setting.value('tempDir')}/photo.jpg`;
+		const sourcePath = `${Setting.value('tempDir')}/empty.txt`;
+		const encryptedPath = `${Setting.value('tempDir')}/empty.crypted`;
+		const decryptedPath = `${Setting.value('tempDir')}/empty_decrypted.txt`;
 
 		await shim.fsDriver().writeFile(sourcePath, '', 'utf8');
 
