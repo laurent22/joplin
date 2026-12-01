@@ -1,15 +1,19 @@
 import { Session } from '../../services/database/types';
 import routeHandler from '../../middleware/routeHandler';
 import { cookieDelete, cookieGet } from '../../utils/cookies';
-import { beforeAllDb, afterAllTests, beforeEachDb, koaAppContext, models, parseHtml, createUser } from '../../utils/testing/testUtils';
+import { beforeAllDb, afterAllTests, beforeEachDb, koaAppContext, models, parseHtml, createUser, createUserAndSession } from '../../utils/testing/testUtils';
+import { ApplicationPlatform, ApplicationType } from '@joplin/lib/types';
 import { AppContext } from '../../utils/types';
 import * as crypto from '../../utils/crypto';
+import { limiterLoginAccountBruteForce } from '../../utils/request/limiterAccountBruteForce';
+import config from '../../config';
 
-async function doLogin(email: string, password: string): Promise<AppContext> {
+async function doLogin(email: string, password: string, headers: Record<string, string> = {}): Promise<AppContext> {
 	const context = await koaAppContext({
 		request: {
 			method: 'POST',
 			url: '/login',
+			headers,
 			body: {
 				email: email,
 				password: password,
@@ -38,6 +42,18 @@ async function doLoginWithMFA(email: string, password: string, mfaCode: string, 
 
 	await routeHandler(context);
 	return context;
+}
+
+const appAuthId = 'asdf';
+const appQuery = `platform=${ApplicationPlatform.MacOs}&type=${ApplicationType.Desktop}&version=3.7.21`;
+
+async function sendRequest(method: string, url: string, { body, sessionId }: { body?: Record<string, string>; sessionId?: string } = {}) {
+	const { pathname, searchParams } = new URL(url, config().baseUrl);
+	const context = await koaAppContext({ sessionId, request: { method, url: pathname, query: Object.fromEntries(searchParams), body } });
+	const redirect = jest.fn();
+	context.redirect = redirect;
+	await routeHandler(context);
+	return { context, redirectUrl: redirect.mock.calls.length ? redirect.mock.calls[0][0] as string : '' };
 }
 
 describe('login', () => {
@@ -80,6 +96,18 @@ describe('login', () => {
 		const sessionId = cookieGet(context, 'sessionId');
 		const session: Session = await models().session().load(sessionId);
 		expect(session.user_id).toBe(user.id);
+	});
+
+	test.each([
+		['a cross-site request', () => ({ 'sec-fetch-site': 'cross-site' }), false],
+		['a same-site request', () => ({ 'sec-fetch-site': 'same-site' }), false],
+		['another origin', () => ({ origin: 'https://attacker.example' }), false],
+		['a same-origin request', () => ({ 'sec-fetch-site': 'same-origin' }), true],
+		['the server origin', () => ({ origin: new URL(config().baseUrl).origin }), true],
+	])('should only log in from the server\'s own login page: %s', async (_label, headers, shouldLogIn) => {
+		const user = await createUser(1);
+		const context = await doLogin(user.email, '123456', headers());
+		expect(!!cookieGet(context, 'sessionId')).toBe(shouldLogIn);
 	});
 
 	test('should not login with invalid credentials', async () => {
@@ -147,6 +175,33 @@ describe('login', () => {
 		const context = await doLogin(user.email, '123456');
 
 		expect(context.response.body.toString().includes('<label class="label">Authentication code</label>')).toBe(true);
+
+		// Otherwise anyone could find out which accounts have MFA
+		const wrongPasswordContext = await doLogin(user.email, 'wrong-password');
+		expect(wrongPasswordContext.response.body.toString().includes('<label class="label">Authentication code</label>')).toBe(false);
+	});
+
+	test('should let the owner of a blocked account log in from the form with their password and MFA code', async () => {
+		process.env.JOPLIN_TEST_ACCOUNT_LIMITER = '1';
+		const checkCode = jest.spyOn(crypto, 'isValidMFACode').mockImplementation((_secret, code) => code === '654321');
+
+		try {
+			const user = await createUser(1);
+			await models().user().save({ id: user.id, totp_secret: 'totp_secret' });
+			for (let i = 0; i < 10; i++) await doLogin(user.email, `wrong-password-${i}`);
+
+			// The form asks for the code, as it is the only way in while the account is blocked
+			const blockedContext = await doLogin(user.email, '123456');
+			expect(cookieGet(blockedContext, 'sessionId')).toBe(undefined);
+			expect(blockedContext.response.body.toString().includes('<label class="label">Authentication code</label>')).toBe(true);
+
+			const context = await doLoginWithMFA(user.email, '123456', '654321');
+			expect(cookieGet(context, 'sessionId')).toBeTruthy();
+		} finally {
+			checkCode.mockRestore();
+			delete process.env.JOPLIN_TEST_ACCOUNT_LIMITER;
+			await limiterLoginAccountBruteForce.reset();
+		}
 	});
 
 	test('should populate the email and password input fields with sent values if user has MFA enabled', async () => {
@@ -228,5 +283,58 @@ describe('login', () => {
 		expect(!!doc.querySelector('input[name=email]')).toBe(true);
 		expect(!!doc.querySelector('input[name=password]')).toBe(true);
 		expect(!!doc.querySelector('input[name=recoveryCode]')).toBe(true);
+	});
+
+	test('should keep the app details through the login when the owner is not logged in', async () => {
+		const user = await createUser(1);
+
+		const confirmPage = await sendRequest('GET', `/applications/${appAuthId}/confirm?${appQuery}`);
+		const loginPage = await sendRequest('GET', confirmPage.redirectUrl);
+		const loginDoc = parseHtml(loginPage.context.response.body as string);
+		const inputs = loginDoc.querySelectorAll<HTMLInputElement>('input[type=hidden]');
+		const fields = Object.fromEntries(Array.from(inputs, input => [input.name, input.value]));
+
+		const login = await sendRequest('POST', '/login', { body: { email: user.email, password: '123456', ...fields } });
+		await sendRequest('GET', login.redirectUrl, { sessionId: cookieGet(login.context, 'sessionId') });
+
+		const application = await models().application().onAuthorizeUse(appAuthId, user.id);
+		expect(application).toMatchObject({ platform: ApplicationPlatform.MacOs, type: ApplicationType.Desktop, version: '3.7.21' });
+	});
+
+	test('should keep the app details when the password is wrong', async () => {
+		const user = await createUser(1);
+		const fields = { applicationAuthId: appAuthId, applicationPlatform: `${ApplicationPlatform.MacOs}`, applicationType: `${ApplicationType.Desktop}`, applicationVersion: '3.7.21' };
+
+		const failedLogin = await sendRequest('POST', '/login', { body: { email: user.email, password: 'wrong-password', ...fields } });
+		const doc = parseHtml(failedLogin.context.response.body as string);
+		const inputs = doc.querySelectorAll<HTMLInputElement>('input[type=hidden]');
+		const failedLoginFields = Object.fromEntries(Array.from(inputs, input => [input.name, input.value]));
+
+		const login = await sendRequest('POST', '/login', { body: { email: user.email, password: '123456', ...failedLoginFields } });
+		await sendRequest('GET', login.redirectUrl, { sessionId: cookieGet(login.context, 'sessionId') });
+
+		const application = await models().application().onAuthorizeUse(appAuthId, user.id);
+		expect(application).toMatchObject({ platform: ApplicationPlatform.MacOs, type: ApplicationType.Desktop, version: '3.7.21' });
+	});
+
+	test('should keep the app details when the login asks for the MFA code', async () => {
+		const user = await createUser(1);
+		await models().user().save({ id: user.id, totp_secret: 'totp_secret' });
+		const fields = { applicationAuthId: appAuthId, applicationPlatform: `${ApplicationPlatform.MacOs}`, applicationType: `${ApplicationType.Desktop}`, applicationVersion: '3.7.21' };
+
+		const login = await sendRequest('POST', '/login', { body: { email: user.email, password: '123456', ...fields } });
+
+		const doc = parseHtml(login.context.response.body as string);
+		expect(!!doc.querySelector('input[name=mfaCode]')).toBe(true);
+		const inputs = doc.querySelectorAll<HTMLInputElement>('input[type=hidden]');
+		expect(Object.fromEntries(Array.from(inputs, input => [input.name, input.value]))).toEqual(fields);
+	});
+
+	test('should keep the app details when the login page is reloaded after the owner logged in from another tab', async () => {
+		const { session } = await createUserAndSession(1);
+
+		const loginPage = await sendRequest('GET', `/login?application_auth_id=${appAuthId}&${appQuery}`, { sessionId: session.id });
+
+		expect(loginPage.redirectUrl).toBe(`${config().baseUrl}/applications/${appAuthId}/confirm?${appQuery}`);
 	});
 });

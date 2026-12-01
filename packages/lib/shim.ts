@@ -89,6 +89,7 @@ export type SetClientCertificateOptions = {
 
 export interface HttpAgentOptions {
 	timeout?: number;
+	publicNetworkOnly?: boolean;
 }
 
 let isTestingEnv_ = false;
@@ -453,7 +454,7 @@ const shim = {
 		throw new Error('Not implemented: openOrCreateFile');
 	},
 
-	waitForFrame: (): void => {
+	waitForFrame: (): Promise<number> => {
 		throw new Error('Not implemented: waitForFrame');
 	},
 

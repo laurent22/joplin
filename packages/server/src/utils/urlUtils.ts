@@ -1,4 +1,5 @@
 import { URL } from 'url';
+import { isIP } from 'net';
 import config from '../config';
 import { Uuid } from '../services/database/types';
 import { isHttpOrHttpsUrl } from '@joplin/utils/url';
@@ -69,10 +70,25 @@ export function changesUrl(): string {
 	return `${config().baseUrl}/changes`;
 }
 
-export function loginUrl(applicationAuthId?: string): string {
+export interface ApplicationClientDetails {
+	platform?: string;
+	type?: string;
+	version?: string;
+}
+
+const addApplicationClientDetails = (searchParams: URLSearchParams, client?: ApplicationClientDetails) => {
+	if (!client) return;
+	if (client.platform) searchParams.append('platform', client.platform);
+	if (client.type) searchParams.append('type', client.type);
+	if (client.version) searchParams.append('version', client.version);
+};
+
+export function loginUrl(applicationAuthId?: string, client?: ApplicationClientDetails): string {
 	const url = `${config().baseUrl}/login`;
 	if (!applicationAuthId) return url;
-	return `${url}?application_auth_id=${applicationAuthId}`;
+	const searchParams = new URLSearchParams({ application_auth_id: applicationAuthId });
+	addApplicationClientDetails(searchParams, client);
+	return `${url}?${searchParams.toString()}`;
 }
 
 export function adminUserDeletionsUrl(): string {
@@ -111,8 +127,12 @@ export function mfaUrl(userId: Uuid) {
 	return `${config().baseUrl}/mfa/${userId}`;
 }
 
-export function applicationsConfirmUrl(applicationAuthId: string) {
-	return `${config().baseUrl}/applications/${applicationAuthId}/confirm`;
+export function applicationsConfirmUrl(applicationAuthId: string, client?: ApplicationClientDetails) {
+	const url = `${config().baseUrl}/applications/${applicationAuthId}/confirm`;
+	const searchParams = new URLSearchParams();
+	addApplicationClientDetails(searchParams, client);
+	const query = searchParams.toString();
+	return query ? `${url}?${query}` : url;
 }
 
 export function recoveryCodesUrl() {
@@ -137,3 +157,15 @@ export function applicationDeleteUrl(id: string) {
 export function adminReportUrl(type: ReportType) {
 	return `${config().adminBaseUrl}/reports/${type}`;
 }
+
+// Browsers send a site's cookies to requests from its sibling subdomains, so published notes are only isolated from the
+// rest of the server when they are served from another registrable domain. Without a public suffix list, the last two
+// labels of the host stand in for it, which errs on the side of reporting domains such as example.co.uk as the same site.
+export const isSameSite = (url1: string, url2: string) => {
+	const site = (url: string) => {
+		const host = new URL(url).hostname;
+		if (isIP(host) || !host.includes('.')) return host;
+		return host.split('.').slice(-2).join('.');
+	};
+	return site(url1) === site(url2);
+};

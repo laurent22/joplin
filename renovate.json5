@@ -73,11 +73,22 @@
 		"@lezer/common",
 		"@lezer/highlight",
 		"@lezer/markdown",
+
+		"prosemirror-commands",
+		"prosemirror-dropcursor",
+		"prosemirror-example-setup",
+		"prosemirror-gapcursor",
+		"prosemirror-history",
+		"prosemirror-inputrules",
+		"prosemirror-keymap",
 		"prosemirror-model",
+		"prosemirror-schema-list",
+		"prosemirror-search",
 		"prosemirror-state",
-		"prosemirror-view",
 		"prosemirror-tables",
 		"prosemirror-transform",
+		"prosemirror-view",
+
 		// Does not use semver
 		"@dr.pogodin/react-native-fs",
 		"@fortawesome/fontawesome-svg-core",
@@ -154,6 +165,7 @@
 		"@react-native/babel-preset",
 		"nitrogen",
 		"react-native-nitro-modules",
+		"xcodeproj",
 
 		// We currently don't have automated tests that verify that the
 		// sidemenus work correctly in the mobile app. Because an update to
@@ -243,13 +255,11 @@
 
 		"react-test-renderer",
 
-		// Don't upgrade katex and mermaid automatically because we need to run
-		// `yarn buildAssets` after the package has been updated
-		"katex",
-		"mermaid",
-
 		// We keep using v5 for now. Upgrading to v7 would require updating the icon names.
 		"@fortawesome/fontawesome-free",
+
+		// Don't think we use it - should be removed from fork-sax package
+		"tap",
 	],
 	"packageRules": [
 		// The React Monorepo rule appears to be automatically enabled, but the PR will usually fail
