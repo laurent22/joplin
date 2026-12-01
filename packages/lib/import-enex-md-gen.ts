@@ -452,6 +452,9 @@ const escapeMdText = (text: string, inLink: boolean) => {
 		.replace(/^([ \t]*\d{1,9})([.)])(?=[ \t]|$)/gm, '$1\\$2');
 };
 
+// As a bare URL, these characters would cut the link short or be read as formatting
+const isSafeBareUrl = (url: string) => !/[`*<\\&[\]]/.test(url);
+
 function tagAttributeToMdText(attr: string): string {
 	// HTML attributes may contain newlines so remove them.
 	// https://github.com/laurent22/joplin/issues/1583
@@ -1351,7 +1354,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						section.lines.push('(L)');
 						section.lines.push(`](${url})`);
 					}
-				} else if (!previous || previous === url) {
+				} else if (!previous || (section.lines[section.lines.length - 2] === '[' && (previous === url || (previous === escapeMdText(url, true) && isSafeBareUrl(url))))) {
 					section.lines.pop();
 					section.lines.pop();
 					section.lines.push(url);

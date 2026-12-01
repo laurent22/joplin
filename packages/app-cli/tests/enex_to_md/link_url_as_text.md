@@ -1,0 +1,1 @@
+https://en.wikipedia.org/wiki/Foo_(bar) and [https://example.com/a\*b/\_c?d\[\]=1](https://example.com/a*b/_c?d[]=1) and [Other\_(text)](https://example.com/x_(y))
