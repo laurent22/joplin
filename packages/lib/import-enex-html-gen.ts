@@ -1,5 +1,5 @@
 import * as resourceUtils from './resourceUtils';
-import { createEnMediaResolver, cssValue, EnCrypt, enCryptToText, ExtractedTask, taskDetails } from './import-enex-md-gen';
+import { createEnMediaResolver, cssValue, EnCrypt, enCryptToText, ExtractedTask, richLinkFromStyle, taskDetails } from './import-enex-md-gen';
 import htmlUtils from './htmlUtils';
 import { AllHtmlEntities } from 'html-entities';
 import { fixAttributes } from '@joplin/utils/html';
@@ -82,7 +82,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 			parent: null,
 		};
 
-		// Depth inside an Evernote task group, whose children are only a "Content not supported" placeholder
+		// Depth inside an Evernote task group or rich link, whose content is replaced
 		let skipDepth = 0;
 		let enCrypt: EnCrypt = null;
 
@@ -110,8 +110,12 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 			const tagName = node.name.toLowerCase();
 			const attributesStr = resourceUtils.attributesToStr(node.attributes);
 			const nodeAttributes = attributeToLowerCase(node);
+			const richLink = richLinkFromStyle(this, nodeAttributes.style);
 
-			if (tagName === 'div' && cssValue(this, nodeAttributes.style, '--en-task-group') === 'true') {
+			if (richLink) {
+				section.lines.push(`<div><a href="${htmlentities(richLink.href)}">${htmlentities(richLink.title || richLink.href)}</a></div>`);
+				skipDepth = 1;
+			} else if (tagName === 'div' && cssValue(this, nodeAttributes.style, '--en-task-group') === 'true') {
 				const groupId = cssValue(this, nodeAttributes.style, '--en-id');
 				const items = tasks.filter(t => t.groupId === groupId).map(t => {
 					const checkedHtml = t.completed ? ' checked="checked" ' : ' ';

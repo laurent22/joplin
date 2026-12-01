@@ -62,6 +62,8 @@ interface ParserState {
 	tags: ParserStateTag[];
 	currentCode?: string;
 	enCrypt?: EnCrypt;
+	// Depth inside an element whose content is replaced, such as a rich link
+	skipDepth: number;
 }
 
 interface EnCrypt {
@@ -543,7 +545,7 @@ function attributeToLowerCase(node: { attributes?: Record<string, string> }) {
 
 type SaxContext = { _parser?: { line: number; column: number } } | null;
 
-function cssValue(context: SaxContext, style: string, propName: string | string[]): string {
+function cssValue(context: SaxContext, style: string, propName: string | string[], preserveCase = false): string {
 	if (!style) return null;
 
 	const propNames = Array.isArray(propName) ? propName : [propName];
@@ -554,7 +556,7 @@ function cssValue(context: SaxContext, style: string, propName: string | string[
 
 		for (const propName of propNames) {
 			const prop = (o.stylesheet.rules[0].declarations as { property: string; value: string }[]).find(d => d.property.toLowerCase() === propName);
-			if (prop && prop.value) return prop.value.trim().toLowerCase();
+			if (prop && prop.value) return preserveCase ? prop.value.trim() : prop.value.trim().toLowerCase();
 		}
 
 		return null;
@@ -563,6 +565,20 @@ function cssValue(context: SaxContext, style: string, propName: string | string[
 		return null;
 	}
 }
+
+interface RichLink {
+	href: string;
+	title: string;
+}
+
+// Evernote shows a link with --en-richlink as a card. Its content is only a preview of the target.
+const richLinkFromStyle = (context: SaxContext, style: string): RichLink|null => {
+	if (cssValue(context, style, '--en-richlink') !== 'true') return null;
+	const href = cssValue(context, style, '--en-href', true);
+	if (!href) return null;
+	const title = (cssValue(context, style, '--en-title', true) ?? '').replace(/^(["'])(.*)\1$/, '$2');
+	return { href, title };
+};
 
 function isInvisibleBlock(context: SaxContext, attributes: { style?: string }) {
 	const display = cssValue(context, attributes.style, 'display');
@@ -745,6 +761,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			anchorAttributes: [],
 			spanAttributes: [],
 			tags: [],
+			skipDepth: 0,
 		};
 
 		const options = {};
@@ -786,6 +803,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 		};
 
 		saxStream.on('text', (text: string) => {
+			if (state.skipDepth) return;
 			if (state.enCrypt) {
 				state.enCrypt.data += text;
 				return;
@@ -804,6 +822,10 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 		});
 
 		saxStream.on('opentag', function(node: { name: string; attributes?: Record<string, string> }) {
+			if (state.skipDepth) {
+				state.skipDepth++;
+				return;
+			}
 			const nodeAttributes = attributeToLowerCase(node);
 			const n = node.name.toLowerCase();
 			const isVisible = !isInvisibleBlock(this, nodeAttributes);
@@ -923,6 +945,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				section = newSection;
 			} else if (isBlockTag(n)) {
 				const isTodosList = cssValue(this, nodeAttributes.style, '--en-task-group') === 'true';
+				const richLink = richLinkFromStyle(this, nodeAttributes.style);
 				if (isTodosList) {
 					const todoGroup = cssValue(this, nodeAttributes.style, '--en-id');
 					section.lines.push(BLOCK_OPEN);
@@ -933,6 +956,10 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					}
 					tagInfo.name = ListTag.TaskList;
 					state.lists.push({ tag: ListTag.TaskList, counter: 1, startedText: false });
+				} else if (richLink) {
+					section.lines.push(BLOCK_OPEN);
+					section.lines.push(richLink.title ? `[${escapeMdText(richLink.title, true)}](${richLink.href})` : richLink.href);
+					state.skipDepth = 1;
 				} else {
 					section.lines.push(BLOCK_OPEN);
 				}
@@ -1073,6 +1100,11 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 		});
 
 		saxStream.on('closetag', (n: string) => {
+			if (state.skipDepth > 1) {
+				state.skipDepth--;
+				return;
+			}
+			state.skipDepth = 0;
 			n = n ? n.toLowerCase() : n;
 
 			const poppedTag = state.tags.pop();
@@ -1569,4 +1601,4 @@ async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks
 	return output.join('\n');
 }
 
-export { enexXmlToMd, processMdArrayNewLines, NEWLINE, cssValue, createEnMediaResolver, EnCrypt, enCryptToText };
+export { enexXmlToMd, processMdArrayNewLines, NEWLINE, cssValue, richLinkFromStyle, createEnMediaResolver, EnCrypt, enCryptToText };

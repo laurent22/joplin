@@ -17,7 +17,7 @@
     <updated>20160730T111807Z</updated>
     <content>
       <![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd"><en-note><div>Testing</div></en-note>      ]]>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd"><en-note><div>Testing</div><div style="--en-richlink:true;--en-href:https://www.evernote.com/shard/s49/nl/5223870/AbC-5/;--en-title:Note 5;"><a href="https://www.evernote.com/shard/s49/nl/5223870/AbC-5/">https://www.evernote.com/shard/s49/nl/5223870/AbC-5/</a></div></en-note>      ]]>
     </content>
   </note>
 

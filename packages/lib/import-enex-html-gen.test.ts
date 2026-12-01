@@ -68,6 +68,10 @@ describe('import-enex-html-gen', () => {
 	});
 
 	compareOutputToExpected({
+		testName: 'rich-link',
+	});
+
+	compareOutputToExpected({
 		testName: 'en-media--image',
 		resources: [{
 			filename: '',

@@ -388,3 +388,4 @@ unsynced
 ponyfill
 привет
 xcarchive
+richlink
