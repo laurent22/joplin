@@ -1,0 +1,30 @@
+.enex-import-dialog {
+	.dialog-root {
+		min-width: 450px;
+		max-width: 600px;
+	}
+
+	.dialog-content {
+		background-color: var(--joplin-background-color3);
+		padding: 1em;
+	}
+
+	.web-clips > p {
+		white-space: pre-line;
+	}
+
+	.option {
+		display: flex;
+		align-items: center;
+		margin-bottom: 0.5em;
+
+		> input {
+			margin-right: 8px;
+		}
+	}
+
+	.hint {
+		margin: 0 0 0 24px;
+		color: var(--joplin-color-faded);
+	}
+}

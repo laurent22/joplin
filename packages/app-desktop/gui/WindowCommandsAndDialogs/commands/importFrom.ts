@@ -17,6 +17,7 @@ import { MasterKeyEntity } from '@joplin/lib/services/e2ee/types';
 import { promptForImportedNoteLockKey } from '@joplin/lib/services/noteLock/noteLockPrompts';
 import noteLockPrompts from '../../../utils/noteLockPrompts';
 import { ErrorCode } from '@joplin/lib/errors';
+import { EnexImportChoice } from '../../EnexImportDialog/Dialog';
 const packageInfo: PackageInfo = require('../../../packageInfo.js');
 
 const logger = Logger.create('importFrom');
@@ -43,22 +44,30 @@ export interface ImportCommandOptions {
 	importFormat: string;
 	outputFormat: ImportModuleOutputFormat;
 	webClipsAsHtml?: boolean;
+	updateEarlierImport?: boolean;
 }
 
-// Returns null if cancelled. The choice is saved so that it's the default next time.
-const promptForWebClipFormat = () => {
-	const asHtml = Setting.value('import.enexWebClipsAsHtml');
-	const response = bridge().showMessageBox(
-		_('Full-page and article web clips lose their layout when they are converted to Markdown. Imported as HTML notes, they keep it, and you can still convert them to Markdown later.\n\nHow do you want to import web clips?'),
-		{
-			buttons: [_('Convert to Markdown'), _('Import as HTML'), _('Cancel')],
-			defaultId: asHtml ? 1 : 0,
-			cancelId: 2,
-		},
-	);
-	if (response === 2) return null;
-	Setting.setValue('import.enexWebClipsAsHtml', response === 1);
-	return response === 1;
+// Returns null if cancelled. The web clip choice is saved so that it's the default next time.
+const promptForEnexImport = (dispatch: Dispatch, askWebClips: boolean, options: ImportCommandOptions) => {
+	return new Promise<EnexImportChoice|null>(resolve => {
+		const onClose = (choice: EnexImportChoice|null) => {
+			dispatch({ type: 'DIALOG_CLOSE', name: 'enexImport' });
+			if (choice && askWebClips) Setting.setValue('import.enexWebClipsAsHtml', choice.webClipsAsHtml);
+			resolve(choice);
+		};
+
+		dispatch({
+			type: 'DIALOG_OPEN',
+			name: 'enexImport',
+			isOpen: true,
+			props: {
+				askWebClips,
+				webClipsAsHtml: options.webClipsAsHtml ?? Setting.value('import.enexWebClipsAsHtml'),
+				updateEarlierImport: !!options.updateEarlierImport,
+				onClose,
+			},
+		});
+	});
 };
 
 const findImportModule = async (commandOptions: ImportCommandOptions|null, control: WindowControl) => {
@@ -152,9 +161,10 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 				if (response === 1) return null;
 			}
 
-			if (options.importFormat === 'enex' && options.outputFormat !== ImportModuleOutputFormat.Html) {
-				options.webClipsAsHtml ??= promptForWebClipFormat();
-				if (options.webClipsAsHtml === null) return null;
+			if (options.importFormat === 'enex') {
+				const choice = await promptForEnexImport(context.dispatch, options.outputFormat !== ImportModuleOutputFormat.Html, options);
+				if (!choice) return null;
+				options = { ...options, webClipsAsHtml: choice.webClipsAsHtml, updateEarlierImport: choice.updateEarlierImport };
 			}
 
 			const modalMessage = _('Importing from "%s" as "%s" format. Please wait...', sourcePath, options.importFormat);
@@ -167,6 +177,7 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 				format: options.importFormat,
 				outputFormat: options.outputFormat,
 				webClipsAsHtml: options.webClipsAsHtml,
+				updateEarlierImport: options.updateEarlierImport,
 				onProgress: (status: Record<string, unknown>) => {
 					const statusStrings: string[] = Object.keys(status).map((key: string) => {
 						return `${key}: ${status[key]}`;

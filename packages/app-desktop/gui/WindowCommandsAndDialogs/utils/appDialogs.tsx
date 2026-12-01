@@ -6,6 +6,7 @@ import MasterPasswordDialog from '../../MasterPasswordDialog/Dialog';
 import NoteLockUnlockDialog from '../../NoteLockUnlockDialog/Dialog';
 import NoteLockMigrationDialog from '../../NoteLockMigrationDialog/Dialog';
 import EditFolderDialog from '../../EditFolderDialog/Dialog';
+import EnexImportDialog from '../../EnexImportDialog/Dialog';
 import PdfViewer from '../../PdfViewer';
 
 interface RegisteredDialogProps {
@@ -52,6 +53,12 @@ const appDialogs: Record<string, RegisteredDialog> = {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See RegisteredDialog.render
 		render: (props: RegisteredDialogProps, customProps: any) => {
 			return <EditFolderDialog key={props.key} dispatch={props.dispatch} themeId={props.themeId} {...customProps}/>;
+		},
+	},
+	enexImport: {
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See RegisteredDialog.render
+		render: (props: RegisteredDialogProps, customProps: any) => {
+			return <EnexImportDialog key={props.key} dispatch={props.dispatch} themeId={props.themeId} {...customProps}/>;
 		},
 	},
 	pdfViewer: {
