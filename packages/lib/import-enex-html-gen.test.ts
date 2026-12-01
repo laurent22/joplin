@@ -72,6 +72,10 @@ describe('import-enex-html-gen', () => {
 	});
 
 	compareOutputToExpected({
+		testName: 'evernote-attributes',
+	});
+
+	compareOutputToExpected({
 		testName: 'en-media--image',
 		resources: [{
 			filename: '',

@@ -389,3 +389,4 @@ ponyfill
 привет
 xcarchive
 richlink
+accesskey

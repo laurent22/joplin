@@ -56,6 +56,49 @@ const attributeToLowerCase = (node: SaxNode): Attributes => {
 	return output;
 };
 
+// Splits at the semicolons outside quotes and parentheses, which data URLs contain
+const splitStyleDeclarations = (style: string) => {
+	const declarations: string[] = [];
+	let start = 0;
+	let depth = 0;
+	let quote = '';
+	for (let i = 0; i < style.length; i++) {
+		const c = style[i];
+		if (quote) {
+			if (c === quote) quote = '';
+		} else if (c === '"' || c === '\'') {
+			quote = c;
+		} else if (c === '(') {
+			depth++;
+		} else if (c === ')') {
+			depth = Math.max(0, depth - 1);
+		} else if (c === ';' && !depth) {
+			declarations.push(style.substring(start, i));
+			start = i + 1;
+		}
+	}
+	declarations.push(style.substring(start));
+	return declarations;
+};
+
+const evernoteOnlyAttributes = ['lang', 'accesskey', 'tabindex'];
+
+// Evernote's custom properties, such as --en-codeblock, mean nothing outside Evernote
+const withoutEvernoteAttributes = (attributes: Attributes) => {
+	const output: Attributes = {};
+	for (const [name, value] of Object.entries(attributes ?? {})) {
+		if (evernoteOnlyAttributes.includes(name.toLowerCase())) continue;
+		if (name.toLowerCase() === 'style') {
+			const declarations = splitStyleDeclarations(value).filter(d => !/^\s*-{1,2}(en|evernote)-/i.test(d));
+			if (declarations.every(d => !d.trim())) continue;
+			output[name] = declarations.join(';');
+		} else {
+			output[name] = value;
+		}
+	}
+	return output;
+};
+
 interface Section {
 	type: 'text';
 	lines: string[];
@@ -108,7 +151,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 			}
 
 			const tagName = node.name.toLowerCase();
-			const attributesStr = resourceUtils.attributesToStr(node.attributes);
+			const attributesStr = resourceUtils.attributesToStr(withoutEvernoteAttributes(node.attributes));
 			const nodeAttributes = attributeToLowerCase(node);
 			const richLink = richLinkFromStyle(this, nodeAttributes.style);
 
@@ -136,7 +179,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[], tasks: Extract
 				// means it's an attachment. It will be appended along with the
 				// other remaining resources at the bottom of the markdown text.
 				if (resource && !!resource.id) {
-					section.lines = addResourceTag(section.lines, resource, nodeAttributes);
+					section.lines = addResourceTag(section.lines, resource, withoutEvernoteAttributes(nodeAttributes));
 				} else if (stats) {
 					stats.missingResources++;
 				}
