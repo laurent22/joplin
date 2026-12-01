@@ -8,20 +8,23 @@ import DialogTitle from '../DialogTitle';
 
 export interface EnexImportChoice {
 	webClipsAsHtml: boolean;
+	keepColors: boolean;
 	updateEarlierImport: boolean;
 }
 
 interface Props {
 	themeId: number;
 	dispatch: Dispatch;
-	askWebClips: boolean;
+	isMarkdownImport: boolean;
 	webClipsAsHtml: boolean;
+	keepColors: boolean;
 	updateEarlierImport?: boolean;
 	onClose: (choice: EnexImportChoice|null)=> void;
 }
 
 export default function(props: Props) {
 	const [webClipsAsHtml, setWebClipsAsHtml] = useState(props.webClipsAsHtml);
+	const [keepColors, setKeepColors] = useState(props.keepColors);
 	const [updateEarlierImport, setUpdateEarlierImport] = useState(!!props.updateEarlierImport);
 
 	const { onClose } = props;
@@ -32,11 +35,11 @@ export default function(props: Props) {
 
 	const onButtonRowClick = useCallback((event: ClickEvent) => {
 		if (event.buttonName === 'ok') {
-			onClose({ webClipsAsHtml, updateEarlierImport });
+			onClose({ webClipsAsHtml, keepColors, updateEarlierImport });
 		} else {
 			onClose(null);
 		}
-	}, [onClose, webClipsAsHtml, updateEarlierImport]);
+	}, [onClose, webClipsAsHtml, keepColors, updateEarlierImport]);
 
 	const renderWebClips = () => {
 		return (
@@ -64,12 +67,27 @@ export default function(props: Props) {
 		);
 	};
 
+	const renderColors = () => {
+		return <>
+			<label className="option">
+				<input
+					type="checkbox"
+					checked={keepColors}
+					onChange={event => setKeepColors(event.target.checked)}
+				/>
+				{_('Keep text colours')}
+			</label>
+			<p className="hint">{_('Markdown has no colours, so coloured text is wrapped in HTML tags, which makes the notes harder to edit.')}</p>
+		</>;
+	};
+
 	return (
 		<Dialog onCancel={onCancel} className="enex-import-dialog">
 			<div className="dialog-root">
 				<DialogTitle title={_('Evernote import')}/>
 				<div className="dialog-content">
-					{props.askWebClips && renderWebClips()}
+					{props.isMarkdownImport && renderWebClips()}
+					{props.isMarkdownImport && renderColors()}
 					<label className="option">
 						<input
 							type="checkbox"

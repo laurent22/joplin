@@ -35,7 +35,7 @@
 	<title>Plain note</title>
 	<content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
-<en-note><div>Plain content</div></en-note>
+<en-note><div>Plain <span style="color: #cc0000;">content</span></div></en-note>
 ]]>
 	</content>
 	<created>20260101T000000Z</created>

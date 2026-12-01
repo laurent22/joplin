@@ -11,14 +11,15 @@ shim.setReactDom(ReactDom);
 HTMLDialogElement.prototype.showModal = function() { this.open = true; };
 HTMLDialogElement.prototype.close = function() { this.open = false; };
 
-const renderDialog = (askWebClips: boolean, updateEarlierImport = false) => {
+const renderDialog = (isMarkdownImport: boolean, updateEarlierImport = false) => {
 	const onClose = jest.fn();
 	render(
 		<EnexImportDialog
 			themeId={1}
 			dispatch={jest.fn()}
-			askWebClips={askWebClips}
+			isMarkdownImport={isMarkdownImport}
 			webClipsAsHtml={false}
+			keepColors={false}
 			updateEarlierImport={updateEarlierImport}
 			onClose={onClose}
 		/>,
@@ -27,24 +28,26 @@ const renderDialog = (askWebClips: boolean, updateEarlierImport = false) => {
 };
 
 describe('EnexImportDialog/Dialog', () => {
-	test('should only ask about web clips for Markdown imports', () => {
+	test('should only ask about web clips and colours for Markdown imports', () => {
 		renderDialog(false);
 		expect(screen.queryByLabelText('Import as HTML')).toBeNull();
+		expect(screen.queryByLabelText('Keep text colours')).toBeNull();
 		expect(screen.getByLabelText('Update notes from an earlier import')).toBeTruthy();
 	});
 
 	test('should return the choices when importing', () => {
 		const onClose = renderDialog(true);
 		fireEvent.click(screen.getByLabelText('Import as HTML'));
+		fireEvent.click(screen.getByLabelText('Keep text colours'));
 		fireEvent.click(screen.getByLabelText('Update notes from an earlier import'));
 		fireEvent.click(screen.getByText('Import'));
-		expect(onClose).toHaveBeenCalledWith({ webClipsAsHtml: true, updateEarlierImport: true });
+		expect(onClose).toHaveBeenCalledWith({ webClipsAsHtml: true, keepColors: true, updateEarlierImport: true });
 	});
 
 	test('should use the preset options as initial values', () => {
 		const onClose = renderDialog(false, true);
 		fireEvent.click(screen.getByText('Import'));
-		expect(onClose).toHaveBeenCalledWith({ webClipsAsHtml: false, updateEarlierImport: true });
+		expect(onClose).toHaveBeenCalledWith({ webClipsAsHtml: false, keepColors: false, updateEarlierImport: true });
 	});
 
 	test('should return null when cancelled', () => {

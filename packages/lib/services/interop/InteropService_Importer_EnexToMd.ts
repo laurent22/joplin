@@ -141,7 +141,11 @@ export default class InteropService_Importer_EnexToMd extends InteropService_Imp
 			this.options_.destinationFolder,
 			this.sourcePath_,
 			this.metadata().fileExtensions,
-			{ ...this.options_, webClipsAsHtml: this.options_.webClipsAsHtml ?? Setting.value('import.enexWebClipsAsHtml') },
+			{
+				...this.options_,
+				webClipsAsHtml: this.options_.webClipsAsHtml ?? Setting.value('import.enexWebClipsAsHtml'),
+				keepColors: this.options_.keepColors ?? Setting.value('import.enexKeepTextColors'),
+			},
 		);
 	}
 

@@ -61,6 +61,9 @@ export interface ImportOptions {
 	// Only supported by the ENEX importer. Imports full-page and article web clips as HTML notes when importing as Markdown.
 	webClipsAsHtml?: boolean;
 
+	// Only supported by the ENEX importer. Keeps text colours as HTML spans when importing as Markdown.
+	keepColors?: boolean;
+
 	// Only supported by the ENEX importer. Notebook for the import report note when there is no Joplin Cloud inbox.
 	reportFolderId?: string;
 

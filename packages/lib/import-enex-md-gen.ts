@@ -64,6 +64,15 @@ interface ParserState {
 	enCrypt?: EnCrypt;
 	// Depth inside an element whose content is replaced, such as a rich link
 	skipDepth: number;
+	// One entry per open span or font element, for those that got a coloured <span>
+	colorSpans: (ColorSpan|null)[];
+}
+
+interface ColorSpan {
+	section: Section;
+	index: number;
+	tag: string;
+	hasText: boolean;
 }
 
 interface EnCrypt {
@@ -302,7 +311,8 @@ const isPlainParagraph = function(line: string) {
 	// Note: if a line is no longer than 80 characters, we don't consider it's a paragraph, which
 	// means no newlines will be added before or after. This is to handle text that has been
 	// written with "hard" new lines.
-	if (!line || line.length < 80) return false;
+	// Colour spans don't count, as they're not visible
+	if (!line || line.replace(/<\/?span[^>]*>/g, '').length < 80) return false;
 
 	if (isListItem(line)) return false;
 	if (isHeading(line)) return false;
@@ -444,6 +454,10 @@ function tagAttributeToMdText(attr: string): string {
 }
 
 
+export interface EnexXmlToMdOptions {
+	keepColors?: boolean;
+}
+
 interface AddResourceOptions {
 	alt?: string;
 	width?: number;
@@ -513,7 +527,7 @@ function isAnchor(n: string) {
 }
 
 function isIgnoredEndTag(n: string) {
-	return ['en-note', 'en-todo', 'body', 'html', 'font', 'br', 'hr', 'tbody', 'img', 'abbr', 'cite', 'thead', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0;
+	return ['en-note', 'en-todo', 'body', 'html', 'br', 'hr', 'tbody', 'img', 'abbr', 'cite', 'thead', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0;
 }
 
 function isListTag(n: string) {
@@ -629,6 +643,37 @@ function isSpanStyleItalic(attributes: { style?: string }) {
 	style = style.replace(/\s+/g, '');
 	return (style.toLowerCase().includes('font-style:italic'));
 }
+
+const achromaticColorNames = ['black', 'white', 'gray', 'grey', 'silver', 'lightgray', 'lightgrey', 'darkgray', 'darkgrey', 'dimgray', 'dimgrey', 'gainsboro', 'whitesmoke', 'transparent', 'currentcolor', 'inherit', 'initial', 'unset', 'revert'];
+
+// Web pages, and so web clips, set greys, black and white everywhere, which would only clutter the Markdown
+const isVisibleColor = (value: string) => {
+	const hex = value.match(/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/);
+	const rgb = value.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/);
+	let channels: number[];
+	let alpha = 1;
+	if (hex) {
+		const digits = hex[1].length <= 4 ? hex[1].replace(/./g, '$&$&') : hex[1];
+		channels = [0, 2, 4].map(i => parseInt(digits.substring(i, i + 2), 16));
+		if (digits.length === 8) alpha = parseInt(digits.substring(6), 16) / 255;
+	} else if (rgb) {
+		channels = rgb.slice(1, 4).map(Number);
+		if (rgb[4] !== undefined) alpha = Number(rgb[4]);
+	} else {
+		return /^[a-z]+$/.test(value) && !achromaticColorNames.includes(value);
+	}
+	return alpha >= 0.5 && Math.max(...channels) - Math.min(...channels) >= 48;
+};
+
+const colorStyle = (context: SaxContext, attributes: Record<string, string>) => {
+	const color = cssValue(context, attributes.style, 'color') ?? attributes.color?.trim().toLowerCase();
+	const backgroundColor = cssValue(context, attributes.style, 'background-color');
+	// A background is only readable with the text colour it was chosen for, which may well be white
+	if (backgroundColor && isVisibleColor(backgroundColor) && color && /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,]+\)|[a-z]+)$/.test(color)) {
+		return `color: ${color}; background-color: ${backgroundColor}`;
+	}
+	return color && isVisibleColor(color) ? `color: ${color}` : '';
+};
 
 function displaySaxWarning(context: SaxContext, message: string) {
 	const line = [];
@@ -749,7 +794,7 @@ const createEnMediaResolver = (resources: ResourceEntity[]) => {
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream is a node Readable; sax-stream consumes it and reuses the underlying handle
-function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats): Promise<EnexXmlToMdArrayResult> {
+function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats, mdOptions: EnexXmlToMdOptions): Promise<EnexXmlToMdArrayResult> {
 	const { remainingResources, resolveEnMedia } = createEnMediaResolver(resources);
 
 	return new Promise((resolve) => {
@@ -762,6 +807,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			spanAttributes: [],
 			tags: [],
 			skipDepth: 0,
+			colorSpans: [],
 		};
 
 		const options = {};
@@ -802,6 +848,18 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			return output;
 		};
 
+		// The colour is dropped when the element held no text, or blocks, which a span can't wrap in Markdown
+		const closeColorSpan = () => {
+			const colorSpan = state.colorSpans.pop();
+			if (!colorSpan || colorSpan.section.lines[colorSpan.index] !== colorSpan.tag) return;
+			const content = colorSpan.section.lines.slice(colorSpan.index + 1);
+			if (colorSpan.hasText && colorSpan.section === section && content.every(l => typeof l === 'string' && ![BLOCK_OPEN, BLOCK_CLOSE, NEWLINE, NEWLINE_MERGED].includes(l))) {
+				section.lines.push('</span>');
+			} else {
+				colorSpan.section.lines.splice(colorSpan.index, 1);
+			}
+		};
+
 		saxStream.on('text', (text: string) => {
 			if (state.skipDepth) return;
 			if (state.enCrypt) {
@@ -818,6 +876,11 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 
 			text = !state.inPre ? unwrapInnerText(text) : text;
 			if (!state.inCode.length) text = escapeMdText(text, !!state.anchorAttributes.length);
+			if (text.trim()) {
+				for (const colorSpan of state.colorSpans) {
+					if (colorSpan) colorSpan.hasText = true;
+				}
+			}
 			section.lines = collapseWhiteSpaceAndAppend(section.lines, state, text);
 		});
 
@@ -1079,10 +1142,10 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				} else if (stats) {
 					stats.missingResources++;
 				}
-			} else if (n === 'span') {
-				if (isSpanWithStyle(nodeAttributes)) {
+			} else if (n === 'span' || n === 'font') {
+				if (n === 'span') state.spanAttributes.push(nodeAttributes);
+				if (n === 'span' && isSpanWithStyle(nodeAttributes)) {
 					// Found style(s) in span tag
-					state.spanAttributes.push(nodeAttributes);
 					if (isSpanStyleBold(nodeAttributes)) {
 						// Applying style found in span tag: bold'
 						section.lines.push('**');
@@ -1092,7 +1155,11 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 						section.lines.push('*');
 					}
 				}
-			} else if (['font', 'cite', 'abbr', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0) {
+				const style = mdOptions.keepColors && !state.inCode.length && !state.anchorAttributes.length ? colorStyle(this, nodeAttributes) : '';
+				const tag = style ? `<span style="${style}">` : '';
+				state.colorSpans.push(tag ? { section, index: section.lines.length, tag, hasText: false } : null);
+				if (tag) section.lines.push(tag);
+			} else if (['cite', 'abbr', 'small', 'tt', 'colgroup', 'col', 'ins', 'caption', 'var', 'map', 'area'].indexOf(n) >= 0) {
 				// Inline tags that can be ignored in Markdown
 			} else {
 				if (stats) stats.unsupportedTags.set(n, (stats.unsupportedTags.get(n) ?? 0) + 1);
@@ -1148,6 +1215,8 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				if (section && section.parent) section = section.parent;
 			} else if (n === 'table') {
 				if (section && section.parent) section = section.parent;
+			} else if (n === 'font') {
+				closeColorSpan();
 			} else if (isIgnoredEndTag(n)) {
 				// Skip
 			} else if (isListTag(n)) {
@@ -1294,6 +1363,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 			} else if (n === 'en-media') {
 				// Skip
 			} else if (n === 'span') {
+				closeColorSpan();
 				const attributes = state.spanAttributes.pop();
 				if (isSpanWithStyle(attributes)) {
 					if (isSpanStyleBold(attributes)) {
@@ -1577,9 +1647,9 @@ function renderLines(lines: any[]) {
 	return mdLines;
 }
 
-async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats = null) {
+async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[], stats: EnexConversionStats = null, options: EnexXmlToMdOptions = {}) {
 	const stream = stringToStream(xmlString);
-	const result = await enexXmlToMdArray(stream, resources, tasks, stats);
+	const result = await enexXmlToMdArray(stream, resources, tasks, stats, options);
 
 	let mdLines = renderLines(result.content.lines);
 

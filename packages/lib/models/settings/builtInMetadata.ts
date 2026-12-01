@@ -1977,6 +1977,18 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			description: () => _('When importing Evernote files as Markdown, full-page and article web clips are imported as HTML notes instead, which keeps their layout.'),
 		},
 
+		'import.enexKeepTextColors': {
+			value: false,
+			type: SettingItemType.Bool,
+			storage: SettingStorage.File,
+			isGlobal: true,
+			public: true,
+			advanced: true,
+			appTypes: [AppType.Desktop, AppType.Cli],
+			label: () => _('Keep text colours when importing Evernote notes as Markdown'),
+			description: () => _('Coloured text is wrapped in HTML tags, since Markdown has no colours.'),
+		},
+
 		useCustomPdfViewer: {
 			value: false,
 			type: SettingItemType.Bool,

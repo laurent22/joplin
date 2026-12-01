@@ -348,6 +348,7 @@ export interface ImportOptions {
 	onError?: (error: Error)=> void;
 	outputFormat?: string;
 	webClipsAsHtml?: boolean;
+	keepColors?: boolean;
 	batchSize?: number;
 	reportFolderId?: string;
 	report?: EnexImportReport;
@@ -689,7 +690,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					const stats = newConversionStats();
 					const body: string = outputHtml ?
 						await enexXmlToHtml(bodyXml, enexResources, note.tasks, stats) :
-						await enexXmlToMd(bodyXml, enexResources, note.tasks, stats);
+						await enexXmlToMd(bodyXml, enexResources, note.tasks, stats, { keepColors: importOptions.keepColors });
 					delete note.bodyXml;
 
 					// --------------------------------------------------------

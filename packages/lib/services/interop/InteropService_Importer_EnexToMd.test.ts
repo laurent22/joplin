@@ -106,6 +106,14 @@ describe('InteropService_Importer_EnexToMd', () => {
 		expect(notes.find(n => n.title === 'Plain note').markup_language).toBe(MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN);
 	});
 
+	it.each([false, true])('should keep text colours in Markdown if the setting is enabled: %s', async (keepColors) => {
+		Setting.setValue('import.enexKeepTextColors', keepColors);
+		await importTestFile('web_clips.enex');
+
+		const body = (await Note.all()).find(n => n.title === 'Plain note').body;
+		expect(body).toBe(keepColors ? 'Plain <span style="color: #cc0000">content</span>' : 'Plain content');
+	});
+
 	it('should import notes even if the file contains unescaped ampersands', async () => {
 		const errors: Error[] = [];
 		await importTestFile('unescaped_ampersand.enex', error => errors.push(error));

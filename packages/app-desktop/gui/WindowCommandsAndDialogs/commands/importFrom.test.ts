@@ -4,6 +4,7 @@ import CommandService, { CommandContext } from '@joplin/lib/services/CommandServ
 import InteropService from '@joplin/lib/services/interop/InteropService';
 import { FileSystemItem, ImportModuleOutputFormat, ImportOptions } from '@joplin/lib/services/interop/types';
 import { WindowControl } from '../utils/useWindowControl';
+import Setting from '@joplin/lib/models/Setting';
 
 jest.mock('../../../services/bridge', () => ({
 	__esModule: true,
@@ -44,5 +45,24 @@ describe('importFrom', () => {
 
 		const devToolsCalls = dispatch.mock.calls.filter(([action]) => action.type === 'NOTE_DEVTOOLS_SET');
 		expect(devToolsCalls.length).toBe(expectDevTools ? 1 : 0);
+	});
+
+	test('should pass the ENEX dialog choices to the import and remember them', async () => {
+		const importSpy = jest.spyOn(InteropService.instance(), 'import').mockResolvedValue({ warnings: [] });
+		const dispatch = jest.fn(action => {
+			if (action.type === 'DIALOG_OPEN') action.props.onClose({ webClipsAsHtml: true, keepColors: true, updateEarlierImport: false });
+		});
+		const context = { state: { selectedFolderId: '' }, dispatch } as unknown as CommandContext;
+
+		await runtime({} as WindowControl).execute(context, {
+			sourcePath: '/path/to/file.enex',
+			sourceType: FileSystemItem.File,
+			destinationFolderId: null,
+			importFormat: 'enex',
+			outputFormat: ImportModuleOutputFormat.Markdown,
+		});
+
+		expect(importSpy).toHaveBeenCalledWith(expect.objectContaining({ webClipsAsHtml: true, keepColors: true }));
+		expect(Setting.value('import.enexKeepTextColors')).toBe(true);
 	});
 });

@@ -82,15 +82,19 @@ export interface ImportCommandOptions {
 	importFormat: string;
 	outputFormat: ImportModuleOutputFormat;
 	webClipsAsHtml?: boolean;
+	keepColors?: boolean;
 	updateEarlierImport?: boolean;
 }
 
-// Returns null if cancelled. The web clip choice is saved so that it's the default next time.
-const promptForEnexImport = (dispatch: Dispatch, askWebClips: boolean, options: ImportCommandOptions) => {
+// Returns null if cancelled. The Markdown choices are saved so that they're the default next time.
+const promptForEnexImport = (dispatch: Dispatch, isMarkdownImport: boolean, options: ImportCommandOptions) => {
 	return new Promise<EnexImportChoice|null>(resolve => {
 		const onClose = (choice: EnexImportChoice|null) => {
 			dispatch({ type: 'DIALOG_CLOSE', name: 'enexImport' });
-			if (choice && askWebClips) Setting.setValue('import.enexWebClipsAsHtml', choice.webClipsAsHtml);
+			if (choice && isMarkdownImport) {
+				Setting.setValue('import.enexWebClipsAsHtml', choice.webClipsAsHtml);
+				Setting.setValue('import.enexKeepTextColors', choice.keepColors);
+			}
 			resolve(choice);
 		};
 
@@ -99,8 +103,9 @@ const promptForEnexImport = (dispatch: Dispatch, askWebClips: boolean, options: 
 			name: 'enexImport',
 			isOpen: true,
 			props: {
-				askWebClips,
+				isMarkdownImport,
 				webClipsAsHtml: options.webClipsAsHtml ?? Setting.value('import.enexWebClipsAsHtml'),
+				keepColors: options.keepColors ?? Setting.value('import.enexKeepTextColors'),
 				updateEarlierImport: !!options.updateEarlierImport,
 				onClose,
 			},
@@ -202,7 +207,7 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 			if (options.importFormat === 'enex') {
 				const choice = await promptForEnexImport(context.dispatch, options.outputFormat !== ImportModuleOutputFormat.Html, options);
 				if (!choice) return null;
-				options = { ...options, webClipsAsHtml: choice.webClipsAsHtml, updateEarlierImport: choice.updateEarlierImport };
+				options = { ...options, webClipsAsHtml: choice.webClipsAsHtml, keepColors: choice.keepColors, updateEarlierImport: choice.updateEarlierImport };
 			}
 
 			const modalMessage = _('Importing from "%s" as "%s" format. Please wait...', sourcePath, options.importFormat);
@@ -215,6 +220,7 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 				format: options.importFormat,
 				outputFormat: options.outputFormat,
 				webClipsAsHtml: options.webClipsAsHtml,
+				keepColors: options.keepColors,
 				updateEarlierImport: options.updateEarlierImport,
 				onProgress: (status: Record<string, unknown>) => {
 					const statusStrings: string[] = Object.keys(status).map((key: string) => {

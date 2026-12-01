@@ -390,3 +390,10 @@ ponyfill
 xcarchive
 richlink
 accesskey
+lightgray
+darkgray
+darkgrey
+dimgray
+dimgrey
+gainsboro
+whitesmoke

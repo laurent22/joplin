@@ -47,7 +47,7 @@ describe('import-enex-md-gen', () => {
 			const html = await shim.fsDriver().readFile(htmlPath);
 			let expectedMd = await shim.fsDriver().readFile(mdPath);
 
-			let actualMd = await enexXmlToMd(`<div>${html}</div>`, []);
+			let actualMd = await enexXmlToMd(`<div>${html}</div>`, [], [], null, { keepColors: true });
 
 			if (os.EOL === '\r\n') {
 				expectedMd = expectedMd.replace(/\r\n/g, '\n');
@@ -321,6 +321,12 @@ describe('import-enex-md-gen', () => {
 		expect(noteByTitle('Plain note').markup_language).toBe(markdown);
 		expect(noteByTitle('Article clip').body).toContain(`:/${noteByTitle('Plain note').id}`);
 		if (webClipsAsHtml) expect(noteByTitle('Article clip').body).toContain('color:#336699">Left column</td>');
+	});
+
+	it('should only keep text colours if enabled', async () => {
+		const html = await readExpectedFile('text_colors.html');
+		expect(await enexXmlToMd(`<div>${html}</div>`, [], [], null, { keepColors: true })).toContain('<span style="color: #18a841">');
+		expect(await enexXmlToMd(`<div>${html}</div>`, [])).not.toContain('<span');
 	});
 
 	it('should resolve note links', async () => {
