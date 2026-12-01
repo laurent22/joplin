@@ -874,6 +874,10 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				return;
 			}
 
+			// Indentation between blocks would otherwise keep them from merging and add blank lines
+			const last = section.lines[section.lines.length - 1];
+			if (!state.inPre && !state.inCode.length && (last === BLOCK_OPEN || last === BLOCK_CLOSE) && [...text].every(isWhiteSpace)) return;
+
 			text = !state.inPre ? unwrapInnerText(text) : text;
 			if (!state.inCode.length) text = escapeMdText(text, !!state.anchorAttributes.length);
 			if (text.trim()) {
