@@ -23,7 +23,7 @@ export interface ReportNoteRef {
 	title: string;
 }
 
-export type ReimportOutcome = 'updated' | 'overwritten' | 'kept' | 'both' | 'trashed' | 'locked' | 'ambiguous' | 'possiblyRenamed';
+export type ReimportOutcome = 'updated' | 'overwritten' | 'kept' | 'both' | 'trashed' | 'locked' | 'ambiguous' | 'duplicates' | 'possiblyRenamed';
 
 interface NoteCount {
 	note: ReportNoteRef;
@@ -46,6 +46,7 @@ export class EnexImportReport {
 	private unresolvedLinks_: ReportNoteRef[] = [];
 	private outcomes_ = new Map<ReimportOutcome, OutcomeEntry[]>();
 	private isReimport_ = false;
+	private newNoteCount_ = 0;
 
 	public addFailure(what: string, error: Error) {
 		this.failures_.push({ what, message: error.message });
@@ -66,6 +67,10 @@ export class EnexImportReport {
 	public addReimportOutcome(outcome: ReimportOutcome, note: ReportNoteRef, related: ReportNoteRef[] = []) {
 		if (!this.outcomes_.has(outcome)) this.outcomes_.set(outcome, []);
 		this.outcomes_.get(outcome).push({ note, related });
+	}
+
+	public addNewNote() {
+		this.newNoteCount_++;
 	}
 
 	public markReimport() {
@@ -97,7 +102,8 @@ export class EnexImportReport {
 		};
 
 		const updated = this.outcomes_.get('updated')?.length ?? 0;
-		if (updated) output.push(_('Notes updated in place: %d', updated), '');
+		if (updated || this.isReimport_) output.push(_('Notes updated in place: %d', updated), '');
+		if (this.isReimport_) output.push(_('Notes imported as new: %d', this.newNoteCount_), '');
 
 		addSection(_('Failed'), this.failures_.map(f => `${f.what}: ${f.message}`));
 		addSection(_('Missing attachments'), this.missingResources_.map(m => `${noteLink(m.note)}: ${m.count}`));
@@ -110,6 +116,7 @@ export class EnexImportReport {
 		addOutcomeSection('trashed', _('In the trash – not updated'));
 		addOutcomeSection('locked', _('Locked – not updated'));
 		addOutcomeSection('ambiguous', _('Several matches – imported as new'));
+		addOutcomeSection('duplicates', _('Several matches – one updated'));
 		addOutcomeSection('possiblyRenamed', _('Possibly renamed'));
 
 		return output.join('\n').trim();

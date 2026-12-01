@@ -128,6 +128,7 @@ packages/app-cli/app/command-export-sync-status.js
 packages/app-cli/app/command-export.js
 packages/app-cli/app/command-geoloc.js
 packages/app-cli/app/command-help.js
+packages/app-cli/app/command-import.test.js
 packages/app-cli/app/command-import.js
 packages/app-cli/app/command-keymap.js
 packages/app-cli/app/command-ls.js
@@ -1565,6 +1566,8 @@ packages/lib/import-enex-html-gen.test.js
 packages/lib/import-enex-html-gen.js
 packages/lib/import-enex-md-gen.test.js
 packages/lib/import-enex-md-gen.js
+packages/lib/import-enex-reimport.test.js
+packages/lib/import-enex-reimport.js
 packages/lib/import-enex-report.test.js
 packages/lib/import-enex-report.js
 packages/lib/import-enex.js
@@ -1838,6 +1841,7 @@ packages/lib/services/interop/InteropService_Exporter_Md_frontmatter.js
 packages/lib/services/interop/InteropService_Exporter_Raw.js
 packages/lib/services/interop/InteropService_Importer_Base.js
 packages/lib/services/interop/InteropService_Importer_Custom.js
+packages/lib/services/interop/InteropService_Importer_EnexReimport.test.js
 packages/lib/services/interop/InteropService_Importer_EnexToHtml.js
 packages/lib/services/interop/InteropService_Importer_EnexToMd.test.js
 packages/lib/services/interop/InteropService_Importer_EnexToMd.js

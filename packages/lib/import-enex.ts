@@ -7,6 +7,7 @@ import shim from './shim';
 import { NoteEntity, ResourceEntity, ResourceOcrStatus, TagEntity } from './services/database/types';
 import { enexXmlToMd, ExtractedTask, TaskDate } from './import-enex-md-gen';
 import { EnexImportReport, newConversionStats } from './import-enex-report';
+import { EnexReimportIndex, OnChangedNote, planReimport, updateNoteFromEnex } from './import-enex-reimport';
 import { MarkupToHtml } from '@joplin/renderer';
 import { fileExtension, friendlySafeFilename, safeFileExtension } from './path-utils';
 import { extractUrls as extractUrlsFromHtml, htmlentitiesDecode } from '@joplin/utils/html';
@@ -350,9 +351,12 @@ export interface ImportOptions {
 	batchSize?: number;
 	reportFolderId?: string;
 	report?: EnexImportReport;
+	updateEarlierImport?: boolean;
+	onChangedNote?: OnChangedNote;
+	reimportIndex?: EnexReimportIndex;
 }
 
-async function saveNoteToStorage(note: ExtractedNote, tagsByTitle: Map<string, TagEntity>) {
+async function saveNoteToStorage(note: ExtractedNote, tagsByTitle: Map<string, TagEntity>, isUpdate = false) {
 	note = Note.filter(note) as ExtractedNote;
 
 	const result = {
@@ -366,10 +370,14 @@ async function saveNoteToStorage(note: ExtractedNote, tagsByTitle: Map<string, T
 	const notesTagged = await saveNoteTags(note, tagsByTitle);
 	result.notesTagged += notesTagged;
 
-	await Note.save(note, {
-		isNew: true,
-		autoTimestamp: false,
-	});
+	if (isUpdate) {
+		await updateNoteFromEnex(note.id, note);
+	} else {
+		await Note.save(note, {
+			isNew: true,
+			autoTimestamp: false,
+		});
+	}
 
 	return result;
 }
@@ -478,6 +486,8 @@ export interface RecoverableError extends Error {
 export const isRecoverableError = (error: Error | string) => {
 	return typeof error !== 'string' && !!(error as RecoverableError).recoverable;
 };
+
+const noteRef = (note: NoteEntity) => ({ id: note.id, title: note.title });
 
 const isEvernoteUrl = (url: string) => {
 	url = url.toLowerCase();
@@ -598,6 +608,12 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 		const noteTitlesToIds = new Map<string, string[]>();
 		const tagsByTitle = new Map<string, TagEntity>();
 
+		const addNoteTitleId = (title: string, id: string) => {
+			if (!noteTitlesToIds.has(title)) noteTitlesToIds.set(title, []);
+			// The same note can appear twice in a re-import and then update the same existing note
+			if (!noteTitlesToIds.get(title).includes(id)) noteTitlesToIds.get(title).push(id);
+		};
+
 		const createErrorWithNoteTitle = (fnThis: { _parser?: SaxParser } | null, error: Error) => {
 			const line = [];
 
@@ -699,20 +715,42 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// that case
 					if (!note.updated_time) note.updated_time = note.created_time;
 
-					const result = await saveNoteToStorage(note, tagsByTitle);
+					const plan = importOptions.reimportIndex ? await planReimport(
+						importOptions.reimportIndex.match(note.title ?? '', note.created_time, note.updated_time, note.markup_language),
+						note,
+						importOptions.onChangedNote,
+					) : null;
+
+					if (plan?.kind === 'skip') {
+						importOptions.report?.addReimportOutcome(plan.outcome, noteRef(plan.existing));
+						if (plan.outcome !== 'trashed') addNoteTitleId(note.title, plan.existing.id);
+						progressState.skipped++;
+						importOptions.onProgress(progressState);
+						continue;
+					}
+
+					if (plan?.kind === 'update') note.id = plan.existing.id;
+
+					const result = await saveNoteToStorage(note, tagsByTitle, plan?.kind === 'update');
 
 					importOptions.report?.addConversionStats({ id: note.id, title: note.title }, stats);
+					if (plan?.outcome) importOptions.report?.addReimportOutcome(plan.outcome, noteRef(note), plan.kind === 'create' ? plan.related.map(noteRef) : []);
+					if (plan?.kind === 'update' && plan.duplicates.length) importOptions.report?.addReimportOutcome('duplicates', noteRef(note), plan.duplicates.map(noteRef));
 
 					createdNoteIds.push(note.id);
-					if (!noteTitlesToIds.has(note.title)) noteTitlesToIds.set(note.title, []);
-					noteTitlesToIds.get(note.title).push(note.id);
+					addNoteTitleId(note.title, note.id);
 					savedNotes.push({
 						id: note.id,
 						body: note.body,
 						markup_language: note.markup_language,
 					});
 
-					progressState.created++;
+					if (plan?.kind === 'update') {
+						progressState.updated++;
+					} else {
+						progressState.created++;
+						importOptions.report?.addNewNote();
+					}
 					progressState.resourcesCreated += result.resourcesCreated;
 					progressState.notesTagged += result.notesTagged;
 					importOptions.onProgress(progressState);
@@ -959,6 +997,7 @@ export default async function importEnex(parentFolderId: string, filePath: strin
 	if (!('onProgress' in importOptions)) importOptions.onProgress = function() {};
 	if (!('onError' in importOptions)) importOptions.onError = function() {};
 	if (!('batchSize' in importOptions)) importOptions.batchSize = 10;
+	if (importOptions.updateEarlierImport && !importOptions.reimportIndex) importOptions.reimportIndex = await EnexReimportIndex.create();
 
 	const result = await parseNotes(parentFolderId, filePath, importOptions);
 

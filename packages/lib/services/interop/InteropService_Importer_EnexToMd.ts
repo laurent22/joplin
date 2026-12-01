@@ -8,26 +8,43 @@ import shim from '../../shim';
 import { filename } from '../../path-utils';
 import Note from '../../models/Note';
 import Setting from '../../models/Setting';
+import { unique } from '../../array';
 import { EnexImportReport, saveImportReport } from '../../import-enex-report';
 import { _ } from '../../locale';
+import { EnexReimportIndex } from '../../import-enex-reimport';
 
-const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, report: EnexImportReport, parentFolderId = '') => {
+interface ImportRun {
+	report: EnexImportReport;
+	reimportIndex: EnexReimportIndex|null;
+	createdFolderIds: string[];
+}
+
+const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, run: ImportRun, parentFolderId = '') => {
 	if (!destFolder) {
 		const folderTitle = await Folder.findUniqueItemTitle(filename(sourcePath), parentFolderId || null);
 		destFolder = await Folder.save({ title: folderTitle, parent_id: parentFolderId });
+		run.createdFolderIds.push(destFolder.id);
 	}
 
-	return await importEnex(destFolder.id, sourcePath, { ...options, report });
+	return await importEnex(destFolder.id, sourcePath, { ...options, report: run.report, reimportIndex: run.reimportIndex });
 };
 
-const restoreCrossFolderLinks = async (noteIds: string[], noteTitlesToIds: Map<string, string[]>) => {
+// Folders are created before their subfolders, so going backwards removes children first
+const removeEmptyFolders = async (folderIds: string[]) => {
+	for (const id of [...folderIds].reverse()) {
+		if (await Folder.noteCount(id) || (await Folder.subFolderIds(id)).length) continue;
+		await Folder.delete(id, { deleteChildren: false });
+	}
+};
+
+const restoreCrossFolderLinks = async (noteIds: string[], noteTitlesToIds: Map<string, string[]>, reimportIndex: EnexReimportIndex|null) => {
 	const readNotes = async function*() {
 		for (const id of noteIds) {
 			const note = await Note.load(id, { fields: ['id', 'body', 'markup_language'] });
 			yield { id: note.id, body: note.body, markup_language: note.markup_language };
 		}
 	};
-	const titleToIds = (title: string) => noteTitlesToIds.get(title) ?? [];
+	const titleToIds = (title: string) => noteTitlesToIds.get(title) ?? reimportIndex?.liveNoteIdsByTitle(title) ?? [];
 
 	const { noteIdsWithUnresolvedLinks } = await restoreEnexNoteLinks(
 		readNotes(),
@@ -40,6 +57,12 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 	sourcePath = rtrimSlashes(sourcePath);
 
 	const report = new EnexImportReport();
+	if (options.updateEarlierImport) report.markReimport();
+	const run: ImportRun = {
+		report,
+		reimportIndex: options.updateEarlierImport ? await EnexReimportIndex.create() : null,
+		createdFolderIds: [],
+	};
 	let unresolvedNoteIds: string[] = [];
 	const reportFolderIds = [options.reportFolderId];
 
@@ -58,6 +81,7 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 			const title = dir.substring(separatorIndex + 1);
 			const folder = await Folder.save({ title: await Folder.findUniqueItemTitle(title, parentId || null), parent_id: parentId });
 			folderIdsByDir.set(dir, folder.id);
+			run.createdFolderIds.push(folder.id);
 			return folder.id;
 		};
 
@@ -71,11 +95,11 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 
 			try {
 				const parentFolderId = await folderIdForDir(pathParts.slice(0, -1).join('/'));
-				const importResult = await doImportEnex(null, fullPath, options, report, parentFolderId);
+				const importResult = await doImportEnex(null, fullPath, options, run, parentFolderId);
 				notesWithUnresolvedLinks.push(...importResult.noteIdsWithUnresolvedLinks);
 				importedFolderIds.add(importResult.parentFolderId);
 				for (const [title, ids] of importResult.noteTitlesToIds) {
-					noteTitlesToIds.set(title, [...(noteTitlesToIds.get(title) ?? []), ...ids]);
+					noteTitlesToIds.set(title, unique([...(noteTitlesToIds.get(title) ?? []), ...ids]));
 				}
 			} catch (error) {
 				report.addFailure(fullPath, error);
@@ -83,17 +107,20 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 			}
 		}
 
-		unresolvedNoteIds = await restoreCrossFolderLinks(notesWithUnresolvedLinks, noteTitlesToIds);
+		unresolvedNoteIds = await restoreCrossFolderLinks(notesWithUnresolvedLinks, noteTitlesToIds, run.reimportIndex);
 		reportFolderIds.push(...importedFolderIds);
 	} else {
-		const importResult = await doImportEnex(destinationFolder, sourcePath, options, report);
+		const importResult = await doImportEnex(destinationFolder, sourcePath, options, run);
 		unresolvedNoteIds = importResult.noteIdsWithUnresolvedLinks;
+		// Links to notes from other files of an earlier import
+		if (run.reimportIndex) unresolvedNoteIds = await restoreCrossFolderLinks(unresolvedNoteIds, importResult.noteTitlesToIds, run.reimportIndex);
 		reportFolderIds.push(importResult.parentFolderId);
 	}
 
 	// byIds() returns the notes in no particular order, so this restores the import order
 	const unresolvedNotes = await Note.byIds(unresolvedNoteIds, { fields: ['id', 'title'] });
 	report.setUnresolvedLinks(unresolvedNotes.sort((a, b) => unresolvedNoteIds.indexOf(a.id) - unresolvedNoteIds.indexOf(b.id)));
+	if (options.updateEarlierImport) await removeEmptyFolders(run.createdFolderIds);
 
 	const reportNote = await saveImportReport(report, sourcePath, reportFolderIds);
 	if (reportNote) {

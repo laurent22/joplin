@@ -8,6 +8,9 @@ import { ImportModuleOutputFormat, ImportOptions } from '@joplin/lib/services/in
 import { unique } from '@joplin/lib/array';
 import Folder from '@joplin/lib/models/Folder';
 import { isRecoverableError } from '@joplin/lib/import-enex';
+import { ChangedNoteAction } from '@joplin/lib/import-enex-reimport';
+
+const changedNoteActions: ChangedNoteAction[] = ['keep', 'overwrite', 'both'];
 
 class Command extends BaseCommand {
 	public override usage() {
@@ -29,10 +32,12 @@ class Command extends BaseCommand {
 			['--format <format>', _('Source format: %s', ['auto'].concat(unique(formats)).join(', '))],
 			['-f, --force', _('Do not ask for confirmation.')],
 			['--output-format <output-format>', _('Output format: %s', 'md, html')],
+			['--update', _('ENEX only: update the notes of an earlier import of the same files instead of importing them again.')],
+			['--changed <action>', _('What to do with notes changed since the earlier import: %s. Default: %s.', 'keep, overwrite, both', 'both')],
 		];
 	}
 
-	public override async action(args: { path: string; 'notebook'?: string; options: { format?: string; outputFormat?: string } }) {
+	public override async action(args: { path: string; 'notebook'?: string; options: { format?: string; outputFormat?: string; update?: boolean; changed?: string } }) {
 		let destinationFolder = await app().loadItem(ModelType.Folder, args.notebook);
 
 		if (args.notebook && !destinationFolder) throw new Error(_('Cannot find "%s".', args.notebook));
@@ -73,6 +78,16 @@ class Command extends BaseCommand {
 
 		if (args.options.outputFormat) importOptions.outputFormat = args.options.outputFormat as ImportModuleOutputFormat;
 
+		const changedNoteAction = (args.options.changed ?? 'both') as ChangedNoteAction;
+		if (!changedNoteActions.includes(changedNoteAction)) throw new Error(_('Invalid value for %s: %s', '--changed', args.options.changed));
+		if (args.options.changed && !args.options.update) throw new Error(_('%s can only be used with %s.', '--changed', '--update'));
+		importOptions.updateEarlierImport = !!args.options.update;
+		let formatChangedCount = 0;
+		importOptions.onChangedNote = async (existing, incoming) => {
+			if (existing.markup_language !== incoming.markup_language) formatChangedCount++;
+			return changedNoteAction;
+		};
+
 		app().gui().showConsole();
 		this.stdout(_('Importing notes...'));
 		const service = InteropService.instance();
@@ -80,6 +95,8 @@ class Command extends BaseCommand {
 		result.warnings.map(w => this.stdout(w));
 		cliUtils.redrawDone();
 		if (lastProgress) this.stdout(_('The notes have been imported: %s', lastProgress));
+		// A different output format makes every matched note count as changed, so the default "both" would duplicate them all
+		if (formatChangedCount && changedNoteAction !== 'overwrite') this.stdout(_('%d notes were treated as changed because the earlier import used a different output format. Use the same %s as before to update them, or %s to replace them with the new format.', formatChangedCount, '--output-format', '--changed overwrite'));
 	}
 }
 

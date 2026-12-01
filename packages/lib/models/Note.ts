@@ -1487,4 +1487,12 @@ export default class Note extends BaseItem {
 		`;
 		return this.modelSelectAll<NoteEntity>(sql, [title]);
 	}
+
+	public static async allImportedFromEvernote() {
+		return this.modelSelectAll<NoteEntity>(`
+			SELECT id, title, parent_id, user_created_time, user_updated_time, deleted_time, is_locked, markup_language
+			FROM notes
+			WHERE is_conflict = 0 AND (source = 'evernote' OR source LIKE 'evernote.%')
+		`);
+	}
 }

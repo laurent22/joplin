@@ -24,6 +24,7 @@ describe('import-enex-report', () => {
 		const report = new EnexImportReport();
 		report.markReimport();
 		expect(report.isEmpty()).toBe(false);
+		expect(report.toMarkdown()).toBe('Notes updated in place: 0\n\nNotes imported as new: 0');
 	});
 
 	it('should list the problems of an import', () => {

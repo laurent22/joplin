@@ -1092,4 +1092,19 @@ describe('models/Note', () => {
 
 		expect(allInFolder1).toEqual([note1.id]);
 	});
+
+	test('allImportedFromEvernote should return the imported notes, including trashed ones', async () => {
+		const folder = await Folder.save({ title: 'folder' });
+		const save = (source: string, props: NoteEntity = {}) => Note.save({ title: 'note', source, parent_id: folder.id, ...props });
+		const expected = [
+			await save('evernote'),
+			await save('evernote.web.clip7'),
+			await save('evernote', { deleted_time: Date.now() }),
+		];
+		await save('evernoteX');
+		await save('evernote', { is_conflict: 1 });
+		await save('joplin-desktop');
+
+		expect(sortedIds(await Note.allImportedFromEvernote())).toEqual(sortedIds(expected));
+	});
 });
