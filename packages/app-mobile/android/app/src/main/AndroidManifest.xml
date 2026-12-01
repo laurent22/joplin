@@ -27,9 +27,11 @@
 	<uses-feature android:name="android.hardware.wifi" android:required="false" />
 	<uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
 
-	<!-- Need this block to support viewing files in with Android API 30 -->
+	<!-- Make file viewers and stock DocumentsUI visible to PackageManager on Android 11+ -->
 	<!-- https://github.com/vinzscam/react-native-file-viewer/issues/94#issuecomment-767743365 -->
 	<queries>
+		<package android:name="com.google.android.documentsui" />
+		<package android:name="com.android.documentsui" />
 		<intent>
 			<action android:name="android.intent.action.VIEW" />
 			<data android:mimeType="*/*" />

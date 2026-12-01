@@ -2,16 +2,22 @@ package com.reactnativesafx.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
+import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Intent;
 import android.content.UriPermission;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteException;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.DocumentsContract;
 import android.util.Base64;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -1038,6 +1044,7 @@ public class EfficientDocumentHelper {
         intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
       }
       intent.setType("*/*");
+      useStockDocumentsPickerOnXiaomi(intent);
 
       if (activityEventListener != null) {
         context.removeActivityEventListener(activityEventListener);
@@ -1127,7 +1134,15 @@ public class EfficientDocumentHelper {
 
       Activity activity = context.getCurrentActivity();
       if (activity != null) {
-        activity.startActivityForResult(intent, DOCUMENT_REQUEST_CODE);
+        try {
+          activity.startActivityForResult(intent, DOCUMENT_REQUEST_CODE);
+        } catch (ActivityNotFoundException | SecurityException e) {
+          if (intent.getComponent() == null) throw e;
+          // The stock picker may be unavailable to this user even if PackageManager listed it.
+          Log.w("JoplinFilePicker", "Stock DocumentsUI launch failed; using the system picker", e);
+          intent.setComponent(null);
+          activity.startActivityForResult(intent, DOCUMENT_REQUEST_CODE);
+        }
       } else {
         context.removeActivityEventListener(activityEventListener);
         throw new ExceptionFast("Cannot get current activity, so cannot launch document picker");
@@ -1135,6 +1150,35 @@ public class EfficientDocumentHelper {
 
     } catch (Exception e) {
       rejectWithException(e, promise);
+    }
+  }
+
+  private void useStockDocumentsPickerOnXiaomi(Intent intent) {
+    // HyperOS can route this action to Xiaomi File Explorer even when Android's picker is installed.
+    // See https://github.com/laurent22/joplin/issues/17225.
+    if (Build.VERSION.SDK_INT < 34 || !"xiaomi".equalsIgnoreCase(Build.MANUFACTURER)) return;
+
+    PackageManager packageManager = context.getPackageManager();
+    try {
+      for (String packageName : new String[] { "com.google.android.documentsui", "com.android.documentsui" }) {
+        Intent candidate = new Intent(intent).setPackage(packageName);
+        for (ResolveInfo resolved : packageManager.queryIntentActivities(candidate, PackageManager.MATCH_DEFAULT_ONLY)) {
+          if (resolved.activityInfo == null || resolved.activityInfo.applicationInfo == null
+              || !resolved.activityInfo.exported
+              || !"com.android.documentsui.picker.PickActivity".equals(resolved.activityInfo.name)) {
+            continue;
+          }
+
+          int flags = resolved.activityInfo.applicationInfo.flags;
+          if ((flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) == 0) continue;
+
+          intent.setComponent(new ComponentName(resolved.activityInfo.packageName, resolved.activityInfo.name));
+          Log.i("JoplinFilePicker", "Using stock DocumentsUI: " + resolved.activityInfo.packageName);
+          return;
+        }
+      }
+    } catch (SecurityException e) {
+      Log.w("JoplinFilePicker", "Cannot query stock DocumentsUI; using the system picker", e);
     }
   }
 
