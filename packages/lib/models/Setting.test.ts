@@ -218,8 +218,8 @@ describe('models/Setting', () => {
 		{
 			const settings = await loadSettingsFromFile();
 			expect(settings['sync.target']).toBe(9);
-			expect(settings).not.toContain('encryption.passwordCache');
-			expect(settings).not.toContain('plugins.states');
+			expect(settings).not.toHaveProperty(['encryption.passwordCache']);
+			expect(settings).not.toHaveProperty(['plugins.states']);
 		}
 
 		Setting.setValue('sync.target', 8);

@@ -15845,6 +15845,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native/jest-preset@patch:@react-native/jest-preset@npm%3A0.86.3#./.yarn/patches/@react-native-jest-preset-npm-0.86.3-a51ef574ba.patch::locator=root%40workspace%3A.":
+  version: 0.86.3
+  resolution: "@react-native/jest-preset@patch:@react-native/jest-preset@npm%3A0.86.3#./.yarn/patches/@react-native-jest-preset-npm-0.86.3-a51ef574ba.patch::version=0.86.3&hash=c031f7&locator=root%40workspace%3A."
+  dependencies:
+    "@jest/create-cache-key-function": "npm:^29.7.0"
+    "@react-native/js-polyfills": "npm:0.86.3"
+    babel-jest: "npm:^29.7.0"
+    jest-environment-node: "npm:^29.7.0"
+    regenerator-runtime: "npm:^0.13.2"
+  peerDependencies:
+    react: ^19.2.3
+  checksum: 10/2ce1eac30e482eb626d5017b0407477cc3830f2bbfe17fbe34be131bb0c0bbd100f39386282d11377f789062349057798ec17505321a9dfa7dbf55b7381a23bc
+  languageName: node
+  linkType: hard
+
 "@react-native/js-polyfills@npm:0.81.6":
   version: 0.81.6
   resolution: "@react-native/js-polyfills@npm:0.81.6"
