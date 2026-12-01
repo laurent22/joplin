@@ -208,7 +208,7 @@ describe('WarningBanner', () => {
 		expect(mock.getRouteName()).toBe('NoteLockMigration');
 
 		setStatus({ running: false, failed: 0, skipped: 1 });
-		expect(screen.getByText(/has completed.*1 locked note was skipped/)).toBeVisible();
+		expect(screen.getByText(/has completed.*1 locked item was skipped/)).toBeVisible();
 		fireEvent.press(screen.getByText(/has completed/));
 		expect(mock.store.getState().noteLockMigrationStatus).toBeNull();
 	});

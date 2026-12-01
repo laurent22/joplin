@@ -118,6 +118,14 @@ describe('NoteLockKeyMigration', () => {
 		}
 	});
 
+	it('should count history under another key as skipped, like notes', async () => {
+		const staleKey = await decryptKey(await generateKey('333333'), '333333');
+		const staleNote = await noteLockedWith(staleKey, 'stale');
+		await revisionService().createNoteRevision_(await Note.load(staleNote.id), null, true);
+
+		expect(await migrateLockedNotes(localPassword, targetPassword)).toMatchObject({ skipped: 2, failedRevisions: 0 });
+	});
+
 	it('should count history still encrypted by sync as waiting, not failed', async () => {
 		const note = await Note.save({ title: 'one', body: 'one', is_locked: 1 }, { useNoteLock: true });
 		const revision = await revisionService().createNoteRevision_(await Note.load(note.id), null, true);
