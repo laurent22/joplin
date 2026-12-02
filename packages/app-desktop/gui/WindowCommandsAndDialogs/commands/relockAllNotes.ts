@@ -14,6 +14,6 @@ export const runtime = (): CommandRuntime => {
 			if (!isNoteLockEnabled()) return;
 			NoteLockSession.instance().lock();
 		},
-		enabledCondition: 'noteLockSessionUnlocked',
+		enabledCondition: 'noteLockEnabled && noteLockSessionUnlocked',
 	};
 };
