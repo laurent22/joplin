@@ -1,4 +1,5 @@
 .note-lock-panel {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -6,6 +7,12 @@
 	height: 100%;
 	padding: var(--joplin-main-padding);
 	text-align: center;
+}
+
+.note-lock-panel > .back-button {
+	position: absolute;
+	top: var(--joplin-main-padding);
+	left: var(--joplin-main-padding);
 }
 
 .note-lock-panel > .icon {
