@@ -542,10 +542,8 @@ packages/app-desktop/gui/WindowCommandsAndDialogs/commands/addNoteToWhiteboard.j
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/addProfile.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/commandPalette.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/deleteFolder.js
-packages/app-desktop/gui/WindowCommandsAndDialogs/commands/disableNoteEncryption.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/duplicateNote.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/editAlarm.js
-packages/app-desktop/gui/WindowCommandsAndDialogs/commands/enableNoteEncryption.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/globalRedo.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/globalUndo.js
@@ -554,7 +552,7 @@ packages/app-desktop/gui/WindowCommandsAndDialogs/commands/hideModalMessage.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/importFrom.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/index.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/linkToNote.js
-packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockEncryptedNotes.js
+packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNotes.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/moveToFolder.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/newFolder.js
@@ -571,6 +569,8 @@ packages/app-desktop/gui/WindowCommandsAndDialogs/commands/openNote.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/openPdfViewer.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/openTag.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/print.js
+packages/app-desktop/gui/WindowCommandsAndDialogs/commands/relockAllNotes.js
+packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLockFromNotes.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/renameFolder.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/commands/renameTag.js
@@ -1122,10 +1122,14 @@ packages/app-mobile/utils/initReact.web.js
 packages/app-mobile/utils/initializeCommandService.js
 packages/app-mobile/utils/ipc/RNToWebViewMessenger.js
 packages/app-mobile/utils/ipc/WebViewToRNMessenger.js
+packages/app-mobile/utils/lastEmoji.test.js
+packages/app-mobile/utils/lastEmoji.js
 packages/app-mobile/utils/lockToSingleInstance.js
 packages/app-mobile/utils/makeShowMessageBox.test.js
 packages/app-mobile/utils/makeShowMessageBox.js
 packages/app-mobile/utils/pickDocument.js
+packages/app-mobile/utils/pickImageFile.test.js
+packages/app-mobile/utils/pickImageFile.js
 packages/app-mobile/utils/polyfills/bufferPolyfill.js
 packages/app-mobile/utils/polyfills/crypto-polyfill/index.js
 packages/app-mobile/utils/polyfills/index.js
@@ -2344,6 +2348,7 @@ packages/tools/update-readme-download.js
 packages/tools/update-readme-sponsors.js
 packages/tools/updateCanary.js
 packages/tools/updateMarkdownDoc.js
+packages/tools/updateSignedBinaries.js
 packages/tools/utils/discourse.test.js
 packages/tools/utils/discourse.js
 packages/tools/utils/loadSponsors.js

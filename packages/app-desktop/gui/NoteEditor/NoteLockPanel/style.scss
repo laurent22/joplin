@@ -1,47 +1,62 @@
 .note-lock-panel {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	justify-content: center;
 	height: 100%;
+	box-sizing: border-box;
+	overflow-y: auto;
 	padding: var(--joplin-main-padding);
 	text-align: center;
 }
 
-.note-lock-panel > .icon {
+.note-lock-panel > .back-row {
+	display: flex;
+	flex-shrink: 0;
+}
+
+.note-lock-panel > .content {
+	display: flex;
+	flex: 1 0 auto;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+}
+
+.note-lock-panel > .content > .icon {
 	font-size: 32px;
 	color: var(--joplin-color-faded);
 	margin-bottom: 16px;
 }
 
-.note-lock-panel > .title {
+.note-lock-panel > .content > .title {
+	width: 100%;
 	margin: 0 0 8px 0;
 	overflow-wrap: anywhere;
 }
 
-.note-lock-panel > .message {
+.note-lock-panel > .content > .message {
 	max-width: 420px;
 	color: var(--joplin-color-faded);
 	margin-bottom: 16px;
 }
 
-.note-lock-panel > .unlock-form {
+.note-lock-panel > .content > .unlock-form {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 }
 
-.note-lock-panel > .unlock-form > .message {
+.note-lock-panel > .content > .unlock-form > .message {
 	max-width: 420px;
 	color: var(--joplin-color-faded);
 	margin-bottom: 16px;
 }
 
-.note-lock-panel > .unlock-form > .field {
+.note-lock-panel > .content > .unlock-form > .field {
 	margin-bottom: 16px;
 }
 
-.note-lock-panel > .unlock-form > .error {
+.note-lock-panel > .content > .unlock-form > .error {
 	color: var(--joplin-color-error);
 	margin: 0 0 12px 0;
 }
@@ -49,10 +64,6 @@
 .note-lock-panel.-in-share {
 	box-sizing: border-box;
 	padding-bottom: 0;
-}
-
-.note-lock-panel.-in-share > .icon {
-	margin-top: auto;
 }
 
 .note-lock-panel > .banner {

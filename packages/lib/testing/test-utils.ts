@@ -1160,7 +1160,8 @@ export const runWithFakeTimers = async (callback: ()=> Promise<void>) => {
 	}
 
 	// advanceTimers: Needed by Joplin's database driver
-	jest.useFakeTimers({ advanceTimers: true });
+	// doNotFake performance: Jest 30 can't replace it when dom-test-environment has made jsdom's window the global prototype
+	jest.useFakeTimers({ advanceTimers: true, doNotFake: ['performance'] });
 
 	// The shim.setTimeout and similar functions need to be changed to
 	// use fake timers.

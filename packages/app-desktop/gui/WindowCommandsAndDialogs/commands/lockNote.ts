@@ -9,7 +9,7 @@ import ExternalEditWatcher from '@joplin/lib/services/ExternalEditWatcher';
 import bridge from '../../../services/bridge';
 
 export const declaration: CommandDeclaration = {
-	name: 'enableNoteEncryption',
+	name: 'lockNote',
 	label: () => _('Lock this note'),
 };
 
@@ -49,7 +49,7 @@ export const runtime = (): CommandRuntime => {
 				context.dispatch({
 					type: 'DIALOG_OPEN',
 					name: 'noteLockUnlock',
-					props: { successCommand: { name: 'enableNoteEncryption', args: [noteId] } },
+					props: { successCommand: { name: 'lockNote', args: [noteId] } },
 				});
 				return;
 			}
@@ -65,6 +65,6 @@ export const runtime = (): CommandRuntime => {
 				bridge().showErrorMessageBox(error.message);
 			}
 		},
-		enabledCondition: 'oneNoteSelected && !noteIsLocked && !noteIsReadOnly && !noteIsDeleted && !inTrash && !inConflictFolder && !noteLockMigrationRunning',
+		enabledCondition: 'noteLockEnabled && oneNoteSelected && !noteIsLocked && !noteIsReadOnly && !noteIsDeleted && !inTrash && !inConflictFolder && !noteLockMigrationRunning',
 	};
 };

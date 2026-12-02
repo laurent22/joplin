@@ -5,7 +5,7 @@ import { disableNoteLock } from '@joplin/lib/services/noteLock/setNoteLockState'
 import bridge from '../../../services/bridge';
 
 export const declaration: CommandDeclaration = {
-	name: 'disableNoteEncryption',
+	name: 'removeNoteLock',
 	label: () => _('Remove note lock'),
 };
 
@@ -18,7 +18,7 @@ export const runtime = (): CommandRuntime => {
 				noteId = context.state.selectedNoteIds[0];
 			}
 
-			// Same pending-save guard as enableNoteEncryption.
+			// Same pending-save guard as lockNote.
 			if (context.state.editorNoteStatuses[noteId] === 'saving') {
 				bridge().showErrorMessageBox(_('This note is currently being saved. Please try again in a moment.'));
 				return;
@@ -30,6 +30,6 @@ export const runtime = (): CommandRuntime => {
 				bridge().showErrorMessageBox(error.message);
 			}
 		},
-		enabledCondition: 'oneNoteSelected && noteIsLocked && noteLockSessionUnlocked && !noteIsReadOnly && !noteIsDeleted && !inTrash && !inConflictFolder',
+		enabledCondition: 'noteLockEnabled && oneNoteSelected && noteIsLocked && noteLockSessionUnlocked && !noteIsReadOnly && !noteIsDeleted && !inTrash && !inConflictFolder',
 	};
 };
