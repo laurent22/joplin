@@ -110,6 +110,7 @@ const searchExtension = (onEditorEvent: (event: EditorEvent)=> void) => {
 			},
 		},
 	});
+
 	return {
 		plugin: [
 			search({}),

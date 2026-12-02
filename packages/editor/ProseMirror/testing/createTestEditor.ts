@@ -28,4 +28,21 @@ const createTestEditor = ({ html, parent = null, plugins = [] }: Options) => {
 	});
 };
 
+const mockEditorScroll = (editor: EditorView, top: number, bottom: number) => {
+	const coordsSpy = jest.spyOn(editor, 'coordsAtPos').mockReturnValue({ top, bottom, left: 0, right: 0 });
+	const scrollSpy = jest.spyOn(window, 'scrollBy').mockImplementation(() => {});
+	return { coordsSpy, scrollSpy };
+};
+
+export const withMockedEditorScroll = (editor: EditorView, top: number, bottom: number, run: (spies: ReturnType<typeof mockEditorScroll>)=> void) => {
+	const spies = mockEditorScroll(editor, top, bottom);
+	try {
+		run(spies);
+	} finally {
+		spies.coordsSpy.mockRestore();
+		spies.scrollSpy.mockRestore();
+		editor.destroy();
+	}
+};
+
 export default createTestEditor;
