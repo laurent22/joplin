@@ -525,46 +525,34 @@ describe('screens/Note/Note', () => {
 	});
 
 	it.each([
-		{ description: 'a regular note', deleted: false, conflict: false },
-		{ description: 'a trashed note', deleted: true, conflict: false },
-		{ description: 'a conflict note', deleted: false, conflict: true },
-		{ description: 'a trashed conflict note', deleted: true, conflict: true },
-	])('reveals $description in its displayed folder', async ({ deleted, conflict }) => {
+		{ description: 'a regular note', deleted: false, conflict: false, expectedParams: (parentId: string) => ({ folderId: parentId }) },
+		{ description: 'a trashed note', deleted: true, conflict: false, expectedParams: () => ({ folderId: getTrashFolderId() }) },
+		{ description: 'a conflict note', deleted: false, conflict: true, expectedParams: () => ({ folderId: Folder.conflictFolderId() }) },
+		{ description: 'a trashed conflict note', deleted: true, conflict: true, expectedParams: () => ({ folderId: getTrashFolderId() }) },
+		{
+			description: 'an orphaned note', deleted: false, conflict: false,
+			expectedParams: () => ({ smartFilterId: ALL_NOTES_FILTER_ID }),
+			setup: async (noteId: string, parentId: string) => {
+				await Folder.save({ title: 'Another notebook', parent_id: '' });
+				await Folder.delete(parentId, { deleteChildren: false });
+				expect((await Note.previews(null)).some(note => note.id === noteId)).toBe(true);
+			},
+		},
+	])('reveals $description in the correct view', async ({ deleted, conflict, expectedParams, setup }) => {
 		const noteId = await openNewNote({
 			title: 'Reveal target', body: '...',
 			deleted_time: deleted ? Date.now() : 0,
 			is_conflict: conflict ? 1 : 0,
 		});
 		const parentId = (await Note.load(noteId)).parent_id;
-		const expectedFolderId = deleted ? getTrashFolderId() : conflict ? Folder.conflictFolderId() : parentId;
+		await setup?.(noteId, parentId);
 		const { unmount } = render(<WrappedNoteScreen />);
 		try {
 			await openNoteActionsMenu();
 			const goSpy = jest.spyOn(NavService, 'go').mockResolvedValue(false);
 			try {
 				fireEvent.press(await screen.findByText('Reveal in notebook'));
-				await waitFor(() => expect(goSpy).toHaveBeenCalledWith('Notes', { folderId: expectedFolderId }));
-			} finally {
-				goSpy.mockRestore();
-			}
-		} finally {
-			unmount();
-		}
-	});
-
-	it('reveals an orphaned note in All notes', async () => {
-		const noteId = await openNewNote({ title: 'Orphaned note', body: '...' });
-		const parentId = (await Note.load(noteId)).parent_id;
-		await Folder.save({ title: 'Another notebook', parent_id: '' });
-		await Folder.delete(parentId, { deleteChildren: false });
-		expect((await Note.previews(null)).some(note => note.id === noteId)).toBe(true);
-		const { unmount } = render(<WrappedNoteScreen />);
-		try {
-			await openNoteActionsMenu();
-			const goSpy = jest.spyOn(NavService, 'go').mockResolvedValue(false);
-			try {
-				fireEvent.press(await screen.findByText('Reveal in notebook'));
-				await waitFor(() => expect(goSpy).toHaveBeenCalledWith('Notes', { smartFilterId: ALL_NOTES_FILTER_ID }));
+				await waitFor(() => expect(goSpy).toHaveBeenCalledWith('Notes', expectedParams(parentId)));
 			} finally {
 				goSpy.mockRestore();
 			}
