@@ -30,6 +30,7 @@ export default function stateToWhenClauseContext(state: AppState, options: WhenC
 		noteListHasNotes: !!windowState.notes.length,
 		isAltInstance,
 		activeNoteIsWhiteboard: !!windowState.activeNoteIsWhiteboard,
+		activeNoteIsConflict: !!windowState.activeNoteIsConflict,
 		noteLockEnabled: isNoteLockEnabled(),
 
 		// Deprecated
