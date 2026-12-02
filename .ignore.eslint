@@ -2349,6 +2349,7 @@ packages/tools/update-readme-download.js
 packages/tools/update-readme-sponsors.js
 packages/tools/updateCanary.js
 packages/tools/updateMarkdownDoc.js
+packages/tools/updateSignedBinaries.js
 packages/tools/utils/discourse.test.js
 packages/tools/utils/discourse.js
 packages/tools/utils/loadSponsors.js
