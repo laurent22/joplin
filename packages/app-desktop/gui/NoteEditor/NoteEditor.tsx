@@ -761,6 +761,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	// A locked note has no form note while the session is locked (see loadNoteForForm), so the
 	// panel is driven by the note metadata. A loaded form note stays mounted on lock only if it
 	// has unsaved changes, so they are not thrown away.
+	const backButtonInfo = props.toolbarButtonInfos.find((item): item is ToolbarButtonInfo => item.type === 'button' && item.name === 'historyBackward');
 	const lockedNoteMetadata = isNoteLockEnabled() && effectiveNoteId ? props.notes.find(n => n.id === effectiveNoteId) : null;
 	if (lockedNoteMetadata?.is_locked) {
 		// The session is unlocked but the note content failed to decrypt (e.g. it was encrypted
@@ -772,6 +773,8 @@ function NoteEditorContent(props: NoteEditorProps) {
 						noteTitle={lockedNoteMetadata.title}
 						hasNoteLockKey={props.hasNoteLockKey}
 						dispatch={props.dispatch}
+						onBack={backButtonInfo?.onClick}
+						canGoBack={backButtonInfo?.enabled}
 						undecryptable={true}
 						lockedInShare={noteIsLockedInShare(lockedNoteMetadata)}
 					/>
@@ -789,6 +792,8 @@ function NoteEditorContent(props: NoteEditorProps) {
 						noteTitle={lockedNoteMetadata.title}
 						hasNoteLockKey={props.hasNoteLockKey}
 						dispatch={props.dispatch}
+						onBack={backButtonInfo?.onClick}
+						canGoBack={backButtonInfo?.enabled}
 						migrationRunning={props.noteLockMigrationRunning}
 						lockedInShare={noteIsLockedInShare(lockedNoteMetadata)}
 					/>

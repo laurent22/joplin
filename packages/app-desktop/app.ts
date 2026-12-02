@@ -168,7 +168,7 @@ class Application extends BaseApplication {
 			await ExternalEditWatcher.instance().stopWatching(action.id);
 		}
 
-		// Like a lock made on this device (see enableNoteEncryption), a lock that arrives with a sync ends the note's
+		// Like a lock made on this device (see lockNote), a lock that arrives with a sync ends the note's
 		// external editing, which the UI cannot stop for a locked note. The lock is already saved here, so pending
 		// plaintext edits are dropped rather than saved over the ciphertext.
 		if (action.type === 'NOTE_UPDATE_ONE' && action.note.is_locked && store.getState().watchedNoteFiles.includes(action.note.id)) {

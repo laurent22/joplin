@@ -874,9 +874,9 @@ function useMenu(props: Props) {
 						menuItemDic.convertNoteToMarkdown,
 						...(isNoteLockEnabled() ? [
 							separator(),
-							menuItemDic.enableNoteEncryption,
-							menuItemDic.disableNoteEncryption,
-							menuItemDic.lockEncryptedNotes,
+							menuItemDic.lockNote,
+							menuItemDic.removeNoteLock,
+							menuItemDic.relockAllNotes,
 						] : []),
 						separator(),
 						menuItemDic.showNoteProperties,

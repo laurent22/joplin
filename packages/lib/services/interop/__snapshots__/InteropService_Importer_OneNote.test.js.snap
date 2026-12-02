@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`InteropService_Importer_OneNote should apply position data for embedded files: EmbeddedFiles 1`] = `
 "<!DOCTYPE HTML>
