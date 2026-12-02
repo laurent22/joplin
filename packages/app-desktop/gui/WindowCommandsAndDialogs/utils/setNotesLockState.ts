@@ -12,7 +12,7 @@ const setNotesLockState = async (context: DesktopCommandContext, target: BulkNot
 	if (!isNoteLockEnabled()) return;
 	const noteIds = !target ? context.state.selectedNoteIds : Array.isArray(target) ? target : await folderTreeNoteIds(target.folderId);
 
-	// Same pending-save guard as enableNoteEncryption.
+	// Same pending-save guard as lockNote.
 	if (noteIds.some(noteId => context.state.editorNoteStatuses[noteId] === 'saving')) {
 		bridge().showErrorMessageBox(_('This note is currently being saved. Please try again in a moment.'));
 		return;

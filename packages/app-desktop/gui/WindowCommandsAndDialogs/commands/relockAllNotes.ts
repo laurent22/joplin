@@ -4,7 +4,7 @@ import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
 import NoteLockSession from '@joplin/lib/services/noteLock/NoteLockSession';
 
 export const declaration: CommandDeclaration = {
-	name: 'lockEncryptedNotes',
+	name: 'relockAllNotes',
 	label: () => _('Relock all notes'),
 };
 
