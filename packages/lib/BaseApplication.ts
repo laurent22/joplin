@@ -307,13 +307,10 @@ export default class BaseApplication {
 			notesSource: source,
 		});
 
-		const selectedNoteId = state.selectedNoteIds?.[0];
-		// NOTE_UPDATE_ALL has already removed selections missing from the refreshed list.
-		const selectedNoteIsAvailable = this.store().getState().selectedNoteIds?.[0] === selectedNoteId;
-		if (useSelectedNoteId && (state.allowSelectionInOtherFolders || (selectedNoteId && selectedNoteIsAvailable))) {
+		if (useSelectedNoteId) {
 			this.store().dispatch({
 				type: 'NOTE_SELECT',
-				id: selectedNoteId,
+				id: state.selectedNoteIds && state.selectedNoteIds.length ? state.selectedNoteIds[0] : null,
 				hash: noteHash,
 			});
 		} else {
