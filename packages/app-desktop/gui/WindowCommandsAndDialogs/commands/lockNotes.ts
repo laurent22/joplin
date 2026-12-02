@@ -13,6 +13,6 @@ export const runtime = (): CommandRuntime => {
 		execute: async (context: DesktopCommandContext, target: BulkNoteLockTarget = null) => {
 			await setNotesLockState(context, target, true);
 		},
-		enabledCondition: 'someNotesSelected && !inTrash && !inConflictFolder',
+		enabledCondition: 'noteLockEnabled && someNotesSelected && !inTrash && !inConflictFolder',
 	};
 };

@@ -1,9 +1,10 @@
 /* eslint-disable no-console */
 
 const { execSync } = require('child_process');
+const { createHash } = require('crypto');
 const { chdir, cwd } = require('process');
-const { mkdirpSync, moveSync, pathExists } = require('fs-extra');
-const { readdirSync, writeFileSync } = require('fs');
+const { copySync, mkdirpSync, moveSync, pathExists } = require('fs-extra');
+const { readdirSync, readFileSync, writeFileSync } = require('fs');
 const { dirname } = require('path');
 
 const signToolName = 'CodeSignTool.bat';
@@ -18,6 +19,22 @@ const getTempDir = () => {
 };
 
 const tempDir = getTempDir();
+
+// Each signature is billed, so third-party binaries that are identical from one build to the next
+// (elevate.exe, 7za.exe) are signed once and committed here, named after the SHA-256 of the
+// unsigned file. See build-win/signedBinaries/README.md.
+const committedSignedDir = `${__dirname}/build-win/signedBinaries`;
+const runSignedDir = `${tempDir}/signedBinariesCache`;
+
+const fileSha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+
+const findSignedCopy = async (hash) => {
+	for (const dir of [committedSignedDir, runSignedDir]) {
+		const path = `${dir}/${hash}.exe`;
+		if (await pathExists(path)) return path;
+	}
+	return null;
+};
 
 const downloadSignTool = async () => {
 	const signToolUrl = 'https://www.ssl.com/download/codesigntool-for-windows/';
@@ -44,12 +61,16 @@ const downloadSignTool = async () => {
 
 	mkdirpSync(extractDir);
 
+	// Expand-Archive broke on the GitHub runner after a PowerShell/.NET update, and it doesn't return a
+	// non-zero exit code on failure. The tar.exe bundled with Windows can extract zip files.
 	execSync(
-		`powershell -Command "Expand-Archive -Path '${zipPath}' -DestinationPath '${extractDir}' -Force"`,
+		`"%SystemRoot%\\System32\\tar.exe" -xf "${zipPath}" -C "${extractDir}"`,
 		{ stdio: 'inherit' },
 	);
 
 	console.info('sign.js: Extracted sign tool zip:', readdirSync(extractDir));
+
+	if (!(await pathExists(`${extractDir}/${signToolName}`))) throw new Error(`sign.js: ${signToolName} not found after extracting ${zipPath}`);
 
 	return extractDir;
 };
@@ -76,6 +97,16 @@ exports.default = async (configuration) => {
 
 	console.info('sign.js: SIGN_APPLICATION = 1 - signing application');
 
+	const inputHash = fileSha256(inputFilePath);
+	const signedCopy = await findSignedCopy(inputHash);
+	if (signedCopy) {
+		console.info('sign.js: Using already signed copy:', signedCopy);
+		copySync(signedCopy, inputFilePath, { overwrite: true });
+		return;
+	}
+
+	console.info('sign.js: No signed copy for SHA-256', inputHash, '- signing with eSigner');
+
 	const signToolDir = await downloadSignTool();
 	const signToolOutDir = `${tempDir}/signedToolOutDir`;
 	mkdirpSync(signToolOutDir);
@@ -100,6 +131,9 @@ exports.default = async (configuration) => {
 		console.info('sign.js: Created files:', createdFiles);
 
 		moveSync(`${signToolOutDir}/${createdFiles[0]}`, inputFilePath, { overwrite: true });
+
+		mkdirpSync(runSignedDir);
+		copySync(inputFilePath, `${runSignedDir}/${inputHash}.exe`);
 	} catch (error) {
 		console.error('sign.js: Could not sign file:', error);
 		process.exit(1);

@@ -5,8 +5,11 @@ import { AppContext } from '../../utils/types';
 import config from '../../config';
 import ldapLogin from '../../utils/ldapLogin';
 import { ErrorForbidden } from '../../utils/errors';
+import UserModel from '../../models/UserModel';
+import limiterLoginBruteForce from '../../utils/request/limiterLoginBruteForce';
 
 jest.mock('../../utils/ldapLogin');
+jest.mock('../../utils/request/limiterLoginBruteForce');
 
 const enableLdap = () => {
 	config().LDAP_1_ENABLED = true;
@@ -51,7 +54,7 @@ const createApplicationCredentials = async () => {
 		'',
 	);
 	await models().application().onAuthorizeUse(applicationAuthId, user.id);
-	const response = await models().application().createAppPassword(applicationAuthId);
+	const response = await models().application().createAppPassword(applicationAuthId, '');
 	if (response.status === 'finished') {
 		return {
 			user,
@@ -85,6 +88,7 @@ describe('api/sessions', () => {
 
 		const session: Session = await models().session().load((context.response.body as { id: string }).id);
 		expect(session.user_id).toBe(user.id);
+		expect((await models().email().all()).filter(e => e.subject.includes('New sign-in'))).toHaveLength(0);
 	});
 
 	test('should not login user with wrong password', async () => {
@@ -339,6 +343,40 @@ describe('api/sessions', () => {
 
 		const session: Session = await models().session().load((context.response.body as { id: string }).id);
 		expect(session.user_id).toBe(user.id);
+	});
+
+	test('should reject email and password login before checking the password when API_EMAIL_LOGIN_ENABLED is false', async () => {
+		const { user, password } = await createUserAndSession(1, false);
+		const loginSpy = jest.spyOn(UserModel.prototype, 'login');
+		jest.mocked(limiterLoginBruteForce).mockClear();
+		config().API_EMAIL_LOGIN_ENABLED = false;
+		try {
+			const context = await postSession(user.email, password);
+
+			expect(context.response.status).toBe(403);
+			expect((context.response.body as { error: string }).error).toContain('Please sign in again using the browser');
+			expect(loginSpy).not.toHaveBeenCalled();
+			expect(limiterLoginBruteForce).not.toHaveBeenCalled();
+		} finally {
+			config().API_EMAIL_LOGIN_ENABLED = true;
+			loginSpy.mockRestore();
+		}
+	});
+
+	test('should still login with application credentials when API_EMAIL_LOGIN_ENABLED is false', async () => {
+		const { user, password, id } = await createApplicationCredentials();
+		jest.mocked(limiterLoginBruteForce).mockClear();
+		config().API_EMAIL_LOGIN_ENABLED = false;
+		try {
+			const context = await postSession(id, password);
+
+			expect(context.response.status).toBe(200);
+			expect(limiterLoginBruteForce).toHaveBeenCalledTimes(1);
+			const session: Session = await models().session().load((context.response.body as { id: string }).id);
+			expect(session.user_id).toBe(user.id);
+		} finally {
+			config().API_EMAIL_LOGIN_ENABLED = true;
+		}
 	});
 
 	test('should update application information on successful login', async () => {

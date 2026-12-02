@@ -20,13 +20,14 @@ import { uuidgen } from '@joplin/lib/uuid';
 import ShareService from '@joplin/lib/services/share/ShareService';
 import SyncTargetOneDrive from '@joplin/lib/SyncTargetOneDrive';
 import SyncTargetDropbox from '@joplin/lib/SyncTargetDropbox';
+import { heldBackItemsToConfirm, heldBackItemToLine, loadPlaintextUploadHeldBackItemGroups, plaintextUploadBannerMessage, plaintextUploadFaqUrl, PlaintextUploadReason } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
 
 const logger = Logger.create('command-sync');
 
 class Command extends BaseCommand {
 
 	private syncTargetId_: number = null;
-	private releaseLockFn_: ()=> void = null;
+	private releaseLockFn_: ()=> Promise<void> = null;
 	private oneDriveApiUtils_: OneDriveApiNodeUtils | null = null;
 
 	public usage() {
@@ -159,10 +160,10 @@ class Command extends BaseCommand {
 			}
 		}
 
-		const cleanUp = () => {
+		const cleanUp = async () => {
 			cliUtils.redrawDone();
 			if (this.releaseLockFn_) {
-				this.releaseLockFn_();
+				await this.releaseLockFn_();
 				this.releaseLockFn_ = null;
 			}
 		};
@@ -246,6 +247,12 @@ class Command extends BaseCommand {
 				}
 			}
 
+			if (app().store().getState().mustResolveE2eeEnabledConflict) {
+				this.stdout(
+					_('Encryption has been disabled remotely: Run either "%s" (to disable encryption) or "%s" (to keep encryption enabled)', 'e2ee disable', 'e2ee re-enable'),
+				);
+			}
+
 			// When using the tool in command line mode, the ResourceFetcher service is
 			// not going to be running in the background, so the resources need to be
 			// explicitly downloaded below.
@@ -255,12 +262,14 @@ class Command extends BaseCommand {
 				await ResourceFetcher.instance().waitForAllFinished();
 			}
 
+			await this.printPlaintextUploadHeldBackItems();
+
 			const noPasswordMkIds = await masterKeysWithoutPassword();
 			if (noPasswordMkIds.length) this.stdout(`/!\\ ${_('Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.')}`);
 
 			await app().refreshCurrentFolder();
 		} catch (error) {
-			cleanUp();
+			await cleanUp();
 			throw error;
 		}
 
@@ -270,7 +279,25 @@ class Command extends BaseCommand {
 			app().gui().maximizeConsole();
 		}
 
-		cleanUp();
+		await cleanUp();
+	}
+
+	private async printPlaintextUploadHeldBackItems() {
+		const groups = await loadPlaintextUploadHeldBackItemGroups(this.syncTargetId_, ShareService.instance().shares);
+		const items = groups
+			.filter(group => group.reason !== PlaintextUploadReason.None)
+			.flatMap(group => group.items.map(item => ({ item, group })));
+		if (!items.length) return;
+
+		const maxListedItems = 10;
+		const lines = [`/!\\ ${plaintextUploadBannerMessage(heldBackItemsToConfirm(groups).length)}`];
+		for (const { item, group } of items.slice(0, maxListedItems)) {
+			lines.push(`  ${heldBackItemToLine(item)}: ${group.label}`);
+		}
+		if (items.length > maxListedItems) lines.push(`  ${_('...and %d more', items.length - maxListedItems)}`);
+		lines.push(_('To upload them, run "%s". Only do this if you use published notes or unencrypted shared notebooks.', 'config encryption.allowUnencryptedUploads true'));
+		lines.push(_('See %s for more information.', plaintextUploadFaqUrl));
+		this.stdout(lines.join('\n'));
 	}
 
 	public async cancel() {
@@ -291,7 +318,7 @@ class Command extends BaseCommand {
 			const sync = await syncTarget.synchronizer();
 			if (sync) await sync.cancel();
 		} else {
-			if (this.releaseLockFn_) this.releaseLockFn_();
+			if (this.releaseLockFn_) await this.releaseLockFn_();
 			this.releaseLockFn_ = null;
 		}
 

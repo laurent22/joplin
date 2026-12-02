@@ -1,6 +1,6 @@
 {
   "name": "@joplin/react-native-saf-x",
-  "version": "3.7.4",
+  "version": "3.8.0",
   "description": "a module to help work with scoped storages on android easily",
   "main": "src/index",
   "react-native": "src/index",
@@ -51,7 +51,7 @@
     "@babel/core": "7.16.0",
     "react": "19.1.5",
     "react-native": "0.81.6",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
     "react": "*",

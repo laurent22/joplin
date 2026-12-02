@@ -1,7 +1,8 @@
 import { Session } from '../../services/database/types';
 import routeHandler from '../../middleware/routeHandler';
 import { cookieDelete, cookieGet } from '../../utils/cookies';
-import { beforeAllDb, afterAllTests, beforeEachDb, koaAppContext, models, parseHtml, createUser } from '../../utils/testing/testUtils';
+import { beforeAllDb, afterAllTests, beforeEachDb, koaAppContext, models, parseHtml, createUser, createUserAndSession } from '../../utils/testing/testUtils';
+import { ApplicationPlatform, ApplicationType } from '@joplin/lib/types';
 import { AppContext } from '../../utils/types';
 import * as crypto from '../../utils/crypto';
 import { limiterLoginAccountBruteForce } from '../../utils/request/limiterAccountBruteForce';
@@ -41,6 +42,20 @@ async function doLoginWithMFA(email: string, password: string, mfaCode: string, 
 
 	await routeHandler(context);
 	return context;
+}
+
+const signInEmails = async () => (await models().email().all()).filter(e => e.subject.includes('New sign-in'));
+
+const appAuthId = 'asdf';
+const appQuery = `platform=${ApplicationPlatform.MacOs}&type=${ApplicationType.Desktop}&version=3.7.21`;
+
+async function sendRequest(method: string, url: string, { body, sessionId }: { body?: Record<string, string>; sessionId?: string } = {}) {
+	const { pathname, searchParams } = new URL(url, config().baseUrl);
+	const context = await koaAppContext({ sessionId, request: { method, url: pathname, query: Object.fromEntries(searchParams), body } });
+	const redirect = jest.fn();
+	context.redirect = redirect;
+	await routeHandler(context);
+	return { context, redirectUrl: redirect.mock.calls.length ? redirect.mock.calls[0][0] as string : '' };
 }
 
 describe('login', () => {
@@ -83,6 +98,67 @@ describe('login', () => {
 		const sessionId = cookieGet(context, 'sessionId');
 		const session: Session = await models().session().load(sessionId);
 		expect(session.user_id).toBe(user.id);
+	});
+
+	test('should email the owner on each login', async () => {
+		const user = await createUser(1);
+
+		await doLogin(user.email, '123456', { 'x-real-ip': '203.0.113.7' });
+		await doLogin(user.email, '123456', { 'x-real-ip': '203.0.113.8' });
+
+		const emails = await signInEmails();
+		expect(emails).toHaveLength(2);
+		expect(emails[0].recipient_id).toBe(user.id);
+		expect(emails[0].body).toContain('Signed in from: Website');
+		expect(emails[0].body).toContain('IP address: 203.0.113.7');
+		expect(emails[0].body).not.toContain('http');
+		expect(emails[1].body).toContain('IP address: 203.0.113.8');
+	});
+
+	test.each([
+		'[Secure your account](https://evil.example)',
+		'https://evil.example',
+		'evil.example',
+	])('should show Unknown if the IP is not an IP: "%s"', async (ip) => {
+		const user = await createUser(1);
+
+		await doLogin(user.email, '123456', { 'x-real-ip': ip });
+
+		const [email] = await signInEmails();
+		expect(email.body).toContain('IP address: Unknown');
+		expect(email.body).not.toContain('evil.example');
+	});
+
+	test.each([
+		[0, '', false],
+		[1, '', true],
+		[1, 'totp_secret', false],
+	])('should only ask to enable MFA if the owner can: MFA_ENABLED=%s, totp_secret="%s"', async (mfaEnabled, totpSecret, expected) => {
+		const previous = config().MFA_ENABLED;
+		config().MFA_ENABLED = mfaEnabled;
+
+		try {
+			const user = await createUser(1);
+			await models().user().save({ id: user.id, totp_secret: totpSecret });
+
+			await models().user().sendNewSignInEmail(user.id, { client: 'Website', ip: '203.0.113.7' });
+
+			const [email] = await signInEmails();
+			expect(email.body.includes('enable multi-factor authentication')).toBe(expected);
+		} finally {
+			config().MFA_ENABLED = previous;
+		}
+	});
+
+	test('should not email the owner if the login failed or is waiting for the MFA code', async () => {
+		const user = await createUser(1);
+
+		await doLogin(user.email, 'wrong');
+
+		await models().user().save({ id: user.id, totp_secret: 'totp_secret' });
+		await doLogin(user.email, '123456');
+
+		expect(await signInEmails()).toHaveLength(0);
 	});
 
 	test.each([
@@ -270,5 +346,58 @@ describe('login', () => {
 		expect(!!doc.querySelector('input[name=email]')).toBe(true);
 		expect(!!doc.querySelector('input[name=password]')).toBe(true);
 		expect(!!doc.querySelector('input[name=recoveryCode]')).toBe(true);
+	});
+
+	test('should keep the app details through the login when the owner is not logged in', async () => {
+		const user = await createUser(1);
+
+		const confirmPage = await sendRequest('GET', `/applications/${appAuthId}/confirm?${appQuery}`);
+		const loginPage = await sendRequest('GET', confirmPage.redirectUrl);
+		const loginDoc = parseHtml(loginPage.context.response.body as string);
+		const inputs = loginDoc.querySelectorAll<HTMLInputElement>('input[type=hidden]');
+		const fields = Object.fromEntries(Array.from(inputs, input => [input.name, input.value]));
+
+		const login = await sendRequest('POST', '/login', { body: { email: user.email, password: '123456', ...fields } });
+		await sendRequest('GET', login.redirectUrl, { sessionId: cookieGet(login.context, 'sessionId') });
+
+		const application = await models().application().onAuthorizeUse(appAuthId, user.id);
+		expect(application).toMatchObject({ platform: ApplicationPlatform.MacOs, type: ApplicationType.Desktop, version: '3.7.21' });
+	});
+
+	test('should keep the app details when the password is wrong', async () => {
+		const user = await createUser(1);
+		const fields = { applicationAuthId: appAuthId, applicationPlatform: `${ApplicationPlatform.MacOs}`, applicationType: `${ApplicationType.Desktop}`, applicationVersion: '3.7.21' };
+
+		const failedLogin = await sendRequest('POST', '/login', { body: { email: user.email, password: 'wrong-password', ...fields } });
+		const doc = parseHtml(failedLogin.context.response.body as string);
+		const inputs = doc.querySelectorAll<HTMLInputElement>('input[type=hidden]');
+		const failedLoginFields = Object.fromEntries(Array.from(inputs, input => [input.name, input.value]));
+
+		const login = await sendRequest('POST', '/login', { body: { email: user.email, password: '123456', ...failedLoginFields } });
+		await sendRequest('GET', login.redirectUrl, { sessionId: cookieGet(login.context, 'sessionId') });
+
+		const application = await models().application().onAuthorizeUse(appAuthId, user.id);
+		expect(application).toMatchObject({ platform: ApplicationPlatform.MacOs, type: ApplicationType.Desktop, version: '3.7.21' });
+	});
+
+	test('should keep the app details when the login asks for the MFA code', async () => {
+		const user = await createUser(1);
+		await models().user().save({ id: user.id, totp_secret: 'totp_secret' });
+		const fields = { applicationAuthId: appAuthId, applicationPlatform: `${ApplicationPlatform.MacOs}`, applicationType: `${ApplicationType.Desktop}`, applicationVersion: '3.7.21' };
+
+		const login = await sendRequest('POST', '/login', { body: { email: user.email, password: '123456', ...fields } });
+
+		const doc = parseHtml(login.context.response.body as string);
+		expect(!!doc.querySelector('input[name=mfaCode]')).toBe(true);
+		const inputs = doc.querySelectorAll<HTMLInputElement>('input[type=hidden]');
+		expect(Object.fromEntries(Array.from(inputs, input => [input.name, input.value]))).toEqual(fields);
+	});
+
+	test('should keep the app details when the login page is reloaded after the owner logged in from another tab', async () => {
+		const { session } = await createUserAndSession(1);
+
+		const loginPage = await sendRequest('GET', `/login?application_auth_id=${appAuthId}&${appQuery}`, { sessionId: session.id });
+
+		expect(loginPage.redirectUrl).toBe(`${config().baseUrl}/applications/${appAuthId}/confirm?${appQuery}`);
 	});
 });
