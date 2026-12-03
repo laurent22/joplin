@@ -213,7 +213,7 @@ const shim = {
 		throw new Error('Cannot determine platform');
 	},
 
-	getOsName: (platform: string) => {
+	getOsName: (platform: NodeJS.Platform | MobilePlatform) => {
 		if (platform === 'win32') return 'Windows';
 		if (platform === 'darwin') return 'macOS';
 		if (platform === 'linux') return 'Linux';
