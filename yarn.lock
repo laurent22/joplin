@@ -12930,7 +12930,7 @@ __metadata:
     ts-jest: "npm:29.4.12"
     ts-node: "npm:10.9.2"
     typescript: "npm:6.0.3"
-    undici: "npm:8.10.1"
+    undici: "npm:8.10.2"
   languageName: unknown
   linkType: soft
 
@@ -13301,7 +13301,7 @@ __metadata:
     tcp-port-used: "npm:1.0.3"
     tesseract.js: "npm:7.0.0"
     typescript: "npm:6.0.3"
-    undici: "npm:8.10.1"
+    undici: "npm:8.10.2"
     url-parse: "npm:1.5.10"
     uuid: "npm:11.1.1"
     word-wrap: "npm:1.2.5"
@@ -55559,10 +55559,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:8.10.1":
-  version: 8.10.1
-  resolution: "undici@npm:8.10.1"
-  checksum: 10/7983c1a9ecf078cf30ca5e70aade598f73ae24451597501e07ec65c411d75f78fe601870e0003e910501eca2e9a8be740cf1fd30044f3ca05297bc6012836c64
+"undici@npm:8.10.2":
+  version: 8.10.2
+  resolution: "undici@npm:8.10.2"
+  checksum: 10/90f7ba3d3e9543f25d47552282239faa395eaa66d0db7272ebf57055c8ced34e4c948923c734be5571bfce0cc56080e93c0e2f960e9c5fba163759fce112bab4
   languageName: node
   linkType: hard
 
