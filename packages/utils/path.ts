@@ -26,7 +26,7 @@ export function filename(path: string, includeDir = false) {
 export function fileExtension(path: string) {
 	if (!path) throw new Error('Path is empty');
 
-	const output = path.split('.');
+	const output = basename(path).split('.');
 	if (output.length <= 1) return '';
 	return output[output.length - 1];
 }

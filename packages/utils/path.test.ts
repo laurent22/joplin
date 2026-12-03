@@ -1,4 +1,4 @@
-import { extractExecutablePath, isUncPath, quotePath, toFileProtocolPath, unquotePath } from './path';
+import { extractExecutablePath, fileExtension, isUncPath, quotePath, toFileProtocolPath, unquotePath } from './path';
 
 describe('path', () => {
 	it('should quote and unquote paths', (async () => {
@@ -72,5 +72,19 @@ describe('path', () => {
 		['\\\\LOCALHOST/', 'win32', true],
 	])('should correctly detect UNC paths', (path, os, expected) => {
 		expect(isUncPath(path, os)).toBe(expected);
+	});
+
+	test.each([
+		['file.txt', 'txt'],
+		['archive.tar.gz', 'gz'],
+		['/path/to/file.md', 'md'],
+		['C:\\Users\\user\\note.md', 'md'],
+		['dir.with.dot/file', ''],
+		['C:\\Users\\john.doe\\image', ''],
+		['https://example.com/image', ''],
+		['/dir.with.dot/', ''],
+		['noextension', ''],
+	])('should extract file extension correctly (%s)', (path, expected) => {
+		expect(fileExtension(path)).toBe(expected);
 	});
 });
