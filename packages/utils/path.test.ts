@@ -83,7 +83,7 @@ describe('path', () => {
 		['C:\\Users\\john.doe\\image', ''],
 		['https://example.com/image', ''],
 		['/dir.with.dot/', ''],
-		['noextension', ''],
+		['no-extension', ''],
 	])('should extract file extension correctly (%s)', (path, expected) => {
 		expect(fileExtension(path)).toBe(expected);
 	});
