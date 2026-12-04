@@ -64,15 +64,30 @@ const useWebViewSetup = ({
 	}
 	const setInitialScrollJs = !noteHash && initialMarkdownScroll ? `
 		cm.editor.requestMeasure({
-			read: () => null,
-			write: () => {
+			read: () => {
+				const scrollElement = document.scrollingElement || document.documentElement;
+				return { scrollElement, viewportHeight: scrollElement.clientHeight, maxScroll: scrollElement.scrollHeight - scrollElement.clientHeight };
+			},
+			write: ({ scrollElement, viewportHeight, maxScroll }) => {
 				const position = ${JSON.stringify(initialMarkdownScroll)};
 				if (position.source === 'webview') {
-					(document.scrollingElement || document.documentElement).scrollTop = position.scrollTop;
+					const measureAt = (scrollTop, afterMeasure) => {
+						scrollElement.scrollTop = scrollTop;
+						cm.editor.requestMeasure({ read: () => null, write: () => queueMicrotask(afterMeasure) });
+					};
+					// Measure neighboring viewports before the first user scroll can reveal them.
+					const precedingTop = Math.max(0, Math.min(position.scrollTop, maxScroll) - viewportHeight);
+					queueMicrotask(() => measureAt(precedingTop, () => {
+						measureAt(position.scrollTop + viewportHeight, () => {
+							measureAt(position.scrollTop, () => {
+								window.ReactNativeWebView.postMessage('markdown-scroll-restored');
+							});
+						});
+					}));
 				} else {
 					cm.setScrollPercent(position.fraction);
+					window.ReactNativeWebView.postMessage('markdown-scroll-restored');
 				}
-				window.ReactNativeWebView.postMessage('markdown-scroll-restored');
 			},
 		});
 	` : '';
