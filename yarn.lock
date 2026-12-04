@@ -13040,7 +13040,7 @@ __metadata:
     react-native-version-info: "npm:1.1.1"
     react-native-web: "npm:0.21.2"
     react-native-webview: "npm:13.17.0"
-    react-native-zip-archive: "npm:8.0.0"
+    react-native-zip-archive: "npm:8.0.1"
     react-redux: "npm:8.1.3"
     react-refresh: "npm:0.18.0"
     react-test-renderer: "npm:19.2.3"
@@ -48217,13 +48217,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-zip-archive@npm:8.0.0":
-  version: 8.0.0
-  resolution: "react-native-zip-archive@npm:8.0.0"
+"react-native-zip-archive@npm:8.0.1":
+  version: 8.0.1
+  resolution: "react-native-zip-archive@npm:8.0.1"
   peerDependencies:
     react: ">=18.0.0"
     react-native: ">=0.70.0"
-  checksum: 10/fc32415624ffce902c1ba4f57afd5ac4c401ab743324ad25aebdbf57a11f84bc50c5fac881997b7f0269f961bf31c109e0a8f49ab4f05e7a80ddc7de6cbb9f74
+  checksum: 10/d47f38374f44d2e59ac56e09979cc082954dd615c890dd355c846e1adbd533208c14c55fc0a041f91dc3854f34dd437bc298eef375d538dd6f5f77ac8d291b16
   languageName: node
   linkType: hard
 
