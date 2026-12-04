@@ -142,6 +142,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 			onLoadStart={props.onLoadStart}
 			onLoadEnd={props.onLoadEnd}
 			onScroll={props.onScroll}
+			onTouchMove={props.onTouchMove}
 			scrollEventThrottle={16}
 			onContentProcessDidTerminate={refreshWebViewAfterCrash}
 			onRenderProcessGone={refreshWebViewAfterCrash}

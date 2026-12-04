@@ -41,6 +41,7 @@ export interface Props {
 	onLoadStart?: OnLoadCallback;
 	onLoadEnd?: OnLoadCallback;
 	onScroll?: WebViewSharedProps['onScroll'];
+	onTouchMove?: WebViewSharedProps['onTouchMove'];
 
 	// Defaults to the resource directory
 	baseDirectory?: string;

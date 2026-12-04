@@ -872,8 +872,10 @@ describe('screens/Note/Note', () => {
 	});
 
 	it('saves and restores the Markdown editor scroll position independently of the viewer', async () => {
-		const scrollWebView = async (top: number) => {
-			fireEvent(await screen.findByTestId('MarkdownEditor'), 'scroll', {
+		const scrollWebView = async (top: number, userScrolled = true) => {
+			const webView = await screen.findByTestId('MarkdownEditor');
+			if (userScrolled) fireEvent(webView, 'touchMove');
+			fireEvent(webView, 'scroll', {
 				nativeEvent: {
 					contentOffset: { y: top },
 					contentSize: { height: 1000 },
@@ -894,7 +896,7 @@ describe('screens/Note/Note', () => {
 		await act(async () => {
 			scrollElement.dispatchEvent(new scrollElement.ownerDocument.defaultView.Event('scroll'));
 		});
-		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'editor', fraction: 0.5 }));
+		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBeUndefined();
 		await scrollWebView(300);
 		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 }));
 		expect(NotePositionService.instance().getScrollPercent(noteId, defaultWindowId)).toBe(0.2);
@@ -915,9 +917,16 @@ describe('screens/Note/Note', () => {
 		const reopenedWindow = await getWebViewWindowById('MarkdownEditor');
 		await waitFor(() => expect((reopenedWindow.document.scrollingElement || reopenedWindow.document.documentElement).scrollTop).toBe(300));
 		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
+		await scrollWebView(0, false);
+		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
+		reopened.unmount();
+
+		const reopenedAgain = render(<WrappedNoteScreen />);
+		await getMarkdownEditorControl();
+		expect(reopenedAgain.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
 		await scrollWebView(400);
 		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 400 }));
-		reopened.unmount();
+		reopenedAgain.unmount();
 	});
 
 	// Regression test: when a provisional note has no title, saving derives the

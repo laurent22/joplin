@@ -117,6 +117,7 @@ function useHtml(): string {
 const MarkdownEditor: React.FC<EditorProps> = props => {
 	const webviewRef = props.webviewRef;
 	const restoringScrollRef = useRef(!!props.initialMarkdownScroll && !props.noteHash);
+	const userScrolledRef = useRef(false);
 	const activeRef = useRef(true);
 	useEffect(() => {
 		activeRef.current = true;
@@ -130,7 +131,8 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		}
 	}, [props.noteHash]);
 	const onEditorEvent = useCallback((event: EditorEvent) => {
-		if (!activeRef.current || (restoringScrollRef.current && event.kind === EditorEventType.Scroll)) return;
+		// The WebView owns the visible scroll; CodeMirror can emit unrelated setup scrolls.
+		if (!activeRef.current || event.kind === EditorEventType.Scroll) return;
 		props.onEditorEvent(event);
 	}, [props.onEditorEvent]);
 
@@ -207,7 +209,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		logger.error(`Load error: Code ${event.nativeEvent.code}: ${event.nativeEvent.description}`);
 	}, []);
 	const onScroll = useCallback<NonNullable<WebViewSharedProps['onScroll']>>((event) => {
-		if (!activeRef.current || restoringScrollRef.current) return;
+		if (!activeRef.current || restoringScrollRef.current || !userScrolledRef.current) return;
 		const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
 		const maxScroll = contentSize.height - layoutMeasurement.height;
 		if (maxScroll > 0) {
@@ -219,6 +221,9 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 			});
 		}
 	}, [props.onEditorEvent]);
+	const onTouchMove = useCallback(() => {
+		userScrolledRef.current = true;
+	}, []);
 
 	return (
 		<ExtendedWebView
@@ -234,6 +239,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 			onLoadEnd={onLoadEnd}
 			onError={onError}
 			onScroll={onScroll}
+			onTouchMove={onTouchMove}
 		/>
 	);
 };
