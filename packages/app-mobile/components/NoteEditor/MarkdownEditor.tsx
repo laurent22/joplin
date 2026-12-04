@@ -118,6 +118,9 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 	const webviewRef = props.webviewRef;
 	const restoringScrollRef = useRef(!!props.initialMarkdownScroll && !props.noteHash);
 	const userScrolledRef = useRef(false);
+	const activeScrollSourceRef = useRef(props.initialMarkdownScroll?.source === 'editor' && props.initialMarkdownScroll.fraction > 0
+		|| props.initialMarkdownScroll?.source === 'webview' && props.initialMarkdownScroll.scrollTop > 0
+		? props.initialMarkdownScroll.source : undefined);
 	const activeRef = useRef(true);
 	useEffect(() => {
 		activeRef.current = true;
@@ -131,7 +134,11 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		}
 	}, [props.noteHash]);
 	const onEditorEvent = useCallback((event: EditorEvent) => {
-		if (event.kind === EditorEventType.Scroll && (!activeRef.current || restoringScrollRef.current || !userScrolledRef.current || Platform.OS !== 'web')) return;
+		if (event.kind === EditorEventType.Scroll) {
+			if (!activeRef.current || restoringScrollRef.current || Platform.OS !== 'web') return;
+			if (event.fraction === 0 && activeScrollSourceRef.current !== 'editor') return;
+			activeScrollSourceRef.current = 'editor';
+		}
 		props.onEditorEvent(event);
 	}, [props.onEditorEvent]);
 
@@ -207,11 +214,15 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		logger.error(`Load error: Code ${event.nativeEvent.code}: ${event.nativeEvent.description}`);
 	}, []);
 	const onScroll = useCallback<NonNullable<WebViewSharedProps['onScroll']>>((event) => {
-		if (!activeRef.current || restoringScrollRef.current || !userScrolledRef.current) return;
+		if (!activeRef.current || restoringScrollRef.current || (Platform.OS !== 'web' && !userScrolledRef.current)) return;
 		const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
 		const maxScroll = contentSize.height - layoutMeasurement.height;
 		if (maxScroll > 0) {
 			const scrollTop = Math.max(0, Math.min(maxScroll, contentOffset.y));
+			if (Platform.OS === 'web') {
+				if (scrollTop === 0 && activeScrollSourceRef.current !== 'webview') return;
+				activeScrollSourceRef.current = 'webview';
+			}
 			props.onEditorEvent({
 				kind: EditorEventType.Scroll,
 				fraction: scrollTop / maxScroll,
