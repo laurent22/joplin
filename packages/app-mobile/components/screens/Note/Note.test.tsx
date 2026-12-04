@@ -4,6 +4,7 @@ import { describe, it, beforeEach } from '@jest/globals';
 import { act, fireEvent, render, screen, userEvent, waitFor, within } from '../../../utils/testing/testingLibrary';
 
 import NoteScreen from './Note';
+import MarkdownEditor from '../../NoteEditor/MarkdownEditor';
 import { deferred, createNoteTestHelpers } from './testUtils';
 import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, supportDir, synchronizerStart, resourceFetcher, runWithFakeTimers, encryptionService, mockMobilePlatform } from '@joplin/lib/testing/test-utils';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
@@ -41,6 +42,7 @@ import JoplinViewsEditors from '@joplin/lib/services/plugins/api/JoplinViewsEdit
 import WebviewController from '@joplin/lib/services/plugins/WebviewController';
 import getShownPluginEditorView from '@joplin/lib/services/plugins/utils/getShownPluginEditorView';
 import { defaultWindowId } from '@joplin/lib/reducer';
+import NotePositionService from '@joplin/lib/services/NotePositionService';
 
 jest.mock('@joplin/lib/hooks/plugins/useVisiblePluginEditorViewIds', () => jest.fn((): string[] => []));
 jest.mock('expo-print', () => ({ printAsync: jest.fn(), printToFileAsync: jest.fn() }));
@@ -867,6 +869,38 @@ describe('screens/Note/Note', () => {
 		await expectToBeEditing(panes.includes('editor'));
 		expect(store.getState().noteVisiblePanes).toEqual(panes);
 		unmount();
+	});
+
+	it('saves and restores the Markdown editor scroll position independently of the viewer', async () => {
+		Setting.setValue('editor.mobile.defaultEditState', 'last');
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes: ['editor'] });
+		const noteId = await openNewNote({ title: 'Long note', body: Array(100).fill('A line of text').join('\n') });
+		NotePositionService.instance().updateScrollPosition(noteId, defaultWindowId, 0.2);
+		const { unmount } = render(<WrappedNoteScreen />);
+		const editor = await getMarkdownEditorControl();
+		const scrollElement = editor.editor.scrollDOM;
+		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1000, configurable: true });
+		Object.defineProperty(scrollElement, 'clientHeight', { value: 200, configurable: true });
+		scrollElement.scrollTop = 400;
+		await act(async () => {
+			scrollElement.dispatchEvent(new scrollElement.ownerDocument.defaultView.Event('scroll'));
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPercent(noteId, defaultWindowId)).toBe(0.5));
+		fireEvent(await screen.findByTestId('MarkdownEditor'), 'scroll', {
+			nativeEvent: {
+				contentOffset: { y: 300 },
+				contentSize: { height: 1000 },
+				layoutMeasurement: { height: 500 },
+			},
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPercent(noteId, defaultWindowId)).toBe(0.6));
+		expect(NotePositionService.instance().getScrollPercent(noteId, defaultWindowId)).toBe(0.2);
+		unmount();
+
+		const reopened = render(<WrappedNoteScreen />);
+		await getMarkdownEditorControl();
+		expect(reopened.UNSAFE_getByType(MarkdownEditor).props.initialScroll).toBe(0.6);
+		reopened.unmount();
 	});
 
 	// Regression test: when a provisional note has no title, saving derives the

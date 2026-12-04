@@ -51,6 +51,8 @@ export default class NotePositionService {
 
 	private scrollFallback_: Map<NoteIdKey, number> = new Map();
 	private scrollLocations_: Map<NoteIdAndWindowKey, number> = new Map();
+	private markdownScrollFallback_: Map<NoteIdKey, number> = new Map();
+	private markdownScrollLocations_: Map<NoteIdAndWindowKey, number> = new Map();
 
 	public getScrollPercent(noteId: string, windowId: string) {
 		return this.scrollLocations_.get(this.toKey_(noteId, windowId))
@@ -62,5 +64,16 @@ export default class NotePositionService {
 		const key = this.toKey_(noteId, windowId);
 		this.scrollLocations_.set(key, percent);
 		this.scrollFallback_.set(this.toFallbackKey_(noteId), percent);
+	}
+
+	public getMarkdownScrollPercent(noteId: string, windowId: string) {
+		return this.markdownScrollLocations_.get(this.toKey_(noteId, windowId))
+			?? this.markdownScrollFallback_.get(this.toFallbackKey_(noteId));
+	}
+
+	public updateMarkdownScrollPosition(noteId: string, windowId: string, percent: number) {
+		const key = this.toKey_(noteId, windowId);
+		this.markdownScrollLocations_.set(key, percent);
+		this.markdownScrollFallback_.set(this.toFallbackKey_(noteId), percent);
 	}
 }

@@ -138,7 +138,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 	}, [dom]);
 
 	// HACK: Allow wrapper testing logic to access the DOM.
-	const additionalProps: Record<string, unknown> = { window: dom?.window };
+	const additionalProps: Record<string, unknown> = { window: dom?.window, onScroll: props.onScroll };
 	return (
 		<View style={props.style} testID={props.testID} {...additionalProps}/>
 	);

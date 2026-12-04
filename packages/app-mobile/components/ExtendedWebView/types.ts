@@ -1,5 +1,5 @@
 import { StyleProp, ViewStyle } from 'react-native';
-import { WebViewErrorEvent } from 'react-native-webview/lib/WebViewTypes';
+import { WebViewErrorEvent, WebViewSharedProps } from 'react-native-webview/lib/WebViewTypes';
 
 export interface WebViewControl {
 	// Evaluate the given [script] in the context of the page.
@@ -40,6 +40,7 @@ export interface Props {
 	onError?: OnErrorCallback;
 	onLoadStart?: OnLoadCallback;
 	onLoadEnd?: OnLoadCallback;
+	onScroll?: WebViewSharedProps['onScroll'];
 
 	// Defaults to the resource directory
 	baseDirectory?: string;

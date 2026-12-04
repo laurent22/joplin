@@ -19,6 +19,7 @@ const logger = Logger.create('markdownEditor');
 interface Props {
 	editorOptions: EditorOptions;
 	initialSelection: SelectionRange|null;
+	initialScroll?: number;
 	noteHash: string;
 	globalSearch: string;
 	pluginStates: PluginStates;
@@ -40,11 +41,27 @@ const defaultSearchState: SearchState = {
 type Result = SetUpResult<EditorProcessApi> & { hasPlugins: boolean };
 
 const useWebViewSetup = ({
-	editorOptions, pluginStates, initialSelection, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
+	editorOptions, pluginStates, initialSelection, initialScroll, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
 }: Props): Result => {
 	const setInitialSelectionJs = initialSelection ? `
 		cm.select(${initialSelection.start}, ${initialSelection.end});
 		cm.execCommand('scrollSelectionIntoView');
+	` : '';
+	const setInitialScrollJs = !noteHash && initialScroll !== undefined ? `
+		requestAnimationFrame(() => {
+			requestAnimationFrame(() => {
+				const documentScroll = document.scrollingElement || document.documentElement;
+				const editorScroll = cm.editor.scrollDOM;
+				const maxDocumentScroll = Math.max(0, documentScroll.scrollHeight - documentScroll.clientHeight);
+				const maxEditorScroll = Math.max(0, editorScroll.scrollHeight - editorScroll.clientHeight);
+				// Mobile scrolling can belong to the page or to CodeMirror.
+				if (maxDocumentScroll > maxEditorScroll) {
+					documentScroll.scrollTop = ${initialScroll} * maxDocumentScroll;
+				} else {
+					cm.setScrollPercent(${initialScroll});
+				}
+			});
+		});
 	` : '';
 	const jumpToHashJs = noteHash ? `
 		cm.jumpToHash(${JSON.stringify(noteHash)});
@@ -76,6 +93,7 @@ const useWebViewSetup = ({
 				// Set the initial selection after jumping to the header -- the initial selection,
 				// if specified, should take precedence.
 				${setInitialSelectionJs}
+				${setInitialScrollJs}
 				${setInitialSearchJs}
 
 				let scrollAllowed = false;

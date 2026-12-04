@@ -9,6 +9,8 @@ import { NativeSyntheticEvent } from 'react-native';
 import { EditorProps } from './types';
 import { _ } from '@joplin/lib/locale';
 import { WebViewErrorEvent } from 'react-native-webview/lib/RNCWebViewNativeComponent';
+import { WebViewSharedProps } from 'react-native-webview/lib/WebViewTypes';
+import { EditorEventType } from '@joplin/editor/events';
 import Logger from '@joplin/utils/Logger';
 import { OnMessageEvent } from '../ExtendedWebView/types';
 import useWebViewSetup from '../../contentScripts/markdownEditorBundle/useWebViewSetup';
@@ -117,6 +119,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 
 	const editorWebViewSetup = useWebViewSetup({
 		initialSelection: props.initialSelection,
+		initialScroll: props.initialScroll,
 		noteHash: props.noteHash,
 		globalSearch: props.globalSearch,
 		onEditorEvent: props.onEditorEvent,
@@ -177,6 +180,13 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 	const onError = useCallback((event: NativeSyntheticEvent<WebViewErrorEvent>) => {
 		logger.error(`Load error: Code ${event.nativeEvent.code}: ${event.nativeEvent.description}`);
 	}, []);
+	const onScroll = useCallback<NonNullable<WebViewSharedProps['onScroll']>>((event) => {
+		const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+		const maxScroll = contentSize.height - layoutMeasurement.height;
+		if (maxScroll > 0) {
+			props.onEditorEvent({ kind: EditorEventType.Scroll, fraction: Math.max(0, Math.min(1, contentOffset.y / maxScroll)) });
+		}
+	}, [props.onEditorEvent]);
 
 	return (
 		<ExtendedWebView
@@ -191,6 +201,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 			onMessage={onMessage}
 			onLoadEnd={onLoadEnd}
 			onError={onError}
+			onScroll={onScroll}
 		/>
 	);
 };

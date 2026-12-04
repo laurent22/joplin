@@ -197,6 +197,7 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 	// This isn't in this.state because we don't want changing scroll to trigger
 	// a re-render.
 	private lastBodyScroll: number|undefined = undefined;
+	private lastMarkdownScroll: number|undefined = undefined;
 
 	private saveActionQueues_: Record<string, AsyncActionQueue>;
 	private doFocusUpdate_: boolean;
@@ -280,6 +281,7 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 				this.selection = { start: initialCursorLocation, end: initialCursorLocation };
 			}
 			this.lastBodyScroll = initialScroll;
+			this.lastMarkdownScroll = NotePositionService.instance().getMarkdownScrollPercent(props.noteId, defaultWindowId);
 		}
 
 		this.titleTextFieldRef = React.createRef();
@@ -1986,7 +1988,12 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 		);
 	};
 
-	private onMarkdownEditorScroll = () => {};
+	private onMarkdownEditorScroll = (event: ScrollEventSlice) => {
+		this.lastMarkdownScroll = event.fraction;
+		NotePositionService.instance().updateMarkdownScrollPosition(
+			this.props.noteId, defaultWindowId, event.fraction,
+		);
+	};
 
 	public onBodyViewerCheckboxChange(newBody: string) {
 		void this.saveOneProperty('body', newBody);
@@ -2187,11 +2194,9 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 							paddingRight: 0,
 						}}
 
-						// For now, only save/restore the scroll location for the Rich Text editor since that editor's
-						// scroll should roughly match the viewer. In the future, it may make sense to refactor this to
-						// use mapsToLine (similar to what's done on desktop) to sync the Markdown editor scroll, but this
-						// will require refactoring.
-						initialScroll={this.props.editorType === EditorType.RichText ? this.lastBodyScroll : undefined}
+						// Markdown restores its own scroll position. Syncing it with the viewer would require
+						// mapsToLine, as on desktop.
+						initialScroll={this.props.editorType === EditorType.RichText ? this.lastBodyScroll : this.lastMarkdownScroll}
 						onScroll={this.props.editorType === EditorType.RichText ? this.onBodyViewerScroll : this.onMarkdownEditorScroll}
 
 						mode={this.props.editorType}

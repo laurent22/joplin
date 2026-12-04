@@ -141,6 +141,8 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 			onError={props.onError ?? onError}
 			onLoadStart={props.onLoadStart}
 			onLoadEnd={props.onLoadEnd}
+			onScroll={props.onScroll}
+			scrollEventThrottle={100}
 			onContentProcessDidTerminate={refreshWebViewAfterCrash}
 			onRenderProcessGone={refreshWebViewAfterCrash}
 			// See https://github.com/react-native-webview/react-native-webview/issues/3814
