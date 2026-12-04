@@ -4,7 +4,7 @@ import ExtendedWebView from '../ExtendedWebView';
 
 import * as React from 'react';
 import { useMemo, useCallback, useEffect, useRef } from 'react';
-import { NativeSyntheticEvent } from 'react-native';
+import { NativeSyntheticEvent, Platform } from 'react-native';
 
 import { EditorProps } from './types';
 import { _ } from '@joplin/lib/locale';
@@ -131,8 +131,8 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		}
 	}, [props.noteHash]);
 	const onEditorEvent = useCallback((event: EditorEvent) => {
-		// The WebView owns the visible scroll; CodeMirror can emit unrelated setup scrolls.
-		if (!activeRef.current || event.kind === EditorEventType.Scroll) return;
+		if (!activeRef.current) return;
+		if (event.kind === EditorEventType.Scroll && (restoringScrollRef.current || !userScrolledRef.current || Platform.OS !== 'web')) return;
 		props.onEditorEvent(event);
 	}, [props.onEditorEvent]);
 
@@ -221,7 +221,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 			});
 		}
 	}, [props.onEditorEvent]);
-	const onTouchMove = useCallback(() => {
+	const onScrollInput = useCallback(() => {
 		userScrolledRef.current = true;
 	}, []);
 
@@ -239,7 +239,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 			onLoadEnd={onLoadEnd}
 			onError={onError}
 			onScroll={onScroll}
-			onTouchMove={onTouchMove}
+			onScrollInput={onScrollInput}
 		/>
 	);
 };

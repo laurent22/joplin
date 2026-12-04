@@ -41,8 +41,24 @@ export interface Props {
 	onLoadStart?: OnLoadCallback;
 	onLoadEnd?: OnLoadCallback;
 	onScroll?: WebViewSharedProps['onScroll'];
-	onTouchMove?: WebViewSharedProps['onTouchMove'];
+	onScrollInput?: ()=> void;
 
 	// Defaults to the resource directory
 	baseDirectory?: string;
 }
+
+export const scrollInputMessage = 'extended-webview-scroll-input';
+export const scrollInputScript = `
+	if (!window.joplinScrollInputTracked) {
+		window.joplinScrollInputTracked = true;
+		const reportScrollInput = () => window.ReactNativeWebView.postMessage('${scrollInputMessage}');
+		window.addEventListener('touchmove', reportScrollInput, { passive: true });
+		window.addEventListener('wheel', reportScrollInput, { passive: true });
+		window.addEventListener('pointermove', event => {
+			if (event.buttons) reportScrollInput();
+		}, { passive: true });
+		window.addEventListener('keydown', event => {
+			if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) reportScrollInput();
+		});
+	}
+`;

@@ -3,7 +3,7 @@ import * as React from 'react';
 import {
 	forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState,
 } from 'react';
-import { Props, WebViewControl } from './types';
+import { Props, scrollInputMessage, scrollInputScript, WebViewControl } from './types';
 
 import { View, ViewStyle } from 'react-native';
 import makeSandboxedIframe from '@joplin/lib/utils/dom/makeSandboxedIframe';
@@ -64,6 +64,10 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 	onLoadEndRef.current = props.onLoadEnd;
 	const onLoadStartRef = useRef(props.onLoadStart);
 	onLoadStartRef.current = props.onLoadStart;
+	const onScrollRef = useRef(props.onScroll);
+	onScrollRef.current = props.onScroll;
+	const onScrollInputRef = useRef(props.onScrollInput);
+	onScrollInputRef.current = props.onScrollInput;
 
 	const { injectedJs: cssInjectedJs } = useCss(
 		iframeRef.current ? injectJs : null,
@@ -111,7 +115,16 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 						eval('(() => { ' + event.data.injectJs + ' })()');
 					}
 				});
+				window.addEventListener('scroll', () => {
+					const scrollElement = document.scrollingElement || document.documentElement;
+					parent.postMessage({ extendedWebViewScroll: {
+						contentOffset: { x: scrollElement.scrollLeft, y: scrollElement.scrollTop },
+						contentSize: { width: scrollElement.scrollWidth, height: scrollElement.scrollHeight },
+						layoutMeasurement: { width: scrollElement.clientWidth, height: scrollElement.clientHeight },
+					} }, '*');
+				}, { passive: true });
 			`,
+			onScrollInputRef.current ? scrollInputScript : '',
 			injectedJavaScriptRef.current,
 		];
 
@@ -141,7 +154,13 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 				return;
 			}
 
-			onMessageRef.current?.({ nativeEvent: { data: event.data } });
+			if (event.data === scrollInputMessage) {
+				onScrollInputRef.current?.();
+			} else if (event.data?.extendedWebViewScroll) {
+				void onScrollRef.current?.({ nativeEvent: event.data.extendedWebViewScroll } as Parameters<NonNullable<Props['onScroll']>>[0]);
+			} else {
+				onMessageRef.current?.({ nativeEvent: { data: event.data } });
+			}
 		};
 		window.addEventListener('message', messageListener);
 		if (!iframe.loading) {

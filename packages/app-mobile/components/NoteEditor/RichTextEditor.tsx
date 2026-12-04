@@ -95,7 +95,7 @@ const RichTextEditor: React.FC<EditorProps> = props => {
 		if (event.kind === EditorEventType.Scroll && !userScrolledRef.current) return;
 		props.onEditorEvent(event);
 	}, [props.onEditorEvent]);
-	const onTouchMove = useCallback(() => {
+	const onScrollInput = useCallback(() => {
 		userScrolledRef.current = true;
 	}, []);
 
@@ -176,7 +176,7 @@ const RichTextEditor: React.FC<EditorProps> = props => {
 			onMessage={onMessage}
 			onLoadEnd={onLoadEnd}
 			onError={onError}
-			onTouchMove={onTouchMove}
+			onScrollInput={onScrollInput}
 		/>
 	);
 };

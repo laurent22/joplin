@@ -924,7 +924,9 @@ describe('screens/Note/Note', () => {
 		const reopenedAgain = render(<WrappedNoteScreen />);
 		await getMarkdownEditorControl();
 		expect(reopenedAgain.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
-		await scrollWebView(400);
+		const reopenedAgainWindow = await getWebViewWindowById('MarkdownEditor');
+		reopenedAgainWindow.dispatchEvent(new reopenedAgainWindow.Event('wheel'));
+		await scrollWebView(400, false);
 		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 400 }));
 		reopenedAgain.unmount();
 	});

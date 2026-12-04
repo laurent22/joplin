@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { describe, it, beforeEach } from '@jest/globals';
-import { fireEvent, render, screen, waitFor } from '../../utils/testing/testingLibrary';
+import { render, waitFor } from '../../utils/testing/testingLibrary';
 
 
 import Setting from '@joplin/lib/models/Setting';
@@ -179,7 +179,7 @@ describe('RichTextEditor', () => {
 		await Promise.resolve();
 		expect(onScroll).not.toHaveBeenCalled();
 
-		fireEvent(await screen.findByTestId('RichTextEditor'), 'touchMove');
+		editorWindow.dispatchEvent(new editorWindow.Event('wheel'));
 		scrollElement.scrollTop = 250;
 		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
 		await waitFor(() => expect(onScroll).toHaveBeenCalledWith(0.25));
