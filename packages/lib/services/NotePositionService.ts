@@ -4,6 +4,8 @@ export interface EditorCursorLocations {
 	readonly markdown?: number;
 }
 
+export type MarkdownScrollPosition = { source: 'editor'; fraction: number } | { source: 'webview'; scrollTop: number };
+
 type NoteIdAndWindowKey = `note-window:${string}`;
 type NoteIdKey = `note:${string}`;
 
@@ -51,8 +53,8 @@ export default class NotePositionService {
 
 	private scrollFallback_: Map<NoteIdKey, number> = new Map();
 	private scrollLocations_: Map<NoteIdAndWindowKey, number> = new Map();
-	private markdownScrollFallback_: Map<NoteIdKey, number> = new Map();
-	private markdownScrollLocations_: Map<NoteIdAndWindowKey, number> = new Map();
+	private markdownScrollFallback_: Map<NoteIdKey, MarkdownScrollPosition> = new Map();
+	private markdownScrollLocations_: Map<NoteIdAndWindowKey, MarkdownScrollPosition> = new Map();
 
 	public getScrollPercent(noteId: string, windowId: string) {
 		return this.scrollLocations_.get(this.toKey_(noteId, windowId))
@@ -66,14 +68,14 @@ export default class NotePositionService {
 		this.scrollFallback_.set(this.toFallbackKey_(noteId), percent);
 	}
 
-	public getMarkdownScrollPercent(noteId: string, windowId: string) {
+	public getMarkdownScrollPosition(noteId: string, windowId: string) {
 		return this.markdownScrollLocations_.get(this.toKey_(noteId, windowId))
 			?? this.markdownScrollFallback_.get(this.toFallbackKey_(noteId));
 	}
 
-	public updateMarkdownScrollPosition(noteId: string, windowId: string, percent: number) {
+	public updateMarkdownScrollPosition(noteId: string, windowId: string, position: MarkdownScrollPosition) {
 		const key = this.toKey_(noteId, windowId);
-		this.markdownScrollLocations_.set(key, percent);
-		this.markdownScrollFallback_.set(this.toFallbackKey_(noteId), percent);
+		this.markdownScrollLocations_.set(key, position);
+		this.markdownScrollFallback_.set(this.toFallbackKey_(noteId), position);
 	}
 }

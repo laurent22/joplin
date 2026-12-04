@@ -11,6 +11,7 @@ import { _ } from '@joplin/lib/locale';
 import { PluginStates } from '@joplin/lib/services/plugins/reducer';
 import useCodeMirrorPlugins from './utils/useCodeMirrorPlugins';
 import Resource from '@joplin/lib/models/Resource';
+import { MarkdownScrollPosition } from '@joplin/lib/services/NotePositionService';
 import { parseResourceUrl } from '@joplin/lib/urlUtils';
 const { isImageMimeType } = require('@joplin/lib/resourceUtils');
 
@@ -19,7 +20,7 @@ const logger = Logger.create('markdownEditor');
 interface Props {
 	editorOptions: EditorOptions;
 	initialSelection: SelectionRange|null;
-	initialScroll?: number;
+	initialMarkdownScroll?: MarkdownScrollPosition;
 	noteHash: string;
 	globalSearch: string;
 	pluginStates: PluginStates;
@@ -41,26 +42,24 @@ const defaultSearchState: SearchState = {
 type Result = SetUpResult<EditorProcessApi> & { hasPlugins: boolean };
 
 const useWebViewSetup = ({
-	editorOptions, pluginStates, initialSelection, initialScroll, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
+	editorOptions, pluginStates, initialSelection, initialMarkdownScroll, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
 }: Props): Result => {
 	const setInitialSelectionJs = initialSelection ? `
 		cm.select(${initialSelection.start}, ${initialSelection.end});
 		cm.execCommand('scrollSelectionIntoView');
 	` : '';
-	const setInitialScrollJs = !noteHash && initialScroll !== undefined ? `
-		requestAnimationFrame(() => {
-			requestAnimationFrame(() => {
-				const documentScroll = document.scrollingElement || document.documentElement;
-				const editorScroll = cm.editor.scrollDOM;
-				const maxDocumentScroll = Math.max(0, documentScroll.scrollHeight - documentScroll.clientHeight);
-				const maxEditorScroll = Math.max(0, editorScroll.scrollHeight - editorScroll.clientHeight);
-				// Mobile scrolling can belong to the page or to CodeMirror.
-				if (maxDocumentScroll > maxEditorScroll) {
-					documentScroll.scrollTop = ${initialScroll} * maxDocumentScroll;
+	const setInitialScrollJs = !noteHash && initialMarkdownScroll ? `
+		cm.editor.requestMeasure({
+			read: () => null,
+			write: () => {
+				const position = ${JSON.stringify(initialMarkdownScroll)};
+				if (position.source === 'webview') {
+					(document.scrollingElement || document.documentElement).scrollTop = position.scrollTop;
 				} else {
-					cm.setScrollPercent(${initialScroll});
+					cm.setScrollPercent(position.fraction);
 				}
-			});
+				window.ReactNativeWebView.postMessage('markdown-scroll-restored');
+			},
 		});
 	` : '';
 	const jumpToHashJs = noteHash ? `

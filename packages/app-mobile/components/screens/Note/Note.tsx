@@ -92,7 +92,7 @@ import printHtmlInSandboxedIframe from '../../../utils/printHtmlInSandboxedIfram
 import { fileUriToPath } from '@joplin/utils/url';
 import InteropService from '@joplin/lib/services/interop/InteropService';
 import { ExportModuleOutputFormat, FileSystemItem } from '@joplin/lib/services/interop/types';
-import NotePositionService from '@joplin/lib/services/NotePositionService';
+import NotePositionService, { MarkdownScrollPosition } from '@joplin/lib/services/NotePositionService';
 import useKeyboardState from '../../../utils/hooks/useKeyboardState';
 import VoiceTyping from '../../../services/voiceTyping/VoiceTyping';
 import useDebounced from '../../../utils/hooks/useDebounced';
@@ -190,14 +190,14 @@ interface State {
 	exportInProgress: boolean;
 }
 
-type ScrollEventSlice = { fraction: number };
+type ScrollEventSlice = { fraction: number; webViewScrollTop?: number };
 type ExportTask = { cancelled: boolean };
 
 class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> implements BaseNoteScreenComponent<State> {
 	// This isn't in this.state because we don't want changing scroll to trigger
 	// a re-render.
 	private lastBodyScroll: number|undefined = undefined;
-	private lastMarkdownScroll: number|undefined = undefined;
+	private lastMarkdownScroll: MarkdownScrollPosition|undefined = undefined;
 
 	private saveActionQueues_: Record<string, AsyncActionQueue>;
 	private doFocusUpdate_: boolean;
@@ -281,7 +281,7 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 				this.selection = { start: initialCursorLocation, end: initialCursorLocation };
 			}
 			this.lastBodyScroll = initialScroll;
-			this.lastMarkdownScroll = NotePositionService.instance().getMarkdownScrollPercent(props.noteId, defaultWindowId);
+			this.lastMarkdownScroll = NotePositionService.instance().getMarkdownScrollPosition(props.noteId, defaultWindowId);
 		}
 
 		this.titleTextFieldRef = React.createRef();
@@ -1989,9 +1989,11 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 	};
 
 	private onMarkdownEditorScroll = (event: ScrollEventSlice) => {
-		this.lastMarkdownScroll = event.fraction;
+		this.lastMarkdownScroll = event.webViewScrollTop === undefined
+			? { source: 'editor', fraction: event.fraction }
+			: { source: 'webview', scrollTop: event.webViewScrollTop };
 		NotePositionService.instance().updateMarkdownScrollPosition(
-			this.props.noteId, defaultWindowId, event.fraction,
+			this.props.noteId, defaultWindowId, this.lastMarkdownScroll,
 		);
 	};
 
@@ -2196,7 +2198,8 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 
 						// Markdown restores its own scroll position. Syncing it with the viewer would require
 						// mapsToLine, as on desktop.
-						initialScroll={this.props.editorType === EditorType.RichText ? this.lastBodyScroll : this.lastMarkdownScroll}
+						initialScroll={this.lastBodyScroll}
+						initialMarkdownScroll={this.lastMarkdownScroll}
 						onScroll={this.props.editorType === EditorType.RichText ? this.onBodyViewerScroll : this.onMarkdownEditorScroll}
 
 						mode={this.props.editorType}
