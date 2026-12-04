@@ -874,7 +874,11 @@ describe('screens/Note/Note', () => {
 	it('saves and restores the Markdown editor scroll position independently of the viewer', async () => {
 		const scrollWebView = async (top: number, userScrolled = true) => {
 			const webView = await screen.findByTestId('MarkdownEditor');
-			if (userScrolled) fireEvent(webView, 'touchMove');
+			if (userScrolled) {
+				const webViewWindow = await getWebViewWindowById('MarkdownEditor');
+				await waitFor(() => expect('joplinScrollInputTracked' in webViewWindow).toBe(true));
+				webViewWindow.dispatchEvent(new webViewWindow.Event('wheel'));
+			}
 			fireEvent(webView, 'scroll', {
 				nativeEvent: {
 					contentOffset: { y: top },
@@ -924,9 +928,7 @@ describe('screens/Note/Note', () => {
 		const reopenedAgain = render(<WrappedNoteScreen />);
 		await getMarkdownEditorControl();
 		expect(reopenedAgain.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
-		const reopenedAgainWindow = await getWebViewWindowById('MarkdownEditor');
-		reopenedAgainWindow.dispatchEvent(new reopenedAgainWindow.Event('wheel'));
-		await scrollWebView(400, false);
+		await scrollWebView(400);
 		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 400 }));
 		reopenedAgain.unmount();
 	});

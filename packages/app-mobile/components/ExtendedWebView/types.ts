@@ -52,13 +52,13 @@ export const scrollInputScript = `
 	if (!window.joplinScrollInputTracked) {
 		window.joplinScrollInputTracked = true;
 		const reportScrollInput = () => window.ReactNativeWebView.postMessage('${scrollInputMessage}');
-		window.addEventListener('touchmove', reportScrollInput, { passive: true });
-		window.addEventListener('wheel', reportScrollInput, { passive: true });
+		window.addEventListener('touchmove', reportScrollInput, { passive: true, capture: true });
+		window.addEventListener('wheel', reportScrollInput, { passive: true, capture: true });
 		window.addEventListener('pointermove', event => {
 			if (event.buttons) reportScrollInput();
-		}, { passive: true });
+		}, { passive: true, capture: true });
 		window.addEventListener('keydown', event => {
 			if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) reportScrollInput();
-		});
+		}, true);
 	}
 `;

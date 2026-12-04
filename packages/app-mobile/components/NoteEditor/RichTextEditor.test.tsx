@@ -171,6 +171,7 @@ describe('RichTextEditor', () => {
 		render(<WrappedEditor noteBody='Test' onBodyChange={jest.fn()} onScroll={onScroll}/>);
 		const editorWindow = await getEditorWindow();
 		await findElement('.prosemirror-editor');
+		await waitFor(() => expect('joplinScrollInputTracked' in editorWindow).toBe(true));
 		const scrollElement = editorWindow.document.documentElement;
 		Object.defineProperty(editorWindow.document, 'scrollingElement', { value: scrollElement, configurable: true });
 		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1000, configurable: true });
@@ -179,7 +180,7 @@ describe('RichTextEditor', () => {
 		await Promise.resolve();
 		expect(onScroll).not.toHaveBeenCalled();
 
-		editorWindow.dispatchEvent(new editorWindow.Event('wheel'));
+		editorWindow.dispatchEvent(new editorWindow.KeyboardEvent('keydown', { key: 'PageDown' }));
 		scrollElement.scrollTop = 250;
 		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
 		await waitFor(() => expect(onScroll).toHaveBeenCalledWith(0.25));
