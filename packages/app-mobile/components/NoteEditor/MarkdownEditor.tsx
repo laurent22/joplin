@@ -117,11 +117,20 @@ function useHtml(): string {
 const MarkdownEditor: React.FC<EditorProps> = props => {
 	const webviewRef = props.webviewRef;
 	const restoringScrollRef = useRef(!!props.initialMarkdownScroll && !props.noteHash);
+	const activeRef = useRef(true);
 	useEffect(() => {
-		if (props.noteHash) restoringScrollRef.current = false;
+		activeRef.current = true;
+		return () => {
+			activeRef.current = false;
+		};
+	}, []);
+	useEffect(() => {
+		if (props.noteHash) {
+			restoringScrollRef.current = false;
+		}
 	}, [props.noteHash]);
 	const onEditorEvent = useCallback((event: EditorEvent) => {
-		if (restoringScrollRef.current && event.kind === EditorEventType.Scroll) return;
+		if (!activeRef.current || (restoringScrollRef.current && event.kind === EditorEventType.Scroll)) return;
 		props.onEditorEvent(event);
 	}, [props.onEditorEvent]);
 
@@ -171,6 +180,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 	const html = useHtml();
 
 	const onMessage = useCallback((event: OnMessageEvent) => {
+		if (!activeRef.current) return;
 		const data = event.nativeEvent.data;
 		if (data === 'markdown-scroll-restored') {
 			restoringScrollRef.current = false;
@@ -178,6 +188,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		}
 
 		if (typeof data === 'string' && data.indexOf('error:') === 0) {
+			restoringScrollRef.current = false;
 			logger.error('CodeMirror error', data);
 			return;
 		}
@@ -185,15 +196,18 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		editorWebViewSetup.webViewEventHandlers.onMessage(event);
 	}, [editorWebViewSetup]);
 	const onLoadEnd = useCallback(() => {
+		if (!activeRef.current) return;
 		editorWebViewSetup.webViewEventHandlers.onLoadEnd();
 		props.onLoadEnd?.();
 	}, [editorWebViewSetup, props.onLoadEnd]);
 
 	const onError = useCallback((event: NativeSyntheticEvent<WebViewErrorEvent>) => {
+		if (!activeRef.current) return;
+		restoringScrollRef.current = false;
 		logger.error(`Load error: Code ${event.nativeEvent.code}: ${event.nativeEvent.description}`);
 	}, []);
 	const onScroll = useCallback<NonNullable<WebViewSharedProps['onScroll']>>((event) => {
-		if (restoringScrollRef.current) return;
+		if (!activeRef.current || restoringScrollRef.current) return;
 		const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
 		const maxScroll = contentSize.height - layoutMeasurement.height;
 		if (maxScroll > 0) {

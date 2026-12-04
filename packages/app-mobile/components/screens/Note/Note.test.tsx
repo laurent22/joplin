@@ -906,9 +906,11 @@ describe('screens/Note/Note', () => {
 		expect(otherNote.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toBeUndefined();
 		otherNote.unmount();
 		await openExistingNote(noteId);
+		NotePositionService.instance().updateCursorPosition(noteId, defaultWindowId, { markdown: 50 });
 
 		const reopened = render(<WrappedNoteScreen />);
-		await getMarkdownEditorControl();
+		const reopenedEditor = await getMarkdownEditorControl();
+		expect(reopenedEditor.editor.state.selection.main.anchor).toBe(50);
 		expect(reopened.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
 		const reopenedWindow = await getWebViewWindowById('MarkdownEditor');
 		await waitFor(() => expect((reopenedWindow.document.scrollingElement || reopenedWindow.document.documentElement).scrollTop).toBe(300));

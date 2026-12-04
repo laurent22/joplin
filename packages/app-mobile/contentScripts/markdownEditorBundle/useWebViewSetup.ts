@@ -44,10 +44,24 @@ type Result = SetUpResult<EditorProcessApi> & { hasPlugins: boolean };
 const useWebViewSetup = ({
 	editorOptions, pluginStates, initialSelection, initialMarkdownScroll, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
 }: Props): Result => {
-	const setInitialSelectionJs = initialSelection ? `
-		cm.select(${initialSelection.start}, ${initialSelection.end});
-		cm.execCommand('scrollSelectionIntoView');
-	` : '';
+	let setInitialSelectionJs = '';
+	if (initialSelection) {
+		if (initialMarkdownScroll && !noteHash) {
+			// cm.select scrolls the cursor into view and can override the saved viewport.
+			setInitialSelectionJs = `
+				const maxPosition = cm.editor.state.doc.length;
+				cm.editor.dispatch({ selection: {
+					anchor: Math.max(0, Math.min(${initialSelection.start}, maxPosition)),
+					head: Math.max(0, Math.min(${initialSelection.end}, maxPosition)),
+				} });
+			`;
+		} else {
+			setInitialSelectionJs = `
+				cm.select(${initialSelection.start}, ${initialSelection.end});
+				cm.execCommand('scrollSelectionIntoView');
+			`;
+		}
+	}
 	const setInitialScrollJs = !noteHash && initialMarkdownScroll ? `
 		cm.editor.requestMeasure({
 			read: () => null,
