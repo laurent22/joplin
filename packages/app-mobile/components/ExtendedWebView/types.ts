@@ -51,7 +51,12 @@ export const scrollInputMessage = 'extended-webview-scroll-input';
 export const scrollInputScript = `
 	if (!window.joplinScrollInputTracked) {
 		window.joplinScrollInputTracked = true;
-		const reportScrollInput = () => window.ReactNativeWebView.postMessage('${scrollInputMessage}');
+		let scrollInputReported = false;
+		const reportScrollInput = () => {
+			if (scrollInputReported) return;
+			scrollInputReported = true;
+			window.ReactNativeWebView.postMessage('${scrollInputMessage}');
+		};
 		window.addEventListener('touchmove', reportScrollInput, { passive: true, capture: true });
 		window.addEventListener('wheel', reportScrollInput, { passive: true, capture: true });
 		window.addEventListener('pointermove', event => {
