@@ -232,6 +232,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 	}, [props.onEditorEvent]);
 	const onScrollInput = useCallback(() => {
 		userScrolledRef.current = true;
+		restoringScrollRef.current = false;
 	}, []);
 
 	return (

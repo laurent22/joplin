@@ -53,6 +53,7 @@ export const scrollInputScript = `
 		window.joplinScrollInputTracked = true;
 		let scrollInputReported = false;
 		const reportScrollInput = () => {
+			window.joplinUserScrollInput = true;
 			if (scrollInputReported) return;
 			scrollInputReported = true;
 			window.ReactNativeWebView.postMessage('${scrollInputMessage}');

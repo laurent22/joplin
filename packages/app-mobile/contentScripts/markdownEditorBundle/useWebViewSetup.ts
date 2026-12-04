@@ -71,7 +71,12 @@ const useWebViewSetup = ({
 			write: ({ scrollElement, viewportHeight, maxScroll }) => {
 				const position = ${JSON.stringify(initialMarkdownScroll)};
 				if (position.source === 'webview') {
+					const finishRestore = () => window.ReactNativeWebView.postMessage('markdown-scroll-restored');
 					const measureAt = (scrollTop, afterMeasure) => {
+						if (window.joplinUserScrollInput) {
+							finishRestore();
+							return;
+						}
 						scrollElement.scrollTop = scrollTop;
 						cm.editor.requestMeasure({ read: () => null, write: () => queueMicrotask(afterMeasure) });
 					};
@@ -80,7 +85,7 @@ const useWebViewSetup = ({
 					queueMicrotask(() => measureAt(precedingTop, () => {
 						measureAt(position.scrollTop + viewportHeight, () => {
 							measureAt(position.scrollTop, () => {
-								window.ReactNativeWebView.postMessage('markdown-scroll-restored');
+								finishRestore();
 							});
 						});
 					}));

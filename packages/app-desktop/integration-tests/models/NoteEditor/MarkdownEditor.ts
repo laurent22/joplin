@@ -6,7 +6,7 @@ export default class MarkdownEditor implements BaseEditor {
 	public readonly content: Locator;
 	public constructor(parent: Locator) {
 		this.container = parent.locator('.CodeMirror');
-		this.content = this.container.locator('.cm-content');
+		this.content = this.container.locator('.cm-content, .CodeMirror-code');
 	}
 
 	public async waitFor() {
