@@ -90,7 +90,9 @@ const useWebViewSetup = ({
 						});
 					}));
 				} else {
-					cm.setScrollPercent(position.fraction);
+					if (!window.joplinUserScrollInput) {
+						cm.setScrollPercent(position.fraction);
+					}
 					window.ReactNativeWebView.postMessage('markdown-scroll-restored');
 				}
 			},
