@@ -131,8 +131,7 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		}
 	}, [props.noteHash]);
 	const onEditorEvent = useCallback((event: EditorEvent) => {
-		if (!activeRef.current) return;
-		if (event.kind === EditorEventType.Scroll && (restoringScrollRef.current || !userScrolledRef.current || Platform.OS !== 'web')) return;
+		if (event.kind === EditorEventType.Scroll && (!activeRef.current || restoringScrollRef.current || !userScrolledRef.current || Platform.OS !== 'web')) return;
 		props.onEditorEvent(event);
 	}, [props.onEditorEvent]);
 
@@ -182,7 +181,6 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 	const html = useHtml();
 
 	const onMessage = useCallback((event: OnMessageEvent) => {
-		if (!activeRef.current) return;
 		const data = event.nativeEvent.data;
 		if (data === 'markdown-scroll-restored') {
 			restoringScrollRef.current = false;

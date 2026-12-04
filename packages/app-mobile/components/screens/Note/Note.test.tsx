@@ -384,6 +384,8 @@ describe('screens/Note/Note', () => {
 
 			noteScreen.unmount();
 			await waitForNoteToMatch(noteId, { body: 'Change me! Testing!!! This is a test. Test!' });
+			editor.insertText(' Late!');
+			await waitForNoteToMatch(noteId, { body: 'Change me! Testing!!! This is a test. Test! Late!' });
 		});
 	});
 
