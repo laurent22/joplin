@@ -51,7 +51,6 @@ describe('Synchronizer.e2ee', () => {
 		insideBeforeEach = false;
 	});
 
-
 	it.each([
 		EncryptionMethod.SJCL1a,
 		EncryptionMethod.StringV1,
