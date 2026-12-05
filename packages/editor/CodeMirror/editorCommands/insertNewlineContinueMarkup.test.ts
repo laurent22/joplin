@@ -1,3 +1,4 @@
+import { forceParsing, syntaxTree } from '@codemirror/language';
 import { EditorSelection } from '@codemirror/state';
 import createTestEditor from '../testing/createTestEditor';
 import pressReleaseKey from '../testing/pressReleaseKey';
@@ -18,6 +19,16 @@ describe('insertNewlineContinueMarkup', () => {
 				'- Test',
 				'- ',
 			],
+		},
+		{ // Should preserve the space after an empty checklist marker
+			before: ['- [ ] Test'],
+			cursorPosition: 6,
+			afterEnterPress: ['- [ ] ', '- [ ] Test'],
+		},
+		{ // Should continue a checked item as an unchecked item
+			before: ['- [x] Test'],
+			cursorPosition: 6,
+			afterEnterPress: ['- [x] ', '- [ ] Test'],
 		},
 		{
 			// Should continue bulleted lists separated by blank lines
@@ -102,11 +113,11 @@ describe('insertNewlineContinueMarkup', () => {
 			],
 		},
 
-	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, afterEnterPress, afterEnterPressTwice }) => {
+	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, cursorPosition, afterEnterPress, afterEnterPressTwice }) => {
 		const initialDocText = before.join('\n');
 		const editor = await createTestEditor(
 			initialDocText,
-			EditorSelection.cursor(initialDocText.length),
+			EditorSelection.cursor(cursorPosition ?? initialDocText.length),
 			['BulletList'],
 			[
 				keymap.of([
@@ -122,6 +133,10 @@ describe('insertNewlineContinueMarkup', () => {
 
 		pressEnter();
 		expect(editor.state.doc.toString()).toBe(afterEnterPress.join('\n'));
+		if (cursorPosition !== undefined) {
+			forceParsing(editor, editor.state.doc.length);
+			expect(syntaxTree(editor.state).toString().match(/TaskMarker/g)).toHaveLength(2);
+		}
 
 		if (afterEnterPressTwice) {
 			pressEnter();

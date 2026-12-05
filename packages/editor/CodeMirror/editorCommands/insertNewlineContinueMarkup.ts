@@ -180,7 +180,9 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
 			}
 		}
 		let from = pos;
-		while (from > line.from && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
+		// Keep the separator after a list marker so an empty checklist item remains a checkbox.
+		const trimStart = inner.item && !continued ? line.from + inner.to : line.from;
+		while (from > trimStart && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
 		insert = normalizeIndent(insert, state);
 		changes.push({ from, to: pos, insert: state.lineBreak + insert });
 		return { range: EditorSelection.cursor(from + insert.length + 1), changes };
