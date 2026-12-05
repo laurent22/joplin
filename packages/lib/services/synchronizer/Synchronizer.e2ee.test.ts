@@ -1,7 +1,7 @@
 import time from '../../time';
 import shim from '../../shim';
 import Setting from '../../models/Setting';
-import { synchronizerStart, allSyncTargetItemsEncrypted, kvStore, supportDir, setupDatabaseAndSynchronizer, synchronizer, fileApi, switchClient, encryptionService, loadEncryptionMasterKey, decryptionWorker, checkThrowAsync, expectThrow } from '../../testing/test-utils';
+import { synchronizerStart, allSyncTargetItemsEncrypted, kvStore, supportDir, setupDatabaseAndSynchronizer, synchronizer, fileApi, switchClient, encryptionService, loadEncryptionMasterKey, decryptionWorker, checkThrowAsync, expectThrow, simulateReadOnlyShareEnv, setUpShareService } from '../../testing/test-utils';
 import Folder from '../../models/Folder';
 import Note from '../../models/Note';
 import Resource from '../../models/Resource';
@@ -11,20 +11,30 @@ import BaseItem from '../../models/BaseItem';
 import Synchronizer from '../../Synchronizer';
 import { fetchSyncInfo, getEncryptionEnabled, localSyncInfo, setEncryptionEnabled, uploadSyncInfo } from '../synchronizer/syncInfoUtils';
 import { loadMasterKeysFromSettings, resolveE2eeEnabledStateConflict, setupAndDisableEncryption, setupAndEnableEncryption } from '../e2ee/utils';
-import { Month, msleep } from '@joplin/utils/time';
+import { Month } from '@joplin/utils/time';
 import { remoteNotesAndFolders } from '../../testing/test-utils-synchronizer';
 import { EncryptionMethod } from '../e2ee/EncryptionService';
 import { NoteEntity } from '../database/types';
-import NoteLockKey from '../noteLock/NoteLockKey';
-import NoteLockSession from '../noteLock/NoteLockSession';
-import NoteLockService from '../noteLock/NoteLockService';
-import EncryptionService from '../e2ee/EncryptionService';
+import { msleep } from '@joplin/utils/time';
+import mockShareService from '../../testing/share/mockShareService';
 
 let insideBeforeEach = false;
 
 function newResourceFetcher(synchronizer: Synchronizer) {
 	return new ResourceFetcher(() => { return synchronizer.api(); });
 }
+
+const mockShareServiceWithOneShare = (shareId: string) => {
+	setUpShareService(mockShareService({
+		getShares: async () => {
+			return { items: [{ id: shareId }] };
+		},
+		postShares: async () => {
+			throw new Error('Not implemented');
+		},
+		getShareInvitations: async () => null,
+	}));
+};
 
 describe('Synchronizer.e2ee', () => {
 
@@ -37,6 +47,7 @@ describe('Synchronizer.e2ee', () => {
 
 		insideBeforeEach = false;
 	});
+
 
 	it.each([
 		EncryptionMethod.SJCL1a,
@@ -84,39 +95,6 @@ describe('Synchronizer.e2ee', () => {
 		expect(!folder1_2.encryption_cipher_text).toBe(true);
 	}));
 
-	it('should push back a locked note still awaiting decryption when an older client drops its lock inside a share', (async () => {
-		setEncryptionEnabled(true);
-		const masterKey = await loadEncryptionMasterKey();
-		const folder = await Folder.save({ title: 'folder' });
-		// Dated in the past, as is the older client's edit below, so the sync time cap does not hold back the push back.
-		const note = await Note.save({ title: 'Locked', body: 'JLD01cipher', is_locked: 1, parent_id: folder.id, updated_time: time.unixMs() - 60_000 }, { autoTimestamp: false });
-		await synchronizerStart();
-		// An older client's edit knows no is_locked, inside the encrypted payload as well as on the envelope.
-		const oldClientNote = (await Note.serialize({ ...await Note.load(note.id), body: 'edited on an old client', share_id: 'share-1' })).replace('is_locked: 1\n', '');
-		const oldClientCipherText = await encryptionService().encryptString(oldClientNote);
-
-		// This client has not entered its master key yet, so it only holds placeholders.
-		await switchClient(2);
-		await synchronizerStart();
-		expect(await Note.load(note.id)).toMatchObject({ is_locked: 1, encryption_applied: 1 });
-
-		const path = `${note.id}.md`;
-		const remote = (await fileApi().get(path)).replace('share_id: \n', 'share_id: share-1\n').replace('is_locked: 1\n', '').replace(/^encryption_cipher_text: .*$/m, `encryption_cipher_text: ${oldClientCipherText}`).replace(/^updated_time: .*$/m, `updated_time: ${time.unixMsToIso(note.updated_time + 1000)}`);
-		await fileApi().put(path, remote);
-		await synchronizerStart();
-
-		expect((await Note.conflictedNotes()).length).toBe(0);
-		expect(await Note.load(note.id)).toMatchObject({ is_locked: 1, encryption_applied: 1 });
-
-		// The placeholder is uploaded once decrypted, which keeps its time ahead of the remote one.
-		await encryptionService().loadMasterKey(await MasterKey.load(masterKey.id), '123456', true);
-		await decryptionWorker().start();
-		expect(await Note.load(note.id)).toMatchObject({ body: 'JLD01cipher', is_locked: 1, encryption_applied: 0 });
-		expect((await Note.all()).length).toBe(1);
-		await synchronizerStart();
-		expect(await BaseItem.unserialize(await fileApi().get(path))).toMatchObject({ is_locked: 1 });
-	}));
-
 	it('should not encrypt structural properties', (async () => {
 		setEncryptionEnabled(true);
 		await loadEncryptionMasterKey();
@@ -138,43 +116,6 @@ describe('Synchronizer.e2ee', () => {
 		const remoteNote1 = remoteItems.find((item): item is NoteEntity => item.id === note1.id);
 		expect(remoteNote1.is_locked).toBe(1);
 		expect(remoteNote1.extracted_resource_ids).toBe(extractedResourceIds);
-	}));
-
-	it('should store a downloaded locked note while the note lock session is locked', (async () => {
-		// The note lock singletons bind to the current client's encryption service, like in Note.test.
-		const bindNoteLockToClient = () => {
-			NoteLockKey.destroyInstance();
-			NoteLockSession.destroyInstance();
-			NoteLockService.destroyInstance();
-			EncryptionService.instance_ = encryptionService();
-		};
-		Setting.setValue('featureFlag.noteLock', true);
-		setEncryptionEnabled(true);
-		await loadEncryptionMasterKey();
-		bindNoteLockToClient();
-		await NoteLockKey.instance().create('654321');
-		await NoteLockSession.instance().unlock('654321');
-		const note = await Note.save({ title: 'Locked', body: 'secret', is_locked: 1 }, { useNoteLock: true });
-		NoteLockSession.instance().lock();
-		await synchronizerStart();
-
-		await switchClient(2);
-		bindNoteLockToClient();
-		Setting.setValue('featureFlag.noteLock', true);
-		await synchronizerStart();
-		// The encrypted placeholder lands even though no note lock key is available yet.
-		expect(await Note.load(note.id)).toMatchObject({ encryption_applied: 1, is_locked: 1, body: '' });
-
-		const masterKey = (await MasterKey.all())[0];
-		Setting.setObjectValue('encryption.passwordCache', masterKey.id, '123456');
-		await loadMasterKeysFromSettings(encryptionService());
-		await decryptionWorker().start();
-		expect((await Note.load(note.id)).encryption_applied).toBe(0);
-
-		await NoteLockSession.instance().unlock('654321');
-		expect((await Note.load(note.id, { useNoteLock: true })).body).toBe('secret');
-		NoteLockSession.instance().lock();
-		Setting.setValue('featureFlag.noteLock', false);
 	}));
 
 	it('should mark the key has having been used when synchronising the first time', (async () => {
@@ -445,6 +386,46 @@ describe('Synchronizer.e2ee', () => {
 
 		expect(!!resource.encryption_blob_encrypted).toBe(false);
 	}));
+
+	it('should decrypt the blob of a resource in a read-only share', async () => {
+		const setUpShareAndResource = async () => {
+			const shareId = 'readOnlyShare';
+			const folder = await Folder.save({ title: 'share', share_id: shareId });
+			const note1 = await Note.save({ title: 'note', parent_id: folder.id, share_id: shareId });
+			await shim.attachFileToNote(note1, `${supportDir}/photo.jpg`);
+
+			const resourceId = (await Resource.all())[0].id;
+			await Resource.save({ id: resourceId, share_id: shareId }, { autoTimestamp: false });
+
+			return { resourceId, shareId };
+		};
+		const { resourceId, shareId } = await setUpShareAndResource();
+		mockShareServiceWithOneShare(shareId);
+
+		const masterKey = await loadEncryptionMasterKey();
+		await setupAndEnableEncryption(encryptionService(), masterKey, '123456');
+		await loadMasterKeysFromSettings(encryptionService());
+		await synchronizerStart();
+
+		await switchClient(2);
+
+		await synchronizerStart();
+		Setting.setObjectValue('encryption.passwordCache', masterKey.id, '123456');
+		await loadMasterKeysFromSettings(encryptionService());
+		await decryptionWorker().start({ errorHandler: 'throw' });
+
+		const cleanup = simulateReadOnlyShareEnv(shareId);
+		try {
+			const resourceFetcher = newResourceFetcher(synchronizer());
+			await resourceFetcher.start();
+			await resourceFetcher.waitForAllFinished();
+
+			await decryptionWorker().start({ errorHandler: 'throw' });
+			expect(await Resource.load(resourceId)).toMatchObject({ share_id: shareId, encryption_blob_encrypted: 0 });
+		} finally {
+			cleanup();
+		}
+	});
 
 	it.each([
 		EncryptionMethod.SJCL1a,

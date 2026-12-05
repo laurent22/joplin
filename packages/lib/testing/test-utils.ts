@@ -75,6 +75,7 @@ import SearchEngine from '../services/search/SearchEngine';
 import { getCACertificates } from 'node:tls';
 import setExtraRootCertificates from '../utils/tls/setExtraRootCertificates';
 import reducer, { defaultState, State } from '../reducer';
+import ShareService from '../services/share/ShareService';
 
 // Each suite has its own separate data and temp directory so that multiple
 // suites can be run at the same time. suiteName is what is used to
@@ -1087,6 +1088,12 @@ const mergeShareData = (state1: ShareState, state2: ShareState) => {
 			...state2.shareUsers,
 		},
 	};
+};
+
+export const setUpShareService = (shareService: ShareService) => {
+	BaseItem.shareService_ = shareService;
+	Resource.shareService_ = shareService;
+	synchronizer().setShareService(shareService);
 };
 
 const simulateReadOnlyShareEnv = (shareIds: string[]|string, store?: Store) => {
