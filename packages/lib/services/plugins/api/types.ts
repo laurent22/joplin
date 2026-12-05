@@ -403,6 +403,14 @@ export interface EditorUpdateEvent {
 }
 export type UpdateCallback = (event: EditorUpdateEvent)=> Promise<void>;
 
+export interface EditorInsertTextEvent {
+	/**
+	 * The text to insert, in the format of the note (Markdown for Markdown notes).
+	 */
+	text: string;
+}
+export type InsertTextCallback = (event: EditorInsertTextEvent)=> Promise<void>;
+
 
 export interface ActivationCheckEvent {
 	handle: ViewHandle;
