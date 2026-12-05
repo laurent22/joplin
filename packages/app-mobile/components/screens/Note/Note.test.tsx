@@ -4,6 +4,7 @@ import { describe, it, beforeEach } from '@jest/globals';
 import { act, fireEvent, render, screen, userEvent, waitFor, within } from '../../../utils/testing/testingLibrary';
 
 import NoteScreen from './Note';
+import MarkdownEditor from '../../NoteEditor/MarkdownEditor';
 import { deferred, createNoteTestHelpers } from './testUtils';
 import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, supportDir, synchronizerStart, resourceFetcher, runWithFakeTimers, encryptionService, mockMobilePlatform } from '@joplin/lib/testing/test-utils';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
@@ -41,6 +42,8 @@ import JoplinViewsEditors from '@joplin/lib/services/plugins/api/JoplinViewsEdit
 import WebviewController from '@joplin/lib/services/plugins/WebviewController';
 import getShownPluginEditorView from '@joplin/lib/services/plugins/utils/getShownPluginEditorView';
 import { defaultWindowId } from '@joplin/lib/reducer';
+import NotePositionService from '@joplin/lib/services/NotePositionService';
+import { Platform } from 'react-native';
 
 jest.mock('@joplin/lib/hooks/plugins/useVisiblePluginEditorViewIds', () => jest.fn((): string[] => []));
 jest.mock('expo-print', () => ({ printAsync: jest.fn(), printToFileAsync: jest.fn() }));
@@ -78,6 +81,22 @@ const getMarkdownEditorControl = async () => {
 		expect(getEditorControl()).toBeTruthy();
 	});
 	return getEditorControl();
+};
+
+const scrollMarkdownWebView = async (top: number, userScrolled = true) => {
+	const webView = await screen.findByTestId('MarkdownEditor');
+	if (userScrolled) {
+		const webViewWindow = await getWebViewWindowById('MarkdownEditor');
+		await waitFor(() => expect('joplinScrollInputTracked' in webViewWindow).toBe(true));
+		webViewWindow.dispatchEvent(new webViewWindow.Event('wheel'));
+	}
+	fireEvent(webView, 'scroll', {
+		nativeEvent: {
+			contentOffset: { y: top },
+			contentSize: { height: 1000 },
+			layoutMeasurement: { height: 500 },
+		},
+	});
 };
 
 const setupUnlockedNoteLock = async (password: string) => {
@@ -382,6 +401,8 @@ describe('screens/Note/Note', () => {
 
 			noteScreen.unmount();
 			await waitForNoteToMatch(noteId, { body: 'Change me! Testing!!! This is a test. Test!' });
+			editor.insertText(' Late!');
+			await waitForNoteToMatch(noteId, { body: 'Change me! Testing!!! This is a test. Test! Late!' });
 		});
 	});
 
@@ -867,6 +888,91 @@ describe('screens/Note/Note', () => {
 		await expectToBeEditing(panes.includes('editor'));
 		expect(store.getState().noteVisiblePanes).toEqual(panes);
 		unmount();
+	});
+
+	it('saves and restores the Markdown editor scroll position independently of the viewer', async () => {
+		Setting.setValue('editor.mobile.defaultEditState', 'last');
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes: ['editor'] });
+		const noteId = await openNewNote({ title: 'Long note', body: Array(100).fill('A line of text').join('\n') });
+		NotePositionService.instance().updateScrollPosition(noteId, defaultWindowId, 0.2);
+		const { unmount } = render(<WrappedNoteScreen />);
+		const editor = await getMarkdownEditorControl();
+		const scrollElement = editor.editor.scrollDOM;
+		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1000, configurable: true });
+		Object.defineProperty(scrollElement, 'clientHeight', { value: 200, configurable: true });
+		scrollElement.scrollTop = 400;
+		await act(async () => {
+			scrollElement.dispatchEvent(new scrollElement.ownerDocument.defaultView.Event('scroll'));
+		});
+		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBeUndefined();
+		await scrollMarkdownWebView(300);
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 }));
+		expect(NotePositionService.instance().getScrollPercent(noteId, defaultWindowId)).toBe(0.2);
+		unmount();
+
+		await openNewNote({ title: 'Other note', body: 'Other body' });
+		const otherNote = render(<WrappedNoteScreen />);
+		await getMarkdownEditorControl();
+		expect(otherNote.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toBeUndefined();
+		otherNote.unmount();
+		await openExistingNote(noteId);
+		NotePositionService.instance().updateCursorPosition(noteId, defaultWindowId, { markdown: 50 });
+
+		const reopened = render(<WrappedNoteScreen />);
+		const reopenedEditor = await getMarkdownEditorControl();
+		expect(reopenedEditor.editor.state.selection.main.anchor).toBe(50);
+		expect(reopened.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
+		const reopenedWindow = await getWebViewWindowById('MarkdownEditor');
+		await waitFor(() => expect((reopenedWindow.document.scrollingElement || reopenedWindow.document.documentElement).scrollTop).toBe(300));
+		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
+		await scrollMarkdownWebView(0, false);
+		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
+		reopened.unmount();
+
+		const reopenedAgain = render(<WrappedNoteScreen />);
+		await getMarkdownEditorControl();
+		expect(reopenedAgain.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
+		await scrollMarkdownWebView(400);
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 400 }));
+		reopenedAgain.unmount();
+	});
+
+	it('saves the active Markdown scroll source on web', async () => {
+		Setting.setValue('editor.mobile.defaultEditState', 'last');
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes: ['editor'] });
+		const noteId = await openNewNote({ title: 'Web scroll', body: Array(100).fill('A line of text').join('\n') });
+		const noteScreen = render(<WrappedNoteScreen />);
+		const editor = await getMarkdownEditorControl();
+		const scrollElement = editor.editor.scrollDOM;
+		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1000, configurable: true });
+		Object.defineProperty(scrollElement, 'clientHeight', { value: 200, configurable: true });
+		const scrollCodeMirror = async (top: number) => {
+			scrollElement.scrollTop = top;
+			await act(async () => {
+				scrollElement.dispatchEvent(new scrollElement.ownerDocument.defaultView.Event('scroll'));
+			});
+		};
+
+		const originalPlatform = Platform.OS;
+		try {
+			Platform.OS = 'web';
+			await scrollCodeMirror(0);
+			await scrollMarkdownWebView(0, false);
+			expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBeUndefined();
+			await scrollCodeMirror(400);
+			await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'editor', fraction: 0.5 }));
+			await scrollMarkdownWebView(0, false);
+			expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'editor', fraction: 0.5 });
+			await scrollMarkdownWebView(300, false);
+			await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 }));
+			await scrollCodeMirror(0);
+			expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
+			await scrollMarkdownWebView(0, false);
+			expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 0 });
+		} finally {
+			Platform.OS = originalPlatform;
+			noteScreen.unmount();
+		}
 	});
 
 	// Regression test: when a provisional note has no title, saving derives the

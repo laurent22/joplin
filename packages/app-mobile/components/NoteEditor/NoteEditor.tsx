@@ -38,6 +38,7 @@ import { AppState } from '../../utils/types';
 import { connect } from 'react-redux';
 import { Second } from '@joplin/utils/time';
 import useDebounced from '../../utils/hooks/useDebounced';
+import { MarkdownScrollPosition } from '@joplin/lib/services/NotePositionService';
 
 const logger = Logger.create('NoteEditor');
 
@@ -53,6 +54,7 @@ interface Props {
 	themeId: number;
 	initialText: string;
 	initialScroll: number;
+	initialMarkdownScroll?: MarkdownScrollPosition;
 	mode: EditorType;
 	markupLanguage: MarkupLanguage;
 	noteId: string;
@@ -489,6 +491,7 @@ function NoteEditor(props: Props) {
 					initialText={props.initialText}
 					initialSelection={props.initialSelection}
 					initialScroll={props.initialScroll}
+					initialMarkdownScroll={props.initialMarkdownScroll}
 					editorSettings={editorSettings}
 					globalSearch={props.globalSearch}
 					onEditorEvent={onEditorEvent}

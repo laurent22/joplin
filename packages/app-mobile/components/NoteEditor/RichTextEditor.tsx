@@ -16,6 +16,7 @@ import { OnMessageEvent } from '../ExtendedWebView/types';
 import useWebViewSetup from '../../contentScripts/richTextEditorBundle/useWebViewSetup';
 import CommandService from '@joplin/lib/services/CommandService';
 import shim from '@joplin/lib/shim';
+import { EditorEvent, EditorEventType } from '@joplin/editor/events';
 
 const logger = Logger.create('RichTextEditor');
 
@@ -88,10 +89,19 @@ const onPostMessage = async (message: string) => {
 
 const RichTextEditor: React.FC<EditorProps> = props => {
 	const webviewRef = props.webviewRef;
+	const userScrolledRef = useRef(false);
+	const onEditorEvent = useCallback((event: EditorEvent) => {
+		// Restoring the position emits scrollend, so wait for a user gesture before saving it.
+		if (event.kind === EditorEventType.Scroll && !userScrolledRef.current) return;
+		props.onEditorEvent(event);
+	}, [props.onEditorEvent]);
+	const onScrollInput = useCallback(() => {
+		userScrolledRef.current = true;
+	}, []);
 
 	const editorWebViewSetup = useWebViewSetup({
 		parentElementClassName: 'RichTextEditor',
-		onEditorEvent: props.onEditorEvent,
+		onEditorEvent,
 		initialText: props.initialText,
 		noteId: props.noteId,
 		settings: props.editorSettings,
@@ -166,6 +176,7 @@ const RichTextEditor: React.FC<EditorProps> = props => {
 			onMessage={onMessage}
 			onLoadEnd={onLoadEnd}
 			onError={onError}
+			onScrollInput={onScrollInput}
 		/>
 	);
 };

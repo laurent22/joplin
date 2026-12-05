@@ -7,6 +7,7 @@ import { SelectionRange } from '../../contentScripts/markdownEditorBundle/types'
 import { PluginStates } from '@joplin/lib/services/plugins/reducer';
 import { EditorEvent } from '@joplin/editor/events';
 import { ResourceInfos } from '@joplin/renderer/types';
+import { MarkdownScrollPosition } from '@joplin/lib/services/NotePositionService';
 
 export interface SearchControl {
 	findNext(): void;
@@ -63,6 +64,7 @@ export interface EditorProps {
 	initialText: string;
 	initialSelection: SelectionRange;
 	initialScroll: number;
+	initialMarkdownScroll?: MarkdownScrollPosition;
 	editorSettings: EditorSettings;
 	globalSearch: string;
 	plugins: PluginStates;
