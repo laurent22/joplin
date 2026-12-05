@@ -1,5 +1,5 @@
 import { EditorSelection, Extension } from '@codemirror/state';
-import createTestEditor from '../../../testing/createTestEditor';
+import createTestEditor, { createFocusedTestEditor } from '../../../testing/createTestEditor';
 import replaceBackslashEscapes from '../replaceBackslashEscapes';
 import replaceBulletLists from '../replaceBulletLists';
 import replaceFormatCharacters from '../replaceFormatCharacters';
@@ -7,6 +7,7 @@ import replaceInlineHtml from '../replaceInlineHtml';
 import replaceLinks from '../replaceLinks';
 import visibleEditorText from '../../../testing/visibleEditorText';
 import backspaceOnce from '../../../testing/backspaceOnce';
+import { focus } from '@joplin/lib/utils/focusHandler';
 
 jest.retryTimes(2);
 
@@ -163,10 +164,33 @@ describe('makeInlineReplaceExtension', () => {
 		jest.useFakeTimers({ advanceTimers: true });
 	});
 
+	it('should keep Markdown rendered while unfocused and reveal selected syntax on focus', async () => {
+		const editor = await createTestEditor('**bold**', EditorSelection.cursor(0), ['StrongEmphasis'], [replaceFormatCharacters]);
+		const otherInput = document.createElement('input');
+		document.body.append(editor.dom, otherInput);
+		try {
+			expect(visibleEditorText(editor)).toBe('bold');
+			focus('makeInlineReplaceExtension.test', editor);
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('**bold**');
+			focus('makeInlineReplaceExtension.test', otherInput);
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('bold');
+			editor.dispatch({ selection: EditorSelection.range(0, 4) });
+			expect(visibleEditorText(editor)).toBe('bold');
+			focus('makeInlineReplaceExtension.test', editor);
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('**bold**');
+		} finally {
+			editor.destroy();
+			otherInput.remove();
+		}
+	});
+
 	it.each(directedTestCases)('should include Markdown syntax for $label in a $direction mouse selection', async ({
 		markdown, renderedText, selection, expectedSelection, expectedSyntaxTreeTags, extensions,
 	}) => {
-		const editor = await createTestEditor(
+		const editor = await createFocusedTestEditor(
 			markdown,
 			EditorSelection.cursor(markdown.length),
 			expectedSyntaxTreeTags,
@@ -198,7 +222,7 @@ describe('makeInlineReplaceExtension', () => {
 	it('should update markdown decorations when the mouse is down and the document changes', async () => {
 		const markdown = '**test**...';
 		const initialSelection = EditorSelection.cursor(markdown.length);
-		const editor = await createTestEditor(
+		const editor = await createFocusedTestEditor(
 			'**test**...',
 			initialSelection,
 			['StrongEmphasis'],
