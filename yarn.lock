@@ -12980,7 +12980,7 @@ __metadata:
     "@types/node": "npm:24.13.3"
     "@types/react": "npm:19.2.4"
     "@types/react-redux": "npm:7.1.34"
-    "@types/serviceworker": "npm:0.0.200"
+    "@types/serviceworker": "npm:0.0.201"
     "@types/tar-stream": "npm:3.1.4"
     assert-browserify: "npm:2.0.0"
     babel-jest: "npm:30.4.1"
@@ -13040,7 +13040,7 @@ __metadata:
     react-native-version-info: "npm:1.1.1"
     react-native-web: "npm:0.21.2"
     react-native-webview: "npm:13.17.0"
-    react-native-zip-archive: "npm:8.0.0"
+    react-native-zip-archive: "npm:8.0.1"
     react-redux: "npm:8.1.3"
     react-refresh: "npm:0.18.0"
     react-test-renderer: "npm:19.2.3"
@@ -13425,7 +13425,7 @@ __metadata:
     jest-environment-jsdom: "npm:30.4.1"
     json-stringify-safe: "npm:5.0.1"
     json5: "npm:2.2.3"
-    katex: "npm:0.18.5"
+    katex: "npm:0.18.6"
     markdown-it: "npm:13.0.2"
     markdown-it-abbr: "npm:1.0.4"
     markdown-it-anchor: "npm:5.3.0"
@@ -19076,10 +19076,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/serviceworker@npm:0.0.200":
-  version: 0.0.200
-  resolution: "@types/serviceworker@npm:0.0.200"
-  checksum: 10/801dbd1f91d76540248ac32cac64ea2c28c97bd82e8c49e3008f4dce93131d7490b9f9d3327699ceb326c3b153f61b7e3f2219cf6e8d52ca7023eb3d8445d845
+"@types/serviceworker@npm:0.0.201":
+  version: 0.0.201
+  resolution: "@types/serviceworker@npm:0.0.201"
+  checksum: 10/3294494a735e2fdd930c100dffbb1949836fb5d08b724cec5aa65f6f4c15be975f2bdbda3676f7bf86a05e402c7687ef01543c1a894a3e04e27de37e8897ac98
   languageName: node
   linkType: hard
 
@@ -38341,14 +38341,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:0.18.5":
-  version: 0.18.5
-  resolution: "katex@npm:0.18.5"
+"katex@npm:0.18.6":
+  version: 0.18.6
+  resolution: "katex@npm:0.18.6"
   dependencies:
     commander: "npm:^15.0.0"
   bin:
     katex: cli.js
-  checksum: 10/0e31ea2ad8263cad69a0948aa80e376c72c91aaa3d6d942af2a759f07f955a2df7863f4bcf0bd4ec473c9387229adb1754be135479cd8a9c1853d1ba5714c6f5
+  checksum: 10/2100edff8c611b8423b88d676c4f8b11de65304b0dbadcf9d5bc9b8567b6131896f88e654d73b59eeafa4f2685201e90699efe3212f08af00c1ac8d4e9132c89
   languageName: node
   linkType: hard
 
@@ -48253,13 +48253,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-zip-archive@npm:8.0.0":
-  version: 8.0.0
-  resolution: "react-native-zip-archive@npm:8.0.0"
+"react-native-zip-archive@npm:8.0.1":
+  version: 8.0.1
+  resolution: "react-native-zip-archive@npm:8.0.1"
   peerDependencies:
     react: ">=18.0.0"
     react-native: ">=0.70.0"
-  checksum: 10/fc32415624ffce902c1ba4f57afd5ac4c401ab743324ad25aebdbf57a11f84bc50c5fac881997b7f0269f961bf31c109e0a8f49ab4f05e7a80ddc7de6cbb9f74
+  checksum: 10/d47f38374f44d2e59ac56e09979cc082954dd615c890dd355c846e1adbd533208c14c55fc0a041f91dc3854f34dd437bc298eef375d538dd6f5f77ac8d291b16
   languageName: node
   linkType: hard
 
