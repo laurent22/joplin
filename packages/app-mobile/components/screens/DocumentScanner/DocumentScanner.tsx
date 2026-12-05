@@ -46,6 +46,7 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 	const styles = useStyles(themeId);
 	const [cameraVisible, setCameraVisible] = useState(true);
 	const [photos, setPhotos] = useState<CameraResult[]>([]);
+	const [selectedCodes, setSelectedCodes] = useState<string[]>([]);
 	const [snackbarMessage, setSnackbarMessage] = useState('');
 	const [creatingNote, setCreatingNote] = useState(false);
 
@@ -70,8 +71,13 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 		});
 	}, [photos]);
 
+	const onInsertBarcode = useCallback((text: string) => {
+		setSelectedCodes(codes => [...codes, text]);
+	}, []);
+
 	const onCloseScreen = useCallback(() => {
 		setPhotos([]);
+		setSelectedCodes([]);
 		dispatch({ type: 'NAV_BACK' });
 	}, [dispatch]);
 
@@ -103,19 +109,20 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 				title: event.title,
 				body: resources.map(
 					(image, index) => `![${_('Photo %d', index + 1)}](:/${image.id})`,
-				).join('\n\n'),
+				).concat(selectedCodes).join('\n\n'),
 				parent_id: event.parentId,
 			});
 			await Tag.setNoteTagsByTitles(note.id, event.tags);
 
 			await NavService.go('Note', { noteId: note.id });
+			setSelectedCodes([]);
 		} catch (error) {
 			logger.error('Error creating note', error);
 			await shim.showErrorDialog(`Failed to create note: ${error}`);
 		} finally {
 			setCreatingNote(false);
 		}
-	}, [photos]);
+	}, [photos, selectedCodes]);
 
 	const onDismissSnackbar = useCallback(() => {
 		setSnackbarMessage('');
@@ -133,7 +140,7 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 				onComplete={onHideCamera}
 				photos={photos}
 				onSetPhotos={setPhotos}
-				onInsertBarcode={()=>{}}
+				onInsertBarcode={onInsertBarcode}
 			/>;
 		} else if (photos.length > 0) {
 			return <>
