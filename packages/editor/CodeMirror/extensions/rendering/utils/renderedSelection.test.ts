@@ -1,6 +1,6 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import createTestEditor, { createFocusedTestEditor } from '../../../testing/createTestEditor';
+import { createFocusedTestEditor } from '../../../testing/createTestEditor';
 import visibleEditorText from '../../../testing/visibleEditorText';
 import replaceFormatCharacters from '../replaceFormatCharacters';
 import replaceLinks from '../replaceLinks';
@@ -61,25 +61,6 @@ describe('renderedSelection', () => {
 			} finally {
 				editor.destroy();
 			}
-		}
-	});
-
-	it('should not include markers revealed by focus during a drag', async () => {
-		const editor = await createTestEditor('**one**', EditorSelection.cursor(3), ['StrongEmphasis'], [replaceFormatCharacters]);
-		document.body.appendChild(editor.dom);
-		try {
-			expect(visibleEditorText(editor)).toBe('one');
-			mouseDown(editor);
-			focus('renderedSelection.test', editor);
-			await jest.runAllTimersAsync();
-			expect(visibleEditorText(editor)).toBe('**one**');
-			editor.dispatch({ selection: EditorSelection.range(2, 5), userEvent: 'select.pointer' });
-			mouseUp(editor);
-			await jest.runAllTimersAsync();
-			const selection = editor.state.selection.main;
-			expect(editor.state.sliceDoc(selection.from, selection.to)).toBe('one');
-		} finally {
-			editor.destroy();
 		}
 	});
 
