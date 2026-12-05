@@ -28,6 +28,6 @@ module.exports = {
 	slowTestThreshold: 40,
 
 	transformIgnorePatterns: [
-		'node_modules/(?!( @noble/post-quantum|@noble/hashes)/)',
+		'node_modules/(?!(@noble/post-quantum|@noble/hashes)/)',
 	],
 };
