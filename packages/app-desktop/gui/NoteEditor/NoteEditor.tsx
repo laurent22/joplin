@@ -510,7 +510,8 @@ function NoteEditorContent(props: NoteEditorProps) {
 
 	const containerRef = useRef<HTMLDivElement>(null);
 	const pluginEditorViewIdRef = useRef<string|null>(null);
-	pluginEditorViewIdRef.current = editorView?.id ?? null;
+	// The plugin editor is not displayed while the revision viewer is shown
+	pluginEditorViewIdRef.current = showRevisions ? null : (editorView?.id ?? null);
 	useWindowCommandHandler({
 		dispatch: props.dispatch,
 		setShowLocalSearch,

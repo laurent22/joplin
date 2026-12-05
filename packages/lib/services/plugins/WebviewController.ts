@@ -60,7 +60,7 @@ type EditorUpdateListener = (event: EditorUpdateEvent)=> void;
 interface EditorInsertTextEvent {
 	text: string;
 }
-type EditorInsertTextListener = (event: EditorInsertTextEvent)=> void;
+type EditorInsertTextListener = (event: EditorInsertTextEvent)=> void|Promise<void>;
 
 interface SaveNoteEvent {
 	noteId: string;
@@ -198,7 +198,17 @@ export default class WebviewController extends ViewController {
 		if (!this.insertTextListener_) return false;
 		if (!this.active || !this.visible) return false;
 
-		this.insertTextListener_(event);
+		// The listener is a plugin callback, which may fail. Its errors are logged, without waiting
+		// for the text to be inserted.
+		const insertText = async () => {
+			try {
+				await this.insertTextListener_(event);
+			} catch (error) {
+				logger.error('emitInsertText: Error in plugin callback:', this.pluginId, this.handle, error);
+			}
+		};
+		void insertText();
+
 		return true;
 	}
 

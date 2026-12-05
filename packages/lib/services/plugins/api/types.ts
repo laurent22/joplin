@@ -405,7 +405,8 @@ export type UpdateCallback = (event: EditorUpdateEvent)=> Promise<void>;
 
 export interface EditorInsertTextEvent {
 	/**
-	 * The text to insert, in the format of the note (Markdown for Markdown notes).
+	 * The text to insert, in Markdown format. If your editor edits another format, such as HTML,
+	 * it should convert it, as the built-in Rich Text editor does.
 	 */
 	text: string;
 }
