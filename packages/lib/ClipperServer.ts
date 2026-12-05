@@ -216,9 +216,10 @@ export default class ClipperServer {
 				}
 			};
 
-			this.logger().info(`Request: ${request.method} ${request.url}`);
-
 			const url = urlParser.parse(request.url, true);
+
+			// The query string is not logged because it contains the API token
+			this.logger().info(`Request: ${request.method} ${url.pathname}`);
 
 			if (request.method !== 'OPTIONS' && isPairingPath(url.pathname) && !isAllowedPairingOrigin(request.headers.origin)) {
 				this.logger().warn(`Rejected pairing request from disallowed origin: ${request.headers.origin}`);
