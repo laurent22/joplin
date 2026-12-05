@@ -9,6 +9,7 @@ export const hiddenSyntaxFacet = Facet.define<(view: EditorView)=> readonly Hidd
 interface MouseGesture {
 	initialSelection: EditorSelection;
 	initialHiddenSyntax: readonly HiddenSyntaxRange[];
+	initialHasFocus: boolean;
 	hasPointerSelection: boolean;
 }
 
@@ -49,6 +50,7 @@ const renderedSelection = ViewPlugin.fromClass(class {
 		this.gesture = {
 			initialSelection: this.view.state.selection,
 			initialHiddenSyntax: this.hiddenSyntax(),
+			initialHasFocus: this.view.hasFocus,
 			hasPointerSelection: false,
 		};
 	};
@@ -70,11 +72,12 @@ const renderedSelection = ViewPlugin.fromClass(class {
 		this.pendingRefresh = requestAnimationFrame(() => {
 			this.pendingRefresh = null;
 			const currentSelection = this.view.state.selection;
+			const initialHiddenSyntax = gesture.initialHasFocus === this.view.hasFocus ? gesture.initialHiddenSyntax : [];
 			const selection = gesture.hasPointerSelection
 				? normalizeRenderedSelection(currentSelection, [
 					// Renderers only decorate the main viewport, which may no longer contain
-					// the anchor's line. Reveal state is frozen, so the snapshot is still valid.
-					...gesture.initialHiddenSyntax, ...this.hiddenSyntax(),
+					// the anchor's line. Keep its snapshot if focus has not changed.
+					...initialHiddenSyntax, ...this.hiddenSyntax(),
 				])
 				: currentSelection;
 			this.gesture = null;
@@ -89,6 +92,10 @@ const renderedSelection = ViewPlugin.fromClass(class {
 
 	public update(update: ViewUpdate) {
 		if (!this.gesture) return;
+		if (update.focusChanged && this.gesture.initialHasFocus !== update.view.hasFocus) {
+			// Focus can reveal syntax that was hidden at mousedown.
+			this.gesture.initialHiddenSyntax = [];
+		}
 		if (update.docChanged) {
 			this.cancelGesture();
 		} else if (update.selectionSet) {
