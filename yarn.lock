@@ -13022,7 +13022,7 @@ __metadata:
     react-native-device-info: "npm:15.0.2"
     react-native-dropdownalert: "npm:5.2.0"
     react-native-file-viewer: "npm:2.1.5"
-    react-native-get-random-values: "npm:2.0.0"
+    react-native-get-random-values: "npm:^2.1.0"
     react-native-image-picker: "npm:8.2.1"
     react-native-localize: "npm:3.7.0"
     react-native-modal-datetime-picker: "npm:18.0.0"
@@ -13230,6 +13230,7 @@ __metadata:
     "@joplin/turndown": "npm:^4.0.89"
     "@joplin/turndown-plugin-gfm": "npm:^1.0.71"
     "@joplin/utils": "npm:~3.8"
+    "@noble/post-quantum": "npm:^0.7.1"
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.3"
     "@types/adm-zip": "npm:0.5.8"
@@ -13286,6 +13287,7 @@ __metadata:
     re-reselect: "npm:4.0.1"
     react: "npm:19.1.5"
     react-dom: "npm:19.1.5"
+    react-native-get-random-values: "npm:^2.1.0"
     redux: "npm:4.2.1"
     relative: "npm:3.0.2"
     reselect: "npm:4.1.8"
@@ -14234,6 +14236,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@noble/ciphers@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@noble/ciphers@npm:2.4.0"
+  checksum: 10/7ab9e5d892293d047232b4340956d93b022e6cf8cc2fd547df9cd4be5d286cd962d69947bcc99a2d99db02098225c4627cfd26ae78517f17a7bcfbc077ab1c6d
+  languageName: node
+  linkType: hard
+
+"@noble/curves@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@noble/curves@npm:2.4.0"
+  dependencies:
+    "@noble/hashes": "npm:2.4.0"
+  checksum: 10/9d9c592c500a6248068200ce46e1bde5e4df03c4162a528397f7a5f02c885a0408dc20d365e6224b63efef3fc3ea26fc1c9c8338d602fc78991feadb2e425968
+  languageName: node
+  linkType: hard
+
 "@noble/hashes@npm:1.4.0":
   version: 1.4.0
   resolution: "@noble/hashes@npm:1.4.0"
@@ -14241,10 +14259,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@noble/hashes@npm:2.4.0":
+  version: 2.4.0
+  resolution: "@noble/hashes@npm:2.4.0"
+  checksum: 10/88d4cdd6cef00f412a39f65bda1d24cba2264c6cacdd1c6c48d7ed66fd9be865ffb7231024fb81177975c684b8a463879b89c5ae6960370b05a546c0fd8afa2c
+  languageName: node
+  linkType: hard
+
 "@noble/hashes@npm:^2.2.0":
   version: 2.2.0
   resolution: "@noble/hashes@npm:2.2.0"
   checksum: 10/b1b78bedc2a01394be047429f3d888905015fe8a09f1b7e43e0b5736b54133df62f73dcc73ede43af38e96e86156afb45b86973fdeaa95d9f0880333c3fc0907
+  languageName: node
+  linkType: hard
+
+"@noble/post-quantum@npm:^0.7.1":
+  version: 0.7.1
+  resolution: "@noble/post-quantum@npm:0.7.1"
+  dependencies:
+    "@noble/ciphers": "npm:2.4.0"
+    "@noble/curves": "npm:2.4.0"
+    "@noble/hashes": "npm:2.4.0"
+  checksum: 10/fa438b7353828ba1485bd6e169c3fb23c596494527903d5ef54c43a5195137ec3dff57e304497e1b2a68e5f315dfe3eb278982f46afbe05f1755507e253810e7
   languageName: node
   linkType: hard
 
@@ -47974,14 +48010,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-get-random-values@npm:2.0.0":
-  version: 2.0.0
-  resolution: "react-native-get-random-values@npm:2.0.0"
+"react-native-get-random-values@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "react-native-get-random-values@npm:2.1.0"
   dependencies:
     fast-base64-decode: "npm:^1.0.0"
   peerDependencies:
     react-native: ">=0.81"
-  checksum: 10/f55218ac9710f9d329f0cfb1d8dce9765b4d06fdd2b9f966ed0476298f8373875679caf68b44f4e3b363abe81d1cb6f4c47b45f58b87eae63bd54776beeded46
+  checksum: 10/12a300480ca590a7b62bfb11d933c9036f714a8e2dfb791270936ac8f2e9a284688843b312dc705979103ac86381cd61b9ebd922bc9158e5e74c73c55ee407c7
   languageName: node
   linkType: hard
 

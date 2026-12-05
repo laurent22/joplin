@@ -2,6 +2,7 @@ import buildRsaCryptoProvider from '@joplin/lib/services/e2ee/ppk/webCrypto/buil
 import { WebCryptoSlice } from '@joplin/lib/services/e2ee/ppk/webCrypto/WebCryptoRsa';
 import { CiphertextBuffer, PublicKeyAlgorithm, PublicKeyCrypto, PublicKeyCryptoProvider } from '@joplin/lib/services/e2ee/types';
 import QuickCrypto from 'react-native-quick-crypto';
+import { mlKem512Crypto, mlKem768Crypto, mlKem1024Crypto } from './MLKEM.react-native';
 const RnRSA = require('react-native-rsa-native').RSA;
 
 interface LegacyRsaKeyPair {
@@ -92,6 +93,9 @@ const rsa: PublicKeyCryptoProvider = {
 	[PublicKeyAlgorithm.RsaV1]: legacyRsa,
 	[PublicKeyAlgorithm.RsaV2]: buildRsaCryptoProvider(PublicKeyAlgorithm.RsaV2, QuickCrypto as WebCryptoSlice),
 	[PublicKeyAlgorithm.RsaV3]: buildRsaCryptoProvider(PublicKeyAlgorithm.RsaV3, QuickCrypto as WebCryptoSlice),
+	[PublicKeyAlgorithm.MlKem512]: mlKem512Crypto,
+	[PublicKeyAlgorithm.MlKem768]: mlKem768Crypto,
+	[PublicKeyAlgorithm.MlKem1024]: mlKem1024Crypto,
 };
 
 export default rsa;

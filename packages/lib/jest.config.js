@@ -26,4 +26,8 @@ module.exports = {
 		`${__dirname}/jest.setup.js`,
 	],
 	slowTestThreshold: 40,
+
+	transformIgnorePatterns: [
+		'node_modules/(?!( @noble/post-quantum|@noble/hashes)/)',
+	],
 };

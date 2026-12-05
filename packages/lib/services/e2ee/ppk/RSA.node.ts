@@ -2,6 +2,7 @@ import { PublicKeyAlgorithm, PublicKeyCrypto, PublicKeyCryptoProvider } from '..
 import NodeRSA from 'node-rsa';
 import { webcrypto } from 'crypto';
 import buildRsaCryptoProvider from './webCrypto/buildRsaCryptoProvider';
+import { mlKem512Crypto, mlKem768Crypto, mlKem1024Crypto } from './MLKEM';
 
 const legacyRSAOptions: NodeRSA.Options = {
 	// Must use pkcs1 otherwise any data encrypted with NodeRSA will crash the
@@ -66,6 +67,9 @@ const rsa: PublicKeyCryptoProvider = {
 	[PublicKeyAlgorithm.RsaV1]: legacyRsa,
 	[PublicKeyAlgorithm.RsaV2]: buildRsaCryptoProvider(PublicKeyAlgorithm.RsaV2, webcrypto),
 	[PublicKeyAlgorithm.RsaV3]: buildRsaCryptoProvider(PublicKeyAlgorithm.RsaV3, webcrypto),
+	[PublicKeyAlgorithm.MlKem512]: mlKem512Crypto,
+	[PublicKeyAlgorithm.MlKem768]: mlKem768Crypto,
+	[PublicKeyAlgorithm.MlKem1024]: mlKem1024Crypto,
 };
 
 export default rsa;

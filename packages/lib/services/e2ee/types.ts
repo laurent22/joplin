@@ -19,6 +19,9 @@ export enum PublicKeyAlgorithm {
 	RsaV1 = 'rsa-v1', // 'rsa-pkcs1-v1.5',
 	RsaV2 = 'rsa-v2', // 'rsa-pkcs1-oaep-2048',
 	RsaV3 = 'rsa-v3', // 'rsa-pkcs1-oaep-4096',
+	MlKem512 = 'ml-kem-512', // 'ml-kem-512' Security level 1 (AES-128 equivalent),
+	MlKem768 = 'ml-kem-768', // 'ml-kem-768' Security level 2 (AES-192 equivalent),
+	MlKem1024 = 'ml-kem-1024', // 'ml-kem-1024' Security level 3 (AES-256 equivalent),
 }
 
 export type CiphertextBuffer = Buffer<ArrayBuffer>;

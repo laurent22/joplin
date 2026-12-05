@@ -38,6 +38,11 @@ let ppkMigrations = [
 	// - Check whether generating keys with this method still blocks the UI on Android/iOS
 	//   (it might not after migrating to React Native's New Architecture).
 	// PublicKeyAlgorithm.RsaV3, // RSA-OAEP-4096
+
+	// ML-KEM-768 is a post-quantum key encapsulation mechanism (NIST FIPS 203).
+	// Security level 3 (AES-192 equivalent). Recommended for quantum-resistant encryption.
+	// Note: Enable after testing on all platforms.
+	// PublicKeyAlgorithm.MlKem768, // ML-KEM-768 (post-quantum)
 ];
 export const getDefaultPpkAlgorithm = () => ppkMigrations[ppkMigrations.length - 1];
 
