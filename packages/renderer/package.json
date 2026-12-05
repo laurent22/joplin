@@ -38,7 +38,7 @@
     "@joplin/fork-uslug": "^2.0.10",
     "@joplin/utils": "~3.8",
     "@types/json5": "2.2.0",
-    "abcjs": "6.6.4",
+    "abcjs": "6.7.0",
     "font-awesome-filetypes": "2.1.0",
     "fs-extra": "11.4.0",
     "highlight.js": "11.11.2",

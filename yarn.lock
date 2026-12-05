@@ -13414,7 +13414,7 @@ __metadata:
     "@types/json5": "npm:2.2.0"
     "@types/markdown-it": "npm:13.0.9"
     "@types/node": "npm:24.13.3"
-    abcjs: "npm:6.6.4"
+    abcjs: "npm:6.7.0"
     font-awesome-filetypes: "npm:2.1.0"
     fs-extra: "npm:11.4.0"
     highlight.js: "npm:11.11.2"
@@ -20758,10 +20758,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"abcjs@npm:6.6.4":
-  version: 6.6.4
-  resolution: "abcjs@npm:6.6.4"
-  checksum: 10/60cb31434c75ea323c3d4ee94db1b93f67a83b3168fe09a148ce12cd4d6b46dfa5956815ee0bf97d35e0b84d2316e843848195cb8133a92ba0a7d3a6e412609f
+"abcjs@npm:6.7.0":
+  version: 6.7.0
+  resolution: "abcjs@npm:6.7.0"
+  checksum: 10/9d871c4f77d200b3620ce5d243a30830116595382e92dbffbe17dd147994de4804b5c5f1cf2a951af1e407f1d960e0e78577e7a51eae84fefbab77f6105923f3
   languageName: node
   linkType: hard
 
