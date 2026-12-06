@@ -73,11 +73,11 @@ const isInMiddleOfParagraph = (selection: Selection) => {
 // the cursor issue described in https://github.com/laurent22/joplin/issues/12960.
 const compositionEndedAt = new WeakMap<EditorView, number>();
 const pendingViewByState = new WeakMap<EditorState, EditorView>();
-type PendingEnter = { position: number; storedMarks: EditorState['storedMarks']; convertToParagraph: boolean };
+type PendingEnter = { position: number; storedMarks: EditorState['storedMarks'] };
 const enterInputKey = new PluginKey<PendingEnter|null>('enterInput');
-const trackEnter = (view: EditorView, convertToParagraph = false) => {
+const trackEnter = (view: EditorView) => {
 	view.dispatch(view.state.tr.setMeta(enterInputKey, {
-		position: view.state.selection.from, storedMarks: view.state.storedMarks, convertToParagraph,
+		position: view.state.selection.from, storedMarks: view.state.storedMarks,
 	}));
 	pendingViewByState.set(view.state, view);
 };
@@ -106,11 +106,6 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 		};
 	},
 	props: {
-		handleKeyDown: (view, event) => {
-			const pendingEnter = enterInputKey.getState(view.state);
-			return !!pendingEnter?.convertToParagraph && (event.key === 'Enter' || event.keyCode === 13) &&
-				convertDoubleHardBreakToNewParagraph(view.state, view.dispatch);
-		},
 		handleDOMEvents: {
 			keydown: (view, event) => {
 				const lastCompositionEnd = compositionEndedAt.get(view);
@@ -133,21 +128,13 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 				return false;
 			},
 			beforeinput: (view, event) => {
-				if (event.inputType !== 'insertParagraph' || event.isComposing ||
+				if (event.inputType !== 'insertParagraph' || !event.cancelable || event.isComposing ||
 					!view.editable || view.composing) return false;
-				if (convertDoubleHardBreakToNewParagraph(view.state, event.cancelable ? view.dispatch : undefined)) {
-					if (event.cancelable) {
-						event.preventDefault();
-						return true;
-					}
-					trackEnter(view, true);
-					return false;
+				if (convertDoubleHardBreakToNewParagraph(view.state, view.dispatch)) {
+					event.preventDefault();
+					return true;
 				}
 				if (!isInMiddleOfParagraph(view.state.selection)) return false;
-				if (!event.cancelable) {
-					trackEnter(view);
-					return false;
-				}
 				const enterEvent = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
 				if (!view.someProp('handleKeyDown', handler => handler(view, enterEvent))) return false;
 				if (enterInputKey.getState(view.state) !== null) view.dispatch(view.state.tr.setMeta(enterInputKey, null));
@@ -162,12 +149,7 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 			transactions.some(tr => tr.getMeta('uiEvent'))) return null;
 		const originalSelection = TextSelection.create(oldState.doc, pendingEnter.position);
 		const { $from } = originalSelection;
-		if (pendingEnter.convertToParagraph) {
-			if ($from.depth !== 1 || $from.parent.type !== schema.nodes.paragraph ||
-				$from.nodeBefore?.type !== schema.nodes.hard_break) return null;
-		} else if (!isInMiddleOfParagraph(originalSelection)) {
-			return null;
-		}
+		if (!isInMiddleOfParagraph(originalSelection)) return null;
 		if (newState.doc.childCount !== oldState.doc.childCount + 1) return null;
 
 		const index = $from.index(0);
@@ -181,19 +163,11 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 		const parsedParagraph = domParagraph.cloneNode(true);
 		// ProseMirror ignores a final BR used for cursor placement after inline nodes.
 		if (parsedParagraph.lastChild?.nodeName === 'BR') parsedParagraph.removeChild(parsedParagraph.lastChild);
-		const parsedContent = ProseMirrorDomParser.fromSchema(schema).parse(parsedParagraph, { preserveWhitespace: true }).firstChild?.content;
-		const beforeWithoutBreak = before.content.cut(0, before.content.size - 1);
-		if (!parsedContent || !(parsedContent.eq(before.content) ||
-			(pendingEnter.convertToParagraph && parsedContent.eq(beforeWithoutBreak)))) return null;
+		if (!ProseMirrorDomParser.fromSchema(schema).parse(parsedParagraph, { preserveWhitespace: true }).firstChild?.content.eq(before.content)) return null;
 		for (let i = 0; i < oldState.doc.childCount; i++) {
 			if (i !== index && !oldState.doc.child(i).eq(newState.doc.child(i + (i > index ? 1 : 0)))) return null;
 		}
 
-		if (pendingEnter.convertToParagraph) {
-			const tr = newState.tr.delete(pendingEnter.position - 1, pendingEnter.position);
-			tr.setSelection(TextSelection.create(tr.doc, pendingEnter.position + 1));
-			return tr;
-		}
 		const hardBreakTransaction = oldState.tr.setSelection(originalSelection);
 		if (pendingEnter.storedMarks) hardBreakTransaction.setStoredMarks(pendingEnter.storedMarks);
 		hardBreakTransaction.replaceSelectionWith(schema.nodes.hard_break.create());
