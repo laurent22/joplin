@@ -51,6 +51,8 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 	const [creatingNote, setCreatingNote] = useState(false);
 
 	useBackHandler(() => {
+		// Block navigation while the note is being created: changes made now would be lost.
+		if (creatingNote) return true;
 		if (photos.length && !cameraVisible) {
 			setCameraVisible(true);
 			return true;
@@ -59,6 +61,7 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 	});
 
 	const onDeleteLastPhoto = useCallback(() => {
+		if (creatingNote) return;
 		if (photos.length <= 1) {
 			setCameraVisible(true);
 		}
@@ -69,11 +72,12 @@ const DocumentScanner: React.FC<Props> = ({ themeId, dispatch }) => {
 			result.pop();
 			return result;
 		});
-	}, [photos]);
+	}, [photos, creatingNote]);
 
 	const onInsertBarcode = useCallback((text: string) => {
+		if (creatingNote) return;
 		setSelectedCodes(codes => [...codes, text]);
-	}, []);
+	}, [creatingNote]);
 
 	const onCloseScreen = useCallback(() => {
 		setPhotos([]);
