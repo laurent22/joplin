@@ -1763,6 +1763,8 @@ packages/lib/services/ai/tools/types.js
 packages/lib/services/ai/tools/utils/applyNoteEdits.test.js
 packages/lib/services/ai/tools/utils/applyNoteEdits.js
 packages/lib/services/ai/tools/utils/buildTool.js
+packages/lib/services/ai/tools/utils/editSection.test.js
+packages/lib/services/ai/tools/utils/editSection.js
 packages/lib/services/ai/tools/utils/loadNoteForReading.js
 packages/lib/services/ai/tools/utils/noteOutline.test.js
 packages/lib/services/ai/tools/utils/noteOutline.js

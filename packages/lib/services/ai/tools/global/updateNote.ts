@@ -4,6 +4,7 @@ import { NoteEntity } from '../../../database/types';
 import { _ } from '../../../../locale';
 import buildTool from '../utils/buildTool';
 import { ToolError } from '../types';
+import editSection, { SectionEdit } from '../utils/editSection';
 
 interface ReplaceTextOp {
 	find: string;
@@ -17,6 +18,7 @@ interface Input {
 	append?: string;
 	prepend?: string;
 	replace_text?: ReplaceTextOp;
+	section_edit?: SectionEdit;
 	notebook_id?: string;
 	todo_completed?: boolean;
 }
@@ -31,6 +33,7 @@ const tool = buildTool({
 		'  append        — append text to the end of the body',
 		'  prepend       — insert text at the start of the body',
 		'  replace_text  — replace a single exact match of "find" with "replace" (errors if the text is missing or appears more than once)',
+		'  section_edit  — append to, or replace the content of, one section, addressed as in read_note. Prefer it over replace_text to add to a section, as it does not need the existing text',
 		'',
 		'Pass "body" only for full rewrites; it overrides the partial operations.',
 	].join('\n'),
@@ -50,6 +53,21 @@ const tool = buildTool({
 					replace: { type: 'string' },
 				},
 				required: ['find', 'replace'],
+			},
+			section_edit: {
+				type: 'object',
+				description: 'Edit a single section of the body. Cannot be combined with body, append, prepend or replace_text.',
+				properties: {
+					section: { type: 'string', description: 'Positional path from the read_note outline ("1.2"), or heading text that matches exactly one heading, prefixed with parent headings to tell repeated headings apart ("Garden > Shopping list"). "0" is the content before the first heading.' },
+					expected_heading: { type: 'string', description: 'The heading currently at that path, as returned by read_note in "section_heading". Required when "section" is a path other than "0"; the edit is rejected if the heading there has changed. It must match only that section, so prefix parent headings when the heading is repeated ("Garden > Shopping list").' },
+					mode: {
+						type: 'string',
+						enum: ['append', 'replace'],
+						description: '"append" adds the text on the line right after the last line of text under the heading, before the blank line and any subsection that follow, so a list continues without a gap; start the text with an empty line to begin a new paragraph instead. "replace" replaces everything under the heading, subsections included; the heading line itself is kept, so do not include it.',
+					},
+					text: { type: 'string' },
+				},
+				required: ['section', 'mode', 'text'],
 			},
 			notebook_id: { type: 'string', description: 'Move the note to a different notebook by passing its id.' },
 			todo_completed: { type: 'boolean', description: 'For to-do notes: mark as completed (true) or open (false).' },
@@ -76,7 +94,15 @@ const tool = buildTool({
 
 		let nextBody = existing.body ?? '';
 		let bodyChanged = false;
-		if (input.body !== undefined) {
+		if (input.section_edit) {
+			// Applying another op first could add or remove headings, shifting the
+			// path that expected_heading is meant to guard.
+			if (input.body !== undefined || input.append || input.prepend || input.replace_text) {
+				throw new ToolError('"section_edit" cannot be combined with "body", "append", "prepend" or "replace_text"');
+			}
+			nextBody = editSection(nextBody, input.section_edit);
+			bodyChanged = true;
+		} else if (input.body !== undefined) {
 			nextBody = input.body;
 			bodyChanged = true;
 		} else {
