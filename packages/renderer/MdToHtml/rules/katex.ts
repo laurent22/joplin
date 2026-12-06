@@ -41,9 +41,9 @@ interface KatexOptions {
 // allowlist. Restrict to the same schemes accepted by htmlUtils.isAcceptedUrl
 // for regular Markdown links. https://github.com/laurent22/joplin/security
 const isTrustedKatexContext = (context: KatexTrustContext): boolean => {
-	// `id` and `class` attributes are already allowed in note HTML, and are
-	// needed to create anchors for equation cross-references.
-	if (context.command === '\\htmlId' || context.command === '\\htmlClass') return true;
+	// `id` attributes are already allowed in note HTML, and are needed to
+	// create anchors for equation cross-references.
+	if (context.command === '\\htmlId') return true;
 	if (context.command !== '\\href' && context.command !== '\\url') return false;
 	const url = (context.url || '').toLowerCase();
 	return url.startsWith('https://')

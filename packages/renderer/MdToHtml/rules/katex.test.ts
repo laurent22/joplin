@@ -48,7 +48,7 @@ describe('katex', () => {
 
 	test.each([
 		['$$\\tag{\\htmlId{eq-1}{1}} x$$', 'id="eq-1"', true],
-		['$\\htmlClass{my-class}{x}$', 'class="enclosing my-class"', true],
+		['$\\htmlClass{joplin-editable}{x}$', 'class="enclosing joplin-editable"', false],
 		['$\\htmlStyle{color: red}{x}$', 'style="color: red', false],
 		['$\\htmlData{foo=bar}{x}$', 'data-foo="bar"', false],
 	])('trusts only safe HTML extensions: %s', (tex, expected, allowed) => {
