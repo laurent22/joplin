@@ -174,7 +174,7 @@
     "@types/semver": "7.8.0",
     "@types/styled-components": "5.1.36",
     "async-mutex": "0.5.0",
-    "axios": "^1.7.7",
+    "axios": "1.20.0",
     "codemirror": "5.65.9",
     "color": "3.2.1",
     "compare-versions": "6.1.1",

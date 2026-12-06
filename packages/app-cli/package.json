@@ -75,7 +75,7 @@
     "@types/fs-extra": "11.0.4",
     "@types/jest": "30.0.0",
     "@types/node": "24.13.3",
-    "@types/proper-lockfile": "^4.1.2",
+    "@types/proper-lockfile": "4.1.4",
     "gulp": "5.0.1",
     "jest": "30.4.2",
     "temp": "0.9.4",
