@@ -64,10 +64,16 @@ describe('editSection', () => {
 			'# A\n# B\n',
 		],
 		[
-			'should allow appending a deeper heading before subsections',
+			'should allow appending a heading at the level of the subsections',
 			'# A\n\nintro\n\n## Old\n\nx\n',
 			{ section: 'A', mode: 'append', text: '\n## New' },
 			'# A\n\nintro\n\n## New\n\n## Old\n\nx\n',
+		],
+		[
+			'should accept a closed code fence containing a heading-like line',
+			'# A\n\nold\n\n# B\n',
+			{ section: 'A', mode: 'replace', text: '```\n# not a heading\n```' },
+			'# A\n```\n# not a heading\n```\n\n# B\n',
 		],
 		[
 			'should accept a parent-prefixed expected heading',
@@ -88,9 +94,14 @@ describe('editSection', () => {
 		[{ section: '2.1', expected_heading: 'List', mode: 'append', text: 'x' }, /"B > List" \(2\.1\), "C > List" \(3\.1\)/],
 		// The path has shifted onto another "List", which a bare heading would not catch.
 		[{ section: '3.1', expected_heading: 'B > List', mode: 'append', text: 'x' }, /Section 3.1 is now "C > List", not "B > List"/],
-		[{ section: 'B', mode: 'append', text: '# New\n\nx' }, /heading "New", which would take over the subsections of "B"/],
+		[{ section: 'B', mode: 'append', text: '# New\n\nx' }, /would take over "List"/],
+		[{ section: 'D', mode: 'append', text: '## New' }, /would take over "Deep"/],
+		[{ section: 'A', mode: 'replace', text: '```\ncode' }, /leaving a code fence or HTML comment open/],
+		[{ section: 'C', mode: 'append', text: '```js\nx' }, /leaving a code fence or HTML comment open/],
+		[{ section: '5.1', expected_heading: 'E > Day', mode: 'append', text: 'x' }, /cannot tell them apart/],
 	])('should reject invalid edit %#', (edit, expectedError) => {
-		expect(() => editSection('# A\n\na\n\n# B\n\nb\n\n## List\n\n- x\n\n# C\n\n## List\n\n- y\n', edit)).toThrow(expectedError);
+		const body = '# A\n\na\n\n# B\n\nb\n\n## List\n\n- x\n\n# C\n\n## List\n\n- y\n\n# D\n\n### Deep\n\n- z\n\n# E\n\n## Day\n\n# E\n\n## Day\n';
+		expect(() => editSection(body, edit)).toThrow(expectedError);
 	});
 
 });

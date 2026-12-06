@@ -1,5 +1,5 @@
 import { ToolError } from '../types';
-import { isSectionPath, normalizeHeading, noteSections, resolveSection, sectionLabel, sectionsMatching, uniqueAddress } from './noteOutline';
+import { isSectionPath, normalizeHeading, noteSections, OutlineSection, resolveSection, sectionLabel, sectionsMatching, uniqueAddress } from './noteOutline';
 
 export interface SectionEdit {
 	section: string;
@@ -18,6 +18,27 @@ const splice = (body: string, from: number, to: number, text: string) => {
 	if (middle && from > 0 && body[from - 1] !== '\n') middle = `\n${middle}`;
 	if (middle && to < body.length && !/\n\s*\n$/.test(middle)) middle = middle.replace(/\n?$/, '\n\n');
 	return `${body.slice(0, from)}${middle}${body.slice(to)}`;
+};
+
+const headingSignature = (section: OutlineSection) => `${section.level} ${[...section.ancestors, section.heading].join(' > ')}`;
+
+// The headings after the edited text must come through unchanged: an unclosed
+// code fence would turn them into code, and a heading shallower than the next
+// one would become its parent. Headings before the text cannot be affected.
+const applyEdit = (body: string, sections: OutlineSection[], from: number, to: number, text: string) => {
+	const newBody = splice(body, from, to, text);
+	const following = sections.filter(s => s.path !== '0' && s.start >= to);
+	const newTo = to + newBody.length - body.length;
+	const newFollowing = noteSections(newBody).filter(s => s.path !== '0' && s.start >= newTo);
+
+	if (newFollowing.length !== following.length) {
+		throw new ToolError('"section_edit.text" would change how the rest of the note is parsed, for example by leaving a code fence or HTML comment open.');
+	}
+	const moved = following.find((s, i) => headingSignature(s) !== headingSignature(newFollowing[i]));
+	if (moved) {
+		throw new ToolError(`"section_edit.text" contains a heading that would take over "${moved.heading}". To add a new section, use replace_text on the heading it should go before.`);
+	}
+	return newBody;
 };
 
 const editSection = (body: string, edit: SectionEdit) => {
@@ -43,9 +64,12 @@ const editSection = (body: string, edit: SectionEdit) => {
 			if (!matching.includes(section)) {
 				throw new ToolError(`Section ${section.path} is now "${sectionLabel(sections, section)}", not "${edit.expected_heading}". The note has changed since it was read; call read_note with outline: true to get the current paths.`);
 			}
-			// All matches are listed, not just the one at the path, since that
-			// path may be the stale one.
-			if (matching.length > 1 && uniqueAddress(sections, section)) {
+			if (matching.length > 1) {
+				if (!uniqueAddress(sections, section)) {
+					throw new ToolError(`Several sections have the exact headings "${sectionLabel(sections, section)}", so section_edit cannot tell them apart. Use replace_text instead.`);
+				}
+				// All matches are listed, not just the one at the path, since that
+				// path may be the stale one.
 				const candidates = matching.map(s => `"${sectionLabel(sections, s)}" (${s.path})`).join(', ');
 				throw new ToolError(`"${edit.expected_heading}" matches several headings, so it cannot confirm the section. Pass the one you mean as expected_heading, or address the section by it: ${candidates}`);
 			}
@@ -57,20 +81,11 @@ const editSection = (body: string, edit: SectionEdit) => {
 		if (section.path !== '0' && firstHeading && !edit.text.slice(0, firstHeading.start).trim() && sameHeading(firstHeading.heading, section.heading)) {
 			throw new ToolError(`"section_edit.text" starts with the "${section.heading}" heading, which is kept. Pass only the content under the heading.`);
 		}
-		return splice(body, section.headingEnd, section.end, edit.text);
+		return applyEdit(body, sections, section.headingEnd, section.end, edit.text);
 	}
 
 	const text = edit.text.replace(/\s+$/, '');
 	if (!text) throw new ToolError('"section_edit.text" must not be empty when appending');
-
-	// The text goes before the subsections, so a heading as shallow as the
-	// section's own would become their parent.
-	if (section.subsectionsStart < section.end) {
-		const shallowHeading = noteSections(text).find(s => s.path !== '0' && s.level <= section.level);
-		if (shallowHeading) {
-			throw new ToolError(`"section_edit.text" contains the heading "${shallowHeading.heading}", which would take over the subsections of "${section.heading}". To add a new section, use replace_text on the heading it should go before.`);
-		}
-	}
 
 	// Appending after the last line of text, rather than after the blank lines
 	// that separate it from the next heading, lets a list continue unbroken.
@@ -78,7 +93,7 @@ const editSection = (body: string, edit: SectionEdit) => {
 	const lastText = own.replace(/\s+$/, '');
 	const trailing = own.slice(lastText.length);
 	const newOwn = lastText ? `${lastText}\n${text}${trailing}` : `${text}${trailing}`;
-	return splice(body, section.headingEnd, section.subsectionsStart, newOwn);
+	return applyEdit(body, sections, section.headingEnd, section.subsectionsStart, newOwn);
 };
 
 export default editSection;
