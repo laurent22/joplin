@@ -12966,7 +12966,7 @@ __metadata:
     "@react-native-documents/picker": "npm:12.0.2"
     "@react-native-vector-icons/fontawesome5": "npm:13.1.3"
     "@react-native-vector-icons/get-image": "npm:13.0.0"
-    "@react-native-vector-icons/ionicons": "npm:13.1.3"
+    "@react-native-vector-icons/ionicons": "npm:13.1.4"
     "@react-native-vector-icons/material-design-icons": "npm:13.1.3"
     "@react-native-vector-icons/material-icons": "npm:12.5.0"
     "@react-native/babel-preset": "npm:0.86.3"
@@ -15522,7 +15522,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native-vector-icons/common@npm:^13.0.2":
+"@react-native-vector-icons/common@npm:^13.0.2, @react-native-vector-icons/common@npm:^13.0.3":
   version: 13.0.4
   resolution: "@react-native-vector-icons/common@npm:13.0.4"
   dependencies:
@@ -15574,11 +15574,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native-vector-icons/ionicons@npm:13.1.3":
-  version: 13.1.3
-  resolution: "@react-native-vector-icons/ionicons@npm:13.1.3"
+"@react-native-vector-icons/ionicons@npm:13.1.4":
+  version: 13.1.4
+  resolution: "@react-native-vector-icons/ionicons@npm:13.1.4"
   dependencies:
-    "@react-native-vector-icons/common": "npm:^13.0.2"
+    "@react-native-vector-icons/common": "npm:^13.0.3"
   peerDependencies:
     "@expo/config-plugins": ">=10.0.0"
     react: "*"
@@ -15586,7 +15586,7 @@ __metadata:
   peerDependenciesMeta:
     "@expo/config-plugins":
       optional: true
-  checksum: 10/fa3635242ef85cffaf58e5f53842f9ce4b870cb800ce474d147a860c68014b31daaee048fefd60b3e05d987b9f2167039371ef2c258804bd5144d2964d0df968
+  checksum: 10/9494f39631c819f543d716fbacda8c32961039b6cbef9bf29880418a5014c289b0b2faf8b65bd8ed647b830c69f50a09f5065892e93d5ebd53de74cb974afb17
   languageName: node
   linkType: hard
 
