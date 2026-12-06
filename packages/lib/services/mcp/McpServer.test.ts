@@ -4,7 +4,7 @@ import Folder from '../../models/Folder';
 import Tag from '../../models/Tag';
 import SearchEngine from '../search/SearchEngine';
 import { db, setupDatabaseAndSynchronizer, supportDir, switchClient, withWarningSilenced } from '../../testing/test-utils';
-import McpServer from './McpServer';
+import McpServer, { redactToolInput } from './McpServer';
 import { McpProtocolVersion } from './types';
 import shim from '../../shim';
 import { join } from 'path';
@@ -70,6 +70,22 @@ describe('McpServer', () => {
 		expect(updateNote).toBeTruthy();
 		expect(createNote.description).toMatch(/^\(Disabled tool\)/);
 		expect(updateNote.description).toMatch(/^\(Disabled tool\)/);
+	});
+
+	test('redacts note content from logged tool input', () => {
+		expect(redactToolInput({
+			id: 'abc',
+			title: 'Secret',
+			replace_text: { find: 'old', replace: 'new' },
+			section_edit: { section: '1.2', expected_heading: 'Tasks', mode: 'append', text: '- item' },
+			tags: ['work'],
+		})).toEqual({
+			id: 'abc',
+			title: '[6 chars]',
+			replace_text: { find: '[3 chars]', replace: '[3 chars]' },
+			section_edit: { section: '1.2', expected_heading: 'Tasks', mode: 'append', text: '[6 chars]' },
+			tags: ['work'],
+		});
 	});
 
 	test('returns MethodNotFound for unknown methods', async () => {

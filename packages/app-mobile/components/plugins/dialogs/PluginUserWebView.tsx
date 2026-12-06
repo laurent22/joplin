@@ -9,6 +9,8 @@ import shim from '@joplin/lib/shim';
 import useDialogMessenger from './hooks/useDialogMessenger';
 import useWebViewSetup from './hooks/useWebViewSetup';
 import { DialogWebViewApi } from '../types';
+import Setting from '@joplin/lib/models/Setting';
+import commonParentDirectory from '../../../utils/commonParentDirectory';
 
 interface Props {
 	themeId: number;
@@ -112,6 +114,13 @@ const PluginUserWebView = (props: Props) => {
 		`;
 	}, [messageChannelId]);
 
+	// Plugins can display content rendered with the `renderMarkup` command, whose images are loaded
+	// from the resource directory. On iOS, the WebView can only read files inside a single
+	// directory, so it must contain both the plugin and the resource directories.
+	const readAccessDirectory = useMemo(() => {
+		return commonParentDirectory(plugin.baseDir, Setting.value('resourceDir'));
+	}, [plugin.baseDir]);
+
 	const onWebViewLoaded = useCallback(() => {
 		setWebViewLoadCount(webViewLoadCount + 1);
 		props.onLoadEnd();
@@ -122,6 +131,7 @@ const PluginUserWebView = (props: Props) => {
 		<ExtendedWebView
 			style={props.style}
 			baseDirectory={plugin.baseDir}
+			readAccessDirectory={readAccessDirectory}
 			testID='joplin__PluginDialogWebView'
 			webviewInstanceId='joplin__PluginDialogWebView'
 			html={html}

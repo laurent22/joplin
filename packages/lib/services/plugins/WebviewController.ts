@@ -57,6 +57,11 @@ interface EditorUpdateEvent {
 }
 type EditorUpdateListener = (event: EditorUpdateEvent)=> void;
 
+interface EditorInsertTextEvent {
+	text: string;
+}
+type EditorInsertTextListener = (event: EditorInsertTextEvent)=> void|Promise<void>;
+
 interface SaveNoteEvent {
 	noteId: string;
 	body: string;
@@ -68,6 +73,7 @@ export default class WebviewController extends ViewController {
 	private baseDir_: string;
 	private messageListener_: MessageListenerCallback = null;
 	private updateListener_: EditorUpdateListener|null = null;
+	private insertTextListener_: EditorInsertTextListener|null = null;
 	private closeResponse_: CloseResponse = null;
 	private containerType_: ContainerType = null;
 	private saveNoteListener_: OnSaveNoteCallback|null = null;
@@ -186,12 +192,36 @@ export default class WebviewController extends ViewController {
 		this.updateListener_(event);
 	}
 
+	// Returns `false` if the text could not be inserted, because the editor does not support it, or
+	// because it is hidden or disabled
+	public emitInsertText(event: EditorInsertTextEvent) {
+		if (!this.insertTextListener_) return false;
+		if (!this.active || !this.visible) return false;
+
+		// The listener is a plugin callback, which may fail. Its errors are logged, without waiting
+		// for the text to be inserted.
+		const insertText = async () => {
+			try {
+				await this.insertTextListener_(event);
+			} catch (error) {
+				logger.error('emitInsertText: Error in plugin callback:', this.pluginId, this.handle, error);
+			}
+		};
+		void insertText();
+
+		return true;
+	}
+
 	public onMessage(callback: MessageListenerCallback) {
 		this.messageListener_ = callback;
 	}
 
 	public onUpdate(callback: EditorUpdateListener) {
 		this.updateListener_ = callback;
+	}
+
+	public onInsertText(callback: EditorInsertTextListener) {
+		this.insertTextListener_ = callback;
 	}
 
 	public get visible(): boolean {
