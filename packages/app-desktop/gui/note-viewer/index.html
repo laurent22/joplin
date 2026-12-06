@@ -243,8 +243,10 @@
 					// If scrollmap is present, Element.scrollIntoView() is also
 					// available when document.readyState is interactive.
 					document.readyState === 'interactive' && scrollmap.isPresent()) {
-					const hash = event.hash.toLowerCase();
-					const e = document.getElementById(hash);
+					// Heading anchors are lowercase, but ids set with KaTeX \htmlId keep
+					// their case, so try the exact fragment first.
+					const hash = event.hash;
+					const e = document.getElementById(hash) || document.getElementById(hash.toLowerCase());
 					if (e) {
 						e.scrollIntoView();
 						// It causes a scroll event, whose listener sent a new scroll
