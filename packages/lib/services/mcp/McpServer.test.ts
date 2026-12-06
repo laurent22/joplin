@@ -537,6 +537,37 @@ describe('McpServer', () => {
 		expect(reloaded.body).toBe('hello there');
 	});
 
+	test('update_note section_edit edits one section', async () => {
+		const folder = await Folder.save({ title: 'F' });
+		const note = await Note.save({ title: 't', body: '# One\n\na\n\n# Two\n\nb\n', parent_id: folder.id });
+
+		const response = await McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call',
+			params: { name: 'update_note', arguments: { id: note.id, section_edit: { section: '2', expected_heading: 'Two', mode: 'replace', text: '\nc\n' } } },
+		});
+		expect(response.result.isError).toBeFalsy();
+
+		const reloaded = await Note.load(note.id);
+		expect(reloaded.body).toBe('# One\n\na\n\n# Two\n\nc\n');
+	});
+
+	test.each([
+		[{ section_edit: { section: '1', expected_heading: 'Two', mode: 'append', text: 'x' } }, /now "One"/],
+		[{ section_edit: { section: 'One', mode: 'append', text: 'x' }, append: 'y' }, /cannot be combined/],
+	])('update_note rejects section_edit and leaves the note unchanged (%#)', async (args, expectedError) => {
+		const folder = await Folder.save({ title: 'F' });
+		const body = '# One\n\na\n\n# Two\n\nb\n';
+		const note = await Note.save({ title: 't', body, parent_id: folder.id });
+
+		const response = await McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call',
+			params: { name: 'update_note', arguments: { id: note.id, ...args } },
+		});
+		expect(response.result.isError).toBe(true);
+		expect(response.result.content[0].text).toMatch(expectedError);
+		expect((await Note.load(note.id)).body).toBe(body);
+	});
+
 	test('handler throwing a plain Error surfaces as JSON-RPC InternalError, not a tool error', async () => {
 		// Forge an internal-bug scenario by passing a clearly invalid id format
 		// straight through; the Note model will throw an internal Error rather
