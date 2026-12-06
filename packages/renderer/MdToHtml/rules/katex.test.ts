@@ -45,4 +45,18 @@ describe('katex', () => {
 		const warned = warnSpy.mock.calls.some(args => String(args[0]).includes('LaTeX-incompatible'));
 		expect(warned).toBe(false);
 	});
+
+	test.each([
+		['$$\\tag{\\htmlId{eq-1}{1}} x$$', 'id="eq-1"', true],
+		['$\\htmlClass{joplin-editable}{x}$', 'class="enclosing joplin-editable"', false],
+		['$\\htmlStyle{color: red}{x}$', 'style="color: red', false],
+		['$\\htmlData{foo=bar}{x}$', 'data-foo="bar"', false],
+	])('trusts only safe HTML extensions: %s', (tex, expected, allowed) => {
+		const output = createMarkdownIt().render(tex);
+		if (allowed) {
+			expect(output).toContain(expected);
+		} else {
+			expect(output).not.toContain(expected);
+		}
+	});
 });
