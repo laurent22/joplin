@@ -262,16 +262,9 @@ export default class ExternalEditWatcher {
 			return;
 		}
 
-		const isNewPath = !this.noteFilePaths_.has(note.id);
 		const filePath = this.noteFilePaths_.get(note.id) ?? this.newNoteFilePath_(note);
-		// Registered before the write so that a concurrent call cannot pick the same id token
+		await this.writeNoteToFile_(note, filePath);
 		this.noteFilePaths_.set(note.id, filePath);
-		try {
-			await this.writeNoteToFile_(note, filePath);
-		} catch (error) {
-			if (isNewPath) this.noteFilePaths_.delete(note.id);
-			throw error;
-		}
 		this.watch(filePath);
 
 		// A save made before Chokidar's initial scan completes is folded into its "add" event,
