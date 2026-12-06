@@ -509,6 +509,9 @@ function NoteEditorContent(props: NoteEditorProps) {
 	const onTitleChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => onFieldChange('title', event.target.value), [onFieldChange]);
 
 	const containerRef = useRef<HTMLDivElement>(null);
+	const pluginEditorViewIdRef = useRef<string|null>(null);
+	// The plugin editor is not displayed while the revision viewer is shown
+	pluginEditorViewIdRef.current = showRevisions ? null : (editorView?.id ?? null);
 	useWindowCommandHandler({
 		dispatch: props.dispatch,
 		setShowLocalSearch,
@@ -517,6 +520,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		titleInputRef,
 		onBodyChange,
 		containerRef,
+		pluginEditorViewIdRef,
 	});
 
 	// const onTitleKeydown = useCallback((event:any) => {
