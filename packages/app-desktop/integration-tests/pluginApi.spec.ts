@@ -239,6 +239,51 @@ test.describe('pluginApi', () => {
 		await noteEditor.expectToHaveText(expectedUpdatedText);
 	});
 
+	test('"Link to note" should insert the link in the plugin editor when it is displayed', async ({ startAppWithPlugins }) => {
+		const { app, mainWindow } = await startAppWithPlugins(['resources/test-plugins/editorPluginInsertText.js']);
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Target note');
+		await mainScreen.createNewNote('Test note');
+
+		const noteEditor = mainScreen.noteEditor;
+		const markdownEditor = await noteEditor.showMarkdownEditor();
+		// Also triggers the activation check of the editor plugin
+		await markdownEditor.typeText('Initial content.');
+		await noteEditor.toggleEditorPluginButton.click();
+		const pluginFrameContent = noteEditor.editorPluginFrame.contentFrame();
+		await expect(pluginFrameContent.getByText('Loaded!')).toBeAttached();
+
+		const goToAnything = mainScreen.goToAnything;
+		await goToAnything.openLinkToNote(app);
+		const result = goToAnything.resultLocator('Target note');
+		await goToAnything.searchForWithRetry('Target not', result);
+		await result.click();
+		await goToAnything.expectToBeClosed();
+
+		await expect(pluginFrameContent.locator('#inserted-text')).toHaveText(/^\[Target note\]\(:\/[a-f0-9]{32}\)$/);
+
+		// The note itself has not been modified
+		await noteEditor.toggleEditorPluginButton.click();
+		await noteEditor.expectToHaveText('Initial content.');
+	});
+
+	test('"Insert time" should insert the text in the plugin editor when it is displayed', async ({ startAppWithPlugins }) => {
+		const { app, mainWindow } = await startAppWithPlugins(['resources/test-plugins/editorPluginInsertText.js']);
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Test note');
+
+		const noteEditor = mainScreen.noteEditor;
+		const markdownEditor = await noteEditor.showMarkdownEditor();
+		await markdownEditor.typeText('Initial content.');
+		await noteEditor.toggleEditorPluginButton.click();
+		const pluginFrameContent = noteEditor.editorPluginFrame.contentFrame();
+		await expect(pluginFrameContent.getByText('Loaded!')).toBeAttached();
+
+		await mainScreen.goToAnything.runCommand(app, 'insertDateTime');
+
+		await expect(pluginFrameContent.locator('#inserted-text')).toHaveText(/\d/);
+	});
+
 	test('should support hiding and showing panels', async ({ startAppWithPlugins }) => {
 		const { mainWindow, app } = await startAppWithPlugins(['resources/test-plugins/panels.js']);
 		const mainScreen = await new MainScreen(mainWindow).setup();
