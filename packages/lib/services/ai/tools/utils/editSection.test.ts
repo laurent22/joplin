@@ -96,6 +96,9 @@ describe('editSection', () => {
 		[{ section: '3.1', expected_heading: 'B > List', mode: 'append', text: 'x' }, /Section 3.1 is now "C > List", not "B > List"/],
 		[{ section: 'B', mode: 'append', text: '# New\n\nx' }, /would take over "List"/],
 		[{ section: 'D', mode: 'append', text: '## New' }, /would take over "Deep"/],
+		// Same name as the old parent, so only the parent's position tells them apart.
+		[{ section: 'B', mode: 'append', text: '# B' }, /would take over "List"/],
+		[{ section: 'A', mode: 'replace', text: '<!--\nhidden' }, /leaving a code fence or HTML comment open/],
 		[{ section: 'A', mode: 'replace', text: '```\ncode' }, /leaving a code fence or HTML comment open/],
 		[{ section: 'C', mode: 'append', text: '```js\nx' }, /leaving a code fence or HTML comment open/],
 		[{ section: '5.1', expected_heading: 'E > Day', mode: 'append', text: 'x' }, /cannot tell them apart/],

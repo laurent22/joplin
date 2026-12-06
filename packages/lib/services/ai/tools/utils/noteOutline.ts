@@ -45,7 +45,9 @@ const lineOffsets = (body: string) => {
 };
 
 const parseHeadings = (body: string) => {
-	const md = new MarkdownIt();
+	// Same as the renderer, so that headings inside HTML blocks, or after an
+	// unclosed HTML comment, are not counted.
+	const md = new MarkdownIt({ html: true });
 	const tokens = md.parse(body, {});
 	const offsets = lineOffsets(body);
 	const headings: RawHeading[] = [];

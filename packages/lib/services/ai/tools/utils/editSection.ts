@@ -20,23 +20,38 @@ const splice = (body: string, from: number, to: number, text: string) => {
 	return `${body.slice(0, from)}${middle}${body.slice(to)}`;
 };
 
-const headingSignature = (section: OutlineSection) => `${section.level} ${[...section.ancestors, section.heading].join(' > ')}`;
+// Pairs each heading with the start of its parent heading, or -1 at the top
+// level, using the same nesting rule as the outline paths.
+const withParentStarts = (sections: OutlineSection[]) => {
+	const stack: OutlineSection[] = [];
+	return sections.filter(s => s.path !== '0').map(section => {
+		while (stack.length && stack[stack.length - 1].level >= section.level) stack.pop();
+		const parentStart = stack.length ? stack[stack.length - 1].start : -1;
+		stack.push(section);
+		return { section, parentStart };
+	});
+};
 
-// The headings after the edited text must come through unchanged: an unclosed
-// code fence would turn them into code, and a heading shallower than the next
-// one would become its parent. Headings before the text cannot be affected.
+// The headings after the edited text must come through unchanged, under the
+// same parent: an unclosed code fence would turn them into code, and a heading
+// shallower than the next one would become its parent, even if it has the same
+// name as the old parent. Headings before the text cannot be affected.
 const applyEdit = (body: string, sections: OutlineSection[], from: number, to: number, text: string) => {
 	const newBody = splice(body, from, to, text);
-	const following = sections.filter(s => s.path !== '0' && s.start >= to);
-	const newTo = to + newBody.length - body.length;
-	const newFollowing = noteSections(newBody).filter(s => s.path !== '0' && s.start >= newTo);
+	const delta = newBody.length - body.length;
+	const following = withParentStarts(sections).filter(h => h.section.start >= to);
+	const newFollowing = withParentStarts(noteSections(newBody)).filter(h => h.section.start >= to + delta);
 
 	if (newFollowing.length !== following.length) {
 		throw new ToolError('"section_edit.text" would change how the rest of the note is parsed, for example by leaving a code fence or HTML comment open.');
 	}
-	const moved = following.find((s, i) => headingSignature(s) !== headingSignature(newFollowing[i]));
+	const moved = following.find(({ section, parentStart }, i) => {
+		const updated = newFollowing[i];
+		const expectedParentStart = parentStart >= to ? parentStart + delta : parentStart;
+		return updated.section.level !== section.level || updated.section.heading !== section.heading || updated.parentStart !== expectedParentStart;
+	});
 	if (moved) {
-		throw new ToolError(`"section_edit.text" contains a heading that would take over "${moved.heading}". To add a new section, use replace_text on the heading it should go before.`);
+		throw new ToolError(`"section_edit.text" contains a heading that would take over "${moved.section.heading}". To add a new section, use replace_text on the heading it should go before.`);
 	}
 	return newBody;
 };
