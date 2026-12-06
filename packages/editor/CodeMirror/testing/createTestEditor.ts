@@ -8,6 +8,7 @@ import loadLanguages from './loadLanguages';
 import markdownMathExtension from '../extensions/markdownMathExtension';
 import markdownHighlightExtension, { markdownInsertExtension } from '../extensions/markdownHighlightExtension';
 import markdownFrontMatterExtension from '../extensions/markdownFrontMatterExtension';
+import { focus } from '@joplin/lib/utils/focusHandler';
 
 // Creates and returns a minimal editor with markdown extensions. Waits to return the editor
 // until all syntax tree tags in `expectedSyntaxTreeTags` exist.
@@ -80,3 +81,10 @@ const createTestEditor = async (
 };
 
 export default createTestEditor;
+
+export const createFocusedTestEditor = async (...args: Parameters<typeof createTestEditor>) => {
+	const editor = await createTestEditor(...args);
+	document.body.appendChild(editor.dom);
+	focus('createFocusedTestEditor', editor);
+	return editor;
+};

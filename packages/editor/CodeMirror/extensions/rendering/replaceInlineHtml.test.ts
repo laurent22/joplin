@@ -3,6 +3,7 @@ import createTestEditor from '../../testing/createTestEditor';
 import replaceInlineHtml from './replaceInlineHtml';
 import waitFor from '@joplin/lib/testing/waitFor';
 import visibleEditorText from '../../testing/visibleEditorText';
+import { focus } from '@joplin/lib/utils/focusHandler';
 
 const createEditorWithCursor = async (initialMarkdown: string, cursorIndex: number, expectedTags: string[] = ['HTMLTag']) => {
 	const editor = await createTestEditor(
@@ -56,10 +57,15 @@ describe('replaceInlineHtml', () => {
 		const markdown = 'A <sub>one</sub> B <sub>two</sub>';
 		const cursorAtFirstSubContent = markdown.indexOf('one') + 1;
 		const editor = await createEditorWithCursor(markdown, cursorAtFirstSubContent);
-
-		await waitFor(() => {
-			expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
-		});
+		document.body.appendChild(editor.dom);
+		try {
+			focus('replaceInlineHtml.test', editor);
+			await waitFor(() => {
+				expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
+			});
+		} finally {
+			editor.destroy();
+		}
 	});
 
 	test('should not hide incomplete inline HTML tags', async () => {
