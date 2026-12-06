@@ -830,7 +830,8 @@ export default class BaseApplication {
 		await fs.mkdirp(tempDir, 0o755);
 		await fs.mkdirp(cacheDir, 0o755);
 
-		// Clean up any remaining watched files (they start with "edit-")
+		// Older versions put externally edited notes in the profile dir as "edit-<id>.md". They now
+		// go in the temp dir, which is cleared above.
 		await shim.fsDriver().removeAllThatStartWith(profileDir, 'edit-');
 
 		const extraFlags = await this.readFlagsFromFile(`${profileDir}/flags.txt`);
