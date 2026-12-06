@@ -1,7 +1,7 @@
 import time from '../../time';
 import shim from '../../shim';
 import Setting from '../../models/Setting';
-import { synchronizerStart, allSyncTargetItemsEncrypted, kvStore, supportDir, setupDatabaseAndSynchronizer, synchronizer, fileApi, switchClient, encryptionService, loadEncryptionMasterKey, decryptionWorker, checkThrowAsync, expectThrow } from '../../testing/test-utils';
+import { synchronizerStart, allSyncTargetItemsEncrypted, kvStore, supportDir, setupDatabaseAndSynchronizer, synchronizer, fileApi, switchClient, encryptionService, loadEncryptionMasterKey, decryptionWorker, checkThrowAsync, expectThrow, simulateReadOnlyShareEnv, setUpShareService } from '../../testing/test-utils';
 import Folder from '../../models/Folder';
 import Note from '../../models/Note';
 import Resource from '../../models/Resource';
@@ -11,20 +11,33 @@ import BaseItem from '../../models/BaseItem';
 import Synchronizer from '../../Synchronizer';
 import { fetchSyncInfo, getEncryptionEnabled, localSyncInfo, setEncryptionEnabled, uploadSyncInfo } from '../synchronizer/syncInfoUtils';
 import { loadMasterKeysFromSettings, resolveE2eeEnabledStateConflict, setupAndDisableEncryption, setupAndEnableEncryption } from '../e2ee/utils';
-import { Month, msleep } from '@joplin/utils/time';
+import { Month } from '@joplin/utils/time';
 import { remoteNotesAndFolders } from '../../testing/test-utils-synchronizer';
-import { EncryptionMethod } from '../e2ee/EncryptionService';
+import EncryptionService, { EncryptionMethod } from '../e2ee/EncryptionService';
 import { NoteEntity } from '../database/types';
 import NoteLockKey from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
 import NoteLockService from '../noteLock/NoteLockService';
-import EncryptionService from '../e2ee/EncryptionService';
+import { msleep } from '@joplin/utils/time';
+import mockShareService from '../../testing/share/mockShareService';
 
 let insideBeforeEach = false;
 
 function newResourceFetcher(synchronizer: Synchronizer) {
 	return new ResourceFetcher(() => { return synchronizer.api(); });
 }
+
+const mockShareServiceWithOneShare = (shareId: string) => {
+	setUpShareService(mockShareService({
+		getShares: async () => {
+			return { items: [{ id: shareId }] };
+		},
+		postShares: async () => {
+			throw new Error('Not implemented');
+		},
+		getShareInvitations: async () => null,
+	}));
+};
 
 describe('Synchronizer.e2ee', () => {
 
@@ -445,6 +458,46 @@ describe('Synchronizer.e2ee', () => {
 
 		expect(!!resource.encryption_blob_encrypted).toBe(false);
 	}));
+
+	it('should decrypt the blob of a resource in a read-only share', async () => {
+		const setUpShareAndResource = async () => {
+			const shareId = 'readOnlyShare';
+			const folder = await Folder.save({ title: 'share', share_id: shareId });
+			const note1 = await Note.save({ title: 'note', parent_id: folder.id, share_id: shareId });
+			await shim.attachFileToNote(note1, `${supportDir}/photo.jpg`);
+
+			const resourceId = (await Resource.all())[0].id;
+			await Resource.save({ id: resourceId, share_id: shareId }, { autoTimestamp: false });
+
+			return { resourceId, shareId };
+		};
+		const { resourceId, shareId } = await setUpShareAndResource();
+		mockShareServiceWithOneShare(shareId);
+
+		const masterKey = await loadEncryptionMasterKey();
+		await setupAndEnableEncryption(encryptionService(), masterKey, '123456');
+		await loadMasterKeysFromSettings(encryptionService());
+		await synchronizerStart();
+
+		await switchClient(2);
+
+		await synchronizerStart();
+		Setting.setObjectValue('encryption.passwordCache', masterKey.id, '123456');
+		await loadMasterKeysFromSettings(encryptionService());
+		await decryptionWorker().start({ errorHandler: 'throw' });
+
+		const cleanup = simulateReadOnlyShareEnv(shareId);
+		try {
+			const resourceFetcher = newResourceFetcher(synchronizer());
+			await resourceFetcher.start();
+			await resourceFetcher.waitForAllFinished();
+
+			await decryptionWorker().start({ errorHandler: 'throw' });
+			expect(await Resource.load(resourceId)).toMatchObject({ share_id: shareId, encryption_blob_encrypted: 0 });
+		} finally {
+			cleanup();
+		}
+	});
 
 	it.each([
 		EncryptionMethod.SJCL1a,
