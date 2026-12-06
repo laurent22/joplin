@@ -392,3 +392,4 @@ nsis
 pluginsdir
 osslsigncode
 sigin
+globbing

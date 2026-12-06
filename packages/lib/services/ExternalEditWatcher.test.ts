@@ -5,6 +5,8 @@ import Note from '../models/Note';
 import { msleep, Second } from '@joplin/utils/time';
 import waitFor from '../testing/waitFor';
 import { NoteEntity } from './database/types';
+import { noteFilename } from './ExternalEditWatcher/utils';
+import { basename } from '../path-utils';
 
 const createAndWatchNotes = async (notes: NoteEntity[]) => {
 	const watcher = new ExternalEditWatcher();
@@ -17,7 +19,7 @@ const createAndWatchNotes = async (notes: NoteEntity[]) => {
 
 	const savedNotes = [];
 	for (const note of notes) {
-		const savedNote = await Note.save(note);
+		const savedNote = await Note.save(note, { isNew: true });
 		await watcher.openAndWatch(savedNote);
 		savedNotes.push(savedNote);
 	}
@@ -133,6 +135,58 @@ describe('ExternalEditWatcher', () => {
 			// ...and after any pending change events are applied
 			await watcher.stopWatching(notes[0].id);
 			expect(await Note.load(notes[0].id)).toMatchObject({ body: 'Out-of-sync' });
+		} finally {
+			await watcher.stopWatchingAll();
+		}
+	});
+	test.each([
+		['Chapter 5 plan', 'Chapter 5 plan (abc1234).md'],
+		['', 'Untitled (abc1234).md'],
+		['../../etc/passwd', '_.._etc_passwd (abc1234).md'],
+		['a<b>c:"d"|e?*\\f\tg', 'a_b_c__d__e___f_g (abc1234).md'],
+		['.hidden', 'hidden (abc1234).md'],
+		['...', 'Untitled (abc1234).md'],
+		['Ends with dot. ', 'Ends with dot (abc1234).md'],
+		['CON', '___ (abc1234).md'],
+		['Plan\u202E draft', 'Plan draft (abc1234).md'],
+		['\u{1F600}'.repeat(60), `${'\u{1F600}'.repeat(50)} (abc1234).md`],
+	])('should build a safe filename from the note title %j', (title, expected) => {
+		expect(noteFilename(title, 'abc1234')).toBe(expected);
+	});
+
+	test('should keep the same file when the note is renamed', async () => {
+		const { filePath, watcher, note } = await createAndWatchNote({ title: 'Chapter 5 [draft]', body: 'Plan' });
+
+		try {
+			expect(basename(filePath)).toBe(`Chapter 5 [draft] (${note.id.substring(0, 7)}).md`);
+
+			const renamedNote = await Note.save({ id: note.id, title: 'Chapter 6' });
+			await watcher.updateNoteFile(await Note.load(renamedNote.id));
+			expect(await readFile(filePath, 'utf-8')).toContain('Chapter 6');
+			expect(watcher.watchedFiles()).toEqual([filePath]);
+		} finally {
+			await watcher.stopWatchingAll();
+		}
+	});
+
+	test('should use the full id when two watched notes share the same short id', async () => {
+		const { filePaths, watcher, notes } = await createAndWatchNotes([
+			{ id: `abcdef0${'1'.repeat(25)}`, title: 'Same', body: 'One' },
+			{ id: `abcdef0${'2'.repeat(25)}`, title: 'Same', body: 'Two' },
+		]);
+
+		try {
+			expect(basename(filePaths[0])).toBe('Same (abcdef0).md');
+			expect(basename(filePaths[1])).toBe(`Same (${notes[1].id}).md`);
+
+			// openAndWatch only waits for chokidar's initial scan of the first watched file, so an
+			// immediate edit to a later one can be lost.
+			await msleep(200);
+			await appendFile(filePaths[1], ' (updated)');
+			await waitFor(async () => {
+				expect(await Note.load(notes[1].id)).toMatchObject({ body: 'Two (updated)' });
+			});
+			expect(await Note.load(notes[0].id)).toMatchObject({ body: 'One' });
 		} finally {
 			await watcher.stopWatchingAll();
 		}
