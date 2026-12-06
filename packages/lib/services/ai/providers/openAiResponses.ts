@@ -48,7 +48,9 @@ const convertMessage = (message: ChatMessage, replayKey: string): unknown[] => {
 		return message.responsesState.items;
 	}
 
-	const textItems = message.content || message.role !== ChatRole.Assistant ? [{ role: message.role, content: message.content }] : [];
+	// `type` is optional in the OpenAI spec, but some servers (e.g. llama.cpp) reject assistant
+	// messages without it
+	const textItems = message.content || message.role !== ChatRole.Assistant ? [{ type: 'message', role: message.role, content: message.content }] : [];
 
 	return [
 		...textItems,

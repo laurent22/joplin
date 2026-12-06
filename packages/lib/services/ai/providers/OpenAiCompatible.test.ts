@@ -210,8 +210,8 @@ describe('ai/providers/OpenAiCompatible', () => {
 		expect(requests[0].body).toEqual({
 			model: 'test-model',
 			input: [
-				{ role: 'system', content: 'Be brief' },
-				{ role: 'user', content: 'Capital of France?' },
+				{ type: 'message', role: 'system', content: 'Be brief' },
+				{ type: 'message', role: 'user', content: 'Capital of France?' },
 			],
 			stream: false,
 			store: false,
@@ -260,7 +260,7 @@ describe('ai/providers/OpenAiCompatible', () => {
 		await provider.chat(messages, { tools: [weatherTool] });
 		const toolOutputItem = { type: 'function_call_output', call_id: 'call_1', output: 'Sunny' };
 		expect(requests[1].body.input).toEqual([
-			{ role: 'user', content: 'Weather in Paris?' },
+			{ type: 'message', role: 'user', content: 'Weather in Paris?' },
 			reasoningItem,
 			textItem,
 			functionCallItem,
@@ -272,12 +272,30 @@ describe('ai/providers/OpenAiCompatible', () => {
 		expect(requests).toHaveLength(4);
 		for (const request of requests.slice(2)) {
 			expect(request.body.input).toEqual([
-				{ role: 'user', content: 'Weather in Paris?' },
-				{ role: 'assistant', content: 'Let me check.' },
+				{ type: 'message', role: 'user', content: 'Weather in Paris?' },
+				{ type: 'message', role: 'assistant', content: 'Let me check.' },
 				{ type: 'function_call', call_id: 'call_1', name: 'get_weather', arguments: '{"city":"Paris"}' },
 				toolOutputItem,
 			]);
 		}
+	});
+
+	it('should send previous assistant replies as typed message items', async () => {
+		const requests = mockResponsesOutput([messageItem('4')]);
+		const provider = newProvider();
+		const messages: ChatMessage[] = [{ role: ChatRole.User, content: 'What is 2+2?' }];
+		const firstResult = await provider.chat(messages);
+		messages.push(
+			{ role: ChatRole.Assistant, content: firstResult.text, responsesState: firstResult.responsesState },
+			{ role: ChatRole.User, content: 'And times 3?' },
+		);
+		await provider.chat(messages);
+
+		expect(requests[1].body.input).toEqual([
+			{ type: 'message', role: 'user', content: 'What is 2+2?' },
+			{ type: 'message', role: 'assistant', content: '4' },
+			{ type: 'message', role: 'user', content: 'And times 3?' },
+		]);
 	});
 
 	it('should send image tool results as images', async () => {
