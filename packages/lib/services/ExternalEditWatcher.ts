@@ -32,13 +32,11 @@ export default class ExternalEditWatcher {
 	private watcher_: any = null;
 	private changeEventQueue_: AsyncActionQueue<ChangeEventContext>;
 	private eventEmitter_: EventEmitter = new EventEmitter();
-	private skipNextChangeEvent_: Map<ItemId, boolean> = new Map();
 	private lastNoteContentHash_: Map<ItemId, string> = new Map();
 	// The path is fixed when watching starts, so that renaming the note doesn't move the file under the editor.
 	private noteFilePaths_: Map<ItemId, string> = new Map();
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See watcher_ above
 	private chokidar_: any = chokidar;
-	private watcherReady_: Promise<void> = null;
 
 	private static instance_: ExternalEditWatcher;
 
@@ -131,10 +129,6 @@ export default class ExternalEditWatcher {
 				disableGlobbing: true,
 			});
 
-			this.watcherReady_ = new Promise<void>(resolve => {
-				this.watcher_.on('ready', () => resolve());
-			});
-
 			this.watcher_.on('all', async (event: string, path: string) => {
 				this.logger().debug(`ExternalEditWatcher: Event: ${event}: ${path}`);
 
@@ -145,15 +139,11 @@ export default class ExternalEditWatcher {
 					// we keep watching anyway.
 					// See: https://github.com/laurent22/joplin/issues/710#issuecomment-420997167
 					// this.watcher_.unwatch(path);
-				} else if (event === 'change') {
-					const id = this.noteFilePathToId_(path);
-
-					if (!this.skipNextChangeEvent_.has(id)) {
-						this.changeEventQueue_.push(() => this.onNoteChange_(path), { path });
-					} else {
-						this.logger().debug('ExternalEditWatcher: Skipping this event.');
-						this.skipNextChangeEvent_.delete(id);
-					}
+				} else if (event === 'change' || event === 'add') {
+					// An edit made before chokidar's initial scan, or by an editor that saves by replacing
+					// the file, comes as "add". Events caused by our own writes are ignored by the content
+					// hash check in onNoteChange_.
+					this.changeEventQueue_.push(() => this.onNoteChange_(path), { path });
 				} else if (event === 'error') {
 					this.logger().error('ExternalEditWatcher: error');
 				}
@@ -267,10 +257,6 @@ export default class ExternalEditWatcher {
 		this.noteFilePaths_.set(note.id, filePath);
 		this.watch(filePath);
 
-		// A save made before Chokidar's initial scan completes is folded into its "add" event,
-		// which we ignore, so the change would be lost.
-		await this.watcherReady_;
-
 		await openFileWithExternalEditor(filePath, this.bridge_());
 
 		this.dispatch({
@@ -295,7 +281,6 @@ export default class ExternalEditWatcher {
 
 		this.noteFilePaths_.delete(noteId);
 		this.lastNoteContentHash_.delete(noteId);
-		this.skipNextChangeEvent_.delete(noteId);
 		this.dispatch({
 			type: 'NOTE_FILE_WATCHER_REMOVE',
 			id: noteId,
@@ -313,8 +298,6 @@ export default class ExternalEditWatcher {
 
 		if (this.watcher_) this.watcher_.close();
 		this.watcher_ = null;
-		this.watcherReady_ = null;
-		this.skipNextChangeEvent_.clear();
 		this.lastNoteContentHash_.clear();
 		this.noteFilePaths_.clear();
 		this.logger().info('ExternalEditWatcher: Stopped watching all files');
@@ -332,10 +315,6 @@ export default class ExternalEditWatcher {
 		}
 
 		this.logger().debug(`ExternalEditWatcher: Update note file: ${note.id}`);
-
-		// When the note file is updated programmatically, we skip the next change event to
-		// avoid update loops. We only want to listen to file changes made by the user.
-		this.skipNextChangeEvent_.set(note.id, true);
 
 		await this.writeNoteToFile_(note, this.noteFilePaths_.get(note.id));
 	}

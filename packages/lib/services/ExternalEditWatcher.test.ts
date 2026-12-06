@@ -139,6 +139,7 @@ describe('ExternalEditWatcher', () => {
 			await watcher.stopWatchingAll();
 		}
 	});
+
 	test.each([
 		['Project plan', 'Project_plan_abc1234.md'],
 		['Project\u00A0plan\u3000v2', 'Project_plan_v2_abc1234.md'],
@@ -182,14 +183,43 @@ describe('ExternalEditWatcher', () => {
 			expect(basename(filePaths[0])).toBe('Same_abcdef0.md');
 			expect(basename(filePaths[1])).toBe(`Same_${notes[1].id}.md`);
 
-			// openAndWatch only waits for chokidar's initial scan of the first watched file, so an
-			// immediate edit to a later one can be lost.
-			await msleep(200);
 			await appendFile(filePaths[1], ' (updated)');
 			await waitFor(async () => {
 				expect(await Note.load(notes[1].id)).toMatchObject({ body: 'Two (updated)' });
 			});
 			expect(await Note.load(notes[0].id)).toMatchObject({ body: 'One' });
+		} finally {
+			await watcher.stopWatchingAll();
+		}
+	});
+
+	test('should save an edit made before the initial scan of a file that is not the first watched one', async () => {
+		const { filePaths, watcher, notes } = await createAndWatchNotes([
+			{ title: 'Test 1', body: 'One' },
+			{ title: 'Test 2', body: 'Two' },
+		]);
+
+		try {
+			await appendFile(filePaths[1], ' (updated)');
+			await waitFor(async () => {
+				expect(await Note.load(notes[1].id)).toMatchObject({ body: 'Two (updated)' });
+			});
+		} finally {
+			await watcher.stopWatchingAll();
+		}
+	});
+
+	test('should save an edit made right after Joplin updated the file', async () => {
+		const { filePath, watcher, note } = await createAndWatchNote({ title: 'Test', body: 'Initial' });
+
+		try {
+			const updatedNote = await Note.save({ id: note.id, body: 'From sync' });
+			await watcher.updateNoteFile(await Note.load(updatedNote.id));
+			// Both writes may be reported as a single change event
+			await appendFile(filePath, ' (updated)');
+			await waitFor(async () => {
+				expect(await Note.load(note.id)).toMatchObject({ body: 'From sync (updated)' });
+			});
 		} finally {
 			await watcher.stopWatchingAll();
 		}
