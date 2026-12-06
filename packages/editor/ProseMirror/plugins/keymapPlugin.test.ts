@@ -1,0 +1,326 @@
+import { Plugin, TextSelection } from 'prosemirror-state';
+import { closeHistory, history, undo } from 'prosemirror-history';
+import { Decoration, DecorationSet } from 'prosemirror-view';
+import createTestEditor from '../testing/createTestEditor';
+import keymapExtension from './keymapPlugin';
+
+const pressEnter = (view: ReturnType<typeof createTestEditor>) => {
+	const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+	view.dom.dispatchEvent(event);
+	return event;
+};
+
+const insertParagraph = (view: ReturnType<typeof createTestEditor>, isComposing = false) => {
+	const event = new InputEvent('beforeinput', {
+		bubbles: true, cancelable: true, inputType: 'insertParagraph', isComposing,
+	});
+	view.dom.dispatchEvent(event);
+	return event;
+};
+
+const applyNativeParagraphSplit = (view: ReturnType<typeof createTestEditor>) => {
+	const paragraph = view.dom.querySelector('p');
+	paragraph.textContent = 'New';
+	const remainder = document.createElement('p');
+	remainder.textContent = 'Existing';
+	paragraph.after(remainder);
+	(view as typeof view & { domObserver: { flush(): void } }).domObserver.flush();
+};
+
+describe('keymapPlugin', () => {
+	it('uses the existing hard-break command for Enter in the middle of a paragraph', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+
+		expect(pressEnter(view).defaultPrevented).toBe(false);
+		expect(view.state.doc.firstChild.textContent).toBe('NewExisting');
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'New' },
+			{ type: 'hard_break' },
+			{ type: 'text', text: 'Existing' },
+		]);
+		expect(view.state.selection.from).toBe(5);
+		view.destroy();
+	});
+
+	it('handles mobile input without a keydown event', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it('corrects an uncancelable paragraph input without keydown', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		view.dom.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: false, inputType: 'insertParagraph' }));
+		const paragraph = view.dom.querySelector('p');
+		paragraph.textContent = 'New';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(4));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it('handles a native paragraph split when beforeinput is missing', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		expect(pressEnter(view).defaultPrevented).toBe(false);
+		applyNativeParagraphSplit(view);
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'New' },
+			{ type: 'hard_break' },
+			{ type: 'text', text: 'Existing' },
+		]);
+		view.destroy();
+	});
+
+	it('uses the Enter position after a selection-only update', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		pressEnter(view);
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 8)));
+		const paragraph = view.dom.querySelector('p');
+		paragraph.textContent = 'New';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(4));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'New' },
+			{ type: 'hard_break' },
+			{ type: 'text', text: 'Existing' },
+		]);
+		expect(view.state.selection.from).toBe(5);
+		view.destroy();
+	});
+
+	it('preserves stored marks when correcting a native split', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		view.dispatch(view.state.tr.setStoredMarks([view.state.schema.marks.strong.create()]));
+		pressEnter(view);
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 8)));
+		const paragraph = view.dom.querySelector('p');
+		paragraph.textContent = 'New';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(4));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.child(1).marks[0].type).toBe(view.state.schema.marks.strong);
+		view.destroy();
+	});
+
+	it('preserves whitespace before the split', () => {
+		const view = createTestEditor({ html: '<p>New Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
+		pressEnter(view);
+		const paragraph = view.dom.querySelector('p');
+		paragraph.textContent = 'New ';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(5));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'New ' },
+			{ type: 'hard_break' },
+			{ type: 'text', text: 'Existing' },
+		]);
+		view.destroy();
+	});
+
+	it('ignores ProseMirror trailing breaks after inline content', () => {
+		const view = createTestEditor({ html: '<p>New<img src="/image.png">Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
+		pressEnter(view);
+		const paragraph = view.dom.querySelector('p');
+		paragraph.innerHTML = 'New<img src="/image.png"><br class="ProseMirror-trailingBreak">';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(5));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.child(2).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it('does not rewrite a command-created split after keydown', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		pressEnter(view);
+		view.dispatch(view.state.tr.split(4));
+		expect(view.state.doc.childCount).toBe(2);
+		view.destroy();
+	});
+
+	it('recognizes the split with a root widget in the DOM', () => {
+		const widget = new Plugin({ props: {
+			decorations: state => DecorationSet.create(state.doc, [
+				Decoration.widget(0, () => document.createElement('span')),
+			]),
+		} });
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: [widget, keymapExtension] });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		expect(view.dom.children.length).toBe(2);
+		pressEnter(view);
+		const paragraph = view.dom.querySelector('p');
+		paragraph.textContent = 'New';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(4));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it('recognizes Enter when a keyboard omits the key name', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		const event = new KeyboardEvent('keydown', { key: 'Unidentified', bubbles: true, cancelable: true });
+		Object.defineProperty(event, 'keyCode', { value: 13 });
+		view.dom.dispatchEvent(event);
+		expect(event.defaultPrevented).toBe(false);
+		expect(view.state.doc.firstChild.textContent).toBe('NewExisting');
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it('runs earlier Enter handlers before inserting a hard break', () => {
+		const handleKeyDown = jest.fn(() => false);
+		const view = createTestEditor({
+			html: '<p>NewExisting</p>',
+			plugins: [new Plugin({ props: { handleKeyDown } }), keymapExtension],
+		});
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		expect(pressEnter(view).defaultPrevented).toBe(false);
+		expect(handleKeyDown).not.toHaveBeenCalled();
+		insertParagraph(view);
+		expect(handleKeyDown).toHaveBeenCalledTimes(1);
+		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it.each([1, 9])('leaves Enter at a paragraph edge to the existing handling (position %s)', position => {
+		const view = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, position)));
+		expect(insertParagraph(view).defaultPrevented).toBe(false);
+		expect(pressEnter(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(1);
+		view.destroy();
+	});
+
+	it('leaves composition input to the browser', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		expect(insertParagraph(view, true).defaultPrevented).toBe(false);
+		view.destroy();
+	});
+
+	it('lets ProseMirror handle Enter immediately after composition ends', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		view.dom.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+		expect(pressEnter(view).defaultPrevented).toBe(true);
+		view.destroy();
+	});
+
+	it('does not keep a composition guard after another keydown', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		view.dom.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+		view.dom.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true }));
+		expect(pressEnter(view).defaultPrevented).toBe(false);
+		view.destroy();
+	});
+
+	it('preserves the second Enter paragraph conversion', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		expect(pressEnter(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(2);
+		view.destroy();
+	});
+
+	it('converts a second Enter sent only as beforeinput', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(2);
+		expect(view.state.doc.child(0).textContent).toBe('New');
+		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		view.destroy();
+	});
+
+	it('handles an uncancelable second Enter without keydown', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		view.dom.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: false, inputType: 'insertParagraph' }));
+		const paragraph = view.dom.querySelector('p');
+		paragraph.innerHTML = 'New<br>';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		(view as typeof view & { domObserver: { flush(): void } }).domObserver.flush();
+		expect(view.state.doc.childCount).toBe(2);
+		expect(view.state.doc.child(0).textContent).toBe('New');
+		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		view.destroy();
+	});
+
+	it('corrects an accepted native split after an uncancelable second Enter', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: [keymapExtension, history()] });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		view.dispatch(closeHistory(view.state.tr));
+		view.dom.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: false, inputType: 'insertParagraph' }));
+		const paragraph = view.dom.querySelector('p');
+		paragraph.innerHTML = 'New<br>';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(view.state.selection.from));
+		expect(view.state.doc.childCount).toBe(2);
+		expect(view.state.doc.child(0).textContent).toBe('New');
+		expect(view.state.doc.child(0).childCount).toBe(1);
+		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		expect(undo(view.state, view.dispatch)).toBe(true);
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
+		view.destroy();
+	});
+
+	it('undoes the hard break in one step', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: [keymapExtension, history()] });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		expect(undo(view.state, view.dispatch)).toBe(true);
+		expect(view.state.doc.firstChild.textContent).toBe('NewExisting');
+		view.destroy();
+	});
+
+	it('undoes a native paragraph split correction in one step', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: [keymapExtension, history()] });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		pressEnter(view);
+		applyNativeParagraphSplit(view);
+		expect(undo(view.state, view.dispatch)).toBe(true);
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.textContent).toBe('NewExisting');
+		view.destroy();
+	});
+});
