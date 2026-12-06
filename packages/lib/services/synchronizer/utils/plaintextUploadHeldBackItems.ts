@@ -274,22 +274,24 @@ export const newlyPublishedConfirmations = async (noteIds: string[], attachmentI
 export interface PlaintextUploadHeldBackCauses {
 	published: boolean;
 	unencryptedShare: boolean;
+	unknownShare: boolean;
 	shareRootTitle: string;
 }
 
 export const loadPlaintextUploadHeldBackCauses = async (syncTargetId: number, shares: StateShare[], itemIds: string[]) => {
-	if (!itemIds.length) return { itemIds, causes: { published: false, unencryptedShare: false, shareRootTitle: '' } };
+	if (!itemIds.length) return { itemIds, causes: { published: false, unencryptedShare: false, unknownShare: false, shareRootTitle: '' } };
 	const ids = new Set(itemIds);
 	const groups = (await loadPlaintextUploadHeldBackItemGroups(syncTargetId, shares))
 		.filter(group => group.reason !== PlaintextUploadReason.None && group.items.some(item => ids.has(item.id)));
 	const confirmIds = new Set(groups.flatMap(group => group.items.map(item => item.id)));
-	const shareGroups = groups.filter(group => group.reason !== PlaintextUploadReason.Published);
+	const shareGroups = groups.filter(group => group.reason === PlaintextUploadReason.UnencryptedShare);
 	const shareIds = new Set(shareGroups.map(group => group.shareId));
 	const share = shareIds.size === 1 ? shares.find(s => s.id === [...shareIds][0]) : null;
 	const root = share?.folder_id ? await Folder.load(share.folder_id, { fields: ['id', 'title', 'encryption_applied'] }) : null;
-	const causes: PlaintextUploadHeldBackCauses = {
-		published: groups.length > shareGroups.length,
+	const causes = {
+		published: groups.some(group => group.reason === PlaintextUploadReason.Published),
 		unencryptedShare: shareGroups.length > 0,
+		unknownShare: groups.some(group => group.reason === PlaintextUploadReason.UnknownShare),
 		shareRootTitle: root && !root.encryption_applied ? root.title : '',
 	};
 	return { itemIds: itemIds.filter(id => confirmIds.has(id)), causes };
@@ -297,6 +299,12 @@ export const loadPlaintextUploadHeldBackCauses = async (syncTargetId: number, sh
 
 const allowUnencryptedUploadsMessage = (causes: PlaintextUploadHeldBackCauses) => {
 	const turnOffHint = _('Allow this on this device? You can turn it off in Settings > Synchronisation.');
+	if (causes.unknownShare) {
+		return [
+			_('Allow unencrypted uploads?'),
+			`${_('Some changes may be uploaded without end-to-end encryption.')} ${turnOffHint}`,
+		];
+	}
 	if (causes.published && causes.unencryptedShare) {
 		return [
 			_('Allow unencrypted uploads?'),
@@ -354,6 +362,13 @@ export const heldBackItemToLine = (item: HeldBackItem) => {
 };
 
 export const plaintextUploadBannerMessage = (count: number, causes: PlaintextUploadHeldBackCauses) => {
+	if (causes.unknownShare) {
+		return _n(
+			'%d change wasn\'t uploaded because it may be sent without encryption.',
+			'%d changes weren\'t uploaded because they may be sent without encryption.',
+			count, count,
+		);
+	}
 	if (causes.published && causes.unencryptedShare) {
 		return _n(
 			'%d change wasn\'t uploaded because it would be sent without encryption.',

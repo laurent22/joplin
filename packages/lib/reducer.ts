@@ -250,7 +250,7 @@ export const defaultState: State = {
 	biometricsDone: false,
 	hasDisabledSyncItems: false,
 	plaintextUploadHeldBackItemIds: [],
-	plaintextUploadHeldBackCauses: { published: false, unencryptedShare: false, shareRootTitle: '' },
+	plaintextUploadHeldBackCauses: { published: false, unencryptedShare: false, unknownShare: false, shareRootTitle: '' },
 	hasDisabledEncryptionItems: false,
 	customViewerCss: '',
 	customChromeCssPaths: [],

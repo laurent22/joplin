@@ -292,7 +292,8 @@ class Command extends BaseCommand {
 		const maxListedItems = 10;
 		const causes = {
 			published: items.some(({ group }) => group.reason === PlaintextUploadReason.Published),
-			unencryptedShare: items.some(({ group }) => group.reason !== PlaintextUploadReason.Published),
+			unencryptedShare: items.some(({ group }) => group.reason === PlaintextUploadReason.UnencryptedShare),
+			unknownShare: items.some(({ group }) => group.reason === PlaintextUploadReason.UnknownShare),
 			shareRootTitle: '',
 		};
 		const lines = [`/!\\ ${plaintextUploadBannerMessage(heldBackItemsToConfirm(groups).length, causes)}`];
