@@ -393,3 +393,5 @@ pluginsdir
 osslsigncode
 sigin
 globbing
+conin
+conout

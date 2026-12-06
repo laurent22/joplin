@@ -140,29 +140,32 @@ describe('ExternalEditWatcher', () => {
 		}
 	});
 	test.each([
-		['Chapter 5 plan', 'Chapter 5 plan (abc1234).md'],
-		['', 'Untitled (abc1234).md'],
-		['../../etc/passwd', '_.._etc_passwd (abc1234).md'],
-		['a<b>c:"d"|e?*\\f\tg', 'a_b_c__d__e___f_g (abc1234).md'],
-		['.hidden', 'hidden (abc1234).md'],
-		['...', 'Untitled (abc1234).md'],
-		['Ends with dot. ', 'Ends with dot (abc1234).md'],
-		['CON', '___ (abc1234).md'],
-		['Plan\u202E draft', 'Plan draft (abc1234).md'],
-		['\u{1F600}'.repeat(60), `${'\u{1F600}'.repeat(50)} (abc1234).md`],
+		['Project plan', 'Project_plan_abc1234.md'],
+		['Project\u00A0plan\u3000v2', 'Project_plan_v2_abc1234.md'],
+		['', 'Untitled_abc1234.md'],
+		['../../etc/passwd', '_.._etc_passwd_abc1234.md'],
+		['a<b>c:"d"|e?*\\f\tg', 'a_b_c__d__e___f_g_abc1234.md'],
+		['.hidden', 'hidden_abc1234.md'],
+		['...', 'Untitled_abc1234.md'],
+		['Ends with dot. ', 'Ends_with_dot_abc1234.md'],
+		['CON', '____abc1234.md'],
+		['aux.notes', '_aux.notes_abc1234.md'],
+		['Console.log', 'Console.log_abc1234.md'],
+		['Plan\u202E draft', 'Plan_draft_abc1234.md'],
+		['\u{1F600}'.repeat(60), `${'\u{1F600}'.repeat(50)}_abc1234.md`],
 	])('should build a safe filename from the note title %j', (title, expected) => {
 		expect(noteFilename(title, 'abc1234')).toBe(expected);
 	});
 
 	test('should keep the same file when the note is renamed', async () => {
-		const { filePath, watcher, note } = await createAndWatchNote({ title: 'Chapter 5 [draft]', body: 'Plan' });
+		const { filePath, watcher, note } = await createAndWatchNote({ title: 'Meeting notes [draft]', body: 'Notes' });
 
 		try {
-			expect(basename(filePath)).toBe(`Chapter 5 [draft] (${note.id.substring(0, 7)}).md`);
+			expect(basename(filePath)).toBe(`Meeting_notes_[draft]_${note.id.substring(0, 7)}.md`);
 
-			const renamedNote = await Note.save({ id: note.id, title: 'Chapter 6' });
+			const renamedNote = await Note.save({ id: note.id, title: 'Meeting notes v2' });
 			await watcher.updateNoteFile(await Note.load(renamedNote.id));
-			expect(await readFile(filePath, 'utf-8')).toContain('Chapter 6');
+			expect(await readFile(filePath, 'utf-8')).toContain('Meeting notes v2');
 			expect(watcher.watchedFiles()).toEqual([filePath]);
 		} finally {
 			await watcher.stopWatchingAll();
@@ -176,8 +179,8 @@ describe('ExternalEditWatcher', () => {
 		]);
 
 		try {
-			expect(basename(filePaths[0])).toBe('Same (abcdef0).md');
-			expect(basename(filePaths[1])).toBe(`Same (${notes[1].id}).md`);
+			expect(basename(filePaths[0])).toBe('Same_abcdef0.md');
+			expect(basename(filePaths[1])).toBe(`Same_${notes[1].id}.md`);
 
 			// openAndWatch only waits for chokidar's initial scan of the first watched file, so an
 			// immediate edit to a later one can be lost.
