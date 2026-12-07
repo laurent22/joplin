@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
 
 // Resolves the source map for a generated file (e.g. main-html.bundle.js)
 // without reading the generated file itself.
@@ -16,9 +17,20 @@ import { existsSync, readFileSync } from 'fs';
 // either. Returning null falls back to the default handler (for example for
 // files with inline data-URL source maps).
 const retrieveSourceMap = (source: string) => {
-	// V8 reports file:// URLs for scripts loaded in the renderer process;
-	// convert to a filesystem path the same way source-map-support does.
-	const filePath = source.replace(/^file:\/\/\/(\w:)?/, (_match, drive) => drive ? '' : '/');
+	// V8 reports file:// URLs for scripts loaded in the renderer process.
+	// Convert them with fileURLToPath, which preserves the drive letter
+	// on Windows -- stripping the `file:///` prefix by hand would turn
+	// `file:///D:/Joplin/bundle.js` into `/Joplin/bundle.js` and look the
+	// map up on the wrong drive. A malformed URL falls back to the
+	// default handler.
+	let filePath = source;
+	if (source.startsWith('file://')) {
+		try {
+			filePath = fileURLToPath(source);
+		} catch (error) {
+			return null;
+		}
+	}
 	const mapPath = `${filePath}.map`;
 	if (!existsSync(mapPath)) return null;
 	try {

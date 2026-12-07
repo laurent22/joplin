@@ -1,6 +1,7 @@
 import { mkdir, remove, writeFile } from 'fs-extra';
 import { createTempDir } from '@joplin/lib/testing/test-utils';
 import { join } from 'path';
+import { pathToFileURL } from 'url';
 import retrieveSourceMap from './sourceMapRetriever';
 
 const testMap = '{"version":3,"sources":["original.ts"],"names":[],"mappings":"AAAA"}';
@@ -47,7 +48,8 @@ describe('sourceMapRetriever', () => {
 			description: 'resolves a .map sibling for a file:// URL source',
 			files: { 'bundle.js.map': testMap },
 			directories: [],
-			source: 'file://BUNDLE_PATH',
+			// `file://` means "the bundle, as a file:// URL".
+			source: 'file://',
 			expectedMap: testMap,
 		},
 	])('$description', async ({ files, directories, source, expectedMap }) => {
@@ -59,7 +61,13 @@ describe('sourceMapRetriever', () => {
 			for (const name of directories) {
 				await mkdir(join(tempDir, name));
 			}
-			const sourcePath = source.replace('BUNDLE_PATH', join(tempDir, 'bundle.js'));
+			// Resolve every source against the temp dir, so each row
+			// exercises its own fixture. The `file://` row builds the
+			// URL with pathToFileURL, so it is valid on Windows too
+			// (joining a Windows path onto `file://` by hand produces
+			// `file://C:\...`, which is not a valid file URL).
+			const bundlePath = join(tempDir, 'bundle.js');
+			const sourcePath = source === 'file://' ? pathToFileURL(bundlePath).href : join(tempDir, source);
 			const result = retrieveSourceMap(sourcePath);
 			if (expectedMap === null) {
 				expect(result).toBeNull();
