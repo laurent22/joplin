@@ -26,10 +26,6 @@ describe('file-api-driver-webdav', () => {
 		expect(driver.hrefToRelativePath_(href, baseUrl, relativePath)).toBe(result);
 	}));
 
-});
-
-describe('file-api-driver-webdav put', () => {
-
 	function errorWithCode(message: string, code: number) {
 		const error = new Error(message) as Error & { code: number };
 		error.code = code;
