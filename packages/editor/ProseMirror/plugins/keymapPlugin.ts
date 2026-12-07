@@ -15,6 +15,8 @@ const splitBlockAsDefault = splitBlockAs();
 const splitBlockAsParagraph = splitBlockAs(() => ({ type: schema.nodes.paragraph }));
 
 const convertDoubleHardBreakToNewParagraph: Command = (state, dispatch) => {
+	const { $from } = state.selection;
+	if (!state.selection.empty || $from.parentOffset !== $from.parent.content.size) return false;
 	const { from, to } = state.selection;
 	let foundHardBreak = false;
 	let hardBreakFrom = -1;
@@ -65,8 +67,7 @@ const isInEmptyParagraph = (state: EditorState) => {
 const isInMiddleOfParagraph = (selection: Selection) => {
 	const { $from } = selection;
 	return selection.empty && $from.depth === 1 && $from.parent.type === schema.nodes.paragraph &&
-		$from.parentOffset > 0 && $from.parentOffset < $from.parent.content.size &&
-		$from.nodeBefore?.type !== schema.nodes.hard_break;
+		$from.parentOffset > 0 && $from.parentOffset < $from.parent.content.size;
 };
 
 // Keep double-hard-break -> paragraph conversion in a DOM handler to avoid
@@ -163,7 +164,9 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 		const parsedParagraph = domParagraph.cloneNode(true);
 		// ProseMirror ignores a final BR used for cursor placement after inline nodes.
 		if (parsedParagraph.lastChild?.nodeName === 'BR') parsedParagraph.removeChild(parsedParagraph.lastChild);
-		if (!ProseMirrorDomParser.fromSchema(schema).parse(parsedParagraph, { preserveWhitespace: true }).firstChild?.content.eq(before.content)) return null;
+		const parsedContent = ProseMirrorDomParser.fromSchema(schema).parse(parsedParagraph, { preserveWhitespace: true }).firstChild?.content;
+		if (!parsedContent || !(parsedContent.eq(before.content) ||
+			($from.nodeBefore?.type === schema.nodes.hard_break && parsedContent.eq(before.content.cut(0, before.content.size - 1))))) return null;
 		for (let i = 0; i < oldState.doc.childCount; i++) {
 			if (i !== index && !oldState.doc.child(i).eq(newState.doc.child(i + (i > index ? 1 : 0)))) return null;
 		}

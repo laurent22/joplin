@@ -231,22 +231,57 @@ describe('keymapPlugin', () => {
 	});
 
 	it('preserves the second Enter paragraph conversion', () => {
-		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		const view = createTestEditor({ html: '<p>New</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
-		insertParagraph(view);
+		pressEnter(view);
 		expect(pressEnter(view).defaultPrevented).toBe(true);
 		expect(view.state.doc.childCount).toBe(2);
 		view.destroy();
 	});
 
 	it('converts a second Enter sent only as beforeinput', () => {
-		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		const view = createTestEditor({ html: '<p>New</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
-		insertParagraph(view);
+		pressEnter(view);
 		expect(insertParagraph(view).defaultPrevented).toBe(true);
 		expect(view.state.doc.childCount).toBe(2);
 		expect(view.state.doc.child(0).textContent).toBe('New');
-		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		expect(view.state.doc.child(1).textContent).toBe('');
+		view.destroy();
+	});
+
+	it.each([true, false])('inserts a hard break at the start of an existing line (keydown: %s)', withKeyDown => {
+		const view = createTestEditor({ html: '<p>New<br>Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
+		if (withKeyDown) expect(pressEnter(view).defaultPrevented).toBe(false);
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'New' },
+			{ type: 'hard_break' },
+			{ type: 'hard_break' },
+			{ type: 'text', text: 'Existing' },
+		]);
+		view.destroy();
+	});
+
+	it('corrects a native split at the start of an existing line', () => {
+		const view = createTestEditor({ html: '<p>New<br>Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
+		pressEnter(view);
+		const paragraph = view.dom.querySelector('p');
+		paragraph.innerHTML = 'New<br>';
+		const remainder = document.createElement('p');
+		remainder.textContent = 'Existing';
+		paragraph.after(remainder);
+		view.dispatch(view.state.tr.split(5));
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'New' },
+			{ type: 'hard_break' },
+			{ type: 'hard_break' },
+			{ type: 'text', text: 'Existing' },
+		]);
 		view.destroy();
 	});
 
