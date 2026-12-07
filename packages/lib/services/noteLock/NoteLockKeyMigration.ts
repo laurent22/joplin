@@ -8,13 +8,13 @@ import BaseModel from '../../BaseModel';
 import { ExportModuleOutputFormat } from '../interop/types';
 import time from '../../time';
 import shim, { MessageBoxType } from '../../shim';
-import Setting from '../../models/Setting';
 import EncryptionService from '../e2ee/EncryptionService';
 import { adoptNoteLockKeyConflict, noteLockKeyConflict } from '../synchronizer/syncInfoUtils';
 import isNoteLockEnabled from './isNoteLockEnabled';
 import NoteLockKey, { DecryptedNoteLockKey } from './NoteLockKey';
 import NoteLockSession from './NoteLockSession';
 import NoteLockService from './NoteLockService';
+import { reg } from '../../registry';
 
 const logger = Logger.create('NoteLockKeyMigration');
 
@@ -46,6 +46,9 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 		return header.masterKeyId === targetKey.id && (!reencrypt || header.encryptionMethod === encryptionService.defaultEncryptionMethod());
 	};
 	const result: NoteLockKeyMigrationResult = { migrated: 0, skipped: 0, failed: 0, awaitingDecryption: 0, failedRevisions: 0 };
+	// A sync download could change a locked note between its load and save below, and the save would overwrite it. Checked
+	// in the same step as setMigrating, so a sync cannot start in between: once migrating, the sync refuses to start.
+	if (reg.syncTarget().isSynchronizing()) throw new Error(_('Please wait until the current synchronisation has finished.'));
 	NoteLockSession.instance().setMigrating(true);
 	try {
 		onStarted?.();
@@ -157,33 +160,14 @@ export const withBackupExportRunning = async <T>(format: string, run: ()=> Promi
 	}
 };
 
-// Kept until a re-encryption ends without issues or is skipped, so sync stays blocked across restarts meanwhile.
-const reencryptPendingSettingKey = 'noteLock.reencryptPending';
-
-export const confirmAndSkipNoteLockReencrypt = async (dispatch: Dispatch) => {
-	if (await shim.showMessageBox(_('Are you sure you want to skip re-encrypting the remaining locked notes?'), { buttons: [_('Yes'), _('No')], type: MessageBoxType.Confirm, cancelId: 1 }) !== 0) return false;
-	Setting.setValue(reencryptPendingSettingKey, false);
-	dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: null });
-	return true;
-};
-
-// Re-encrypted notes would otherwise sync to devices that may not read the newer encryption method yet.
-export const checkNoteLockReencryptFinished = () => {
-	if (!Setting.value(reencryptPendingSettingKey)) return;
-	throw new Error(isNoteLockEnabled()
-		? _('Synchronisation is disabled until the re-encryption of your locked notes is finished or skipped.')
-		: _('Synchronisation is disabled until the re-encryption of your locked notes is finished. Enable the note lock feature to finish it.'));
-};
-
 // Runs in the background once the passwords are accepted, so the app stays usable, and reports its progress for the
-// banners. A run with failures keeps the migration open for a retry or a skip.
+// banners. A key migration with failures keeps the target key parked for a retry or a skip.
 const startInBackground = async (run: (onStarted: ()=> void)=> Promise<NoteLockKeyMigrationResult>, dispatch: Dispatch, onStarted: ()=> void, reencrypt: boolean) => {
 	let started = false;
 	let result: NoteLockKeyMigrationResult;
 	try {
 		result = await run(() => {
 			started = true;
-			if (reencrypt) Setting.setValue(reencryptPendingSettingKey, true);
 			onStarted();
 			dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: true, failed: 0, skipped: 0, awaitingDecryption: 0, failedRevisions: 0, reencrypt } });
 		});
@@ -194,13 +178,8 @@ const startInBackground = async (run: (onStarted: ()=> void)=> Promise<NoteLockK
 		await shim.showErrorDialog(error.message);
 		return;
 	}
-	if (!result.failed && !result.awaitingDecryption && !result.failedRevisions) {
-		if (reencrypt) {
-			Setting.setValue(reencryptPendingSettingKey, false);
-		} else {
-			finishNoteLockKeyMigration();
-		}
-	}
+	// A re-encryption keeps the key, so notes it did not reach stay readable and nothing is left to finish.
+	if (!reencrypt && !result.failed && !result.awaitingDecryption && !result.failedRevisions) finishNoteLockKeyMigration();
 	dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: false, failed: result.failed, skipped: result.skipped, awaitingDecryption: result.awaitingDecryption, failedRevisions: result.failedRevisions, reencrypt } });
 };
 

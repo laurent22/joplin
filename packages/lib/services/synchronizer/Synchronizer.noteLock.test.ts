@@ -461,14 +461,15 @@ describe('Synchronizer.noteLock', () => {
 		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('on this device has no sync migration ID');
 	});
 
-	it('should not sync while a re-encryption of the locked notes is unfinished', async () => {
+	it('should not sync while a migration of the locked notes is running', async () => {
+		Setting.setValue('featureFlag.noteLock', true);
 		await NoteLockKey.instance().create('111111');
-		Setting.setValue('noteLock.reencryptPending', true);
+		NoteLockSession.instance().setMigrating(true);
 
-		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('re-encryption of your locked notes');
+		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('while a migration is in progress');
 		expect(await remoteNoteLockKeyId()).toBeUndefined();
 
-		Setting.setValue('noteLock.reencryptPending', false);
+		NoteLockSession.instance().setMigrating(false);
 		await synchronizerStart(null, { throwOnError: true });
 		expect(await remoteNoteLockKeyId()).toBe(NoteLockKey.instance().load().id);
 	});

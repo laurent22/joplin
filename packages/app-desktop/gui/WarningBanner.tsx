@@ -18,8 +18,7 @@ import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
 import { resolveE2eeEnabledStateConflict, showMissingMasterKeyMessage, showUnknownKeyFormatBanner } from '@joplin/lib/services/e2ee/utils';
 import { noteLockKeyConflictFromState } from '@joplin/lib/services/synchronizer/syncInfoUtils';
 import { NoteLockMigrationStatus } from '@joplin/lib/reducer';
-import { confirmAndSkipNoteLockKeyMigration, confirmAndSkipNoteLockReencrypt, notMigratedMessage, withSkippedCount } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
-import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
+import { confirmAndSkipNoteLockKeyMigration, notMigratedMessage, withSkippedCount } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
 import shouldShowMissingPasswordWarning from '@joplin/lib/components/shared/config/shouldShowMissingPasswordWarning';
 import { connect } from 'react-redux';
 import { onAllowUnencryptedUploads, onKeepHeldBackChanges, plaintextUploadBannerMessage } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
@@ -43,7 +42,6 @@ interface Props {
 	showMissingMasterKeyMessage: boolean;
 	noteLockBulkChangeRunning: boolean;
 	showNoteLockKeyConflictMessage: boolean;
-	noteLockReencryptPending: boolean;
 	noteLockMigrationStatus: NoteLockMigrationStatus|null;
 	mustUpgradeAppMessage: string;
 	syncTargetAppMinVersion: string;
@@ -101,10 +99,6 @@ const WarningBanner: React.FC<Props> = props => {
 			type: 'DIALOG_OPEN',
 			name: 'noteLockReencrypt',
 		});
-	};
-
-	const onSkipNoteLockReencrypt = () => {
-		void confirmAndSkipNoteLockReencrypt(props.dispatch);
 	};
 
 	const onDismissNoteLockMigrationStatus = () => {
@@ -186,29 +180,20 @@ const WarningBanner: React.FC<Props> = props => {
 	} else if (props.noteLockMigrationStatus?.running) {
 		msg = renderNotificationMessage(_('Re-encrypting your locked notes. Migration is in progress...'));
 	} else if (props.noteLockMigrationStatus?.failed || props.noteLockMigrationStatus?.awaitingDecryption || props.noteLockMigrationStatus?.failedRevisions) {
+		// A re-encryption keeps the key, so the notes it did not reach stay readable and there is nothing to skip.
 		const reencrypt = props.noteLockMigrationStatus.reencrypt;
 		msg = renderNotificationMessage(
 			notMigratedMessage(props.noteLockMigrationStatus),
 			_('Retry'),
 			reencrypt ? onReencryptLockedNotes : onMigrateLockedNotes,
-			_('Skip'),
-			reencrypt ? onSkipNoteLockReencrypt : () => void confirmAndSkipNoteLockKeyMigration(props.dispatch),
+			reencrypt ? _('Dismiss') : _('Skip'),
+			reencrypt ? onDismissNoteLockMigrationStatus : () => void confirmAndSkipNoteLockKeyMigration(props.dispatch),
 		);
 	} else if (props.noteLockMigrationStatus) {
 		msg = renderNotificationMessage(
 			withSkippedCount(_('The migration of your locked notes has completed.'), props.noteLockMigrationStatus),
 			_('Dismiss'),
 			onDismissNoteLockMigrationStatus,
-		);
-	} else if (props.noteLockReencryptPending) {
-		// Only reached after a restart: a run that ends in this session, with or without failures, shows one of the banners
-		// above instead. The restart drops the run's own status, so only the pending setting is left.
-		msg = renderNotificationMessage(
-			_('The re-encryption of your locked notes has not finished. Synchronisation is disabled until it is finished or skipped.'),
-			_('Retry'),
-			onReencryptLockedNotes,
-			_('Skip'),
-			onSkipNoteLockReencrypt,
 		);
 	} else if (props.showNoteLockKeyConflictMessage) {
 		msg = renderNotificationMessage(
@@ -392,7 +377,6 @@ const mapStateToProps = (state: AppState) => {
 		showMissingMasterKeyMessage: showMissingMasterKeyMessage(syncInfo, state.notLoadedMasterKeys),
 		showUnknownKeyFormatMessage: showUnknownKeyFormatBanner(syncInfo),
 		showNoteLockKeyConflictMessage: noteLockKeyConflictFromState(state),
-		noteLockReencryptPending: isNoteLockEnabled() && state.settings['noteLock.reencryptPending'],
 		noteLockMigrationStatus: state.noteLockMigrationStatus,
 		showNeedUpgradingMasterKeyMessage: showNeedUpgradingEnabledMasterKeyMessage,
 		showShouldReencryptMessage: state.settings['encryption.shouldReencrypt'] >= Setting.SHOULD_REENCRYPT_YES,
