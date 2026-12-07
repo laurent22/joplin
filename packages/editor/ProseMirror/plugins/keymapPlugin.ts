@@ -8,6 +8,7 @@ import { EditorCommandType } from '../../types';
 import { Command, EditorState, Selection, TextSelection, Plugin, PluginKey } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
 import { DOMParser as ProseMirrorDomParser } from 'prosemirror-model';
+import { isHistoryTransaction } from 'prosemirror-history';
 import splitBlockAs from '../vendor/splitBlockAs';
 import canReplaceSelectionWith from '../utils/canReplaceSelectionWith';
 
@@ -15,8 +16,6 @@ const splitBlockAsDefault = splitBlockAs();
 const splitBlockAsParagraph = splitBlockAs(() => ({ type: schema.nodes.paragraph }));
 
 const convertDoubleHardBreakToNewParagraph: Command = (state, dispatch) => {
-	const { $from } = state.selection;
-	if (!state.selection.empty || $from.parentOffset !== $from.parent.content.size) return false;
 	const { from, to } = state.selection;
 	let foundHardBreak = false;
 	let hardBreakFrom = -1;
@@ -64,9 +63,14 @@ const isInEmptyParagraph = (state: EditorState) => {
 		selectionParent.content.size === 0;
 };
 
+const isInRootParagraph = (selection: Selection) => {
+	const { $from } = selection;
+	return selection.empty && $from.depth === 1 && $from.parent.type === schema.nodes.paragraph;
+};
+
 const isInMiddleOfParagraph = (selection: Selection) => {
 	const { $from } = selection;
-	return selection.empty && $from.depth === 1 && $from.parent.type === schema.nodes.paragraph &&
+	return isInRootParagraph(selection) &&
 		$from.parentOffset > 0 && $from.parentOffset < $from.parent.content.size;
 };
 
@@ -75,20 +79,54 @@ const isInMiddleOfParagraph = (selection: Selection) => {
 const compositionEndedAt = new WeakMap<EditorView, number>();
 const pendingViewByState = new WeakMap<EditorState, EditorView>();
 type PendingEnter = { position: number; storedMarks: EditorState['storedMarks'] };
-const enterInputKey = new PluginKey<PendingEnter|null>('enterInput');
+type EnterInputState = { pending: PendingEnter|null; recentHardBreakAt: number|null };
+type EnterInputMeta = { pending: PendingEnter|null }|{ hardBreak: true }|{ clear: true };
+const enterInputKey = new PluginKey<EnterInputState>('enterInput');
+const shouldConvertDoubleHardBreak = (state: EditorState) => {
+	return state.selection.empty && enterInputKey.getState(state)?.recentHardBreakAt === state.selection.from;
+};
 const trackEnter = (view: EditorView) => {
-	view.dispatch(view.state.tr.setMeta(enterInputKey, {
+	view.dispatch(view.state.tr.setMeta(enterInputKey, { pending: {
 		position: view.state.selection.from, storedMarks: view.state.storedMarks,
-	}));
+	} } satisfies EnterInputMeta));
 	pendingViewByState.set(view.state, view);
 };
-const handleEnterInput = new Plugin<PendingEnter|null>({
+const clearEnterInput = (view: EditorView) => {
+	const state = enterInputKey.getState(view.state);
+	if (state && (state.pending || state.recentHardBreakAt !== null)) {
+		view.dispatch(view.state.tr.setMeta(enterInputKey, { clear: true } satisfies EnterInputMeta));
+	}
+};
+const handleEnterInput = new Plugin<EnterInputState>({
 	key: enterInputKey,
 	state: {
-		init: () => null,
-		apply: (tr, pending) => {
-			const value = tr.getMeta(enterInputKey);
-			return value === undefined ? (tr.docChanged ? null : pending) : value;
+		init: () => ({ pending: null, recentHardBreakAt: null }),
+		apply: (tr, value, oldState) => {
+			const meta = tr.getMeta(enterInputKey) as EnterInputMeta|undefined;
+			if (meta && 'clear' in meta) return { pending: null, recentHardBreakAt: null };
+			if (meta && 'hardBreak' in meta) return { pending: null, recentHardBreakAt: tr.selection.from };
+			if (meta && 'pending' in meta) return { ...value, pending: meta.pending };
+			if (tr.docChanged) {
+				let recentHardBreakAt: number|null = null;
+				if (value.pending?.position === tr.selection.from - 1 && tr.selection.empty &&
+					tr.selection.$from.nodeBefore?.type === schema.nodes.hard_break &&
+					!tr.getMeta('uiEvent') && !isHistoryTransaction(tr)) {
+					// The browser may insert a hard break directly, without running insertHardBreak.
+					// Check the changed range rather than scanning the document.
+					if (tr.steps.length === 1) {
+						// StepMap exposes changed ranges through forEach, though it is not an array.
+						// eslint-disable-next-line github/array-foreach
+						tr.steps[0].getMap().forEach((oldStart, oldEnd, newStart, newEnd) => {
+							if (oldStart === oldEnd && newStart === tr.selection.from - 1 && newEnd === tr.selection.from) {
+								recentHardBreakAt = tr.selection.from;
+							}
+						});
+					}
+				}
+				return { pending: null, recentHardBreakAt };
+			}
+			if (tr.selectionSet && !tr.selection.eq(oldState.selection)) return { ...value, recentHardBreakAt: null };
+			return value;
 		},
 	},
 	view: view => {
@@ -96,7 +134,7 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 		view.dom.addEventListener('compositionend', onCompositionEnd, true);
 		return {
 			update: (view, previousState) => {
-				if (enterInputKey.getState(previousState) !== null && enterInputKey.getState(view.state) !== null) {
+				if (enterInputKey.getState(previousState)?.pending && enterInputKey.getState(view.state)?.pending) {
 					pendingViewByState.set(view.state, view);
 				}
 			},
@@ -111,9 +149,17 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 			keydown: (view, event) => {
 				const lastCompositionEnd = compositionEndedAt.get(view);
 				compositionEndedAt.delete(view);
+				if (event.key !== 'Enter' && event.keyCode !== 13) {
+					// Virtual keyboards can report an unknown key before insertParagraph.
+					if (event.key && event.key !== 'Unidentified' && event.key !== 'Process' && event.keyCode !== 229) {
+						clearEnterInput(view);
+					}
+					return false;
+				}
 				if (event.key === 'Enter' || event.keyCode === 13) {
 					if (lastCompositionEnd !== undefined && Math.abs(event.timeStamp - lastCompositionEnd) < 500) return false;
-					const commandResult = convertDoubleHardBreakToNewParagraph(view.state, view.dispatch);
+					const commandResult = shouldConvertDoubleHardBreak(view.state) &&
+						convertDoubleHardBreakToNewParagraph(view.state, view.dispatch);
 					if (commandResult) {
 						event.preventDefault();
 						return true;
@@ -128,26 +174,42 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 				}
 				return false;
 			},
+			pointerdown: view => {
+				clearEnterInput(view);
+				return false;
+			},
 			beforeinput: (view, event) => {
-				if (event.inputType !== 'insertParagraph' || !event.cancelable || event.isComposing ||
-					!view.editable || view.composing) return false;
-				if (convertDoubleHardBreakToNewParagraph(view.state, view.dispatch)) {
+				if (event.inputType !== 'insertParagraph') {
+					clearEnterInput(view);
+					return false;
+				}
+				if (event.isComposing || !view.editable || view.composing) return false;
+				if (!event.cancelable) {
+					if (!shouldConvertDoubleHardBreak(view.state) && isInRootParagraph(view.state.selection)) trackEnter(view);
+					return false;
+				}
+				if (shouldConvertDoubleHardBreak(view.state) && convertDoubleHardBreakToNewParagraph(view.state, view.dispatch)) {
 					event.preventDefault();
 					return true;
 				}
-				if (!isInMiddleOfParagraph(view.state.selection)) return false;
+				if (!isInMiddleOfParagraph(view.state.selection)) {
+					if (isInRootParagraph(view.state.selection)) trackEnter(view);
+					return false;
+				}
 				const enterEvent = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
 				if (!view.someProp('handleKeyDown', handler => handler(view, enterEvent))) return false;
-				if (enterInputKey.getState(view.state) !== null) view.dispatch(view.state.tr.setMeta(enterInputKey, null));
+				if (enterInputKey.getState(view.state)?.pending) {
+					view.dispatch(view.state.tr.setMeta(enterInputKey, { pending: null } satisfies EnterInputMeta));
+				}
 				event.preventDefault();
 				return true;
 			},
 		},
 	},
 	appendTransaction: (transactions, oldState, newState) => {
-		const pendingEnter = enterInputKey.getState(oldState);
+		const pendingEnter = enterInputKey.getState(oldState)?.pending;
 		if (!pendingEnter || !transactions.some(tr => tr.docChanged) ||
-			transactions.some(tr => tr.getMeta('uiEvent'))) return null;
+			transactions.some(tr => tr.getMeta('uiEvent') || isHistoryTransaction(tr))) return null;
 		const originalSelection = TextSelection.create(oldState.doc, pendingEnter.position);
 		const { $from } = originalSelection;
 		if (!isInMiddleOfParagraph(originalSelection)) return null;
@@ -177,6 +239,7 @@ const handleEnterInput = new Plugin<PendingEnter|null>({
 		const from = $from.before();
 		const tr = newState.tr.replaceWith(from, from + before.nodeSize + after.nodeSize, hardBreakTransaction.doc.child(index));
 		tr.setSelection(TextSelection.create(tr.doc, hardBreakTransaction.selection.from));
+		tr.setMeta(enterInputKey, { hardBreak: true } satisfies EnterInputMeta);
 		return tr;
 	},
 });
@@ -197,7 +260,8 @@ const insertHardBreak: Command = (state, dispatch) => {
 		// Default to inserting a hard break. See https://github.com/ProseMirror/prosemirror-example-setup/blob/8c11be6850604081dceda8f36e08d2426875e19a/src/keymap.ts#L77C26-L77C39
 		dispatch(
 			state.tr.replaceSelectionWith(hardBreak)
-				.scrollIntoView(),
+				.scrollIntoView()
+				.setMeta(enterInputKey, { hardBreak: true } satisfies EnterInputMeta),
 		);
 	}
 	return true;
