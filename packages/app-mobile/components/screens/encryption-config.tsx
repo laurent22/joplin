@@ -131,45 +131,39 @@ const EncryptionConfigScreen = (props: Props) => {
 
 		const password = inputPasswords[mk.id] ? inputPasswords[mk.id] : '';
 		const passwordOk = passwordChecks[mk.id] === true;
-		const passwordOkIcon = passwordOk ? '✔' : '❌';
+		const passwordStatus = passwordOk ? `✓ ${_('Valid')}` : `❌ ${_('Invalid')}`;
+		const usesMasterPassword = masterPasswordKeys[mk.id] || !passwordChecks['master'];
 
 		const inputStyle: TextStyle = {
 			flex: 1,
 			marginRight: 10,
 			color: theme.color,
-			borderBottomWidth: 1,
-			borderBottomColor: theme.dividerColor,
+			borderWidth: 1,
+			borderColor: theme.dividerColor,
+			marginTop: 5,
+			marginBottom: 5,
+			padding: 5,
 		};
 
-		const renderPasswordInput = (masterKeyId: string) => {
-			if (masterPasswordKeys[masterKeyId] || !passwordChecks['master']) {
-				return (
-					<Text style={{ ...styles.normalText, color: theme.colorFaded, fontStyle: 'italic' }}>({_('Master password')})</Text>
-				);
-			} else {
-				return (
-					<View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-						<TextInput
-							selectionColor={theme.textSelectionColor}
-							keyboardAppearance={theme.keyboardAppearance}
-							secureTextEntry={true}
-							autoCapitalize='none'
-							autoCorrect={false}
-							textContentType='newPassword'
-							importantForAutofill='yes'
-							value={password}
-							onChangeText={(text: string) => onInputPasswordChange(mk, text)}
-							style={inputStyle}
-						/>
-						<Text
-							style={{ fontSize: theme.fontSize, marginRight: 10, color: theme.color }}
-							accessibilityRole='image'
-							accessibilityLabel={passwordOk ? _('Valid') : _('Invalid password')}
-						>{passwordOkIcon}</Text>
-						<Button title={_('Save')} onPress={() => onSavePasswordClick(mk, inputPasswords)}></Button>
-					</View>
-				);
-			}
+		const renderPasswordInput = () => {
+			return (
+				<View style={{ flexDirection: 'row', alignItems: 'center' }}>
+					<TextInput
+						accessibilityLabel={_('Password:')}
+						selectionColor={theme.textSelectionColor}
+						keyboardAppearance={theme.keyboardAppearance}
+						secureTextEntry={true}
+						autoCapitalize='none'
+						autoCorrect={false}
+						textContentType='newPassword'
+						importantForAutofill='yes'
+						value={password}
+						onChangeText={(text: string) => onInputPasswordChange(mk, text)}
+						style={inputStyle}
+					/>
+					<Button title={_('Save')} onPress={() => onSavePasswordClick(mk, inputPasswords)}></Button>
+				</View>
+			);
 		};
 
 		return (
@@ -182,10 +176,15 @@ const EncryptionConfigScreen = (props: Props) => {
 				{!isKnownEncryptionMethod(mk.encryption_method) && (
 					<Text style={styles.normalText}>{_('Status: Unsupported key format')}</Text>
 				)}
-				<View style={{ flexDirection: 'row', alignItems: 'center' }}>
-					<Text style={{ flex: 0, fontSize: theme.fontSize, marginRight: 10, color: theme.color }}>{_('Password:')}</Text>
-					{renderPasswordInput(mk.id)}
+				<View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }}>
+					<Text style={styles.masterPasswordLabel}>{_('Password:')}</Text>
+					{usesMasterPassword ? (
+						<Text style={{ ...styles.normalText, flex: 0, color: theme.colorFaded, fontStyle: 'italic' }}>({_('Master password')})</Text>
+					) : (
+						<Text style={{ ...styles.normalText, flex: 0, fontWeight: 'bold', color: passwordOk ? theme.color : theme.colorError }}>{passwordStatus}</Text>
+					)}
 				</View>
+				{!usesMasterPassword && renderPasswordInput()}
 			</View>
 		);
 	};
