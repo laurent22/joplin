@@ -1,5 +1,5 @@
 const { basicDelta } = require('./file-api');
-const { rtrimSlashes, ltrimSlashes } = require('./path-utils');
+const { rtrimSlashes, ltrimSlashes, dirname } = require('./path-utils');
 const JoplinError = require('./JoplinError').default;
 const Setting = require('./models/Setting').default;
 const checkProviderIsSupported = require('./utils/webDAVUtils').default;
@@ -202,7 +202,26 @@ class FileApiDriverWebDav {
 	}
 
 	async put(path, content, options = null) {
-		return await this.api().exec('PUT', path, content, null, options);
+		try {
+			return await this.api().exec('PUT', path, content, null, options);
+		} catch (error) {
+			// Some servers (eg. Nextcloud, which uses SabreDAV) return a 404
+			// (or 409) when the parent collection of the target doesn't exist,
+			// instead of creating it. The sync directories (.resource, .sync,
+			// locks, temp) are normally created only once, when the sync target
+			// is initialised, so if one of them is later deleted from the
+			// server, every upload into it fails forever. In that case, create
+			// the parent directory and retry the PUT once.
+			// https://github.com/laurent22/joplin/issues/17283
+			if (error.code === 404 || error.code === 409) {
+				const parentDir = dirname(path);
+				if (parentDir) {
+					await this.mkdir(parentDir);
+					return await this.api().exec('PUT', path, content, null, options);
+				}
+			}
+			throw error;
+		}
 	}
 
 	async delete(path) {
