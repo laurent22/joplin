@@ -3,6 +3,7 @@ import { history, redo, undo } from 'prosemirror-history';
 import { Decoration, DecorationSet } from 'prosemirror-view';
 import createTestEditor from '../testing/createTestEditor';
 import keymapExtension from './keymapPlugin';
+import { onResourceDownloaded } from './imagePlugin';
 
 const pressEnter = (view: ReturnType<typeof createTestEditor>) => {
 	const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
@@ -238,6 +239,36 @@ describe('keymapPlugin', () => {
 		expect(view.state.doc.childCount).toBe(2);
 		expect(view.state.doc.child(0).textContent).toBe('New');
 		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		view.destroy();
+	});
+
+	it.each([true, false])('preserves consecutive Enter when an image downloads before the cursor: %s', imageBeforeCursor => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		const image = view.state.schema.nodes.image.create({
+			isPlaceholder: true, notDownloaded: true, isImage: true,
+			resourceId: 'resource', placeholderSrc: '/placeholder.png', placeholderAlt: '',
+		});
+		view.dispatch(view.state.tr.insert(imageBeforeCursor ? 1 : view.state.doc.firstChild.nodeSize - 1, image));
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, imageBeforeCursor ? 5 : 4)));
+		insertParagraph(view);
+		onResourceDownloaded(view, 'resource', '/downloaded.png');
+		expect(view.state.doc.firstChild.child(imageBeforeCursor ? 0 : 3).attrs.src).toBe('/downloaded.png');
+		expect(pressEnter(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(2);
+		expect(view.state.doc.child(0).textContent).toBe('New');
+		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		view.destroy();
+	});
+
+	it('does not preserve consecutive Enter when a background edit replaces the break', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		view.dispatch(view.state.tr.replaceWith(4, 5, view.state.schema.nodes.hard_break.create())
+			.setMeta('addToHistory', false));
+		expect(pressEnter(view).defaultPrevented).toBe(false);
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(1);
 		view.destroy();
 	});
 

@@ -108,6 +108,16 @@ const handleEnterInput = new Plugin<EnterInputState>({
 			if (meta && 'pending' in meta) return { ...value, pending: meta.pending };
 			if (tr.docChanged) {
 				let recentHardBreakAt: number|null = null;
+				if (value.recentHardBreakAt !== null && tr.getMeta('addToHistory') === false &&
+					!tr.getMeta('uiEvent') && !isHistoryTransaction(tr)) {
+					const breakStart = tr.mapping.mapResult(value.recentHardBreakAt - 1, 1);
+					const cursor = tr.mapping.mapResult(value.recentHardBreakAt, -1);
+					if (!breakStart.deleted && !cursor.deleted && cursor.pos === breakStart.pos + 1 &&
+						tr.selection.empty && tr.selection.from === cursor.pos &&
+						tr.selection.$from.nodeBefore?.type === schema.nodes.hard_break) {
+						recentHardBreakAt = cursor.pos;
+					}
+				}
 				if (value.pending?.position === tr.selection.from - 1 && tr.selection.empty &&
 					tr.selection.$from.nodeBefore?.type === schema.nodes.hard_break &&
 					!tr.getMeta('uiEvent') && !isHistoryTransaction(tr)) {
