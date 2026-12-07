@@ -1,6 +1,6 @@
 use crate::onestore::object::Object;
 use crate::{one::property_set::PropertySetId, shared::file_data_ref::FileBlob};
-use parser_utils::errors::{ErrorKind, Result};
+use parser_utils::errors::Result;
 
 /// An embedded file data container.
 ///
@@ -21,13 +21,35 @@ pub(crate) fn parse(object: &Object) -> Result<Data> {
         return Err(unexpected_object_type_error!(object.id().0).into());
     }
 
-    let data = object
-        .file_data
-        .clone()
-        .ok_or_else(|| {
-            ErrorKind::MalformedOneNoteFileData("embedded file container has no data".into())
-        })?
-        .load()?;
+    let data = match object.file_data.clone() {
+        Some(data) => data.load()?,
+        // OneDrive copies sometimes keep the container without its bytes.
+        // Treat that as an empty file so the rest of the page still imports.
+        None => FileBlob::default(),
+    };
 
     Ok(Data(data))
+}
+
+#[cfg(test)]
+mod test {
+    use std::io::Read;
+
+    use super::*;
+
+    #[test]
+    fn should_parse_container_without_file_data_as_empty_file() {
+        let object = Object {
+            jc_id: PropertySetId::EmbeddedFileContainer.as_jcid(),
+            file_data: None,
+            ..Object::fallback()
+        };
+
+        let blob = parse(&object).unwrap().into_value();
+        assert_eq!(blob.len(), 0);
+
+        let mut data = Vec::new();
+        blob.read().unwrap().read_to_end(&mut data).unwrap();
+        assert!(data.is_empty());
+    }
 }
