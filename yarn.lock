@@ -12965,7 +12965,7 @@ __metadata:
     "@react-native-community/push-notification-ios": "npm:1.12.0"
     "@react-native-documents/picker": "npm:12.0.2"
     "@react-native-vector-icons/fontawesome5": "npm:13.1.4"
-    "@react-native-vector-icons/get-image": "npm:13.0.0"
+    "@react-native-vector-icons/get-image": "npm:13.0.1"
     "@react-native-vector-icons/ionicons": "npm:13.1.4"
     "@react-native-vector-icons/material-design-icons": "npm:13.1.3"
     "@react-native-vector-icons/material-icons": "npm:12.5.0"
@@ -15564,13 +15564,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native-vector-icons/get-image@npm:13.0.0":
-  version: 13.0.0
-  resolution: "@react-native-vector-icons/get-image@npm:13.0.0"
+"@react-native-vector-icons/get-image@npm:13.0.1":
+  version: 13.0.1
+  resolution: "@react-native-vector-icons/get-image@npm:13.0.1"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 10/7ce3304b932351265d86b8856b1c8dd05ec9e949a3756a68f45e3c579b00b20721e4821ef9e3c72bafb2616e5aef6e6596680898b2956cbe69ed488eee66aba0
+  checksum: 10/08e4f249dcc156c73e2f02b0e357359d72a7bfab52f9478136aaee8db9f3f9726caf656952acd4fe16c08e9012be12935520a01f1ffdba922b073fe11ef2f110
   languageName: node
   linkType: hard
 
