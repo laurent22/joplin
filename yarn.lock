@@ -13373,7 +13373,7 @@ __metadata:
     sharp: "npm:0.35.0"
     source-map-support: "npm:0.5.21"
     sqlite3: "npm:5.1.6"
-    style-to-js: "npm:1.1.21"
+    style-to-js: "npm:2.0.0"
     ts-node: "npm:10.9.2"
     typescript: "npm:6.0.3"
     uri-template: "npm:2.0.0"
@@ -52924,7 +52924,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"style-to-js@npm:1.1.21, style-to-js@npm:^1.0.0":
+"style-to-js@npm:2.0.0":
+  version: 2.0.0
+  resolution: "style-to-js@npm:2.0.0"
+  dependencies:
+    style-to-object: "npm:1.0.14"
+  checksum: 10/4f8e48cf9257a3017825c76d2a216df0912fa51f87abe989b5ba64d8a66e9a82a9900b86f32b4e412c0a5e98d014fe4f7a384ab3bcaf1d9fa61cc879b4cf5cff
+  languageName: node
+  linkType: hard
+
+"style-to-js@npm:^1.0.0":
   version: 1.1.21
   resolution: "style-to-js@npm:1.1.21"
   dependencies:
