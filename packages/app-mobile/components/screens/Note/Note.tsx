@@ -818,7 +818,7 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 		// Unlocking loads the note the panel was blocking; locking drops its plaintext. Unsaved
 		// changes (e.g. a just-enabled lock state) keep the editor and their pending save.
 		if (isNoteLockEnabled() && prevProps.noteLockSessionUnlocked !== this.props.noteLockSessionUnlocked && this.state.note?.is_locked && !this.isModified()) {
-			void this.reloadNoteAndUpdateRefreshKey();
+			void this.reloadNoteAndUpdateRefreshKey(this.props.noteLockSessionUnlocked);
 		}
 
 		if (prevState.multiline !== this.state.multiline && this.titleTextFieldRef.current) {
@@ -871,9 +871,9 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 		});
 	}
 
-	private async reloadNoteAndUpdateRefreshKey() {
+	private async reloadNoteAndUpdateRefreshKey(useDefaultEditorState = false) {
 		try {
-			await shared.reloadNote(this);
+			await shared.reloadNote(this, useDefaultEditorState);
 
 			const refreshKey = this.props.editorNoteReloadTimeRequest;
 			this.refreshKey = refreshKey;

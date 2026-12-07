@@ -733,6 +733,35 @@ describe('screens/Note/Note', () => {
 		unmount();
 	});
 
+	it.each([
+		{ defaultEditState: 'view', panes: ['editor'], deleted: false, editing: false },
+		{ defaultEditState: 'edit', panes: ['viewer'], deleted: false, editing: true },
+		{ defaultEditState: 'last', panes: ['viewer'], deleted: false, editing: false },
+		{ defaultEditState: 'last', panes: ['editor'], deleted: false, editing: true },
+		{ defaultEditState: 'edit', panes: ['editor'], deleted: true, editing: false },
+	])('should open a locked note in the expected mode after unlocking: %j', async ({ defaultEditState, panes, deleted, editing }) => {
+		await setupUnlockedNoteLock('123456');
+		const noteId = await openNewNote({ title: 'Locked note', body: 'Test body', deleted_time: deleted ? Date.now() : 0 });
+		await Note.save({ ...await Note.load(noteId, { useNoteLock: true }), is_locked: 1 }, { useNoteLock: true });
+		NoteLockSession.instance().lock();
+		store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: false });
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes });
+		Setting.setValue('editor.mobile.defaultEditState', defaultEditState);
+
+		const { unmount } = render(<WrappedNoteScreen />);
+		const passwordInput = await screen.findByLabelText('Note lock password');
+		fireEvent.changeText(passwordInput, '123456');
+		fireEvent.press(screen.getByText('Unlock'));
+		await waitFor(() => expect(NoteLockSession.instance().isUnlocked()).toBe(true));
+		await act(async () => {
+			store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: true });
+		});
+
+		await expectToBeEditing(editing);
+		unmount();
+		Setting.setValue('featureFlag.noteLock', false);
+	});
+
 	it('should show edit button when in view mode', async () => {
 		Setting.setValue('editor.mobile.defaultEditState', 'last');
 		const { unmount } = await setupNoteWithPanes(['viewer']);
