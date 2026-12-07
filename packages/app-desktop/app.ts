@@ -15,6 +15,7 @@ import actionApi from '@joplin/lib/services/rest/actionApi.desktop';
 import BaseApplication, { StartOptions } from '@joplin/lib/BaseApplication';
 import DebugService from '@joplin/lib/debug/DebugService';
 import { _, setLocale } from '@joplin/lib/locale';
+import actionLeavesConflictNote, { discardConflictChangesButtons, discardConflictChangesMessage } from './gui/NoteEditor/utils/actionLeavesConflictNote';
 import SpellCheckerService from '@joplin/lib/services/spellChecker/SpellCheckerService';
 import SpellCheckerServiceDriverNative from './services/spellChecker/SpellCheckerServiceDriverNative';
 import bridge from './services/bridge';
@@ -130,6 +131,12 @@ class Application extends BaseApplication {
 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Redux middleware signature; matches the base class which takes heterogeneous action types
 	protected async generalMiddleware(store: any, next: any, action: any) {
+		if (actionLeavesConflictNote(store.getState(), action)) {
+			const leave = bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() });
+			if (!leave) return null;
+			next({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: false, windowId: store.getState().windowId });
+		}
+
 		if (action.type === 'SETTING_UPDATE_ONE' && action.key === 'locale' || action.type === 'SETTING_UPDATE_ALL') {
 			this.updateLanguage();
 		}

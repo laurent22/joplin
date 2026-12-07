@@ -79,6 +79,7 @@ export interface AppWindowState extends WindowState {
 	// from the redux note list because `body` isn't in the preview fields.)
 	activeNoteIsWhiteboard: boolean;
 	activeNoteIsConflict: boolean;
+	activeConflictHasUnsavedChanges: boolean;
 	// In window state so the conversation survives panel hide/show (the
 	// layout container can swap component types and unmount the panel).
 	aiChatMessages: AiChatMessage[];
@@ -121,6 +122,7 @@ export const createAppDefaultWindowState = (): AppWindowState => {
 		whiteboardForceMarkdown: {},
 		activeNoteIsWhiteboard: false,
 		activeNoteIsConflict: false,
+		activeConflictHasUnsavedChanges: false,
 		aiChatMessages: [],
 		aiChatConversationId: null,
 		secondaryWindowLayout: null,
@@ -316,6 +318,12 @@ export default function(state: AppState, action: any) {
 		case 'CONFLICT_UI_ACTIVE_NOTE_SET':
 			newState = withWindowStateUpdated(
 				state, action.windowId, 'activeNoteIsConflict', () => !!action.value,
+			);
+			break;
+
+		case 'CONFLICT_UI_UNSAVED_CHANGES_SET':
+			newState = withWindowStateUpdated(
+				state, action.windowId, 'activeConflictHasUnsavedChanges', () => !!action.value,
 			);
 			break;
 

@@ -101,9 +101,20 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		onConflictMergeLoaded?.(conflictRemoteUpdatedTime);
 	}, [conflictRemoteUpdatedTime, onConflictMergeLoaded]);
 
+	const [conflictEditedFrom, setConflictEditedFrom] = useState<string|null>(null);
+	const conflictHasChanges = conflictContent !== null && conflictEditedFrom === conflictContent;
+
+	const onConflictChangesChange = props.onConflictChangesChange;
+	useEffect(() => {
+		onConflictChangesChange?.(conflictHasChanges);
+	}, [conflictHasChanges, onConflictChangesChange]);
+
 	const codeMirror_change = useCallback((newBody: string) => {
 		// A half-resolved merge must not be saved, so nothing is until Finish
-		if (conflictContentRef.current !== null) return;
+		if (conflictContentRef.current !== null) {
+			setConflictEditedFrom(newBody !== conflictContentRef.current ? conflictContentRef.current : null);
+			return;
+		}
 
 		if (newBody !== props.content) {
 			props_onChangeRef.current({ changeId: null, content: newBody });

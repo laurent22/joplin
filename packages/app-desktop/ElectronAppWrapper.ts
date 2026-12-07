@@ -15,6 +15,7 @@ import * as fs from 'fs-extra';
 
 import { dialog, ipcMain } from 'electron';
 import { _ } from '@joplin/lib/locale';
+import { discardConflictChangesButtons, discardConflictChangesMessage } from './gui/NoteEditor/utils/actionLeavesConflictNote';
 import restartInSafeModeFromMain from './utils/restartInSafeModeFromMain';
 import handleCustomProtocols, { CustomProtocolHandlers } from './utils/customProtocols/handleCustomProtocols';
 import { clearTimeout, setTimeout } from 'timers';
@@ -56,6 +57,7 @@ export default class ElectronAppWrapper {
 	private mainWindowHidden_ = true;
 	private pluginWindows_: PluginWindows = {};
 	private secondaryWindows_: Map<SecondaryWindowId, SecondaryWindowData> = new Map();
+	private windowsWithUnsavedConflict_: Set<SecondaryWindowId> = new Set();
 
 	private willQuitApp_ = false;
 	private enableUnresponsiveCheck_ = true;
@@ -145,6 +147,14 @@ export default class ElectronAppWrapper {
 		}
 
 		return null;
+	}
+
+	public setWindowHasUnsavedConflict(windowId: SecondaryWindowId, hasChanges: boolean) {
+		if (hasChanges) {
+			this.windowsWithUnsavedConflict_.add(windowId);
+		} else {
+			this.windowsWithUnsavedConflict_.delete(windowId);
+		}
 	}
 
 	public allAppWindows() {
@@ -507,7 +517,21 @@ export default class ElectronAppWrapper {
 			// Match the main window's zoom:
 			window.webContents.setZoomFactor(this.mainWindow().webContents.getZoomFactor());
 
-			window.once('close', (event) => {
+			const onClose = (event: import('electron').Event) => {
+				if (!this.willQuitApp_ && this.windowsWithUnsavedConflict_.has(windowId)) {
+					const response = dialog.showMessageBoxSync(window, {
+						type: 'question',
+						message: discardConflictChangesMessage(),
+						buttons: discardConflictChangesButtons(),
+						cancelId: 1,
+					});
+					if (response !== 0) {
+						event.preventDefault();
+						return;
+					}
+				}
+				window.off('close', onClose);
+
 				// Check both: BrowserWindow and webContents can be destroyed independently
 				if (this.win_ && !this.win_.isDestroyed() && !this.win_.webContents.isDestroyed()) {
 					this.win_.webContents.send('secondary-window-closing', windowId);
@@ -539,7 +563,8 @@ export default class ElectronAppWrapper {
 					// Gracefully quit the app if the user has closed all windows
 					this.win_.close();
 				}
-			});
+			};
+			window.on('close', onClose);
 
 			if (window.isFocused()) {
 				sendWindowFocused(window.webContents);
