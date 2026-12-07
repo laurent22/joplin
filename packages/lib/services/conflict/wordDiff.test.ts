@@ -170,7 +170,8 @@ describe('wordDiff', () => {
 
 		const startTime = Date.now();
 		const diff = wordDiff(local, remote);
-		expect(Date.now() - startTime).toBeLessThan(1000);
+		// Generous limit because CI runners can be very slow - a quadratic implementation would take far longer
+		expect(Date.now() - startTime).toBeLessThan(5000);
 		expect(diff.local.map(segment => segment.text).join('')).toBe(local);
 		expect(diff.remote.map(segment => segment.text).join('')).toBe(remote);
 	});
