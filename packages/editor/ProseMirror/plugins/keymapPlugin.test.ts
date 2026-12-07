@@ -198,12 +198,47 @@ describe('keymapPlugin', () => {
 		view.destroy();
 	});
 
-	it.each([1, 9])('leaves Enter at a paragraph edge to the existing handling (position %s)', position => {
+	it.each([1, 9])('inserts a hard break at a nonempty paragraph edge with no keydown (position %s)', position => {
 		const view = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, position)));
-		expect(insertParagraph(view).defaultPrevented).toBe(false);
-		expect(pressEnter(view).defaultPrevented).toBe(true);
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
 		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual(position === 1 ? [
+			{ type: 'hard_break' }, { type: 'text', text: 'Existing' },
+		] : [
+			{ type: 'text', text: 'Existing' }, { type: 'hard_break' },
+		]);
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.childCount).toBe(2);
+		expect(view.state.doc.child(position === 1 ? 0 : 1).content.size).toBe(0);
+		expect(view.state.doc.child(position === 1 ? 1 : 0).textContent).toBe('Existing');
+		view.destroy();
+	});
+
+	it.each([1, 9])('corrects a native split at a nonempty paragraph edge (position %s)', position => {
+		const view = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, position)));
+		view.dom.dispatchEvent(new InputEvent('beforeinput', {
+			bubbles: true, cancelable: false, inputType: 'insertParagraph',
+		}));
+		const paragraph = view.dom.querySelector('p');
+		paragraph.textContent = position === 1 ? '' : 'Existing';
+		const remainder = document.createElement('p');
+		remainder.textContent = position === 1 ? 'Existing' : '';
+		paragraph.after(remainder);
+		(view as typeof view & { domObserver: { flush(): void } }).domObserver.flush();
+		expect(view.state.doc.childCount).toBe(1);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual(position === 1 ? [
+			{ type: 'hard_break' }, { type: 'text', text: 'Existing' },
+		] : [
+			{ type: 'text', text: 'Existing' }, { type: 'hard_break' },
+		]);
+		view.destroy();
+	});
+
+	it('leaves Enter in an empty paragraph to the existing handling', () => {
+		const view = createTestEditor({ html: '<p></p>', plugins: keymapExtension });
+		expect(insertParagraph(view).defaultPrevented).toBe(false);
 		view.destroy();
 	});
 

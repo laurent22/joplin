@@ -68,6 +68,10 @@ const isInRootParagraph = (selection: Selection) => {
 	return selection.empty && $from.depth === 1 && $from.parent.type === schema.nodes.paragraph;
 };
 
+const isInNonEmptyRootParagraph = (selection: Selection) => {
+	return isInRootParagraph(selection) && selection.$from.parent.content.size > 0;
+};
+
 const isInMiddleOfParagraph = (selection: Selection) => {
 	const { $from } = selection;
 	return isInRootParagraph(selection) &&
@@ -195,17 +199,14 @@ const handleEnterInput = new Plugin<EnterInputState>({
 				}
 				if (event.isComposing || !view.editable || view.composing) return false;
 				if (!event.cancelable) {
-					if (!shouldConvertDoubleHardBreak(view.state) && isInRootParagraph(view.state.selection)) trackEnter(view);
+					if (!shouldConvertDoubleHardBreak(view.state) && isInNonEmptyRootParagraph(view.state.selection)) trackEnter(view);
 					return false;
 				}
 				if (shouldConvertDoubleHardBreak(view.state) && convertDoubleHardBreakToNewParagraph(view.state, view.dispatch)) {
 					event.preventDefault();
 					return true;
 				}
-				if (!isInMiddleOfParagraph(view.state.selection)) {
-					if (isInRootParagraph(view.state.selection)) trackEnter(view);
-					return false;
-				}
+				if (!isInNonEmptyRootParagraph(view.state.selection)) return false;
 				const enterEvent = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
 				if (!view.someProp('handleKeyDown', handler => handler(view, enterEvent))) return false;
 				if (enterInputKey.getState(view.state)?.pending) {
@@ -222,7 +223,7 @@ const handleEnterInput = new Plugin<EnterInputState>({
 			transactions.some(tr => tr.getMeta('uiEvent') || isHistoryTransaction(tr))) return null;
 		const originalSelection = TextSelection.create(oldState.doc, pendingEnter.position);
 		const { $from } = originalSelection;
-		if (!isInMiddleOfParagraph(originalSelection)) return null;
+		if (!isInNonEmptyRootParagraph(originalSelection)) return null;
 		if (newState.doc.childCount !== oldState.doc.childCount + 1) return null;
 
 		const index = $from.index(0);
