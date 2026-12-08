@@ -302,11 +302,11 @@ describe('McpServer', () => {
 			jsonrpc: '2.0', id: 1, method: 'tools/call',
 			params: { name: 'search_notes', arguments: { query: 'platypuses', limit: 2 } },
 		});
-		const previewFields = previewsSpy.mock.calls[0][1].fields;
+		const requestedBody = previewsSpy.mock.calls.some(call => call[1]?.fields?.includes('body'));
 		previewsSpy.mockRestore();
 
 		const payload = parseToolResult(response.result);
-		expect(previewFields).not.toContain('body');
+		expect(requestedBody).toBe(false);
 		expect(payload.total).toBe(5);
 		expect(payload.results.length).toBe(2);
 		for (const result of payload.results) expect(result.snippet).toMatch(/platypuses/);
