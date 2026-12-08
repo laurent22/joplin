@@ -26,7 +26,7 @@
   "devDependencies": {
     "@types/jest": "30.0.0",
     "@types/markdown-it": "13.0.9",
-    "@types/node": "24.13.3",
+    "@types/node": "24.13.4",
     "jest": "30.4.2",
     "jest-environment-jsdom": "30.4.1",
     "mermaid": "12.2.0",
