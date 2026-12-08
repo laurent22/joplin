@@ -288,6 +288,30 @@ describe('McpServer', () => {
 		expect(payload.results[0].section).toBe('0');
 	});
 
+	test('search_notes only loads bodies for the returned results', async () => {
+		const folder = await Folder.save({ title: 'F' });
+		for (let i = 0; i < 5; i++) {
+			await Note.save({ title: `Note ${i}`, body: `Notes about platypuses ${i}`, parent_id: folder.id });
+		}
+
+		SearchEngine.instance().setDb(db());
+		await SearchEngine.instance().syncTables();
+
+		const previewsSpy = jest.spyOn(Note, 'previews');
+		const response = await McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call',
+			params: { name: 'search_notes', arguments: { query: 'platypuses', limit: 2 } },
+		});
+		const previewFields = previewsSpy.mock.calls[0][1].fields;
+		previewsSpy.mockRestore();
+
+		const payload = parseToolResult(response.result);
+		expect(previewFields).not.toContain('body');
+		expect(payload.total).toBe(5);
+		expect(payload.results.length).toBe(2);
+		for (const result of payload.results) expect(result.snippet).toMatch(/platypuses/);
+	});
+
 	test('read_note pages the body when max_chars is set', async () => {
 		const folder = await Folder.save({ title: 'F' });
 		const body = '0123456789';

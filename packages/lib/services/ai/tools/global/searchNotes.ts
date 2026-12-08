@@ -1,4 +1,5 @@
 import SearchEngineUtils from '../../../search/SearchEngineUtils';
+import Note from '../../../../models/Note';
 import { NoteEntity } from '../../../database/types';
 import { _ } from '../../../../locale';
 import buildTool from '../utils/buildTool';
@@ -10,7 +11,7 @@ interface Input {
 	limit?: number;
 }
 
-const fields = ['id', 'title', 'parent_id', 'updated_time', 'body'];
+const fields = ['id', 'title', 'parent_id', 'updated_time'];
 const defaultLimit = 20;
 const maxLimit = 100;
 const snippetChars = 240;
@@ -69,8 +70,13 @@ const tool = buildTool({
 			.map(t => t.replace(/^["*]+|["*]+$/g, '').toLowerCase())
 			.filter(Boolean);
 
-		const results = notes.slice(0, limit).map((n: NoteEntity) => {
-			const body = n.body ?? '';
+		// A broad query can match thousands of notes, so only load bodies for the returned page.
+		const pageNotes: NoteEntity[] = notes.slice(0, limit);
+		const notesWithBody = await Note.byIds(pageNotes.map(n => n.id), { fields: ['id', 'body'] });
+		const bodyById = new Map(notesWithBody.map(n => [n.id, n.body]));
+
+		const results = pageNotes.map(n => {
+			const body = bodyById.get(n.id) ?? '';
 			const anchor = findAnchor(body, keywords);
 			const section = matchSection(body, anchor);
 			return {
