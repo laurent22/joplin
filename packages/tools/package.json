@@ -64,7 +64,7 @@
     "rss": "1.2.2",
     "sass": "1.102.0",
     "sqlite3": "5.1.6",
-    "style-to-js": "2.0.0",
+    "style-to-js": "2.0.2",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
   }
