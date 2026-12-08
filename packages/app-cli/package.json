@@ -74,7 +74,7 @@
     "@joplin/tools": "~3.8",
     "@types/fs-extra": "11.0.4",
     "@types/jest": "30.0.0",
-    "@types/node": "24.13.3",
+    "@types/node": "24.13.4",
     "@types/proper-lockfile": "4.1.4",
     "gulp": "5.0.1",
     "jest": "30.4.2",
