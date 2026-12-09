@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen, userEvent, waitFor, within } from '../.
 
 import NoteScreen from './Note';
 import MarkdownEditor from '../../NoteEditor/MarkdownEditor';
+import SearchPanel, { defaultSearchState } from '../../NoteEditor/SearchPanel';
 import { deferred, createNoteTestHelpers } from './testUtils';
 import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, supportDir, synchronizerStart, resourceFetcher, runWithFakeTimers, encryptionService, mockMobilePlatform } from '@joplin/lib/testing/test-utils';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
@@ -932,9 +933,39 @@ describe('screens/Note/Note', () => {
 		const reopenedAgain = render(<WrappedNoteScreen />);
 		await getMarkdownEditorControl();
 		expect(reopenedAgain.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toEqual({ source: 'webview', scrollTop: 300 });
+		await act(async () => {
+			await CommandService.instance().execute('editor.goDocStart');
+		});
+		await scrollMarkdownWebView(0, false);
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 0 }));
+		await act(async () => {
+			await CommandService.instance().execute('editor.goDocEnd');
+		});
+		await scrollMarkdownWebView(500, false);
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 500 }));
 		await scrollMarkdownWebView(400);
 		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 400 }));
 		reopenedAgain.unmount();
+	});
+
+	it('saves Markdown scrolls caused by changing the search query', async () => {
+		Setting.setValue('editor.mobile.defaultEditState', 'last');
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes: ['editor'] });
+		const noteId = await openNewNote({ title: 'Search note', body: Array(100).fill('A line of text').join('\n') });
+		const noteScreen = render(<WrappedNoteScreen />);
+		await getMarkdownEditorControl();
+		const searchControl = noteScreen.UNSAFE_getByType(SearchPanel).props.searchControl;
+		await act(async () => {
+			searchControl.showSearch();
+		});
+		await scrollMarkdownWebView(300, false);
+		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBeUndefined();
+		await act(async () => {
+			searchControl.setSearchState({ ...defaultSearchState, dialogVisible: true, searchText: 'A line of text' });
+		});
+		await scrollMarkdownWebView(300, false);
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 }));
+		noteScreen.unmount();
 	});
 
 	it('saves the active Markdown scroll source on web', async () => {

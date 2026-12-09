@@ -58,6 +58,7 @@ export interface EditorProps {
 	noteResources: ResourceInfos;
 	editorRef: RefObject<EditorBodyControl>;
 	webviewRef: RefObject<WebViewControl>;
+	programmaticScrollRef?: RefObject<(()=> void)|null>;
 	themeId: number;
 	noteId: string;
 	noteHash: string;

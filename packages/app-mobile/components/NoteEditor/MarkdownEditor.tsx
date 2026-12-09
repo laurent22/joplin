@@ -234,6 +234,17 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		userScrolledRef.current = true;
 		restoringScrollRef.current = false;
 	}, []);
+	const onProgrammaticScroll = useCallback(() => {
+		webviewRef.current?.injectJS('window.joplinUserScrollInput = true;');
+		onScrollInput();
+	}, [webviewRef, onScrollInput]);
+	useEffect(() => {
+		if (!props.programmaticScrollRef) return undefined;
+		props.programmaticScrollRef.current = onProgrammaticScroll;
+		return () => {
+			props.programmaticScrollRef.current = null;
+		};
+	}, [props.programmaticScrollRef, onProgrammaticScroll]);
 
 	return (
 		<ExtendedWebView
