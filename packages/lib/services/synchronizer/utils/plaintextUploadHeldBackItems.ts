@@ -338,7 +338,7 @@ const keepHeldBackChangesMessage = (causes: PlaintextUploadHeldBackCauses) => {
 		return _('These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won\'t see them. To upload them, enable "Allow unencrypted uploads when end-to-end encryption is on" in Settings > Synchronisation.');
 	}
 	if (causes.published && causes.unencryptedShare) {
-		return _('Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won\'t see them. To upload them, enable "Allow unencrypted uploads when end-to-end encryption is on" in Settings > Synchronisation.');
+		return _('Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won\'t see them. Later changes to the same notes will also stay on this device. To upload them, enable "Allow unencrypted uploads when end-to-end encryption is on" in Settings > Synchronisation.');
 	}
 	if (causes.unencryptedShare || causes.unknownShare) {
 		return _('These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won\'t see them. To upload them, enable "Allow unencrypted uploads when end-to-end encryption is on" in Settings > Synchronisation.');
