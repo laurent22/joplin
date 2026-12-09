@@ -110,6 +110,25 @@ export function resourcesStatus(resourceInfos: import('@joplin/renderer/types').
 	return joplinRendererUtils.resourceStatusName(lowestIndex);
 }
 
+// Whether the Rich Text Editor should wait for the note's resources before
+// rendering the note and becoming interactive. Resources that have not been
+// downloaded yet (for example when the attachment download behaviour is set
+// to "manual") will never be downloaded on their own, so there is nothing to
+// wait for -- blocking the editor in that case leaves it unusable forever:
+// the note is never rendered and the overlay covers the whole editor,
+// including the button to switch to another editor. Only resources that are
+// actively downloading or being decrypted are worth waiting for. Not
+// downloaded resources are rendered as placeholders and restored to their
+// original markup when converting back to Markdown.
+// See https://github.com/laurent22/joplin/issues/17298
+export function shouldWaitForResources(resourceInfos: import('@joplin/renderer/types').ResourceInfos) {
+	for (const id in resourceInfos) {
+		const status = joplinRendererUtils.resourceStatus(Resource, resourceInfos[id]);
+		if (status === 'downloading' || status === 'encrypted') return true;
+	}
+	return false;
+}
+
 const clipboardImageToResource = async (image: NativeImage, mime: string) => {
 	const fileExt = mimeUtils.toFileExtension(mime);
 	const filePath = `${Setting.value('tempDir')}/${md5(Date.now())}.${fileExt}`;

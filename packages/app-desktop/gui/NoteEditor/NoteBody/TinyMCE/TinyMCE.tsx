@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useState, useEffect, useCallback, useRef, forwardRef, useImperativeHandle, useMemo, Ref } from 'react';
 import { ScrollOptions, ScrollOptionTypes, EditorCommand, NoteBodyEditorProps, ResourceInfos, HtmlToMarkdownHandler, ScrollToTextValue, NoteBodyEditorRef } from '../../utils/types';
-import { resourcesStatus, commandAttachFileToBody, getResourcesFromPasteEvent, processPastedHtml } from '../../utils/resourceHandling';
+import { resourcesStatus, shouldWaitForResources, commandAttachFileToBody, getResourcesFromPasteEvent, processPastedHtml } from '../../utils/resourceHandling';
 import attachedResources from '@joplin/lib/utils/attachedResources';
 import useScroll from './utils/useScroll';
 import styles_ from './styles';
@@ -1079,7 +1079,7 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 	useEffect(() => {
 		if (!editor) return () => {};
 
-		if (resourcesStatus(props.resourceInfos) !== 'ready') {
+		if (shouldWaitForResources(props.resourceInfos)) {
 			editor.setContent('');
 			return () => {};
 		}
@@ -1661,11 +1661,16 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 		);
 	}
 
-	// Currently we don't handle resource "auto" and "manual" mode with TinyMCE
-	// as it is quite complex and probably rarely used.
+	// The editor is blocked while resources are actively downloading or being
+	// decrypted. Resources that have not been downloaded yet are not waited
+	// for: with the attachment download behaviour set to "manual" they are
+	// never downloaded on their own, so blocking here would leave the editor
+	// unusable forever -- the overlay covers the whole editor, including the
+	// button to switch to another editor.
+	// See https://github.com/laurent22/joplin/issues/17298
 	function renderDisabledOverlay() {
 		const status = resourcesStatus(props.resourceInfos);
-		if (status === 'ready' && !draggingStarted) return null;
+		if (!shouldWaitForResources(props.resourceInfos) && !draggingStarted) return null;
 
 		const theme = themeStyle(props.themeId);
 

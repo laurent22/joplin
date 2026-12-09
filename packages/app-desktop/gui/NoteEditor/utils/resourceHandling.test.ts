@@ -1,5 +1,7 @@
 import Setting from '@joplin/lib/models/Setting';
-import { processImagesInPastedHtml, processPastedHtml } from './resourceHandling';
+import Resource from '@joplin/lib/models/Resource';
+import { processImagesInPastedHtml, processPastedHtml, shouldWaitForResources } from './resourceHandling';
+import { ResourceInfo, ResourceInfos } from '@joplin/renderer/types';
 import markupLanguageUtils from '@joplin/lib/markupLanguageUtils';
 import HtmlToMd from '@joplin/lib/HtmlToMd';
 import { HtmlToMarkdownHandler, MarkupToHtmlHandler } from './types';
@@ -128,5 +130,52 @@ describe('resourceHandling', () => {
 		expect(result).toMatch(expectMatch);
 		expect(result).not.toContain(expectAbsent);
 		expect(result).not.toContain('data:');
+	});
+});
+
+// Builds ResourceInfos with the given fetch statuses. The item only needs
+// the encryption flags that resourceStatus() reads.
+const resourceInfosWith = (fetchStatuses: number[], encrypted = false): ResourceInfos => {
+	const infos: ResourceInfos = {};
+	fetchStatuses.forEach((fetchStatus, index) => {
+		infos[`resource${index}`] = {
+			item: {
+				encryption_applied: encrypted ? 1 : 0,
+				encryption_blob_encrypted: encrypted ? 1 : 0,
+			},
+			localState: { fetch_status: fetchStatus },
+		} as unknown as ResourceInfo;
+	});
+	return infos;
+};
+
+describe('shouldWaitForResources', () => {
+	// Regression test for https://github.com/laurent22/joplin/issues/17298 --
+	// with the attachment download behaviour set to "manual", resources are
+	// never downloaded on their own, so the Rich Text Editor must not wait
+	// for them: waiting blocks the editor forever, including the button to
+	// switch to another editor.
+	it('should not wait when resources have not been downloaded', () => {
+		expect(shouldWaitForResources(resourceInfosWith([Resource.FETCH_STATUS_IDLE]))).toBe(false);
+	});
+
+	it('should not wait when there are no resources', () => {
+		expect(shouldWaitForResources({})).toBe(false);
+	});
+
+	it('should not wait when all resources are ready', () => {
+		expect(shouldWaitForResources(resourceInfosWith([Resource.FETCH_STATUS_DONE]))).toBe(false);
+	});
+
+	it('should wait while a resource is downloading', () => {
+		expect(shouldWaitForResources(resourceInfosWith([Resource.FETCH_STATUS_STARTED]))).toBe(true);
+	});
+
+	it('should wait while a resource is being decrypted', () => {
+		expect(shouldWaitForResources(resourceInfosWith([Resource.FETCH_STATUS_DONE], true))).toBe(true);
+	});
+
+	it('should wait while any resource is downloading, even if another has not been downloaded', () => {
+		expect(shouldWaitForResources(resourceInfosWith([Resource.FETCH_STATUS_IDLE, Resource.FETCH_STATUS_STARTED]))).toBe(true);
 	});
 });
