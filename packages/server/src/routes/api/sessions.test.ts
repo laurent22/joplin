@@ -321,6 +321,145 @@ describe('api/sessions', () => {
 
 	});
 
+	test('should try the next LDAP server if the first one cannot be reached', async () => {
+
+		const { user, password } = await createUserAndSession(1, false);
+
+		config().ldap[0] = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap-1.example.org',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		config().ldap[1] = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap-2.example.org',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		(ldapLogin as jest.Mock).mockReset();
+		(ldapLogin as jest.Mock).mockRejectedValueOnce(new Error('Could not bind to the ldap server ldap://ldap-1.example.org: connect ECONNREFUSED'));
+		(ldapLogin as jest.Mock).mockResolvedValueOnce(user);
+
+		try {
+			const context = await postSession(user.email, password);
+
+			expect(ldapLogin).toHaveBeenCalledTimes(2);
+			expect((ldapLogin as jest.Mock).mock.calls[1][3].host).toBe('ldap://ldap-2.example.org');
+			expect(context.response.status).toBe(200);
+			expect(!!(context.response.body as { id: string }).id).toBe(true);
+
+			const session: Session = await models().session().load((context.response.body as { id: string }).id);
+			expect(session.user_id).toBe(user.id);
+		} finally {
+			config().ldap[1].enabled = false;
+		}
+
+	});
+
+	test('should fail the login if no LDAP server can be reached', async () => {
+
+		const { user, password } = await createUserAndSession(1, false);
+
+		config().ldap[0] = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap-1.example.org',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		config().ldap[1] = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap-2.example.org',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		(ldapLogin as jest.Mock).mockReset();
+		(ldapLogin as jest.Mock).mockRejectedValueOnce(new Error('Could not bind to the ldap server ldap://ldap-1.example.org: connect ECONNREFUSED'));
+		(ldapLogin as jest.Mock).mockRejectedValueOnce(new Error('Could not bind to the ldap server ldap://ldap-2.example.org: connect ECONNREFUSED'));
+
+		try {
+			const context = await postSession(user.email, password);
+
+			// Both servers were tried, and the last error is rethrown
+			expect(ldapLogin).toHaveBeenCalledTimes(2);
+			expect(context.response.status).toBe(500);
+		} finally {
+			config().ldap[1].enabled = false;
+		}
+
+	});
+
+	test('should fall back to local authentication if one LDAP server cannot be reached and the other does not find the user', async () => {
+
+		const { user, password } = await createUserAndSession(1, false);
+
+		config().ldap[0] = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap-1.example.org',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		config().ldap[1] = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap-2.example.org',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		(ldapLogin as jest.Mock).mockReset();
+		(ldapLogin as jest.Mock).mockRejectedValueOnce(new Error('Could not bind to the ldap server ldap://ldap-1.example.org: connect ECONNREFUSED'));
+		(ldapLogin as jest.Mock).mockResolvedValueOnce(null);
+
+		try {
+			const context = await postSession(user.email, password);
+
+			expect(ldapLogin).toHaveBeenCalledTimes(2);
+			expect(context.response.status).toBe(200);
+			expect(!!(context.response.body as { id: string }).id).toBe(true);
+
+			const session: Session = await models().session().load((context.response.body as { id: string }).id);
+			expect(session.user_id).toBe(user.id);
+		} finally {
+			config().ldap[1].enabled = false;
+		}
+
+	});
+
 	test('should login with application credentials', async () => {
 
 		const { user, password, id } = await createApplicationCredentials();
