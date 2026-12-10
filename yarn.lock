@@ -12851,7 +12851,7 @@ __metadata:
     react-native-quick-base64: "npm:3.0.1"
     react-native-quick-crypto: "npm:1.1.4"
     react-native-rsa-native: "patch:react-native-rsa-native@npm%3A2.0.5#~/.yarn/patches/react-native-rsa-native-npm-2.0.5-4664e1ce79.patch"
-    react-native-safe-area-context: "npm:5.9.0"
+    react-native-safe-area-context: "npm:5.9.1"
     react-native-share: "npm:12.3.1"
     react-native-svg: "npm:15.15.5"
     react-native-url-polyfill: "npm:2.0.0"
@@ -47868,13 +47868,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-safe-area-context@npm:5.9.0":
-  version: 5.9.0
-  resolution: "react-native-safe-area-context@npm:5.9.0"
+"react-native-safe-area-context@npm:5.9.1":
+  version: 5.9.1
+  resolution: "react-native-safe-area-context@npm:5.9.1"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 10/695e46337a8a2c855116f662bb49f83b9894f0e5881733a301719494f520fbafbd2437093a4dd4c2b96cce960d7b92674f8f6cfbd9ab2b1eaeaf72297e6a5125
+  checksum: 10/3274002439fc21b0b19fcab3fc762354bfb7f564ad068017f55d417d597347a50ea1107886d592c9520ca521160490791d2d9c2dfa34ab6c7f84070dd5397c90
   languageName: node
   linkType: hard
 
