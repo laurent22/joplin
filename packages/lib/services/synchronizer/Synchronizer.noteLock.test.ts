@@ -490,10 +490,9 @@ describe('Synchronizer.noteLock', () => {
 		return { remoteKey, localKey, note };
 	};
 
-	it('should sync again when the sync target no longer conflicts and nothing is locked any more', async () => {
-		const { localKey, note } = await parkConflictOnClient2();
+	it('should sync again when the sync target no longer conflicts, for example after switching to an empty one', async () => {
+		const { localKey } = await parkConflictOnClient2();
 
-		await Note.delete(note.id, { toTrash: false });
 		await fileApi().clearRoot();
 		await synchronizerStart(null, { throwOnError: true });
 
@@ -502,12 +501,17 @@ describe('Synchronizer.noteLock', () => {
 		expect(await remoteNoteLockKeyId()).toBe(localKey.id);
 	});
 
-	it('should keep the sync stopped after switching to an empty sync target while anything is still locked', async () => {
-		const { remoteKey } = await parkConflictOnClient2();
+	it('should park the new key when the sync target resets its password before this device migrates', async () => {
+		await parkConflictOnClient2();
 
-		await fileApi().clearRoot();
+		await switchToClient(1);
+		await NoteLockSession.instance().unlock('111111');
+		const resetKey = await NoteLockSession.instance().reset('333333');
+		await synchronizerStart(null, { throwOnError: true });
+
+		await switchToClient(2);
 		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toMatchObject({ code: ErrorCode.NoteLockKeyConflict });
-		expect(noteLockKeyConflict()?.noteLockKey.id).toBe(remoteKey.id);
+		expect(noteLockKeyConflict()?.noteLockKey.id).toBe(resetKey.id);
 	});
 
 	it('should keep the parked key once a migration has moved notes to it, even if the sync target changes', async () => {

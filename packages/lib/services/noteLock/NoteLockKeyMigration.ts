@@ -8,6 +8,7 @@ import BaseModel from '../../BaseModel';
 import { ExportModuleOutputFormat } from '../interop/types';
 import time from '../../time';
 import shim, { MessageBoxType } from '../../shim';
+import Setting from '../../models/Setting';
 import EncryptionService from '../e2ee/EncryptionService';
 import { adoptNoteLockKeyConflict, noteLockKeyConflict } from '../synchronizer/syncInfoUtils';
 import isNoteLockEnabled from './isNoteLockEnabled';
@@ -66,6 +67,7 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 					continue;
 				}
 				const note = await Note.load(noteId, { useNoteLock: true, noteLockKey: localKey });
+				Setting.setValue('noteLock.parkedKeyUsed', true);
 				// The note keeps its own "updated" date; updated_time still moves so the re-encrypted note syncs.
 				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false });
 				result.migrated++;
@@ -96,6 +98,7 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 				}
 				const plainBody = await NoteLockService.withDecryptedKey(scoped => scoped.decryptString(body), localKey);
 				const targetBody = await NoteLockService.withDecryptedKey(scoped => scoped.encryptString(plainBody), targetKey);
+				Setting.setValue('noteLock.parkedKeyUsed', true);
 				// One millisecond later, so it is uploaded and other devices download it, while new history snapshots are still
 				// spaced from it as before.
 				await Revision.save({ id: revision.id, body_diff: Revision.createTextPatch('', targetBody), updated_time: revision.updated_time + 1 }, { autoTimestamp: false });
@@ -167,16 +170,14 @@ export const notMigratedMessage = (status: NoteLockMigrationStatus) => {
 	const parts = [];
 	if (status.failed) parts.push(_n('%d locked note could not be migrated.', '%d locked notes could not be migrated.', status.failed, status.failed));
 	if (status.failedRevisions) parts.push(_n('%d note history version of a locked note could not be migrated.', '%d note history versions of locked notes could not be migrated.', status.failedRevisions, status.failedRevisions));
-	if (status.awaitingDecryption) parts.push(_n('%d locked note is still waiting to be decrypted and was not migrated yet.', '%d locked notes are still waiting to be decrypted and were not migrated yet.', status.awaitingDecryption, status.awaitingDecryption));
+	if (status.awaitingDecryption) parts.push(_n('%d locked item is still waiting to be decrypted and was not migrated yet.', '%d locked items are still waiting to be decrypted and were not migrated yet.', status.awaitingDecryption, status.awaitingDecryption));
 	return withSkippedCount(parts.join(' '), status);
 };
 
-// Anything locked could be on the parked key, so a sync must not drop or replace it. Which key each item uses is not
-// read: that would mean reading every locked item at sync time, and performance matters more here than avoiding a
-// migration that turns out to have nothing to move.
-export const parkedNoteLockKeyInUse = async () => {
-	if (!noteLockKeyConflict()) return false;
-	return await Note.hasLockedNotes() || await Revision.hasLockedRevisions();
+// Once a migration has moved anything to the parked key, a sync must not drop or replace it. A stored flag rather than
+// reading which key each locked item uses, since that would mean reading every locked item at sync time.
+export const parkedNoteLockKeyInUse = () => {
+	return !!noteLockKeyConflict() && Setting.value('noteLock.parkedKeyUsed');
 };
 
 export const withSkippedCount = (message: string, status: NoteLockMigrationStatus) => {

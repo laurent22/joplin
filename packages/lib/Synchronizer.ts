@@ -587,7 +587,7 @@ export default class Synchronizer {
 				// A reset only overwrites the target key it replaced, so a target reset elsewhere since then wins.
 				const resetPropagates = noteLockPasswordReset && (!remoteInfo.noteLockKey || remoteInfo.noteLockKey.id === noteLockKeyIdToReset);
 				const staleReset = noteLockPasswordReset && !resetPropagates;
-				const notesUseParkedKey = await parkedNoteLockKeyInUse();
+				const notesUseParkedKey = parkedNoteLockKeyInUse();
 				const hadParkedKey = !!noteLockKeyConflict();
 				// Read again after the await: a migration may have finished meanwhile. A running one is checked in the same tick
 				// as the conflict, so it cannot start in between.

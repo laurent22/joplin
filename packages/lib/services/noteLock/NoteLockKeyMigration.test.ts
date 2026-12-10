@@ -134,13 +134,25 @@ describe('NoteLockKeyMigration', () => {
 		expect(await migrateLockedNotes(localPassword, targetPassword)).toMatchObject({ awaitingDecryption: 1, failedRevisions: 0 });
 	});
 
+	it('should treat the parked key as in use only once a migration moves something to it, until it is adopted', async () => {
+		await Note.save({ title: 'one', body: 'one', is_locked: 1 }, { useNoteLock: true });
+		expect(parkedNoteLockKeyInUse()).toBe(false);
+
+		await migrateLockedNotes(localPassword, targetPassword);
+		expect(parkedNoteLockKeyInUse()).toBe(true);
+
+		finishNoteLockKeyMigration();
+		expect(parkedNoteLockKeyInUse()).toBe(false);
+		expect(Setting.value('noteLock.parkedKeyUsed')).toBe(false);
+	});
+
 	it('should treat the parked key as in use when only note history uses it', async () => {
 		const note = await Note.save({ title: 'one', body: 'one', is_locked: 1 }, { useNoteLock: true });
 		await revisionService().createNoteRevision_(await Note.load(note.id), null, true);
 		await migrateLockedNotes(localPassword, targetPassword);
 		await db().exec('DELETE FROM notes WHERE id = ?', [note.id]);
 
-		expect(await parkedNoteLockKeyInUse()).toBe(true);
+		expect(parkedNoteLockKeyInUse()).toBe(true);
 	});
 
 	it('should leave notes already under the target key alone on retry', async () => {
@@ -322,7 +334,7 @@ describe('NoteLockKeyMigration', () => {
 		const status = { running: false, failed: 0, skipped: 0, awaitingDecryption: 1, failedRevisions: 0 };
 		expect(dispatch).toHaveBeenLastCalledWith({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: status });
 		expect(noteLockKeyConflict()).not.toBeNull();
-		expect(notMigratedMessage(status)).toBe('1 locked note is still waiting to be decrypted and was not migrated yet.');
+		expect(notMigratedMessage(status)).toBe('1 locked item is still waiting to be decrypted and was not migrated yet.');
 	});
 
 });
