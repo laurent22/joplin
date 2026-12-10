@@ -11,6 +11,7 @@ import NoteLockSession from '@joplin/lib/services/noteLock/NoteLockSession';
 import NoteLockService from '@joplin/lib/services/noteLock/NoteLockService';
 import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
 import { enableNoteLock, disableNoteLock } from '@joplin/lib/services/noteLock/setNoteLockState';
+import * as setNoteLockState from '@joplin/lib/services/noteLock/setNoteLockState';
 import waitForWithRealTimers from '@joplin/lib/testing/waitFor';
 import Note from '@joplin/lib/models/Note';
 import { AppState } from '../../../utils/types';
@@ -507,6 +508,73 @@ describe('screens/Note/Note', () => {
 		}
 
 		unmount();
+		Setting.setValue('featureFlag.noteLock', false);
+	});
+
+	test.each([
+		['No', 1, false],
+		['Yes', 0, true],
+	])('should lock a note from the menu only if the answer is %s', async (_answer, response, confirmed) => {
+		await setupUnlockedNoteLock('123456');
+		const noteId = await openNewNote({ title: 'To lock', body: 'plain body' });
+		store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: true });
+		// Mocked, since only the confirmation is under test and a real lock would keep saving after the test.
+		const enableNoteLockSpy = jest.spyOn(setNoteLockState, 'enableNoteLock').mockResolvedValue(undefined);
+		const { unmount } = render(<WrappedNoteScreen />);
+		// After the render, since the dialog manager installs its own showMessageBox when it mounts.
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
+		try {
+			await openNoteActionsMenu();
+			fireEvent.press(await screen.findByText('Lock this note'));
+
+			await waitFor(() => expect(showMessageBox).toHaveBeenCalledWith('Are you sure you want to lock this note?', expect.anything()));
+			await act(() => waitForWithRealTimers(async () => {
+				if (confirmed) expect(enableNoteLockSpy).toHaveBeenCalledWith(noteId);
+				else expect(enableNoteLockSpy).not.toHaveBeenCalled();
+			}));
+		} finally {
+			enableNoteLockSpy.mockRestore();
+			showMessageBox.mockRestore();
+			unmount();
+		}
+		Setting.setValue('featureFlag.noteLock', false);
+	});
+
+	test.each([
+		['No', 1, false],
+		['Yes', 0, true],
+	])('should confirm locking before asking for the password when the session is locked, then go ahead only on %s', async (_answer, response, confirmed) => {
+		await setupUnlockedNoteLock('123456');
+		const noteId = await openNewNote({ title: 'To lock', body: 'plain body' });
+		NoteLockSession.instance().lock();
+		const enableNoteLockSpy = jest.spyOn(setNoteLockState, 'enableNoteLock').mockResolvedValue(undefined);
+		const { unmount } = render(<WrappedNoteScreen />);
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
+		try {
+			await openNoteActionsMenu();
+			fireEvent.press(await screen.findByText('Lock this note'));
+
+			await waitFor(() => expect(showMessageBox).toHaveBeenCalledWith('Are you sure you want to lock this note?', expect.anything()));
+			if (confirmed) {
+				expect(await screen.findByLabelText('Note lock password')).toBeVisible();
+				expect(enableNoteLockSpy).not.toHaveBeenCalled();
+				fireEvent.changeText(screen.getByLabelText('Note lock password'), '123456');
+				fireEvent.press(screen.getByRole('button', { name: 'Unlock' }));
+				await act(() => waitForWithRealTimers(async () => {
+					expect(enableNoteLockSpy).toHaveBeenCalledWith(noteId);
+				}));
+			} else {
+				await act(() => waitForWithRealTimers(async () => {
+					expect(screen.queryByLabelText('Note lock password')).toBeNull();
+				}));
+				expect(enableNoteLockSpy).not.toHaveBeenCalled();
+			}
+			expect(showMessageBox).toHaveBeenCalledTimes(1);
+		} finally {
+			enableNoteLockSpy.mockRestore();
+			showMessageBox.mockRestore();
+			unmount();
+		}
 		Setting.setValue('featureFlag.noteLock', false);
 	});
 
