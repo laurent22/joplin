@@ -1,6 +1,6 @@
 import { newlyPublishedConfirmations } from '../synchronizer/utils/plaintextUploadHeldBackItems';
 import Note from '../../models/Note';
-import { createFolderTree, encryptionService, loadEncryptionMasterKey, msleep, resourceService, setupDatabaseAndSynchronizer, simulateReadOnlyShareEnv, supportDir, switchClient, synchronizer, synchronizerStart } from '../../testing/test-utils';
+import { createFolderTree, encryptionService, loadEncryptionMasterKey, msleep, resourceService, setupDatabaseAndSynchronizer, simulateReadOnlyShareEnv, supportDir, switchClient, synchronizer, synchronizerStart, withLogLevel } from '../../testing/test-utils';
 import ShareService, { ApiShare, PublicKeyStatus, UserPublicKeyResponse } from './ShareService';
 import { ShareType, StateShare } from './reducer';
 import { NoteEntity, ResourceEntity } from '../database/types';
@@ -699,7 +699,7 @@ describe('ShareService', () => {
 		await expect(restartedService.refreshShares()).rejects.toThrow('Share has invalid master key ID');
 
 		await Note.save({ id: note.id, body: 'new secret' });
-		await synchronizerStart();
+		await withLogLevel(LogLevel.None, () => synchronizerStart());
 
 		await expectNotUploadedUnencrypted(note.id);
 	});
