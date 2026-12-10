@@ -11,6 +11,7 @@ import { _ } from '@joplin/lib/locale';
 import { PluginStates } from '@joplin/lib/services/plugins/reducer';
 import useCodeMirrorPlugins from './utils/useCodeMirrorPlugins';
 import Resource from '@joplin/lib/models/Resource';
+import { MarkdownScrollPosition } from '@joplin/lib/services/NotePositionService';
 import { parseResourceUrl } from '@joplin/lib/urlUtils';
 const { isImageMimeType } = require('@joplin/lib/resourceUtils');
 
@@ -19,6 +20,7 @@ const logger = Logger.create('markdownEditor');
 interface Props {
 	editorOptions: EditorOptions;
 	initialSelection: SelectionRange|null;
+	initialMarkdownScroll?: MarkdownScrollPosition;
 	noteHash: string;
 	globalSearch: string;
 	pluginStates: PluginStates;
@@ -40,11 +42,61 @@ const defaultSearchState: SearchState = {
 type Result = SetUpResult<EditorProcessApi> & { hasPlugins: boolean };
 
 const useWebViewSetup = ({
-	editorOptions, pluginStates, initialSelection, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
+	editorOptions, pluginStates, initialSelection, initialMarkdownScroll, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
 }: Props): Result => {
-	const setInitialSelectionJs = initialSelection ? `
-		cm.select(${initialSelection.start}, ${initialSelection.end});
-		cm.execCommand('scrollSelectionIntoView');
+	let setInitialSelectionJs = '';
+	if (initialSelection) {
+		if (initialMarkdownScroll && !noteHash) {
+			// cm.select scrolls the cursor into view and can override the saved viewport.
+			setInitialSelectionJs = `
+				const maxPosition = cm.editor.state.doc.length;
+				cm.editor.dispatch({ selection: {
+					anchor: Math.max(0, Math.min(${initialSelection.start}, maxPosition)),
+					head: Math.max(0, Math.min(${initialSelection.end}, maxPosition)),
+				} });
+			`;
+		} else {
+			setInitialSelectionJs = `
+				cm.select(${initialSelection.start}, ${initialSelection.end});
+				cm.execCommand('scrollSelectionIntoView');
+			`;
+		}
+	}
+	const setInitialScrollJs = !noteHash && initialMarkdownScroll ? `
+		cm.editor.requestMeasure({
+			read: () => {
+				const scrollElement = document.scrollingElement || document.documentElement;
+				return { scrollElement, viewportHeight: scrollElement.clientHeight, maxScroll: scrollElement.scrollHeight - scrollElement.clientHeight };
+			},
+			write: ({ scrollElement, viewportHeight, maxScroll }) => {
+				const position = ${JSON.stringify(initialMarkdownScroll)};
+				if (position.source === 'webview') {
+					const finishRestore = () => window.ReactNativeWebView.postMessage('markdown-scroll-restored');
+					const measureAt = (scrollTop, afterMeasure) => {
+						if (window.joplinUserScrollInput) {
+							finishRestore();
+							return;
+						}
+						scrollElement.scrollTop = scrollTop;
+						cm.editor.requestMeasure({ read: () => null, write: () => queueMicrotask(afterMeasure) });
+					};
+					// Measure neighboring viewports before the first user scroll can reveal them.
+					const precedingTop = Math.max(0, Math.min(position.scrollTop, maxScroll) - viewportHeight);
+					queueMicrotask(() => measureAt(precedingTop, () => {
+						measureAt(position.scrollTop + viewportHeight, () => {
+							measureAt(position.scrollTop, () => {
+								finishRestore();
+							});
+						});
+					}));
+				} else {
+					if (!window.joplinUserScrollInput) {
+						cm.setScrollPercent(position.fraction);
+					}
+					window.ReactNativeWebView.postMessage('markdown-scroll-restored');
+				}
+			},
+		});
 	` : '';
 	const jumpToHashJs = noteHash ? `
 		cm.jumpToHash(${JSON.stringify(noteHash)});
@@ -76,6 +128,7 @@ const useWebViewSetup = ({
 				// Set the initial selection after jumping to the header -- the initial selection,
 				// if specified, should take precedence.
 				${setInitialSelectionJs}
+				${setInitialScrollJs}
 				${setInitialSearchJs}
 
 				let scrollAllowed = false;

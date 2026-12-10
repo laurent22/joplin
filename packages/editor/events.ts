@@ -47,6 +47,7 @@ export interface EditorScrolledEvent {
 
 	// A fraction from 0 to 1, where 1 corresponds to the end of the document
 	fraction: number;
+	webViewScrollTop?: number;
 }
 
 export interface UpdateSearchDialogEvent {

@@ -31,6 +31,7 @@ interface WrapperProps {
 	noteResources?: ResourceInfos;
 	onBodyChange: (newBody: string)=> void;
 	onLinkClick?: (link: string)=> void;
+	onScroll?: (fraction: number)=> void;
 	note?: NoteEntity;
 	noteBody: string;
 	readOnly?: boolean;
@@ -44,6 +45,7 @@ const WrappedEditor: React.FC<WrapperProps> = (
 		note,
 		onBodyChange,
 		onLinkClick,
+		onScroll,
 		noteResources,
 		ref,
 		readOnly = false,
@@ -58,8 +60,10 @@ const WrappedEditor: React.FC<WrapperProps> = (
 			}
 
 			onLinkClick(event.link);
+		} else if (event.kind === EditorEventType.Scroll) {
+			onScroll?.(event.fraction);
 		}
-	}, [onBodyChange, onLinkClick]);
+	}, [onBodyChange, onLinkClick, onScroll]);
 
 	const editorSettings = useMemo((): EditorSettings => {
 		const isHtml = note?.markup_language === MarkupLanguage.Html;
@@ -160,6 +164,26 @@ describe('RichTextEditor', () => {
 		expect((await findElement('h3')).textContent).toBe('Test');
 		expect(dom.querySelector('p').textContent).toBe('Paragraph test');
 		expect(dom.querySelector('p code').textContent).toBe('test');
+	});
+
+	it('does not save a restored scroll position until the user scrolls', async () => {
+		const onScroll = jest.fn();
+		render(<WrappedEditor noteBody='Test' onBodyChange={jest.fn()} onScroll={onScroll}/>);
+		const editorWindow = await getEditorWindow();
+		await findElement('.prosemirror-editor');
+		await waitFor(() => expect('joplinScrollInputTracked' in editorWindow).toBe(true));
+		const scrollElement = editorWindow.document.documentElement;
+		Object.defineProperty(editorWindow.document, 'scrollingElement', { value: scrollElement, configurable: true });
+		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1000, configurable: true });
+		getEditorControl(editorWindow).setScrollPercent(0.2);
+		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
+		await Promise.resolve();
+		expect(onScroll).not.toHaveBeenCalled();
+
+		editorWindow.dispatchEvent(new editorWindow.KeyboardEvent('keydown', { key: 'PageDown' }));
+		scrollElement.scrollTop = 250;
+		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
+		await waitFor(() => expect(onScroll).toHaveBeenCalledWith(0.25));
 	});
 
 	it('should dispatch events when the editor content changes', async () => {

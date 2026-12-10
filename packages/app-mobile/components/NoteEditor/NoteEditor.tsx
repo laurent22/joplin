@@ -38,6 +38,7 @@ import { AppState } from '../../utils/types';
 import { connect } from 'react-redux';
 import { Second } from '@joplin/utils/time';
 import useDebounced from '../../utils/hooks/useDebounced';
+import { MarkdownScrollPosition } from '@joplin/lib/services/NotePositionService';
 
 const logger = Logger.create('NoteEditor');
 
@@ -53,6 +54,7 @@ interface Props {
 	themeId: number;
 	initialText: string;
 	initialScroll: number;
+	initialMarkdownScroll?: MarkdownScrollPosition;
 	mode: EditorType;
 	markupLanguage: MarkupLanguage;
 	noteId: string;
@@ -117,13 +119,26 @@ const useEditorControl = (
 	webviewRef: RefObject<WebViewControl>,
 	setLinkDialogVisible: OnSetVisibleCallback,
 	setSearchState: OnSearchStateChangeCallback,
+	programmaticScrollRef: RefObject<(()=> void)|null>,
 ): EditorControl => {
 	return useMemo(() => {
+		const markProgrammaticScroll = (command: string) => {
+			if (
+				command !== EditorCommandType.ShowSearch
+				&& command !== EditorCommandType.HideSearch
+				&& command !== EditorCommandType.ToggleSearch
+				&& command !== EditorCommandType.SelectedText
+			) {
+				programmaticScrollRef.current?.();
+			}
+		};
 		const execEditorCommand = (command: EditorCommandType) => {
+			markProgrammaticScroll(command);
 			void editorRef.current.execCommand(command);
 		};
 
 		const setSearchStateCallback = (state: SearchState) => {
+			programmaticScrollRef.current?.();
 			editorRef.current.setSearchState(state, noteEditorSearchChangeSource);
 			setSearchState(state);
 		};
@@ -134,6 +149,7 @@ const useEditorControl = (
 			},
 			execCommand(command, ...args: unknown[]) {
 				logger.debug('execCommand', command);
+				markProgrammaticScroll(command);
 				return editorRef.current.execCommand(command, ...args);
 			},
 
@@ -148,9 +164,11 @@ const useEditorControl = (
 				editorRef.current.redo();
 			},
 			select(anchor: number, head: number) {
+				programmaticScrollRef.current?.();
 				editorRef.current.select(anchor, head);
 			},
 			setScrollPercent(fraction: number) {
+				programmaticScrollRef.current?.();
 				editorRef.current.setScrollPercent(fraction);
 			},
 			insertText(text: string) {
@@ -263,7 +281,7 @@ const useEditorControl = (
 		};
 
 		return control;
-	}, [webviewRef, editorRef, setLinkDialogVisible, setSearchState]);
+	}, [webviewRef, editorRef, setLinkDialogVisible, setSearchState, programmaticScrollRef]);
 };
 
 const useEditorSettings = (props: Props) => {
@@ -328,6 +346,7 @@ const useHasSpaceForToolbar = () => {
 
 function NoteEditor(props: Props) {
 	const webviewRef = useRef<WebViewControl>(null);
+	const programmaticScrollRef = useRef<(()=> void)|null>(null);
 
 	const editorSettings = useEditorSettings(props);
 
@@ -399,7 +418,7 @@ function NoteEditor(props: Props) {
 
 	const editorRef = useRef<EditorBodyControl|null>(null);
 	const editorControl = useEditorControl(
-		editorRef, webviewRef, setLinkDialogVisible, setSearchState,
+		editorRef, webviewRef, setLinkDialogVisible, setSearchState, programmaticScrollRef,
 	);
 	editorControlRef.current = editorControl;
 
@@ -483,12 +502,14 @@ function NoteEditor(props: Props) {
 					key={props.refreshKey}
 					editorRef={editorRef}
 					webviewRef={webviewRef}
+					programmaticScrollRef={programmaticScrollRef}
 					themeId={props.themeId}
 					noteId={props.noteId}
 					noteHash={props.noteHash}
 					initialText={props.initialText}
 					initialSelection={props.initialSelection}
 					initialScroll={props.initialScroll}
+					initialMarkdownScroll={props.initialMarkdownScroll}
 					editorSettings={editorSettings}
 					globalSearch={props.globalSearch}
 					onEditorEvent={onEditorEvent}

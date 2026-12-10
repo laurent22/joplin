@@ -1,5 +1,5 @@
 import { StyleProp, ViewStyle } from 'react-native';
-import { WebViewErrorEvent } from 'react-native-webview/lib/WebViewTypes';
+import { WebViewErrorEvent, WebViewSharedProps } from 'react-native-webview/lib/WebViewTypes';
 
 export interface WebViewControl {
 	// Evaluate the given [script] in the context of the page.
@@ -40,6 +40,8 @@ export interface Props {
 	onError?: OnErrorCallback;
 	onLoadStart?: OnLoadCallback;
 	onLoadEnd?: OnLoadCallback;
+	onScroll?: WebViewSharedProps['onScroll'];
+	onScrollInput?: ()=> void;
 
 	// Defaults to the resource directory
 	baseDirectory?: string;
@@ -48,3 +50,25 @@ export interface Props {
 	// `baseDirectory`. Defaults to `baseDirectory`.
 	readAccessDirectory?: string;
 }
+
+export const scrollInputMessage = 'extended-webview-scroll-input';
+export const scrollInputScript = `
+	if (!window.joplinScrollInputTracked) {
+		window.joplinScrollInputTracked = true;
+		let scrollInputReported = false;
+		const reportScrollInput = () => {
+			window.joplinUserScrollInput = true;
+			if (scrollInputReported) return;
+			scrollInputReported = true;
+			window.ReactNativeWebView.postMessage('${scrollInputMessage}');
+		};
+		window.addEventListener('touchmove', reportScrollInput, { passive: true, capture: true });
+		window.addEventListener('wheel', reportScrollInput, { passive: true, capture: true });
+		window.addEventListener('pointermove', event => {
+			if (event.buttons) reportScrollInput();
+		}, { passive: true, capture: true });
+		window.addEventListener('keydown', event => {
+			if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) reportScrollInput();
+		}, true);
+	}
+`;

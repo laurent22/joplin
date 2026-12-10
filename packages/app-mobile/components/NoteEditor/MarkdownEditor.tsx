@@ -3,12 +3,14 @@ import themeToCss from '@joplin/lib/services/style/themeToCss';
 import ExtendedWebView from '../ExtendedWebView';
 
 import * as React from 'react';
-import { useMemo, useCallback } from 'react';
-import { NativeSyntheticEvent } from 'react-native';
+import { useMemo, useCallback, useEffect, useRef } from 'react';
+import { NativeSyntheticEvent, Platform } from 'react-native';
 
 import { EditorProps } from './types';
 import { _ } from '@joplin/lib/locale';
 import { WebViewErrorEvent } from 'react-native-webview/lib/RNCWebViewNativeComponent';
+import { WebViewSharedProps } from 'react-native-webview/lib/WebViewTypes';
+import { EditorEvent, EditorEventType } from '@joplin/editor/events';
 import Logger from '@joplin/utils/Logger';
 import { OnMessageEvent } from '../ExtendedWebView/types';
 import useWebViewSetup from '../../contentScripts/markdownEditorBundle/useWebViewSetup';
@@ -114,12 +116,38 @@ function useHtml(): string {
 
 const MarkdownEditor: React.FC<EditorProps> = props => {
 	const webviewRef = props.webviewRef;
+	const restoringScrollRef = useRef(!!props.initialMarkdownScroll && !props.noteHash);
+	const userScrolledRef = useRef(false);
+	const activeScrollSourceRef = useRef(props.initialMarkdownScroll?.source === 'editor' && props.initialMarkdownScroll.fraction > 0
+		|| props.initialMarkdownScroll?.source === 'webview' && props.initialMarkdownScroll.scrollTop > 0
+		? props.initialMarkdownScroll.source : undefined);
+	const activeRef = useRef(true);
+	useEffect(() => {
+		activeRef.current = true;
+		return () => {
+			activeRef.current = false;
+		};
+	}, []);
+	useEffect(() => {
+		if (props.noteHash) {
+			restoringScrollRef.current = false;
+		}
+	}, [props.noteHash]);
+	const onEditorEvent = useCallback((event: EditorEvent) => {
+		if (event.kind === EditorEventType.Scroll) {
+			if (!activeRef.current || restoringScrollRef.current || Platform.OS !== 'web') return;
+			if (event.fraction === 0 && activeScrollSourceRef.current !== 'editor') return;
+			activeScrollSourceRef.current = 'editor';
+		}
+		props.onEditorEvent(event);
+	}, [props.onEditorEvent]);
 
 	const editorWebViewSetup = useWebViewSetup({
 		initialSelection: props.initialSelection,
+		initialMarkdownScroll: props.initialMarkdownScroll,
 		noteHash: props.noteHash,
 		globalSearch: props.globalSearch,
-		onEditorEvent: props.onEditorEvent,
+		onEditorEvent,
 		onAttachFile: props.onAttach,
 		editorOptions: {
 			parentElementOrClassName: 'CodeMirror',
@@ -161,8 +189,13 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 
 	const onMessage = useCallback((event: OnMessageEvent) => {
 		const data = event.nativeEvent.data;
+		if (data === 'markdown-scroll-restored') {
+			restoringScrollRef.current = false;
+			return;
+		}
 
 		if (typeof data === 'string' && data.indexOf('error:') === 0) {
+			restoringScrollRef.current = false;
 			logger.error('CodeMirror error', data);
 			return;
 		}
@@ -170,13 +203,48 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 		editorWebViewSetup.webViewEventHandlers.onMessage(event);
 	}, [editorWebViewSetup]);
 	const onLoadEnd = useCallback(() => {
+		if (!activeRef.current) return;
 		editorWebViewSetup.webViewEventHandlers.onLoadEnd();
 		props.onLoadEnd?.();
 	}, [editorWebViewSetup, props.onLoadEnd]);
 
 	const onError = useCallback((event: NativeSyntheticEvent<WebViewErrorEvent>) => {
+		if (!activeRef.current) return;
+		restoringScrollRef.current = false;
 		logger.error(`Load error: Code ${event.nativeEvent.code}: ${event.nativeEvent.description}`);
 	}, []);
+	const onScroll = useCallback<NonNullable<WebViewSharedProps['onScroll']>>((event) => {
+		if (!activeRef.current || restoringScrollRef.current || (Platform.OS !== 'web' && !userScrolledRef.current)) return;
+		const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+		const maxScroll = contentSize.height - layoutMeasurement.height;
+		if (maxScroll > 0) {
+			const scrollTop = Math.max(0, Math.min(maxScroll, contentOffset.y));
+			if (Platform.OS === 'web') {
+				if (scrollTop === 0 && activeScrollSourceRef.current !== 'webview') return;
+				activeScrollSourceRef.current = 'webview';
+			}
+			props.onEditorEvent({
+				kind: EditorEventType.Scroll,
+				fraction: scrollTop / maxScroll,
+				webViewScrollTop: scrollTop,
+			});
+		}
+	}, [props.onEditorEvent]);
+	const onScrollInput = useCallback(() => {
+		userScrolledRef.current = true;
+		restoringScrollRef.current = false;
+	}, []);
+	const onProgrammaticScroll = useCallback(() => {
+		webviewRef.current?.injectJS('window.joplinUserScrollInput = true;');
+		onScrollInput();
+	}, [webviewRef, onScrollInput]);
+	useEffect(() => {
+		if (!props.programmaticScrollRef) return undefined;
+		props.programmaticScrollRef.current = onProgrammaticScroll;
+		return () => {
+			props.programmaticScrollRef.current = null;
+		};
+	}, [props.programmaticScrollRef, onProgrammaticScroll]);
 
 	return (
 		<ExtendedWebView
@@ -191,6 +259,8 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 			onMessage={onMessage}
 			onLoadEnd={onLoadEnd}
 			onError={onError}
+			onScroll={onScroll}
+			onScrollInput={onScrollInput}
 		/>
 	);
 };

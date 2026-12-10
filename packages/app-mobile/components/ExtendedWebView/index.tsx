@@ -11,7 +11,7 @@ import { WebViewErrorEvent, WebViewSource } from 'react-native-webview/lib/WebVi
 import Setting from '@joplin/lib/models/Setting';
 import shim from '@joplin/lib/shim';
 import Logger from '@joplin/utils/Logger';
-import { Props, WebViewControl } from './types';
+import { OnMessageEvent, Props, scrollInputMessage, scrollInputScript, WebViewControl } from './types';
 import useCss from './utils/useCss';
 import { Platform } from 'react-native';
 
@@ -101,7 +101,14 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 	}, []);
 
 	const { injectedJs: cssInjectedJs } = useCss(webviewRef.current?.injectJavaScript, props.css);
-	const injectedJavaScript = props.injectedJavaScript + cssInjectedJs;
+	const injectedJavaScript = props.injectedJavaScript + cssInjectedJs + (props.onScrollInput ? scrollInputScript : '');
+	const onMessage = useCallback((event: OnMessageEvent) => {
+		if (event.nativeEvent.data === scrollInputMessage) {
+			props.onScrollInput?.();
+		} else {
+			props.onMessage(event);
+		}
+	}, [props.onMessage, props.onScrollInput]);
 
 	// - `setSupportMultipleWindows` must be `true` for security reasons:
 	//   https://github.com/react-native-webview/react-native-webview/releases/tag/v11.0.0
@@ -138,10 +145,13 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 			allowFileAccessFromFileURLs={props.allowFileAccessFromJs}
 			webviewDebuggingEnabled={allowWebviewDebugging}
 			injectedJavaScript={injectedJavaScript}
-			onMessage={props.onMessage}
+			onMessage={onMessage}
 			onError={props.onError ?? onError}
 			onLoadStart={props.onLoadStart}
 			onLoadEnd={props.onLoadEnd}
+			onScroll={props.onScroll}
+			onTouchMove={props.onScrollInput}
+			scrollEventThrottle={16}
 			onContentProcessDidTerminate={refreshWebViewAfterCrash}
 			onRenderProcessGone={refreshWebViewAfterCrash}
 			// See https://github.com/react-native-webview/react-native-webview/issues/3814

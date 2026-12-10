@@ -362,6 +362,14 @@ test.describe('markdownEditor', () => {
 
 		// Should show the legacy editor
 		await expect(mainWindow.locator('.rli-editor .CodeMirror5')).toBeVisible();
+		const { editor } = await mainScreen.noteEditor.showNoteViewerAndMarkdownEditor();
+		await expect(editor.content).toHaveCount(1);
+		await mainScreen.noteEditor.noteTitleInput.click();
+		await editor.typeText('Legacy editor text');
+		await editor.pressKey('Enter');
+		await editor.typeText('Next line');
+		await mainScreen.noteEditor.expectToHaveText(/Legacy editor text\nNext line/);
+		await expect(mainScreen.noteEditor.noteTitleInput).toHaveValue('Test');
 	});
 
 	test('should support the textCopy command', async ({ electronApp, mainWindow }) => {

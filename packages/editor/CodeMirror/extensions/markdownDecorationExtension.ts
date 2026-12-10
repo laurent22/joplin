@@ -5,7 +5,7 @@
 // For more about creating decorations, see https://codemirror.net/examples/zebra/
 //
 
-import { Decoration, EditorView } from '@codemirror/view';
+import { Decoration, EditorView, WidgetType } from '@codemirror/view';
 import { ViewPlugin, DecorationSet, ViewUpdate } from '@codemirror/view';
 import { ensureSyntaxTree } from '@codemirror/language';
 import { RangeSetBuilder } from '@codemirror/state';
@@ -79,6 +79,19 @@ const header5LineDecoration = Decoration.line({
 const header6LineDecoration = Decoration.line({
 	attributes: { class: 'cm-h6 cm-headerLine cm-header' },
 });
+
+class HeadingMeasureGuardWidget extends WidgetType {
+	public toDOM() {
+		const span = document.createElement('span');
+		span.style.display = 'none';
+		span.setAttribute('aria-hidden', 'true');
+		return span;
+	}
+}
+
+// CodeMirror samples short visible lines to estimate the height of offscreen lines.
+// A heading would make ordinary lines appear much taller until they enter view.
+const headingMeasureGuard = Decoration.widget({ widget: new HeadingMeasureGuardWidget(), side: -1 });
 
 const tableHeaderDecoration = Decoration.line({
 	attributes: { class: 'cm-tableHeader' },
@@ -168,7 +181,7 @@ const multilineNodes = {
 	'BulletList': true,
 };
 
-type DecorationDescription = { pos: number; length: number; decoration: Decoration };
+type DecorationDescription = { pos: number; length: number; decoration: Decoration; order: number };
 
 // Returns a set of [Decoration]s, associated with block syntax groups that require
 // full-line styling.
@@ -177,7 +190,7 @@ const computeDecorations = (view: EditorView, tablesOnly = false) => {
 
 	// Add a decoration to all lines between the document position [from] up to
 	// and including the position [to].
-	const addDecorationToLines = (from: number, to: number, decoration: Decoration) => {
+	const addDecorationToLines = (from: number, to: number, decoration: Decoration, order = 0) => {
 		let pos = from;
 		while (pos <= to) {
 			const line = view.state.doc.lineAt(pos);
@@ -185,6 +198,7 @@ const computeDecorations = (view: EditorView, tablesOnly = false) => {
 				pos: line.from,
 				length: 0,
 				decoration,
+				order,
 			});
 
 			// Move to the next line
@@ -197,6 +211,7 @@ const computeDecorations = (view: EditorView, tablesOnly = false) => {
 			pos: from,
 			length: to - from,
 			decoration,
+			order: 0,
 		});
 	};
 
@@ -218,6 +233,9 @@ const computeDecorations = (view: EditorView, tablesOnly = false) => {
 				if (nodeNameToLineDecoration.hasOwnProperty(node.name)) {
 					const decoration = nodeNameToLineDecoration[node.name];
 					addDecorationToLines(viewFrom, viewTo, decoration);
+					if (node.name.startsWith('ATXHeading') || node.name.startsWith('SetextHeading')) {
+						addDecorationToLines(viewFrom, viewTo, headingMeasureGuard, 1);
+					}
 					blockDecorated = true;
 				}
 
@@ -242,7 +260,7 @@ const computeDecorations = (view: EditorView, tablesOnly = false) => {
 	}
 
 	// Decorations need to be sorted in ascending order first by start position,
-	// then by length. Adding items to the RangeSetBuilder in an incorrect order
+	// then by length and side. Adding items to the RangeSetBuilder in an incorrect order
 	// causes an exception to be thrown.
 	decorations.sort((a, b) => {
 		const posComparison = a.pos - b.pos;
@@ -251,7 +269,7 @@ const computeDecorations = (view: EditorView, tablesOnly = false) => {
 		}
 
 		const lengthComparison = a.length - b.length;
-		return lengthComparison;
+		return lengthComparison || a.order - b.order;
 	});
 
 	const decorationBuilder = new RangeSetBuilder<Decoration>();

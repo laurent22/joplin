@@ -6,7 +6,7 @@ import {
 
 import { View } from 'react-native';
 import Logger from '@joplin/utils/Logger';
-import { Props, WebViewControl } from './types';
+import { Props, scrollInputMessage, scrollInputScript, WebViewControl } from './types';
 import { JSDOM } from 'jsdom';
 import useCss from './utils/useCss';
 import polyfillScrollFunctions from './utils/polyfillScrollFunctions';
@@ -44,6 +44,8 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 
 	const onMessageRef = useRef(props.onMessage);
 	onMessageRef.current = props.onMessage;
+	const onScrollInputRef = useRef(props.onScrollInput);
+	onScrollInputRef.current = props.onScrollInput;
 
 	const { injectedJs: cssInjectedJavaScript } = useCss(
 		injectJs,
@@ -52,7 +54,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 
 	// Don't re-load when injected JS changes. This should match the behavior of the native webview.
 	const injectedJavaScriptRef = useRef(props.injectedJavaScript);
-	injectedJavaScriptRef.current = props.injectedJavaScript + cssInjectedJavaScript;
+	injectedJavaScriptRef.current = props.injectedJavaScript + cssInjectedJavaScript + (onScrollInputRef.current ? scrollInputScript : '');
 
 	useEffect(() => {
 		// JSDOM polyfills
@@ -114,7 +116,11 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 		dom.window.setWebViewApi({
 			postMessage: (message: unknown) => {
 				logger.debug('Got message', message);
-				onMessageRef.current({ nativeEvent: { data: message as string } });
+				if (message === scrollInputMessage) {
+					onScrollInputRef.current?.();
+				} else {
+					onMessageRef.current({ nativeEvent: { data: message as string } });
+				}
 			},
 		});
 
@@ -138,7 +144,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 	}, [dom]);
 
 	// HACK: Allow wrapper testing logic to access the DOM.
-	const additionalProps: Record<string, unknown> = { window: dom?.window };
+	const additionalProps: Record<string, unknown> = { window: dom?.window, onScroll: props.onScroll, onTouchMove: props.onScrollInput };
 	return (
 		<View style={props.style} testID={props.testID} {...additionalProps}/>
 	);
