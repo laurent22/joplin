@@ -201,7 +201,7 @@
     "mustache": "4.2.0",
     "nan": "2.28.0",
     "node-notifier": "10.0.1",
-    "node-rsa": "1.1.1",
+    "node-rsa": "2.0.0",
     "pdfjs-dist": "3.11.174",
     "pretty-bytes": "5.6.0",
     "re-resizable": "6.11.2",

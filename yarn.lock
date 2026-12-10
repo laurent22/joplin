@@ -12722,7 +12722,7 @@ __metadata:
     mustache: "npm:4.2.0"
     nan: "npm:2.28.0"
     node-notifier: "npm:10.0.1"
-    node-rsa: "npm:1.1.1"
+    node-rsa: "npm:2.0.0"
     onnxruntime-node: "npm:1.27.0"
     pdfjs-dist: "npm:3.11.174"
     pretty-bytes: "npm:5.6.0"
@@ -13096,7 +13096,7 @@ __metadata:
     node-diff3: "npm:3.2.1"
     node-notifier: "npm:10.0.1"
     node-persist: "npm:3.1.3"
-    node-rsa: "npm:1.1.1"
+    node-rsa: "npm:2.0.0"
     onnxruntime-node: "npm:1.27.0"
     pdf-lib: "npm:1.17.1"
     pdfjs-dist: "npm:3.11.174"
@@ -37529,7 +37529,7 @@ __metadata:
     jest: "npm:30.4.2"
     keytar: "npm:7.9.0"
     md5: "npm:2.3.0"
-    node-rsa: "npm:1.1.1"
+    node-rsa: "npm:2.0.0"
     open: "npm:8.4.2"
     proper-lockfile: "npm:4.1.2"
     redux: "npm:4.2.1"
@@ -42784,7 +42784,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-rsa@npm:1.1.1, node-rsa@npm:^1.1.1":
+"node-rsa@npm:2.0.0":
+  version: 2.0.0
+  resolution: "node-rsa@npm:2.0.0"
+  dependencies:
+    "@noble/hashes": "npm:^2.2.0"
+  checksum: 10/0b4a6456cbc4cd6d5eb810bc9b1b098841d5e358e7344003471a9fdfa1bae0c2e3a44b1bcadcbada1fc7f4e61e570defca1a816e4be9f7a5ba9e7b576a3103f0
+  languageName: node
+  linkType: hard
+
+"node-rsa@npm:^1.1.1":
   version: 1.1.1
   resolution: "node-rsa@npm:1.1.1"
   dependencies:
