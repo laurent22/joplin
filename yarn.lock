@@ -20864,15 +20864,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv-errors@npm:3.0.0":
-  version: 3.0.0
-  resolution: "ajv-errors@npm:3.0.0"
-  peerDependencies:
-    ajv: ^8.0.1
-  checksum: 10/bd3403f8547dc12f7417c40b6a003f6d891c0123e365b4b3cd9fffb0edd29100ae682b92ef47dcb3a3b4642a702a246873d3758c3fb92e24dfa3443f97476421
-  languageName: node
-  linkType: hard
-
 "ajv-formats@npm:^2.1.1":
   version: 2.1.1
   resolution: "ajv-formats@npm:2.1.1"
@@ -20904,18 +20895,6 @@ __metadata:
   peerDependencies:
     ajv: ^8.8.2
   checksum: 10/5021f96ab7ddd03a4005326bd06f45f448ebfbb0fe7018b1b70b6c28142fa68372bda2057359814b83fd0b2d4c8726c297f0a7557b15377be7b56ce5344533d8
-  languageName: node
-  linkType: hard
-
-"ajv@npm:8.20.0, ajv@npm:^8.18.0":
-  version: 8.20.0
-  resolution: "ajv@npm:8.20.0"
-  dependencies:
-    fast-deep-equal: "npm:^3.1.3"
-    fast-uri: "npm:^3.0.1"
-    json-schema-traverse: "npm:^1.0.0"
-    require-from-string: "npm:^2.0.2"
-  checksum: 10/5ce59c0537f4c2aca9a758b412659ec70acb4d5dde971c10ecf21d2e3d799f99acdb4a08e1f5fb2e067c8542930398aae793bb996bb07d3feb81dae22fe2ada9
   languageName: node
   linkType: hard
 
@@ -20952,6 +20931,18 @@ __metadata:
     require-from-string: "npm:^2.0.2"
     uri-js: "npm:^4.2.2"
   checksum: 10/b406f3b79b5756ac53bfe2c20852471b08e122bc1ee4cde08ae4d6a800574d9cd78d60c81c69c63ff81e4da7cd0b638fafbb2303ae580d49cf1600b9059efb85
+  languageName: node
+  linkType: hard
+
+"ajv@npm:^8.18.0":
+  version: 8.20.0
+  resolution: "ajv@npm:8.20.0"
+  dependencies:
+    fast-deep-equal: "npm:^3.1.3"
+    fast-uri: "npm:^3.0.1"
+    json-schema-traverse: "npm:^1.0.0"
+    require-from-string: "npm:^2.0.2"
+  checksum: 10/5ce59c0537f4c2aca9a758b412659ec70acb4d5dde971c10ecf21d2e3d799f99acdb4a08e1f5fb2e067c8542930398aae793bb996bb07d3feb81dae22fe2ada9
   languageName: node
   linkType: hard
 
@@ -43023,12 +43014,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"npm-package-json-lint@npm:10.5.0":
-  version: 10.5.0
-  resolution: "npm-package-json-lint@npm:10.5.0"
+"npm-package-json-lint@npm:10.5.1":
+  version: 10.5.1
+  resolution: "npm-package-json-lint@npm:10.5.1"
   dependencies:
-    ajv: "npm:8.20.0"
-    ajv-errors: "npm:3.0.0"
     chalk: "npm:4.1.2"
     cosmiconfig: "npm:10.0.0"
     debug: "npm:4.4.3"
@@ -43043,7 +43032,7 @@ __metadata:
     validate-npm-package-name: "npm:8.0.0"
   bin:
     npmPkgJsonLint: dist/cli.js
-  checksum: 10/d52c59ef0e6bb3f4d711ee2baf962912c14f25df756c2c416b86feaf846a9d160dd75120732cf06f75a84a9720d0e09ff589e551ea2ec60a4cf2bb40db0e004c
+  checksum: 10/763a1f8c8f2bb3a3c4ee2432f9eb086a35eed98956662bfcde38db91c76c3c440f494741012cd651d95e836bbef6f9c9db2893857bf151f249863df90b46fd20
   languageName: node
   linkType: hard
 
@@ -49893,7 +49882,7 @@ __metadata:
     madge: "npm:8.0.0"
     node-gyp: "npm:12.4.0"
     nodemon: "npm:3.1.14"
-    npm-package-json-lint: "npm:10.5.0"
+    npm-package-json-lint: "npm:10.5.1"
     typescript: "npm:6.0.3"
   languageName: unknown
   linkType: soft
