@@ -926,6 +926,9 @@ describe('screens/Note/Note', () => {
 		const reopenedWindow = await getWebViewWindowById('MarkdownEditor');
 		await waitFor(() => expect((reopenedWindow.document.scrollingElement || reopenedWindow.document.documentElement).scrollTop).toBe(300));
 		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
+		await act(async () => {
+			await CommandService.instance().execute('selectedText');
+		});
 		await scrollMarkdownWebView(0, false);
 		expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toEqual({ source: 'webview', scrollTop: 300 });
 		reopened.unmount();

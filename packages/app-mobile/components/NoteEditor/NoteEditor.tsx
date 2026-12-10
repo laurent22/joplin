@@ -123,7 +123,12 @@ const useEditorControl = (
 ): EditorControl => {
 	return useMemo(() => {
 		const markProgrammaticScroll = (command: string) => {
-			if (command !== EditorCommandType.ShowSearch && command !== EditorCommandType.HideSearch && command !== EditorCommandType.ToggleSearch) {
+			if (
+				command !== EditorCommandType.ShowSearch
+				&& command !== EditorCommandType.HideSearch
+				&& command !== EditorCommandType.ToggleSearch
+				&& command !== EditorCommandType.SelectedText
+			) {
 				programmaticScrollRef.current?.();
 			}
 		};
