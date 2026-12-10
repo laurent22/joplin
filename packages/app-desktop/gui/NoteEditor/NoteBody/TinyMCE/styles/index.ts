@@ -12,7 +12,7 @@ export default function styles(props: NoteBodyEditorProps) {
 			flexDirection: 'row',
 			position: 'absolute',
 			height: theme.toolbarHeight,
-			zIndex: 2,
+			zIndex: 20, // Keep toolbar buttons (including toggleEditors) clickable above disabledOverlay
 			top: 0,
 			padding: theme.toolbarPadding,
 		};
