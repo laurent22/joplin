@@ -321,6 +321,72 @@ describe('api/sessions', () => {
 
 	});
 
+	test('should fallback to second LDAP server if first LDAP server throws Error', async () => {
+
+		const { user, password } = await createUserAndSession(1, false);
+
+		const ldapConfig = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap1.example.com',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		(ldapLogin as jest.Mock).mockClear();
+		config().ldap[0] = { ...ldapConfig };
+		config().ldap[1] = { ...ldapConfig, host: 'ldap://ldap2.example.com' };
+
+		try {
+			(ldapLogin as jest.Mock)
+				.mockRejectedValueOnce(new Error('Connection refused'))
+				.mockResolvedValueOnce(user);
+
+			const context = await postSession(user.email, password);
+			expect(ldapLogin).toHaveBeenCalledTimes(2);
+			expect(context.response.status).toBe(200);
+		} finally {
+			config().ldap.splice(1);
+		}
+
+	});
+
+	test('should return 500 if all enabled LDAP servers throw Error', async () => {
+
+		const ldapConfig = {
+			enabled: true,
+			userCreation: true,
+			host: 'ldap://ldap1.example.com',
+			mailAttribute: '',
+			fullNameAttribute: '',
+			baseDN: '',
+			bindDN: '',
+			bindPW: '',
+			tlsCaFile: '',
+		};
+
+		(ldapLogin as jest.Mock).mockClear();
+		config().ldap[0] = { ...ldapConfig };
+		config().ldap[1] = { ...ldapConfig, host: 'ldap://ldap2.example.com' };
+
+		try {
+			(ldapLogin as jest.Mock)
+				.mockRejectedValueOnce(new Error('LDAP 1 unreachable'))
+				.mockRejectedValueOnce(new Error('LDAP 2 unreachable'));
+
+			const context = await postSession('ldapfail@example.com', '123456');
+			expect(ldapLogin).toHaveBeenCalledTimes(2);
+			expect(context.response.status).toBe(500);
+		} finally {
+			config().ldap.splice(1);
+		}
+
+	});
+
 	test('should login with application credentials', async () => {
 
 		const { user, password, id } = await createApplicationCredentials();
