@@ -116,7 +116,7 @@
     "@react-native/babel-preset": "0.86.3",
     "@react-native/jest-preset": "0.86.3",
     "@react-native/metro-config": "0.86.3",
-    "@react-native/typescript-config": "0.86.3",
+    "@react-native/typescript-config": "0.87.0",
     "@sqlite.org/sqlite-wasm": "3.46.0-build2",
     "@testing-library/react-native": "13.2.0",
     "@types/fs-extra": "11.0.4",
