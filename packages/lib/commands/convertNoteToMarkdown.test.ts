@@ -194,6 +194,21 @@ describe('convertNoteToMarkdown', () => {
 		expect(originalNote.markup_language).toBe(blocked ? MarkupLanguage.Html : MarkupLanguage.Markdown);
 	});
 
+	it.each([
+		['a conflict note', { is_conflict: 1 }],
+		['a trashed note', { deleted_time: Date.now() }],
+	])('should not convert %s', async (_label, noteProps) => {
+		shim.showErrorDialog = jest.fn();
+		const folder = await Folder.save({ title: 'test_folder' });
+		const htmlNote = await Note.save({ title: 'test', body: '<p>Hello</p>', parent_id: folder.id, markup_language: MarkupLanguage.Html, ...noteProps });
+		state.selectedNoteIds = [htmlNote.id];
+
+		await convertHtmlToMarkdown.runtime().execute({ state, dispatch: jest.fn() });
+
+		expect(shim.showErrorDialog).toHaveBeenCalledTimes(1);
+		expect((await Note.load(htmlNote.id)).markup_language).toBe(MarkupLanguage.Html);
+	});
+
 	it('should convert a note that is not locked when note lock is enabled', async () => {
 		Setting.setValue('featureFlag.noteLock', true);
 		shim.showErrorDialog = jest.fn();

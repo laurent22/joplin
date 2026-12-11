@@ -69,6 +69,8 @@ export default async (conflictNoteId: string): Promise<KeepResult> => {
 			parent_id: original.parent_id,
 			is_conflict: 0,
 			conflict_original_id: '',
+		}, {
+			dispatchOptions: { preserveSelection: true },
 		});
 	} catch (error) {
 		logger.warn('Could not keep the conflict note', conflictNoteId, error);
