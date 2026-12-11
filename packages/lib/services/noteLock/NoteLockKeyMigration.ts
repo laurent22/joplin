@@ -20,6 +20,17 @@ const logger = Logger.create('NoteLockKeyMigration');
 
 // JEX or RAW backups running now. Counted, since two can run at once and the first to finish must not clear the flag.
 let backupExportsRunning = 0;
+// JEX or RAW imports running now. One that runs while a migration starts can add notes under the old key after the migration
+// has passed them.
+let backupImportsRunning = 0;
+
+// Saved at once rather than later with the other settings, since the item re-encrypted next is written straight away, and a
+// crash before a later save would leave that item depending on a key the flag does not protect.
+const markParkedKeyUsed = async () => {
+	if (Setting.value('noteLock.parkedKeyUsed')) return;
+	Setting.setValue('noteLock.parkedKeyUsed', true);
+	await Setting.saveAll();
+};
 
 export interface NoteLockKeyMigrationResult {
 	migrated: number;
@@ -50,6 +61,7 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 	if (noteLockKeyConflict()?.noteLockKey.id !== targetKey.id) throw new Error(_('The note lock key on the sync target changed. Please try again.'));
 	// Checked again in the same tick as the start, since a backup can start while the passwords are checked.
 	if (backupExportsRunning) throw new Error(_('Please wait until the current export has finished.'));
+	if (backupImportsRunning) throw new Error(_('Please wait until the current import has finished.'));
 	NoteLockSession.instance().setMigrating(true);
 	try {
 		onStarted?.();
@@ -67,7 +79,7 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 					continue;
 				}
 				const note = await Note.load(noteId, { useNoteLock: true, noteLockKey: localKey });
-				Setting.setValue('noteLock.parkedKeyUsed', true);
+				await markParkedKeyUsed();
 				// The note keeps its own "updated" date; updated_time still moves so the re-encrypted note syncs.
 				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false });
 				result.migrated++;
@@ -98,7 +110,7 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 				}
 				const plainBody = await NoteLockService.withDecryptedKey(scoped => scoped.decryptString(body), localKey);
 				const targetBody = await NoteLockService.withDecryptedKey(scoped => scoped.encryptString(plainBody), targetKey);
-				Setting.setValue('noteLock.parkedKeyUsed', true);
+				await markParkedKeyUsed();
 				// One millisecond later, so it is uploaded and other devices download it, while new history snapshots are still
 				// spaced from it as before.
 				await Revision.save({ id: revision.id, body_diff: Revision.createTextPatch('', targetBody), updated_time: revision.updated_time + 1 }, { autoTimestamp: false });
@@ -136,6 +148,18 @@ export const withBackupExportRunning = async <T>(format: string, run: ()=> Promi
 		return await run();
 	} finally {
 		if (--backupExportsRunning === 0) BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+	}
+};
+
+// A JEX or RAW backup brings in locked notes under the keys it was made with, so it must not run at the same time as a migration.
+export const withBackupImportRunning = async <T>(format: string, run: ()=> Promise<T>) => {
+	if (format !== ExportModuleOutputFormat.Jex && format !== ExportModuleOutputFormat.Raw) return run();
+	if (NoteLockSession.instance().isMigrating()) throw new Error(_('This cannot be done while a migration is in progress.'));
+	backupImportsRunning++;
+	try {
+		return await run();
+	} finally {
+		backupImportsRunning--;
 	}
 };
 
