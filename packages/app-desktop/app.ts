@@ -87,6 +87,7 @@ class Application extends BaseApplication {
 
 	private checkAllPluginStartedIID_: ReturnType<typeof setInterval> = null;
 	private initPluginServiceDone_ = false;
+	private conflictLeaveCancelled_ = false;
 	private ocrService_: OcrService;
 	private protocolHandler_: CustomContentProtocolHandler;
 
@@ -132,8 +133,15 @@ class Application extends BaseApplication {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Redux middleware signature; matches the base class which takes heterogeneous action types
 	protected async generalMiddleware(store: any, next: any, action: any) {
 		if (actionLeavesConflictNote(store.getState(), action)) {
+			if (this.conflictLeaveCancelled_) return null;
 			const leave = bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() });
-			if (!leave) return null;
+			if (!leave) {
+				this.conflictLeaveCancelled_ = true;
+				setTimeout(() => {
+					this.conflictLeaveCancelled_ = false;
+				}, 0);
+				return null;
+			}
 			next({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: false, windowId: store.getState().windowId });
 		}
 

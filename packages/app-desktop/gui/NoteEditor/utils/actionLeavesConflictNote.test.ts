@@ -13,6 +13,7 @@ describe('actionLeavesConflictNote', () => {
 		[{ type: 'NOTE_SELECT', id: 'conflictNote' }, false],
 		[{ type: 'NOTE_SELECT_TOGGLE', id: 'otherNote' }, true],
 		[{ type: 'FOLDER_SELECT', id: 'otherFolder' }, true],
+		[{ type: 'SEARCH_UPDATE' }, true],
 		[{ type: 'NOTE_UPDATE_ONE' }, false],
 	])('should ask before %j when the conflict has changes', (action, expected) => {
 		expect(actionLeavesConflictNote(makeState(true), action)).toBe(expected);
