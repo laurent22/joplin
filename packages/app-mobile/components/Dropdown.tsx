@@ -103,7 +103,7 @@ const Dropdown: React.FC<DropdownProps> = props => {
 
 	const itemRenderer = ({ item }: { item: DropdownListItem }) => {
 		const key = item.value ? item.value.toString() : '__null'; // The top item ("Move item to notebook...") has a null value.
-		const indentWidth = Math.min((item.depth ?? 0) * 32, dropdownWidth * 2 / 3);
+		const indentWidth = Math.min((item.depth ?? 0) * 24, dropdownWidth * 2 / 3);
 
 		return (
 			<TouchableOpacity
@@ -247,7 +247,7 @@ const useStyles = ({ itemCount, headerLayout, itemStyle, itemWrapperStyle, itemL
 	const { paddingTop: safeAreaTop, paddingBottom: safeAreaBottom } = useSafeAreaPadding();
 
 	return useMemo(() => {
-		const itemHeight = 60;
+		const itemHeight = 48;
 
 		const listHeight = Math.min(itemCount * itemHeight, windowHeight);
 
@@ -296,8 +296,8 @@ const useStyles = ({ itemCount, headerLayout, itemStyle, itemWrapperStyle, itemL
 				flexBasis: 'auto',
 				justifyContent: 'center',
 				height: itemHeight,
-				paddingLeft: 20,
-				paddingRight: 10,
+				paddingLeft: 16,
+				paddingRight: 8,
 			},
 			item: itemStyle ?? {},
 
