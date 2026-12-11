@@ -12722,7 +12722,7 @@ __metadata:
     mustache: "npm:4.2.0"
     nan: "npm:2.28.0"
     node-notifier: "npm:10.0.1"
-    node-rsa: "npm:1.1.1"
+    node-rsa: "npm:2.0.0"
     onnxruntime-node: "npm:1.27.0"
     pdfjs-dist: "npm:3.11.174"
     pretty-bytes: "npm:5.6.0"
@@ -13059,7 +13059,6 @@ __metadata:
     "@types/markdown-it": "npm:13.0.9"
     "@types/mustache": "npm:4.2.6"
     "@types/node": "npm:24.13.4"
-    "@types/node-rsa": "npm:1.1.4"
     "@types/react": "npm:19.1.10"
     "@types/react-dom": "npm:19.1.7"
     "@types/uuid": "npm:11.0.0"
@@ -13096,7 +13095,7 @@ __metadata:
     node-diff3: "npm:3.2.1"
     node-notifier: "npm:10.0.1"
     node-persist: "npm:3.1.3"
-    node-rsa: "npm:1.1.1"
+    node-rsa: "npm:2.0.0"
     onnxruntime-node: "npm:1.27.0"
     pdf-lib: "npm:1.17.1"
     pdfjs-dist: "npm:3.11.174"
@@ -18502,15 +18501,6 @@ __metadata:
     "@types/node": "npm:*"
     form-data: "npm:^4.0.4"
   checksum: 10/944d52214791ebba482ca1393a4f0d62b0dbac5f7343ff42c128b75d5356d8bcefd4df77771b55c1acd19d118e16e9bd5d2792819c51bc13402d1c87c0975435
-  languageName: node
-  linkType: hard
-
-"@types/node-rsa@npm:1.1.4":
-  version: 1.1.4
-  resolution: "@types/node-rsa@npm:1.1.4"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/72f17e6a45fd8556621bff9583ba2e3b278c88bba4f034692ff1586caba81563379e3204840476b5f6e2a281f3e9d2dbea238e4cc48e504186e20f4791b36dfd
   languageName: node
   linkType: hard
 
@@ -37520,7 +37510,7 @@ __metadata:
     jest: "npm:30.4.2"
     keytar: "npm:7.9.0"
     md5: "npm:2.3.0"
-    node-rsa: "npm:1.1.1"
+    node-rsa: "npm:2.0.0"
     open: "npm:8.4.2"
     proper-lockfile: "npm:4.1.2"
     redux: "npm:4.2.1"
@@ -42775,7 +42765,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-rsa@npm:1.1.1, node-rsa@npm:^1.1.1":
+"node-rsa@npm:2.0.0":
+  version: 2.0.0
+  resolution: "node-rsa@npm:2.0.0"
+  dependencies:
+    "@noble/hashes": "npm:^2.2.0"
+  checksum: 10/0b4a6456cbc4cd6d5eb810bc9b1b098841d5e358e7344003471a9fdfa1bae0c2e3a44b1bcadcbada1fc7f4e61e570defca1a816e4be9f7a5ba9e7b576a3103f0
+  languageName: node
+  linkType: hard
+
+"node-rsa@npm:^1.1.1":
   version: 1.1.1
   resolution: "node-rsa@npm:1.1.1"
   dependencies:
