@@ -481,7 +481,7 @@ describe('Synchronizer.noteLock', () => {
 		const run = reencryptLockedNotes('111111');
 		while (!NoteLockSession.instance().isMigrating()) await msleep(1);
 
-		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('Synchronisation is disabled until the re-encryption of your locked notes is finished.');
+		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('Synchronisation is disabled until the migration of your locked notes is finished.');
 		expect(await remoteNoteLockKeyId()).toBeUndefined();
 
 		release();
