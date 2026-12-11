@@ -2438,6 +2438,13 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			public: false,
 		},
 
+		// Set once a migration re-encrypts something to the parked key, so a sync keeps that key until the migration ends.
+		'noteLock.parkedKeyUsed': {
+			value: false,
+			type: SettingItemType.Bool,
+			public: false,
+		},
+
 		'featureFlag.autoUpdaterServiceEnabled': {
 			value: false,
 			type: SettingItemType.Bool,

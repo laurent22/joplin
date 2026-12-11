@@ -3,15 +3,40 @@ import { Dispatch } from 'redux';
 import { _, _n } from '../../locale';
 import type { NoteLockMigrationStatus } from '../../reducer';
 import Note from '../../models/Note';
+import Revision from '../../models/Revision';
+import BaseModel from '../../BaseModel';
+import { ExportModuleOutputFormat } from '../interop/types';
 import time from '../../time';
 import shim, { MessageBoxType } from '../../shim';
+import Setting from '../../models/Setting';
 import EncryptionService from '../e2ee/EncryptionService';
 import { adoptNoteLockKeyConflict, noteLockKeyConflict } from '../synchronizer/syncInfoUtils';
 import isNoteLockEnabled from './isNoteLockEnabled';
 import NoteLockKey, { DecryptedNoteLockKey } from './NoteLockKey';
 import NoteLockSession from './NoteLockSession';
+import NoteLockService from './NoteLockService';
 
 const logger = Logger.create('NoteLockKeyMigration');
+
+// JEX or RAW backups running now. Counted, since two can run at once and the first to finish must not clear the flag.
+let backupExportsRunning = 0;
+// JEX or RAW imports running now. One that runs while a migration starts can add notes under the old key after the migration
+// has passed them.
+let backupImportsRunning = 0;
+
+// Saved at once rather than later with the other settings, since the item re-encrypted next is written straight away, and a
+// crash before a later save would leave that item depending on a key the flag does not protect.
+const markParkedKeyUsed = async () => {
+	if (Setting.value('noteLock.parkedKeyUsed')) return;
+	Setting.setValue('noteLock.parkedKeyUsed', true);
+	try {
+		await Setting.saveAll();
+	} catch (error) {
+		// Left unset, so the next item tries to save it again before it is written.
+		Setting.setValue('noteLock.parkedKeyUsed', false);
+		throw error;
+	}
+};
 
 export interface NoteLockKeyMigrationResult {
 	migrated: number;
@@ -20,6 +45,8 @@ export interface NoteLockKeyMigrationResult {
 	failed: number;
 	// Still encrypted by sync, so their note lock body cannot be read yet. A retry once they are decrypted picks them up.
 	awaitingDecryption: number;
+	// Note history of locked notes, counted apart from the notes so a failed history version is not mistaken for a failed note.
+	failedRevisions: number;
 }
 
 // Re-encrypts the notes locked with the local key to the parked target key; notes already under it are left
@@ -35,9 +62,12 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 		id: conflict.noteLockKey.id,
 		plainText: await encryptionService.decryptMasterKeyContent(conflict.noteLockKey, targetPassword),
 	};
-	const result: NoteLockKeyMigrationResult = { migrated: 0, skipped: 0, failed: 0, awaitingDecryption: 0 };
+	const result: NoteLockKeyMigrationResult = { migrated: 0, skipped: 0, failed: 0, awaitingDecryption: 0, failedRevisions: 0 };
 	// A sync may have replaced the parked key while the passwords were checked. From here the sync leaves it alone.
 	if (noteLockKeyConflict()?.noteLockKey.id !== targetKey.id) throw new Error(_('The note lock key on the sync target changed. Please try again.'));
+	// Checked again in the same tick as the start, since a backup can start while the passwords are checked.
+	if (backupExportsRunning) throw new Error(_('Please wait until the current export has finished.'));
+	if (backupImportsRunning) throw new Error(_('Please wait until the current import has finished.'));
 	NoteLockSession.instance().setMigrating(true);
 	try {
 		onStarted?.();
@@ -55,6 +85,7 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 					continue;
 				}
 				const note = await Note.load(noteId, { useNoteLock: true, noteLockKey: localKey });
+				await markParkedKeyUsed();
 				// The note keeps its own "updated" date; updated_time still moves so the re-encrypted note syncs.
 				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false });
 				result.migrated++;
@@ -63,6 +94,36 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 				result.failed++;
 			}
 			// With the feature turned off the note was not re-encrypted, whether Note.save refused it or saved it ungated.
+			if (!isNoteLockEnabled()) throw new Error(_('The note lock key migration was cancelled because the note lock feature was turned off.'));
+		}
+		// A locked revision holds the whole note rather than a diff, so its body is re-encrypted on its own. Revisions under
+		// another key cannot be read here, so they are left as they are.
+		for (const revisionId of await Revision.lockedRevisionIds()) {
+			try {
+				const revision = await Revision.load(revisionId);
+				// Removed by the revision service since the list was read.
+				if (!revision) continue;
+				if (revision.encryption_applied) {
+					result.awaitingDecryption++;
+					continue;
+				}
+				const body = Revision.applyTextPatch('', revision.body_diff);
+				const { masterKeyId } = await encryptionService.decodeHeaderString(body, true);
+				if (masterKeyId === targetKey.id) continue;
+				if (masterKeyId !== localKey.id) {
+					result.skipped++;
+					continue;
+				}
+				const plainBody = await NoteLockService.withDecryptedKey(scoped => scoped.decryptString(body), localKey);
+				const targetBody = await NoteLockService.withDecryptedKey(scoped => scoped.encryptString(plainBody), targetKey);
+				await markParkedKeyUsed();
+				// One millisecond later, so it is uploaded and other devices download it, while new history snapshots are still
+				// spaced from it as before.
+				await Revision.save({ id: revision.id, body_diff: Revision.createTextPatch('', targetBody), updated_time: revision.updated_time + 1 }, { autoTimestamp: false });
+			} catch (error) {
+				logger.warn(`Could not migrate revision ${revisionId}:`, error);
+				result.failedRevisions++;
+			}
 			if (!isNoteLockEnabled()) throw new Error(_('The note lock key migration was cancelled because the note lock feature was turned off.'));
 		}
 	} finally {
@@ -85,16 +146,43 @@ export const confirmAndSkipNoteLockKeyMigration = async (dispatch: Dispatch) => 
 	return true;
 };
 
+// A JEX or RAW backup writes the note lock keys its locked notes need, so a migration must not start while one runs.
+export const withBackupExportRunning = async <T>(format: string, run: ()=> Promise<T>) => {
+	if (format !== ExportModuleOutputFormat.Jex && format !== ExportModuleOutputFormat.Raw) return run();
+	if (backupExportsRunning++ === 0) BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true });
+	try {
+		return await run();
+	} finally {
+		if (--backupExportsRunning === 0) BaseModel.dispatch({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+	}
+};
+
+// A JEX or RAW backup brings in locked notes under the keys it was made with, so it must not run at the same time as a migration.
+export const withBackupImportRunning = async <T>(format: string, run: ()=> Promise<T>) => {
+	if (format !== ExportModuleOutputFormat.Jex && format !== ExportModuleOutputFormat.Raw) return run();
+	if (NoteLockSession.instance().isMigrating()) throw new Error(_('This cannot be done while a migration is in progress.'));
+	backupImportsRunning++;
+	try {
+		return await run();
+	} finally {
+		backupImportsRunning--;
+	}
+};
+
 // Runs in the background once both passwords are accepted, so the app stays usable, and reports its progress for the
 // banners. A run with failures keeps the target key parked for a retry or a skip.
-export const startNoteLockKeyMigration = async (localPassword: string, targetPassword: string, dispatch: Dispatch, onStarted: ()=> void) => {
+export const startNoteLockKeyMigration = async (localPassword: string, targetPassword: string, dispatch: Dispatch, onStarted: ()=> void, bulkChangeRunning: boolean, backupExportRunning = false) => {
+	// A note locked by the bulk change after the migration passed it would stay under the local key.
+	if (bulkChangeRunning) throw new Error(_('Please wait until the current note lock change has finished.'));
+	// The backup would hold notes under the new key without the key file for it.
+	if (backupExportRunning) throw new Error(_('Please wait until the current export has finished.'));
 	let started = false;
 	let result: NoteLockKeyMigrationResult;
 	try {
 		result = await migrateLockedNotes(localPassword, targetPassword, () => {
 			started = true;
 			onStarted();
-			dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: true, failed: 0, skipped: 0, awaitingDecryption: 0 } });
+			dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: true, failed: 0, skipped: 0, awaitingDecryption: 0, failedRevisions: 0 } });
 		});
 	} catch (error) {
 		// Before the start the dialog is still open to show the error, after it the dialog is gone.
@@ -103,35 +191,26 @@ export const startNoteLockKeyMigration = async (localPassword: string, targetPas
 		await shim.showErrorDialog(error.message);
 		return;
 	}
-	if (!result.failed && !result.awaitingDecryption) finishNoteLockKeyMigration();
-	dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: false, failed: result.failed, skipped: result.skipped, awaitingDecryption: result.awaitingDecryption } });
+	if (!result.failed && !result.awaitingDecryption && !result.failedRevisions) finishNoteLockKeyMigration();
+	dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: false, failed: result.failed, skipped: result.skipped, awaitingDecryption: result.awaitingDecryption, failedRevisions: result.failedRevisions } });
 };
 
 // The notes a run left under the local key, so the banner offers a retry or a skip.
 export const notMigratedMessage = (status: NoteLockMigrationStatus) => {
 	const parts = [];
 	if (status.failed) parts.push(_n('%d locked note could not be migrated.', '%d locked notes could not be migrated.', status.failed, status.failed));
-	if (status.awaitingDecryption) parts.push(_n('%d locked note is still waiting to be decrypted and was not migrated yet.', '%d locked notes are still waiting to be decrypted and were not migrated yet.', status.awaitingDecryption, status.awaitingDecryption));
+	if (status.failedRevisions) parts.push(_n('%d note history version of a locked note could not be migrated.', '%d note history versions of locked notes could not be migrated.', status.failedRevisions, status.failedRevisions));
+	if (status.awaitingDecryption) parts.push(_n('%d locked item is still waiting to be decrypted and was not migrated yet.', '%d locked items are still waiting to be decrypted and were not migrated yet.', status.awaitingDecryption, status.awaitingDecryption));
 	return withSkippedCount(parts.join(' '), status);
 };
 
-// Notes already moved to the parked key need it, so a sync must not drop or replace it.
-export const parkedNoteLockKeyInUse = async () => {
-	const conflict = noteLockKeyConflict();
-	if (!conflict) return false;
-	for (const noteId of await Note.lockedNoteIds()) {
-		const { body, encryption_applied } = await Note.load(noteId, { fields: ['id', 'body', 'encryption_applied'] });
-		if (encryption_applied) continue;
-		try {
-			if ((await EncryptionService.instance().decodeHeaderString(body, true)).masterKeyId === conflict.noteLockKey.id) return true;
-		} catch {
-			// A body that is not note lock ciphertext cannot use the parked key.
-		}
-	}
-	return false;
+// Once a migration has moved anything to the parked key, a sync must not drop or replace it. A stored flag rather than
+// reading which key each locked item uses, since that would mean reading every locked item at sync time.
+export const parkedNoteLockKeyInUse = () => {
+	return !!noteLockKeyConflict() && Setting.value('noteLock.parkedKeyUsed');
 };
 
 export const withSkippedCount = (message: string, status: NoteLockMigrationStatus) => {
 	if (!status.skipped) return message;
-	return `${message} ${_n('%d locked note was skipped because it is locked with another key.', '%d locked notes were skipped because they are locked with another key.', status.skipped, status.skipped)}`;
+	return `${message} ${_n('%d locked item was skipped because it is locked with another key.', '%d locked items were skipped because they are locked with another key.', status.skipped, status.skipped)}`;
 };

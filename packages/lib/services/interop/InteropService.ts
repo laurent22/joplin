@@ -12,6 +12,7 @@ import isNoteLockEnabled from '../noteLock/isNoteLockEnabled';
 import NoteLockNote, { NoteLockNoteEntity } from '../noteLock/NoteLockNote';
 import { DecryptedNoteLockKey } from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
+import { withBackupImportRunning } from '../noteLock/NoteLockKeyMigration';
 import { NoteEntity } from '../database/types';
 import InteropService_Importer_Jex from './InteropService_Importer_Jex';
 import InteropService_Importer_Md from './InteropService_Importer_Md';
@@ -336,7 +337,7 @@ export default class InteropService {
 			options.destinationFolder = folder;
 		}
 
-		let result: ImportExportResult = { warnings: [] };
+		const result: ImportExportResult = { warnings: [] };
 
 		const importer = this.newModuleByFormat_(ModuleType.Importer, options.format, options.outputFormat);
 
@@ -344,10 +345,10 @@ export default class InteropService {
 			throw new Error('Resolved importer is not an importer');
 		}
 
-		await importer.init(options.path, options);
-		result = await importer.exec(result);
-
-		return result;
+		return withBackupImportRunning(options.format, async () => {
+			await importer.init(options.path, options);
+			return importer.exec(result);
+		});
 	}
 
 	private normalizeItemForExport<T extends Record<string, unknown>>(_itemType: ModelType, item: T): T {
@@ -379,6 +380,8 @@ export default class InteropService {
 	}
 
 	public async export(options: ExportOptions): Promise<ImportExportResult> {
+		// A running migration moves locked notes and keys under the export.
+		if (NoteLockSession.instance().isMigrating()) throw new Error(_('This cannot be done while a migration is in progress.'));
 		options = {
 			format: ExportModuleOutputFormat.Jex,
 			...options,

@@ -174,7 +174,7 @@ describe('WarningBanner', () => {
 
 	test('the note lock key conflict banner should link to the migration screen', () => {
 		Setting.setValue('featureFlag.noteLock', true);
-		Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: { id: 'sync-target-key' }, syncMigrationId: 'lineage' });
+		Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: { id: 'sync-target-key' } });
 		const mock = createMockStore();
 
 		render(<WarningBannerWrapper store={mock.store}/>);
@@ -187,7 +187,7 @@ describe('WarningBanner', () => {
 
 	test('the note lock migration banner should follow the run and be dismissed once it has completed', () => {
 		Setting.setValue('featureFlag.noteLock', true);
-		Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: { id: 'sync-target-key' }, syncMigrationId: 'lineage' });
+		Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: { id: 'sync-target-key' } });
 		const mock = createMockStore();
 		const setStatus = (value: unknown) => act(() => {
 			mock.store.dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value });
@@ -208,7 +208,7 @@ describe('WarningBanner', () => {
 		expect(mock.getRouteName()).toBe('NoteLockMigration');
 
 		setStatus({ running: false, failed: 0, skipped: 1 });
-		expect(screen.getByText(/has completed.*1 locked note was skipped/)).toBeVisible();
+		expect(screen.getByText(/has completed.*1 locked item was skipped/)).toBeVisible();
 		fireEvent.press(screen.getByText(/has completed/));
 		expect(mock.store.getState().noteLockMigrationStatus).toBeNull();
 	});
