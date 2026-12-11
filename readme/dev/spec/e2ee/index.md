@@ -106,4 +106,4 @@ Even with E2EE enabled, Joplin currently needs to upload certain items to the sy
 - Published notes, notebooks, and their attachments
 - Items in folders shared without a master key, for example by a user with E2EE disabled
 
-A malicious sync target can mark private items as published or shared, to make a client upload them unencrypted. With E2EE enabled, these uploads are held back unless the per-device setting `encryption.allowUnencryptedUploads` ("Allow publishing with end-to-end encryption on") is enabled.
+A malicious sync target can mark private items as published or shared, to make a client upload them unencrypted. With E2EE enabled, these uploads are held back unless the per-device setting `encryption.allowUnencryptedUploads` ("Allow unencrypted uploads when end-to-end encryption is on") is enabled.

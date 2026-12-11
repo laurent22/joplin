@@ -1,11 +1,10 @@
 import Logger from '@joplin/utils/Logger';
 import Setting from '../models/Setting';
 import shim from '../shim';
-import { basename, toSystemSlashes } from '../path-utils';
 import time from '../time';
 import { NoteEntity } from './database/types';
 import Note from '../models/Note';
-import { openFileWithExternalEditor } from './ExternalEditWatcher/utils';
+import { noteFilename, noteFilenameIdToken, noteFilenameToIdToken, openFileWithExternalEditor } from './ExternalEditWatcher/utils';
 import AsyncActionQueue from '../AsyncActionQueue';
 import { EventEmitter } from 'events';
 import * as chokidar from 'chokidar';
@@ -33,11 +32,11 @@ export default class ExternalEditWatcher {
 	private watcher_: any = null;
 	private changeEventQueue_: AsyncActionQueue<ChangeEventContext>;
 	private eventEmitter_: EventEmitter = new EventEmitter();
-	private skipNextChangeEvent_: Map<ItemId, boolean> = new Map();
 	private lastNoteContentHash_: Map<ItemId, string> = new Map();
+	// The path is fixed when watching starts, so that renaming the note doesn't move the file under the editor.
+	private noteFilePaths_: Map<ItemId, string> = new Map();
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See watcher_ above
 	private chokidar_: any = chokidar;
-	private watcherReady_: Promise<void> = null;
 
 	private static instance_: ExternalEditWatcher;
 
@@ -99,7 +98,7 @@ export default class ExternalEditWatcher {
 	}
 
 	public tempDir() {
-		return Setting.value('profileDir');
+		return `${Setting.value('tempDir')}/edited_notes`;
 	}
 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- EventEmitter events carry heterogeneous payloads by name; per-event typing would need a string-literal map across all callers
@@ -126,10 +125,8 @@ export default class ExternalEditWatcher {
 		if (!this.watcher_) {
 			this.watcher_ = this.chokidar_.watch(fileToWatch, {
 				useFsEvents: false,
-			});
-
-			this.watcherReady_ = new Promise<void>(resolve => {
-				this.watcher_.on('ready', () => resolve());
+				// Filenames include the note title, which may contain glob characters such as "(" or "[".
+				disableGlobbing: true,
 			});
 
 			this.watcher_.on('all', async (event: string, path: string) => {
@@ -142,15 +139,11 @@ export default class ExternalEditWatcher {
 					// we keep watching anyway.
 					// See: https://github.com/laurent22/joplin/issues/710#issuecomment-420997167
 					// this.watcher_.unwatch(path);
-				} else if (event === 'change') {
-					const id = this.noteFilePathToId_(path);
-
-					if (!this.skipNextChangeEvent_.has(id)) {
-						this.changeEventQueue_.push(() => this.onNoteChange_(path), { path });
-					} else {
-						this.logger().debug('ExternalEditWatcher: Skipping this event.');
-						this.skipNextChangeEvent_.delete(id);
-					}
+				} else if (event === 'change' || event === 'add') {
+					// An edit made before chokidar's initial scan, or by an editor that saves by replacing
+					// the file, comes as "add". Events caused by our own writes are ignored by the content
+					// hash check in onNoteChange_.
+					this.changeEventQueue_.push(() => this.onNoteChange_(path), { path });
 				} else if (event === 'error') {
 					this.logger().error('ExternalEditWatcher: error');
 				}
@@ -164,6 +157,8 @@ export default class ExternalEditWatcher {
 
 	private async onNoteChange_(path: string) {
 		const id = this.noteFilePathToId_(path);
+		if (!id) return;
+
 		const note = await Note.load(id);
 
 		if (!note) {
@@ -225,55 +220,30 @@ export default class ExternalEditWatcher {
 		this.lastNoteContentHash_.set(id, contentHash);
 	}
 
-	private noteIdToFilePath_(noteId: string) {
-		return `${this.tempDir()}/edit-${noteId}.md`;
+	private newNoteFilePath_(note: NoteEntity) {
+		const shortToken = noteFilenameIdToken(note.id, true);
+		const shortTokenTaken = this.watchedFiles().some(path => noteFilenameToIdToken(path) === shortToken);
+		const idToken = shortTokenTaken ? noteFilenameIdToken(note.id, false) : shortToken;
+		return `${this.tempDir()}/${noteFilename(note.title, idToken)}`;
 	}
 
+	// Matching on the id token rather than the full path, because the file system may return the
+	// title part with a different Unicode normalisation (e.g. NFD on macOS).
 	private noteFilePathToId_(path: string) {
-		const pathParts = toSystemSlashes(path, 'linux').split('/');
-		if (!pathParts.length) throw new Error(`Invalid path: ${path}`);
-		const fileName = pathParts[pathParts.length - 1];
-		const fileNameParts = fileName.split('.');
-		fileNameParts.pop();
-		const idParts = fileNameParts[0].split('-');
-		return idParts[1];
+		const idToken = noteFilenameToIdToken(path);
+		if (!idToken) return null;
+		for (const [noteId, watchedPath] of this.noteFilePaths_) {
+			if (noteFilenameToIdToken(watchedPath) === idToken) return noteId;
+		}
+		return null;
 	}
 
 	public watchedFiles() {
-		if (!this.watcher_) return [];
-
-		const output = [];
-		const watchedPaths = this.watcher_.getWatched();
-
-		for (const dirName in watchedPaths) {
-			if (!watchedPaths.hasOwnProperty(dirName)) continue;
-
-			for (let i = 0; i < watchedPaths[dirName].length; i++) {
-				const f = watchedPaths[dirName][i];
-				output.push(`${this.tempDir()}/${f}`);
-			}
-		}
-
-		return output;
+		return [...this.noteFilePaths_.values()];
 	}
 
 	public noteIsWatched(note: NoteEntity) {
-		if (!this.watcher_) return false;
-
-		const noteFilename = basename(this.noteIdToFilePath_(note.id));
-
-		const watchedPaths = this.watcher_.getWatched();
-
-		for (const dirName in watchedPaths) {
-			if (!watchedPaths.hasOwnProperty(dirName)) continue;
-
-			for (let i = 0; i < watchedPaths[dirName].length; i++) {
-				const f = watchedPaths[dirName][i];
-				if (f === noteFilename) return true;
-			}
-		}
-
-		return false;
+		return this.noteFilePaths_.has(note.id);
 	}
 
 	public async openAndWatch(note: NoteEntity) {
@@ -282,13 +252,10 @@ export default class ExternalEditWatcher {
 			return;
 		}
 
-		const filePath = await this.writeNoteToFile_(note);
-		if (!filePath) return;
+		const filePath = this.noteFilePaths_.get(note.id) ?? this.newNoteFilePath_(note);
+		await this.writeNoteToFile_(note, filePath);
+		this.noteFilePaths_.set(note.id, filePath);
 		this.watch(filePath);
-
-		// A save made before Chokidar's initial scan completes is folded into its "add" event,
-		// which we ignore, so the change would be lost.
-		await this.watcherReady_;
 
 		await openFileWithExternalEditor(filePath, this.bridge_());
 
@@ -306,12 +273,14 @@ export default class ExternalEditWatcher {
 
 		if (flushPendingChanges) await this.changeEventQueue_.processAllNow();
 
-		const filePath = this.noteIdToFilePath_(noteId);
-		if (this.watcher_) this.watcher_.unwatch(filePath);
-		await shim.fsDriver().remove(filePath);
+		const filePath = this.noteFilePaths_.get(noteId);
+		if (filePath) {
+			if (this.watcher_) this.watcher_.unwatch(filePath);
+			await shim.fsDriver().remove(filePath);
+		}
 
+		this.noteFilePaths_.delete(noteId);
 		this.lastNoteContentHash_.delete(noteId);
-		this.skipNextChangeEvent_.delete(noteId);
 		this.dispatch({
 			type: 'NOTE_FILE_WATCHER_REMOVE',
 			id: noteId,
@@ -329,9 +298,8 @@ export default class ExternalEditWatcher {
 
 		if (this.watcher_) this.watcher_.close();
 		this.watcher_ = null;
-		this.watcherReady_ = null;
-		this.skipNextChangeEvent_.clear();
 		this.lastNoteContentHash_.clear();
+		this.noteFilePaths_.clear();
 		this.logger().info('ExternalEditWatcher: Stopped watching all files');
 		this.dispatch({
 			type: 'NOTE_FILE_WATCHER_CLEAR',
@@ -348,25 +316,13 @@ export default class ExternalEditWatcher {
 
 		this.logger().debug(`ExternalEditWatcher: Update note file: ${note.id}`);
 
-		// When the note file is updated programmatically, we skip the next change event to
-		// avoid update loops. We only want to listen to file changes made by the user.
-		this.skipNextChangeEvent_.set(note.id, true);
-
-		await this.writeNoteToFile_(note);
+		await this.writeNoteToFile_(note, this.noteFilePaths_.get(note.id));
 	}
 
-	private async writeNoteToFile_(note: NoteEntity) {
-		if (!note || !note.id) {
-			this.logger().warn('ExternalEditWatcher: Cannot update note file: ', note);
-			return null;
-		}
-
-		const filePath = this.noteIdToFilePath_(note.id);
+	private async writeNoteToFile_(note: NoteEntity, filePath: string) {
 		const noteContent = await Note.serializeForEdit(note);
-
+		await shim.fsDriver().mkdir(this.tempDir());
 		await shim.fsDriver().writeFile(filePath, noteContent, 'utf-8');
 		this.lastNoteContentHash_.set(note.id, hashNoteContent(noteContent));
-
-		return filePath;
 	}
 }

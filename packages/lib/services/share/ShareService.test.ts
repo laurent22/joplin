@@ -1,6 +1,6 @@
 import { newlyPublishedConfirmations } from '../synchronizer/utils/plaintextUploadHeldBackItems';
 import Note from '../../models/Note';
-import { createFolderTree, encryptionService, loadEncryptionMasterKey, msleep, resourceService, setupDatabaseAndSynchronizer, simulateReadOnlyShareEnv, supportDir, switchClient, synchronizer, synchronizerStart } from '../../testing/test-utils';
+import { createFolderTree, encryptionService, loadEncryptionMasterKey, msleep, resourceService, setupDatabaseAndSynchronizer, simulateReadOnlyShareEnv, supportDir, switchClient, synchronizer, synchronizerStart, withLogLevel } from '../../testing/test-utils';
 import ShareService, { ApiShare, PublicKeyStatus, UserPublicKeyResponse } from './ShareService';
 import { ShareType, StateShare } from './reducer';
 import { NoteEntity, ResourceEntity } from '../database/types';
@@ -20,6 +20,7 @@ import Setting from '../../models/Setting';
 import { ModelType } from '../../BaseModel';
 import { remoteNotesFoldersResources } from '../../testing/test-utils-synchronizer';
 import mockShareService from '../../testing/share/mockShareService';
+import JoplinError from '../../JoplinError';
 
 const testImagePath = `${supportDir}/photo.jpg`;
 
@@ -698,7 +699,7 @@ describe('ShareService', () => {
 		await expect(restartedService.refreshShares()).rejects.toThrow('Share has invalid master key ID');
 
 		await Note.save({ id: note.id, body: 'new secret' });
-		await synchronizerStart();
+		await withLogLevel(LogLevel.None, () => synchronizerStart());
 
 		await expectNotUploadedUnencrypted(note.id);
 	});
@@ -727,6 +728,7 @@ describe('ShareService', () => {
 
 		let failNextResponse = false;
 		const acceptedShareUserIds: string[] = [];
+		const deletedShareUserIds: string[] = [];
 		const service = mockShareService({
 			onExec: async (method, path, _query, body) => {
 				const match = path.match(/^api\/share_users\/(.*)$/);
@@ -735,6 +737,7 @@ describe('ShareService', () => {
 						failNextResponse = false;
 						throw new Error('Network error');
 					}
+					if (deletedShareUserIds.includes(match[1])) throw new JoplinError('Not Found', 404);
 					if ((body as { status: number }).status === 1) acceptedShareUserIds.push(match[1]);
 					return null;
 				}
@@ -748,7 +751,7 @@ describe('ShareService', () => {
 		};
 		const share = (id: string): StateShare => ({ id, type: ShareType.Folder, folder_id: '', note_id: '', master_key_id: '' });
 
-		return { service, share, invitationMasterKey, acceptedShareUserIds, failNextResponse: () => { failNextResponse = true; } };
+		return { service, share, invitationMasterKey, acceptedShareUserIds, deletedShareUserIds, failNextResponse: () => { failNextResponse = true; } };
 	};
 
 	const acceptedMasterKeyId = '0123456789abcdef0123456789abcdef';
@@ -782,6 +785,13 @@ describe('ShareService', () => {
 		await service.respondInvitation('share_user_1', share('share_1'), masterKey, true);
 
 		expect(acceptedShareUserIds).toEqual(['share_user_1']);
+	});
+
+	it('should treat rejecting an invitation that no longer exists as success', async () => {
+		const { service, share, deletedShareUserIds } = await setUpInvitationTest();
+		deletedShareUserIds.push('share_user_1');
+
+		await expect(service.respondInvitation('share_user_1', share('share_1'), null, false)).resolves.not.toThrow();
 	});
 
 	it.each([

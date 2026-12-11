@@ -36,7 +36,7 @@ describe('pdfSource', () => {
 	// 	const pdf = new PdfDocument(document);
 	// 	await expect(async () => {
 	// 		await pdf.loadDoc('');
-	// 	}).rejects.toThrowError();
+	// 	}).rejects.toThrow();
 	// });
 
 	test('should get correct page size', async () => {

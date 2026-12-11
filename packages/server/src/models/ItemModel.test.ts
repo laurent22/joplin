@@ -12,6 +12,7 @@ import { isSqlite } from '../db';
 import { ModelType } from '@joplin/lib/BaseModel';
 import { Item } from '../services/database/types';
 import { NoteEntity } from '@joplin/lib/services/database/types';
+import Logger, { LogLevel } from '@joplin/utils/Logger';
 
 // Gives user1 access to a note shared by user2, and to their own private note with the same name. The API no longer
 // allows getting into this state, but accounts that got into it before still have it.
@@ -753,10 +754,16 @@ describe('ItemModel', () => {
 			content: Buffer.from('original'),
 		});
 
+		const logSpy = jest.spyOn(Logger.prototype, 'log');
+
 		const savedItem = await models().item().saveForUser(user1.id, {
 			name,
 			content: Buffer.from('retried'),
 		});
+
+		// The recovered constraint error must not be logged, as it counts towards error alerts
+		expect(logSpy.mock.calls.filter(call => call[0] === LogLevel.Error)).toEqual([]);
+		logSpy.mockRestore();
 
 		const allItems = await models().item().all();
 		expect(allItems.length).toBe(1);
