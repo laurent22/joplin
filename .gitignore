@@ -1317,6 +1317,7 @@ packages/editor/ProseMirror/plugins/joplinEditablePlugin/showCreateEditablePromp
 packages/editor/ProseMirror/plugins/joplinEditablePlugin/utils/createEditorDialog.js
 packages/editor/ProseMirror/plugins/joplinEditablePlugin/utils/postProcessRenderedHtml.js
 packages/editor/ProseMirror/plugins/joplinEditorApiPlugin.js
+packages/editor/ProseMirror/plugins/keymapPlugin.test.js
 packages/editor/ProseMirror/plugins/keymapPlugin.js
 packages/editor/ProseMirror/plugins/linkTooltipPlugin.test.js
 packages/editor/ProseMirror/plugins/linkTooltipPlugin.js

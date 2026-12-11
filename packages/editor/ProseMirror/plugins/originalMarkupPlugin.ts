@@ -106,6 +106,7 @@ const originalMarkupPlugin = (htmlToMarkup: (html: Node)=> string) => {
 				return addMissingMarkup(state.doc, decorations);
 			},
 			apply: (tr, value, oldState, newState) => {
+				if (!tr.docChanged) return value;
 				value = value.map(tr.mapping, tr.doc);
 
 				// Remove all outdated values
