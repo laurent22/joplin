@@ -17,6 +17,10 @@ const createPotFile = async (potFilePath: string) => {
 	htmlParser.parseFile(`${websiteAssetsDir}/templates/front.mustache`);
 	htmlParser.parseFile(`${websiteAssetsDir}/templates/plans.mustache`);
 	htmlParser.parseFile(`${websiteAssetsDir}/templates/partials/plan.mustache`);
+	htmlParser.parseFile(`${websiteAssetsDir}/templates/partials/navbar.mustache`);
+	htmlParser.parseFile(`${websiteAssetsDir}/templates/partials/footer.mustache`);
+	htmlParser.parseFile(`${websiteAssetsDir}/templates/partials/joplinCloudButton.mustache`);
+	htmlParser.parseFile(`${websiteAssetsDir}/templates/partials/supportButton.mustache`);
 
 	extractor.savePotFile(potFilePath);
 };

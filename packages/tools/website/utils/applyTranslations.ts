@@ -16,6 +16,7 @@ const trimHtml = (content: string) => {
 		.replace(/\t+$/, '');
 };
 
+
 const findTranslation = (englishString: string, translations: Translations): string => {
 	const stringsToTry = unique([
 		englishString,
@@ -23,16 +24,20 @@ const findTranslation = (englishString: string, translations: Translations): str
 		englishString.replace(/<br \/>/gi, '<br>'),
 		englishString
 			.replace(/&apos;/gi, '\'')
-			.replace(/&quot;/gi, '"'),
+			.replace(/&quot;/gi, '"')
+			.replace(/&copy;/gi, '©'),
 	]) as string[];
 
 	for (const stringToTry of stringsToTry) {
 		// Note that we don't currently support plural forms for the website
-		if (translations[stringToTry] && translations[stringToTry].length) return translations[stringToTry][0];
+		if (translations[stringToTry]?.[0]?.trim()) {
+			return translations[stringToTry][0];
+		}
 	}
 
 	return englishString;
 };
+
 
 const encodeHtml = (decodedText: string): string => {
 	return htmlentities(decodedText)
