@@ -34,6 +34,10 @@ export const runtime = (): CommandRuntime => {
 			const notes: NoteEntity[] = await Note.loadItemsByIdsOrFail(noteIds);
 
 			try {
+				const conflictOrTrashedNote = notes.find(note => note.markup_language !== MarkupLanguage.Markdown && (note.is_conflict || note.deleted_time));
+				if (conflictOrTrashedNote) {
+					throw new Error(_('Move the note out of the conflicts or trash before converting it: "%s"', conflictOrTrashedNote.title));
+				}
 				const firstLockedNote = isNoteLockEnabled() ? notes.find(note => note.markup_language !== MarkupLanguage.Markdown && NoteLockNote.isLocked(note)) : null;
 				if (firstLockedNote && !NoteLockSession.instance().isUnlocked()) {
 					throw new Error(_('Cannot convert locked note: "%s"', firstLockedNote.title));
