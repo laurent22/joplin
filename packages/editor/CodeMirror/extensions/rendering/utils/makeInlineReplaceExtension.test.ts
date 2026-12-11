@@ -8,6 +8,7 @@ import replaceLinks from '../replaceLinks';
 import visibleEditorText from '../../../testing/visibleEditorText';
 import backspaceOnce from '../../../testing/backspaceOnce';
 import { focus } from '@joplin/lib/utils/focusHandler';
+import { findNext, openSearchPanel, search, SearchQuery, searchPanelOpen, setSearchQuery } from '@codemirror/search';
 
 jest.retryTimes(2);
 
@@ -184,6 +185,51 @@ describe('makeInlineReplaceExtension', () => {
 		} finally {
 			editor.destroy();
 			otherInput.remove();
+		}
+	});
+
+	it.each([
+		{ markdown: '[label](https://example.com)', query: 'example', renderedText: 'label', tags: ['Link'], extensions: [replaceLinks] },
+		{ markdown: '<span style="color: red">text</span>', query: 'color', renderedText: 'text', tags: ['HTMLTag'], extensions: [replaceInlineHtml] },
+	])('should show a search match in hidden syntax for $markdown', async ({ markdown, query, renderedText, tags, extensions }) => {
+		const matchFrom = markdown.indexOf(query);
+		const editor = await createTestEditor(markdown, EditorSelection.range(matchFrom, matchFrom + query.length), tags, [...extensions, search()]);
+		document.body.appendChild(editor.dom);
+		try {
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe(renderedText);
+			openSearchPanel(editor);
+			expect(searchPanelOpen(editor.state)).toBe(true);
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe(markdown);
+			editor.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: query })) });
+			editor.dispatch({ selection: EditorSelection.cursor(markdown.length) });
+			findNext(editor);
+			expect(editor.state.selection.main.from).toBe(matchFrom);
+			expect(editor.state.selection.main.to).toBe(matchFrom + query.length);
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe(markdown);
+		} finally {
+			editor.destroy();
+		}
+	});
+
+	it('should keep the old cursor line rendered while focusing an editor during a click', async () => {
+		const editor = await createTestEditor('# Title', EditorSelection.cursor(0), ['ATXHeading1'], [replaceFormatCharacters]);
+		document.body.appendChild(editor.dom);
+		try {
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe('Title');
+			editor.dom.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
+			focus('makeInlineReplaceExtension.test', editor);
+			await jest.runAllTimersAsync();
+			expect(editor.hasFocus).toBe(true);
+			expect(visibleEditorText(editor)).toBe('Title');
+			editor.dom.ownerDocument.dispatchEvent(new MouseEvent('mouseup', { button: 0 }));
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('# Title');
+		} finally {
+			editor.destroy();
 		}
 	});
 

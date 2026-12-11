@@ -1,9 +1,8 @@
 import { EditorSelection } from '@codemirror/state';
-import createTestEditor from '../../testing/createTestEditor';
+import createTestEditor, { createFocusedTestEditor } from '../../testing/createTestEditor';
 import replaceInlineHtml from './replaceInlineHtml';
 import waitFor from '@joplin/lib/testing/waitFor';
 import visibleEditorText from '../../testing/visibleEditorText';
-import { focus } from '@joplin/lib/utils/focusHandler';
 
 const createEditorWithCursor = async (initialMarkdown: string, cursorIndex: number, expectedTags: string[] = ['HTMLTag']) => {
 	const editor = await createTestEditor(
@@ -56,10 +55,8 @@ describe('replaceInlineHtml', () => {
 	test('should reveal only the inline HTML touched by the cursor', async () => {
 		const markdown = 'A <sub>one</sub> B <sub>two</sub>';
 		const cursorAtFirstSubContent = markdown.indexOf('one') + 1;
-		const editor = await createEditorWithCursor(markdown, cursorAtFirstSubContent);
-		document.body.appendChild(editor.dom);
+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(cursorAtFirstSubContent), ['HTMLTag'], [replaceInlineHtml]);
 		try {
-			focus('replaceInlineHtml.test', editor);
 			await waitFor(() => {
 				expect(editor.contentDOM.querySelectorAll('sub')).toHaveLength(1);
 			});
