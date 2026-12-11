@@ -17,6 +17,8 @@ interface Props {
 	undecryptable?: boolean;
 	migrationRunning?: boolean;
 	lockedInShare?: boolean;
+	onBack?: ()=> void;
+	canGoBack?: boolean;
 }
 
 export default function NoteLockPanel(props: Props) {
@@ -90,9 +92,14 @@ export default function NoteLockPanel(props: Props) {
 
 	return (
 		<div className={`note-lock-panel ${props.lockedInShare ? '-in-share' : ''}`}>
-			<i className="icon fas fa-lock" role="img" aria-label={_('Locked note')}></i>
-			<h2 className="title">{props.noteTitle}</h2>
-			{renderAction()}
+			{props.onBack && <div className="back-row">
+				<Button level={ButtonLevel.Secondary} iconName="fa fa-chevron-left" title={_('Back')} disabled={!props.canGoBack} onClick={props.onBack} />
+			</div>}
+			<div className="content">
+				<i className="icon fas fa-lock" role="img" aria-label={_('Locked note')}></i>
+				<h2 className="title">{props.noteTitle}</h2>
+				{renderAction()}
+			</div>
 			{props.lockedInShare ? <div className="warning-banner banner">{_('This note may not be readable because it is contained within a share.')}</div> : null}
 		</div>
 	);

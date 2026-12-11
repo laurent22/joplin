@@ -50,7 +50,7 @@ Tool handlers return their raw payload. The dispatcher JSON-serialises it into M
 | `list_notebooks` | Flat list of notebooks with `parent_id` and `note_count`. | on |
 | `list_tags` | Tags that have at least one attached note. | on |
 | `create_note` | Creates a note in the chosen notebook (default folder if omitted). | off |
-| `update_note` | Patch title / body / notebook / todo state. Body changes can use `append`, `prepend`, or `replace_text` for small edits. | off |
+| `update_note` | Patch title / body / notebook / todo state. Body changes can use `append`, `prepend`, `replace_text`, or `section_edit` for small edits. See [Editing a section](#editing-a-section). | off |
 | `delete_note` | Move to trash. Reversible by the user. | off |
 | `manage_tags` | Add/remove tags by title. Missing tags in `add` are created. | off |
 | `create_notebook` | Optionally nested under a parent. | off |
@@ -80,7 +80,7 @@ path	chars	heading
 
 `path` is positional and reflects nesting. Section `0` is the content before the first heading, omitted when empty; a note with no headings returns `0` alone, so the model reads its `chars` and falls back to paging.
 
-`section` takes a path (`"1.2.1"`) or heading text (`"Windows"`), which must match exactly one heading — several matches is an error listing the candidates, never an arbitrary pick. A section runs to the next heading of equal or higher level.
+`section` takes a path (`"1.2.1"`) or heading text (`"Windows"`), which must match exactly one heading — several matches is an error listing the candidates, never an arbitrary pick. Repeated headings are told apart by prefixing parent headings (`"Desktop > Windows"`), as many as needed; the candidates in the error are given in that form. A section runs to the next heading of equal or higher level.
 
 Headings come from the app's markdown-it instance, so the outline matches the rendered note. Their whitespace is collapsed to single spaces, since newlines (multi-line setext headings) and tabs would break the line format; the `section` address is collapsed the same way, so a heading copied from the outline resolves.
 
@@ -101,6 +101,29 @@ A `search_notes` result reports `section` (a positional path) and `section_headi
 Both fields are omitted when there is no body keyword to anchor on, as with a filter-only query like `title:Changelog`. Reporting the section containing offset 0 would point at section `1` — often the entire note.
 
 The anchor is found in the raw body, since normalising whitespace shifts every offset after the first run and the result could not be mapped back to a section. The snippet takes an over-wide window around it and normalises afterwards for display.
+
+### Editing a section
+
+`update_note` takes `section_edit: { section, expected_heading, mode, text }` so the model can change one section without resending the body or quoting it in `replace_text`. `section` is addressed exactly as in `read_note`, and `0` is the preamble.
+
+| Mode | Effect |
+|---|---|
+| `append` | Adds the text on a new line after the text directly under the heading, before any subsection. |
+| `replace` | Replaces everything under the heading, subsections included. The heading line is kept. |
+
+`append` goes before subsections because text added after the last subsection would belong to that subsection. It inserts after the last line of text rather than after the blank lines before the next heading, so appending a list item continues the list; the model starts the text with an empty line to get a new paragraph.
+
+In both modes, the headings after the edited text must keep their level, text and parents, or the edit is rejected. This catches an unclosed code fence or HTML comment, which would turn them into plain text, and a heading shallower than the one that follows, such as a `##` appended before a `###` subsection, which would take it over. The error points to `replace_text` on the heading a new section should go before. Headings before the edited text can't be affected.
+
+`replace` covers the same range `read_note` returns for the section, minus the heading, so the heading can't be dropped by mistake. Since the model has just read that heading, text starting with the same heading is rejected rather than duplicated.
+
+**Staleness guard.** Positional paths shift when headings above them are added or removed — by sync, or by the model's own earlier edit — and a stale path would silently overwrite the wrong section. So when `section` is a path other than `0`, `expected_heading` is required and the edit is rejected if the heading at that path differs, with an error naming the current heading. Heading-text addresses don't need it, as they either resolve to the right section or fail as ambiguous.
+
+`expected_heading` must also match only that section. Repeated headings are common, for example an "Action items" under each meeting in a newest-first log, and adding a meeting at the top shifts every path onto another "Action items" that a bare heading would still match. A repeated heading is therefore rejected unless prefixed with enough parents to be unique (`"2026-12-06 > Action items"`). If even the full chain is shared by another section, as with a repeated weekly template, `section_edit` can't target it safely and the error points to `replace_text`.
+
+The `section_heading` returned by `read_note` and `search_notes` is in that form: the heading alone when it is unique, prefixed with parents otherwise. It can usually be passed straight back as `expected_heading` or as the address, with two exceptions. When the full chain is shared, the label is ambiguous: use the path to read the section, and `replace_text` to edit it. A label made only of digits (`"2024"`) is read as a path when used as `section`: use the positional path instead, with the label as `expected_heading`.
+
+`section_edit` can't be combined with the other body operations, since `prepend` or `replace_text` could add or remove headings before the path is resolved. Edits keep a blank line before the following heading, or a setext heading would absorb the last line of the edited text.
 
 ### Why purpose-built and not a Data API wrapper
 

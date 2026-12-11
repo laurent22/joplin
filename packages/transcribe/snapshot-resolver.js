@@ -21,13 +21,16 @@ module.exports = {
 
 		const srcDir = (path.dirname(path.dirname(snapshotFilePath))).replace('__snapshots__', '');
 
+		// Resolve relative to this package, since the absolute path may contain other "src" segments
 		const testPath = path.join(
-			srcDir.replace(/src/, 'dist/src'),
+			__dirname,
+			'dist',
+			path.relative(__dirname, srcDir),
 			`${snapshotName}.js`,
 		);
 		return testPath;
 	},
 
 	// Normalize to prevent assertion failures on Windows:
-	testPathForConsistencyCheck: path.normalize('/dist/src/example.test.js'),
+	testPathForConsistencyCheck: path.join(__dirname, 'dist/src/example.test.js'),
 };

@@ -11,6 +11,7 @@ import NoteLockSession from '@joplin/lib/services/noteLock/NoteLockSession';
 import NoteLockService from '@joplin/lib/services/noteLock/NoteLockService';
 import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
 import { enableNoteLock, disableNoteLock } from '@joplin/lib/services/noteLock/setNoteLockState';
+import * as setNoteLockState from '@joplin/lib/services/noteLock/setNoteLockState';
 import waitForWithRealTimers from '@joplin/lib/testing/waitFor';
 import Note from '@joplin/lib/models/Note';
 import { AppState } from '../../../utils/types';
@@ -19,6 +20,8 @@ import createMockReduxStore from '../../../utils/testing/createMockReduxStore';
 import getWebViewDomById from '../../../utils/testing/getWebViewDomById';
 import { NoteEntity } from '@joplin/lib/services/database/types';
 import Folder from '@joplin/lib/models/Folder';
+import { getTrashFolderId } from '@joplin/lib/services/trash';
+import NavService from '@joplin/lib/services/NavService';
 import BaseItem from '@joplin/lib/models/BaseItem';
 import { ModelType } from '@joplin/lib/BaseModel';
 import ItemChange from '@joplin/lib/models/ItemChange';
@@ -41,6 +44,7 @@ import JoplinViewsEditors from '@joplin/lib/services/plugins/api/JoplinViewsEdit
 import WebviewController from '@joplin/lib/services/plugins/WebviewController';
 import getShownPluginEditorView from '@joplin/lib/services/plugins/utils/getShownPluginEditorView';
 import { defaultWindowId } from '@joplin/lib/reducer';
+import { ALL_NOTES_FILTER_ID } from '@joplin/lib/reserved-ids';
 
 jest.mock('@joplin/lib/hooks/plugins/useVisiblePluginEditorViewIds', () => jest.fn((): string[] => []));
 jest.mock('expo-print', () => ({ printAsync: jest.fn(), printToFileAsync: jest.fn() }));
@@ -507,6 +511,73 @@ describe('screens/Note/Note', () => {
 		Setting.setValue('featureFlag.noteLock', false);
 	});
 
+	test.each([
+		['No', 1, false],
+		['Yes', 0, true],
+	])('should lock a note from the menu only if the answer is %s', async (_answer, response, confirmed) => {
+		await setupUnlockedNoteLock('123456');
+		const noteId = await openNewNote({ title: 'To lock', body: 'plain body' });
+		store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: true });
+		// Mocked, since only the confirmation is under test and a real lock would keep saving after the test.
+		const enableNoteLockSpy = jest.spyOn(setNoteLockState, 'enableNoteLock').mockResolvedValue(undefined);
+		const { unmount } = render(<WrappedNoteScreen />);
+		// After the render, since the dialog manager installs its own showMessageBox when it mounts.
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
+		try {
+			await openNoteActionsMenu();
+			fireEvent.press(await screen.findByText('Lock this note'));
+
+			await waitFor(() => expect(showMessageBox).toHaveBeenCalledWith('Are you sure you want to lock this note?', expect.anything()));
+			await act(() => waitForWithRealTimers(async () => {
+				if (confirmed) expect(enableNoteLockSpy).toHaveBeenCalledWith(noteId);
+				else expect(enableNoteLockSpy).not.toHaveBeenCalled();
+			}));
+		} finally {
+			enableNoteLockSpy.mockRestore();
+			showMessageBox.mockRestore();
+			unmount();
+		}
+		Setting.setValue('featureFlag.noteLock', false);
+	});
+
+	test.each([
+		['No', 1, false],
+		['Yes', 0, true],
+	])('should confirm locking before asking for the password when the session is locked, then go ahead only on %s', async (_answer, response, confirmed) => {
+		await setupUnlockedNoteLock('123456');
+		const noteId = await openNewNote({ title: 'To lock', body: 'plain body' });
+		NoteLockSession.instance().lock();
+		const enableNoteLockSpy = jest.spyOn(setNoteLockState, 'enableNoteLock').mockResolvedValue(undefined);
+		const { unmount } = render(<WrappedNoteScreen />);
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(response);
+		try {
+			await openNoteActionsMenu();
+			fireEvent.press(await screen.findByText('Lock this note'));
+
+			await waitFor(() => expect(showMessageBox).toHaveBeenCalledWith('Are you sure you want to lock this note?', expect.anything()));
+			if (confirmed) {
+				expect(await screen.findByLabelText('Note lock password')).toBeVisible();
+				expect(enableNoteLockSpy).not.toHaveBeenCalled();
+				fireEvent.changeText(screen.getByLabelText('Note lock password'), '123456');
+				fireEvent.press(screen.getByRole('button', { name: 'Unlock' }));
+				await act(() => waitForWithRealTimers(async () => {
+					expect(enableNoteLockSpy).toHaveBeenCalledWith(noteId);
+				}));
+			} else {
+				await act(() => waitForWithRealTimers(async () => {
+					expect(screen.queryByLabelText('Note lock password')).toBeNull();
+				}));
+				expect(enableNoteLockSpy).not.toHaveBeenCalled();
+			}
+			expect(showMessageBox).toHaveBeenCalledTimes(1);
+		} finally {
+			enableNoteLockSpy.mockRestore();
+			showMessageBox.mockRestore();
+			unmount();
+		}
+		Setting.setValue('featureFlag.noteLock', false);
+	});
+
 	it('should offer relocking from a note that is not locked', async () => {
 		await setupUnlockedNoteLock('123456');
 		await openNewNote({ title: 'Plain note', body: 'not locked' });
@@ -519,6 +590,43 @@ describe('screens/Note/Note', () => {
 
 		unmount();
 		Setting.setValue('featureFlag.noteLock', false);
+	});
+
+	it.each([
+		{ description: 'a regular note', deleted: false, conflict: false, expectedParams: (parentId: string) => ({ folderId: parentId }) },
+		{ description: 'a trashed note', deleted: true, conflict: false, expectedParams: () => ({ folderId: getTrashFolderId() }) },
+		{ description: 'a conflict note', deleted: false, conflict: true, expectedParams: () => ({ folderId: Folder.conflictFolderId() }) },
+		{ description: 'a trashed conflict note', deleted: true, conflict: true, expectedParams: () => ({ folderId: getTrashFolderId() }) },
+		{
+			description: 'an orphaned note', deleted: false, conflict: false,
+			expectedParams: () => ({ smartFilterId: ALL_NOTES_FILTER_ID }),
+			setup: async (noteId: string, parentId: string) => {
+				await Folder.save({ title: 'Another notebook', parent_id: '' });
+				await Folder.delete(parentId, { deleteChildren: false });
+				expect((await Note.previews(null)).some(note => note.id === noteId)).toBe(true);
+			},
+		},
+	])('reveals $description in the correct view', async ({ deleted, conflict, expectedParams, setup }) => {
+		const noteId = await openNewNote({
+			title: 'Reveal target', body: '...',
+			deleted_time: deleted ? Date.now() : 0,
+			is_conflict: conflict ? 1 : 0,
+		});
+		const parentId = (await Note.load(noteId)).parent_id;
+		await setup?.(noteId, parentId);
+		const { unmount } = render(<WrappedNoteScreen />);
+		try {
+			await openNoteActionsMenu();
+			const goSpy = jest.spyOn(NavService, 'go').mockResolvedValue(false);
+			try {
+				fireEvent.press(await screen.findByText('Reveal in notebook'));
+				await waitFor(() => expect(goSpy).toHaveBeenCalledWith('Notes', expectedParams(parentId)));
+			} finally {
+				goSpy.mockRestore();
+			}
+		} finally {
+			unmount();
+		}
 	});
 
 	it('pressing "delete" should move the note to the trash', async () => {
@@ -731,6 +839,35 @@ describe('screens/Note/Note', () => {
 		const { unmount } = await setupNoteWithPanes(panes);
 		await expectToBeEditing(panes.includes('editor'));
 		unmount();
+	});
+
+	it.each([
+		{ defaultEditState: 'view', panes: ['editor'], deleted: false, editing: false },
+		{ defaultEditState: 'edit', panes: ['viewer'], deleted: false, editing: true },
+		{ defaultEditState: 'last', panes: ['viewer'], deleted: false, editing: false },
+		{ defaultEditState: 'last', panes: ['editor'], deleted: false, editing: true },
+		{ defaultEditState: 'edit', panes: ['editor'], deleted: true, editing: false },
+	])('should open a locked note in the expected mode after unlocking: %j', async ({ defaultEditState, panes, deleted, editing }) => {
+		await setupUnlockedNoteLock('123456');
+		const noteId = await openNewNote({ title: 'Locked note', body: 'Test body', deleted_time: deleted ? Date.now() : 0 });
+		await Note.save({ ...await Note.load(noteId, { useNoteLock: true }), is_locked: 1 }, { useNoteLock: true });
+		NoteLockSession.instance().lock();
+		store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: false });
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes });
+		Setting.setValue('editor.mobile.defaultEditState', defaultEditState);
+
+		const { unmount } = render(<WrappedNoteScreen />);
+		const passwordInput = await screen.findByLabelText('Note lock password');
+		fireEvent.changeText(passwordInput, '123456');
+		fireEvent.press(screen.getByText('Unlock'));
+		await waitFor(() => expect(NoteLockSession.instance().isUnlocked()).toBe(true));
+		await act(async () => {
+			store.dispatch({ type: 'SET_NOTE_LOCK_SESSION_UNLOCKED', value: true });
+		});
+
+		await expectToBeEditing(editing);
+		unmount();
+		Setting.setValue('featureFlag.noteLock', false);
 	});
 
 	it('should show edit button when in view mode', async () => {

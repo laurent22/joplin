@@ -1666,7 +1666,7 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			public: true,
 			storage: SettingStorage.File,
 			section: 'sync',
-			label: () => _('Allow publishing with end-to-end encryption on'),
+			label: () => _('Allow unencrypted uploads when end-to-end encryption is on'),
 			description: () => _('Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don\'t use encryption.'),
 			show: settings => {
 				if (settings['encryption.allowUnencryptedUploads']) return true;
@@ -2465,15 +2465,17 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			advanced: true,
 		},
 
-		// Controls the new conflict resolution UI. It is hidden and turned off by
-		// default so the feature can be developed over multiple releases without
-		// affecting users. Make it public and enable it by default once it is ready.
 		'featureFlag.conflictResolution': {
 			value: false,
 			type: SettingItemType.Bool,
-			public: false,
+			public: true,
 			storage: SettingStorage.File,
+			appTypes: [AppType.Desktop],
+			label: () => _('Enable conflict resolution UI'),
+			description: () => _('Show a view to review and merge the two versions of a conflicted note.'),
+			section: 'general',
 			isGlobal: true,
+			advanced: true,
 		},
 
 		// 'featureFlag.syncAccurateTimestamps': {

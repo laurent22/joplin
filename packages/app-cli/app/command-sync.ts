@@ -27,7 +27,7 @@ const logger = Logger.create('command-sync');
 class Command extends BaseCommand {
 
 	private syncTargetId_: number = null;
-	private releaseLockFn_: ()=> void = null;
+	private releaseLockFn_: ()=> Promise<void> = null;
 	private oneDriveApiUtils_: OneDriveApiNodeUtils | null = null;
 
 	public usage() {
@@ -160,10 +160,10 @@ class Command extends BaseCommand {
 			}
 		}
 
-		const cleanUp = () => {
+		const cleanUp = async () => {
 			cliUtils.redrawDone();
 			if (this.releaseLockFn_) {
-				this.releaseLockFn_();
+				await this.releaseLockFn_();
 				this.releaseLockFn_ = null;
 			}
 		};
@@ -269,7 +269,7 @@ class Command extends BaseCommand {
 
 			await app().refreshCurrentFolder();
 		} catch (error) {
-			cleanUp();
+			await cleanUp();
 			throw error;
 		}
 
@@ -279,7 +279,7 @@ class Command extends BaseCommand {
 			app().gui().maximizeConsole();
 		}
 
-		cleanUp();
+		await cleanUp();
 	}
 
 	private async printPlaintextUploadHeldBackItems() {
@@ -290,7 +290,13 @@ class Command extends BaseCommand {
 		if (!items.length) return;
 
 		const maxListedItems = 10;
-		const lines = [`/!\\ ${plaintextUploadBannerMessage(heldBackItemsToConfirm(groups).length)}`];
+		const causes = {
+			published: items.some(({ group }) => group.reason === PlaintextUploadReason.Published),
+			unencryptedShare: items.some(({ group }) => group.reason === PlaintextUploadReason.UnencryptedShare),
+			unknownShare: items.some(({ group }) => group.reason === PlaintextUploadReason.UnknownShare),
+			shareRootTitle: '',
+		};
+		const lines = [`/!\\ ${plaintextUploadBannerMessage(heldBackItemsToConfirm(groups).length, causes)}`];
 		for (const { item, group } of items.slice(0, maxListedItems)) {
 			lines.push(`  ${heldBackItemToLine(item)}: ${group.label}`);
 		}
@@ -318,7 +324,7 @@ class Command extends BaseCommand {
 			const sync = await syncTarget.synchronizer();
 			if (sync) await sync.cancel();
 		} else {
-			if (this.releaseLockFn_) this.releaseLockFn_();
+			if (this.releaseLockFn_) await this.releaseLockFn_();
 			this.releaseLockFn_ = null;
 		}
 

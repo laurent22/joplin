@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { ThemeProvider } from 'styled-components';
 import { createMockReduxStore, encryptionService, loadEncryptionMasterKey, setupDatabaseAndSynchronizer, switchClient } from '@joplin/lib/testing/test-utils';
@@ -73,6 +73,7 @@ const setUpDialog = async (onGetPublicKey: OnGetPublicKey) => {
 		},
 	}, ShareService.instance(), store);
 
+	const refreshShares = jest.spyOn(ShareService.instance(), 'refreshShares');
 	const view = render(
 		<Provider store={store}>
 			<ThemeProvider theme={themeStyle(Setting.THEME_LIGHT)}>
@@ -81,6 +82,9 @@ const setUpDialog = async (onGetPublicKey: OnGetPublicKey) => {
 		</Provider>,
 	);
 	await waitForIdle();
+	// Otherwise the loads started on mount can update the dialog after the test has moved on, outside act()
+	await act(() => refreshShares.mock.results[0].value);
+	await screen.findByText(folder.title);
 
 	return { ...view, postedPpkIds, isShared: () => isShared, publicKeyRequestCount: () => publicKeyRequestCount };
 };
@@ -89,8 +93,10 @@ const waitForIdle = () => waitFor(() => {
 	expect(screen.queryByText(/^(Sharing notebook|Synchronizing)/)).toBeNull();
 }, { timeout: Minute });
 
-const setRecipient = (recipient: string) => {
+const setRecipient = async (recipient: string, expectedPpkStatus: string) => {
 	fireEvent.change(document.getElementById('share-folder-dialog-recipient-email'), { target: { value: recipient } });
+	// The key status is checked after a delay, so wait for it before moving on
+	await screen.findByRole('button', { name: expectedPpkStatus, hidden: true });
 };
 
 const clickShare = async () => {
@@ -117,13 +123,14 @@ describe('ShareFolderDialog', () => {
 		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(0);
 		const { postedPpkIds, unmount } = await setUpDialog(() => changedKey);
 		await ShareService.instance().markPublicKeyAsSeen_(email, knownKey as PublicPrivateKeyPair);
+		const changedFingerprint = formatPublicKeyFingerprint(await ppkPublicKeyFingerprint(changedKey as PublicPrivateKeyPair));
 
-		setRecipient(email);
+		await setRecipient(email, 'Key changed. Click to re-verify');
 		await clickShare();
 
 		expect(showMessageBox).toHaveBeenCalledTimes(1);
 		expect(postedPpkIds).toEqual([]);
-		expect(await screen.findByText(formatPublicKeyFingerprint(await ppkPublicKeyFingerprint(changedKey as PublicPrivateKeyPair)))).toBeTruthy();
+		expect(await screen.findByText(changedFingerprint)).toBeTruthy();
 
 		unmount();
 	});
@@ -136,7 +143,7 @@ describe('ShareFolderDialog', () => {
 		await ShareService.instance().markPublicKeyAsSeen_(email, knownKey as PublicPrivateKeyPair);
 		await ShareService.instance().markPublicKeyAsConfirmed(email, changedKey as PublicPrivateKeyPair);
 
-		setRecipient(email);
+		await setRecipient(email, 'Fingerprint confirmed');
 		await clickShare();
 
 		expect(showMessageBox).not.toHaveBeenCalled();

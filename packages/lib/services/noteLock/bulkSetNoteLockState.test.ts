@@ -2,7 +2,8 @@ import Setting from '../../models/Setting';
 import Note from '../../models/Note';
 import Folder from '../../models/Folder';
 import { NoteEntity } from '../database/types';
-import { db, encryptionService, setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv } from '../../testing/test-utils';
+import { db, encryptionService, setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, withLogLevel } from '../../testing/test-utils';
+import { LogLevel } from '@joplin/utils/Logger';
 import shim from '../../shim';
 import eventManager, { EventName } from '../../eventManager';
 import EncryptionService from '../e2ee/EncryptionService';
@@ -128,7 +129,7 @@ describe('bulkSetNoteLockState', () => {
 		const badNote = await createLockedNote({ title: 'bad', body: `bad${String.fromCharCode(0)}body`, parent_id: folder.id });
 		const goodNote = await createLockedNote({ title: 'good', body: 'good body', parent_id: folder.id });
 
-		expect(await bulkSetNoteLockState([badNote.id, goodNote.id], false)).toEqual({ changed: 1, skipped: 0, failed: 1 });
+		expect(await withLogLevel(LogLevel.Error, () => bulkSetNoteLockState([badNote.id, goodNote.id], false))).toEqual({ changed: 1, skipped: 0, failed: 1 });
 		expect((await Note.load(badNote.id)).is_locked).toBe(1);
 		expect(await Note.load(goodNote.id)).toMatchObject({ is_locked: 0, body: 'good body' });
 	});
@@ -155,7 +156,7 @@ describe('bulkSetNoteLockState', () => {
 			return note;
 		});
 
-		await expect(bulkSetNoteLockState([note1.id, note2.id], isLocked)).rejects.toThrow('cancelled because the note lock feature was disabled');
+		await expect(withLogLevel(LogLevel.Error, () => bulkSetNoteLockState([note1.id, note2.id], isLocked))).rejects.toThrow('cancelled because the note lock feature was disabled');
 		jest.restoreAllMocks();
 		expect(await Note.load(note1.id)).toMatchObject({ is_locked: before.is_locked, body: before.body });
 		expect((await Note.load(note2.id)).is_locked).toBe(startLocked ? 1 : 0);
@@ -200,7 +201,7 @@ describe('bulkSetNoteLockState', () => {
 		NoteLockSession.instance().lock();
 		const showErrorDialog = jest.spyOn(shim, 'showErrorDialog').mockResolvedValue(undefined);
 
-		await promptAndBulkSetNoteLockState([badNote.id, goodNote.id], false, prompts, jest.fn());
+		await withLogLevel(LogLevel.Error, () => promptAndBulkSetNoteLockState([badNote.id, goodNote.id], false, prompts, jest.fn()));
 
 		expect((await Note.load(goodNote.id)).is_locked).toBe(0);
 		expect(showErrorDialog).toHaveBeenCalledWith('The note lock could not be removed from 1 note.');

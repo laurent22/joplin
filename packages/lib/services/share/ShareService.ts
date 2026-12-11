@@ -773,7 +773,12 @@ export default class ShareService {
 			await this.shareMasterKeyIdCache_.update(share);
 			await this.api().exec('PATCH', `api/share_users/${shareUserId}`, null, { status: 1 });
 		} else {
-			await this.api().exec('PATCH', `api/share_users/${shareUserId}`, null, { status: 2 });
+			try {
+				await this.api().exec('PATCH', `api/share_users/${shareUserId}`, null, { status: 2 });
+			} catch (error) {
+				if (error.code !== 404) throw error;
+				logger.info('respondInvitation: Rejected invitation does not exist on server. Share user ID:', shareUserId);
+			}
 		}
 	}
 

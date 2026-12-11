@@ -127,11 +127,10 @@ export default class ItemModel extends BaseModel<Item> {
 			const share = await this.models().share().load(resource.jop_share_id, { fields: ['id', 'owner_id'] });
 
 			if (!share) {
-				// Don't warn in the case where the share doesn't exist. This can happen, for example, when
-				// unsharing a folder.
+				// Expected after a folder is unshared, while clients still have items with the old share ID.
 				// See https://github.com/laurent22/joplin/issues/14107.
 				if (resource.owner_id !== user.id) {
-					modelLogger.warn('cannot find the share associated with this item. Action:', action, 'User:', user.email, 'Resource:', resource);
+					modelLogger.info(`Cannot find the share associated with this item. Action: ${action}. User: ${user.id}. Item: ${resource.id}. Share: ${resource.jop_share_id}`);
 				}
 			} else {
 				if (share.owner_id !== user.id) {
@@ -1241,7 +1240,7 @@ export default class ItemModel extends BaseModel<Item> {
 			const savePoint = await this.setSavePoint();
 
 			try {
-				item = await super.save(item, options);
+				item = await super.save(item, { ...options, queryContext: { ...options.queryContext, uniqueConstraintErrorLoggingDisabled: true } });
 				await this.releaseSavePoint(savePoint);
 			} catch (error) {
 				await this.rollbackSavePoint(savePoint);

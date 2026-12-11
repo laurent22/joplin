@@ -75,6 +75,7 @@ import SearchEngine from '../services/search/SearchEngine';
 import { getCACertificates } from 'node:tls';
 import setExtraRootCertificates from '../utils/tls/setExtraRootCertificates';
 import reducer, { defaultState, State } from '../reducer';
+import ShareService from '../services/share/ShareService';
 
 // Each suite has its own separate data and temp directory so that multiple
 // suites can be run at the same time. suiteName is what is used to
@@ -1089,6 +1090,12 @@ const mergeShareData = (state1: ShareState, state2: ShareState) => {
 	};
 };
 
+export const setUpShareService = (shareService: ShareService) => {
+	BaseItem.shareService_ = shareService;
+	Resource.shareService_ = shareService;
+	synchronizer().setShareService(shareService);
+};
+
 const simulateReadOnlyShareEnv = (shareIds: string[]|string, store?: Store) => {
 	if (!Array.isArray(shareIds)) {
 		shareIds = [shareIds];
@@ -1160,7 +1167,8 @@ export const runWithFakeTimers = async (callback: ()=> Promise<void>) => {
 	}
 
 	// advanceTimers: Needed by Joplin's database driver
-	jest.useFakeTimers({ advanceTimers: true });
+	// doNotFake performance: Jest 30 can't replace it when dom-test-environment has made jsdom's window the global prototype
+	jest.useFakeTimers({ advanceTimers: true, doNotFake: ['performance'] });
 
 	// The shim.setTimeout and similar functions need to be changed to
 	// use fake timers.

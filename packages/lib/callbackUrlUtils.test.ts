@@ -73,13 +73,13 @@ describe('callbackUrlUtils', () => {
 
 	it('should throw an error on invalid input', () => {
 		expect(() => callbackUrlUtils.parseCallbackUrl('not-a-url'))
-			.toThrowError('Invalid callback url not-a-url');
+			.toThrow('Invalid callback url not-a-url');
 
 		expect(() => callbackUrlUtils.parseCallbackUrl('not-joplin://x-callback-url/123?a=b'))
-			.toThrowError('Invalid callback url not-joplin://x-callback-url/123?a=b');
+			.toThrow('Invalid callback url not-joplin://x-callback-url/123?a=b');
 
 		expect(() => callbackUrlUtils.parseCallbackUrl('joplin://xcallbackurl/123?a=b'))
-			.toThrowError('Invalid callback url joplin://xcallbackurl/123?a=b');
+			.toThrow('Invalid callback url joplin://xcallbackurl/123?a=b');
 	});
 
 

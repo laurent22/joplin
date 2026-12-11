@@ -28,14 +28,14 @@ describe('command-mkbook', () => {
 	it('should not be possible to create a subfolder without an argument.', async () => {
 		const command = setupCommandForTesting(Command);
 		await command.action({ 'new-notebook': 'folder2', options: {} });
-		await expect(command.action({ 'new-notebook': 'folder2_1', options: { parent: true } })).rejects.toThrowError();
+		await expect(command.action({ 'new-notebook': 'folder2_1', options: { parent: true } })).rejects.toThrow();
 	});
 
 	it('should not be possible to create subfolder in ambiguous destination folder', async () => {
 		const command = setupCommandForTesting(Command);
 		await command.action({ 'new-notebook': 'folder3', options: {} });
 		await command.action({ 'new-notebook': 'folder3', options: {} });	// ambiguous folder
-		await expect(command.action({ 'new-notebook': 'folder3_1', options: { parent: 'folder3' } })).rejects.toThrowError();
+		await expect(command.action({ 'new-notebook': 'folder3_1', options: { parent: 'folder3' } })).rejects.toThrow();
 
 		// check if duplicate entries have been created.
 		const folderAll = await Folder.all();
