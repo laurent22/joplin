@@ -283,6 +283,8 @@ function NoteEditorContent(props: NoteEditorProps) {
 				return;
 			}
 
+			if (formNoteRef.current.id !== note.id) return;
+
 			// The note kept is no longer a conflict, so the editor moves on to the
 			// next one, or to the kept note when that was the last
 			clearConflictUnsavedChanges();
