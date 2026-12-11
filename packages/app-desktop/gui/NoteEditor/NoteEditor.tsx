@@ -283,8 +283,6 @@ function NoteEditorContent(props: NoteEditorProps) {
 				return;
 			}
 
-			if (formNoteRef.current.id !== note.id) return;
-
 			// The note kept is no longer a conflict, so the editor moves on to the
 			// next one, or to the kept note when that was the last
 			clearConflictUnsavedChanges();
@@ -360,8 +358,6 @@ function NoteEditorContent(props: NoteEditorProps) {
 				bridge().showErrorMessageBox(_('The conflict could not be resolved. The note may have been deleted or changed elsewhere.'));
 				return;
 			}
-
-			if (formNoteRef.current.id !== note.id) return;
 
 			// Move on to the next conflict so the user can keep working, falling back to
 			// the note that kept the resolved content when this was the last one
