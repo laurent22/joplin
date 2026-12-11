@@ -245,6 +245,18 @@ describe('InteropService.noteLock', () => {
 		}
 	});
 
+	it('should refuse a backup import while a migration runs', async () => {
+		await setUpUnlockedSession();
+		await Note.save({ title: 'note', body: 'plain body', parent_id: (await Folder.save({ title: 'folder' })).id });
+		await InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw });
+		NoteLockSession.instance().setMigrating(true);
+		try {
+			await expect(InteropService.instance().import({ path: exportDir(), format: ExportModuleOutputFormat.Raw })).rejects.toThrow('This cannot be done while a migration is in progress.');
+		} finally {
+			NoteLockSession.instance().setMigrating(false);
+		}
+	});
+
 	test.each([
 		[ExportModuleOutputFormat.Jex, true],
 		[ExportModuleOutputFormat.Raw, true],

@@ -756,6 +756,7 @@ export const adoptNoteLockKeyConflict = () => {
 	syncInfo.noteLockKey = conflict.noteLockKey;
 	saveLocalSyncInfo(syncInfo);
 	Setting.setValue(noteLockKeyConflictSettingKey, {});
+	Setting.setValue('noteLock.parkedKeyUsed', false);
 	Setting.setValue('noteLock.passwordReset', false);
 	Setting.setValue('noteLock.keyIdToReset', '');
 };
@@ -774,7 +775,10 @@ export const checkNoteLockKeyConflict = (local: SyncInfo, remote: SyncInfo, hasL
 		// password reset was made (which silently accepts the remote key), and syncMigrationId is what tells a password reset
 		// apart from a key created for the first time.
 		if (!keysDiffer || (local.noteLockKey.syncMigrationId === remote.noteLockKey.syncMigrationId && !staleReset) || !hasLocalLockedNotes) {
-			if (parked) Setting.setValue(noteLockKeyConflictSettingKey, {});
+			if (parked) {
+				Setting.setValue(noteLockKeyConflictSettingKey, {});
+				Setting.setValue('noteLock.parkedKeyUsed', false);
+			}
 			return;
 		}
 		const conflict: NoteLockKeyConflict = { noteLockKey: remote.noteLockKey };
