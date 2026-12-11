@@ -12,6 +12,8 @@ describe('actionLeavesConflictNote', () => {
 		[{ type: 'NOTE_SELECT', id: 'otherNote' }, true],
 		[{ type: 'NOTE_SELECT', id: 'conflictNote' }, false],
 		[{ type: 'NOTE_SELECT_TOGGLE', id: 'otherNote' }, true],
+		[{ type: 'NOTE_SELECT_EXTEND', id: 'conflictNote' }, false],
+		[{ type: 'NOTE_SELECT_ALL' }, true],
 		[{ type: 'FOLDER_SELECT', id: 'otherFolder' }, true],
 		[{ type: 'SEARCH_UPDATE' }, true],
 		[{ type: 'NOTE_UPDATE_ONE' }, false],

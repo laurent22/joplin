@@ -23,12 +23,12 @@ const leavingActions = [
 const actionLeavesConflictNote = (state: AppState, action: Action) => {
 	if (!state.activeConflictHasUnsavedChanges) return false;
 
-	if (action.type === 'NOTE_SELECT') {
+	if (action.type.startsWith('NOTE_SELECT')) {
 		const ids = action.ids ?? [action.id];
 		return !(ids.length === 1 && state.selectedNoteIds.length === 1 && ids[0] === state.selectedNoteIds[0]);
 	}
 
-	return action.type.startsWith('NOTE_SELECT_') || leavingActions.includes(action.type);
+	return leavingActions.includes(action.type);
 };
 
 export const discardConflictChangesMessage = () => _('You have unsaved changes. Leaving now will discard them.');
