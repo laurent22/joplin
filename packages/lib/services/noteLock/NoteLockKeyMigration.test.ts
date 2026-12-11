@@ -48,6 +48,7 @@ describe('NoteLockKeyMigration', () => {
 		NoteLockKey.destroyInstance();
 		EncryptionService.instance_ = encryptionService();
 		Setting.setValue('featureFlag.noteLock', true);
+		Setting.setValue('noteLock.parkedKeyUsed', false);
 
 		await NoteLockKey.instance().create(localPassword);
 		await NoteLockSession.instance().unlock(localPassword);
@@ -148,6 +149,19 @@ describe('NoteLockKeyMigration', () => {
 			spy.mockRestore();
 		}
 		expect(flagOnDisk).toBe('1');
+	});
+
+	it('should try saving the parked key flag again before the next item when saving it failed', async () => {
+		await Note.save({ title: 'one', body: 'one', is_locked: 1 }, { useNoteLock: true });
+		await Note.save({ title: 'two', body: 'two', is_locked: 1 }, { useNoteLock: true });
+		const saveAll = jest.spyOn(Setting, 'saveAll').mockRejectedValueOnce(new Error('disk full'));
+		try {
+			expect(await withLogLevel(LogLevel.Error, () => migrateLockedNotes(localPassword, targetPassword))).toMatchObject({ migrated: 1, failed: 1 });
+			expect(saveAll).toHaveBeenCalledTimes(2);
+		} finally {
+			saveAll.mockRestore();
+		}
+		expect((await db().selectOne('SELECT value FROM settings WHERE key = ?', ['noteLock.parkedKeyUsed']))?.value).toBe('1');
 	});
 
 	it('should treat the parked key as in use only once a migration moves something to it, until it is adopted', async () => {

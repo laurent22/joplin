@@ -29,7 +29,13 @@ let backupImportsRunning = 0;
 const markParkedKeyUsed = async () => {
 	if (Setting.value('noteLock.parkedKeyUsed')) return;
 	Setting.setValue('noteLock.parkedKeyUsed', true);
-	await Setting.saveAll();
+	try {
+		await Setting.saveAll();
+	} catch (error) {
+		// Left unset, so the next item tries to save it again before it is written.
+		Setting.setValue('noteLock.parkedKeyUsed', false);
+		throw error;
+	}
 };
 
 export interface NoteLockKeyMigrationResult {
