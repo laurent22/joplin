@@ -1,6 +1,6 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import createTestEditor from '../../../testing/createTestEditor';
+import { createFocusedTestEditor } from '../../../testing/createTestEditor';
 import visibleEditorText from '../../../testing/visibleEditorText';
 import replaceFormatCharacters from '../replaceFormatCharacters';
 import replaceLinks from '../replaceLinks';
@@ -8,12 +8,13 @@ import replaceInlineHtml from '../replaceInlineHtml';
 import replaceBackslashEscapes from '../replaceBackslashEscapes';
 import renderingExtension from '../renderingExtension';
 import renderedSelection, { hiddenSyntaxFacet } from './renderedSelection';
+import { focus } from '@joplin/lib/utils/focusHandler';
 
 const mouseDown = (editor: EditorView) => editor.dom.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
 const mouseUp = (editor: EditorView) => editor.dom.ownerDocument.dispatchEvent(new MouseEvent('mouseup', { button: 0 }));
 
 const extensions = [replaceFormatCharacters, replaceLinks, replaceInlineHtml, replaceBackslashEscapes];
-const createEditor = (markdown = 'This is **bold** text\n\nAway') => createTestEditor(
+const createEditor = (markdown = 'This is **bold** text\n\nAway') => createFocusedTestEditor(
 	markdown, EditorSelection.cursor(markdown.length), [], extensions,
 );
 
@@ -66,7 +67,7 @@ describe('renderedSelection', () => {
 	it('should complete all ranges and reveal syntax with just one mouseup transaction', async () => {
 		let transactionCount = 0;
 		const markdown = '**one** and *two*\n\nAway';
-		const editor = await createTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [
+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [
 			extensions,
 			EditorView.updateListener.of(update => { transactionCount += update.transactions.length; }),
 		]);
@@ -96,6 +97,7 @@ describe('renderedSelection', () => {
 		const editor = await createEditor();
 		const reference = await createEditor();
 		try {
+			focus('renderedSelection.test', editor);
 			if (initialCursor !== undefined) editor.dispatch({ selection: { anchor: initialCursor } });
 			mouseDown(editor);
 			if (select) editor.dispatch({ selection: EditorSelection.range(10, 14), userEvent });
@@ -103,8 +105,10 @@ describe('renderedSelection', () => {
 			mouseUp(editor);
 			await jest.runAllTimersAsync();
 			expect(editor.state.selection.eq(selection)).toBe(true);
+			const editorText = visibleEditorText(editor);
+			focus('renderedSelection.test', reference);
 			reference.dispatch({ selection });
-			expect(visibleEditorText(editor)).toBe(visibleEditorText(reference));
+			expect(editorText).toBe(visibleEditorText(reference));
 		} finally {
 			editor.destroy();
 			reference.destroy();
@@ -134,13 +138,16 @@ describe('renderedSelection', () => {
 		const editor = await createEditor();
 		const reference = await createEditor();
 		try {
+			focus('renderedSelection.test', editor);
 			mouseDown(editor);
 			end(editor);
 			await jest.runAllTimersAsync();
 			const selection = EditorSelection.cursor(12);
 			editor.dispatch({ selection, userEvent: 'select' });
+			const editorText = visibleEditorText(editor);
+			focus('renderedSelection.test', reference);
 			reference.dispatch({ selection });
-			expect(visibleEditorText(editor)).toBe(visibleEditorText(reference));
+			expect(editorText).toBe(visibleEditorText(reference));
 		} finally {
 			editor.destroy();
 			reference.destroy();
@@ -170,7 +177,7 @@ describe('renderedSelection', () => {
 			{ from: 0, to: 2, ownerFrom: 0, ownerTo: 7 },
 			{ from: 5, to: 7, ownerFrom: 0, ownerTo: 7 },
 		];
-		const editor = await createTestEditor('**one**\n\n*two*\n\nAway', EditorSelection.cursor(19), [], [
+		const editor = await createFocusedTestEditor('**one**\n\n*two*\n\nAway', EditorSelection.cursor(19), [], [
 			renderedSelection, hiddenSyntaxFacet.of(() => visibleSyntax),
 		]);
 		try {
@@ -190,7 +197,7 @@ describe('renderedSelection', () => {
 
 	it('should leave a caret after a rendered link in a task list', async () => {
 		const markdown = '- [ ] [link](https://example.com)\n\nAway';
-		const editor = await createTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [renderingExtension({
+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [renderingExtension({
 			resolveImageSrc: async () => '', openLink: () => {},
 		}, false)]);
 		try {
