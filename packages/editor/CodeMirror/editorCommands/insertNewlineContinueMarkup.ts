@@ -191,8 +191,8 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
 			changes.push({ from: checkboxPos, to: checkboxPos + 1, insert: ' ' });
 		}
 		let from = pos;
-		// Keep the separator after a list marker so an empty checklist item remains a checkbox.
-		const trimStart = isTaskItem ? line.from + inner.to : line.from;
+		// Keep the separator so an empty list item remains a list item.
+		const trimStart = inner.item && !continued ? line.from + inner.to : line.from;
 		while (from > trimStart && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
 		insert = normalizeIndent(insert, state);
 		changes.push({ from, to: pos, insert: state.lineBreak + insert });
