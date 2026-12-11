@@ -23,12 +23,37 @@ describe('insertNewlineContinueMarkup', () => {
 		{ // Should preserve the space after an empty checklist marker
 			before: ['- [ ] Test'],
 			cursorPosition: 6,
+			expectedTaskMarkers: 2,
 			afterEnterPress: ['- [ ] ', '- [ ] Test'],
 		},
-		{ // Should continue a checked item as an unchecked item
+		{ // Should keep the checked state with the text when splitting at its start
 			before: ['- [x] Test'],
 			cursorPosition: 6,
-			afterEnterPress: ['- [x] ', '- [ ] Test'],
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [ ] ', '- [x] Test'],
+		},
+		{
+			before: ['- [x]     Buy'],
+			cursorPosition: 10,
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [ ] ', '- [x] Buy'],
+		},
+		{
+			before: ['- [x] Test'],
+			cursorPosition: 8,
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [x] Te', '- [ ] st'],
+		},
+		{
+			before: ['- Test'],
+			cursorPosition: 2,
+			afterEnterPress: ['-', '- Test'],
+		},
+		{
+			before: ['1. Test'],
+			cursorPosition: 3,
+			expectedSyntaxTreeTags: ['OrderedList'],
+			afterEnterPress: ['1.', '2. Test'],
 		},
 		{
 			// Should continue bulleted lists separated by blank lines
@@ -113,12 +138,12 @@ describe('insertNewlineContinueMarkup', () => {
 			],
 		},
 
-	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, cursorPosition, afterEnterPress, afterEnterPressTwice }) => {
+	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, cursorPosition, expectedSyntaxTreeTags, expectedTaskMarkers, afterEnterPress, afterEnterPressTwice }) => {
 		const initialDocText = before.join('\n');
 		const editor = await createTestEditor(
 			initialDocText,
 			EditorSelection.cursor(cursorPosition ?? initialDocText.length),
-			['BulletList'],
+			expectedSyntaxTreeTags ?? ['BulletList'],
 			[
 				keymap.of([
 					{ key: 'Enter', run: insertNewlineContinueMarkup },
@@ -133,9 +158,9 @@ describe('insertNewlineContinueMarkup', () => {
 
 		pressEnter();
 		expect(editor.state.doc.toString()).toBe(afterEnterPress.join('\n'));
-		if (cursorPosition !== undefined) {
+		if (expectedTaskMarkers !== undefined) {
 			forceParsing(editor, editor.state.doc.length);
-			expect(syntaxTree(editor.state).toString().match(/TaskMarker/g)).toHaveLength(2);
+			expect(syntaxTree(editor.state).toString().match(/TaskMarker/g)).toHaveLength(expectedTaskMarkers);
 		}
 
 		if (afterEnterPressTwice) {
