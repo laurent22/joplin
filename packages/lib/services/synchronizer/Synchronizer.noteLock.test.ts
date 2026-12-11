@@ -1,17 +1,18 @@
 import Setting from '../../models/Setting';
 import Note from '../../models/Note';
 import { afterAllCleanUp, db, encryptionService, fileApi, loadEncryptionMasterKey, revisionService, setupDatabaseAndSynchronizer, switchClient, synchronizer, synchronizerStart, withLogLevel } from '../../testing/test-utils';
-import EncryptionService from '../e2ee/EncryptionService';
+import EncryptionService, { EncryptionMethod } from '../e2ee/EncryptionService';
 import NoteLockKey from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
 import NoteLockService from '../noteLock/NoteLockService';
 import { fetchSyncInfo, localSyncInfo, noteLockKeyConflict, onRevisionServiceSettingsChanged, saveLocalSyncInfo } from './syncInfoUtils';
 import { ErrorCode } from '../../errors';
 import NoteLockNote from '../noteLock/NoteLockNote';
-import { finishNoteLockKeyMigration, migrateLockedNotes } from '../noteLock/NoteLockKeyMigration';
+import { finishNoteLockKeyMigration, migrateLockedNotes, reencryptLockedNotes } from '../noteLock/NoteLockKeyMigration';
 import { MasterKeyEntity } from '../e2ee/types';
 import { setupAndEnableEncryption } from '../e2ee/utils';
 import { LogLevel } from '@joplin/utils/Logger';
+import { msleep } from '@joplin/utils/time';
 
 // Duplicates the singleton reset from NoteLockSession.test.ts: the note lock singletons cache the
 // encryption service, so each client switch has to rebuild them.
@@ -461,15 +462,31 @@ describe('Synchronizer.noteLock', () => {
 		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('on this device has no sync migration ID');
 	});
 
-	it('should not sync while a migration of the locked notes is running', async () => {
+	it('should not sync while a re-encryption of the locked notes is running', async () => {
 		Setting.setValue('featureFlag.noteLock', true);
 		await NoteLockKey.instance().create('111111');
-		NoteLockSession.instance().setMigrating(true);
+		await NoteLockSession.instance().unlock('111111');
+		// On an older method, so the run has something to re-encrypt.
+		EncryptionService.instance().defaultEncryptionMethod_ = EncryptionMethod.SJCL1a;
+		await Note.save({ title: 'locked', body: 'locked body', is_locked: 1 }, { useNoteLock: true });
+		EncryptionService.instance().defaultEncryptionMethod_ = EncryptionMethod.StringV1;
+		// Held on its first note, so the run is still going when the sync starts.
+		let release: ()=> void;
+		const held = new Promise<void>(resolve => { release = resolve; });
+		const save = Note.save.bind(Note);
+		const spy = jest.spyOn(Note, 'save').mockImplementation(async (note, options) => {
+			await held;
+			return save(note, options);
+		});
+		const run = reencryptLockedNotes('111111');
+		while (!NoteLockSession.instance().isMigrating()) await msleep(1);
 
-		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('while a migration is in progress');
+		await expect(synchronizerStart(null, { throwOnError: true })).rejects.toThrow('Synchronisation is disabled until the re-encryption of your locked notes is finished.');
 		expect(await remoteNoteLockKeyId()).toBeUndefined();
 
-		NoteLockSession.instance().setMigrating(false);
+		release();
+		await run;
+		spy.mockRestore();
 		await synchronizerStart(null, { throwOnError: true });
 		expect(await remoteNoteLockKeyId()).toBe(NoteLockKey.instance().load().id);
 	});

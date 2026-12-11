@@ -24,6 +24,8 @@ let backupExportsRunning = 0;
 // JEX or RAW imports running now. One that runs while a migration starts can add notes under the old key after the migration
 // has passed them.
 let backupImportsRunning = 0;
+// Kept apart from isMigrating, since a key migration already stops the sync through the parked key conflict.
+let reencryptRunning = false;
 
 // Saved at once rather than later with the other settings, since the item re-encrypted next is written straight away, and a
 // crash before a later save would leave that item depending on a key the flag does not protect.
@@ -69,6 +71,7 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 	if (reg.syncTarget().isSynchronizing()) throw new Error(_('Please wait until the current synchronisation has finished.'));
 	if (backupImportsRunning) throw new Error(_('Please wait until the current import has finished.'));
 	NoteLockSession.instance().setMigrating(true);
+	reencryptRunning = reencrypt;
 	try {
 		onStarted?.();
 		for (const noteId of await Note.lockedNoteIds()) {
@@ -128,6 +131,7 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 			if (!isNoteLockEnabled()) throw new Error(_('The migration of your locked notes was cancelled because the note lock feature was turned off.'));
 		}
 	} finally {
+		reencryptRunning = false;
 		NoteLockSession.instance().setMigrating(false);
 	}
 	return result;
@@ -192,6 +196,14 @@ export const withBackupImportRunning = async <T>(format: string, run: ()=> Promi
 	} finally {
 		backupImportsRunning--;
 	}
+};
+
+// A run rewrites locked notes, so a sync download meanwhile could be overwritten by it. The run checks the other way round.
+export const checkNoteLockReencryptNotRunning = () => {
+	if (!reencryptRunning) return;
+	throw new Error(isNoteLockEnabled()
+		? _('Synchronisation is disabled until the re-encryption of your locked notes is finished.')
+		: _('Synchronisation is disabled until the re-encryption of your locked notes is finished. Enable the note lock feature to finish it.'));
 };
 
 // Runs in the background once the passwords are accepted, so the app stays usable, and reports its progress for the
