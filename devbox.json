@@ -9,7 +9,7 @@
     "vips.dev": {
       "platforms": ["aarch64-darwin"],
     },
-    "nodejs":     "24.12.0",
+    "nodejs":     "26.6.0",
     "pkg-config": "latest",
     "python": "3.14.4",
     "bat":    "latest",

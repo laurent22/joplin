@@ -1108,6 +1108,8 @@ packages/app-mobile/utils/appReducer.js
 packages/app-mobile/utils/autodetectTheme.js
 packages/app-mobile/utils/buildStartupTasks.js
 packages/app-mobile/utils/checkPermissions.js
+packages/app-mobile/utils/commonParentDirectory.test.js
+packages/app-mobile/utils/commonParentDirectory.js
 packages/app-mobile/utils/createRootStyle.js
 packages/app-mobile/utils/database-driver-react-native.js
 packages/app-mobile/utils/database-driver-react-native.web.js
@@ -1343,6 +1345,7 @@ packages/editor/ProseMirror/plugins/linkTooltipPlugin.test.js
 packages/editor/ProseMirror/plugins/linkTooltipPlugin.js
 packages/editor/ProseMirror/plugins/listPlugin.js
 packages/editor/ProseMirror/plugins/originalMarkupPlugin.js
+packages/editor/ProseMirror/plugins/searchPlugin.test.js
 packages/editor/ProseMirror/plugins/searchPlugin.js
 packages/editor/ProseMirror/plugins/tablePlugin.js
 packages/editor/ProseMirror/plugins/utils/createExternalEditorPlugin.js
@@ -1439,6 +1442,7 @@ packages/lib/InMemoryCache.test.js
 packages/lib/InMemoryCache.js
 packages/lib/JoplinDatabase.js
 packages/lib/JoplinError.js
+packages/lib/JoplinServerApi.test.js
 packages/lib/JoplinServerApi.js
 packages/lib/ObjectUtils.test.js
 packages/lib/ObjectUtils.js
@@ -1601,7 +1605,6 @@ packages/lib/models/BaseItem.js
 packages/lib/models/ChatConversation.test.js
 packages/lib/models/ChatConversation.js
 packages/lib/models/ChatMessage.js
-packages/lib/models/ConflictNoteState.js
 packages/lib/models/Folder.publishing.test.js
 packages/lib/models/Folder.sharing.test.js
 packages/lib/models/Folder.test.js
@@ -1762,6 +1765,8 @@ packages/lib/services/ai/tools/types.js
 packages/lib/services/ai/tools/utils/applyNoteEdits.test.js
 packages/lib/services/ai/tools/utils/applyNoteEdits.js
 packages/lib/services/ai/tools/utils/buildTool.js
+packages/lib/services/ai/tools/utils/editSection.test.js
+packages/lib/services/ai/tools/utils/editSection.js
 packages/lib/services/ai/tools/utils/loadNoteForReading.js
 packages/lib/services/ai/tools/utils/noteOutline.test.js
 packages/lib/services/ai/tools/utils/noteOutline.js
@@ -2246,6 +2251,7 @@ packages/renderer/MdToHtml/createEventHandlingAttrs.test.js
 packages/renderer/MdToHtml/createEventHandlingAttrs.js
 packages/renderer/MdToHtml/linkReplacement.test.js
 packages/renderer/MdToHtml/linkReplacement.js
+packages/renderer/MdToHtml/renderMedia.test.js
 packages/renderer/MdToHtml/renderMedia.js
 packages/renderer/MdToHtml/rules/abc.js
 packages/renderer/MdToHtml/rules/checkbox.js

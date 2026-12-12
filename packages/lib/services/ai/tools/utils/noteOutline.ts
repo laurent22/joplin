@@ -9,6 +9,12 @@ export interface OutlineSection {
 	// always included.
 	start: number;
 	end: number;
+	// The text between these two offsets belongs directly to the heading: it
+	// runs from after the heading line(s) to the first subsection, or to `end`.
+	headingEnd: number;
+	subsectionsStart: number;
+	// Headings of the enclosing sections, outermost first.
+	ancestors: string[];
 }
 
 export interface OutlineEntry {
@@ -21,6 +27,7 @@ interface RawHeading {
 	level: number;
 	text: string;
 	start: number;
+	end: number;
 }
 
 // Headings can contain newlines (multi-line setext headings) and tabs, both of
@@ -38,7 +45,9 @@ const lineOffsets = (body: string) => {
 };
 
 const parseHeadings = (body: string) => {
-	const md = new MarkdownIt();
+	// Same as the renderer, so that headings inside HTML blocks, or after an
+	// unclosed HTML comment, are not counted.
+	const md = new MarkdownIt({ html: true });
 	const tokens = md.parse(body, {});
 	const offsets = lineOffsets(body);
 	const headings: RawHeading[] = [];
@@ -51,6 +60,7 @@ const parseHeadings = (body: string) => {
 			level: Number(token.tag.substring(1)),
 			text: inline && inline.type === 'inline' ? normalizeHeading(inline.content) : '',
 			start: offsets[token.map[0]] ?? body.length,
+			end: offsets[token.map[1]] ?? body.length,
 		});
 	}
 
@@ -59,10 +69,10 @@ const parseHeadings = (body: string) => {
 
 // Positional paths are built from the heading nesting, e.g. "1", "1.1",
 // "1.2.1". Section "0" is reserved for the content before the first heading.
-const buildPaths = (headings: RawHeading[]) => {
-	const stack: { level: number; counter: number }[] = [];
+const buildNesting = (headings: RawHeading[]) => {
+	const stack: { level: number; counter: number; text: string }[] = [];
 	const siblingCounts = new Map<string, number>();
-	const paths: string[] = [];
+	const nesting: { path: string; ancestors: string[] }[] = [];
 
 	for (const heading of headings) {
 		// Notes with irregular heading levels (a deep heading before a shallow
@@ -72,24 +82,25 @@ const buildPaths = (headings: RawHeading[]) => {
 		while (stack.length && stack[stack.length - 1].level >= heading.level) {
 			stack.pop();
 		}
-		stack.push({ level: heading.level, counter: 0 });
+		const ancestors = stack.map(s => s.text);
+		stack.push({ level: heading.level, counter: 0, text: heading.text });
 		const parentPath = stack.slice(0, -1).map(s => s.counter).join('.');
 		const siblings = (siblingCounts.get(parentPath) ?? 0) + 1;
 		siblingCounts.set(parentPath, siblings);
 		stack[stack.length - 1].counter = siblings;
-		paths.push(stack.map(s => s.counter).join('.'));
+		nesting.push({ path: stack.map(s => s.counter).join('.'), ancestors });
 	}
 
-	return paths;
+	return nesting;
 };
 
 export const noteSections = (body: string): OutlineSection[] => {
 	const headings = parseHeadings(body);
-	const paths = buildPaths(headings);
+	const nesting = buildNesting(headings);
 	const sections: OutlineSection[] = [];
 
 	const preambleEnd = headings.length ? headings[0].start : body.length;
-	sections.push({ path: '0', heading: '', level: 0, start: 0, end: preambleEnd });
+	sections.push({ path: '0', heading: '', level: 0, start: 0, end: preambleEnd, headingEnd: 0, subsectionsStart: preambleEnd, ancestors: [] });
 
 	for (let i = 0; i < headings.length; i++) {
 		let end = body.length;
@@ -100,11 +111,16 @@ export const noteSections = (body: string): OutlineSection[] => {
 			}
 		}
 		sections.push({
-			path: paths[i],
+			path: nesting[i].path,
 			heading: headings[i].text,
 			level: headings[i].level,
 			start: headings[i].start,
 			end,
+			headingEnd: headings[i].end,
+			// The next heading is either the first subsection or, if it is not
+			// deeper, the start of the next section, which is `end`.
+			subsectionsStart: i + 1 < headings.length ? headings[i + 1].start : body.length,
+			ancestors: nesting[i].ancestors,
 		});
 	}
 
@@ -139,34 +155,60 @@ export interface SectionResolution {
 	error: string|null;
 }
 
-const parentHeading = (sections: OutlineSection[], section: OutlineSection) => {
-	const index = sections.indexOf(section);
-	for (let i = index - 1; i >= 0; i--) {
-		if (sections[i].level < section.level && sections[i].path !== '0') return sections[i].heading;
+export const isSectionPath = (address: string) => /^[0-9]+(\.[0-9]+)*$/.test(normalizeHeading(address));
+
+// A heading address is the heading text, optionally prefixed by parent
+// headings to tell repeated headings apart, as in "Garden > Shopping list".
+const normalizeAddress = (address: string) => normalizeHeading(address).replace(/\s*>\s*/g, ' > ').toLowerCase();
+
+const headingChain = (section: OutlineSection) => [...section.ancestors, section.heading];
+
+const matchesAddress = (section: OutlineSection, address: string) => {
+	if (section.path === '0') return false;
+	const target = normalizeAddress(address);
+	const chain = headingChain(section);
+	return chain.some((_heading, i) => normalizeAddress(chain.slice(i).join(' > ')) === target);
+};
+
+export const sectionsMatching = (sections: OutlineSection[], address: string) => sections.filter(s => matchesAddress(s, address));
+
+// The shortest address that matches only this section, or null when another
+// section has the exact same chain of headings.
+export const uniqueAddress = (sections: OutlineSection[], section: OutlineSection) => {
+	const chain = headingChain(section);
+	for (let i = chain.length - 1; i >= 0; i--) {
+		const address = chain.slice(i).join(' > ');
+		if (sectionsMatching(sections, address).length === 1) return address;
 	}
 	return null;
 };
 
-export const resolveSection = (body: string, address: string): SectionResolution => {
-	const sections = noteSections(body);
+// What tools report as a section's heading, so that it can be passed back as
+// an address: prefixed with parent headings only when it is repeated.
+export const sectionLabel = (sections: OutlineSection[], section: OutlineSection) => {
+	if (section.path === '0') return '';
+	return uniqueAddress(sections, section) ?? headingChain(section).join(' > ');
+};
+
+export const resolveSection = (body: string, address: string, sections = noteSections(body)): SectionResolution => {
 	const trimmed = normalizeHeading(address);
 
 	const byPath = sections.find(s => s.path === trimmed);
 	if (byPath) return { section: byPath, error: null };
 
-	if (/^[0-9]+(\.[0-9]+)*$/.test(trimmed)) {
+	if (isSectionPath(trimmed)) {
 		return { section: null, error: `Unknown section path: "${trimmed}". Call with outline: true to list the available sections.` };
 	}
 
-	const matches = sections.filter(s => s.path !== '0' && s.heading.toLowerCase() === trimmed.toLowerCase());
+	const matches = sectionsMatching(sections, trimmed);
 	if (matches.length === 1) return { section: matches[0], error: null };
 
 	if (matches.length > 1) {
 		const candidates = matches.map(s => {
-			const parent = parentHeading(sections, s);
-			return parent ? `${s.path} (under "${parent}")` : s.path;
+			const unique = uniqueAddress(sections, s);
+			return unique ? `"${unique}"` : `path ${s.path}`;
 		}).join(', ');
-		return { section: null, error: `Several headings match "${trimmed}". Specify one of these paths instead: ${candidates}` };
+		return { section: null, error: `Several headings match "${trimmed}". Use one of these instead: ${candidates}` };
 	}
 
 	return { section: null, error: `No section matches "${trimmed}". Call with outline: true to list the available sections.` };

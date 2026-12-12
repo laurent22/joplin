@@ -394,3 +394,6 @@ osslsigncode
 uncancelable
 onbeforeinput
 sigin
+globbing
+conin
+conout

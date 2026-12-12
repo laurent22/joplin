@@ -104,6 +104,8 @@ export default function(link: Link, options: Options, linkIndexes: LinkIndexes) 
 		 class="media-player media-pdf"></iframe>`;
 		}
 
+		// The file is served with a content type based on its extension, so anything else would not be displayed as a PDF
+		if (!link.resourceFullPath.toLowerCase().endsWith('.pdf')) return '';
 		return `<object data="${escapedResourcePath}" class="media-player media-pdf" type="${escapedMime}"></object>`;
 	}
 

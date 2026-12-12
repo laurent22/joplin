@@ -1,4 +1,4 @@
-import { noteOutline, noteSections, renderOutline, resolveSection } from './noteOutline';
+import { noteOutline, noteSections, renderOutline, resolveSection, sectionLabel } from './noteOutline';
 
 describe('noteOutline', () => {
 
@@ -94,12 +94,26 @@ describe('noteOutline', () => {
 		].join('\n'));
 	});
 
-	test('should error and list candidates when several headings match', () => {
+	test('should error and list unique addresses when several headings match', () => {
 		const body = '# Desktop\n\n## Build\n\n# Mobile\n\n## Build\n';
 		const resolution = resolveSection(body, 'Build');
 		expect(resolution.section).toBeNull();
-		expect(resolution.error).toContain('1.1 (under "Desktop")');
-		expect(resolution.error).toContain('2.1 (under "Mobile")');
+		expect(resolution.error).toContain('"Desktop > Build", "Mobile > Build"');
+	});
+
+	test.each([
+		['Mobile > Build', '2.1'],
+		['  mobile>build ', '2.1'],
+		['Desktop > Build', '1.1'],
+	])('should resolve parent-prefixed address %s', (address, expectedPath) => {
+		const body = '# Desktop\n\n## Build\n\n# Mobile\n\n## Build\n';
+		expect(resolveSection(body, address).section.path).toBe(expectedPath);
+	});
+
+	test('should label repeated headings with as many parents as needed', () => {
+		const body = '# Desktop\n\n## Build\n\n# Mobile\n\n## Build\n\n# Mobile\n\n## Build\n';
+		const sections = noteSections(body);
+		expect(sections.map(s => sectionLabel(sections, s))).toEqual(['', 'Desktop', 'Desktop > Build', 'Mobile', 'Mobile > Build', 'Mobile', 'Mobile > Build']);
 	});
 
 	test.each([

@@ -11,7 +11,7 @@ function newTestMdToHtml(options: Partial<MdToHtmlConstructorOptions> = null) {
 		ResourceModel: {
 			isResourceUrl: isResourceUrl,
 			urlToId: resourceUrlToId,
-			fullPath: () => '/some/path/here',
+			fullPath: (resource: { file_extension?: string }) => `/some/path/here${resource.file_extension ? `.${resource.file_extension}` : ''}`,
 		} as unknown as MdToHtmlConstructorOptions['ResourceModel'],
 		fsDriver: shim.fsDriver(),
 		...options,
@@ -58,7 +58,7 @@ describe('MdToHtml', () => {
 			} else if (mdFilename.startsWith('pdf_')) {
 				mdToHtmlOptions.resources = {
 					'00000000000000000000000000000001': {
-						item: { mime: 'application/pdf' },
+						item: { mime: 'application/pdf', file_extension: 'pdf' },
 						localState: { },
 					},
 				};

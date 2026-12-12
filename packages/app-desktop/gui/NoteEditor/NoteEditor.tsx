@@ -313,6 +313,10 @@ function NoteEditorContent(props: NoteEditorProps) {
 
 			// A half-resolved merge is never saved, so only the editor has it
 			const body = await editorRef.current?.content();
+			if (formNoteRef.current.id !== note.id) {
+				bridge().showErrorMessageBox(_('The note changed while finishing. Please try again.'));
+				return;
+			}
 			if (body === undefined || body === null) {
 				logger.warn('Could not read the resolved body for note', note.id);
 				bridge().showErrorMessageBox(_('The resolved note could not be read. Please try again.'));
@@ -509,6 +513,9 @@ function NoteEditorContent(props: NoteEditorProps) {
 	const onTitleChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => onFieldChange('title', event.target.value), [onFieldChange]);
 
 	const containerRef = useRef<HTMLDivElement>(null);
+	const pluginEditorViewIdRef = useRef<string|null>(null);
+	// The plugin editor is not displayed while the revision viewer is shown
+	pluginEditorViewIdRef.current = showRevisions ? null : (editorView?.id ?? null);
 	useWindowCommandHandler({
 		dispatch: props.dispatch,
 		setShowLocalSearch,
@@ -517,6 +524,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		titleInputRef,
 		onBodyChange,
 		containerRef,
+		pluginEditorViewIdRef,
 	});
 
 	// const onTitleKeydown = useCallback((event:any) => {

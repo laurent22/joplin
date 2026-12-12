@@ -3,7 +3,7 @@ import { NoteEntity } from '../../../database/types';
 import { _ } from '../../../../locale';
 import buildTool from '../utils/buildTool';
 import { ToolError } from '../types';
-import { noteSections } from '../utils/noteOutline';
+import { noteSections, sectionLabel } from '../utils/noteOutline';
 
 interface Input {
 	query?: string;
@@ -123,7 +123,7 @@ const matchSection = (body: string, anchor: number) => {
 	for (const section of sections) {
 		if (anchor >= section.start && anchor < section.end) match = section;
 	}
-	return match;
+	return { path: match.path, heading: sectionLabel(sections, match) };
 };
 
 export default tool;

@@ -1,6 +1,5 @@
 import { setupDatabaseAndSynchronizer, switchClient } from '../../testing/test-utils';
 import Note from '../../models/Note';
-import ConflictNoteState from '../../models/ConflictNoteState';
 import Folder from '../../models/Folder';
 import Tag from '../../models/Tag';
 import finishConflictResolution, { CannotWriteReason, FinishStatus } from './finishConflictResolution';
@@ -9,13 +8,6 @@ const createConflict = async (options: { localBody?: string; remoteBody?: string
 	const title = options.title ?? 'Title';
 	const original = await Note.save({ title, body: options.remoteBody ?? 'theirs' });
 	const conflictNote = await Note.save({ title, body: options.localBody ?? 'mine', is_conflict: 1, conflict_original_id: original.id });
-
-	await ConflictNoteState.save({
-		note_id: conflictNote.id,
-		base_body: '',
-		base_title: '',
-		remote_updated_time: original.updated_time,
-	});
 
 	return { original, conflictNote, remoteUpdatedTime: original.updated_time };
 };
@@ -40,14 +32,6 @@ describe('finishConflictResolution', () => {
 		expect(saved.body).toBe('resolved body');
 
 		expect(await Note.load(conflictNote.id)).toBeFalsy();
-	});
-
-	test('should clear the conflict state when the conflict note is dropped', async () => {
-		const { conflictNote, remoteUpdatedTime } = await createConflict();
-
-		await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
-
-		expect(await ConflictNoteState.byNoteId(conflictNote.id)).toBeFalsy();
 	});
 
 	test('should not delete the original along with the conflict note', async () => {
@@ -103,8 +87,6 @@ describe('finishConflictResolution', () => {
 		const original = await Note.save({ title: 'T', body: 'theirs', parent_id: folder.id });
 		await Tag.addNoteTagByTitle(original.id, 'mytag');
 		const conflictNote = await Note.save({ title: 'T', body: 'mine', is_conflict: 1, conflict_original_id: original.id, parent_id: folder.id });
-		await ConflictNoteState.save({ note_id: conflictNote.id, base_body: '', base_title: '', remote_updated_time: original.updated_time });
-
 		await finishConflictResolution(conflictNote.id, { title: 'T', body: 'resolved', remoteUpdatedTime: original.updated_time });
 
 		const saved = await Note.load(original.id);
@@ -115,7 +97,7 @@ describe('finishConflictResolution', () => {
 	});
 
 	test.each([
-		['a locked original', { is_locked: 1 }],
+		['a locked original', { is_locked: 1, body: 'theirs' }],
 		['a trashed original', { deleted_time: Date.now() }],
 	])('should refuse to write to %s and keep the conflict note', async (_description, changes) => {
 		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
