@@ -19,7 +19,6 @@ import usePublicKeyFingerprint from '@joplin/lib/components/shared/config/e2ee/u
 import { PublicPrivateKeyPair } from '@joplin/lib/services/e2ee/ppk/ppk';
 import isJoplinServerVariant from '@joplin/lib/models/utils/isJoplinServerVariant';
 import { AppState } from '../../utils/types';
-import Setting from '@joplin/lib/models/Setting';
 
 const allMasterPasswordKeysStoredInUnknownFormat = (keyIds: string[], allKeys: MasterKeyEntity[]) => {
 	return keyIds.length > 0 && keyIds.every(id => {
@@ -132,7 +131,7 @@ const EncryptionConfigScreen = (props: Props) => {
 
 		const password = inputPasswords[mk.id] ? inputPasswords[mk.id] : '';
 		const passwordOk = passwordChecks[mk.id] === true;
-		const passwordStatus = passwordOk ? `✓ ${_('Valid')}` : `❌ ${_('Invalid')}`;
+		const passwordStatus = getMasterPasswordStatusMessage(passwordOk ? MasterPasswordStatus.Valid : MasterPasswordStatus.Invalid);
 		const usesMasterPassword = masterPasswordKeys[mk.id] || !passwordChecks['master'];
 
 		const inputStyle: TextStyle = {
@@ -182,7 +181,7 @@ const EncryptionConfigScreen = (props: Props) => {
 					{usesMasterPassword ? (
 						<Text style={{ ...styles.normalText, flex: 0, color: theme.colorFaded, fontStyle: 'italic' }}>({_('Master password')})</Text>
 					) : (
-						<Text style={{ ...styles.normalText, flex: 0, fontWeight: 'bold', color: passwordOk || props.themeId === Setting.THEME_ARITIM_DARK ? theme.color : theme.colorError }}>{passwordStatus}</Text>
+						<Text style={{ ...styles.normalText, flex: 0, fontWeight: 'bold', color: passwordOk ? theme.color : theme.colorError }}>{passwordStatus}</Text>
 					)}
 				</View>
 				{!usesMasterPassword && renderPasswordInput()}
