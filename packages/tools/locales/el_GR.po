@@ -6782,7 +6782,7 @@ msgstr "Ο διακομιστής εκτελείται στη θύρα %d"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteLockConfig.tsx:142
 msgid "Set"
-msgstr "Ορισμός"
+msgstr "Έχει οριστεί"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/editAlarm.ts:13
 #: packages/app-mobile/components/screens/Note/Note.tsx:1363
