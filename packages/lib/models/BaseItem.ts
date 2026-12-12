@@ -1118,15 +1118,21 @@ export default class BaseItem extends BaseModel {
 		await this.db().exec('UPDATE sync_items SET force_sync = 1');
 	}
 
-	// Like forceSyncAll, but excludes readonly items and those that would be uploaded as plaintext
-	public static async forceSyncAllForReEncryption() {
+	private static getSharesExcludedFromReEncryption_() {
+		if (!this.syncShareCache) return [];
+
 		const readOnlyShareIds = this.syncShareCache.shareInvitations
 			.filter(s => !s.can_write && s.status === ShareUserStatus.Accepted && !!s.share?.id)
 			.map(s => s.share.id);
 		const plaintextShareIds = this.syncShareCache.shares
 			.filter(s => !s.master_key_id && !!s.id)
 			.map(s => s.id);
-		const excludedShareIds = unique([...readOnlyShareIds, ...plaintextShareIds]);
+		return unique([...readOnlyShareIds, ...plaintextShareIds]);
+	}
+
+	// Like forceSyncAll, but excludes readonly items and those that would be uploaded as plaintext
+	public static async forceSyncAllForReEncryption() {
+		const excludedShareIds = this.getSharesExcludedFromReEncryption_();
 		const excludedSharePlaceholderSql = excludedShareIds
 			.map(() => '?')
 			.join(',');
