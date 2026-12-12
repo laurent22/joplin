@@ -72,6 +72,12 @@ rules.lineBreak = {
   }
 }
 
+const isInsideChecklistItem = (node) => {
+  const parentLi = findParent(node, 'nodeName', 'LI');
+  if (!parentLi) return false;
+  return !!joplinCheckboxInfo(parentLi) || hasCheckboxInput(parentLi);
+};
+
 rules.heading = {
   filter: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
 
@@ -83,6 +89,17 @@ rules.heading = {
     content = content
       .replace(/^\u{00A0}+/u, s => '&nbsp;'.repeat(s.length))
       .replace(/\u{00A0}+$/u, s => '&nbsp;'.repeat(s.length))
+
+    // Markdown does not support headings inside task list items; emitting "#" would
+    // be rendered as literal text when the note is reopened.
+    // https://github.com/laurent22/joplin/issues/17011
+    if (isInsideChecklistItem(node)) {
+      const parentLi = node.parentNode && node.parentNode.nodeName === 'LI' ? node.parentNode : null;
+      const hasOnlySingleBlock = parentLi && Array.from(parentLi.childNodes).filter(
+        child => !(child.nodeType === 3 && !child.nodeValue.trim()) && child.nodeName !== 'INPUT'
+      ).length === 1;
+      return hasOnlySingleBlock ? content : '\n\n' + content + '\n\n';
+    }
 
     if (options.headingStyle === 'setext' && hLevel < 3) {
       var underline = repeat((hLevel === 1 ? '=' : '-'), originalContentLength)

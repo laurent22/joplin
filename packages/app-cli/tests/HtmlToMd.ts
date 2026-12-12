@@ -197,4 +197,21 @@ describe('HtmlToMd', () => {
 		expect(secondSave).toBe(firstSave);
 	});
 
+	it.each([
+		['<ul class="joplin-checklist"><li><h1>Heading 1</h1></li><li class="checked"><h2>Heading 2</h2></li><li><h3>Heading 3</h3></li></ul>', '- [ ] Heading 1\n- [x] Heading 2\n- [ ] Heading 3'],
+		['<ul><li class="joplin-checklist-item"><h4>Heading 4</h4></li></ul>', '- [ ] Heading 4'],
+		['<ul><li><input type="checkbox"><h2>Task Heading</h2></li></ul>', '- [ ] Task Heading'],
+	])('should strip heading markers inside checklist items so they do not render as literal "#" on reopen: %j', async (html, expectedMd) => {
+		const htmlToMd = new HtmlToMd();
+
+		const firstSave = htmlToMd.parse(html);
+		expect(firstSave).toBe(expectedMd);
+
+		const reopened = await new MdToHtml().render(firstSave, null, { bodyOnly: true, plugins: { checkbox: { checkboxRenderingType: 2 } } });
+		const secondSave = htmlToMd.parse(reopened.html);
+
+		expect(reopened.html).not.toContain('#');
+		expect(secondSave).toBe(firstSave);
+	});
+
 });
