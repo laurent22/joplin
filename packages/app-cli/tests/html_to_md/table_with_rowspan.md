@@ -1,0 +1,1 @@
+<div class="joplin-table-wrapper"><table><thead><tr><th>group</th><th>item</th></tr></thead><tbody><tr><td rowspan="2">Alpha</td><td>one</td></tr><tr><td>two</td></tr></tbody></table></div>

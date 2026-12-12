@@ -300,6 +300,24 @@ const tableHasCustomStyles = (tableNode) => {
   return false;
 };
 
+const tableHasRowSpan = (tableNode) => {
+  const rows = tableNode.rows;
+  if (!rows) return false;
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    for (let j = 0; j < row.childNodes.length; j++) {
+      const cell = row.childNodes[j];
+      if (cell.nodeName === 'TD' || cell.nodeName === 'TH') {
+        const rowspan = parseInt(cell.getAttribute('rowspan') || '1', 10);
+        if (rowspan > 1) return true;
+      }
+    }
+  }
+
+  return false;
+};
+
 const tableShouldBeHtml = (tableNode, options) => {
   const possibleTags = [
     'UL',
@@ -323,6 +341,7 @@ const tableShouldBeHtml = (tableNode, options) => {
 
   return nodeContains(tableNode, 'code') ||
     nodeContains(tableNode, possibleTags) ||
+    tableHasRowSpan(tableNode) ||
     (options.preserveTableStyles && tableHasCustomStyles(tableNode));
 }
 
