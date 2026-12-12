@@ -1120,13 +1120,13 @@ export default class BaseItem extends BaseModel {
 
 	// Like forceSyncAll, but excludes readonly items and those that would be uploaded as plaintext
 	public static async forceSyncAllForReEncryption() {
-		const readonlyShareIds = this.syncShareCache.shareInvitations
+		const readOnlyShareIds = this.syncShareCache.shareInvitations
 			.filter(s => !s.can_write && s.status === ShareUserStatus.Accepted && !!s.share?.id)
 			.map(s => s.share.id);
 		const plaintextShareIds = this.syncShareCache.shares
 			.filter(s => !s.master_key_id && !!s.id)
 			.map(s => s.id);
-		const excludedShareIds = unique([...readonlyShareIds, ...plaintextShareIds]);
+		const excludedShareIds = unique([...readOnlyShareIds, ...plaintextShareIds]);
 		const excludedSharePlaceholderSql = excludedShareIds
 			.map(() => '?')
 			.join(',');
