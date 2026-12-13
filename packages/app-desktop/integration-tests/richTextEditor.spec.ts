@@ -374,12 +374,21 @@ test.describe('richTextEditor', () => {
 
 	test('should highlight search matches', async ({ mainWindow }) => {
 		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Other note');
 		await mainScreen.createNewNote('Testing');
 
 		const editor = mainScreen.noteEditor;
 		const richTextEditor = await editor.showRichTextEditor();
 		const editorBody = richTextEditor.body;
+		await editorBody.click();
 		await editorBody.pressSequentially('search-match1 note search-match2');
+		await expect(editorBody).toHaveText('search-match1 note search-match2');
+		// Switching notes flushes the Rich Text Editor's delayed change before search
+		// queries the saved note body.
+		await mainScreen.noteList.getNoteItemByTitle('Other note').click();
+		await expect(editor.noteTitleInput).toHaveValue('Other note');
+		await mainScreen.noteList.getNoteItemByTitle('Testing').click();
+		await expect(editor.noteTitleInput).toHaveValue('Testing');
 		await expect(editorBody).toHaveText('search-match1 note search-match2');
 
 		// Should highlight initial matches
@@ -390,7 +399,7 @@ test.describe('richTextEditor', () => {
 		).toEqual(['search-match', 'search-match']);
 
 		// Should highlight new matches
-		await editorBody.pressSequentially('search-match');
+		await richTextEditor.typeText('search-match');
 		await expect.poll(
 			() => richTextEditor.getSearchMatches(),
 		).toHaveLength(3);
