@@ -939,6 +939,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 			pluginId={editorPlugin.id}
 			borderBottom={true}
 			fitToContent={false}
+			isHidden={editorPluginActivationPending}
 		/>;
 	};
 
@@ -1037,7 +1038,8 @@ function NoteEditorContent(props: NoteEditorProps) {
 				{renderSearchInfo()}
 				<div style={{ display: 'flex', flex: 1, paddingLeft: theme.editorPaddingLeft, maxHeight: '100%', minHeight: '0' }}>
 					{editorPluginActivationPending ? null : editor}
-					{editorPluginActivationPending ? null : renderPluginEditor()}
+					{/* Keep the plugin iframe mounted so updates can reach it during activation checks. */}
+					{renderPluginEditor()}
 				</div>
 				<div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
 					{renderSearchBar()}
