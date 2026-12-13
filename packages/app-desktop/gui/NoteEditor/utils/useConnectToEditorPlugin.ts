@@ -1,6 +1,6 @@
 import EditorPluginHandler, { OnSaveNoteCallback } from '@joplin/lib/services/plugins/EditorPluginHandler';
 import PluginService from '@joplin/lib/services/plugins/PluginService';
-import { useContext, useEffect, useMemo, useRef } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { FormNote } from './types';
 import { WindowIdContext } from '../../NewWindowOrIFrame';
 import Logger from '@joplin/utils/Logger';
@@ -58,15 +58,17 @@ const useEditorPluginHandler = (formNote: FormNote, setFormNote: OnSetFormNote, 
 const useLoadedViewIdsCacheKey = (windowId: string, plugins: PluginStates) => {
 	return useMemo(() => {
 		const viewIds = [];
+		let hasOpenEditorView = false;
 		for (const plugin of Object.values(plugins)) {
 			for (const view of Object.values(plugin.views)) {
 				if (view.containerType === ContainerType.Editor && view.parentWindowId === windowId) {
 					viewIds.push(view.id);
+					hasOpenEditorView ||= view.opened;
 				}
 			}
 		}
 		// Create a string that can be easily checked for changes as an effect dependency
-		return JSON.stringify(viewIds);
+		return { loadedViewIdCacheKey: JSON.stringify(viewIds), hasOpenEditorView };
 	}, [windowId, plugins]);
 };
 
@@ -75,25 +77,35 @@ const useConnectToEditorPlugin = ({
 	plugins, startupPluginsLoaded, setFormNote, formNote, scheduleSaveNote, effectiveNoteId, noteIsLocked, activeEditorView, shownEditorViewIds, disabled,
 }: Props) => {
 	const windowId = useContext(WindowIdContext);
-	const loadedViewIdCacheKey = useLoadedViewIdsCacheKey(windowId, plugins);
+	const { loadedViewIdCacheKey, hasOpenEditorView } = useLoadedViewIdsCacheKey(windowId, plugins);
 	const editorPluginHandler = useEditorPluginHandler(formNote, setFormNote, scheduleSaveNote);
+	const activationCheckKey = JSON.stringify([windowId, effectiveNoteId, noteIsLocked, loadedViewIdCacheKey]);
+	const [lastCompletedActivationCheckKey, setLastCompletedActivationCheckKey] = useState<string|null>(null);
+	// A note can need a plugin editor even while no plugin view is active yet. Keep its body
+	// hidden until the plugin has decided which editor to show for this note.
+	const activationCheckPending = !disabled && !!effectiveNoteId && hasOpenEditorView
+		&& (!startupPluginsLoaded || lastCompletedActivationCheckKey !== activationCheckKey);
 
 	const disabledRef = useRef(disabled);
 	disabledRef.current = disabled;
 
-	useQueuedAsyncEffect(async () => {
+	useQueuedAsyncEffect(async (event) => {
 		if (!startupPluginsLoaded || disabled) return;
 		logger.debug('Emitting activation check for views:', loadedViewIdCacheKey);
 
-		await editorPluginHandler.emitActivationCheck({
-			parentWindowId: windowId,
-			noteId: effectiveNoteId,
-			noteIsLocked,
-			isCancelled: () => disabledRef.current,
-		});
+		try {
+			await editorPluginHandler.emitActivationCheck({
+				parentWindowId: windowId,
+				noteId: effectiveNoteId,
+				noteIsLocked,
+				isCancelled: () => disabledRef.current || event.cancelled,
+			});
+		} finally {
+			if (!event.cancelled && !disabledRef.current) setLastCompletedActivationCheckKey(activationCheckKey);
+		}
 		// It's important to re-run the activation check when the loaded view IDs change.
 		// As such, `loadedViewIds` needs to be in the dependencies list:
-	}, [loadedViewIdCacheKey, windowId, effectiveNoteId, noteIsLocked, editorPluginHandler, startupPluginsLoaded, disabled]);
+	}, [activationCheckKey, loadedViewIdCacheKey, windowId, effectiveNoteId, noteIsLocked, editorPluginHandler, startupPluginsLoaded, disabled]);
 
 	useEffect(() => {
 		if (activeEditorView && !disabled) {
@@ -115,6 +127,8 @@ const useConnectToEditorPlugin = ({
 			newBody: formNoteBody,
 		}, shownEditorViewIds);
 	}, [effectiveNoteId, formNoteId, formNoteBody, editorPluginHandler, shownEditorViewIds, disabled]);
+
+	return activationCheckPending;
 };
 
 export default useConnectToEditorPlugin;
