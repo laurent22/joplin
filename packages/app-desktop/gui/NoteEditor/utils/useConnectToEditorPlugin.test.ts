@@ -152,4 +152,56 @@ describe('useConnectToEditorPlugin', () => {
 			}
 		});
 	});
+
+	it('starts a fresh check when returning to a note whose previous check timed out', async () => {
+		await runWithFakeTimers(async () => {
+			const firstAReply = deferred();
+			const bReply = deferred();
+			const secondAReply = deferred();
+			let aCheckCount = 0;
+			const check = jest.spyOn(EditorPluginHandler.prototype, 'emitActivationCheck').mockImplementation(({ noteId }) => {
+				if (noteId === 'note-1') return ++aCheckCount === 1 ? firstAReply.promise : secondAReply.promise;
+				return bReply.promise;
+			});
+			const setActive = jest.fn();
+			const controller = jest.spyOn(PluginService.instance(), 'viewControllerByViewId').mockReturnValue({ setActive } as unknown as WebviewController);
+
+			try {
+				const props = makeProps();
+				const test = renderHook(nextProps => useConnectToEditorPlugin(nextProps), { initialProps: props });
+				await act(async () => { await jest.advanceTimersByTimeAsync(200); });
+				await act(async () => { await jest.advanceTimersByTimeAsync(3000); });
+				expect(test.result.current).toBe(false);
+				expect(setActive).toHaveBeenCalledTimes(1);
+
+				test.rerender({ ...props, effectiveNoteId: 'note-2', formNote: { ...props.formNote, id: 'note-2' } });
+				await act(async () => { await jest.advanceTimersByTimeAsync(200); });
+				expect(check).toHaveBeenCalledTimes(2);
+				expect(test.result.current).toBe(true);
+
+				test.rerender(props);
+				expect(test.result.current).toBe(true);
+				expect(check.mock.calls[1][0].isCancelled()).toBe(true);
+
+				await act(async () => { await jest.advanceTimersByTimeAsync(3000); });
+				expect(setActive).toHaveBeenCalledTimes(1);
+				await act(async () => { await jest.advanceTimersByTimeAsync(200); });
+				expect(check).toHaveBeenCalledTimes(3);
+				expect(test.result.current).toBe(true);
+
+				await act(async () => { await jest.advanceTimersByTimeAsync(3000); });
+				expect(setActive).toHaveBeenCalledTimes(2);
+				expect(test.result.current).toBe(false);
+
+				firstAReply.resolve();
+				bReply.resolve();
+				secondAReply.resolve();
+				await act(async () => { await Promise.all([firstAReply.promise, bReply.promise, secondAReply.promise]); });
+				test.unmount();
+			} finally {
+				controller.mockRestore();
+				check.mockRestore();
+			}
+		});
+	});
 });

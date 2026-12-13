@@ -82,11 +82,14 @@ const useConnectToEditorPlugin = ({
 	const editorPluginHandler = useEditorPluginHandler(formNote, setFormNote, scheduleSaveNote);
 	const formNoteId = formNote.id;
 	const activationCheckKey = JSON.stringify([windowId, effectiveNoteId, noteIsLocked, loadedViewIdCacheKey]);
-	const [lastCompletedActivationCheckKey, setLastCompletedActivationCheckKey] = useState<string|null>(null);
+	// Returning to the same note starts a new check, even if its context key is unchanged.
+	const noteVisit = useMemo(() => Symbol(effectiveNoteId), [effectiveNoteId]);
+	const [lastCompletedActivationCheck, setLastCompletedActivationCheck] = useState<{ key: string; visit: symbol }|null>(null);
 	// Hide the loaded note while its plugin check runs, without hiding the previous note
 	// while the before-load save barrier or plugin startup is still in progress.
 	const activationCheckPending = !disabled && !!effectiveNoteId && formNoteId === effectiveNoteId
-		&& hasOpenEditorView && startupPluginsLoaded && lastCompletedActivationCheckKey !== activationCheckKey;
+		&& hasOpenEditorView && startupPluginsLoaded
+		&& (lastCompletedActivationCheck?.key !== activationCheckKey || lastCompletedActivationCheck.visit !== noteVisit);
 
 	const disabledRef = useRef(disabled);
 	disabledRef.current = disabled;
@@ -127,11 +130,11 @@ const useConnectToEditorPlugin = ({
 					controller?.setActive(false);
 				}
 			}
-			if (!event.cancelled && !disabledRef.current) setLastCompletedActivationCheckKey(activationCheckKey);
+			if (!event.cancelled && !disabledRef.current) setLastCompletedActivationCheck({ key: activationCheckKey, visit: noteVisit });
 		}
 		// It's important to re-run the activation check when the loaded view IDs change.
 		// As such, `loadedViewIds` needs to be in the dependencies list:
-	}, [activationCheckKey, loadedViewIdCacheKey, windowId, effectiveNoteId, noteIsLocked, formNoteId, editorPluginHandler, startupPluginsLoaded, disabled]);
+	}, [activationCheckKey, noteVisit, loadedViewIdCacheKey, windowId, effectiveNoteId, noteIsLocked, formNoteId, editorPluginHandler, startupPluginsLoaded, disabled]);
 
 	useEffect(() => {
 		if (activeEditorView && !disabled) {
