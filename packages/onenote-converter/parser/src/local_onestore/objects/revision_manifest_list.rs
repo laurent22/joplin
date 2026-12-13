@@ -83,7 +83,10 @@ impl RevisionManifestList {
                         )
                     })?;
                     let revision_ref = Rc::new(revision);
-                    revisions.push(revision_ref.clone());
+                    // RevisionManifestStart7FND is used for page history
+                    if !matches!(node, FileNodeData::RevisionManifestStart7FND(_)) {
+                        revisions.push(revision_ref.clone());
+                    }
                     revisions_map.insert(revision_ref.id, revision_ref);
                 }
             }

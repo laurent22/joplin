@@ -96,6 +96,38 @@ fn convert_page_versions() {
     assert!(output_dir.join("Page versions").join("Test!.html").exists());
 }
 
+fn convert_page_history(section: &str) -> PathBuf {
+    let TestResources {
+        output_dir,
+        test_data_dir,
+    } = setup(section);
+    let test_data_dir = test_data_dir.join("page-history");
+
+    convert(
+        &test_data_dir
+            .join(format!("{section}.one"))
+            .to_string_lossy(),
+        &output_dir.to_string_lossy(),
+        &test_data_dir.to_string_lossy(),
+    )
+    .unwrap();
+    output_dir.join(section)
+}
+
+#[test]
+fn should_convert_the_current_version_of_simple_history() {
+    let section_dir = convert_page_history("SimpleHistory");
+    let content = fs::read_to_string(section_dir.join("Third text.html")).unwrap();
+    assert!(content.contains("Third text"));
+}
+
+#[test]
+fn should_convert_the_current_version_of_formatted_rich_text() {
+    let section_dir = convert_page_history("FormattedRichText");
+    let content = fs::read_to_string(section_dir.join("One hyperlink.html")).unwrap();
+    assert!(content.contains("href=\"www.google.com\""));
+}
+
 #[test]
 fn convert_ink() {
     let TestResources {
