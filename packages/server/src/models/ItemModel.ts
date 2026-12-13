@@ -1240,7 +1240,7 @@ export default class ItemModel extends BaseModel<Item> {
 			const savePoint = await this.setSavePoint();
 
 			try {
-				item = await super.save(item, options);
+				item = await super.save(item, { ...options, queryContext: { ...options.queryContext, uniqueConstraintErrorLoggingDisabled: true } });
 				await this.releaseSavePoint(savePoint);
 			} catch (error) {
 				await this.rollbackSavePoint(savePoint);

@@ -1,5 +1,5 @@
 import { EditorSelection, Extension } from '@codemirror/state';
-import createTestEditor from '../../../testing/createTestEditor';
+import createTestEditor, { createFocusedTestEditor } from '../../../testing/createTestEditor';
 import replaceBackslashEscapes from '../replaceBackslashEscapes';
 import replaceBulletLists from '../replaceBulletLists';
 import replaceFormatCharacters from '../replaceFormatCharacters';
@@ -7,6 +7,8 @@ import replaceInlineHtml from '../replaceInlineHtml';
 import replaceLinks from '../replaceLinks';
 import visibleEditorText from '../../../testing/visibleEditorText';
 import backspaceOnce from '../../../testing/backspaceOnce';
+import { focus } from '@joplin/lib/utils/focusHandler';
+import { findNext, openSearchPanel, search, SearchQuery, searchPanelOpen, setSearchQuery } from '@codemirror/search';
 
 jest.retryTimes(2);
 
@@ -163,10 +165,78 @@ describe('makeInlineReplaceExtension', () => {
 		jest.useFakeTimers({ advanceTimers: true });
 	});
 
+	it('should keep Markdown rendered while unfocused and reveal selected syntax on focus', async () => {
+		const editor = await createTestEditor('**bold**', EditorSelection.cursor(0), ['StrongEmphasis'], [replaceFormatCharacters]);
+		const otherInput = document.createElement('input');
+		document.body.append(editor.dom, otherInput);
+		try {
+			expect(visibleEditorText(editor)).toBe('bold');
+			focus('makeInlineReplaceExtension.test', editor);
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('**bold**');
+			focus('makeInlineReplaceExtension.test', otherInput);
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('bold');
+			editor.dispatch({ selection: EditorSelection.range(0, 4) });
+			expect(visibleEditorText(editor)).toBe('bold');
+			focus('makeInlineReplaceExtension.test', editor);
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('**bold**');
+		} finally {
+			editor.destroy();
+			otherInput.remove();
+		}
+	});
+
+	it.each([
+		{ markdown: '[label](https://example.com)', query: 'example', renderedText: 'label', tags: ['Link'], extensions: [replaceLinks] },
+		{ markdown: '<span style="color: red">text</span>', query: 'color', renderedText: 'text', tags: ['HTMLTag'], extensions: [replaceInlineHtml] },
+	])('should show a search match in hidden syntax for $markdown', async ({ markdown, query, renderedText, tags, extensions }) => {
+		const matchFrom = markdown.indexOf(query);
+		const editor = await createTestEditor(markdown, EditorSelection.range(matchFrom, matchFrom + query.length), tags, [...extensions, search()]);
+		document.body.appendChild(editor.dom);
+		try {
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe(renderedText);
+			openSearchPanel(editor);
+			expect(searchPanelOpen(editor.state)).toBe(true);
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe(markdown);
+			editor.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: query })) });
+			editor.dispatch({ selection: EditorSelection.cursor(markdown.length) });
+			findNext(editor);
+			expect(editor.state.selection.main.from).toBe(matchFrom);
+			expect(editor.state.selection.main.to).toBe(matchFrom + query.length);
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe(markdown);
+		} finally {
+			editor.destroy();
+		}
+	});
+
+	it('should keep the old cursor line rendered while focusing an editor during a click', async () => {
+		const editor = await createTestEditor('# Title', EditorSelection.cursor(0), ['ATXHeading1'], [replaceFormatCharacters]);
+		document.body.appendChild(editor.dom);
+		try {
+			expect(editor.hasFocus).toBe(false);
+			expect(visibleEditorText(editor)).toBe('Title');
+			editor.dom.dispatchEvent(new MouseEvent('mousedown', { button: 0 }));
+			focus('makeInlineReplaceExtension.test', editor);
+			await jest.runAllTimersAsync();
+			expect(editor.hasFocus).toBe(true);
+			expect(visibleEditorText(editor)).toBe('Title');
+			editor.dom.ownerDocument.dispatchEvent(new MouseEvent('mouseup', { button: 0 }));
+			await jest.runAllTimersAsync();
+			expect(visibleEditorText(editor)).toBe('# Title');
+		} finally {
+			editor.destroy();
+		}
+	});
+
 	it.each(directedTestCases)('should include Markdown syntax for $label in a $direction mouse selection', async ({
 		markdown, renderedText, selection, expectedSelection, expectedSyntaxTreeTags, extensions,
 	}) => {
-		const editor = await createTestEditor(
+		const editor = await createFocusedTestEditor(
 			markdown,
 			EditorSelection.cursor(markdown.length),
 			expectedSyntaxTreeTags,
@@ -198,7 +268,7 @@ describe('makeInlineReplaceExtension', () => {
 	it('should update markdown decorations when the mouse is down and the document changes', async () => {
 		const markdown = '**test**...';
 		const initialSelection = EditorSelection.cursor(markdown.length);
-		const editor = await createTestEditor(
+		const editor = await createFocusedTestEditor(
 			'**test**...',
 			initialSelection,
 			['StrongEmphasis'],

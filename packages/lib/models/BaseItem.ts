@@ -7,7 +7,6 @@ import markdownUtils from '../markdownUtils';
 import { _ } from '../locale';
 import Database from '../database';
 import ItemChange from './ItemChange';
-import ConflictNoteState from './ConflictNoteState';
 import ShareService from '../services/share/ShareService';
 import type EncryptionService from '../services/e2ee/EncryptionService';
 import type RevisionService from '../services/RevisionService';
@@ -342,14 +341,12 @@ export default class BaseItem extends BaseModel {
 		let trackDeleted = true;
 		if (options && options.trackDeleted !== null && options.trackDeleted !== undefined) trackDeleted = options.trackDeleted;
 
-		let conflictNoteIds: string[] = [];
 		const syncIneligibleConflictNoteIds = new Set<string>();
 		if (this.modelType() === BaseModel.TYPE_NOTE) {
 			const conflictNotes = await this.db().selectAll(`SELECT id, conflict_original_id, share_id FROM notes WHERE id IN (${this.escapeIdsForSql(ids)}) AND is_conflict = 1`);
-			conflictNoteIds = conflictNotes.map((n: NoteEntity) => {
+			for (const n of conflictNotes as NoteEntity[]) {
 				if (!n.conflict_original_id || n.share_id) syncIneligibleConflictNoteIds.add(n.id);
-				return n.id;
-			});
+			}
 		}
 
 		if (needsShareReadOnlyChecks(this.modelType(), options.changeSource, this.syncShareCache, options.disableReadOnlyCheck)) {
@@ -358,9 +355,6 @@ export default class BaseItem extends BaseModel {
 		}
 
 		await super.batchDelete(ids, options);
-
-		// The conflict state is only useful while its conflict note exists
-		await ConflictNoteState.deleteByNoteIds(conflictNoteIds);
 
 		if (trackDeleted) {
 			const syncTargetIds = Setting.enumOptionValues('sync.target');

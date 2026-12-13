@@ -62,7 +62,8 @@ export interface UserDataCallbackEvent {
 	item: NoteEntity | FolderEntity | ResourceEntity | TagEntity;
 }
 
-export type UserDataCallbackResolve = (event: UserDataCallbackEvent)=> void;
+// `event` is null if the dialog was closed without selecting anything
+export type UserDataCallbackResolve = (event: UserDataCallbackEvent|null)=> void;
 export type UserDataCallbackReject = (error: Error)=> void;
 export interface UserDataCallback {
 	resolve: UserDataCallbackResolve;
@@ -270,6 +271,9 @@ class DialogComponent extends React.PureComponent<Props, State> {
 	public componentWillUnmount() {
 		void this.listUpdateQueue_.reset();
 
+		// In case the dialog is closed by some other means than selecting an item or dismissing it
+		this.resolveUserCallback(null);
+
 		this.props.dispatch({
 			type: 'VISIBLE_DIALOGS_REMOVE',
 			name: 'gotoAnything',
@@ -282,7 +286,19 @@ class DialogComponent extends React.PureComponent<Props, State> {
 			type: 'PLUGINLEGACY_DIALOG_SET',
 			open: false,
 		});
+
+		// Nothing was selected - let the caller know, otherwise it would wait forever
+		this.resolveUserCallback(null);
 	};
+
+	// The callback is resolved at most once: either with the selected item, or with `null` if the
+	// dialog is closed without selecting anything.
+	private resolveUserCallback(event: UserDataCallbackEvent|null) {
+		if (!this.userCallback_) return;
+		const callback = this.userCallback_;
+		this.userCallback_ = null;
+		callback.resolve(event);
+	}
 
 	private helpButton_onClick() {
 		this.setState({ showHelp: !this.state.showHelp });
@@ -535,7 +551,7 @@ class DialogComponent extends React.PureComponent<Props, State> {
 		if (this.userCallback_) {
 			logger.info('gotoItem: user callback', item);
 
-			this.userCallback_.resolve({
+			this.resolveUserCallback({
 				type: this.state.listType,
 				item: { ...item },
 			});

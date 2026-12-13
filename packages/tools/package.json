@@ -53,7 +53,7 @@
     "@types/js-yaml": "4.0.9",
     "@types/markdown-it": "13.0.9",
     "@types/mustache": "4.2.6",
-    "@types/node": "24.13.3",
+    "@types/node": "24.13.4",
     "@types/node-fetch": "2.6.13",
     "@types/yargs": "17.0.35",
     "gettext-extractor": "4.0.6",
@@ -64,7 +64,7 @@
     "rss": "1.2.2",
     "sass": "1.102.0",
     "sqlite3": "5.1.6",
-    "style-to-js": "1.1.21",
+    "style-to-js": "2.0.2",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
   }

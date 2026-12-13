@@ -127,7 +127,10 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
 		const inner = context[context.length - 1];
 		if (inner.to - inner.spaceAfter.length > pos - line.from) return dont = { range };
 
-		const emptyLine = pos >= (inner.to - inner.spaceAfter.length) && !/\S/.test(line.text.slice(inner.to));
+		const firstNonWhitespace = /\S/g;
+		firstNonWhitespace.lastIndex = inner.to;
+		const firstTextOffset = firstNonWhitespace.exec(line.text)?.index ?? -1;
+		const emptyLine = pos >= (inner.to - inner.spaceAfter.length) && firstTextOffset < 0;
 		// Empty line in list
 		if (inner.item && emptyLine) {
 			// First list item or blank line before: delete a level of markup
@@ -179,8 +182,18 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
 					: context[i].blank(i < e ? countColumn(line.text, 4, context[i + 1].from) - insert.length : null);
 			}
 		}
+		const isTaskItem = !!inner.item && !continued && inner.type.includes('[');
+		const checkedTaskMarker = isTaskItem && firstTextOffset === pos - line.from
+			? /\[[xX]\]/.exec(line.text.slice(inner.from, inner.to)) : null;
+		if (checkedTaskMarker) {
+			insert = insert.replace('[ ]', checkedTaskMarker[0]);
+			const checkboxPos = line.from + inner.from + checkedTaskMarker.index + 1;
+			changes.push({ from: checkboxPos, to: checkboxPos + 1, insert: ' ' });
+		}
 		let from = pos;
-		while (from > line.from && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
+		// Keep the separator so an empty list item remains a list item.
+		const trimStart = inner.item && !continued ? line.from + inner.to : line.from;
+		while (from > trimStart && /\s/.test(line.text.charAt(from - line.from - 1))) from--;
 		insert = normalizeIndent(insert, state);
 		changes.push({ from, to: pos, insert: state.lineBreak + insert });
 		return { range: EditorSelection.cursor(from + insert.length + 1), changes };

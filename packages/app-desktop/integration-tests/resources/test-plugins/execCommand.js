@@ -27,5 +27,16 @@ joplin.plugins.register({
 				await joplin.commands.execute('editor.setText', 'PASS');
 			},
 		});
+
+		await joplin.commands.register({
+			name: 'testPickNoteWithGotoAnything',
+			label: 'Test picking a note with the gotoAnything command',
+			execute: async () => {
+				// Same mode as the "Link to note" command (title only)
+				const result = await joplin.commands.execute('gotoAnything', 'controlledApi', { mode: 1 });
+				const output = result ? { type: result.type, title: result.item.title } : null;
+				await joplin.commands.execute('editor.setText', `Result: ${JSON.stringify(output)}`);
+			},
+		});
 	},
 });

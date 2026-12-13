@@ -4,7 +4,7 @@ import Folder from '../../models/Folder';
 import Tag from '../../models/Tag';
 import SearchEngine from '../search/SearchEngine';
 import { db, setupDatabaseAndSynchronizer, supportDir, switchClient, withWarningSilenced } from '../../testing/test-utils';
-import McpServer from './McpServer';
+import McpServer, { redactToolInput } from './McpServer';
 import { McpProtocolVersion } from './types';
 import shim from '../../shim';
 import { join } from 'path';
@@ -70,6 +70,22 @@ describe('McpServer', () => {
 		expect(updateNote).toBeTruthy();
 		expect(createNote.description).toMatch(/^\(Disabled tool\)/);
 		expect(updateNote.description).toMatch(/^\(Disabled tool\)/);
+	});
+
+	test('redacts note content from logged tool input', () => {
+		expect(redactToolInput({
+			id: 'abc',
+			title: 'Secret',
+			replace_text: { find: 'old', replace: 'new' },
+			section_edit: { section: '1.2', expected_heading: 'Tasks', mode: 'append', text: '- item' },
+			tags: ['work'],
+		})).toEqual({
+			id: 'abc',
+			title: '[6 chars]',
+			replace_text: { find: '[3 chars]', replace: '[3 chars]' },
+			section_edit: { section: '1.2', expected_heading: 'Tasks', mode: 'append', text: '[6 chars]' },
+			tags: ['work'],
+		});
 	});
 
 	test('returns MethodNotFound for unknown methods', async () => {
@@ -519,6 +535,37 @@ describe('McpServer', () => {
 
 		const reloaded = await Note.load(note.id);
 		expect(reloaded.body).toBe('hello there');
+	});
+
+	test('update_note section_edit edits one section', async () => {
+		const folder = await Folder.save({ title: 'F' });
+		const note = await Note.save({ title: 't', body: '# One\n\na\n\n# Two\n\nb\n', parent_id: folder.id });
+
+		const response = await McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call',
+			params: { name: 'update_note', arguments: { id: note.id, section_edit: { section: '2', expected_heading: 'Two', mode: 'replace', text: '\nc\n' } } },
+		});
+		expect(response.result.isError).toBeFalsy();
+
+		const reloaded = await Note.load(note.id);
+		expect(reloaded.body).toBe('# One\n\na\n\n# Two\n\nc\n');
+	});
+
+	test.each([
+		[{ section_edit: { section: '1', expected_heading: 'Two', mode: 'append', text: 'x' } }, /now "One"/],
+		[{ section_edit: { section: 'One', mode: 'append', text: 'x' }, append: 'y' }, /cannot be combined/],
+	])('update_note rejects section_edit and leaves the note unchanged (%#)', async (args, expectedError) => {
+		const folder = await Folder.save({ title: 'F' });
+		const body = '# One\n\na\n\n# Two\n\nb\n';
+		const note = await Note.save({ title: 't', body, parent_id: folder.id });
+
+		const response = await McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call',
+			params: { name: 'update_note', arguments: { id: note.id, ...args } },
+		});
+		expect(response.result.isError).toBe(true);
+		expect(response.result.content[0].text).toMatch(expectedError);
+		expect((await Note.load(note.id)).body).toBe(body);
 	});
 
 	test('handler throwing a plain Error surfaces as JSON-RPC InternalError, not a tool error', async () => {

@@ -3,10 +3,11 @@
 # This is a convenient way to build and test a plugin demo.
 # It could be used to develop plugins too.
 
+PLUGIN_PATH=~/src/plugin-yesyoucan
+
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 TEMP_PATH=~/src/plugin-tests
 NEED_COMPILING=1
-PLUGIN_PATH=~/src/joplin/packages/app-cli/tests/support/plugins/ai_search
 
 if [[ $NEED_COMPILING == 1 ]]; then
 	mkdir -p "$TEMP_PATH"

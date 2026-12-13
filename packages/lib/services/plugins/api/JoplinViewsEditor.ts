@@ -7,7 +7,7 @@ import Plugin, { MessageListenerCallback } from '../Plugin';
 import createViewHandle from '../utils/createViewHandle';
 import { PluginStore } from '../ViewController';
 import WebviewController, { ContainerType } from '../WebviewController';
-import { ActivationCheckCallback, EditorActivationCheckFilterObject, FilterHandler, ViewHandle, UpdateCallback, EditorPluginCallbacks } from './types';
+import { ActivationCheckCallback, EditorActivationCheckFilterObject, FilterHandler, ViewHandle, UpdateCallback, EditorPluginCallbacks, InsertTextCallback } from './types';
 
 interface SaveNoteOptions {
 	/**
@@ -255,6 +255,20 @@ export default class JoplinViewsEditors {
 	 */
 	public async onUpdate(handle: ViewHandle, callback: UpdateCallback): Promise<void> {
 		this.controller(handle).onUpdate(callback);
+	}
+
+	/**
+	 * Emitted when the application inserts text in the editor while your editor is visible, for
+	 * example when the user picks a note with "Link to note", or when a plugin executes the
+	 * `insertText` command. The text should be inserted at the cursor position, or replace the
+	 * selected text, as the built-in editors do.
+	 *
+	 * If your editor does not register this callback, the text is not inserted anywhere.
+	 *
+	 * <span class="platform-desktop">desktop</span>
+	 */
+	public async onInsertText(handle: ViewHandle, callback: InsertTextCallback): Promise<void> {
+		this.controller(handle).onInsertText(callback);
 	}
 
 	/**

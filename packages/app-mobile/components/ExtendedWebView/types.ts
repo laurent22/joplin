@@ -43,4 +43,8 @@ export interface Props {
 
 	// Defaults to the resource directory
 	baseDirectory?: string;
+
+	// On iOS, the WebView can only read files inside this directory, which must contain
+	// `baseDirectory`. Defaults to `baseDirectory`.
+	readAccessDirectory?: string;
 }

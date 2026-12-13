@@ -16,6 +16,8 @@ export enum StartState {
 
 type ClipperDispatch = (action: { type: string; [key: string]: unknown })=> void;
 
+export const redactRequestUrl = (requestUrl: string) => requestUrl.replace(/([?&]token=)[^&]*/g, '$1***');
+
 // The pairing endpoints hand out the permanent API token without requiring one,
 // so they must not be callable from a website. The extension calls them from an
 // extension origin; a web page carries an http(s) origin. No-Origin requests
@@ -216,9 +218,9 @@ export default class ClipperServer {
 				}
 			};
 
-			this.logger().info(`Request: ${request.method} ${request.url}`);
-
 			const url = urlParser.parse(request.url, true);
+
+			this.logger().info(`Request: ${request.method} ${redactRequestUrl(request.url)}`);
 
 			if (request.method !== 'OPTIONS' && isPairingPath(url.pathname) && !isAllowedPairingOrigin(request.headers.origin)) {
 				this.logger().warn(`Rejected pairing request from disallowed origin: ${request.headers.origin}`);

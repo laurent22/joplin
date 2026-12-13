@@ -1,7 +1,7 @@
 import { _ } from '../../../../locale';
 import buildTool from '../utils/buildTool';
 import { ToolError } from '../types';
-import { renderOutline, resolveSection } from '../utils/noteOutline';
+import { noteSections, renderOutline, resolveSection, sectionLabel } from '../utils/noteOutline';
 import loadNoteForReading from '../utils/loadNoteForReading';
 
 interface Input {
@@ -28,7 +28,7 @@ const tool = buildTool({
 		properties: {
 			id: { type: 'string', description: 'The note id (32-character hex).' },
 			outline: { type: 'boolean', description: 'Return the heading structure instead of the body, as tab-separated "path chars heading" lines. Cannot be used with "section".' },
-			section: { type: 'string', description: 'Return only this section, addressed either by positional path from the outline ("1.2.3") or by heading text ("Flatpak"), which must match exactly one heading. The section includes its subsections.' },
+			section: { type: 'string', description: 'Return only this section, addressed either by positional path from the outline ("1.2.3") or by heading text ("Flatpak"), which must match exactly one heading. Prefix parent headings to tell repeated headings apart ("Linux > Flatpak"). The section includes its subsections.' },
 			offset: { type: 'integer', description: 'Character offset into the body to start at, or into the section when "section" is set. Defaults to 0.', minimum: 0 },
 			max_chars: { type: 'integer', description: `Maximum characters of body to return. Defaults to ${defaultMaxChars}. Set to 0 for no limit.`, minimum: 0 },
 		},
@@ -52,11 +52,12 @@ const tool = buildTool({
 		if (input.outline) {
 			content = renderOutline(fullBody);
 		} else if (input.section) {
-			const resolution = resolveSection(fullBody, input.section);
+			const sections = noteSections(fullBody);
+			const resolution = resolveSection(fullBody, input.section, sections);
 			if (!resolution.section) throw new ToolError(resolution.error);
 			content = fullBody.slice(resolution.section.start, resolution.section.end);
 			sectionPath = resolution.section.path;
-			sectionHeading = resolution.section.heading;
+			sectionHeading = sectionLabel(sections, resolution.section);
 		}
 
 		const offset = Math.max(0, input.offset ?? 0);

@@ -155,7 +155,7 @@ To fix this:
 
 ## How can I publish notes with end-to-end encryption turned on?
 
-With end-to-end encryption (E2EE) enabled, Joplin doesn't upload changes without encryption unless the "Allow publishing with end-to-end encryption on" setting is enabled. This setting can be found in Settings > Synchronisation and is only shown for the Joplin Cloud and Joplin Server sync targets.
+With end-to-end encryption (E2EE) enabled, Joplin doesn't upload changes without encryption unless the "Allow unencrypted uploads when end-to-end encryption is on" setting is enabled. This setting can be found in Settings > Synchronisation and is only shown for the Joplin Cloud and Joplin Server sync targets.
 
 This setting applies to:
 - published notes, notebooks and their attachments,
