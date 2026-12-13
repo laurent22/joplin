@@ -5,11 +5,12 @@ import { FormNote } from './types';
 import { WindowIdContext } from '../../NewWindowOrIFrame';
 import Logger from '@joplin/utils/Logger';
 import { PluginEditorViewState, PluginStates } from '@joplin/lib/services/plugins/reducer';
-import { ContainerType } from '@joplin/lib/services/plugins/WebviewController';
+import WebviewController, { ContainerType } from '@joplin/lib/services/plugins/WebviewController';
 import useQueuedAsyncEffect from '@joplin/lib/hooks/useQueuedAsyncEffect';
 import { OnSetFormNote } from './useFormNote';
 
 const logger = Logger.create('useEditorPlugin');
+const editorPluginActivationTimeoutMs = 3000;
 
 type OnScheduleSaveNote = (formNote: FormNote)=> Promise<void>;
 
@@ -79,33 +80,58 @@ const useConnectToEditorPlugin = ({
 	const windowId = useContext(WindowIdContext);
 	const { loadedViewIdCacheKey, hasOpenEditorView } = useLoadedViewIdsCacheKey(windowId, plugins);
 	const editorPluginHandler = useEditorPluginHandler(formNote, setFormNote, scheduleSaveNote);
+	const formNoteId = formNote.id;
 	const activationCheckKey = JSON.stringify([windowId, effectiveNoteId, noteIsLocked, loadedViewIdCacheKey]);
 	const [lastCompletedActivationCheckKey, setLastCompletedActivationCheckKey] = useState<string|null>(null);
-	// A note can need a plugin editor even while no plugin view is active yet. Keep its body
-	// hidden until the plugin has decided which editor to show for this note.
-	const activationCheckPending = !disabled && !!effectiveNoteId && hasOpenEditorView
-		&& (!startupPluginsLoaded || lastCompletedActivationCheckKey !== activationCheckKey);
+	// Hide the loaded note while its plugin check runs, without hiding the previous note
+	// while the before-load save barrier or plugin startup is still in progress.
+	const activationCheckPending = !disabled && !!effectiveNoteId && formNoteId === effectiveNoteId
+		&& hasOpenEditorView && startupPluginsLoaded && lastCompletedActivationCheckKey !== activationCheckKey;
 
 	const disabledRef = useRef(disabled);
 	disabledRef.current = disabled;
 
 	useQueuedAsyncEffect(async (event) => {
-		if (!startupPluginsLoaded || disabled) return;
+		// Keep the previous built-in editor available to the before-load save barrier.
+		if (!startupPluginsLoaded || disabled || (effectiveNoteId && formNoteId !== effectiveNoteId)) return;
 		logger.debug('Emitting activation check for views:', loadedViewIdCacheKey);
 
+		let timedOut = false;
+		let timeout: ReturnType<typeof setTimeout>;
 		try {
-			await editorPluginHandler.emitActivationCheck({
+			const check = editorPluginHandler.emitActivationCheck({
 				parentWindowId: windowId,
 				noteId: effectiveNoteId,
 				noteIsLocked,
-				isCancelled: () => disabledRef.current || event.cancelled,
+				isCancelled: () => disabledRef.current || event.cancelled || timedOut,
 			});
+			await Promise.race([
+				check,
+				new Promise<void>(resolve => {
+					timeout = setTimeout(() => {
+						timedOut = true;
+						resolve();
+					}, editorPluginActivationTimeoutMs);
+				}),
+			]);
+		} catch (error) {
+			logger.warn('Editor plugin activation check failed:', error);
+			timedOut = true;
 		} finally {
+			clearTimeout(timeout);
+			if (timedOut && !event.cancelled && !disabledRef.current) {
+				// A view from the previous note may still be active. Let the built-in editor
+				// take over and prevent a late plugin reply from reactivating the view.
+				for (const viewId of JSON.parse(loadedViewIdCacheKey) as string[]) {
+					const controller = PluginService.instance().viewControllerByViewId(viewId) as WebviewController;
+					controller?.setActive(false);
+				}
+			}
 			if (!event.cancelled && !disabledRef.current) setLastCompletedActivationCheckKey(activationCheckKey);
 		}
 		// It's important to re-run the activation check when the loaded view IDs change.
 		// As such, `loadedViewIds` needs to be in the dependencies list:
-	}, [activationCheckKey, loadedViewIdCacheKey, windowId, effectiveNoteId, noteIsLocked, editorPluginHandler, startupPluginsLoaded, disabled]);
+	}, [activationCheckKey, loadedViewIdCacheKey, windowId, effectiveNoteId, noteIsLocked, formNoteId, editorPluginHandler, startupPluginsLoaded, disabled]);
 
 	useEffect(() => {
 		if (activeEditorView && !disabled) {
@@ -114,7 +140,6 @@ const useConnectToEditorPlugin = ({
 	}, [activeEditorView, editorPluginHandler, disabled]);
 
 	const formNoteBody = formNote.body;
-	const formNoteId = formNote.id;
 	useEffect(() => {
 		// Don't emit updates when formNote hasn't loaded the current note yet.
 		// This can happen during note navigation when effectiveNoteId updates

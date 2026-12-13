@@ -464,6 +464,9 @@ function NoteEditorContent(props: NoteEditorProps) {
 			logger.debug('Skipping change event because the component is unmounted');
 			return;
 		}
+		// A delayed editor callback can finish after another note has loaded.
+		// The previous note was flushed by onBeforeLoad; don't restore its form here.
+		if (formNoteRef.current.id !== formNote.id) return;
 
 		handleProvisionalFlag();
 
@@ -1036,9 +1039,9 @@ function NoteEditorContent(props: NoteEditorProps) {
 					onResolvedTitleChange={setResolvedTitle}
 				/>
 				{renderSearchInfo()}
-				<div style={{ display: 'flex', flex: 1, paddingLeft: theme.editorPaddingLeft, maxHeight: '100%', minHeight: '0' }}>
-					{editorPluginActivationPending ? null : editor}
-					{/* Keep the plugin iframe mounted so updates can reach it during activation checks. */}
+				<div style={{ display: 'flex', flex: 1, paddingLeft: theme.editorPaddingLeft, maxHeight: '100%', minHeight: '0', visibility: editorPluginActivationPending ? 'hidden' : undefined }}>
+					{/* Keep both editors mounted so pending saves and plugin messages can complete. */}
+					{editor}
 					{renderPluginEditor()}
 				</div>
 				<div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
