@@ -30,9 +30,6 @@ const loadPlugins = async ({
 }: Props) => {
 	try {
 		const pluginService = PluginService.instance();
-		pluginService.initialize(
-			platformImplementation.versionInfo.version, platformImplementation, pluginRunner, store,
-		);
 		pluginService.isSafeMode = Setting.value('isSafeMode');
 
 		if (reloadAll) {
@@ -50,6 +47,11 @@ const loadPlugins = async ({
 				return;
 			}
 		}
+
+		// Stop plugins in the runner that started them before replacing it.
+		pluginService.initialize(
+			platformImplementation.versionInfo.version, platformImplementation, pluginRunner, store,
+		);
 
 		await pluginService.loadAndRunDevPlugins(pluginSettings);
 

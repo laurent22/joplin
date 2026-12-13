@@ -132,6 +132,33 @@ describe('loadPlugins', () => {
 		expect([...pluginRunner.runningPluginIds].sort()).toMatchObject(expectedRunningIds);
 	});
 
+	test('should stop plugins in their original runner before replacing it', async () => {
+		const pluginId = 'joplin.test.plugin.runner-replacement';
+		await createTestPlugin({
+			...defaultManifestProperties,
+			id: pluginId,
+			name: 'Runner replacement test plugin',
+		});
+
+		const originalRunner = new MockPluginRunner();
+		const replacementRunner = new MockPluginRunner();
+		const options: LoadPluginsProps = {
+			pluginRunner: originalRunner,
+			pluginSettings: Setting.value('plugins.states'),
+			platformImplementation,
+			store: createMockReduxStore(),
+			reloadAll: true,
+			cancelEvent: { cancelled: false },
+		};
+		await loadPlugins(options);
+		await loadPlugins({ ...options, pluginRunner: replacementRunner });
+
+		expect(originalRunner.runningPluginIds).not.toContain(pluginId);
+		expect(originalRunner.stopCalledTimes).toBe(1);
+		expect(replacementRunner.runningPluginIds).toContain(pluginId);
+		expect(replacementRunner.stopCalledTimes).toBe(0);
+	});
+
 	test('should skip extraction when jpl has not changed', async () => {
 		const pluginId = 'joplin.test.plugin.packed';
 		await createTestPlugin({
