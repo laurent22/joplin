@@ -265,7 +265,10 @@ export default class ClipperServer {
 					if (request.method === 'POST' || request.method === 'PUT') {
 						let body = '';
 
-						request.on('data', (data: Buffer | string) => {
+						// Avoids an issue where multi-byte characters were sometimes split at chunk boundaries:
+						request.setEncoding('utf-8');
+
+						request.on('data', (data: string) => {
 							body += data;
 						});
 
