@@ -165,17 +165,24 @@ describe('e2ee/utils', () => {
 		await loadMasterKeysFromSettings(encryptionService());
 
 		// All keys should be loaded
-		for (const key of [activeKey, unloadedKey, lazyLoadedKey]) {
-			const updatedKey = await MasterKey.load(key.id);
+		const expectLoaded = async (keyId: string) => {
+			const updatedKey = await MasterKey.load(keyId);
 			expect(encryptionService().isMasterKeyLoaded(updatedKey)).toBe(true);
-		}
+		};
+		const expectDecrypts = async (keyId: string) => {
+			await expectNotThrow(async () => {
+				await encryptionService().loadedMasterKey(keyId);
+			});
+		};
+		const expectLoadsAndDecrypts = async (keyId: string) => {
+			await expectLoaded(keyId);
+			await expectDecrypts(keyId);
+		};
 
-		// Keys should decrypt. Historically, this incorrectly threw for the secondary key, but was successful for the active key.
-		await expectNotThrow(async () => {
-			await encryptionService().loadedMasterKey(activeKey.id);
-			await encryptionService().loadedMasterKey(unloadedKey.id);
-			await encryptionService().loadedMasterKey(lazyLoadedKey.id);
-		});
+		// Historically, the unloadedKey would fail to decrypt with "master key not loaded"
+		await expectLoadsAndDecrypts(activeKey.id);
+		await expectLoadsAndDecrypts(unloadedKey.id);
+		await expectLoadsAndDecrypts(lazyLoadedKey.id);
 	});
 
 	it('should set and verify master password when a data key exists', async () => {
