@@ -1,4 +1,4 @@
-import { AppState, createAppDefaultState } from '../../../app.reducer';
+import { AppState, createAppDefaultState, createAppDefaultWindowState } from '../../../app.reducer';
 import actionLeavesConflictNote from './actionLeavesConflictNote';
 
 const makeState = (hasUnsavedChanges: boolean): AppState => ({
@@ -21,10 +21,23 @@ describe('actionLeavesConflictNote', () => {
 		[{ type: 'LAYOUT_MOVE_MODE_SET', value: true }, true],
 		[{ type: 'NOTE_UPDATE_ONE' }, false],
 	])('should ask before %j when the conflict has changes', (action, expected) => {
-		expect(actionLeavesConflictNote(makeState(true), action)).toBe(expected);
+		expect(!!actionLeavesConflictNote(makeState(true), action)).toBe(expected);
 	});
 
 	test('should not ask when the conflict has no changes', () => {
-		expect(actionLeavesConflictNote(makeState(false), { type: 'NOTE_SELECT', id: 'otherNote' })).toBe(false);
+		expect(actionLeavesConflictNote(makeState(false), { type: 'NOTE_SELECT', id: 'otherNote' })).toBe(null);
+	});
+
+	test('should ask about the main window when leaving its screen from a secondary window', () => {
+		const state: AppState = {
+			...makeState(false),
+			windowId: 'secondary',
+			backgroundWindows: {
+				default: { ...createAppDefaultWindowState(), windowId: 'default', activeConflictHasUnsavedChanges: true },
+			},
+		};
+
+		expect(actionLeavesConflictNote(state, { type: 'NAV_GO', routeName: 'Config' })).toBe('default');
+		expect(actionLeavesConflictNote(state, { type: 'NOTE_SELECT', id: 'otherNote' })).toBe(null);
 	});
 });

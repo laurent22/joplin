@@ -132,9 +132,10 @@ class Application extends BaseApplication {
 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Redux middleware signature; matches the base class which takes heterogeneous action types
 	protected async generalMiddleware(store: any, next: any, action: any) {
-		if (actionLeavesConflictNote(store.getState(), action)) {
+		const conflictWindowId = actionLeavesConflictNote(store.getState(), action);
+		if (conflictWindowId) {
 			if (this.conflictLeaveCancelled_) return null;
-			const leave = bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() });
+			const leave = bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() }, conflictWindowId);
 			if (!leave) {
 				this.conflictLeaveCancelled_ = true;
 				setTimeout(() => {
@@ -142,7 +143,7 @@ class Application extends BaseApplication {
 				}, 0);
 				return null;
 			}
-			next({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: false, windowId: store.getState().windowId });
+			next({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: false, windowId: conflictWindowId });
 		}
 
 		if (action.type === 'SETTING_UPDATE_ONE' && action.key === 'locale' || action.type === 'SETTING_UPDATE_ALL') {

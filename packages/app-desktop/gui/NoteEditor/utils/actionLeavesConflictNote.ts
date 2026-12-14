@@ -1,6 +1,6 @@
 import { AppState } from '../../../app.reducer';
 import { _ } from '@joplin/lib/locale';
-import { defaultWindowId } from '@joplin/lib/reducer';
+import { defaultWindowId, stateUtils } from '@joplin/lib/reducer';
 
 interface Action {
 	type: string;
@@ -23,19 +23,22 @@ const leavingActions = [
 	'HISTORY_FORWARD',
 ];
 
-const actionLeavesConflictNote = (state: AppState, action: Action) => {
-	if (!state.activeConflictHasUnsavedChanges) return false;
+const actionLeavesConflictNote = (state: AppState, action: Action): string|null => {
+	if (action.type === 'NAV_GO' || action.type === 'LAYOUT_MOVE_MODE_SET') {
+		if (!stateUtils.windowStateById(state, defaultWindowId).activeConflictHasUnsavedChanges) return null;
+		const leaves = action.type === 'NAV_GO' ? action.routeName !== 'Main' : !!action.value;
+		return leaves ? defaultWindowId : null;
+	}
+
+	if (!state.activeConflictHasUnsavedChanges) return null;
 
 	if (action.type.startsWith('NOTE_SELECT')) {
 		const ids = action.ids ?? [action.id];
-		return !(ids.length === 1 && state.selectedNoteIds.length === 1 && ids[0] === state.selectedNoteIds[0]);
+		const sameNote = ids.length === 1 && state.selectedNoteIds.length === 1 && ids[0] === state.selectedNoteIds[0];
+		return sameNote ? null : state.windowId;
 	}
 
-	const inMainWindow = state.windowId === defaultWindowId;
-	if (action.type === 'NAV_GO') return inMainWindow && action.routeName !== 'Main';
-	if (action.type === 'LAYOUT_MOVE_MODE_SET') return inMainWindow && !!action.value;
-
-	return leavingActions.includes(action.type);
+	return leavingActions.includes(action.type) ? state.windowId : null;
 };
 
 export const discardConflictChangesMessage = () => _('You have unsaved changes. Leaving now will discard them.');

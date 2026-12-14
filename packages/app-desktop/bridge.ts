@@ -440,13 +440,13 @@ export class Bridge {
 		});
 	}
 
-	public showConfirmMessageBox(message: string, options: MessageDialogOptions = null) {
+	public showConfirmMessageBox(message: string, options: MessageDialogOptions = null, windowId: string = null) {
 		options = {
 			buttons: [_('OK'), _('Cancel')],
 			...options,
 		};
 
-		const result = this.showMessageBox_(this.activeWindow(), { type: 'question',
+		const result = this.showMessageBox_(windowId ? this.windowById(windowId) : this.activeWindow(), { type: 'question',
 			message: message,
 			cancelId: 1,
 			buttons: options.buttons, ...options });
