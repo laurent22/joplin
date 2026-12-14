@@ -136,6 +136,13 @@ fn should_use_older_version_made_current_by_declaration() {
 }
 
 #[test]
+fn should_use_older_version_made_current_by_start_role() {
+    let section_dir = convert_page_history("ShouldUseOlderVersionMadeCurrentByStartRole");
+    assert!(section_dir.join("OLD PDF.html").exists());
+    assert!(!section_dir.join("Printout.html").exists());
+}
+
+#[test]
 fn convert_ink() {
     let TestResources {
         output_dir,
