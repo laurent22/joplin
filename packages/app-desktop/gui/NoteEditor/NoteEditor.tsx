@@ -349,6 +349,17 @@ function NoteEditorContent(props: NoteEditorProps) {
 				return;
 			}
 
+			if (result.status === FinishStatus.Partial) {
+				logger.warn('The resolved note was saved but conflict cleanup did not complete', note.id, result.errorMessage);
+				bridge().showErrorMessageBox(_('The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.'));
+				if (result.conflictNoteExists === false) {
+					props.dispatch({ type: 'NOTE_SELECT', id: nextConflictAfter(note.id) || result.originalId });
+				} else {
+					onConflictReload();
+				}
+				return;
+			}
+
 			if (result.status === FinishStatus.CannotWrite) {
 				logger.warn('Could not write the resolved note', note.id, result.reason, result.errorMessage);
 				bridge().showErrorMessageBox(result.reason === CannotWriteReason.Trashed
@@ -372,7 +383,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		} finally {
 			conflictFinishingRef.current = false;
 		}
-	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, conflictInstallFailed, conflictMergeUpdatedTime, conflictChecked, noteHasConflict, nextConflictAfter, props.dispatch]);
+	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, onConflictReload, conflictInstallFailed, conflictMergeUpdatedTime, conflictChecked, noteHasConflict, nextConflictAfter, props.dispatch]);
 
 	const shownEditorViewIds = useVisiblePluginEditorViewIds(props.plugins, windowId, conflictRestrictsEditor);
 	useConnectToEditorPlugin({

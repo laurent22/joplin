@@ -2,6 +2,7 @@ import Note from '../../models/Note';
 import Logger from '@joplin/utils/Logger';
 import { decryptLockedConflict } from './conflictIsResolvable';
 import { NoteLockNoteEntity } from '../noteLock/NoteLockNote';
+import { StaleSaveError } from '../../BaseModel';
 
 const logger = Logger.create('finishConflictResolution');
 
@@ -10,6 +11,7 @@ export enum FinishStatus {
 	Unavailable = 'unavailable',
 	OriginalChanged = 'originalChanged',
 	CannotWrite = 'cannotWrite',
+	Partial = 'partial',
 }
 
 export enum CannotWriteReason {
@@ -22,6 +24,7 @@ export enum CannotWriteReason {
 export interface FinishResult {
 	status: FinishStatus;
 	originalId: string;
+	conflictNoteExists?: boolean|null;
 	reason?: CannotWriteReason;
 	errorMessage?: string;
 }
@@ -80,18 +83,52 @@ export default async (conflictNoteId: string, options: Options): Promise<FinishR
 			is_locked: gatedOriginal.is_locked,
 			isDecrypted: gatedOriginal.isDecrypted,
 		};
-		await Note.save(toSave, { useNoteLock: true, noteLockKey: decrypted?.key });
+		await Note.save(toSave, {
+			useNoteLock: true,
+			noteLockKey: decrypted?.key,
+			expectedValues: {
+				updated_time: original.updated_time,
+				body: original.body,
+				title: original.title,
+				is_locked: original.is_locked,
+				encryption_applied: original.encryption_applied,
+				deleted_time: original.deleted_time,
+			},
+		});
 	} catch (error) {
+		if (error instanceof StaleSaveError) return { status: FinishStatus.OriginalChanged, originalId: original.id };
 		// A read-only or shared note throws here
 		logger.warn('Could not save the resolved note', original.id, error);
 		return { status: FinishStatus.CannotWrite, originalId: original.id, reason: CannotWriteReason.SaveFailed, errorMessage: error.message };
 	}
 
-	// Permanently, not to the trash: it only ever existed on this device
+	// Permanently, not to the trash: it only ever existed on this device.
+	// The original has already been saved, so a failed or stale delete is a
+	// partial resolution and must never be reported as a completed one.
 	try {
-		await Note.delete(conflictNoteId, { sourceDescription: 'finishConflictResolution' });
+		await Note.delete(conflictNoteId, {
+			sourceDescription: 'finishConflictResolution',
+			expectedValues: {
+				updated_time: note.updated_time,
+				body: note.body,
+				title: note.title,
+				is_locked: note.is_locked,
+				is_conflict: note.is_conflict,
+				conflict_original_id: note.conflict_original_id,
+				parent_id: note.parent_id,
+				encryption_applied: note.encryption_applied,
+				deleted_time: note.deleted_time,
+			},
+		});
 	} catch (error) {
-		logger.warn('Resolved note was saved but the conflict note could not be deleted', conflictNoteId, error);
+		logger.warn('Resolved note was saved but the conflict note could not be deleted or cleaned up', conflictNoteId, error);
+		let conflictNoteExists: boolean|null = null;
+		try {
+			conflictNoteExists = !!await Note.load(conflictNoteId);
+		} catch (loadError) {
+			logger.warn('Could not check whether the conflict note still exists', conflictNoteId, loadError);
+		}
+		return { status: FinishStatus.Partial, originalId: original.id, conflictNoteExists, errorMessage: error.message };
 	}
 
 	return { status: FinishStatus.Ok, originalId: original.id };
