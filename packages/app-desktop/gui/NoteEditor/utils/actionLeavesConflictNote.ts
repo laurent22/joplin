@@ -1,10 +1,13 @@
 import { AppState } from '../../../app.reducer';
 import { _ } from '@joplin/lib/locale';
+import { defaultWindowId } from '@joplin/lib/reducer';
 
 interface Action {
 	type: string;
 	id?: string;
 	ids?: string[];
+	routeName?: string;
+	value?: boolean;
 }
 
 const leavingActions = [
@@ -27,6 +30,10 @@ const actionLeavesConflictNote = (state: AppState, action: Action) => {
 		const ids = action.ids ?? [action.id];
 		return !(ids.length === 1 && state.selectedNoteIds.length === 1 && ids[0] === state.selectedNoteIds[0]);
 	}
+
+	const inMainWindow = state.windowId === defaultWindowId;
+	if (action.type === 'NAV_GO') return inMainWindow && action.routeName !== 'Main';
+	if (action.type === 'LAYOUT_MOVE_MODE_SET') return inMainWindow && !!action.value;
 
 	return leavingActions.includes(action.type);
 };

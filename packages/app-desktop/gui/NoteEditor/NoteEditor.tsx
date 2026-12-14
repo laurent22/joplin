@@ -27,6 +27,7 @@ import useConflictTitle, { ConflictStaleReason } from './utils/useConflictTitle'
 import ConflictFooter from './ConflictFooter/ConflictFooter';
 import ConflictBanner from './ConflictBanner/ConflictBanner';
 import bridge from '../../services/bridge';
+import { discardConflictChangesButtons, discardConflictChangesMessage } from './utils/actionLeavesConflictNote';
 import finishConflictResolution, { CannotWriteReason, FinishStatus } from '@joplin/lib/services/conflict/finishConflictResolution';
 import keepConflictCopy, { KeepStatus } from '@joplin/lib/services/conflict/keepConflictCopy';
 import { conflictNoteIsResolvable } from '@joplin/lib/services/conflict/conflictIsResolvable';
@@ -106,6 +107,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	const [conflictInstallFailed, setConflictInstallFailed] = useState(false);
 	const [conflictMergeUpdatedTime, setConflictMergeUpdatedTime] = useState(0);
 	const [conflictBodyChanged, setConflictBodyChanged] = useState(false);
+	const conflictHasUnsavedChangesRef = useRef(false);
 
 	// Should be constant and unique to this instance of the editor.
 	const editorId = useMemo(() => {
@@ -636,7 +638,13 @@ function NoteEditorContent(props: NoteEditorProps) {
 
 	useEffect(() => {
 		const dependencies = {
-			setShowRevisions,
+			setShowRevisions: (show: boolean) => {
+				if (show && conflictHasUnsavedChangesRef.current) {
+					if (!bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() })) return;
+					setConflictBodyChanged(false);
+				}
+				setShowRevisions(show);
+			},
 			isInFocusedDocument: () => {
 				return containerRef.current?.ownerDocument?.hasFocus();
 			},
@@ -769,6 +777,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}, [conflictBlocksPlugins, windowId, props.dispatch]);
 
 	const conflictHasUnsavedChanges = isConflictNote && (conflictBodyChanged || resolvedTitleChanged);
+	conflictHasUnsavedChangesRef.current = conflictHasUnsavedChanges;
 	useEffect(() => {
 		props.dispatch({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: conflictHasUnsavedChanges, windowId });
 		if (!conflictHasUnsavedChanges) return () => {};

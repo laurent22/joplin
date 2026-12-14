@@ -16,6 +16,9 @@ describe('actionLeavesConflictNote', () => {
 		[{ type: 'NOTE_SELECT_ALL' }, true],
 		[{ type: 'FOLDER_SELECT', id: 'otherFolder' }, true],
 		[{ type: 'SEARCH_UPDATE' }, true],
+		[{ type: 'NAV_GO', routeName: 'Config' }, true],
+		[{ type: 'NAV_GO', routeName: 'Main' }, false],
+		[{ type: 'LAYOUT_MOVE_MODE_SET', value: true }, true],
 		[{ type: 'NOTE_UPDATE_ONE' }, false],
 	])('should ask before %j when the conflict has changes', (action, expected) => {
 		expect(actionLeavesConflictNote(makeState(true), action)).toBe(expected);
