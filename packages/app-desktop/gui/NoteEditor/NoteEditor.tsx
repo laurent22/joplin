@@ -273,7 +273,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 
 			await note.saveActionQueue?.waitForAllDone();
 
-			const result = await keepConflictCopy(note.id);
+			const result = await keepConflictCopy(note.id, windowId === defaultWindowId);
 
 			if (result.status !== KeepStatus.Ok) {
 				logger.warn('Could not keep the conflict note', note.id, result.status, result.reason, result.errorMessage);
@@ -295,7 +295,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		} finally {
 			conflictFinishingRef.current = false;
 		}
-	}, [nextConflictAfter, clearConflictUnsavedChanges, props.dispatch]);
+	}, [nextConflictAfter, clearConflictUnsavedChanges, windowId, props.dispatch]);
 
 	const onGoToConflict = useCallback((direction: 'previous'|'next') => {
 		editorRef.current?.goToConflict?.(direction);
