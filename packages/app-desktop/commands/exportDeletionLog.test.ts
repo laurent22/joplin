@@ -99,4 +99,31 @@ describe('exportDeletionLog', () => {
 		expect(exists).toBe(true);
 	});
 
+	it('should sort rotated log files chronologically regardless of directory entry order', async () => {
+		jest.setSystemTime(new Date('2024-09-18T12:00:00Z').getTime());
+		const oldest = new Date('2024-09-15').getTime();
+		const newer = new Date('2024-09-17').getTime();
+
+		const readDirStatsSpy = jest.spyOn(shim.fsDriver(), 'readDirStats').mockResolvedValueOnce([
+			{ path: 'log.txt', isDirectory: () => false } as never,
+			{ path: `log-${newer}.txt`, isDirectory: () => false } as never,
+			{ path: `log-${oldest}.txt`, isDirectory: () => false } as never,
+		]);
+
+		try {
+			await createFakeLogFile(`log-${oldest}.txt`, '2024-09-15 10:00:00: DeleteAction: MigrationService: ; Item IDs: old');
+			await createFakeLogFile(`log-${newer}.txt`, '2024-09-17 10:00:00: DeleteAction: MigrationService: ; Item IDs: recent');
+			await createFakeLogFile('log.txt', '2024-09-18 10:00:00: DeleteAction: MigrationService: ; Item IDs: current');
+
+			await exportDeletionLog.runtime().execute({ state, dispatch: jest.fn() });
+			const result = await shim.fsDriver().readFile(`${Setting.value('profileDir')}/deletion_log_20240918.txt`, 'utf-8');
+			expect(result).toBe(
+				`2024-09-17 10:00:00: DeleteAction: MigrationService: ; Item IDs: recent
+2024-09-18 10:00:00: DeleteAction: MigrationService: ; Item IDs: current
+`);
+		} finally {
+			readDirStatsSpy.mockRestore();
+		}
+	});
+
 });

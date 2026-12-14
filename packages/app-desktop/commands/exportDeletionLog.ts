@@ -23,14 +23,21 @@ const getDeletionLines = async (filePath: string) => {
 	return `${deletionLines.join('\n')}\n`;
 };
 
+const logFileOrderKey = (filePath: string) => {
+	const match = filePath.match(/^log-(\d+)\.txt$/i);
+	return match ? Number(match[1]) : Infinity;
+};
+
 export const runtime = (): CommandRuntime => {
 	return {
 		execute: async () => {
 			const files = await shim.fsDriver().readDirStats(Setting.value('profileDir'));
 			// Get all log.txt and log-{timestamp}.txt files but ignore deletion_log.txt
-			const logFiles = files.filter(f => f.path.match(/^log(-\d+)?\.txt$/gi));
+			const logFiles = files.filter(f => /^log(-\d+)?\.txt$/i.test(f.path));
 
-			const lastOneAndCurrent = logFiles.sort().slice(logFiles.length - 2);
+			const lastOneAndCurrent = logFiles
+				.sort((a, b) => logFileOrderKey(a.path) - logFileOrderKey(b.path))
+				.slice(-2);
 
 			let allDeletionLines = '';
 			for (const file of lastOneAndCurrent) {
