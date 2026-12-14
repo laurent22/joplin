@@ -420,6 +420,12 @@ describe('ShareService', () => {
 					{
 						title: 'note 2',
 					},
+					{
+						title: 'folder 2',
+						children: [
+							{ title: 'note 3' },
+						],
+					},
 				],
 			},
 		]);
