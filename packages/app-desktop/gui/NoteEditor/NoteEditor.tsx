@@ -642,6 +642,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 				if (show && conflictHasUnsavedChangesRef.current) {
 					if (!bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() })) return;
 					setConflictBodyChanged(false);
+					setResolvedTitle(null);
 				}
 				setShowRevisions(show);
 			},
@@ -659,7 +660,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		return () => {
 			registeredCommands.deregister();
 		};
-	}, [setShowRevisions]);
+	}, [setShowRevisions, setResolvedTitle]);
 
 	const onScroll = useCallback((event: { percent: number }) => {
 		const noteId = formNoteRef.current.id;
