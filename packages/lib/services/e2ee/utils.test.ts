@@ -164,7 +164,13 @@ describe('e2ee/utils', () => {
 		await updateMasterPassword(masterPassword1, masterPassword2);
 		await loadMasterKeysFromSettings(encryptionService());
 
-		// Keys should load. Historically, this incorrectly threw for the secondary key, but was successful for the active key.
+		// All keys should be loaded
+		for (const key of [activeKey, unloadedKey, lazyLoadedKey]) {
+			const updatedKey = await MasterKey.load(key.id);
+			expect(encryptionService().isMasterKeyLoaded(updatedKey)).toBe(true);
+		}
+
+		// Keys should decrypt. Historically, this incorrectly threw for the secondary key, but was successful for the active key.
 		await expectNotThrow(async () => {
 			await encryptionService().loadedMasterKey(activeKey.id);
 			await encryptionService().loadedMasterKey(unloadedKey.id);
