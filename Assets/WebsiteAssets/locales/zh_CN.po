@@ -9,6 +9,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.0.1\n"
 
+msgid "Forum"
+msgstr "论坛"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "News"
+msgstr "新闻"
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
+msgid "Support us"
+msgstr "支持我们"
+
 #: /Users/laurent/src/joplin/Assets/WebsiteAssets/templates/partials/plan.mustache:10
 #: /Users/laurent/src/joplin/Assets/WebsiteAssets/templates/partials/plan.mustache:14
 msgid "/month"

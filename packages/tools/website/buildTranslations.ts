@@ -2,6 +2,7 @@ import { rootDir } from '../tool-utils';
 import { mergePotToPo } from '../utils/translation';
 import { supportedLocales } from './utils/supportedLocales';
 import { GettextExtractor, HtmlExtractors } from 'gettext-extractor';
+import * as glob from 'glob';
 
 const websiteAssetsDir = `${rootDir}/Assets/WebsiteAssets`;
 const localesDir = `${websiteAssetsDir}/locales`;
@@ -14,9 +15,9 @@ const createPotFile = async (potFilePath: string) => {
 			HtmlExtractors.elementContent('[translate]'),
 		]);
 
-	htmlParser.parseFile(`${websiteAssetsDir}/templates/front.mustache`);
-	htmlParser.parseFile(`${websiteAssetsDir}/templates/plans.mustache`);
-	htmlParser.parseFile(`${websiteAssetsDir}/templates/partials/plan.mustache`);
+	for (const templatePath of glob.sync(`${websiteAssetsDir}/templates/**/*.mustache`)) {
+		htmlParser.parseFile(templatePath);
+	}
 
 	extractor.savePotFile(potFilePath);
 };

@@ -413,7 +413,7 @@ async function main() {
 		const templateParams = {
 			...defaultTemplateParams(assetUrls, locale),
 			pageName: 'plans',
-			partials,
+			partials: translatePartials(partials, localeName, locale.htmlTranslations),
 			showToc: false,
 			showImproveThisDoc: false,
 			contentHtml: planPageContentHtml,
@@ -452,7 +452,7 @@ async function main() {
 			const templateParams = {
 				...defaultTemplateParams(brandAssetUrls, locale),
 				pageName: 'plans',
-				partials,
+				partials: translatePartials(partials, localeName, locale.htmlTranslations),
 				showToc: false,
 				showImproveThisDoc: false,
 				contentHtml: brandPageContentHtml,
@@ -580,7 +580,7 @@ async function main() {
 			pageName: isNews ? 'news-item' : '',
 			showImproveThisDoc: !isNews,
 			isNews,
-			partials,
+			partials: translatePartials(partials, source[2].locale.id, source[2].locale.htmlTranslations),
 			assetUrls,
 			availableLocales: buildAvailableLocales(source[2].locale.id),
 		});
