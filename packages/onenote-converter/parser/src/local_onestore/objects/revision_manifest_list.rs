@@ -39,18 +39,24 @@ impl RevisionManifestList {
         _list_reference: &RevisionManifestListStartFND,
         context: &ParseContext,
     ) -> Result<Self> {
-        let mut revisions = Vec::new();
+        let mut revisions: Vec<Rc<Revision>> = Vec::new();
         // Also create a temporary map to simplify revision lookup while building
         let mut revisions_map: HashMap<ExGuid, _> = HashMap::new();
 
         let mut last_index = iterator.get_index();
         while let Some(current) = iterator.peek() {
+            // The revisions after the current revision are old versions of the page
+            if let Some(current_id) = current_revision_id(current)
+                && let Some(index) = revisions.iter().position(|r| r.id == current_id)
+            {
+                revisions.truncate(index + 1);
+            }
+
             match current {
                 FileNodeData::RevisionManifestEndFND => {
                     break;
                 }
                 FileNodeData::RevisionRoleDeclarationFND(_data) => {
-                    // Ignore. If present, should always have revision_role = 0x1?
                     iterator.next();
                 }
                 FileNodeData::RevisionRoleAndContextDeclarationFND(data) => {
@@ -96,5 +102,15 @@ impl RevisionManifestList {
             last_index = index;
         }
         Ok(RevisionManifestList { revisions })
+    }
+}
+
+fn current_revision_id(node: &FileNodeData) -> Option<ExGuid> {
+    // Role 0x1 in the default context means "current revision"
+    match node {
+        FileNodeData::RevisionRoleDeclarationFND(data) if data.revision_role == 0x1 => {
+            Some(data.rid)
+        }
+        _ => None,
     }
 }

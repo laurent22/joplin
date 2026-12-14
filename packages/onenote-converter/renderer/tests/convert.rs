@@ -129,6 +129,13 @@ fn should_convert_the_current_version_of_formatted_rich_text() {
 }
 
 #[test]
+fn should_use_older_version_made_current_by_declaration() {
+    let section_dir = convert_page_history("ShouldUseOlderVersionMadeCurrentByDeclaration");
+    assert!(section_dir.join("OLD PDF.html").exists());
+    assert!(!section_dir.join("Printout.html").exists());
+}
+
+#[test]
 fn convert_ink() {
     let TestResources {
         output_dir,
