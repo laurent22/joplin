@@ -1,13 +1,25 @@
-import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv } from '../../testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, encryptionService } from '../../testing/test-utils';
 import Note from '../../models/Note';
 import Setting from '../../models/Setting';
 import BaseItem from '../../models/BaseItem';
 import loadConflictData, { ConflictDataStatus } from './loadConflictData';
+import EncryptionService from '../e2ee/EncryptionService';
+import NoteLockKey from '../noteLock/NoteLockKey';
+import NoteLockSession from '../noteLock/NoteLockSession';
+import NoteLockService from '../noteLock/NoteLockService';
+import { conflictNoteIsResolvable } from './conflictIsResolvable';
+import finishConflictResolution, { CannotWriteReason, FinishStatus } from './finishConflictResolution';
 
 // The remote version stays as the original note, and the conflict note is the copy of the local version
 const createConflictNote = async (localBody: string, remoteBody = '', localTitle = 'Title', remoteTitle = 'Title') => {
 	const original = await Note.save({ title: remoteTitle, body: remoteBody });
 	return Note.save({ title: localTitle, body: localBody, is_conflict: 1, conflict_original_id: original.id });
+};
+
+const createLockedConflictNote = async (localBody: string, remoteBody: string) => {
+	const original = await Note.save({ title: 'Title', body: remoteBody, is_locked: 1 }, { useNoteLock: true });
+	const conflict = await Note.save({ title: 'Title', body: localBody, is_locked: 1, is_conflict: 1, conflict_original_id: original.id }, { useNoteLock: true });
+	return { original, conflict };
 };
 
 describe('loadConflictData', () => {
@@ -16,6 +28,7 @@ describe('loadConflictData', () => {
 		await setupDatabaseAndSynchronizer(1);
 		await switchClient(1);
 		Setting.setValue('featureFlag.conflictResolution', true);
+		Setting.setValue('featureFlag.noteLock', false);
 		BaseItem.syncShareCache = null;
 	});
 
@@ -136,6 +149,73 @@ describe('loadConflictData', () => {
 		const data = await loadConflictData(note.id);
 
 		expect(data.status).toBe(ConflictDataStatus.Unavailable);
+	});
+
+	test('should compare decrypted locked notes after unlocking and save the resolution encrypted', async () => {
+		Setting.setValue('featureFlag.noteLock', true);
+		NoteLockService.destroyInstance();
+		NoteLockSession.destroyInstance();
+		NoteLockKey.destroyInstance();
+		EncryptionService.instance_ = encryptionService();
+		await NoteLockKey.instance().create('123456');
+		await NoteLockSession.instance().unlock('123456');
+		const { original, conflict } = await createLockedConflictNote('same\nMINE', 'same\nTHEIRS');
+		const remoteUpdatedTime = (await Note.load(original.id)).updated_time;
+
+		NoteLockSession.instance().lock();
+		expect(conflictNoteIsResolvable(await Note.load(conflict.id))).toBe(true);
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+		expect(await finishConflictResolution(conflict.id, { title: 'Resolved', body: 'same\nRESOLVED', remoteUpdatedTime })).toMatchObject({ status: FinishStatus.CannotWrite, reason: CannotWriteReason.Locked });
+		expect(await Note.load(conflict.id)).toBeTruthy();
+
+		await NoteLockSession.instance().unlock('123456');
+		const data = await loadConflictData(conflict.id);
+		expect(data.status).toBe(ConflictDataStatus.Ok);
+		expect(data.sections.some(section => section.type === 'conflict' && section.localText === 'MINE' && section.remoteText === 'THEIRS')).toBe(true);
+		expect(data.sections.some(section => JSON.stringify(section).includes('JLD01'))).toBe(false);
+
+		const result = await finishConflictResolution(conflict.id, { title: 'Resolved', body: 'same\nRESOLVED', remoteUpdatedTime });
+		expect(result.status).toBe(FinishStatus.Ok);
+		expect((await Note.load(original.id)).body).toMatch(/^JLD/);
+		expect((await Note.load(original.id, { useNoteLock: true })).body).toBe('same\nRESOLVED');
+		expect(await Note.load(conflict.id)).toBeFalsy();
+	});
+
+	test('should opt out for an invalid cipher, missing key, or only one locked side', async () => {
+		Setting.setValue('featureFlag.noteLock', true);
+		NoteLockService.destroyInstance();
+		NoteLockSession.destroyInstance();
+		NoteLockKey.destroyInstance();
+		EncryptionService.instance_ = encryptionService();
+		const withoutKey = await createConflictNote('plain', 'plain');
+		await Note.save({ id: withoutKey.id, is_locked: 1, body: 'plain' });
+		expect(conflictNoteIsResolvable(await Note.load(withoutKey.id))).toBe(false);
+		expect((await loadConflictData(withoutKey.id)).status).toBe(ConflictDataStatus.Unavailable);
+
+		await NoteLockKey.instance().create('123456');
+		await NoteLockSession.instance().unlock('123456');
+		const { original, conflict } = await createLockedConflictNote('mine', 'theirs');
+		await Note.save({ id: original.id, is_locked: 1, body: 'not a note lock cipher' });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+
+		await Note.save({ id: original.id, is_locked: 0, body: 'plain' });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+	});
+
+	test('should opt out when the profile key cannot decrypt a locked side', async () => {
+		Setting.setValue('featureFlag.noteLock', true);
+		NoteLockService.destroyInstance();
+		NoteLockSession.destroyInstance();
+		NoteLockKey.destroyInstance();
+		EncryptionService.instance_ = encryptionService();
+		await NoteLockKey.instance().create('123456');
+		await NoteLockSession.instance().unlock('123456');
+		const original = await Note.save({ title: 'Title', body: 'theirs', is_locked: 1 }, { useNoteLock: true });
+		await NoteLockSession.instance().reset('new password');
+		await NoteLockSession.instance().unlock('new password');
+		const conflict = await Note.save({ title: 'Title', body: 'mine', is_locked: 1, is_conflict: 1, conflict_original_id: original.id }, { useNoteLock: true });
+		expect((await Note.load(conflict.id, { useNoteLock: true })).body).toBe('mine');
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
 	});
 
 });

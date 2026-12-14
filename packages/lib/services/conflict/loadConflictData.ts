@@ -31,17 +31,17 @@ const unavailable = (): ConflictData => {
 export default async (noteId: string): Promise<ConflictData> => {
 	const note = await Note.load(noteId);
 
-	const { resolvable, original: remoteNote } = await conflictIsResolvable(note);
+	const { resolvable, original: remoteNote, note: localNote } = await conflictIsResolvable(note);
 	if (!resolvable) return unavailable();
 
-	const localBody = note.body ?? '';
+	const localBody = localNote.body ?? '';
 	const remoteBody = remoteNote.body ?? '';
 
 	// Always use two-way diff. The viewer only shows differences, so it does not
 	// requires base and all conflicts will appear in same way.
 	const merged = twoWayDiff(localBody, remoteBody);
 
-	const localTitle = note.title ?? '';
+	const localTitle = localNote.title ?? '';
 	const remoteTitle = remoteNote.title ?? '';
 
 	return {

@@ -20,7 +20,7 @@ export enum ConflictStaleReason {
 	Trashed = 'trashed',
 }
 
-const useConflictTitle = (noteId: string, mergeUpdatedTime = 0) => {
+const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionUnlocked = false) => {
 	const [titles, setTitles] = useState<ConflictTitles|null>(null);
 	const [reloadCount, setReloadCount] = useState(0);
 	const [remoteUpdatedTime, setRemoteUpdatedTime] = useState(0);
@@ -87,7 +87,7 @@ const useConflictTitle = (noteId: string, mergeUpdatedTime = 0) => {
 		return () => {
 			cancelled = true;
 		};
-	}, [noteId, reloadCount]);
+	}, [noteId, reloadCount, noteLockSessionUnlocked]);
 
 	const checkOriginal = useCallback(async () => {
 		if (!originalId) return;

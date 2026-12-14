@@ -16,6 +16,7 @@ interface Props {
 	contentMarkupLanguage: number;
 	editorRef: RefObject<CodeMirrorControl>;
 	reloadCount: number;
+	noteLockSessionUnlocked?: boolean;
 }
 
 interface LoadedDocument {
@@ -25,7 +26,7 @@ interface LoadedDocument {
 	loadCount: number;
 }
 
-const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount }: Props) => {
+const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount, noteLockSessionUnlocked }: Props) => {
 	const [loaded, setLoaded] = useState<LoadedDocument|null>(null);
 	const [installFailedFor, setInstallFailedFor] = useState<string|null>(null);
 	const [installed, setInstalled] = useState<{ noteId: string; text: string }|null>(null);
@@ -81,7 +82,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 		return () => {
 			cancelled = true;
 		};
-	}, [noteId, inView, contentMarkupLanguage, reloadCount]);
+	}, [noteId, inView, contentMarkupLanguage, reloadCount, noteLockSessionUnlocked]);
 
 	useEffect(() => {
 		setInstalled(null);

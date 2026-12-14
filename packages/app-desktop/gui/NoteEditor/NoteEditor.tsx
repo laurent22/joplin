@@ -134,7 +134,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}, []);
 
 	const effectiveNoteId = useEffectiveNoteId(props);
-	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime);
+	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime, props.noteLockSessionUnlocked);
 
 	// The resolution UI needs the Markdown editor, so it replaces plugin editors and whiteboards
 	const conflictRestrictsEditor = props.conflictIsInView && (!conflictChecked || noteHasConflict);
@@ -741,6 +741,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		showNoteLinkIcon: props.showNoteLinkIcon,
 		conflictReloadCount,
 		conflictIsInView: isConflictNote,
+		noteLockSessionUnlocked: props.noteLockSessionUnlocked,
 		onConflictInstallFailed: setConflictInstallFailed,
 		onConflictMergeLoaded: setConflictMergeUpdatedTime,
 	};

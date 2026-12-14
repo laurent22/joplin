@@ -86,6 +86,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		contentMarkupLanguage: props.contentMarkupLanguage,
 		editorRef,
 		reloadCount: props.conflictReloadCount ?? 0,
+		noteLockSessionUnlocked: props.noteLockSessionUnlocked,
 	});
 
 	const conflictContentRef = useRef(conflictContent);

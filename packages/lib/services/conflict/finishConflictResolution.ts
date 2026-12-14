@@ -1,5 +1,7 @@
 import Note from '../../models/Note';
 import Logger from '@joplin/utils/Logger';
+import { decryptLockedConflict } from './conflictIsResolvable';
+import { NoteLockNoteEntity } from '../noteLock/NoteLockNote';
 
 const logger = Logger.create('finishConflictResolution');
 
@@ -41,11 +43,8 @@ export default async (conflictNoteId: string, options: Options): Promise<FinishR
 	const original = await Note.load(note.conflict_original_id);
 	if (!original) return { status: FinishStatus.Unavailable, originalId: '' };
 
-	if (original.encryption_applied) {
+	if (note.encryption_applied || original.encryption_applied) {
 		return { status: FinishStatus.CannotWrite, originalId: original.id, reason: CannotWriteReason.Encrypted };
-	}
-	if (original.is_locked) {
-		return { status: FinishStatus.CannotWrite, originalId: original.id, reason: CannotWriteReason.Locked };
 	}
 	if (original.deleted_time) {
 		return { status: FinishStatus.CannotWrite, originalId: original.id, reason: CannotWriteReason.Trashed };
@@ -56,13 +55,22 @@ export default async (conflictNoteId: string, options: Options): Promise<FinishR
 	if (original.updated_time > options.remoteUpdatedTime) {
 		return { status: FinishStatus.OriginalChanged, originalId: original.id };
 	}
+	const decrypted = note.is_locked || original.is_locked ? await decryptLockedConflict(note, original) : null;
+	if ((note.is_locked || original.is_locked) && !decrypted) {
+		return { status: FinishStatus.CannotWrite, originalId: original.id, reason: CannotWriteReason.Locked };
+	}
 
 	try {
-		await Note.save({
+		const toSave: NoteLockNoteEntity = {
 			id: original.id,
 			title: options.title,
 			body: options.body,
-		});
+		};
+		if (decrypted) {
+			toSave.is_locked = 1;
+			toSave.isDecrypted = decrypted.original.isDecrypted;
+		}
+		await Note.save(toSave, decrypted ? { useNoteLock: true, noteLockKey: decrypted.key } : null);
 	} catch (error) {
 		// A read-only or shared note throws here
 		logger.warn('Could not save the resolved note', original.id, error);
