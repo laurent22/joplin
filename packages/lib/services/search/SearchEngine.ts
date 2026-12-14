@@ -483,15 +483,17 @@ export default class SearchEngine {
 	}
 
 	private processNonFtsSearchResults_(rows: ProcessResultsRow[], parsedQuery: ParsedQuery) {
-		const valueRegexs = parsedQuery.keys.includes('_') ? parsedQuery.terms['_'].map(term => (typeof term === 'string' ? term : term.valueRegex || term.value)) : [];
+		const valueRegexs = parsedQuery.keys.includes('_')
+			? parsedQuery.terms['_'].map(term => (typeof term === 'string' ? pregQuote(term) : term.valueRegex || pregQuote(term.value)))
+			: [];
+		const titleRegexes = valueRegexs.map(regex => new RegExp(regex, 'i'));
 		const isTitleSearch = parsedQuery.keys.includes('title');
 		const isOnlyTitle = parsedQuery.keys.length === 1 && isTitleSearch;
 
 		for (let i = 0; i < rows.length; i++) {
 			const row = rows[i];
-			const testTitle = (regex: string) => new RegExp(regex, 'ig').test(row.title);
 			const matchedFields: Record<string, boolean> = {
-				title: isTitleSearch || valueRegexs.some(testTitle) || row.fields?.includes('title'),
+				title: isTitleSearch || titleRegexes.some(re => re.test(row.title)) || row.fields?.includes('title'),
 				body: !isOnlyTitle || row.fields?.includes('body'),
 			};
 

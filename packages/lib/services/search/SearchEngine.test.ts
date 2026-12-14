@@ -547,6 +547,27 @@ describe('SearchEngine', () => {
 		expect((await engine.search('"[ ]"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(2);
 	}));
 
+	it('should not throw on regex special characters in basic search', (async () => {
+		const n1 = await Note.save({ title: '[todo item', body: 'some body' });
+		const n2 = await Note.save({ title: 'other note', body: 'C++ and (test' });
+
+		await engine.syncTables();
+
+		const res1 = await engine.search('[todo', { searchType: SearchEngine.SEARCH_TYPE_BASIC });
+		expect(res1.length).toBe(1);
+		expect(res1[0].id).toBe(n1.id);
+		expect(res1[0].fields).toContain('title');
+
+		const res2 = await engine.search('(test', { searchType: SearchEngine.SEARCH_TYPE_BASIC });
+		expect(res2.length).toBe(1);
+		expect(res2[0].id).toBe(n2.id);
+		expect(res2[0].fields).not.toContain('title');
+
+		const res3 = await engine.search('C++', { searchType: SearchEngine.SEARCH_TYPE_BASIC });
+		expect(res3.length).toBe(1);
+		expect(res3[0].id).toBe(n2.id);
+	}));
+
 	it('should not mistake cyrillic "l" for latin "n"', (async () => {
 		const n1 = await Note.save({ title: 'latin n', body: 'n' });
 		const n2 = await Note.save({ title: 'cyrillic l', body: 'л' });
