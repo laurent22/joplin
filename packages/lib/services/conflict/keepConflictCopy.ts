@@ -44,7 +44,7 @@ export const titleForCopy = (originalTitle: string, taken: string[]) => {
 };
 
 // Keeps the conflict note without changing the original
-export default async (conflictNoteId: string, preserveSelection = false): Promise<KeepResult> => {
+export default async (conflictNoteId: string): Promise<KeepResult> => {
 	const note = await Note.load(conflictNoteId);
 	if (!note || !note.is_conflict || !note.conflict_original_id) {
 		return { status: KeepStatus.Unavailable, noteId: '' };
@@ -71,7 +71,7 @@ export default async (conflictNoteId: string, preserveSelection = false): Promis
 			is_conflict: 0,
 			conflict_original_id: '',
 		}, {
-			dispatchOptions: { preserveSelection },
+			dispatchOptions: { preserveSelection: true },
 		});
 	} catch (error) {
 		logger.warn('Could not keep the conflict note', conflictNoteId, error);
