@@ -48,19 +48,30 @@ class LinkSelector {
 
 	public findLinks(renderedText: string): LinkStoreEntry[] {
 		const newLinkStore: LinkStoreEntry[] = [];
-		const lines: string[] = renderedText.split('\n');
-		for (let i = 0; i < lines.length; i++) {
-			const r = lines[i].matchAll(this.linkRegex_);
-			const matches = [...r];
-			// eslint-disable-next-line github/array-foreach -- Old code before rule was applied
-			matches.forEach((_e, n) => {
-				newLinkStore.push(
-					{
-						link: matches[n][0],
-						noteX: matches[n].index,
-						noteY: i,
-					},
-				);
+		const unwrappedChars: string[] = [];
+		const coords: Array<{ noteX: number; noteY: number }> = [];
+
+		let x = 0;
+		let y = 0;
+		for (let i = 0; i < renderedText.length; i++) {
+			const char = renderedText[i];
+			if (char === '\n') {
+				y++;
+				x = 0;
+				continue;
+			}
+			unwrappedChars.push(char);
+			coords.push({ noteX: x, noteY: y });
+			x++;
+		}
+
+		const unwrappedText = unwrappedChars.join('');
+		for (const match of unwrappedText.matchAll(this.linkRegex_)) {
+			const startCoord = coords[match.index];
+			newLinkStore.push({
+				link: match[0],
+				noteX: startCoord.noteX,
+				noteY: startCoord.noteY,
 			});
 		}
 		return newLinkStore;
