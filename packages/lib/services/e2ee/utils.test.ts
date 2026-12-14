@@ -1,6 +1,6 @@
 import { afterAllCleanUp, setupDatabaseAndSynchronizer, switchClient, encryptionService, expectNotThrow, expectThrow, kvStore, msleep, runWithFakeTimers, loadEncryptionMasterKey } from '../../testing/test-utils';
 import MasterKey from '../../models/MasterKey';
-import { activeMasterKeySanityCheck, migrateMasterPassword, migratePpk, resetMasterPassword, resolveE2eeEnabledStateConflict, setupAndEnableEncryption, showMissingMasterKeyMessage, updateMasterPassword } from './utils';
+import { activeMasterKeySanityCheck, loadMasterKeysFromSettings, migrateMasterPassword, migratePpk, resetMasterPassword, resolveE2eeEnabledStateConflict, setupAndEnableEncryption, showMissingMasterKeyMessage, updateMasterPassword } from './utils';
 import { localSyncInfo, masterKeyById, masterKeyEnabled, saveLocalSyncInfo, setActiveMasterKeyId, setMasterKeyEnabled, setPpk } from '../synchronizer/syncInfoUtils';
 import Setting from '../../models/Setting';
 import { generateKeyPair, generateKeyPairWithAlgorithm, getPpkAlgorithm, ppkPasswordIsValid, testing__setPpkMigrations_ } from './ppk/ppk';
@@ -144,6 +144,29 @@ describe('e2ee/utils', () => {
 		expect(await encryptionService().checkMasterKeyPassword(await MasterKey.load(mk2.id), masterPassword2)).toBe(true);
 
 		await expectThrow(async () => updateMasterPassword('wrong', masterPassword1));
+	});
+
+	it('should decrypt lazily-loaded keys successfully after changing the master password', async () => {
+		const masterPassword1 = '111111';
+		const masterPassword2 = '222222';
+		Setting.setValue('encryption.masterPassword', masterPassword1);
+		const mk1 = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const mk2 = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+
+		setActiveMasterKeyId(mk1.id);
+		// Decrypts the active key and caches the inactive key for lazy-loading
+		await loadMasterKeysFromSettings(encryptionService());
+
+		await updateMasterPassword(masterPassword1, masterPassword2);
+
+		expect(Setting.value('encryption.masterPassword')).toBe(masterPassword2);
+		await loadMasterKeysFromSettings(encryptionService());
+
+		// Keys should load. Historically, this incorrectly threw for the secondary key, but was successful for the active key.
+		await expectNotThrow(async () => {
+			await encryptionService().loadedMasterKey(mk1.id);
+			await encryptionService().loadedMasterKey(mk2.id);
+		});
 	});
 
 	it('should set and verify master password when a data key exists', async () => {
