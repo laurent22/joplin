@@ -123,15 +123,19 @@ const findHtmlResourceIds = (text: string, tagName: string, attributeName: strin
 	let tag: RegExpExecArray | null;
 
 	while ((tag = tagRegex.exec(text)) !== null) {
+		const tagEnd = text.indexOf('>', tag.index + tag[0].length);
+		if (tagEnd === -1) break;
+
 		attributeRegex.lastIndex = tag.index + tag[0].length;
 		const attribute = attributeRegex.exec(text);
 		if (!attribute) break;
-
-		const end = text.indexOf('>', attribute.index + attribute[0].length);
-		if (end === -1) break;
+		if (attribute.index + attribute[0].length > tagEnd) {
+			tagRegex.lastIndex = tagEnd + 1;
+			continue;
+		}
 
 		output.push(attribute[1]);
-		tagRegex.lastIndex = end + 1;
+		tagRegex.lastIndex = tagEnd + 1;
 	}
 
 	return output;
