@@ -68,7 +68,9 @@ module.exports = async ({ github, context, core }) => {
 		// are never overturned. A maintainer can also remove the label
 		// by hand to lock a PR closed regardless of future fixes.
 		const wasAutoClosed = pr.state === 'closed' && pr.labels.some(l => l.name === autoClosedLabel);
-		if (wasAutoClosed) {
+		// Set by close_external_prs.js — that closure must not be undone by a title fix.
+		const isExternalClosed = pr.labels.some(l => l.name === 'auto-closed: external');
+		if (wasAutoClosed && !isExternalClosed) {
 			try {
 				await github.rest.pulls.update({
 					owner: context.repo.owner,
