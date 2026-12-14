@@ -166,7 +166,7 @@ export default class EncryptionService {
 	}
 
 	public isMasterKeyLoaded(masterKey: MasterKeyEntity) {
-		const loadedKey = this.decryptedMasterKeys_.get(masterKey.id) ?? this.encryptedMasterKeys_.get(masterKey.id);
+		const loadedKey = this.encryptedMasterKeys_.get(masterKey.id) ?? this.decryptedMasterKeys_.get(masterKey.id);
 		if (!loadedKey) {
 			return false;
 		}

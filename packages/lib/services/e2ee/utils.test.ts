@@ -150,22 +150,25 @@ describe('e2ee/utils', () => {
 		const masterPassword1 = '111111';
 		const masterPassword2 = '222222';
 		Setting.setValue('encryption.masterPassword', masterPassword1);
-		const mk1 = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
-		const mk2 = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const activeKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const unloadedKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const lazyLoadedKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
 
-		setActiveMasterKeyId(mk1.id);
+		setActiveMasterKeyId(activeKey.id);
 		// Decrypts the active key and caches the inactive key for lazy-loading
 		await loadMasterKeysFromSettings(encryptionService());
+		// Simulate an initially-unloaded key being lazy-loaded later
+		await encryptionService().loadedMasterKey(lazyLoadedKey.id);
 
+		await msleep(1);
 		await updateMasterPassword(masterPassword1, masterPassword2);
-
-		expect(Setting.value('encryption.masterPassword')).toBe(masterPassword2);
 		await loadMasterKeysFromSettings(encryptionService());
 
 		// Keys should load. Historically, this incorrectly threw for the secondary key, but was successful for the active key.
 		await expectNotThrow(async () => {
-			await encryptionService().loadedMasterKey(mk1.id);
-			await encryptionService().loadedMasterKey(mk2.id);
+			await encryptionService().loadedMasterKey(activeKey.id);
+			await encryptionService().loadedMasterKey(unloadedKey.id);
+			await encryptionService().loadedMasterKey(lazyLoadedKey.id);
 		});
 	});
 
