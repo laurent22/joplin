@@ -22,7 +22,10 @@ describe('finishConflictResolution', () => {
 	test('should write the resolved version to the original and drop the conflict note', async () => {
 		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
 
+		const saveSpy = jest.spyOn(Note, 'save');
 		const result = await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
+		expect(saveSpy).toHaveBeenCalledWith(expect.objectContaining({ id: original.id }), expect.objectContaining({ useNoteLock: true }));
+		saveSpy.mockRestore();
 
 		expect(result.status).toBe(FinishStatus.Ok);
 		expect(result.originalId).toBe(original.id);

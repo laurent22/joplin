@@ -61,16 +61,26 @@ export default async (conflictNoteId: string, options: Options): Promise<FinishR
 	}
 
 	try {
+		// Gated saves require the marker from a gated load, including for unlocked notes.
+		const gatedOriginal: NoteLockNoteEntity = decrypted?.original ?? await Note.load(original.id, { useNoteLock: true });
+		if (!gatedOriginal) return { status: FinishStatus.Unavailable, originalId: original.id };
+		if (!!gatedOriginal.is_locked !== !!original.is_locked || gatedOriginal.updated_time > options.remoteUpdatedTime) {
+			return { status: FinishStatus.OriginalChanged, originalId: original.id };
+		}
+		const currentOriginal = await Note.load(original.id);
+		if (!currentOriginal) return { status: FinishStatus.Unavailable, originalId: original.id };
+		if (currentOriginal.updated_time > options.remoteUpdatedTime || currentOriginal.is_locked !== original.is_locked
+			|| currentOriginal.body !== original.body || currentOriginal.title !== original.title) {
+			return { status: FinishStatus.OriginalChanged, originalId: original.id };
+		}
 		const toSave: NoteLockNoteEntity = {
 			id: original.id,
 			title: options.title,
 			body: options.body,
+			is_locked: gatedOriginal.is_locked,
+			isDecrypted: gatedOriginal.isDecrypted,
 		};
-		if (decrypted) {
-			toSave.is_locked = 1;
-			toSave.isDecrypted = decrypted.original.isDecrypted;
-		}
-		await Note.save(toSave, decrypted ? { useNoteLock: true, noteLockKey: decrypted.key } : null);
+		await Note.save(toSave, { useNoteLock: true, noteLockKey: decrypted?.key });
 	} catch (error) {
 		// A read-only or shared note throws here
 		logger.warn('Could not save the resolved note', original.id, error);

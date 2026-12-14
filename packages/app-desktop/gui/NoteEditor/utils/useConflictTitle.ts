@@ -20,13 +20,16 @@ export enum ConflictStaleReason {
 	Trashed = 'trashed',
 }
 
-const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionUnlocked = false) => {
+const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionUnlocked = false, noteLockEnabled = false) => {
 	const [titles, setTitles] = useState<ConflictTitles|null>(null);
 	const [reloadCount, setReloadCount] = useState(0);
 	const [remoteUpdatedTime, setRemoteUpdatedTime] = useState(0);
 	const [isConflict, setIsConflict] = useState(false);
 	const [resolvedTitle, setResolvedTitle] = useState<string|null>(null);
 	const [loadedNoteId, setLoadedNoteId] = useState<string|null>(null);
+	const [loadedReloadCount, setLoadedReloadCount] = useState(-1);
+	const [loadedNoteLockEnabled, setLoadedNoteLockEnabled] = useState(false);
+	const [loadedSessionUnlocked, setLoadedSessionUnlocked] = useState(false);
 	const [originalIsStale, setOriginalIsStale] = useState(false);
 	const [staleReason, setStaleReason] = useState(ConflictStaleReason.Changed);
 	const [originalId, setOriginalId] = useState<string|null>(null);
@@ -34,11 +37,18 @@ const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionU
 	const oldestUpdatedTimeRef = useRef(oldestUpdatedTime);
 	oldestUpdatedTimeRef.current = oldestUpdatedTime;
 
-	const loaded = loadedNoteId === noteId;
+	const loaded = loadedNoteId === noteId && loadedReloadCount === reloadCount
+		&& loadedNoteLockEnabled === noteLockEnabled && loadedSessionUnlocked === noteLockSessionUnlocked;
 	const active = loaded ? titles : null;
 
 	useEffect(() => {
 		let cancelled = false;
+		const markLoaded = () => {
+			setLoadedNoteId(noteId);
+			setLoadedReloadCount(reloadCount);
+			setLoadedNoteLockEnabled(noteLockEnabled);
+			setLoadedSessionUnlocked(noteLockSessionUnlocked);
+		};
 
 		const load = async () => {
 			try {
@@ -52,7 +62,7 @@ const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionU
 				if (!conflictNoteIsResolvable(note)) {
 					setTitles(null);
 					setIsConflict(false);
-					setLoadedNoteId(noteId);
+					markLoaded();
 					return;
 				}
 
@@ -64,20 +74,20 @@ const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionU
 
 				if (data.status !== ConflictDataStatus.Ok || !data.titleConflict) {
 					setTitles(null);
-					setLoadedNoteId(noteId);
+					markLoaded();
 					return;
 				}
 
 				setTitles({ conflictTitle: data.localTitle, remoteTitle: data.remoteTitle });
 				// The incoming title is kept unless the user chooses otherwise.
 				setResolvedTitle(data.remoteTitle);
-				setLoadedNoteId(noteId);
+				markLoaded();
 			} catch (error) {
 				logger.warn('Could not load the conflict titles for note', noteId, error);
 				if (!cancelled) {
 					setTitles(null);
 					setIsConflict(false);
-					setLoadedNoteId(noteId);
+					markLoaded();
 				}
 			}
 		};
@@ -87,7 +97,7 @@ const useConflictTitle = (noteId: string, mergeUpdatedTime = 0, noteLockSessionU
 		return () => {
 			cancelled = true;
 		};
-	}, [noteId, reloadCount, noteLockSessionUnlocked]);
+	}, [noteId, reloadCount, noteLockSessionUnlocked, noteLockEnabled]);
 
 	const checkOriginal = useCallback(async () => {
 		if (!originalId) return;

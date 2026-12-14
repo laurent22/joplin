@@ -17,6 +17,7 @@ interface Props {
 	editorRef: RefObject<CodeMirrorControl>;
 	reloadCount: number;
 	noteLockSessionUnlocked?: boolean;
+	noteLockEnabled?: boolean;
 }
 
 interface LoadedDocument {
@@ -24,14 +25,18 @@ interface LoadedDocument {
 	document: ConflictDocument;
 	remoteUpdatedTime: number;
 	loadCount: number;
+	reloadCount: number;
+	noteLockEnabled: boolean;
+	noteLockSessionUnlocked: boolean;
 }
 
-const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount, noteLockSessionUnlocked }: Props) => {
+const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount, noteLockSessionUnlocked, noteLockEnabled }: Props) => {
 	const [loaded, setLoaded] = useState<LoadedDocument|null>(null);
 	const [installFailedFor, setInstallFailedFor] = useState<string|null>(null);
 	const [installed, setInstalled] = useState<{ noteId: string; text: string }|null>(null);
 
-	const conflictDocument = loaded && loaded.noteId === noteId ? loaded.document : null;
+	const conflictDocument = inView && loaded && loaded.noteId === noteId && loaded.reloadCount === reloadCount
+		&& loaded.noteLockEnabled === noteLockEnabled && loaded.noteLockSessionUnlocked === noteLockSessionUnlocked ? loaded.document : null;
 
 	const extension = useMemo(() => conflictResolutionExtension(), []);
 	const installedRef = useRef(false);
@@ -67,7 +72,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 				}
 
 				loadCountRef.current++;
-				setLoaded({ noteId, document: buildConflictDocument(data.sections), remoteUpdatedTime: data.remoteUpdatedTime, loadCount: loadCountRef.current });
+				setLoaded({ noteId, document: buildConflictDocument(data.sections), remoteUpdatedTime: data.remoteUpdatedTime, loadCount: loadCountRef.current, reloadCount, noteLockEnabled, noteLockSessionUnlocked });
 			} catch (error) {
 				logger.warn('Could not load the conflict data for note', noteId, error);
 				if (!cancelled) {
@@ -82,7 +87,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 		return () => {
 			cancelled = true;
 		};
-	}, [noteId, inView, contentMarkupLanguage, reloadCount, noteLockSessionUnlocked]);
+	}, [noteId, inView, contentMarkupLanguage, reloadCount, noteLockSessionUnlocked, noteLockEnabled]);
 
 	useEffect(() => {
 		setInstalled(null);

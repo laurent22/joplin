@@ -218,4 +218,34 @@ describe('loadConflictData', () => {
 		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
 	});
 
+	test('should recheck the feature flag and both stored ciphers after a reload', async () => {
+		Setting.setValue('featureFlag.noteLock', true);
+		NoteLockService.destroyInstance();
+		NoteLockSession.destroyInstance();
+		NoteLockKey.destroyInstance();
+		EncryptionService.instance_ = encryptionService();
+		await NoteLockKey.instance().create('123456');
+		await NoteLockSession.instance().unlock('123456');
+		const { original, conflict } = await createLockedConflictNote('mine', 'theirs');
+		const originalCipher = (await Note.load(original.id)).body;
+
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Ok);
+		Setting.setValue('featureFlag.noteLock', false);
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+		Setting.setValue('featureFlag.noteLock', true);
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Ok);
+
+		await Note.save({ id: original.id, is_locked: 0, body: 'plain' });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+		await Note.save({ id: original.id, is_locked: 1, body: originalCipher });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Ok);
+		await Note.save({ id: original.id, is_locked: 1, body: 'not a cipher' });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+		await Note.save({ id: original.id, is_locked: 1, body: originalCipher });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Ok);
+
+		await Note.save({ id: conflict.id, is_locked: 1, body: 'not a cipher' });
+		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Unavailable);
+	});
+
 });

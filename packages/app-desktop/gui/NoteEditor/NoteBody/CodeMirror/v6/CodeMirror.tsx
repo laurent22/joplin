@@ -87,6 +87,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		editorRef,
 		reloadCount: props.conflictReloadCount ?? 0,
 		noteLockSessionUnlocked: props.noteLockSessionUnlocked,
+		noteLockEnabled: props.noteLockEnabled,
 	});
 
 	const conflictContentRef = useRef(conflictContent);
@@ -104,12 +105,12 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	const codeMirror_change = useCallback((newBody: string) => {
 		// A half-resolved merge must not be saved, so nothing is until Finish
-		if (conflictContentRef.current !== null) return;
+		if (props.conflictIsInView || conflictContentRef.current !== null) return;
 
 		if (newBody !== props.content) {
 			props_onChangeRef.current({ changeId: null, content: newBody });
 		}
-	}, [props.content]);
+	}, [props.content, props.conflictIsInView]);
 
 	const onEditorPaste = useCallback(async (event: Event|null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
