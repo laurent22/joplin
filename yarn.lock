@@ -12842,7 +12842,7 @@ __metadata:
     react-native-file-viewer: "npm:2.1.5"
     react-native-get-random-values: "npm:2.0.0"
     react-native-image-picker: "npm:8.2.1"
-    react-native-localize: "npm:3.7.0"
+    react-native-localize: "npm:3.7.2"
     react-native-modal-datetime-picker: "npm:18.0.0"
     react-native-nitro-modules: "npm:0.37.1"
     react-native-paper: "npm:5.15.3"
@@ -47724,20 +47724,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-localize@npm:3.7.0":
-  version: 3.7.0
-  resolution: "react-native-localize@npm:3.7.0"
+"react-native-localize@npm:3.7.2":
+  version: 3.7.2
+  resolution: "react-native-localize@npm:3.7.2"
   peerDependencies:
-    "@expo/config-plugins": "*"
     react: "*"
     react-native: "*"
     react-native-macos: "*"
   peerDependenciesMeta:
-    "@expo/config-plugins":
-      optional: true
     react-native-macos:
       optional: true
-  checksum: 10/e8ec5e179a6f7ad277057d7594d4371bf93989cc0bbe97534b9a3f4c3554c9551edbb4d9e2b66e0c93f78dd8a45eb3f4b71ea715c8c925cbd6dcaa9eed739230
+  checksum: 10/27034a346af68b64571696126f87d21e4b2a118d5ed9f302ddc5745ae40ef7cb9c7e07496ff30764d810e659a6e2c3dc9079a4770c6b57f798df5ea63b6b6883
   languageName: node
   linkType: hard
 
