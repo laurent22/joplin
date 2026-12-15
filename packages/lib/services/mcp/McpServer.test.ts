@@ -3,11 +3,12 @@ import Note from '../../models/Note';
 import Folder from '../../models/Folder';
 import Tag from '../../models/Tag';
 import SearchEngine from '../search/SearchEngine';
-import { db, setupDatabaseAndSynchronizer, supportDir, switchClient, withWarningSilenced } from '../../testing/test-utils';
+import { db, noteLockCipherTextStandIn, setupDatabaseAndSynchronizer, supportDir, switchClient, withWarningSilenced } from '../../testing/test-utils';
 import McpServer, { redactToolInput } from './McpServer';
 import { McpProtocolVersion } from './types';
 import shim from '../../shim';
 import { join } from 'path';
+import { lockedNoteBodyPlaceholder } from '../noteLock/NoteLockNote';
 
 const allToolSettings = [
 	'ai.tool.search_notes.enabled',
@@ -36,6 +37,7 @@ describe('McpServer', () => {
 		await setupDatabaseAndSynchronizer(1);
 		await switchClient(1);
 		Setting.setValue('mcp.enabled', true);
+		Setting.setValue('featureFlag.noteLock', false);
 		enableAllTools();
 	});
 
@@ -154,6 +156,31 @@ describe('McpServer', () => {
 		expect(payload.body).toBe('Discuss roadmap');
 		expect(payload.notebook_title).toBe('Work');
 		expect(payload.tags).toEqual(['important']);
+	});
+
+	test('read_note and read_notes hide locked bodies only when note lock is enabled', async () => {
+		const cipher = noteLockCipherTextStandIn();
+		const locked = await Note.save({ title: 'Locked', body: cipher, is_locked: 1 });
+		const plain = await Note.save({ title: 'Plain', body: 'plain text' });
+		const call = (name: string, args: Record<string, unknown>) => McpServer.instance().handleRequest({
+			jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args },
+		});
+
+		Setting.setValue('featureFlag.noteLock', true);
+		const single = parseToolResult((await call('read_note', { id: locked.id })).result);
+		expect(single.body).toBe(lockedNoteBodyPlaceholder);
+		expect(single.body_length).toBe(lockedNoteBodyPlaceholder.length);
+		const outlined = parseToolResult((await call('read_note', { id: locked.id, outline: true, offset: 2, max_chars: 1 })).result);
+		expect(outlined.body).toBe(lockedNoteBodyPlaceholder);
+		expect(outlined.has_more).toBe(false);
+		const section = parseToolResult((await call('read_note', { id: locked.id, section: '1' })).result);
+		expect(section.body).toBe(lockedNoteBodyPlaceholder);
+		const batch = parseToolResult((await call('read_notes', { ids: [locked.id, plain.id] })).result);
+		expect(batch.notes.map((n: { body: string }) => n.body)).toEqual([lockedNoteBodyPlaceholder, 'plain text']);
+
+		Setting.setValue('featureFlag.noteLock', false);
+		expect(parseToolResult((await call('read_note', { id: locked.id })).result).body).toBe(cipher);
+		expect(parseToolResult((await call('read_notes', { ids: [locked.id] })).result).notes[0].body).toBe(cipher);
 	});
 
 	test('read_note refuses trashed notes', async () => {
@@ -498,6 +525,24 @@ describe('McpServer', () => {
 
 		const reloaded = await Note.load(note.id);
 		expect(reloaded.body).toBe('start-end');
+	});
+
+	test('update_note rejects all changes to locked notes regardless of note lock feature flag', async () => {
+		const cipher = noteLockCipherTextStandIn();
+		const locked = await Note.save({ title: 'Locked', body: cipher, is_locked: 1 });
+		for (const noteLockEnabled of [true, false]) {
+			Setting.setValue('featureFlag.noteLock', noteLockEnabled);
+			for (const change of [{ title: 'Changed' }, { append: 'extra' }, { body: 'Plain' }]) {
+				const response = await McpServer.instance().handleRequest({
+					jsonrpc: '2.0', id: 1, method: 'tools/call',
+					params: { name: 'update_note', arguments: { id: locked.id, ...change } },
+				});
+				expect(response.result.isError).toBe(true);
+				expect(response.result.content[0].text).toContain('Locked notes cannot be updated');
+			}
+		}
+		expect((await Note.load(locked.id)).title).toBe('Locked');
+		expect((await Note.load(locked.id)).body).toBe(cipher);
 	});
 
 	test('update_note replace_text fails on ambiguous match', async () => {
