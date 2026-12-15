@@ -58,6 +58,7 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 				await CommandService.instance().execute('showModalMessage', _('Exporting to "%s" as "%s" format. Please wait...', path, ExportModuleOutputFormat.Pdf));
 				progressVisible = true;
 				const warnings: string[] = [];
+				let failedNoteCount = 0;
 
 				for (let i = 0; i < noteIds.length; i++) {
 					const note = await Note.load(noteIds[i]);
@@ -71,20 +72,25 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 						pdfPath = await shim.fsDriver().findUniqueFilename(`${path}/${n}`);
 					}
 
-					await comp.printTo('pdf', {
+					const exported = await comp.printTo('pdf', {
 						path: pdfPath,
 						noteId: note.id,
 						onWarnings: noteWarnings => { warnings.push(...noteWarnings); },
 					});
+					if (!exported) failedNoteCount++;
 				}
 
-				if (warnings.length) {
+				if (warnings.length || failedNoteCount) {
 					const message = [
-						_('Completed with warnings:'),
-						'',
-						_('If any files are reported missing, download all relevant attachments to this device and try again.'),
-						'',
-						...warnings,
+						failedNoteCount ? (
+							failedNoteCount === noteIds.length ? _('Export failed.') : _('Export partially completed: %d of %d notes failed.', failedNoteCount, noteIds.length)
+						) : _('Completed with warnings:'),
+						...(warnings.length ? [
+							'',
+							_('If any files are reported missing, download all relevant attachments to this device and try again.'),
+							'',
+							...warnings,
+						] : []),
 					].join('\n');
 					await CommandService.instance().execute('showModalMessage', message, true);
 					progressVisible = false;

@@ -631,6 +631,7 @@ packages/app-desktop/gui/WindowCommandsAndDialogs/types.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/utils/appDialogs.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/utils/setNotesLockState.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/utils/showFolderPicker.js
+packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.test.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/utils/useSyncDialogState.js
 packages/app-desktop/gui/WindowCommandsAndDialogs/utils/useWindowCommands.js

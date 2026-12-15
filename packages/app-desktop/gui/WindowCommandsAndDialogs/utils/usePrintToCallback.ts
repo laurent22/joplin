@@ -20,7 +20,7 @@ interface PrintOptions {
 	onWarnings?: (warnings: string[])=> void;
 }
 
-export type PrintCallback = (target: string, options: PrintOptions)=> Promise<void>;
+export type PrintCallback = (target: string, options: PrintOptions)=> Promise<boolean>;
 
 const usePrintToCallback = (props: Props): PrintCallback => {
 	const noteStatusesRef = useRef(props.editorNoteStatuses);
@@ -39,16 +39,15 @@ const usePrintToCallback = (props: Props): PrintCallback => {
 		if (isPrinting) {
 			// eslint-disable-next-line no-console -- Old code from before rule was applied
 			console.info(`Printing ${options.path ?? options.noteId} to ${target} disallowed, already printing.`);
-			return;
+			return false;
 		}
 
 		isPrinting = true;
+		try {
+			// Need to wait for save because the interop service reloads the note from the database
+			await waitForNoteToSaved(options.noteId);
 
-		// Need to wait for save because the interop service reloads the note from the database
-		await waitForNoteToSaved(options.noteId);
-
-		if (target === 'pdf') {
-			try {
+			if (target === 'pdf') {
 				let warnings: string[] = [];
 				const pdfData = await InteropServiceHelper.exportNoteToPdf(options.noteId, {
 					printBackground: true,
@@ -59,22 +58,22 @@ const usePrintToCallback = (props: Props): PrintCallback => {
 				}, htmlWarnings => { warnings = htmlWarnings; });
 				await shim.fsDriver().writeFile(options.path, pdfData as unknown as string, 'buffer');
 				options.onWarnings?.(warnings);
-			} catch (error) {
-				console.error(error);
-				bridge().showErrorMessageBox(error.message);
-			}
-		} else if (target === 'printer') {
-			try {
+				return true;
+			} else if (target === 'printer') {
 				await InteropServiceHelper.printNote(options.noteId, {
 					printBackground: true,
 					customCss: props.customCss,
 				});
-			} catch (error) {
-				console.error(error);
-				bridge().showErrorMessageBox(error.message);
+				return true;
 			}
+			return false;
+		} catch (error) {
+			console.error(error);
+			bridge().showErrorMessageBox(error.message);
+			return false;
+		} finally {
+			isPrinting = false;
 		}
-		isPrinting = false;
 	}, [props.plugins, waitForNoteToSaved, props.customCss]);
 };
 
