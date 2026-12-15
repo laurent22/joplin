@@ -80,7 +80,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	usePluginServiceRegistration(ref);
 
-	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed, conflictLoadCount } = useConflictResolution({
+	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed, conflictLoadCount, conflictPending } = useConflictResolution({
 		noteId: props.noteId,
 		inView: props.conflictIsInView,
 		contentMarkupLanguage: props.contentMarkupLanguage,
@@ -92,6 +92,8 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	const conflictContentRef = useRef(conflictContent);
 	conflictContentRef.current = conflictContent;
+	const conflictPendingRef = useRef(conflictPending);
+	conflictPendingRef.current = conflictPending;
 
 	const onConflictInstallFailed = props.onConflictInstallFailed;
 	useEffect(() => {
@@ -104,13 +106,13 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	}, [conflictRemoteUpdatedTime, onConflictMergeLoaded]);
 
 	const codeMirror_change = useCallback((newBody: string) => {
-		// A half-resolved merge must not be saved, so nothing is until Finish
-		if (props.conflictIsInView || conflictContentRef.current !== null) return;
+		// Pending checks and unfinished merges must not enter the normal save queue.
+		if (conflictPendingRef.current || conflictContentRef.current !== null) return;
 
 		if (newBody !== props.content) {
 			props_onChangeRef.current({ changeId: null, content: newBody });
 		}
-	}, [props.content, props.conflictIsInView]);
+	}, [props.content]);
 
 	const onEditorPaste = useCallback(async (event: Event|null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
@@ -402,7 +404,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	const settings = useEditorSettings({
 		baseTheme: styles.globalTheme,
 		contentMarkupLanguage: props.contentMarkupLanguage,
-		disabled: props.disabled,
+		disabled: props.disabled || conflictPending,
 		keyboardMode: props.keyboardMode,
 		tabMovesFocus: props.tabMovesFocus,
 		resolvingConflict: conflictContent !== null,
