@@ -31,7 +31,7 @@
     "fs-extra": "11.4.0",
     "gettext-parser": "7.0.1",
     "glob": "11.1.0",
-    "license-checker-rseidelsohn": "4.4.2",
+    "license-checker-rseidelsohn": "5.0.1",
     "markdown-it": "13.0.2",
     "md5-file": "5.0.0",
     "moment": "2.30.1",
