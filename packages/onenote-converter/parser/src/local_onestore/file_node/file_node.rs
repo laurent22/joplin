@@ -392,7 +392,7 @@ pub struct RevisionManifestStart6FND {
 #[allow(dead_code)]
 pub struct RevisionManifestStart7FND {
     pub base: RevisionManifestStart6FND,
-    gctxid: ExGuid,
+    pub gctxid: ExGuid,
 }
 
 #[derive(Debug, Clone, Parse)]

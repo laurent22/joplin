@@ -119,6 +119,17 @@ fn current_revision_id(node: &FileNodeData) -> Option<ExGuid> {
         FileNodeData::RevisionRoleDeclarationFND(data) if data.revision_role == 0x1 => {
             Some(data.rid)
         }
+        // Other contexts are used for page history
+        FileNodeData::RevisionManifestStart7FND(data)
+            if data.base.revision_role == 0x1 && data.gctxid.is_nil() =>
+        {
+            Some(data.base.rid)
+        }
+        FileNodeData::RevisionRoleAndContextDeclarationFND(data)
+            if data.base.revision_role == 0x1 && data.gctxid.is_nil() =>
+        {
+            Some(data.base.rid)
+        }
         _ => None,
     }
 }
