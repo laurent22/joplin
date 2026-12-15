@@ -721,6 +721,13 @@ export function itemIsEncrypted(item: Item): boolean {
 	return isValidHeaderIdentifier(header);
 }
 
+class ErrorStillEncrypted extends ErrorNotFound {
+	public constructor(message = 'Item is encrypted. Please check that it has been synchronised.') {
+		super(message);
+		Object.setPrototypeOf(this, ErrorStillEncrypted.prototype);
+	}
+}
+
 const findParentNote = async (itemTree: TreeItem, resourceId: string) => {
 	const find_ = (parentItem: TreeItem, currentTreeItems: TreeItem[], resourceId: string): TreeItem => {
 		for (const it of currentTreeItems) {
@@ -790,6 +797,7 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 		if (!noteItem) throw new ErrorNotFound(`No such note: ${query.note_id}`);
 		const note = models_.item().itemToJoplinItem(noteItem);
 		if (itemIsInTrash(note)) throw new ErrorNotFound(`No such note: ${query.note_id}`);
+		if (itemIsEncrypted(noteItem)) throw new ErrorStillEncrypted();
 
 		const linkedItemInfos = await noteLinkedItemInfos(userId, models_.item(), note.body);
 
@@ -887,9 +895,7 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 		throw new ErrorNotFound(`Item "${fileToRender.jopItemId}" does not belong to this share`);
 	}
 
-	if (itemToRender.encryption_applied) {
-		throw new ErrorNotFound('Could not render item - please make sure it has been synchronised.');
-	}
+	if (itemIsEncrypted(item)) throw new ErrorStillEncrypted();
 
 	const itemType: ModelType = itemToRender.type_;
 
