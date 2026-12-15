@@ -20,3 +20,4 @@ WebDAV-compatible services that are known to work with Joplin:
 - [Zimbra](https://www.zimbra.com/)
 - [Infomaniak kDrive](https://www.infomaniak.com/fr/ksuite/kdrive)
 - [Koofr](https://koofr.eu)
+- [Hetzner Storage Box](https://docs.hetzner.com/storage/storage-box/access/access-webdav/)
