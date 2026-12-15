@@ -17,6 +17,7 @@ interface Props {
 interface PrintOptions {
 	path?: string;
 	noteId: string;
+	onWarnings?: (warnings: string[])=> void;
 }
 
 export type PrintCallback = (target: string, options: PrintOptions)=> Promise<void>;
@@ -48,14 +49,16 @@ const usePrintToCallback = (props: Props): PrintCallback => {
 
 		if (target === 'pdf') {
 			try {
+				let warnings: string[] = [];
 				const pdfData = await InteropServiceHelper.exportNoteToPdf(options.noteId, {
 					printBackground: true,
 					pageSize: Setting.value('export.pdfPageSize'),
 					landscape: Setting.value('export.pdfPageOrientation') === 'landscape',
 					customCss: props.customCss,
 					plugins: props.plugins,
-				});
+				}, htmlWarnings => { warnings = htmlWarnings; });
 				await shim.fsDriver().writeFile(options.path, pdfData as unknown as string, 'buffer');
+				options.onWarnings?.(warnings);
 			} catch (error) {
 				console.error(error);
 				bridge().showErrorMessageBox(error.message);

@@ -5,6 +5,8 @@ import { _ } from '@joplin/lib/locale';
 import Note from '@joplin/lib/models/Note';
 import bridge from '../../../services/bridge';
 import { WindowControl } from '../utils/useWindowControl';
+import CommandService from '@joplin/lib/services/CommandService';
+import { ExportModuleOutputFormat } from '@joplin/lib/services/interop/types';
 
 export const declaration: CommandDeclaration = {
 	name: 'exportPdf',
@@ -14,6 +16,7 @@ export const declaration: CommandDeclaration = {
 export const runtime = (comp: WindowControl): CommandRuntime => {
 	return {
 		execute: async (context: CommandContext, noteIds: string[] = null) => {
+			let progressVisible = false;
 			try {
 				noteIds = noteIds || context.state.selectedNoteIds;
 
@@ -48,6 +51,10 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 
 				if (!path) return;
 
+				await CommandService.instance().execute('showModalMessage', _('Exporting to "%s" as "%s" format. Please wait...', path, ExportModuleOutputFormat.Pdf));
+				progressVisible = true;
+				const warnings: string[] = [];
+
 				for (let i = 0; i < noteIds.length; i++) {
 					const note = await Note.load(noteIds[i]);
 
@@ -60,11 +67,33 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 						pdfPath = await shim.fsDriver().findUniqueFilename(`${path}/${n}`);
 					}
 
-					await comp.printTo('pdf', { path: pdfPath, noteId: note.id });
+					await comp.printTo('pdf', {
+						path: pdfPath,
+						noteId: note.id,
+						onWarnings: noteWarnings => { warnings.push(...noteWarnings); },
+					});
+				}
+
+				if (warnings.length) {
+					const message = [
+						_('Completed with warnings:'),
+						'',
+						_('If any files are reported missing, download all relevant attachments to this device and try again.'),
+						'',
+						...warnings,
+					].join('\n');
+					await CommandService.instance().execute('showModalMessage', message, true);
+					progressVisible = false;
 				}
 			} catch (error) {
 				console.error(error);
+				if (progressVisible) {
+					await CommandService.instance().execute('hideModalMessage');
+					progressVisible = false;
+				}
 				bridge().showErrorMessageBox(error.message);
+			} finally {
+				if (progressVisible) await CommandService.instance().execute('hideModalMessage');
 			}
 		},
 

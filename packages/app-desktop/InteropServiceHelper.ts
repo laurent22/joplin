@@ -33,7 +33,7 @@ interface ExportNoteOptions {
 
 export default class InteropServiceHelper {
 
-	private static async exportNoteToHtmlFile(noteId: string, exportOptions: ExportNoteOptions) {
+	private static async exportNoteToHtmlFile(noteId: string, exportOptions: ExportNoteOptions, onWarnings?: (warnings: string[])=> void) {
 		const tempFile = `${Setting.value('tempDir')}/${md5(Date.now() + Math.random())}.html`;
 
 		const fullExportOptions: ExportOptions = { path: tempFile,
@@ -49,10 +49,11 @@ export default class InteropServiceHelper {
 		const result = await service.export(fullExportOptions);
 		// eslint-disable-next-line no-console
 		console.info('Export HTML result: ', result);
+		onWarnings?.(result.warnings);
 		return tempFile;
 	}
 
-	private static async exportNoteTo_(target: string, noteId: string, options: ExportNoteOptions = {}) {
+	private static async exportNoteTo_(target: string, noteId: string, options: ExportNoteOptions = {}, onWarnings?: (warnings: string[])=> void) {
 		let win: BrowserWindow|null = null;
 		let htmlFile: string = null;
 
@@ -68,7 +69,7 @@ export default class InteropServiceHelper {
 				shouldEmbedOnlyImages: true,
 			};
 
-			htmlFile = await this.exportNoteToHtmlFile(noteId, exportOptions);
+			htmlFile = await this.exportNoteToHtmlFile(noteId, exportOptions, onWarnings);
 
 			const windowOptions: BrowserWindowConstructorOptions = {
 				// Work around a printing issue: As of Electron 39, if the window is initially hidden, printing crashes the app.
@@ -177,8 +178,8 @@ export default class InteropServiceHelper {
 		}
 	}
 
-	public static async exportNoteToPdf(noteId: string, options: ExportNoteOptions = {}) {
-		return this.exportNoteTo_('pdf', noteId, options);
+	public static async exportNoteToPdf(noteId: string, options: ExportNoteOptions = {}, onWarnings?: (warnings: string[])=> void) {
+		return this.exportNoteTo_('pdf', noteId, options, onWarnings);
 	}
 
 	public static async printNote(noteId: string, options: ExportNoteOptions = {}) {
