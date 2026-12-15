@@ -292,6 +292,7 @@ async function renderNote(
 	folderTree: RenderedFolderTree = null,
 ): Promise<FileViewerResponse> {
 	if (note.is_locked) throw new ErrorForbidden('The note cannot be displayed because it is locked');
+	if (!note.markup_language) throw new ErrorNotFound('Not found');
 
 	const markupToHtml = new MarkupToHtml({
 		ResourceModel: Resource as OptionsResourceModel,
@@ -885,6 +886,10 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 	// display any note by setting note_id to an arbitrary ID.
 	if (!isInTree(itemTree, fileToRender.jopItemId)) {
 		throw new ErrorNotFound(`Item "${fileToRender.jopItemId}" does not belong to this share`);
+	}
+
+	if (itemToRender.encryption_applied) {
+		throw new ErrorNotFound('Could not render item - please make sure it has been synchronised.');
 	}
 
 	const itemType: ModelType = itemToRender.type_;
