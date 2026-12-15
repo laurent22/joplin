@@ -652,6 +652,17 @@ describe('SearchEngine', () => {
 			expect(rows.length).toBe(resourcesFound);
 		});
 
+	test('should not throw when a basic search term contains regex metacharacters', (async () => {
+		await Note.save({ title: 'Meeting notes', body: 'See [todo section and (draft list' });
+		await engine.syncTables();
+
+		const bracketRows = await engine.search('[todo', { searchType: SearchEngine.SEARCH_TYPE_BASIC });
+		expect(bracketRows.map(r => r.title)).toContain('Meeting notes');
+
+		const parenRows = await engine.search('(draft', { searchType: SearchEngine.SEARCH_TYPE_BASIC });
+		expect(parenRows.map(r => r.title)).toContain('Meeting notes');
+	}));
+
 	test('createQueryFromTerms returns the an empty string when terms is undefined or an empty array', () => {
 		expect(engine.createQueryFromTerms(undefined)).toBe('');
 		expect(engine.createQueryFromTerms([])).toBe('');

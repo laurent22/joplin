@@ -483,7 +483,12 @@ export default class SearchEngine {
 	}
 
 	private processNonFtsSearchResults_(rows: ProcessResultsRow[], parsedQuery: ParsedQuery) {
-		const valueRegexs = parsedQuery.keys.includes('_') ? parsedQuery.terms['_'].map(term => (typeof term === 'string' ? term : term.valueRegex || term.value)) : [];
+		const valueRegexs = parsedQuery.keys.includes('_') ? parsedQuery.terms['_'].map(term => {
+			if (typeof term === 'string') return pregQuote(term);
+			// Terms without a pre-computed regex are plain text, so their value
+			// must be escaped before being used as a regular expression.
+			return term.valueRegex || pregQuote(term.value);
+		}) : [];
 		const isTitleSearch = parsedQuery.keys.includes('title');
 		const isOnlyTitle = parsedQuery.keys.length === 1 && isTitleSearch;
 
