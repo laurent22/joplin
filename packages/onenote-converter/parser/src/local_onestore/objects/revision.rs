@@ -23,7 +23,7 @@ use parser_utils::{
 #[derive(Debug)]
 pub struct Revision {
     pub id: ExGuid,
-    _parent_id: ExGuid,
+    pub parent_id: ExGuid,
     pub object_groups: Vec<ObjectGroupList>,
     pub global_id_tables: Vec<GlobalIdTable>,
     root_objects: HashMap<RootRole, ExGuid>,
@@ -169,7 +169,7 @@ impl Revision {
 
         Ok(Revision {
             id,
-            _parent_id: parent_id,
+            parent_id,
             object_groups,
             global_id_tables,
             root_objects,

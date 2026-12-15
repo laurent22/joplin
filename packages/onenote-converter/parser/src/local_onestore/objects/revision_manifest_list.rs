@@ -39,7 +39,6 @@ impl RevisionManifestList {
         _list_reference: &RevisionManifestListStartFND,
         context: &ParseContext,
     ) -> Result<Self> {
-        let mut revisions: Vec<Rc<Revision>> = Vec::new();
         // Also create a temporary map to simplify revision lookup while building
         let mut revisions_map: HashMap<ExGuid, _> = HashMap::new();
         let mut current_revision = None;
@@ -87,10 +86,6 @@ impl RevisionManifestList {
                         )
                     })?;
                     let revision_ref = Rc::new(revision);
-                    // RevisionManifestStart7FND is used for page history
-                    if !matches!(node, FileNodeData::RevisionManifestStart7FND(_)) {
-                        revisions.push(revision_ref.clone());
-                    }
                     revisions_map.insert(revision_ref.id, revision_ref);
                 }
             }
@@ -99,13 +94,14 @@ impl RevisionManifestList {
             assert_ne!(index, last_index);
             last_index = index;
         }
-        // A revision after the current revision is not part of the current page
-        if let Some(index) = revisions
-            .iter()
-            .position(|r| Some(r.id) == current_revision)
-        {
-            revisions.truncate(index + 1);
+        // The current revision builds only on its dependency chain, not on every earlier revision
+        let mut revisions = Vec::new();
+        let mut next = current_revision;
+        while let Some(revision) = next.and_then(|id| revisions_map.remove(&id)) {
+            next = Some(revision.parent_id);
+            revisions.push(revision);
         }
+        revisions.reverse();
         Ok(RevisionManifestList { revisions })
     }
 }
