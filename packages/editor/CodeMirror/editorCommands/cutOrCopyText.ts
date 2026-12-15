@@ -1,5 +1,6 @@
 import { isolateHistory } from '@codemirror/commands';
 import { EditorView } from '@codemirror/view';
+import { noteIdFacet } from '../extensions/selectedNoteIdExtension';
 
 export enum ClipboardAction {
 	Cut = 'cut',
@@ -38,7 +39,8 @@ const cutOrCopyText = (onWriteClipboard: OnWriteClipboard, action: ClipboardActi
 	});
 
 	const isDocUnchanged = state.doc === view.state.doc;
-	if (action === ClipboardAction.Cut && isDocUnchanged) {
+	const isNoteUnchanged = state.facet(noteIdFacet) === view.state.facet(noteIdFacet);
+	if (action === ClipboardAction.Cut && isDocUnchanged && isNoteUnchanged) {
 		view.dispatch(...cutTransactions);
 	}
 
