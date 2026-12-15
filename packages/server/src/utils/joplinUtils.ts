@@ -292,7 +292,6 @@ async function renderNote(
 	folderTree: RenderedFolderTree = null,
 ): Promise<FileViewerResponse> {
 	if (note.is_locked) throw new ErrorForbidden('The note cannot be displayed because it is locked');
-	if (!note.markup_language) throw new ErrorNotFound('Not found');
 
 	const markupToHtml = new MarkupToHtml({
 		ResourceModel: Resource as OptionsResourceModel,
