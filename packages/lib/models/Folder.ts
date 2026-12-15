@@ -162,6 +162,7 @@ export default class Folder extends BaseItem {
 		if (options.deleteChildren) {
 			const childrenDeleteOptions: DeleteOptions = {
 				disableReadOnlyCheck: options.disableReadOnlyCheck,
+				trackDeleted: options.trackDeleted,
 				sourceDescription: actionLogger,
 				deleteChildren: true,
 				toTrash,
