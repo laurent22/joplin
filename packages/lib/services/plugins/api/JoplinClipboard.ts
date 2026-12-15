@@ -104,7 +104,7 @@ export default class JoplinClipboard {
 		if (!this.nativeImage_) throw new Error('Images are not supported on this platform');
 
 		const png = this.nativeImage_.createFromDataURL(dataUrl).toPNG();
-		return new Blob([png as Buffer<ArrayBuffer>], { type: 'image/png' });
+		return new Blob([png as BlobPart], { type: 'image/png' });
 	}
 
 }

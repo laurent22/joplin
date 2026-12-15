@@ -585,11 +585,11 @@ const shim = {
 		write: async (_data: ClipboardData) => {
 			throw new Error('Not implemented: clipboard.write');
 		},
-		readText: async () => (await shim.clipboard.read({ text: true })).text ?? '',
-		readHTML: async () => (await shim.clipboard.read({ html: true })).html ?? '',
-		availableFormats: async () => (await shim.clipboard.read({ })).formats,
-		writeText: (text: string) => shim.clipboard.write({ text }),
-		writeImage: (image: Blob) => shim.clipboard.write({ image }),
+		readText: async (): Promise<string> => (await shim.clipboard.read({ text: true })).text ?? '',
+		readHTML: async (): Promise<string> => (await shim.clipboard.read({ html: true })).html ?? '',
+		availableFormats: async (): Promise<string[]> => (await shim.clipboard.read({ })).formats,
+		writeText: (text: string): Promise<void> => shim.clipboard.write({ text }),
+		writeImage: (image: Blob): Promise<void> => shim.clipboard.write({ image }),
 	} as ClipboardApi,
 
 
