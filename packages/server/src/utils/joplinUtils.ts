@@ -162,6 +162,13 @@ export function isJoplinResourceBlobPath(path: string): boolean {
 	return path.indexOf(`${resourceDirName}/`) === 0;
 }
 
+class ErrorStillEncrypted extends ErrorNotFound {
+	public constructor(message = 'Not found. Please check that this item has been synchronised.') {
+		super(message);
+		Object.setPrototypeOf(this, ErrorStillEncrypted.prototype);
+	}
+}
+
 const resolveUnsafeAssetPath = (relativeAssetPath: string) => {
 	const resolvedPath = resolvePathWithinDir(pluginAssetRootDir_, relativeAssetPath);
 	if (resolvedPath === null) {
@@ -235,6 +242,8 @@ async function renderResource(userId: string, resourceId: string, item: Item, co
 		logger.error(`Could not load Joplin item ${resourceId} associated with item: ${item.id}`);
 	}
 
+	if (jopItem?.encryption_applied) throw new ErrorStillEncrypted();
+
 	return {
 		body: content,
 		mime: jopItem ? jopItem.mime : item.mime_type,
@@ -292,6 +301,7 @@ async function renderNote(
 	folderTree: RenderedFolderTree = null,
 ): Promise<FileViewerResponse> {
 	if (note.is_locked) throw new ErrorForbidden('The note cannot be displayed because it is locked');
+	if (note.encryption_applied) throw new ErrorStillEncrypted();
 
 	const markupToHtml = new MarkupToHtml({
 		ResourceModel: Resource as OptionsResourceModel,
@@ -721,13 +731,6 @@ export function itemIsEncrypted(item: Item): boolean {
 	return isValidHeaderIdentifier(header);
 }
 
-class ErrorStillEncrypted extends ErrorNotFound {
-	public constructor(message = 'Not found. Please check that this item has been synchronised.') {
-		super(message);
-		Object.setPrototypeOf(this, ErrorStillEncrypted.prototype);
-	}
-}
-
 const findParentNote = async (itemTree: TreeItem, resourceId: string) => {
 	const find_ = (parentItem: TreeItem, currentTreeItems: TreeItem[], resourceId: string): TreeItem => {
 		for (const it of currentTreeItems) {
@@ -797,7 +800,6 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 		if (!noteItem) throw new ErrorNotFound(`No such note: ${query.note_id}`);
 		const note = models_.item().itemToJoplinItem(noteItem);
 		if (itemIsInTrash(note)) throw new ErrorNotFound(`No such note: ${query.note_id}`);
-		if (itemIsEncrypted(noteItem)) throw new ErrorStillEncrypted();
 
 		const linkedItemInfos = await noteLinkedItemInfos(userId, models_.item(), note.body);
 
@@ -894,8 +896,6 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 	if (!isInTree(itemTree, fileToRender.jopItemId)) {
 		throw new ErrorNotFound(`Item "${fileToRender.jopItemId}" does not belong to this share`);
 	}
-
-	if (itemIsEncrypted(item)) throw new ErrorStillEncrypted();
 
 	const itemType: ModelType = itemToRender.type_;
 
