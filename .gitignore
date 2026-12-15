@@ -1950,6 +1950,8 @@ packages/lib/services/plugins/defaultPlugins/defaultPluginsUtils.js
 packages/lib/services/plugins/defaultPlugins/desktopDefaultPluginsInfo.js
 packages/lib/services/plugins/loadPlugins.test.js
 packages/lib/services/plugins/loadPlugins.js
+packages/lib/services/plugins/pluginSecurityIssues.test.js
+packages/lib/services/plugins/pluginSecurityIssues.js
 packages/lib/services/plugins/reducer.js
 packages/lib/services/plugins/refreshBlockedPluginVersions.js
 packages/lib/services/plugins/testing/MockPlatformImplementation.js
@@ -1977,6 +1979,8 @@ packages/lib/services/plugins/utils/loadContentScripts.js
 packages/lib/services/plugins/utils/makeListener.js
 packages/lib/services/plugins/utils/manifestFromObject.js
 packages/lib/services/plugins/utils/mapEventHandlersToIds.js
+packages/lib/services/plugins/utils/securityIssues.test.js
+packages/lib/services/plugins/utils/securityIssues.js
 packages/lib/services/plugins/utils/types.js
 packages/lib/services/plugins/utils/validatePluginId.test.js
 packages/lib/services/plugins/utils/validatePluginId.js

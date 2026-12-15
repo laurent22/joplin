@@ -1,0 +1,10 @@
+.plugin-security-issue {
+	margin-bottom: 10px;
+	font-size: var(--joplin-font-size);
+	color: var(--joplin-color-warn);
+}
+
+.plugin-security-issue > .details {
+	margin-left: 4px;
+	color: var(--joplin-url-color);
+}
