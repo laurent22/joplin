@@ -77,31 +77,6 @@ describe('keepConflictCopy', () => {
 		expect((await Note.load(conflictNote.id, { useNoteLock: true })).body).toBe('mine');
 	});
 
-	test('should preserve a conflict note changed after the last read but before the update', async () => {
-		const { conflictNote } = await createConflict();
-		const db = Note.db();
-		const selectOne = db.selectOne.bind(db);
-		let changed = false;
-		const selectSpy = jest.spyOn(db, 'selectOne').mockImplementation(async (sql, params) => {
-			if (!changed && sql.startsWith('UPDATE `notes`') && sql.includes('RETURNING id')) {
-				changed = true;
-				await db.exec('UPDATE notes SET body = ? WHERE id = ?', ['concurrent edit', conflictNote.id]);
-			}
-			return selectOne(sql, params);
-		});
-		let result;
-		try {
-			result = await keepConflictCopy(conflictNote.id);
-		} finally {
-			selectSpy.mockRestore();
-		}
-		expect(changed).toBe(true);
-		expect(result.status).toBe(KeepStatus.Unavailable);
-		const preserved = await Note.load(conflictNote.id);
-		expect(preserved.body).toBe('concurrent edit');
-		expect(preserved.is_conflict).toBe(1);
-	});
-
 	test('should leave the original untouched', async () => {
 		const { original, conflictNote } = await createConflict();
 

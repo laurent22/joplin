@@ -9,7 +9,6 @@ import uuid from './uuid';
 import { Mutex } from 'async-mutex';
 
 export class StaleSaveError extends Error {}
-export class StaleDeleteError extends Error {}
 
 // New code should make use of this enum
 export enum ModelType {
@@ -46,9 +45,6 @@ export interface SearchOptions {
 export interface DeleteOptions {
 	idFieldName?: string;
 	changeSource?: number;
-	// For a single-item deletion, require the stored item to still match the
-	// version that was checked before deleting it.
-	expectedValues?: Record<string, string|number>;
 	deleteChildren?: boolean;
 
 	// By default the application tracks item deletions, so that they can be
@@ -786,23 +782,6 @@ class BaseModel {
 
 	public static async batchDelete(ids: string[], options?: DeleteOptions) {
 		if (!ids.length) return;
-		if (options?.expectedValues) {
-			if (ids.length !== 1 || options.idFieldName) throw new Error('Conditional deletion requires one item ID');
-			const where = { ...options.expectedValues, id: ids[0] };
-			for (const [field, value] of Object.entries(options.expectedValues)) {
-				if (field === 'id' || !this.hasField(field) || (typeof value !== 'string' && typeof value !== 'number')) {
-					throw new Error(`Invalid conditional delete field: ${field}`);
-				}
-			}
-			const conditions = Object.keys(where).map(field => `${this.db().escapeField(field)} = ?`).join(' AND ');
-			const deleted = await this.db().selectOne(
-				`DELETE FROM ${this.db().escapeField(this.tableName())} WHERE ${conditions} RETURNING id`,
-				Object.values(where),
-			);
-			if (!deleted) throw new StaleDeleteError(`Item changed before it could be deleted: ${ids[0]}`);
-			ActionLogger.from(options.sourceDescription).log(ItemActionType.Delete, ids);
-			return;
-		}
 		ActionLogger.from(options?.sourceDescription).log(ItemActionType.Delete, ids);
 
 		options = this.modOptions(options);

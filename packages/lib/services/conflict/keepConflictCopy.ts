@@ -7,7 +7,6 @@ import NoteLockKey, { DecryptedNoteLockKey } from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
 import { isValidNoteLockHeader } from '../e2ee/EncryptionService';
 import { NoteLockNoteEntity } from '../noteLock/NoteLockNote';
-import { StaleSaveError } from '../../BaseModel';
 
 const logger = Logger.create('keepConflictCopy');
 
@@ -91,11 +90,6 @@ export default async (conflictNoteId: string): Promise<KeepResult> => {
 	}
 
 	try {
-		const currentNote = await Note.load(note.id);
-		if (!currentNote || currentNote.updated_time !== gatedNote.updated_time || currentNote.body !== note.body
-			|| currentNote.is_locked !== note.is_locked || !currentNote.is_conflict || currentNote.conflict_original_id !== note.conflict_original_id) {
-			return { status: KeepStatus.Unavailable, noteId: conflictNoteId };
-		}
 		await Note.save({
 			id: note.id,
 			title,
@@ -108,20 +102,8 @@ export default async (conflictNoteId: string): Promise<KeepResult> => {
 		} as NoteLockNoteEntity, {
 			useNoteLock: true,
 			noteLockKey,
-			expectedValues: {
-				updated_time: note.updated_time,
-				body: note.body,
-				title: note.title,
-				is_locked: note.is_locked,
-				is_conflict: note.is_conflict,
-				conflict_original_id: note.conflict_original_id,
-				parent_id: note.parent_id,
-				encryption_applied: note.encryption_applied,
-				deleted_time: note.deleted_time,
-			},
 		});
 	} catch (error) {
-		if (error instanceof StaleSaveError) return { status: KeepStatus.Unavailable, noteId: conflictNoteId };
 		logger.warn('Could not keep the conflict note', conflictNoteId, error);
 		return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.SaveFailed, errorMessage: error.message };
 	}

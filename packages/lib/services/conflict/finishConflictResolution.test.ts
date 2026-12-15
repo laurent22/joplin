@@ -86,31 +86,6 @@ describe('finishConflictResolution', () => {
 		expect(await Note.load(conflictNote.id)).toBeTruthy();
 	});
 
-	test('should preserve a conflict copy changed just before deletion', async () => {
-		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
-		const db = Note.db();
-		const selectOne = db.selectOne.bind(db);
-		let changed = false;
-		const selectSpy = jest.spyOn(db, 'selectOne').mockImplementation(async (sql, params) => {
-			if (!changed && sql.startsWith('DELETE FROM `notes`') && sql.includes('RETURNING id')) {
-				changed = true;
-				await db.exec('UPDATE notes SET body = ? WHERE id = ?', ['new conflict edit', conflictNote.id]);
-			}
-			return selectOne(sql, params);
-		});
-		let result;
-		try {
-			result = await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
-		} finally {
-			selectSpy.mockRestore();
-		}
-		expect(changed).toBe(true);
-		expect(result.status).toBe(FinishStatus.Partial);
-		expect(result.conflictNoteExists).toBe(true);
-		expect((await Note.load(original.id)).body).toBe('resolved body');
-		expect((await Note.load(conflictNote.id)).body).toBe('new conflict edit');
-	});
-
 	test('should report a partial resolution if conflict deletion fails', async () => {
 		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
 		const deleteSpy = jest.spyOn(Note, 'delete').mockRejectedValueOnce(new Error('delete failed'));

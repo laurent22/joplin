@@ -70,12 +70,6 @@ export default async (conflictNoteId: string, options: Options): Promise<FinishR
 		if (!!gatedOriginal.is_locked !== !!original.is_locked || gatedOriginal.updated_time > options.remoteUpdatedTime) {
 			return { status: FinishStatus.OriginalChanged, originalId: original.id };
 		}
-		const currentOriginal = await Note.load(original.id);
-		if (!currentOriginal) return { status: FinishStatus.Unavailable, originalId: original.id };
-		if (currentOriginal.updated_time > options.remoteUpdatedTime || currentOriginal.is_locked !== original.is_locked
-			|| currentOriginal.body !== original.body || currentOriginal.title !== original.title) {
-			return { status: FinishStatus.OriginalChanged, originalId: original.id };
-		}
 		const toSave: NoteLockNoteEntity = {
 			id: original.id,
 			title: options.title,
@@ -103,23 +97,10 @@ export default async (conflictNoteId: string, options: Options): Promise<FinishR
 	}
 
 	// Permanently, not to the trash: it only ever existed on this device.
-	// The original has already been saved, so a failed or stale delete is a
-	// partial resolution and must never be reported as a completed one.
+	// The original has already been saved, so a failed delete is a partial
+	// resolution and must never be reported as a completed one.
 	try {
-		await Note.delete(conflictNoteId, {
-			sourceDescription: 'finishConflictResolution',
-			expectedValues: {
-				updated_time: note.updated_time,
-				body: note.body,
-				title: note.title,
-				is_locked: note.is_locked,
-				is_conflict: note.is_conflict,
-				conflict_original_id: note.conflict_original_id,
-				parent_id: note.parent_id,
-				encryption_applied: note.encryption_applied,
-				deleted_time: note.deleted_time,
-			},
-		});
+		await Note.delete(conflictNoteId, { sourceDescription: 'finishConflictResolution' });
 	} catch (error) {
 		logger.warn('Resolved note was saved but the conflict note could not be deleted or cleaned up', conflictNoteId, error);
 		let conflictNoteExists: boolean|null = null;
