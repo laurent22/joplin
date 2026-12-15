@@ -117,6 +117,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	const onEditorPaste = useCallback(async (event: Event|null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
 		if (!resourceMds.length) return;
+		if (conflictPendingRef.current) return;
 		if (editorRef.current) {
 			editorRef.current.insertText(resourceMds.join('\n'), UserEventSource.Paste);
 		}
@@ -139,6 +140,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 			const pastedText = clipboard.readText();
 			const resourceMd = plainTextLooksLikeAffinityImageData(pastedText) ? await getResourceFromClipboardImage() : null;
 			const modifiedMd = resourceMd || await Note.replaceResourceExternalToInternalLinks(pastedText, { useAbsolutePaths: true });
+			if (conflictPendingRef.current) return;
 			editorRef.current.insertText(modifiedMd, UserEventSource.Paste);
 		}
 	}, []);
