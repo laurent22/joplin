@@ -58,7 +58,7 @@ export default class InteropServiceHelper {
 		let htmlFile: string = null;
 
 		const cleanup = () => {
-			if (win) win.destroy();
+			if (win && !win.isDestroyed()) win.destroy();
 			if (htmlFile) void shim.fsDriver().remove(htmlFile);
 		};
 
@@ -80,7 +80,18 @@ export default class InteropServiceHelper {
 			win = bridge().newBrowserWindow(windowOptions);
 
 			return new Promise<Buffer | null>((resolve, reject) => {
+				let settled = false;
+				const settle = (error: Error | null = null, data: Buffer | null = null) => {
+					if (settled) return;
+					settled = true;
+					if (error) reject(error);
+					else resolve(data);
+					cleanup();
+				};
+
+				win.once('closed', () => settle(new Error('Export window closed before printing completed')));
 				win.webContents.on('did-finish-load', () => {
+					if (settled) return;
 
 					// did-finish-load will trigger when most assets are done loading, probably
 					// images, JavaScript and CSS. However it seems it might trigger *before*
@@ -88,14 +99,16 @@ export default class InteropServiceHelper {
 					// So we need to add an additional timer to make sure fonts are loaded
 					// as it doesn't seem there's any easy way to figure that out.
 					shim.setTimeout(async () => {
-						if (target === 'pdf') {
-							try {
+						if (settled) return;
+						try {
+							if (target === 'pdf') {
 								// The below line "opens" all <details> tags
 								// before printing. This assures that the
 								// contents of the tag are visible in printed
 								// pdfs.
 								// https://github.com/laurent22/joplin/issues/6254.
 								await win.webContents.executeJavaScript('document.querySelectorAll(\'details\').forEach(el=>el.setAttribute(\'open\',\'\'))');
+								if (settled) return;
 								const data = await win.webContents.printToPDF({
 									...options,
 									// eslint-disable-next-line @typescript-eslint/no-explicit-any -- options.pageSize is a string (user setting); Electron's PrintToPDFOptions.pageSize is a stricter union
@@ -107,70 +120,74 @@ export default class InteropServiceHelper {
 									// Include accessibility information in the output:
 									generateTaggedPDF: true,
 								});
-								resolve(data);
-							} catch (error) {
-								reject(error);
-							} finally {
-								cleanup();
-							}
-						} else {
-							// TODO: it is crashing at this point :( Appears to
-							// be a Chromium bug:
-							// https://github.com/electron/electron/issues/19946
-							// Maybe can be fixed by doing everything from main
-							// process? i.e. creating a function `print()` that
-							// takes the `htmlFile` variable as input.
-							//
-							// 2021-10-01: This old bug is fixed, and has been
-							// replaced by a brand new bug:
-							// https://github.com/electron/electron/issues/28192
-							// Still doesn't work but at least it doesn't crash
-							// the app.
-							//
-							// 2024-01-31: Printing with webContents.print still
-							// fails on Linux (even if run in the main process).
-							// As such, we use window.print(), which seems to work.
-							//
-							// 2025-05-03: Windows and MacOS also need the window.print() workaround.
-							// See https://github.com/electron/electron/pull/46937.
-							//
-							// 2025-10-30: window.print() now causes a crash on Linux -- switch back to the
-							// other method.
-
-							const applyWorkaround = true;
-							if (applyWorkaround) {
-								await win.webContents.executeJavaScript(`
-									// Blocks while the print dialog is open
-									window.print();
-								`);
-
-								shim.setTimeout(() => {
-									// To prevent a crash, the window can only be closed after a timeout.
-									// This timeout can't be too small, or else it may still crash (e.g. 100ms
-									// is too short).
-									//
-									// See https://github.com/electron/electron/issues/31635 for details
-									cleanup();
-									resolve(null);
-								}, 1000);
+								settle(null, data);
 							} else {
-								// eslint-disable-next-line @typescript-eslint/no-explicit-any -- ExportNoteOptions is broader than Electron's WebContentsPrintOptions; the runtime tolerates the extra fields
-								win.webContents.print(options as any, (success: boolean, reason: string) => {
-									cleanup();
-									if (!success && reason !== 'cancelled') reject(new Error(`Could not print: ${reason}`));
-									resolve(null);
-								});
+								// TODO: it is crashing at this point :( Appears to
+								// be a Chromium bug:
+								// https://github.com/electron/electron/issues/19946
+								// Maybe can be fixed by doing everything from main
+								// process? i.e. creating a function `print()` that
+								// takes the `htmlFile` variable as input.
+								//
+								// 2021-10-01: This old bug is fixed, and has been
+								// replaced by a brand new bug:
+								// https://github.com/electron/electron/issues/28192
+								// Still doesn't work but at least it doesn't crash
+								// the app.
+								//
+								// 2024-01-31: Printing with webContents.print still
+								// fails on Linux (even if run in the main process).
+								// As such, we use window.print(), which seems to work.
+								//
+								// 2025-05-03: Windows and MacOS also need the window.print() workaround.
+								// See https://github.com/electron/electron/pull/46937.
+								//
+								// 2025-10-30: window.print() now causes a crash on Linux -- switch back to the
+								// other method.
+
+								const applyWorkaround = true;
+								if (applyWorkaround) {
+									await win.webContents.executeJavaScript(`
+										// Blocks while the print dialog is open
+										window.print();
+									`);
+									if (settled) return;
+
+									shim.setTimeout(() => {
+										// To prevent a crash, the window can only be closed after a timeout.
+										// This timeout can't be too small, or else it may still crash (e.g. 100ms
+										// is too short).
+										//
+										// See https://github.com/electron/electron/issues/31635 for details
+										settle();
+									}, 1000);
+								} else {
+									// eslint-disable-next-line @typescript-eslint/no-explicit-any -- ExportNoteOptions is broader than Electron's WebContentsPrintOptions; the runtime tolerates the extra fields
+									win.webContents.print(options as any, (success: boolean, reason: string) => {
+										if (!success && reason !== 'cancelled') settle(new Error(`Could not print: ${reason}`));
+										else settle();
+									});
+								}
 							}
+						} catch (error) {
+							settle(error);
 						}
 					}, 2000);
 
 				});
 
-				void win.loadURL(url.format({
-					pathname: htmlFile,
-					protocol: 'file:',
-					slashes: true,
-				}));
+				const loadWindow = async () => {
+					try {
+						await win.loadURL(url.format({
+							pathname: htmlFile,
+							protocol: 'file:',
+							slashes: true,
+						}));
+					} catch (error) {
+						settle(error);
+					}
+				};
+				void loadWindow();
 			});
 		} catch (error) {
 			cleanup();

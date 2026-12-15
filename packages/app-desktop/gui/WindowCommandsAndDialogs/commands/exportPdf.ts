@@ -8,6 +8,8 @@ import { WindowControl } from '../utils/useWindowControl';
 import CommandService from '@joplin/lib/services/CommandService';
 import { ExportModuleOutputFormat } from '@joplin/lib/services/interop/types';
 
+let isExportingPdf = false;
+
 export const declaration: CommandDeclaration = {
 	name: 'exportPdf',
 	label: () => `PDF - ${_('PDF File')}`,
@@ -16,6 +18,8 @@ export const declaration: CommandDeclaration = {
 export const runtime = (comp: WindowControl): CommandRuntime => {
 	return {
 		execute: async (context: CommandContext, noteIds: string[] = null) => {
+			if (isExportingPdf) return;
+			isExportingPdf = true;
 			let progressVisible = false;
 			try {
 				noteIds = noteIds || context.state.selectedNoteIds;
@@ -93,7 +97,11 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 				}
 				bridge().showErrorMessageBox(error.message);
 			} finally {
-				if (progressVisible) await CommandService.instance().execute('hideModalMessage');
+				try {
+					if (progressVisible) await CommandService.instance().execute('hideModalMessage');
+				} finally {
+					isExportingPdf = false;
+				}
 			}
 		},
 
