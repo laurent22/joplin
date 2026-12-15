@@ -3,6 +3,8 @@ import bridge from './services/bridge';
 import Note from '@joplin/lib/models/Note';
 import Folder from '@joplin/lib/models/Folder';
 import { unlockNoteLockSession } from '@joplin/lib/services/noteLock/noteLockPrompts';
+import { ExportModule } from '@joplin/lib/services/interop/Module';
+import { ExportModuleOutputFormat, FileSystemItem } from '@joplin/lib/services/interop/types';
 import { Dispatch } from 'redux';
 
 jest.mock('./InteropServiceHelper', () => jest.requireActual('./InteropServiceHelper.ts'));
@@ -15,14 +17,30 @@ jest.mock('@joplin/lib/services/noteLock/noteLockPrompts', () => ({
 
 describe('InteropServiceHelper', () => {
 	const dispatch: Dispatch = jest.fn();
-	const showMessageBox = jest.fn().mockReturnValue(1);
+	const showMessageBox = jest.fn();
+	const showSaveDialog = jest.fn();
+	const showOpenDialog = jest.fn();
+	const htmlFileModule = {
+		format: ExportModuleOutputFormat.Html,
+		target: FileSystemItem.File,
+		description: 'HTML File',
+		fileExtensions: ['html'],
+	} as unknown as ExportModule;
+	const htmlDirectoryModule = {
+		format: ExportModuleOutputFormat.Html,
+		target: FileSystemItem.Directory,
+	} as unknown as ExportModule;
 
 	beforeEach(() => {
 		jest.clearAllMocks();
-		jest.mocked(bridge).mockReturnValue({ showMessageBox } as unknown as ReturnType<typeof bridge>);
+		showMessageBox.mockReset().mockReturnValue(1);
+		showSaveDialog.mockReset().mockResolvedValue(null);
+		showOpenDialog.mockReset().mockResolvedValue(null);
+		jest.mocked(bridge).mockReturnValue({ showMessageBox, showSaveDialog, showOpenDialog } as unknown as ReturnType<typeof bridge>);
 		jest.mocked(unlockNoteLockSession).mockResolvedValue(true);
 		jest.spyOn(Note, 'byIds').mockResolvedValue([{ is_locked: 1 }] as Awaited<ReturnType<typeof Note.byIds>>);
 		jest.spyOn(Note, 'hasLockedNoteInFolderTrees').mockResolvedValue(true);
+		jest.spyOn(InteropServiceHelper, 'defaultFilename').mockResolvedValue('note.html');
 	});
 
 	afterEach(() => {
@@ -78,5 +96,53 @@ describe('InteropServiceHelper', () => {
 		expect(result).toBe('skipLocked');
 		expect(showMessageBox).toHaveBeenCalledTimes(1);
 		expect(unlockNoteLockSession).not.toHaveBeenCalled();
+	});
+
+	test('shows the choice and unlock prompts before the file picker', async () => {
+		const order: string[] = [];
+		showMessageBox.mockImplementation(() => { order.push('choice'); return 0; });
+		jest.mocked(unlockNoteLockSession).mockImplementation(async () => { order.push('unlock'); return true; });
+		showSaveDialog.mockImplementation(async () => { order.push('file picker'); return null; });
+
+		await InteropServiceHelper.export(dispatch, htmlFileModule, { sourceNoteIds: ['note'] });
+
+		expect(order).toEqual(['choice', 'unlock', 'file picker']);
+	});
+
+	test('shows the direct single-note unlock before the file picker', async () => {
+		const order: string[] = [];
+		jest.mocked(unlockNoteLockSession).mockImplementation(async () => { order.push('unlock'); return true; });
+		showSaveDialog.mockImplementation(async () => { order.push('file picker'); return null; });
+
+		await InteropServiceHelper.export(dispatch, htmlFileModule, { sourceNoteIds: ['note'], isDirectSingleNoteExport: true });
+
+		expect(order).toEqual(['unlock', 'file picker']);
+		expect(showMessageBox).not.toHaveBeenCalled();
+	});
+
+	test('does not open the file picker when the user cancels unlocking', async () => {
+		jest.mocked(unlockNoteLockSession).mockResolvedValue(false);
+
+		await InteropServiceHelper.export(dispatch, htmlFileModule, { sourceNoteIds: ['note'], isDirectSingleNoteExport: true });
+
+		expect(showSaveDialog).not.toHaveBeenCalled();
+	});
+
+	test('does not open the file picker when the user cancels the choice dialog', async () => {
+		showMessageBox.mockReturnValue(2);
+
+		await InteropServiceHelper.export(dispatch, htmlFileModule, { sourceNoteIds: ['note'] });
+
+		expect(showSaveDialog).not.toHaveBeenCalled();
+	});
+
+	test('shows the notebook choice before the directory picker', async () => {
+		const order: string[] = [];
+		showMessageBox.mockImplementation(() => { order.push('choice'); return 1; });
+		showOpenDialog.mockImplementation(async () => { order.push('directory picker'); return null; });
+
+		await InteropServiceHelper.export(dispatch, htmlDirectoryModule, { sourceFolderIds: ['folder'] });
+
+		expect(order).toEqual(['choice', 'directory picker']);
 	});
 });

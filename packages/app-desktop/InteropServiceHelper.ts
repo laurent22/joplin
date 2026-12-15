@@ -229,6 +229,19 @@ export default class InteropServiceHelper {
 	public static async export(dispatch: Dispatch, module: ExportModule, options: ExportNoteOptions = null) {
 		if (!options) options = {};
 
+		// Backups keep locked notes encrypted, so only the decrypting formats ask.
+		const isBackup = module.format === ExportModuleOutputFormat.Raw || module.format === ExportModuleOutputFormat.Jex;
+		const exportSingleNoteUnprotected = options.isDirectSingleNoteExport && options.sourceNoteIds?.length === 1 && !options.sourceFolderIds?.length;
+		const lockedNoteChoice = isBackup ? 'export' : await this.confirmLockedNoteExport(dispatch, options.sourceNoteIds, options.sourceFolderIds, exportSingleNoteUnprotected);
+		if (lockedNoteChoice === 'cancel') return;
+
+		let sourceNoteIds = options.sourceNoteIds;
+		// A selection left with no note would make a single-file export fail on the file it never wrote.
+		if (sourceNoteIds?.length && lockedNoteChoice === 'skipLocked') {
+			sourceNoteIds = (await Note.byIds(sourceNoteIds, { fields: ['id', 'is_locked'] })).filter(note => !note.is_locked).map(note => note.id);
+			if (!sourceNoteIds.length) return;
+		}
+
 		let path = null;
 
 		if (module.target === 'file') {
@@ -246,19 +259,6 @@ export default class InteropServiceHelper {
 		if (!path || (Array.isArray(path) && !path.length)) return;
 
 		if (Array.isArray(path)) path = path[0];
-
-		// Backups keep locked notes encrypted, so only the decrypting formats ask.
-		const isBackup = module.format === ExportModuleOutputFormat.Raw || module.format === ExportModuleOutputFormat.Jex;
-		const exportSingleNoteUnprotected = options.isDirectSingleNoteExport && options.sourceNoteIds?.length === 1 && !options.sourceFolderIds?.length;
-		const lockedNoteChoice = isBackup ? 'export' : await this.confirmLockedNoteExport(dispatch, options.sourceNoteIds, options.sourceFolderIds, exportSingleNoteUnprotected);
-		if (lockedNoteChoice === 'cancel') return;
-
-		let sourceNoteIds = options.sourceNoteIds;
-		// A selection left with no note would make a single-file export fail on the file it never wrote.
-		if (sourceNoteIds?.length && lockedNoteChoice === 'skipLocked') {
-			sourceNoteIds = (await Note.byIds(sourceNoteIds, { fields: ['id', 'is_locked'] })).filter(note => !note.is_locked).map(note => note.id);
-			if (!sourceNoteIds.length) return;
-		}
 
 		void CommandService.instance().execute('showModalMessage', _('Exporting to "%s" as "%s" format. Please wait...', path, module.format));
 
