@@ -28,25 +28,30 @@ export const securityIssuesForVersion = (issues: PluginSecurityIssue[] | undefin
 	return issues.filter(issue => isVersionBlocked(issue.versions, version));
 };
 
+const validSecurityIssues = (manifest: PluginManifest) => {
+	return Array.isArray(manifest._security_issues) ? manifest._security_issues.filter(isValidSecurityIssue) : [];
+};
+
 export const repoManifestSecurityIssues = (manifest: PluginManifest) => {
-	return securityIssuesForVersion(manifest._security_issues?.filter(isValidSecurityIssue), manifest.version);
+	return securityIssuesForVersion(validSecurityIssues(manifest), manifest.version);
 };
 
 export const securityIssuesFromManifests = (manifests: PluginManifest[]) => {
 	const output: PluginSecurityIssues = {};
 	for (const manifest of manifests) {
-		const issues = Array.isArray(manifest._security_issues) ? manifest._security_issues.filter(isValidSecurityIssue) : [];
+		const issues = validSecurityIssues(manifest);
 		if (issues.length) output[manifest.id] = issues;
 	}
 	return output;
 };
 
-// A mirror may serve a stale copy of the manifests, so it can add issues but never lift them
+// A mirror may serve a stale copy of the manifests, so it can add issues but never remove them. It can change the
+// versions of an issue, so that closing the range once a fix is published also reaches users who can only use a mirror.
 export const mergeSecurityIssues = (current: PluginSecurityIssues, fetched: PluginSecurityIssues) => {
 	const output = { ...current };
 	for (const [pluginId, issues] of Object.entries(fetched)) {
-		const existing = output[pluginId] ?? [];
-		output[pluginId] = [...existing, ...issues.filter(issue => !existing.some(e => e.url === issue.url))];
+		const kept = (output[pluginId] ?? []).filter(existing => !issues.some(issue => issue.url === existing.url));
+		output[pluginId] = [...kept, ...issues];
 	}
 	return output;
 };

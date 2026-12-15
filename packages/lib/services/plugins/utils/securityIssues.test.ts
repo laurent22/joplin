@@ -1,4 +1,4 @@
-import { isValidSecurityIssue, mergeSecurityIssues, securityIssuesFromManifests } from './securityIssues';
+import { isValidSecurityIssue, mergeSecurityIssues, repoManifestSecurityIssues, securityIssuesFromManifests } from './securityIssues';
 import { PluginManifest } from './types';
 
 const issue = { versions: ['>=1.0.0'], url: 'https://github.com/example/plugin/issues/1' };
@@ -22,13 +22,17 @@ describe('securityIssues', () => {
 			{ id: 'a', _security_issues: [issue, { ...issue, url: 'http://example.com' }] },
 			{ id: 'b', _security_issues: [{ ...issue, url: 'http://example.com' }] },
 			{ id: 'c' },
-		] as PluginManifest[];
+			{ id: 'd', _security_issues: 'invalid' },
+		] as unknown as PluginManifest[];
 		expect(securityIssuesFromManifests(manifests)).toEqual({ a: [issue] });
+		expect(repoManifestSecurityIssues(manifests[3])).toEqual([]);
 	});
 
-	test('should only add issues when merging from a mirror', () => {
+	test('should not remove issues when merging from a mirror', () => {
 		const otherIssue = { versions: ['*'], url: 'https://github.com/example/plugin/issues/2' };
+		const closedIssue = { ...issue, versions: ['>=1.0.0 <1.0.2'] };
 		expect(mergeSecurityIssues({ a: [issue] }, { a: [otherIssue], b: [issue] })).toEqual({ a: [issue, otherIssue], b: [issue] });
 		expect(mergeSecurityIssues({ a: [issue] }, {})).toEqual({ a: [issue] });
+		expect(mergeSecurityIssues({ a: [issue, otherIssue] }, { a: [closedIssue] })).toEqual({ a: [otherIssue, closedIssue] });
 	});
 });

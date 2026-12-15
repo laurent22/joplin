@@ -52,11 +52,12 @@ const startBlockedPluginsCheck = (store: Store<State>) => {
 				await restartForBlockedPlugins(store, blockedRunningPluginIds);
 				return;
 			}
-
-			checkPluginSecurityIssues();
 		} catch (error) {
 			logger.warn('Could not refresh blocked plugin versions:', error);
 		}
+
+		// Also applies the cached issues when the registry can't be reached
+		checkPluginSecurityIssues();
 	};
 
 	void check();
