@@ -29,6 +29,7 @@ interface ExportNoteOptions {
 	landscape?: boolean;
 	includeConflicts?: boolean;
 	plugins?: PluginStates;
+	isDirectSingleNoteExport?: boolean;
 }
 
 export default class InteropServiceHelper {
@@ -199,9 +200,9 @@ export default class InteropServiceHelper {
 		return `${filename}.${fileExtension}`;
 	}
 
-	// Decrypting exports write locked notes out as plain text, so the user is asked even with the session unlocked,
-	// which only skips the password.
-	public static async confirmLockedNoteExport(dispatch: Dispatch, noteIds: string[], folderIds: string[] = null) {
+	// Grouped exports ask whether to omit locked notes. Direct single-note exports and printing
+	// skip the choice dialog, unlocking the session when needed.
+	public static async confirmLockedNoteExport(dispatch: Dispatch, noteIds: string[], folderIds: string[] = null, unlockSingleNoteWithoutChoice = false) {
 		if (!isNoteLockEnabled()) return 'export';
 		let hasLockedNotes = false;
 		if (noteIds?.length) {
@@ -213,6 +214,9 @@ export default class InteropServiceHelper {
 			hasLockedNotes = await Note.hasLockedNoteInFolderTrees(await Folder.childrenIds(''));
 		}
 		if (!hasLockedNotes) return 'export';
+		if (unlockSingleNoteWithoutChoice && noteIds?.length === 1 && !folderIds?.length) {
+			return await unlockNoteLockSession(noteLockPrompts(dispatch)) ? 'export' : 'cancel';
+		}
 
 		const answer = bridge().showMessageBox(_('Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?'), {
 			buttons: [_('Export unprotected'), _('Export without locked notes'), _('Cancel')],
@@ -245,7 +249,8 @@ export default class InteropServiceHelper {
 
 		// Backups keep locked notes encrypted, so only the decrypting formats ask.
 		const isBackup = module.format === ExportModuleOutputFormat.Raw || module.format === ExportModuleOutputFormat.Jex;
-		const lockedNoteChoice = isBackup ? 'export' : await this.confirmLockedNoteExport(dispatch, options.sourceNoteIds, options.sourceFolderIds);
+		const exportSingleNoteUnprotected = options.isDirectSingleNoteExport && options.sourceNoteIds?.length === 1 && !options.sourceFolderIds?.length;
+		const lockedNoteChoice = isBackup ? 'export' : await this.confirmLockedNoteExport(dispatch, options.sourceNoteIds, options.sourceFolderIds, exportSingleNoteUnprotected);
 		if (lockedNoteChoice === 'cancel') return;
 
 		let sourceNoteIds = options.sourceNoteIds;
