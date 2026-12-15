@@ -722,7 +722,7 @@ export function itemIsEncrypted(item: Item): boolean {
 }
 
 class ErrorStillEncrypted extends ErrorNotFound {
-	public constructor(message = 'Item is encrypted. Please check that it has been synchronised.') {
+	public constructor(message = 'Not found. Please check that this item has been synchronised.') {
 		super(message);
 		Object.setPrototypeOf(this, ErrorStillEncrypted.prototype);
 	}
