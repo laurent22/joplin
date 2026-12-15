@@ -1,6 +1,7 @@
 // Closes pull requests unless one of these is true:
 //
-// - The author is the repo owner, an org member or a collaborator.
+// - The author is the repo owner, an org member, a collaborator or a previous
+//   contributor.
 // - The author is in `allowedUsers`.
 // - The PR only changes translation (.po) files.
 // - The PR has the `approvedLabel` label.
@@ -17,7 +18,8 @@
 
 module.exports = async ({ github, context, core }) => {
 	const allowedUsers = ['renovate[bot]', 'joplinbot'];
-	const allowedAssociations = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+	// CONTRIBUTOR = has at least one commit on the default branch, including translation-only ones.
+	const allowedAssociations = ['OWNER', 'MEMBER', 'COLLABORATOR', 'CONTRIBUTOR'];
 	const autoClosedLabel = 'auto-closed: external';
 	const approvedLabel = 'approved';
 
@@ -104,7 +106,7 @@ module.exports = async ({ github, context, core }) => {
 		body: [
 			`@${author} thank you for your interest in contributing to Joplin!`,
 			'',
-			'At the moment we only accept pull requests from project collaborators, apart from translation updates. This pull request has therefore been closed automatically.',
+			'At the moment we only accept pull requests from collaborators and previous contributors, apart from translation updates. This pull request has therefore been closed automatically.',
 			'',
 			'Please see [#16803](https://github.com/laurent22/joplin/issues/16803) for more information.',
 		].join('\n'),
