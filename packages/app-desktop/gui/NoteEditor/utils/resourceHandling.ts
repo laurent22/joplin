@@ -168,12 +168,16 @@ export async function getResourcesFromPasteEvent(event: ClipboardEvent | null) {
 		}
 	}
 
-	// Some applications (e.g. macshot) copy images to the clipboard without
+	// 2026-04: Some applications (e.g. macshot) copy images to the clipboard without
 	// an image/* format, but clipboard.readImage() can still read them.
+	//
+	// Update 2026-12 (Electron 42):
+	// - Macshot 4.4.0: Doesn't need this branch since Electron's availableFormats() includes image/png.
+	// - Finder on Mac: availableFormats() returns `['text/plain', 'text/uri-list']`, so this branch is used.
+	//   However, it pastes the preview icon rather than the actual image, so the output is probably unexpected.
 	if (!output.length) {
 		const image = await clipboardToNativeImage(clipboard.image);
 		if (image && !image.isEmpty()) {
-			if (event) event.preventDefault();
 			const md = await clipboardImageToResource(image, 'image/png');
 			if (md) output.push(md);
 		}
