@@ -3,7 +3,6 @@ import { DragEventHandler, MouseEventHandler, useCallback, useMemo, useRef } fro
 import { ItemClickListener, ItemDragListener, ListItem, ListItemType } from '../types';
 import TagItem from '../listItemComponents/TagItem';
 import { Dispatch } from 'redux';
-import { clipboard } from 'electron';
 import type { MenuItem as MenuItemType } from 'electron';
 import { getTrashFolderId } from '@joplin/lib/services/trash';
 import BaseModel, { ModelType } from '@joplin/lib/BaseModel';
@@ -287,7 +286,7 @@ const useOnRenderItem = (props: Props) => {
 					new MenuItem({
 						label: _('Copy external link'),
 						click: () => {
-							clipboard.writeText(getFolderCallbackUrl(itemId));
+							void shim.clipboard.writeText(getFolderCallbackUrl(itemId));
 						},
 					}),
 				);
@@ -301,7 +300,7 @@ const useOnRenderItem = (props: Props) => {
 					new MenuItem({
 						label: _('Copy external link'),
 						click: () => {
-							clipboard.writeText(getTagCallbackUrl(itemId));
+							void shim.clipboard.writeText(getTagCallbackUrl(itemId));
 						},
 					}),
 				);

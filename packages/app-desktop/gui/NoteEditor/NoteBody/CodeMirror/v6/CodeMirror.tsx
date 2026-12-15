@@ -13,7 +13,6 @@ import Note from '@joplin/lib/models/Note';
 import { _ } from '@joplin/lib/locale';
 import bridge from '../../../../../services/bridge';
 import shim from '@joplin/lib/shim';
-import { clipboard } from 'electron';
 import { reg } from '@joplin/lib/registry';
 import ErrorBoundary from '../../../../ErrorBoundary';
 import { SearchState, UserEventSource } from '@joplin/editor/types';
@@ -110,7 +109,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		}
 	}, [props.content]);
 
-	const onEditorPaste = useCallback(async (event: Event|null = null) => {
+	const onEditorPaste = useCallback(async (event: ClipboardEvent|null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
 		if (!resourceMds.length) return;
 		if (editorRef.current) {
@@ -120,27 +119,27 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	const editorCutText = useCallback(() => {
 		if (editorRef.current) {
-			editorRef.current.cutText(text => clipboard.writeText(text));
+			void editorRef.current.cutText(text => shim.clipboard.writeText(text));
 		}
 	}, []);
 
 	const editorCopyText = useCallback(() => {
 		if (editorRef.current) {
-			editorRef.current.copyText(text => clipboard.writeText(text));
+			void editorRef.current.copyText(text => shim.clipboard.writeText(text));
 		}
 	}, []);
 
 	const editorPasteText = useCallback(async () => {
 		if (editorRef.current) {
-			const pastedText = clipboard.readText();
+			const pastedText = await shim.clipboard.readText();
 			const resourceMd = plainTextLooksLikeAffinityImageData(pastedText) ? await getResourceFromClipboardImage() : null;
 			const modifiedMd = resourceMd || await Note.replaceResourceExternalToInternalLinks(pastedText, { useAbsolutePaths: true });
 			editorRef.current.insertText(modifiedMd, UserEventSource.Paste);
 		}
 	}, []);
 
-	const editorPaste = useCallback(() => {
-		const clipboardText = clipboard.readText();
+	const editorPaste = useCallback(async () => {
+		const clipboardText = await shim.clipboard.readText();
 
 		if (clipboardText) {
 			void editorPasteText();

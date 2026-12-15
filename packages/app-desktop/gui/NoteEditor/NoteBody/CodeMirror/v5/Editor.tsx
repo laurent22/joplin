@@ -144,8 +144,8 @@ function Editor(props: EditorProps, ref: any) {
 	}, [props.onScroll]);
 
 	// eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any -- CodeMirror 5 dynamic editor / event / options shapes; no @types/codemirror in this repo
-	const editor_paste = useCallback((_cm: any, _event: any) => {
-		props.onEditorPaste();
+	const editor_paste = useCallback((_cm: any, event: any) => {
+		props.onEditorPaste(event);
 	}, [props.onEditorPaste]);
 
 	// eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any -- CodeMirror 5 dynamic editor / event / options shapes; no @types/codemirror in this repo

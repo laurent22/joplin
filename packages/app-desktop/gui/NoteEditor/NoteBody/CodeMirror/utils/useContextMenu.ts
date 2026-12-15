@@ -17,6 +17,7 @@ import isItemId from '@joplin/lib/models/utils/isItemId';
 import { extractResourceUrls } from '@joplin/lib/urlUtils';
 import { WindowIdContext } from '../../../../NewWindowOrIFrame';
 import Logger from '@joplin/utils/Logger';
+import shim from '@joplin/lib/shim';
 
 const logger = Logger.create('useContextMenu');
 
@@ -194,6 +195,7 @@ const useContextMenu = (props: ContextMenuProps) => {
 				linkToOpen: null,
 				textToCopy: null,
 				htmlToCopy: null,
+				clipboardAvailableFormats: await shim.clipboard.availableFormats(),
 				insertContent: () => { editorRef.current?.insertText(''); },
 				isReadOnly,
 				fireEditorEvent: () => {},
