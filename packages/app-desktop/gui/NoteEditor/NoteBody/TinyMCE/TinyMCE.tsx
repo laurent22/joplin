@@ -1481,15 +1481,12 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 			const selectedContent = editor.selection.getContent();
 			if (!selectedContent) return;
 
+			// Avoid a race condition: Clear+convert first so that a background change (e.g. via sync) doesn't
+			// cause Joplin to copy/delete the wrong thing.
 			const clipboardData = htmlToClipboardData(selectedContent);
+			editor.insertContent('');
+			onChangeHandler();
 			await shim.clipboard.write(clipboardData);
-
-			// Clear+convert first so that a background change (e.g. via sync) doesn't cause the wrong text
-			// to be removed:
-			if (editor.selection.getContent() === selectedContent) {
-				editor.insertContent('');
-				onChangeHandler();
-			}
 		}
 
 		async function pasteAsPlainText(text: string = null) {
