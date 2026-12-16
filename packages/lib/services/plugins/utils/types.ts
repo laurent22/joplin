@@ -2,6 +2,13 @@ export enum PluginPermission {
 	Model = 'model',
 }
 
+// A known security issue in some versions of a plugin. Unlike blocked versions, the app turns the plugin off once
+// and the user can turn it back on. "versions" uses the same syntax as blocked versions and "url" links to the issue.
+export interface PluginSecurityIssue {
+	versions: string[];
+	url: string;
+}
+
 export interface Image {
 	src: string;
 	label: string;
@@ -41,4 +48,5 @@ export interface PluginManifest {
 	_obsolete?: boolean;
 	_recommended?: boolean;
 	_blocked_versions?: string[];
+	_security_issues?: PluginSecurityIssue[];
 }

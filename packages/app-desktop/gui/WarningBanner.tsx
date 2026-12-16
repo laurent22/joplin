@@ -23,6 +23,8 @@ import shouldShowMissingPasswordWarning from '@joplin/lib/components/shared/conf
 import { connect } from 'react-redux';
 import { onAllowUnencryptedUploads, onKeepHeldBackChanges, plaintextUploadBannerMessage, PlaintextUploadHeldBackCauses } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
 import { reg } from '@joplin/lib/registry';
+import { dismissPluginSecurityNotice, openPluginSecurityNoticeIssues, pluginSecurityNoticeMessage } from '@joplin/lib/services/plugins/pluginSecurityIssues';
+import { PluginSecurityNotice } from '@joplin/lib/services/plugins/utils/securityIssues';
 
 const logger = Logger.create('WarningBanner');
 
@@ -50,6 +52,8 @@ interface Props {
 	shouldSwitchToAppleSiliconVersion: boolean;
 	showInvalidJoplinCloudCredential: boolean;
 	showReEnableEncryptionBanner: boolean;
+	pluginSecurityNotice: PluginSecurityNotice;
+	pluginSecurityNoticeNeedsRestart: boolean;
 	onShow: ()=> void;
 	onHide: ()=> void;
 	height: number;
@@ -138,6 +142,11 @@ const WarningBanner: React.FC<Props> = props => {
 		await restart();
 	};
 
+	const onRestart = async () => {
+		await Setting.saveAll();
+		await restart();
+	};
+
 	const onDisableSafeModeAndRestart = async () => {
 		Setting.setValue('isSafeMode', false);
 		await Setting.saveAll();
@@ -163,6 +172,14 @@ const WarningBanner: React.FC<Props> = props => {
 			_('Disable safe mode and restart'),
 			onDisableSafeModeAndRestart,
 		);
+	} else if (Object.keys(props.pluginSecurityNotice).length) {
+		const message = pluginSecurityNoticeMessage(props.pluginSecurityNotice, props.pluginSecurityNoticeNeedsRestart);
+		const onDetails = () => openPluginSecurityNoticeIssues(props.pluginSecurityNotice);
+		if (props.pluginSecurityNoticeNeedsRestart) {
+			msg = renderNotificationMessage(message, _('Details'), onDetails, _('Restart now'), onRestart);
+		} else {
+			msg = renderNotificationMessage(message, _('Details'), onDetails, _('Dismiss'), dismissPluginSecurityNotice);
+		}
 	} else if (props.hasMissingSyncCredentials) {
 		msg = renderNotificationMessage(
 			_('The synchronisation password is missing.'),
@@ -385,6 +402,8 @@ const mapStateToProps = (state: AppState) => {
 		showInvalidJoplinCloudCredential: state.settings['sync.target'] === 10 && state.mustAuthenticate,
 		showReEnableEncryptionBanner: syncInfo.e2ee && state.mustResolveE2eeEnabledConflict,
 		shouldSwitchToAppleSiliconVersion: shim.isAppleSilicon() && shim.isMac() && process.arch !== 'arm64',
+		pluginSecurityNotice: state.settings['plugins.securityNotice'] ?? {},
+		pluginSecurityNoticeNeedsRestart: Object.keys(state.settings['plugins.securityNotice'] ?? {}).some(id => !!state.pluginService.plugins[id]),
 	};
 };
 
