@@ -1073,8 +1073,11 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 		editor,
 	});
 
+	const noteIdRef = useRef(props.noteId);
+	noteIdRef.current = props.noteId;
 	const noteChangeTimeRef = useRef(Date.now());
 	const lastNoteIdRef = useRef(props.noteId);
+
 	useEffect(() => {
 		if (!editor) return () => {};
 
@@ -1418,10 +1421,19 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 			}
 		}
 
+		type PasteOptions = { noteId: string };
+		const insertContentFromPaste = (html: string, options: PasteOptions) => {
+			// Don't paste into a different note if the user (or a note deletion or plugin) causes a note switch
+			if (noteIdRef.current === options.noteId) {
+				editor.insertContent(html);
+			}
+		};
+
 		async function onPaste(event: ClipboardEvent) {
 			// We do not use the default pasting behaviour because the input has
 			// to be processed in various ways.
 			event.preventDefault();
+			const pasteOptions = { noteId: noteIdRef.current };
 
 			const pastedText = event.clipboardData.getData('text/plain');
 
@@ -1442,13 +1454,13 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 				logger.info(`onPaste: pasting ${resourceMds.length} resources`);
 				if (resourceMds.length) {
 					const result = await markupToHtml.current(MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN, resourceMds.join('\n'), markupRenderOptions({ bodyOnly: true }));
-					editor.insertContent(result.html);
+					insertContentFromPaste(result.html, pasteOptions);
 				}
 			} else {
 				if (BaseItem.isMarkdownTag(pastedText) || hasProtocol(pastedText, ['https', 'joplin', 'file'])) { // Paste a link to a note
 					logger.info('onPaste: pasting as a Markdown tag');
 					const result = await markupToHtml.current(MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN, pastedText, markupRenderOptions({ bodyOnly: true }));
-					editor.insertContent(result.html);
+					insertContentFromPaste(result.html, pasteOptions);
 				} else { // Paste regular text
 					if (pastedHtml) { // Handles HTML
 						logger.info('onPaste: pasting as HTML');
@@ -1458,10 +1470,10 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 							prop_htmlToMarkdownRef.current,
 							markupToHtml.current,
 						);
-						editor.insertContent(modifiedHtml);
+						insertContentFromPaste(modifiedHtml, pasteOptions);
 					} else { // Handles plain text
 						logger.info('onPaste: pasting as text');
-						await pasteAsPlainText(pastedText);
+						await pasteAsPlainText(pastedText, pasteOptions);
 					}
 				}
 			}
@@ -1489,10 +1501,10 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 			await shim.clipboard.write(clipboardData);
 		}
 
-		async function pasteAsPlainText(text: string = null) {
+		async function pasteAsPlainText(text: string|null, options: PasteOptions) {
 			const pastedText = text === null ? await shim.clipboard.readText() : text;
 			if (pastedText) {
-				editor.insertContent(plainTextToHtml(pastedText));
+				insertContentFromPaste(plainTextToHtml(pastedText), options);
 			}
 		}
 
@@ -1526,7 +1538,8 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 			// (one by the system and the other by our code)
 			if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.code === 'KeyV') {
 				event.preventDefault();
-				await pasteAsPlainText(null);
+				const pasteOptions = { noteId: noteIdRef.current };
+				await pasteAsPlainText(null, pasteOptions);
 			}
 
 			if (event.key === 'Enter' && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.isComposing) {
@@ -1538,12 +1551,13 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 		}
 
 		async function onPasteAsText() {
+			const pasteOptions = { noteId: noteIdRef.current };
 			// clipboard.readText returns Markdown instead of text when copying content from
 			// the Rich Text Editor. When the user "Paste as text" he does not expect to see
 			// anything besides text, that is why we are stripping here before pasting
 			// https://github.com/laurent22/joplin/pull/8351
 			const clipboardWithoutMarkdown = stripMarkup(MarkupToHtml.MARKUP_LANGUAGE_MARKDOWN, await shim.clipboard.readText());
-			await pasteAsPlainText(clipboardWithoutMarkdown);
+			await pasteAsPlainText(clipboardWithoutMarkdown, pasteOptions);
 		}
 
 		editor.on(TinyMceEditorEvents.KeyUp, onKeyUp);
