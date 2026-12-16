@@ -14,6 +14,16 @@ The format is:
 
 Use "Resolves #123" for new features or improvements, and "Fixes #123" for bug fixes.
 
+Translation pull requests do not fix or resolve a specific issue, so they omit the
+`Fixes|Resolves #<issue>` part. Use the following format instead:
+
+    <All>: Translation: <description>
+
+For example:
+
+- All: Translation: Updated German translation
+- All: Translation: Added Portuguese translation
+
 Examples of good titles:
 
 - Desktop: Resolves #123: Added new setting to change font
