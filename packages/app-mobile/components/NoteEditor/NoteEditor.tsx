@@ -3,6 +3,7 @@ import { themeStyle } from '@joplin/lib/theme';
 import EditLinkDialog from './EditLinkDialog';
 import { defaultSearchState, SearchPanel } from './SearchPanel';
 import { WebViewControl } from '../ExtendedWebView/types';
+import { focus } from '@joplin/lib/utils/focusHandler';
 
 import * as React from 'react';
 import { Ref, RefObject, useEffect, useImperativeHandle } from 'react';
@@ -119,8 +120,20 @@ const useEditorControl = (
 	setSearchState: OnSearchStateChangeCallback,
 ): EditorControl => {
 	return useMemo(() => {
+		const focusEditor = () => {
+			if (webviewRef.current) {
+				focus('NoteEditor::focusEditor', webviewRef.current);
+			}
+			void editorRef.current.execCommand(EditorCommandType.Focus);
+		};
+
 		const execEditorCommand = (command: EditorCommandType) => {
 			void editorRef.current.execCommand(command);
+		};
+
+		const execAndFocusEditorCommand = (command: EditorCommandType) => {
+			execEditorCommand(command);
+			focusEditor();
 		};
 
 		const setSearchStateCallback = (state: SearchState) => {
@@ -137,15 +150,15 @@ const useEditorControl = (
 				return editorRef.current.execCommand(command, ...args);
 			},
 
-			focus() {
-				void editorRef.current.execCommand(EditorCommandType.Focus);
-			},
+			focus: focusEditor,
 
 			undo() {
 				editorRef.current.undo();
+				focusEditor();
 			},
 			redo() {
 				editorRef.current.redo();
+				focusEditor();
 			},
 			select(anchor: number, head: number) {
 				editorRef.current.select(anchor, head);
@@ -164,25 +177,25 @@ const useEditorControl = (
 			},
 
 			toggleBolded() {
-				execEditorCommand(EditorCommandType.ToggleBolded);
+				execAndFocusEditorCommand(EditorCommandType.ToggleBolded);
 			},
 			toggleItalicized() {
-				execEditorCommand(EditorCommandType.ToggleItalicized);
+				execAndFocusEditorCommand(EditorCommandType.ToggleItalicized);
 			},
 			toggleOrderedList() {
-				execEditorCommand(EditorCommandType.ToggleNumberedList);
+				execAndFocusEditorCommand(EditorCommandType.ToggleNumberedList);
 			},
 			toggleUnorderedList() {
-				execEditorCommand(EditorCommandType.ToggleBulletedList);
+				execAndFocusEditorCommand(EditorCommandType.ToggleBulletedList);
 			},
 			toggleTaskList() {
-				execEditorCommand(EditorCommandType.ToggleCheckList);
+				execAndFocusEditorCommand(EditorCommandType.ToggleCheckList);
 			},
 			toggleCode() {
-				execEditorCommand(EditorCommandType.ToggleCode);
+				execAndFocusEditorCommand(EditorCommandType.ToggleCode);
 			},
 			toggleMath() {
-				execEditorCommand(EditorCommandType.ToggleMath);
+				execAndFocusEditorCommand(EditorCommandType.ToggleMath);
 			},
 			toggleHeaderLevel(level: number) {
 				const levelToCommand = [
@@ -199,13 +212,13 @@ const useEditorControl = (
 					throw new Error(`Unsupported header level ${level}`);
 				}
 
-				execEditorCommand(levelToCommand[index]);
+				execAndFocusEditorCommand(levelToCommand[index]);
 			},
 			increaseIndent() {
-				execEditorCommand(EditorCommandType.IndentMore);
+				execAndFocusEditorCommand(EditorCommandType.IndentMore);
 			},
 			decreaseIndent() {
-				execEditorCommand(EditorCommandType.IndentLess);
+				execAndFocusEditorCommand(EditorCommandType.IndentLess);
 			},
 			updateLink(label: string, url: string) {
 				editorRef.current.updateLink(label, url);
@@ -247,7 +260,7 @@ const useEditorControl = (
 					execEditorCommand(EditorCommandType.ShowSearch);
 				},
 				hideSearch() {
-					execEditorCommand(EditorCommandType.HideSearch);
+					execAndFocusEditorCommand(EditorCommandType.HideSearch);
 				},
 
 				setSearchState: setSearchStateCallback,

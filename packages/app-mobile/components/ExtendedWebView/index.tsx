@@ -45,6 +45,9 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 			postMessage(message: unknown) {
 				webviewRef.current.postMessage(JSON.stringify(message));
 			},
+			focus() {
+				// Native WebView focus is handled via injected EditorCommandType.Focus.
+			},
 		};
 	}, [props.webviewInstanceId]);
 

@@ -8,6 +8,9 @@ export interface WebViewControl {
 
 	// message must be convertible to JSON
 	postMessage(message: unknown): void;
+
+	// Focus the WebView / iframe from the parent window (used on web).
+	focus?(): void;
 }
 
 export type OnMessageEvent = { nativeEvent: { data: string } };

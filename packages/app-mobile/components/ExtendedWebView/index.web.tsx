@@ -8,6 +8,7 @@ import { Props, WebViewControl } from './types';
 import { View, ViewStyle } from 'react-native';
 import makeSandboxedIframe from '@joplin/lib/utils/dom/makeSandboxedIframe';
 import Logger from '@joplin/utils/Logger';
+import { focus } from '@joplin/lib/utils/focusHandler';
 import useCss from './utils/useCss';
 
 const logger = Logger.create('ExtendedWebView');
@@ -50,6 +51,11 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 				iframeRef.current.contentWindow.postMessage({
 					postMessage: message,
 				}, '*');
+			},
+			focus() {
+				if (iframeRef.current) {
+					focus('ExtendedWebView::focus', iframeRef.current);
+				}
 			},
 		};
 	}, [props.webviewInstanceId, injectJs]);
