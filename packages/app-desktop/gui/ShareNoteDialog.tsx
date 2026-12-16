@@ -62,8 +62,8 @@ export function ShareNoteDialog(props: Props) {
 		props.onClose();
 	};
 
-	const onCopyLinks = useCallback((links: string[]) => {
-		return shim.clipboard.writeText(links.join('\n'));
+	const onCopyLinks = useCallback(async (links: string[]) => {
+		await shim.clipboard.writeText(links.join('\n'));
 	}, []);
 
 	const shareLinkButton_click = useOnShareLinkClick({
