@@ -15,17 +15,35 @@ test.describe('clipboard', () => {
 
 		await titleInput.selectText();
 		await rightClickTitle();
-		await contextMenu.clickItem('copy');
+		await contextMenu.clickItem({ id: 'copy' });
 		await expectClipboardToMatch('Test note');
 
 		await mockClipboard(electronApp, { text: 'Initial' });
 		await rightClickTitle();
-		await contextMenu.clickItem('cut');
+		await contextMenu.clickItem({ id: 'cut' });
 		await expectClipboardToMatch('Test note');
 		await expect(titleInput).toHaveValue('');
 
 		await rightClickTitle();
-		await contextMenu.clickItem('paste');
+		await contextMenu.clickItem({ id: 'paste' });
 		await expect(titleInput).toHaveValue('Test note');
+	});
+
+	test('should support cut from the Rich Text Editor context menu', async ({ mainWindow, electronApp }) => {
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Test note');
+		const richTextEditor = await mainScreen.noteEditor.showRichTextEditor();
+		await richTextEditor.typeText('Cut this');
+
+		const { expectClipboardToMatch } = await mockClipboard(electronApp, { text: 'Initial' });
+		const contextMenu = await mockContextMenu(electronApp);
+
+		const paragraph = richTextEditor.body.getByText('Cut this');
+		await paragraph.selectText();
+		await paragraph.click({ button: 'right' });
+		await contextMenu.clickItem({ label: 'Cut' });
+
+		await expectClipboardToMatch('Cut this');
+		await expect(richTextEditor.body).not.toContainText('Cut this');
 	});
 });

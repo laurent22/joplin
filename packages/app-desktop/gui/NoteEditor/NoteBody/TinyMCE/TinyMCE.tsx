@@ -13,7 +13,7 @@ import usePluginServiceRegistration from '../../utils/usePluginServiceRegistrati
 import { utils as pluginUtils } from '@joplin/lib/services/plugins/reducer';
 import { _, closestSupportedLocale } from '@joplin/lib/locale';
 import useContextMenu from './utils/useContextMenu';
-import { copyHtmlToClipboard } from '../../utils/clipboardUtils';
+import { copyHtmlToClipboard, htmlToClipboardData } from '../../utils/clipboardUtils';
 import shim from '@joplin/lib/shim';
 import { MarkupLanguage, MarkupToHtml } from '@joplin/renderer';
 import BaseItem from '@joplin/lib/models/BaseItem';
@@ -1480,9 +1480,13 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 			event.preventDefault();
 			const selectedContent = editor.selection.getContent();
 			if (!selectedContent) return;
-			await copyHtmlToClipboard(selectedContent);
+
+			// Avoid a race condition: Clear+convert first so that a background change (e.g. via sync) doesn't
+			// cause Joplin to copy/delete the wrong thing.
+			const clipboardData = htmlToClipboardData(selectedContent);
 			editor.insertContent('');
 			onChangeHandler();
+			await shim.clipboard.write(clipboardData);
 		}
 
 		async function pasteAsPlainText(text: string = null) {

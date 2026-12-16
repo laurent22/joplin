@@ -1,7 +1,7 @@
 import ResourceEditWatcher from '@joplin/lib/services/ResourceEditWatcher/index';
 import { Dispatch } from 'redux';
 import { _ } from '@joplin/lib/locale';
-import { copyHtmlToClipboard } from './clipboardUtils';
+import { htmlToClipboardData } from './clipboardUtils';
 import bridge from '../../../services/bridge';
 import { ContextMenuItemType, ContextMenuOptions, ContextMenuItems, resourceInfo, textToDataUri, svgUriToPng, svgDimensions, buildMenuItems, ContextMenuItem } from './contextMenuUtils';
 const Menu = bridge().Menu;
@@ -20,12 +20,10 @@ import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
 import * as fs from 'fs-extra';
 import { toSystemSlashes } from '@joplin/lib/path-utils';
 
-async function handleCopyToClipboard(options: ContextMenuOptions) {
-	if (options.textToCopy) {
-		await shim.clipboard.writeText(options.textToCopy);
-	} else if (options.htmlToCopy) {
-		await copyHtmlToClipboard(options.htmlToCopy);
-	}
+function clipboardDataFromOptions(options: ContextMenuOptions) {
+	if (options.textToCopy) return { text: options.textToCopy };
+	if (options.htmlToCopy) return htmlToClipboardData(options.htmlToCopy);
+	return null;
 }
 
 async function saveFileData(data: string | NodeJS.ArrayBufferView, filename: string) {
@@ -256,15 +254,25 @@ export function menuItems(dispatch: Dispatch): ContextMenuItems {
 		cut: {
 			label: _('Cut'),
 			onAction: async (options: ContextMenuOptions) => {
-				await handleCopyToClipboard(options);
+				// Avoid race conditions:
+				// - Convert before modifying so that an error cancels the cut.
+				// - Copy (which is async) after modifying so that the modification step doesn't delete the wrong
+				//   thing (e.g. a background change from sync).
+				const clipboardData = clipboardDataFromOptions(options);
 				options.insertContent('');
+				if (clipboardData) {
+					await shim.clipboard.write(clipboardData);
+				}
 			},
 			isActive: (itemType: ContextMenuItemType, options: ContextMenuOptions) => itemType !== ContextMenuItemType.Image && (!options.isReadOnly && (!!options.textToCopy || !!options.htmlToCopy)),
 		},
 		copy: {
 			label: _('Copy'),
 			onAction: async (options: ContextMenuOptions) => {
-				await handleCopyToClipboard(options);
+				const clipboardData = clipboardDataFromOptions(options);
+				if (clipboardData) {
+					await shim.clipboard.write(clipboardData);
+				}
 			},
 			isActive: (itemType: ContextMenuItemType, options: ContextMenuOptions) => itemType !== ContextMenuItemType.Image && (!!options.textToCopy || !!options.htmlToCopy),
 		},

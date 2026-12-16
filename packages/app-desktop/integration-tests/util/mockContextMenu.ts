@@ -13,16 +13,18 @@ const mockContextMenu = async (electronApp: ElectronApplication) => {
 	});
 
 	return {
-		clickItem: async (id: string) => {
-			await expect.poll(() => electronApp.evaluate((_electron, id) => {
+		clickItem: async (query: { id: string } | { label: string }) => {
+			await expect.poll(() => electronApp.evaluate((_electron, query) => {
 				const global = globalThis as GlobalWithMenu;
-				const item = global.lastPopupMenu?.getMenuItemById(id);
+				const menu = global.lastPopupMenu;
+				const items = menu?.items;
+				const item = 'label' in query ? items?.find(item => item.label === query.label) : menu?.getMenuItemById(query.id);
 				if (!item) return false;
 
 				global.lastPopupMenu = null;
 				item.click();
 				return true;
-			}, id)).toBe(true);
+			}, query)).toBe(true);
 		},
 	};
 };
