@@ -117,15 +117,15 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		}
 	}, []);
 
-	const editorCutText = useCallback(() => {
+	const editorCutText = useCallback(async () => {
 		if (editorRef.current) {
-			void editorRef.current.cutText(text => shim.clipboard.writeText(text));
+			await editorRef.current.cutText(text => shim.clipboard.writeText(text));
 		}
 	}, []);
 
-	const editorCopyText = useCallback(() => {
+	const editorCopyText = useCallback(async () => {
 		if (editorRef.current) {
-			void editorRef.current.copyText(text => shim.clipboard.writeText(text));
+			await editorRef.current.copyText(text => shim.clipboard.writeText(text));
 		}
 	}, []);
 

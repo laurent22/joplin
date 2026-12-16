@@ -592,7 +592,6 @@ const shim = {
 		writeImage: (image: Blob): Promise<void> => shim.clipboard.write({ image }),
 	} as ClipboardApi,
 
-
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See clearTimeout
 	clearInterval: (_id: any): void => {
 		throw new Error('Not implemented');

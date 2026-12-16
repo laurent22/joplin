@@ -76,8 +76,8 @@ const create = (win, options) => {
 				click(menuItem) {
 					props.selectionText = menuItem.transform ? menuItem.transform(props.selectionText) : props.selectionText;
 					void (async () => {
-						await clipboard.writeText(props.selectionText);
 						webContents(win).delete();
+						await clipboard.writeText(props.selectionText);
 					})();
 				},
 			}),
