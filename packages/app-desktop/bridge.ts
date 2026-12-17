@@ -733,29 +733,34 @@ export class Bridge {
 			};
 
 			const clipboardItems = await clipboard.read();
+			result.formats = unique(
+				clipboardItems.flatMap(item => item.types),
+			);
+
 			for (const item of clipboardItems) {
-				const getAsText = async (type: `text/${string}`) => {
-					return await (await item.getType(type)).text();
+				const storeTextFormat = async (type: 'text'|'html') => {
+					const mime = type === 'text' ? 'text/plain' as const : 'text/html' as const;
+					if (item.types.includes(mime) && options[type] && !result[type]) {
+						const blob = await item.getType(mime);
+						result[type] = await blob.text();
+					}
 				};
-				if (item.types.includes('text/plain') && options.text) {
-					result.text = await getAsText('text/plain');
-				}
-				if (item.types.includes('text/html') && options.html) {
-					result.html = await getAsText('text/html');
-				}
+				await storeTextFormat('text');
+				await storeTextFormat('html');
 
 				const imageTypes = unique([
 					// Prefer PNG/JPG
 					item.types.includes('image/png') ? 'image/png' : '',
-					item.types.includes('image/jpg') ? 'image/jpg' : '',
+					item.types.includes('image/jpeg') ? 'image/jpeg' : '',
 					...item.types.filter(type => type.startsWith('image/')),
 				].filter(type => !!type)) as `image/${string}`[];
 
 				for (const type of imageTypes) {
-					if (item.types.includes(type) && options.image) {
+					if (item.types.includes(type) && options.image && !result.image) {
 						const blob = await item.getType(type);
-						result.image = { array: await blob.bytes(), type: type };
-						break;
+						if (blob.size > 0) {
+							result.image = { array: await blob.bytes(), type };
+						}
 					}
 				}
 			}

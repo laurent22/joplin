@@ -1,6 +1,5 @@
 import { ElectronApplication, Locator } from '@playwright/test';
 import { expect } from './test';
-import type { NativeImage, ClipboardItem } from 'electron';
 import type shim from '@joplin/lib/shim';
 
 interface ExtendedWindow extends Window {
@@ -29,69 +28,32 @@ export interface MockClipboardContent {
 // Note: Clipboard events (e.g. from Ctrl+C) still use the system clipboard.
 const mockClipboard = async (electronApp: ElectronApplication, content: MockClipboardContent) => {
 	await electronApp.evaluate(({ clipboard, ClipboardItem, nativeImage }, content) => {
-		type ClipboardData = {
-			text?: string;
-			html?: string;
-			image?: NativeImage;
-		};
-
-		const toData = ({ text, html, image }: MockClipboardContent): ClipboardData => {
+		const toData = ({ text, html, image }: MockClipboardContent) => {
 			let loadedImage;
 			if (image?.path) {
 				loadedImage = nativeImage.createFromPath(image.path);
 			} else if (image?.dataUri) {
 				loadedImage = nativeImage.createFromDataURL(image.dataUri);
 			}
-			return {
-				text,
-				html,
-				image: loadedImage,
-			};
+			return [new ClipboardItem({
+				...(loadedImage ? { 'image/png': new Blob([loadedImage.toPNG() as BlobPart], { type: 'image/png' }) } : {}),
+				...(text !== undefined ? { 'text/plain': text } : {}),
+				...(html !== undefined ? { 'text/html': html } : {}),
+			})];
 		};
 
 		let data = toData(content as MockClipboardContent);
 		clipboard.read = async () => {
-			const items: ClipboardItem[] = [];
-			if (data.image) {
-				const image: NativeImage = data.image;
-				items.push(
-					new ClipboardItem({ 'image/png': new Blob([image.toPNG() as BlobPart], { type: 'image/png' }) }),
-				);
-			}
-			if (data.text || data.html) {
-				items.push(
-					new ClipboardItem({
-						'text/plain': new Blob([data.text], { type: 'text/plain' }),
-						'text/html': new Blob([data.html], { type: 'text/html' }),
-					}),
-				);
-			}
-			return items;
+			return [...data];
 		};
-		clipboard.readText = async () => data.text;
+		clipboard.readText = async () => {
+			const textItem = data.find(item => item.types.includes('text/plain'));
+			if (!textItem) return '';
+			return (await textItem.getType('text/plain')).text();
+		};
 		clipboard.writeText = (text) => clipboard.write([new ClipboardItem({ 'text/plain': text })]);
 		clipboard.write = async (items) => {
-			data = {};
-			for (const item of items) {
-				const storeTextFormat = async (type: 'text'|'html') => {
-					const mime = type === 'text' ? 'text/plain' : 'text/html';
-					const text = await (await item.getType(mime)).text();
-					data[type] = text;
-				};
-				await storeTextFormat('text');
-				await storeTextFormat('html');
-
-				for (const type of ['image/png', 'image/jpg'] as const) {
-					if (item.types.includes(type)) {
-						const blob = await item.getType(type);
-						data.image = nativeImage.createFromBuffer(Buffer.from(await blob.arrayBuffer()));
-						break;
-					}
-				}
-			}
-		};
-		clipboard.writeText = async (text) => {
-			data = { text };
+			data = [...items];
 		};
 	}, content);
 
