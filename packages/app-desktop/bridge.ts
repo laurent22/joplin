@@ -734,7 +734,13 @@ export class Bridge {
 
 			const clipboardItems = await clipboard.read();
 			result.formats = unique(
-				clipboardItems.flatMap(item => item.types),
+				clipboardItems
+					.flatMap(item => item.types)
+					// Electron >=44 includes some items that are present even when the clipboard
+					// is empty. Exclude these, since Joplin checks formats.length to determine when
+					// the clipboard has content.
+					// https://github.com/electron/electron/blob/v45.7.0/docs/api/clipboard.md
+					.filter(type => !type.startsWith('electron application/')),
 			);
 
 			for (const item of clipboardItems) {
