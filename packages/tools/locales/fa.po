@@ -317,7 +317,7 @@ msgstr "%s از %s"
 
 #: packages/lib/models/settings/builtInMetadata.ts:799
 msgid "%s input / %s output tokens used."
-msgstr ""
+msgstr "%s توکن ورودی / %s توکن خروجی مصرف شد."
 
 #: packages/app-desktop/gui/SyncWizard/Dialog.tsx:292
 msgid ""
@@ -570,7 +570,7 @@ msgstr "افزودن ردیف"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:472
 msgid "Add a text card"
-msgstr ""
+msgstr "افزودن کارت متنی"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1772
 msgid "Add body"
@@ -588,7 +588,7 @@ msgstr "افزودن جدید"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/addNoteToWhiteboard.ts:18
 msgid "Add note to whiteboard..."
-msgstr ""
+msgstr "افزودن یادداشت به تخته‌سفید..."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/setTags.ts:52
 msgid "Add or remove tags:"
@@ -663,18 +663,18 @@ msgstr "ابزارهای پیشرفته"
 
 #: packages/lib/models/Setting.ts:1374
 msgid "AI"
-msgstr ""
+msgstr "هوش مصنوعی"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:438
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/toggleAiChat.ts:22
 #: packages/app-desktop/utils/layout/layoutKeyToLabel.ts:9
 msgid "AI Chat"
-msgstr ""
+msgstr "گفت‌وگوی هوش مصنوعی"
 
 #: packages/lib/services/ai/availability.ts:36
 #: packages/lib/services/ai/availability.ts:65
 msgid "AI features are disabled. Enable them in Settings → AI."
-msgstr ""
+msgstr "ویژگی‌های هوش مصنوعی غیرفعال‌اند. آن‌ها را در «تنظیمات → هوش مصنوعی» فعال کنید."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:24
 #, fuzzy
@@ -744,11 +744,11 @@ msgstr "درحال ایجاد یادداشت."
 
 #: packages/lib/models/settings/builtInMetadata.ts:979
 msgid "Allow editing tags on notes"
-msgstr ""
+msgstr "اجازهٔ ویرایش برچسب‌های یادداشت‌ها"
 
 #: packages/lib/models/settings/builtInMetadata.ts:879
 msgid "Allow editing the current note (chat panel only)"
-msgstr ""
+msgstr "اجازهٔ ویرایش یادداشت فعلی (فقط پنل گفت‌وگو)"
 
 #: packages/lib/models/settings/builtInMetadata.ts:924
 #, fuzzy
@@ -757,11 +757,11 @@ msgstr "همچنین یادداشت‌های مرتبط را منتشر کن"
 
 #: packages/lib/models/settings/builtInMetadata.ts:935
 msgid "Allow listing tags"
-msgstr ""
+msgstr "اجازهٔ فهرست‌کردن برچسب‌ها"
 
 #: packages/lib/models/settings/builtInMetadata.ts:913
 msgid "Allow reading images"
-msgstr ""
+msgstr "اجازهٔ خواندن تصاویر"
 
 #: packages/lib/models/settings/builtInMetadata.ts:902
 #, fuzzy
@@ -770,7 +770,7 @@ msgstr "درحال ایجاد یادداشت."
 
 #: packages/lib/models/settings/builtInMetadata.ts:674
 msgid "Allow remote AI providers"
-msgstr ""
+msgstr "اجازهٔ استفاده از ارائه‌دهندگان راه‌دور هوش مصنوعی"
 
 #: packages/lib/models/settings/builtInMetadata.ts:891
 #, fuzzy
@@ -779,7 +779,7 @@ msgstr "همچنین یادداشت‌های مرتبط را منتشر کن"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1001
 msgid "Allow semantic search of notes"
-msgstr ""
+msgstr "اجازهٔ جستجوی معنایی یادداشت‌ها"
 
 #: packages/lib/models/settings/builtInMetadata.ts:968
 #, fuzzy
@@ -879,7 +879,7 @@ msgstr ""
 
 #: packages/lib/models/settings/builtInMetadata.ts:738
 msgid "API key"
-msgstr ""
+msgstr "کلید API"
 
 #: packages/lib/models/Setting.ts:1358
 msgid "Appearance"
@@ -946,7 +946,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:390
 msgid "Ask about this note, or request a change…"
-msgstr ""
+msgstr "دربارهٔ این یادداشت بپرسید یا تغییری درخواست کنید…"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:363
 msgid ""
@@ -1116,7 +1116,7 @@ msgstr ""
 
 #: packages/lib/models/settings/builtInMetadata.ts:725
 msgid "Base URL"
-msgstr ""
+msgstr "نشانی پایه (Base URL)"
 
 #: packages/lib/utils/joplinCloud/index.ts:614
 msgid "Basic"
@@ -1165,7 +1165,7 @@ msgstr "لیست گلوله‌ای"
 
 #: packages/app-desktop/gui/AiDegradedNotice.tsx:20
 msgid "buy more credits"
-msgstr ""
+msgstr "خرید اعتبار بیشتر"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginInfoModal.tsx:127
 msgid "by %s"
@@ -1436,7 +1436,7 @@ msgstr "پیغام افزونه"
 
 #: packages/lib/models/settings/builtInMetadata.ts:687
 msgid "Chat provider"
-msgstr ""
+msgstr "ارائه‌دهندهٔ گفت‌وگو"
 
 #: packages/app-desktop/gui/SyncWizard/Dialog.tsx:207
 msgid "Check"
@@ -1819,7 +1819,7 @@ msgstr "تبدیل‌اش کن"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/TextNode.tsx:149
 msgid "Convert this card into a Joplin note"
-msgstr ""
+msgstr "تبدیل این کارت به یادداشت Joplin"
 
 #: packages/lib/commands/convertNoteToMarkdown.ts:21
 msgid "Convert to Markdown"
@@ -2657,7 +2657,7 @@ msgstr "Dracula"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/GroupNode.tsx:71
 msgid "Drag to move group"
-msgstr ""
+msgstr "برای جابه‌جایی گروه بکشید"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1355
 msgid "Draw picture"
@@ -2846,7 +2846,7 @@ msgstr "ایمیل‌ها"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:58
 msgid "Embedding index"
-msgstr ""
+msgstr "نمایهٔ Embedding"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v5/CodeMirror.tsx:194
 msgid "emphasised text"
@@ -3188,7 +3188,7 @@ msgstr ""
 
 #: packages/lib/components/shared/config/config-shared.ts:154
 msgid "Error. The AI provider test failed:"
-msgstr ""
+msgstr "خطا. آزمایش ارائه‌دهندهٔ هوش مصنوعی ناموفق بود:"
 
 #: packages/app-mobile/components/screens/LogScreen.tsx:237
 msgid "Errors only"
@@ -3941,7 +3941,7 @@ msgstr "تورفتگی بیشتر"
 
 #: packages/lib/models/settings/builtInMetadata.ts:835
 msgid "Index notes for AI search"
-msgstr ""
+msgstr "نمایه‌سازی یادداشت‌ها برای جستجوی هوش مصنوعی"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:64
 #, fuzzy
@@ -3950,7 +3950,7 @@ msgstr "تورفتگی کمتر"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:62
 msgid "Indexer:"
-msgstr ""
+msgstr "نمایه‌ساز:"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:25
 #, fuzzy
@@ -3959,7 +3959,7 @@ msgstr "پنهان‌سازی غیرفعال است"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:23
 msgid "Indexing…"
-msgstr ""
+msgstr "در حال نمایه‌سازی…"
 
 #: packages/app-desktop/gui/PopupNotification/NotificationItem.tsx:22
 #: packages/app-mobile/components/DialogManager/hooks/useDialogControl.ts:21
@@ -4754,11 +4754,11 @@ msgstr "داده همراه - غیرفعال شدن همگام‌سازی خود
 
 #: packages/lib/models/settings/builtInMetadata.ts:749
 msgid "Model"
-msgstr ""
+msgstr "مدل"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:60
 msgid "Model:"
-msgstr ""
+msgstr "مدل:"
 
 #: packages/app-desktop/gui/MainScreen.tsx:604
 msgid "More info"
@@ -4958,7 +4958,7 @@ msgstr "دفترچه فرزند جدید"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:241
 msgid "New text card"
-msgstr ""
+msgstr "کارت متنی جدید"
 
 #: packages/app-desktop/gui/NoteListControls/NoteListControls.tsx:125
 #: packages/app-desktop/gui/NoteListWrapper/NoteListWrapper.tsx:72
@@ -5021,7 +5021,7 @@ msgstr "دفترچه‌ی فعالی وجود ندارد."
 
 #: packages/lib/models/settings/builtInMetadata.ts:798
 msgid "No AI usage recorded yet."
-msgstr ""
+msgstr "هنوز استفاده‌ای از هوش مصنوعی ثبت نشده است."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:481
 msgid "No arrow"
@@ -5236,7 +5236,7 @@ msgstr "تاریخچه یادداشت حذف شد."
 
 #: packages/lib/services/ai/availability.ts:68
 msgid "Note indexing is turned off in Settings → AI."
-msgstr ""
+msgstr "نمایه‌سازی یادداشت‌ها در «تنظیمات → هوش مصنوعی» خاموش است."
 
 #: packages/app-cli/app/command-done.ts:22
 msgid "Note is not a to-do: \"%s\""
@@ -5406,7 +5406,7 @@ msgstr "OCR: آدرس یا مسیر داده زبان"
 
 #: packages/lib/models/settings/builtInMetadata.ts:585
 msgid "OCR: PDF processing mode"
-msgstr ""
+msgstr "OCR: حالت پردازش PDF"
 
 #: packages/lib/models/settings/builtInMetadata.ts:642
 msgid "OCR: Search in extracted content"
@@ -6414,7 +6414,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:140
 msgid "Reset AI token usage counters?"
-msgstr ""
+msgstr "شمارنده‌های مصرف توکن هوش مصنوعی بازنشانی شوند؟"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/resetLayout.ts:7
 msgid "Reset application layout"
@@ -6559,7 +6559,7 @@ msgstr ""
 
 #: packages/app-desktop/commands/createAccessibleDocument.ts:43
 msgid "Run OCR"
-msgstr ""
+msgstr "اجرای OCR"
 
 #: packages/app-cli/app/command-batch.ts:29
 msgid ""
@@ -7108,7 +7108,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:308
 msgid "Something went wrong."
-msgstr ""
+msgstr "مشکلی پیش آمد."
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:96
 msgid "Sort \"%s\" in ascending order"
@@ -7325,7 +7325,7 @@ msgstr "موفق! تنظیمات همگام‌سازی به نظر صحیح اس
 
 #: packages/lib/components/shared/config/config-shared.ts:151
 msgid "Success! The AI provider responded:"
-msgstr ""
+msgstr "موفق! پاسخ ارائه‌دهندهٔ هوش مصنوعی:"
 
 #: packages/app-desktop/gui/InlineCombobox.tsx:185
 msgid "Suggestions"
@@ -7628,7 +7628,7 @@ msgstr ""
 #: packages/lib/services/ai/availability.ts:48
 #: packages/lib/services/ai/availability.ts:51
 msgid "The API key is missing. Set it in Settings → AI."
-msgstr ""
+msgstr "کلید API وجود ندارد. آن را در «تنظیمات → هوش مصنوعی» تنظیم کنید."
 
 #: packages/app-desktop/bridge.ts:649
 msgid ""
@@ -7807,7 +7807,7 @@ msgstr ""
 
 #: packages/lib/services/ai/availability.ts:84
 msgid "The MCP server is disabled. Enable it in Settings → MCP."
-msgstr ""
+msgstr "سرور MCP غیرفعال است. آن را در «تنظیمات → MCP» فعال کنید."
 
 #: packages/lib/models/settings/builtInMetadata.ts:750
 msgid ""
@@ -7818,7 +7818,7 @@ msgstr ""
 #: packages/lib/services/ai/availability.ts:49
 #: packages/lib/services/ai/availability.ts:52
 msgid "The model name is missing. Set it in Settings → AI."
-msgstr ""
+msgstr "نام مدل وجود ندارد. آن را در «تنظیمات → هوش مصنوعی» تنظیم کنید."
 
 #: packages/lib/services/RevisionService.ts:291
 msgid "The note \"%s\" has been successfully restored to the notebook \"%s\"."
@@ -8494,7 +8494,7 @@ msgstr "تغییر وضعیت فیلد ترتیب مرتب‌سازی"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/toggleWhiteboardEditor.ts:6
 msgid "Toggle whiteboard / Markdown view"
-msgstr ""
+msgstr "تغییر نمای تخته‌سفید / Markdown"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:42
 msgid "Token has been copied to the clipboard!"
@@ -8739,7 +8739,7 @@ msgstr "بدون عنوان"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/newWhiteboard.ts:16
 msgid "Untitled whiteboard"
-msgstr ""
+msgstr "تخته‌سفید بدون عنوان"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/plugins/PluginBox.tsx:205
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginInfoModal.tsx:170
@@ -9295,7 +9295,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:379
 msgid "Your note will be sent to the configured AI provider (%s)."
-msgstr ""
+msgstr "یادداشت شما برای ارائه‌دهندهٔ هوش مصنوعی پیکربندی‌شده (%s) ارسال خواهد شد."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:460
 msgid "Your password is needed to decrypt some of your data."
