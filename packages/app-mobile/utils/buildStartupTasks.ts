@@ -10,6 +10,7 @@ import Setting, { AppType, Env } from '@joplin/lib/models/Setting';
 import PoorManIntervals from '@joplin/lib/PoorManIntervals';
 import RepositoryApi, { InstallMode } from '@joplin/lib/services/plugins/RepositoryApi';
 import refreshBlockedPluginVersions from '@joplin/lib/services/plugins/refreshBlockedPluginVersions';
+import { checkPluginSecurityIssues } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 import { parseNotesParent } from '@joplin/lib/reducer';
 import uuid from '@joplin/lib/uuid';
 import { loadKeychainServiceAndSettings } from '@joplin/lib/services/SettingUtils';
@@ -535,6 +536,7 @@ const buildStartupTasks = (
 			if (!Setting.value('plugins.pluginSupportEnabled')) return;
 			try {
 				await refreshBlockedPluginVersions(repoApi);
+				checkPluginSecurityIssues();
 			} catch (error) {
 				logger.warn('Could not refresh blocked plugin versions:', error);
 			}

@@ -5,18 +5,20 @@ import shim from '@joplin/lib/shim';
 import refreshBlockedPluginVersions from '@joplin/lib/services/plugins/refreshBlockedPluginVersions';
 import { setupDatabaseAndSynchronizer, switchClient, supportDir, createTempDir } from '@joplin/lib/testing/test-utils';
 import { copy, mkdirp, readJson, remove, writeFile, writeJson } from 'fs-extra';
+import { PluginSecurityIssue } from '@joplin/lib/services/plugins/utils/types';
 
 let tempDirs: string[] = [];
-async function newRepoApi(appInfo: AppInfo = { type: AppType.Desktop, version: '3.0.0' }, blockedVersions: Record<string, string[]> = null): Promise<RepositoryApi> {
+async function newRepoApi(appInfo: AppInfo = { type: AppType.Desktop, version: '3.0.0' }, blockedVersions: Record<string, string[]> = null, securityIssues: Record<string, PluginSecurityIssue[]> = null): Promise<RepositoryApi> {
 	const tempDir = await createTempDir();
 	tempDirs.push(tempDir);
 
 	let repoDir = `${supportDir}/pluginRepo`;
-	if (blockedVersions) {
+	if (blockedVersions || securityIssues) {
 		repoDir = `${tempDir}/pluginRepo`;
 		await copy(`${supportDir}/pluginRepo`, repoDir);
 		const manifests = await readJson(`${repoDir}/manifests.json`);
-		for (const [id, versions] of Object.entries(blockedVersions)) manifests[id]._blocked_versions = versions;
+		for (const [id, versions] of Object.entries(blockedVersions ?? {})) manifests[id]._blocked_versions = versions;
+		for (const [id, issues] of Object.entries(securityIssues ?? {})) manifests[id]._security_issues = issues;
 		await writeJson(`${repoDir}/manifests.json`, manifests);
 	}
 
@@ -90,12 +92,22 @@ describe('services_plugins_RepositoryApi', () => {
 		await expect(api.downloadPlugin(id)).rejects.toThrow('has been blocked');
 	}));
 
-	it('should cache the blocked versions only when plugins are installed', (async () => {
+	it('should not list, update to or download a version with a security issue', (async () => {
+		const id = 'org.joplinapp.plugins.ToggleSidebars';
+		const api = await newRepoApi(undefined, null, { [id]: [{ versions: ['>=1.0.1'], url: 'https://github.com/example/plugin/issues/1' }] });
+		expect((await api.search('to')).find(m => m.id === id)).toBeUndefined();
+		expect(await api.pluginCanBeUpdated(id, '1.0.0')).toBe(false);
+		await expect(api.downloadPlugin(id)).rejects.toThrow('known security issue');
+	}));
+
+	it('should cache the blocked versions and security issues only when plugins are installed', (async () => {
 		const blockedVersions = { 'org.joplinapp.plugins.ToggleSidebars': ['1.0.1', '1.0.2'] };
-		const api = await newRepoApi(undefined, blockedVersions);
+		const securityIssues = { 'joplin.plugin.ambrt.backlinksToNote': [{ versions: ['*'], url: 'https://github.com/example/plugin/issues/1' }] };
+		const api = await newRepoApi(undefined, blockedVersions, securityIssues);
 
 		await refreshBlockedPluginVersions(api);
 		expect(Setting.value('plugins.blockedVersions')).toEqual({});
+		expect(Setting.value('plugins.securityIssues')).toEqual({});
 
 		const pluginPath = `${Setting.value('pluginDir')}/test.jpl`;
 		await mkdirp(Setting.value('pluginDir'));
@@ -103,6 +115,7 @@ describe('services_plugins_RepositoryApi', () => {
 		try {
 			await refreshBlockedPluginVersions(api);
 			expect(Setting.value('plugins.blockedVersions')).toEqual(blockedVersions);
+			expect(Setting.value('plugins.securityIssues')).toEqual(securityIssues);
 		} finally {
 			await remove(pluginPath);
 		}

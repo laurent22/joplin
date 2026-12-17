@@ -10,6 +10,7 @@ import Logger from '@joplin/utils/Logger';
 import PluginService, { PluginSettings, SerializedPluginSettings } from '@joplin/lib/services/plugins/PluginService';
 import { PluginHtmlContents, PluginStates } from '@joplin/lib/services/plugins/reducer';
 import { BlockedPluginVersions } from '@joplin/lib/services/plugins/utils/blockedVersions';
+import { checkPluginSecurityIssues } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 import useAsyncEffect from '@joplin/lib/hooks/useAsyncEffect';
 import PluginDialogManager from './dialogs/PluginDialogManager';
 import { AppState } from '../../utils/types';
@@ -72,6 +73,8 @@ const usePlugins = (
 		// A full reload, if it was necessary, has been completed.
 		if (!event.cancelled) {
 			reloadAllRef.current = false;
+			// The startup check can run before the plugins are loaded, so they're checked again here
+			checkPluginSecurityIssues();
 		}
 	}, [pluginRunner, store, webviewLoaded, pluginSettings, reloadCounter, blockedPluginVersions]);
 };
