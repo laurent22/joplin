@@ -22,24 +22,29 @@ export interface MockClipboardContent {
 	text?: string;
 	html?: string;
 	image?: ImageData;
+	// Additional content, by MIME type
+	otherFormats?: Record<string, string>;
 }
 
 // Replaces the main-process Electron clipboard API with an in-memory mock.
 // Note: Clipboard events (e.g. from Ctrl+C) still use the system clipboard.
 const mockClipboard = async (electronApp: ElectronApplication, content: MockClipboardContent) => {
 	await electronApp.evaluate(({ clipboard, ClipboardItem, nativeImage }, content) => {
-		const toData = ({ text, html, image }: MockClipboardContent) => {
+		const toData = ({ text, html, image, otherFormats }: MockClipboardContent) => {
 			let loadedImage;
 			if (image?.path) {
 				loadedImage = nativeImage.createFromPath(image.path);
 			} else if (image?.dataUri) {
 				loadedImage = nativeImage.createFromDataURL(image.dataUri);
 			}
-			return [new ClipboardItem({
+			const formats: Record<string, string|Blob> = {
 				...(loadedImage ? { 'image/png': new Blob([loadedImage.toPNG() as BlobPart], { type: 'image/png' }) } : {}),
 				...(text !== undefined ? { 'text/plain': text } : {}),
 				...(html !== undefined ? { 'text/html': html } : {}),
-			})];
+				...otherFormats,
+			};
+			// new ClipboardItem fails if formats is empty
+			return Object.keys(formats).length ? [new ClipboardItem(formats)] : [];
 		};
 
 		let data = toData(content as MockClipboardContent);

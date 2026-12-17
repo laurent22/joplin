@@ -424,6 +424,8 @@ test.describe('richTextEditor', () => {
 		expect(await pasteItemsFor({ html: '<b>HTML</b>' })).toEqual(['Paste', 'Paste as text']);
 		expect(await pasteItemsFor({ image: { path: testImagePath } })).toEqual(['Paste']);
 		expect(await pasteItemsFor({})).toEqual([]);
+		// On macOS, Electron includes the find text under `electron application/` even when the clipboard is empty
+		expect(await pasteItemsFor({ otherFormats: { 'electron application/findtext': 'Text' } })).toEqual([]);
 	});
 
 	test('should support cut from the Rich Text Editor context menu', async ({ mainWindow, electronApp }) => {
