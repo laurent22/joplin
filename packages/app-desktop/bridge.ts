@@ -1,7 +1,7 @@
 import ElectronAppWrapper from './ElectronAppWrapper';
 import shim, { ClipboardData, ClipboardReadOptions, ClipboardReadResult, MessageBoxType } from '@joplin/lib/shim';
 import { _, setLocale } from '@joplin/lib/locale';
-import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut, clipboard, Data as ElectronClipboardData } from 'electron';
+import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut, clipboard, ClipboardItem } from 'electron';
 import { dirname, toSystemSlashes } from '@joplin/lib/path-utils';
 import { fileUriToPath } from '@joplin/utils/url';
 import { urlDecode } from '@joplin/lib/string-utils';
@@ -15,6 +15,7 @@ import { closeSync, openSync, readSync, statSync } from 'fs';
 import { KB } from '@joplin/utils/bytes';
 import { defaultWindowId } from '@joplin/lib/reducer';
 import { execCommand } from '@joplin/utils';
+import { unique } from '@joplin/lib/ArrayUtils';
 
 const allowedExternalProtocols = ['http:', 'https:', 'mailto:', 'joplin:'];
 
@@ -704,22 +705,61 @@ export class Bridge {
 
 	public clipboardApi = {
 		write: async ({ text, html, image }: SerializedClipboardData) => {
-			const data: ElectronClipboardData = {};
-			if (text !== undefined) data.text = text;
-			if (html !== undefined) data.html = html;
-			if (image) data.image = nativeImage.createFromBuffer(Buffer.from(image.array));
-			if (!Object.keys(data).length) return;
+			if (text === undefined && html === undefined && !image) return;
 
-			clipboard.write(data);
+			const blobs = [];
+			if (text !== undefined) {
+				blobs.push(new Blob([text], { type: 'text/plain' }));
+			}
+			if (html !== undefined) {
+				blobs.push(new Blob([html], { type: 'text/html' }));
+			}
+			if (image) {
+				blobs.push(new Blob([image.array], { type: image.type }));
+			}
+
+			await clipboard.write([
+				new ClipboardItem(
+					Object.fromEntries(blobs.map(b => [b.type, b])),
+				),
+			]);
 		},
 		read: async (options: ClipboardReadOptions) => {
-			const image = options.image ? clipboard.readImage() : null;
 			const result: SerializedClipboardReadResult = {
-				formats: clipboard.availableFormats(),
-				text: options.text ? clipboard.readText() : undefined,
-				html: options.html ? clipboard.readHTML() : undefined,
-				image: image && !image.isEmpty() ? { array: new Uint8Array(image.toPNG()), type: 'image/png' } : undefined,
+				formats: [],
+				text: undefined,
+				html: undefined,
+				image: undefined,
 			};
+
+			const clipboardItems = await clipboard.read();
+			for (const item of clipboardItems) {
+				const getAsText = async (type: `text/${string}`) => {
+					return await (await item.getType(type)).text();
+				};
+				if (item.types.includes('text/plain') && options.text) {
+					result.text = await getAsText('text/plain');
+				}
+				if (item.types.includes('text/html') && options.html) {
+					result.html = await getAsText('text/html');
+				}
+
+				const imageTypes = unique([
+					// Prefer PNG/JPG
+					item.types.includes('image/png') ? 'image/png' : '',
+					item.types.includes('image/jpg') ? 'image/jpg' : '',
+					...item.types.filter(type => type.startsWith('image/')),
+				].filter(type => !!type)) as `image/${string}`[];
+
+				for (const type of imageTypes) {
+					if (item.types.includes(type) && options.image) {
+						const blob = await item.getType(type);
+						result.image = { array: await blob.bytes(), type: type };
+						break;
+					}
+				}
+			}
+
 			return result;
 		},
 	};

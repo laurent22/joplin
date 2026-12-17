@@ -1,6 +1,6 @@
 import { ElectronApplication, Locator } from '@playwright/test';
 import { expect } from './test';
-import { type Data as ElectronClipboardData } from 'electron';
+import type { NativeImage, ClipboardItem } from 'electron';
 import type shim from '@joplin/lib/shim';
 
 interface ExtendedWindow extends Window {
@@ -28,8 +28,14 @@ export interface MockClipboardContent {
 // Replaces the main-process Electron clipboard API with an in-memory mock.
 // Note: Clipboard events (e.g. from Ctrl+C) still use the system clipboard.
 const mockClipboard = async (electronApp: ElectronApplication, content: MockClipboardContent) => {
-	await electronApp.evaluate(({ clipboard, nativeImage }, content) => {
-		const toData = ({ text, html, image }: MockClipboardContent): ElectronClipboardData => {
+	await electronApp.evaluate(({ clipboard, ClipboardItem, nativeImage }, content) => {
+		type ClipboardData = {
+			text?: string;
+			html?: string;
+			image?: NativeImage;
+		};
+
+		const toData = ({ text, html, image }: MockClipboardContent): ClipboardData => {
 			let loadedImage;
 			if (image?.path) {
 				loadedImage = nativeImage.createFromPath(image.path);
@@ -44,18 +50,47 @@ const mockClipboard = async (electronApp: ElectronApplication, content: MockClip
 		};
 
 		let data = toData(content as MockClipboardContent);
-		clipboard.availableFormats = () => [
-			...(data.text !== undefined ? ['text/plain'] : []),
-			...(data.html !== undefined ? ['text/html'] : []),
-			...(data.image && !data.image.isEmpty() ? ['image/png'] : []),
-		];
-		clipboard.readText = () => data.text ?? '';
-		clipboard.readHTML = () => data.html ?? '';
-		clipboard.readImage = () => data.image ?? nativeImage.createEmpty();
-		clipboard.write = (newData) => {
-			data = { ...newData };
+		clipboard.read = async () => {
+			const items: ClipboardItem[] = [];
+			if (data.image) {
+				const image: NativeImage = data.image;
+				items.push(
+					new ClipboardItem({ 'image/png': new Blob([image.toPNG() as BlobPart], { type: 'image/png' }) }),
+				);
+			}
+			if (data.text || data.html) {
+				items.push(
+					new ClipboardItem({
+						'text/plain': new Blob([data.text], { type: 'text/plain' }),
+						'text/html': new Blob([data.html], { type: 'text/html' }),
+					}),
+				);
+			}
+			return items;
 		};
-		clipboard.writeText = (text) => {
+		clipboard.readText = async () => data.text;
+		clipboard.writeText = (text) => clipboard.write([new ClipboardItem({ 'text/plain': text })]);
+		clipboard.write = async (items) => {
+			data = {};
+			for (const item of items) {
+				const storeTextFormat = async (type: 'text'|'html') => {
+					const mime = type === 'text' ? 'text/plain' : 'text/html';
+					const text = await (await item.getType(mime)).text();
+					data[type] = text;
+				};
+				await storeTextFormat('text');
+				await storeTextFormat('html');
+
+				for (const type of ['image/png', 'image/jpg'] as const) {
+					if (item.types.includes(type)) {
+						const blob = await item.getType(type);
+						data.image = nativeImage.createFromBuffer(Buffer.from(await blob.arrayBuffer()));
+						break;
+					}
+				}
+			}
+		};
+		clipboard.writeText = async (text) => {
 			data = { text };
 		};
 	}, content);
