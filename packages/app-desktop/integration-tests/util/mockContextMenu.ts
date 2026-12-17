@@ -26,6 +26,20 @@ const mockContextMenu = async (electronApp: ElectronApplication) => {
 				return true;
 			}, query)).toBe(true);
 		},
+		// Waits for a menu to be shown, then returns the labels of its items
+		nextMenuLabels: async () => {
+			let labels: string[]|null = null;
+			await expect.poll(async () => {
+				labels = await electronApp.evaluate(() => {
+					const global = globalThis as GlobalWithMenu;
+					const menu = global.lastPopupMenu;
+					global.lastPopupMenu = null;
+					return menu?.items.map(item => item.label) ?? null;
+				});
+				return labels;
+			}).not.toBeNull();
+			return labels;
+		},
 	};
 };
 

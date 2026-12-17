@@ -2,6 +2,10 @@ import { test, expect } from './util/test';
 import MainScreen from './models/MainScreen';
 import mockClipboard from './util/mockClipboard';
 import mockContextMenu from './util/mockContextMenu';
+import setFilePickerResponse from './util/setFilePickerResponse';
+import { join } from 'path';
+
+const testImagePath = join(__dirname, 'resources', 'test.png');
 
 test.describe('clipboard', () => {
 	test('should support cut, copy and paste from the context menu of text inputs', async ({ mainWindow, electronApp }) => {
@@ -29,21 +33,26 @@ test.describe('clipboard', () => {
 		await expect(titleInput).toHaveValue('Test note');
 	});
 
-	test('should support cut from the Rich Text Editor context menu', async ({ mainWindow, electronApp }) => {
+	test('should support copying an image from the context menu, then pasting it', async ({ mainWindow, electronApp }) => {
 		const mainScreen = await new MainScreen(mainWindow).setup();
-		await mainScreen.createNewNote('Test note');
-		const richTextEditor = await mainScreen.noteEditor.showRichTextEditor();
-		await richTextEditor.typeText('Cut this');
+		await mainScreen.createNewNote('Original image');
+		const noteEditor = mainScreen.noteEditor;
+		await noteEditor.showMarkdownEditor();
+		await setFilePickerResponse(electronApp, [testImagePath]);
+		await noteEditor.attachFileButton.click();
+		const imageMarkdown = /^\s*!\[[^\]]*\]\(:\/[a-z0-9]{32}\)\s*$/;
+		await noteEditor.expectToHaveText(imageMarkdown);
 
-		const { expectClipboardToMatch } = await mockClipboard(electronApp, { text: 'Initial' });
+		await mockClipboard(electronApp, {});
 		const contextMenu = await mockContextMenu(electronApp);
+		const richTextEditor = await noteEditor.showRichTextEditor();
+		await richTextEditor.body.locator('img').click({ button: 'right' });
+		await contextMenu.clickItem({ label: 'Copy image' });
 
-		const paragraph = richTextEditor.body.getByText('Cut this');
-		await paragraph.selectText();
-		await paragraph.click({ button: 'right' });
-		await contextMenu.clickItem({ label: 'Cut' });
-
-		await expectClipboardToMatch('Cut this');
-		await expect(richTextEditor.body).not.toContainText('Cut this');
+		await mainScreen.createNewNote('Pasted image');
+		const markdownEditor = await noteEditor.showMarkdownEditor();
+		await markdownEditor.focusContent();
+		await mainScreen.goToAnything.runCommand(electronApp, 'textPaste');
+		await noteEditor.expectToHaveText(imageMarkdown);
 	});
 });
