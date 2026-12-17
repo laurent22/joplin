@@ -1,5 +1,5 @@
 import ElectronAppWrapper from './ElectronAppWrapper';
-import shim, { ClipboardData, ClipboardReadOptions, ClipboardReadResult, MessageBoxType } from '@joplin/lib/shim';
+import shim, { ClipboardData, ClipboardReadOptions, MessageBoxType } from '@joplin/lib/shim';
 import { _, setLocale } from '@joplin/lib/locale';
 import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut, clipboard, ClipboardItem } from 'electron';
 import { dirname, toSystemSlashes } from '@joplin/lib/path-utils';
@@ -39,7 +39,6 @@ interface MessageDialogOptions extends Omit<MessageBoxSyncOptions, 'message'> {
 // Blobs are lost over @electron/remote's IPC, but Uint8Arrays survive
 type BlobLike = { array: Uint8Array<ArrayBuffer>; type: string };
 type SerializedClipboardData = Omit<ClipboardData, 'image'> & { image?: BlobLike };
-type SerializedClipboardReadResult = Omit<ClipboardReadResult, 'image'> & { image?: BlobLike };
 
 export class Bridge {
 
@@ -705,35 +704,21 @@ export class Bridge {
 
 	public clipboardApi = {
 		write: async ({ text, html, image }: SerializedClipboardData) => {
-			if (text === undefined && html === undefined && !image) return;
-
-			const blobs = [];
-			if (text !== undefined) {
-				blobs.push(new Blob([text], { type: 'text/plain' }));
-			}
-			if (html !== undefined) {
-				blobs.push(new Blob([html], { type: 'text/html' }));
-			}
+			const data: [string, string|Blob][] = [];
+			if (text !== undefined) data.push(['text/plain', text]);
+			if (html !== undefined) data.push(['text/html', html]);
 			if (image) {
-				blobs.push(new Blob([image.array], { type: image.type }));
+				// Avoid using image.type as a key: Other types can write files or raw data to the clipboard.
+				if (image.type.startsWith('image/')) throw new Error(`Unsupported clipboard image type: ${image.type}`);
+				data.push([image.type, new Blob([image.array], { type: image.type })]);
 			}
+			if (!data.length) return;
 
-			await clipboard.write([
-				new ClipboardItem(
-					Object.fromEntries(blobs.map(b => [b.type, b])),
-				),
-			]);
+			await clipboard.write([new ClipboardItem(Object.fromEntries(data))]);
 		},
 		read: async (options: ClipboardReadOptions) => {
-			const result: SerializedClipboardReadResult = {
-				formats: [],
-				text: undefined,
-				html: undefined,
-				image: undefined,
-			};
-
 			const clipboardItems = await clipboard.read();
-			result.formats = unique(
+			const formats = unique(
 				clipboardItems
 					.flatMap(item => item.types)
 					// Electron >=44 includes some items that are present even when the clipboard
@@ -743,35 +728,22 @@ export class Bridge {
 					.filter(type => !type.startsWith('electron application/')),
 			);
 
-			for (const item of clipboardItems) {
-				const storeTextFormat = async (type: 'text'|'html') => {
-					const mime = type === 'text' ? 'text/plain' as const : 'text/html' as const;
-					if (item.types.includes(mime) && options[type] && !result[type]) {
-						const blob = await item.getType(mime);
-						result[type] = await blob.text();
-					}
-				};
-				await storeTextFormat('text');
-				await storeTextFormat('html');
+			const readBlob = async (type: `text/${string}`|`image/${string}`) => {
+				return clipboardItems.find(item => item.types.includes(type))?.getType(type);
+			};
+			const text = options.text ? await readBlob('text/plain') : undefined;
+			const html = options.html ? await readBlob('text/html') : undefined;
+			// PNG, then JPEG: Matches the readImage example in Electron's migration guide and these are
+			// the formats supported by nativeImage:
+			// https://github.com/electron/electron/blob/v45.7.0/docs/breaking-changes.md
+			const image = options.image ? (await readBlob('image/png') ?? await readBlob('image/jpeg')) : undefined;
 
-				const imageTypes = unique([
-					// Prefer PNG/JPG
-					item.types.includes('image/png') ? 'image/png' : '',
-					item.types.includes('image/jpeg') ? 'image/jpeg' : '',
-					...item.types.filter(type => type.startsWith('image/')),
-				].filter(type => !!type)) as `image/${string}`[];
-
-				for (const type of imageTypes) {
-					if (item.types.includes(type) && options.image && !result.image) {
-						const blob = await item.getType(type);
-						if (blob.size > 0) {
-							result.image = { array: await blob.bytes(), type };
-						}
-					}
-				}
-			}
-
-			return result;
+			return {
+				formats,
+				text: await text?.text(),
+				html: await html?.text(),
+				image: image?.size ? { array: await image.bytes(), type: image.type } : undefined,
+			};
 		},
 	};
 }
