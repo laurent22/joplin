@@ -1,0 +1,27 @@
+name: Hide work request comments
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  main:
+    if: >
+      github.repository == 'laurent22/joplin' &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login != github.event.issue.user.login &&
+      contains(fromJSON('["NONE", "FIRST_TIMER", "FIRST_TIME_CONTRIBUTOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Hide if it asks to work on the issue
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const run = require('./.github/scripts/hide_work_request_comments.js');
+            await run({ github, context, core });
