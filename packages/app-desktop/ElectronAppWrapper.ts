@@ -23,6 +23,7 @@ import { msleep, Second } from '@joplin/utils/time';
 import determineBaseAppDirs from '@joplin/lib/determineBaseAppDirs';
 import getAppName from '@joplin/lib/getAppName';
 import { execCommand } from '@joplin/utils';
+import restoreWindowStateAfterShow from './utils/window/restoreWindowState';
 
 interface RendererProcessQuitReply {
 	canClose: boolean;
@@ -242,10 +243,12 @@ export default class ElectronAppWrapper {
 
 		const windowStateKeeper = require('electron-window-state');
 
-		const stateOptions: { defaultWidth: number; defaultHeight: number; file: string; path?: string } = {
+		const stateOptions: { defaultWidth: number; defaultHeight: number; file: string; path?: string; maximize: boolean; fullScreen: boolean } = {
 			defaultWidth: Math.round(0.8 * screen.getPrimaryDisplay().workArea.width),
 			defaultHeight: Math.round(0.8 * screen.getPrimaryDisplay().workArea.height),
 			file: `window-state-${this.env_}.json`,
+			maximize: false,
+			fullScreen: false,
 		};
 
 		if (this.profilePath_) stateOptions.path = this.profilePath_;
@@ -594,13 +597,7 @@ export default class ElectronAppWrapper {
 		// automatically (the listeners will be removed when the window is closed)
 		// and restore the maximized or full screen state
 		windowState.manage(this.win_);
-
-		// HACK: Ensure the window is hidden, as `windowState.manage` may make the window
-		// visible with isMaximized set to true in window-state-${this.env_}.json.
-		// https://github.com/laurent22/joplin/issues/2365
-		if (!windowOptions.show) {
-			this.win_.hide();
-		}
+		restoreWindowStateAfterShow(this.win_, windowState);
 	}
 
 	public registerPluginWindow(pluginId: string, window: BrowserWindow) {
