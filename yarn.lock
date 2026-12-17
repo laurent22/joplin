@@ -12712,7 +12712,7 @@ __metadata:
     color: "npm:3.2.1"
     compare-versions: "npm:6.1.1"
     debounce: "npm:1.2.1"
-    electron: "npm:42.11.18"
+    electron: "npm:43.9.2"
     electron-builder: "npm:26.15.7"
     electron-updater: "npm:6.8.9"
     electron-window-state: "npm:5.0.3"
@@ -28886,9 +28886,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron@npm:42.11.18":
-  version: 42.11.18
-  resolution: "electron@npm:42.11.18"
+"electron@npm:43.9.2":
+  version: 43.9.2
+  resolution: "electron@npm:43.9.2"
   dependencies:
     "@electron-internal/extract-zip": "npm:^1.0.1"
     "@electron/get": "npm:^5.0.0"
@@ -28896,7 +28896,7 @@ __metadata:
   bin:
     electron: cli.js
     install-electron: install.js
-  checksum: 10/2cda7a3eff1f9fc91c7d6c332eb9a675624a3b152cbbb999d952dbaf1834dabe74d2765ea9785e510044c33aa45dfe25ad84694a1054b8020af87ab440d509ef
+  checksum: 10/ec6a53724bb1a3c7260ae37bfa87619dd00c6caafc8aab98a1fdbe251c0d0790923f3f8530c58b707a56f9dcb71f8e88ba1534091ac91f5c31b7f958e66bb8d8
   languageName: node
   linkType: hard
 
