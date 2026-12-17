@@ -166,3 +166,34 @@ fn convert_printout() {
         "PNG should have the correct byte length"
     );
 }
+
+#[test]
+fn convert_link_split_across_styles() {
+    let TestResources {
+        output_dir,
+        test_data_dir,
+    } = setup("link_split_across_styles");
+
+    convert(
+        &test_data_dir
+            .join("Link split across styles.one")
+            .to_string_lossy(),
+        &output_dir.to_string_lossy(),
+        &test_data_dir.to_string_lossy(),
+    )
+    .unwrap();
+
+    let content_file = output_dir
+        .join("Link split across styles")
+        .join("Link text split across style runs.html");
+    let rendered_file = fs::read_to_string(content_file).expect("should read the content file");
+
+    // Each link's text has parts with different styles. Each link should still be
+    // a single link to the right URL.
+    assert_eq!(rendered_file.matches("<a href=").count(), 3);
+    assert!(rendered_file.contains("<a href=\"https://ja.wikipedia.org/wiki/1730%E5%B9%B4\""));
+    assert!(rendered_file.contains("<a href=\"https://example.com/page\""));
+    assert!(rendered_file.contains("<a href=\"https://example.com/other\""));
+    // Each part should keep its own style. Bold uses <strong>, like text outside links.
+    assert!(rendered_file.contains("font-weight: bold;\">bold part</strong>"));
+}

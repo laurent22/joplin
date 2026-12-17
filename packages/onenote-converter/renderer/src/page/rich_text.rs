@@ -5,7 +5,9 @@ use color_eyre::Result;
 use once_cell::sync::Lazy;
 use parser::contents::{EmbeddedObject, RichText};
 use parser::property::common::ColorRef;
-use parser::property::rich_text::{MathExpression, ParagraphAlignment, ParagraphStyling};
+use parser::property::rich_text::{
+    Hyperlink, MathExpression, ParagraphAlignment, ParagraphStyling,
+};
 use parser_utils::log_warn;
 use regex::{Captures, Regex};
 
@@ -83,21 +85,7 @@ impl<'a> Renderer<'a> {
                     .map(|style| self.parse_style(style))
                     .unwrap_or_default();
                 if let Some(hyperlink) = part.hyperlink() {
-                    let hyperlink_start_html = if hyperlink.is_link_start {
-                        format!(
-                            "<a href=\"{}\" {}>",
-                            url_encode(&hyperlink.href),
-                            style.to_html_attr(),
-                        )
-                    } else {
-                        String::from("")
-                    };
-                    let hyperlink_end_html = if hyperlink.is_link_end { "</a>" } else { "" };
-
-                    let content_html = html_entities(part.text());
-                    Ok(format!(
-                        "{hyperlink_start_html}{content_html}{hyperlink_end_html}"
-                    ))
+                    Ok(render_link_region(hyperlink, part.text(), &style))
                 } else if let Some(math) = part.math() {
                     if math.is_math_start {
                         math_parts.clear();
@@ -110,21 +98,7 @@ impl<'a> Renderer<'a> {
                         Ok("".into())
                     }
                 } else {
-                    let text_html = html_entities(part.text());
-                    if style.len() > 0 {
-                        let style_attr = style.to_html_attr();
-                        let tag = if style.is_bold() {
-                            "strong"
-                        } else if style.is_italic() {
-                            "em"
-                        } else {
-                            "span"
-                        };
-
-                        Ok(format!("<{tag} {style_attr}>{text_html}</{tag}>"))
-                    } else {
-                        Ok(text_html)
-                    }
+                    Ok(render_styled_text(&html_entities(part.text()), &style))
                 }
             })
             .collect::<Result<String>>()?;
@@ -302,5 +276,98 @@ fn font_with_fallback(font: &str) -> String {
         format!("\"{}\", sans-serif", font)
     } else {
         font.to_string()
+    }
+}
+
+/// Wraps text in an element with the given style. Bold and italic text use <strong> and <em>
+/// so that they are kept when the note is converted to Markdown.
+fn render_styled_text(text_html: &str, style: &StyleSet) -> String {
+    if style.len() > 0 {
+        let style_attr = style.to_html_attr();
+        let tag = if style.is_bold() {
+            "strong"
+        } else if style.is_italic() {
+            "em"
+        } else {
+            "span"
+        };
+
+        format!("<{tag} {style_attr}>{text_html}</{tag}>")
+    } else {
+        text_html.into()
+    }
+}
+
+fn render_link_region(hyperlink: &Hyperlink, text: &str, style: &StyleSet) -> String {
+    let text_html = html_entities(text);
+    let href = url_encode(&hyperlink.href);
+
+    if hyperlink.is_link_start && hyperlink.is_link_end {
+        // The link has only one region: its style goes on the <a> tag.
+        return format!(
+            "<a href=\"{href}\" {}>{text_html}</a>",
+            style.to_html_attr()
+        );
+    }
+
+    // The link's text is split into several regions with different styles. Style each region
+    // separately, so that the later regions don't inherit the style of the first one.
+    let start_html = if hyperlink.is_link_start {
+        format!("<a href=\"{href}\">")
+    } else {
+        String::new()
+    };
+    let end_html = if hyperlink.is_link_end { "</a>" } else { "" };
+    format!(
+        "{start_html}{}{end_html}",
+        render_styled_text(&text_html, style)
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Hyperlink, StyleSet, render_link_region};
+
+    fn link(is_link_start: bool, is_link_end: bool) -> Hyperlink {
+        Hyperlink {
+            is_link_start,
+            is_link_end,
+            href: "https://example.com/".into(),
+        }
+    }
+
+    fn style(props: &[(&'static str, &str)]) -> StyleSet {
+        let mut style = StyleSet::new();
+        for (prop, value) in props {
+            style.set(prop, value.to_string());
+        }
+        style
+    }
+
+    #[test]
+    fn should_put_the_style_of_a_single_region_link_on_the_a_tag() {
+        let italic = style(&[("font-style", "italic")]);
+        assert_eq!(
+            render_link_region(&link(true, true), "test", &italic),
+            "<a href=\"https://example.com/\" style=\"font-style: italic;\">test</a>"
+        );
+    }
+
+    #[test]
+    fn should_style_each_region_of_a_multi_region_link_separately() {
+        let red_italic = style(&[("color", "red"), ("font-style", "italic")]);
+        let bold = style(&[("font-weight", "bold")]);
+        let html = [
+            render_link_region(&link(true, false), "red", &red_italic),
+            render_link_region(&link(false, false), "bold", &bold),
+            render_link_region(&link(false, true), " plain", &StyleSet::new()),
+        ]
+        .join("");
+
+        // The later regions should not be inside an element with the first region's style
+        assert_eq!(
+            html,
+            "<a href=\"https://example.com/\"><em style=\"color: red; font-style: italic;\">red</em><strong style=\"font-weight: bold;\">bold</strong> plain</a>"
+        );
     }
 }

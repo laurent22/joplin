@@ -167,17 +167,12 @@ impl TextRegionParser {
         } else if let Some(href) = self.hyperlink_href.clone()
             && self.hyperlink_href_finished
         {
-            self.hyperlink_href = None;
-
-            let is_link_start = if let Some(last) = self.parts.last() {
-                if let Some(link) = &last.hyperlink {
-                    !link.is_link_end
-                } else {
-                    true
-                }
-            } else {
-                true
-            };
+            // Keep hyperlink_href until the link ends: OneNote splits the display text of a link
+            // into several regions when its formatting changes, and all of them use the same HREF.
+            let is_link_start = !matches!(
+                self.parts.last().and_then(|last| last.hyperlink.as_ref()),
+                Some(link) if !link.is_link_end
+            );
 
             self.parts.push(TextRegion {
                 text,
@@ -366,4 +361,104 @@ pub struct MathExpression {
     pub is_math_start: bool,
     pub is_math_end: bool,
     pub latex: String,
+}
+
+#[cfg(test)]
+mod test {
+    use super::{ParagraphStyling, TextRegionParser};
+
+    fn style(hyperlink: bool) -> ParagraphStyling {
+        ParagraphStyling {
+            charset: None,
+            bold: false,
+            italic: false,
+            underline: false,
+            strikethrough: false,
+            superscript: false,
+            subscript: false,
+            font: None,
+            font_size: None,
+            font_color: None,
+            highlight: None,
+            next_style: None,
+            style_id: None,
+            paragraph_alignment: None,
+            paragraph_space_before: None,
+            paragraph_space_after: None,
+            paragraph_line_spacing_exact: None,
+            language_code: None,
+            math_formatting: false,
+            hyperlink,
+        }
+    }
+
+    /// Parses (text, is_hyperlink) regions and describes the result, e.g. "<a href=x>a|b</a>|c"
+    fn parse(regions: &[(&str, bool)]) -> String {
+        let texts = regions.iter().map(|(text, _)| text.to_string()).collect();
+        let styles: Vec<_> = regions.iter().map(|(_, link)| style(*link)).collect();
+        let parts = TextRegionParser::parse(texts, &styles, &[]).unwrap();
+
+        parts
+            .iter()
+            .map(|part| match &part.hyperlink {
+                Some(link) => format!(
+                    "{}{}{}",
+                    if link.is_link_start {
+                        format!("<a href={}>", link.href)
+                    } else {
+                        String::new()
+                    },
+                    part.text,
+                    if link.is_link_end { "</a>" } else { "" },
+                ),
+                None => part.text.clone(),
+            })
+            .collect::<Vec<_>>()
+            .join("|")
+    }
+
+    const LINK_1: &str = "\u{fddf}HYPERLINK \"https://example.com/1\"";
+    const LINK_2: &str = "\u{fddf}HYPERLINK \"https://example.com/2\"";
+
+    #[test]
+    fn should_keep_link_text_with_several_regions_in_one_link() {
+        assert_eq!(
+            parse(&[
+                ("see ", false),
+                (LINK_1, true),
+                ("first ", true),
+                ("bold", true),
+                (" last", true),
+                (".", false),
+            ]),
+            "see |<a href=https://example.com/1>first |bold| last</a>|."
+        );
+    }
+
+    #[test]
+    fn should_start_a_new_link_directly_after_another_link() {
+        assert_eq!(
+            parse(&[(LINK_1, true), ("a", true), (LINK_2, true), ("b", true)]),
+            "<a href=https://example.com/1>a</a>|<a href=https://example.com/2>b</a>"
+        );
+        assert_eq!(
+            parse(&[
+                (LINK_1, true),
+                ("a1", true),
+                ("a2", true),
+                (LINK_2, true),
+                ("b1", true),
+                ("b2", true),
+            ]),
+            "<a href=https://example.com/1>a1|a2</a>|<a href=https://example.com/2>b1|b2</a>"
+        );
+    }
+
+    #[test]
+    fn should_use_the_text_as_href_for_link_text_without_a_hyperlink_field() {
+        assert_eq!(
+            parse(&[("go to ", false), ("https://example.com/", true)]),
+            "go to |<a href=https://example.com/>https://example.com/</a>"
+        );
+    }
 }
