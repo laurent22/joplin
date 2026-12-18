@@ -473,10 +473,9 @@ function useMenu(props: Props) {
 				click: () => { void bridge().openExternal('https://discourse.joplinapp.org/t/importing-notes-from-other-notebook-applications/22425'); },
 			});
 
-			exportItems.push({
-				...menuItemDic.exportPdf,
-				click: () => { void CommandService.instance().execute('exportPdf', null, true); },
-			});
+			exportItems.push(
+				menuItemDic.exportPdf,
+			);
 
 			// We need a dummy entry, otherwise the ternary operator to show a
 			// menu item only on a specific OS does not work.
