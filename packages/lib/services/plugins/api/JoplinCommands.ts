@@ -87,7 +87,7 @@ export default class JoplinCommands {
 	 */
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Plugin API: each command has its own args/return shape, matches CommandService.execute
 	public async execute(commandName: string, ...args: any[]): Promise<any | void> {
-		return CommandService.instance().execute(commandName, ...args);
+		return CommandService.instance().executeInWindow(commandName, { windowId: null, args, isFromPlugin: true });
 	}
 
 	/**

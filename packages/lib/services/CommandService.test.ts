@@ -4,6 +4,8 @@ import CommandService, { CommandDeclaration, CommandRuntime } from './CommandSer
 import stateToWhenClauseContext from './commands/stateToWhenClauseContext';
 import KeymapService from './KeymapService';
 import { setupDatabaseAndSynchronizer, switchClient, expectThrow, expectNotThrow } from '../testing/test-utils';
+import JoplinCommands from './plugins/api/JoplinCommands';
+import type Plugin from './plugins/Plugin';
 
 interface TestCommand {
 	declaration: CommandDeclaration;
@@ -54,6 +56,25 @@ describe('CommandService', () => {
 
 		await setupDatabaseAndSynchronizer(1);
 		await switchClient(1);
+	});
+
+	test('passes plugin origin to the command runtime', async () => {
+		const service = newService();
+		const execute = jest.fn();
+		registerCommand(service, createCommand('testPluginOrigin', { execute }));
+
+		await service.executeInWindow('testPluginOrigin', { windowId: null, args: [], isFromPlugin: true });
+
+		expect(execute.mock.calls[0][0].isFromPlugin).toBe(true);
+	});
+
+	test('marks commands invoked through the plugin API', async () => {
+		const executeInWindow = jest.spyOn(CommandService.instance(), 'executeInWindow').mockResolvedValue(undefined);
+
+		await new JoplinCommands({} as Plugin).execute('print');
+
+		expect(executeInWindow).toHaveBeenCalledWith('print', { windowId: null, args: [], isFromPlugin: true });
+		executeInWindow.mockRestore();
 	});
 
 	it('should create toolbar button infos from commands', (async () => {

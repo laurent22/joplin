@@ -200,8 +200,7 @@ export default class InteropServiceHelper {
 		return `${filename}.${fileExtension}`;
 	}
 
-	// The shortcut is for direct single-note actions using a UI selection.
-	// Callers must not enable it for plugin-supplied note IDs.
+	// The shortcut is for direct UI actions on a single note.
 	public static async confirmLockedNoteExport(dispatch: Dispatch, noteIds: string[], folderIds: string[] = null, unlockSingleNoteWithoutChoice = false) {
 		if (!isNoteLockEnabled()) return 'export';
 		let hasLockedNotes = false;

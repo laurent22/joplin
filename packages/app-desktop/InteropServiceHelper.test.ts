@@ -82,12 +82,15 @@ describe('InteropServiceHelper', () => {
 	});
 
 	test.each([
-		{ command: 'print', runtime: printRuntime, source: 'selection', noteIds: null, choiceExpected: false },
-		{ command: 'print', runtime: printRuntime, source: 'explicit note ID', noteIds: ['note'], choiceExpected: true },
-		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'selection', noteIds: null, choiceExpected: false },
-		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'explicit note ID', noteIds: ['note'], choiceExpected: true },
-	])('$command handles a locked note from the $source', async ({ runtime, noteIds, choiceExpected }) => {
-		const context = { state: { selectedNoteIds: ['note'] }, dispatch } as unknown as CommandContext;
+		{ command: 'print', runtime: printRuntime, source: 'UI selection', noteIds: null, isFromPlugin: false, choiceExpected: false },
+		{ command: 'print', runtime: printRuntime, source: 'plugin selection', noteIds: null, isFromPlugin: true, choiceExpected: true },
+		{ command: 'print', runtime: printRuntime, source: 'plugin note ID', noteIds: ['note'], isFromPlugin: true, choiceExpected: true },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'UI selection', noteIds: null, isFromPlugin: false, choiceExpected: false },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'note list menu', noteIds: ['note'], isFromPlugin: false, choiceExpected: false },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'plugin selection', noteIds: null, isFromPlugin: true, choiceExpected: true },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'plugin note ID', noteIds: ['note'], isFromPlugin: true, choiceExpected: true },
+	])('$command handles a locked note from the $source', async ({ runtime, noteIds, isFromPlugin, choiceExpected }) => {
+		const context = { state: { selectedNoteIds: ['note'] }, dispatch, isFromPlugin } as unknown as CommandContext;
 		const printTo = jest.fn();
 		const control = { printTo } as unknown as WindowControl;
 
