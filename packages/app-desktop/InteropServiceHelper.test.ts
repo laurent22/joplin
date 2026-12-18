@@ -87,14 +87,15 @@ describe('InteropServiceHelper', () => {
 		{ command: 'print', runtime: printRuntime, source: 'plugin note ID', noteIds: ['note'], isFromPlugin: true, choiceExpected: true },
 		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'UI selection', noteIds: null, isFromPlugin: false, choiceExpected: false },
 		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'note list menu', noteIds: ['note'], isFromPlugin: false, choiceExpected: false },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'Export all menu', noteIds: null, isFromPlugin: false, requireLockedNoteChoice: true, choiceExpected: true },
 		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'plugin selection', noteIds: null, isFromPlugin: true, choiceExpected: true },
 		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'plugin note ID', noteIds: ['note'], isFromPlugin: true, choiceExpected: true },
-	])('$command handles a locked note from the $source', async ({ runtime, noteIds, isFromPlugin, choiceExpected }) => {
+	])('$command handles a locked note from the $source', async ({ runtime, noteIds, isFromPlugin, requireLockedNoteChoice, choiceExpected }) => {
 		const context = { state: { selectedNoteIds: ['note'] }, dispatch, isFromPlugin } as unknown as CommandContext;
 		const printTo = jest.fn();
 		const control = { printTo } as unknown as WindowControl;
 
-		await runtime(control).execute(context, noteIds);
+		await runtime(control).execute(context, noteIds, requireLockedNoteChoice);
 
 		expect(showMessageBox).toHaveBeenCalledTimes(choiceExpected ? 1 : 0);
 		expect(unlockNoteLockSession).toHaveBeenCalledTimes(choiceExpected ? 0 : 1);

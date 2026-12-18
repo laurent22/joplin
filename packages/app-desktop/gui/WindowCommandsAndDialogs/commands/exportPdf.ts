@@ -13,13 +13,13 @@ export const declaration: CommandDeclaration = {
 
 export const runtime = (comp: WindowControl): CommandRuntime => {
 	return {
-		execute: async (context: CommandContext, noteIds: string[] = null) => {
+		execute: async (context: CommandContext, noteIds: string[] = null, requireLockedNoteChoice = false) => {
 			try {
 				noteIds = noteIds || context.state.selectedNoteIds;
 
 				if (!noteIds.length) throw new Error('No notes selected for pdf export');
 
-				const lockedNoteChoice = await InteropServiceHelper.confirmLockedNoteExport(context.dispatch, noteIds, null, !context.isFromPlugin && noteIds.length === 1);
+				const lockedNoteChoice = await InteropServiceHelper.confirmLockedNoteExport(context.dispatch, noteIds, null, !context.isFromPlugin && !requireLockedNoteChoice && noteIds.length === 1);
 				if (lockedNoteChoice === 'cancel') return;
 				if (lockedNoteChoice === 'skipLocked') {
 					noteIds = (await Note.byIds(noteIds, { fields: ['id', 'is_locked'] })).filter(note => !note.is_locked).map(note => note.id);
