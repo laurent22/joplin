@@ -9602,7 +9602,7 @@ __metadata:
     relative: "npm:3.0.2"
     request: "npm:2.88.2"
     rss: "npm:1.2.2"
-    sass: "npm:1.103.0"
+    sass: "npm:1.103.1"
     sharp: "npm:0.35.0"
     source-map-support: "npm:0.5.21"
     sqlite3: "npm:5.1.6"
@@ -46103,9 +46103,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:1.103.0":
-  version: 1.103.0
-  resolution: "sass@npm:1.103.0"
+"sass@npm:1.103.1":
+  version: 1.103.1
+  resolution: "sass@npm:1.103.1"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -46116,7 +46116,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10/4060bb24f41aa3bbe9c630fb91396f76183b8ee8743483a0403cdd0b4d78afc7c22e7a0df32c2b8647bfc21233ce95e9001ea3977b5989ac0fd0c31b87cf8bc2
+  checksum: 10/b66acf027bbd0e6bfd9eb2a171779ae7c59115d10b2b55d52f547a7835bf63c108879ba699b47bcf5328042067a9e1b7f38141da3b8cd6af8d6805a9b5666609
   languageName: node
   linkType: hard
 
