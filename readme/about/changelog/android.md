@@ -1,5 +1,10 @@
 # Joplin Android Changelog
 
+## [android-v3.7.15](https://github.com/laurent22/joplin/releases/tag/android-v3.7.15) - 2026-12-18T10:00:22Z
+
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password (#17356 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share (#17359 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
 ## [android-v3.7.14](https://github.com/laurent22/joplin/releases/tag/android-v3.7.14) - 2026-11-19T23:05:35Z
 
 - Fixed regression when connecting to Joplin Cloud or Joplin Server.
