@@ -6,8 +6,11 @@ import { unlockNoteLockSession } from '@joplin/lib/services/noteLock/noteLockPro
 import { ExportModule } from '@joplin/lib/services/interop/Module';
 import { ExportModuleOutputFormat, FileSystemItem } from '@joplin/lib/services/interop/types';
 import { Dispatch } from 'redux';
+import { CommandContext } from '@joplin/lib/services/CommandService';
+import { WindowControl } from './gui/WindowCommandsAndDialogs/utils/useWindowControl';
+import { runtime as printRuntime } from './gui/WindowCommandsAndDialogs/commands/print';
+import { runtime as exportPdfRuntime } from './gui/WindowCommandsAndDialogs/commands/exportPdf';
 
-jest.mock('./InteropServiceHelper', () => jest.requireActual('./InteropServiceHelper.ts'));
 jest.mock('./services/bridge', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@joplin/lib/services/noteLock/isNoteLockEnabled', () => ({ __esModule: true, default: () => true }));
 jest.mock('@joplin/lib/services/noteLock/noteLockPrompts', () => ({
@@ -64,38 +67,35 @@ describe('InteropServiceHelper', () => {
 		expect(showMessageBox).not.toHaveBeenCalled();
 	});
 
-	test('notebook export keeps the choice dialog even for one locked note', async () => {
-		const result = await InteropServiceHelper.confirmLockedNoteExport(dispatch, null, ['folder'], true);
+	test.each([
+		{ scope: 'notebook', noteIds: null, folderIds: ['folder'], directSingleNote: true },
+		{ scope: 'all notes', noteIds: null, folderIds: null, directSingleNote: true },
+		{ scope: 'single note without direct UI', noteIds: ['note'], folderIds: null, directSingleNote: false },
+		{ scope: 'multiple selected notes', noteIds: ['note-1', 'note-2'], folderIds: null, directSingleNote: true },
+	])('$scope export keeps the choice dialog', async ({ noteIds, folderIds, directSingleNote }) => {
+		if (!noteIds && !folderIds) jest.spyOn(Folder, 'childrenIds').mockResolvedValue(['folder']);
+		const result = await InteropServiceHelper.confirmLockedNoteExport(dispatch, noteIds, folderIds, directSingleNote);
 
 		expect(result).toBe('skipLocked');
 		expect(showMessageBox).toHaveBeenCalledTimes(1);
 		expect(unlockNoteLockSession).not.toHaveBeenCalled();
 	});
 
-	test('all-notes export keeps the choice dialog', async () => {
-		jest.spyOn(Folder, 'childrenIds').mockResolvedValue(['folder']);
+	test.each([
+		{ command: 'print', runtime: printRuntime, source: 'selection', noteIds: null, choiceExpected: false },
+		{ command: 'print', runtime: printRuntime, source: 'explicit note ID', noteIds: ['note'], choiceExpected: true },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'selection', noteIds: null, choiceExpected: false },
+		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'explicit note ID', noteIds: ['note'], choiceExpected: true },
+	])('$command handles a locked note from the $source', async ({ runtime, noteIds, choiceExpected }) => {
+		const context = { state: { selectedNoteIds: ['note'] }, dispatch } as unknown as CommandContext;
+		const printTo = jest.fn();
+		const control = { printTo } as unknown as WindowControl;
 
-		const result = await InteropServiceHelper.confirmLockedNoteExport(dispatch, null, null, true);
+		await runtime(control).execute(context, noteIds);
 
-		expect(result).toBe('skipLocked');
-		expect(showMessageBox).toHaveBeenCalledTimes(1);
-		expect(unlockNoteLockSession).not.toHaveBeenCalled();
-	});
-
-	test('single-note export without the direct UI option keeps the choice dialog', async () => {
-		const result = await InteropServiceHelper.confirmLockedNoteExport(dispatch, ['note']);
-
-		expect(result).toBe('skipLocked');
-		expect(showMessageBox).toHaveBeenCalledTimes(1);
-		expect(unlockNoteLockSession).not.toHaveBeenCalled();
-	});
-
-	test('exporting multiple selected notes keeps the choice dialog', async () => {
-		const result = await InteropServiceHelper.confirmLockedNoteExport(dispatch, ['note-1', 'note-2'], null, true);
-
-		expect(result).toBe('skipLocked');
-		expect(showMessageBox).toHaveBeenCalledTimes(1);
-		expect(unlockNoteLockSession).not.toHaveBeenCalled();
+		expect(showMessageBox).toHaveBeenCalledTimes(choiceExpected ? 1 : 0);
+		expect(unlockNoteLockSession).toHaveBeenCalledTimes(choiceExpected ? 0 : 1);
+		if (choiceExpected) expect(printTo).not.toHaveBeenCalled();
 	});
 
 	test('shows the choice and unlock prompts before the file picker', async () => {

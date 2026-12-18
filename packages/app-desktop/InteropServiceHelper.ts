@@ -200,8 +200,8 @@ export default class InteropServiceHelper {
 		return `${filename}.${fileExtension}`;
 	}
 
-	// Grouped exports ask whether to omit locked notes. Direct single-note exports and printing
-	// skip the choice dialog, unlocking the session when needed.
+	// The shortcut is for direct single-note actions using a UI selection.
+	// Callers must not enable it for plugin-supplied note IDs.
 	public static async confirmLockedNoteExport(dispatch: Dispatch, noteIds: string[], folderIds: string[] = null, unlockSingleNoteWithoutChoice = false) {
 		if (!isNoteLockEnabled()) return 'export';
 		let hasLockedNotes = false;
@@ -231,8 +231,7 @@ export default class InteropServiceHelper {
 
 		// Backups keep locked notes encrypted, so only the decrypting formats ask.
 		const isBackup = module.format === ExportModuleOutputFormat.Raw || module.format === ExportModuleOutputFormat.Jex;
-		const exportSingleNoteUnprotected = options.isDirectSingleNoteExport && options.sourceNoteIds?.length === 1 && !options.sourceFolderIds?.length;
-		const lockedNoteChoice = isBackup ? 'export' : await this.confirmLockedNoteExport(dispatch, options.sourceNoteIds, options.sourceFolderIds, exportSingleNoteUnprotected);
+		const lockedNoteChoice = isBackup ? 'export' : await this.confirmLockedNoteExport(dispatch, options.sourceNoteIds, options.sourceFolderIds, options.isDirectSingleNoteExport);
 		if (lockedNoteChoice === 'cancel') return;
 
 		let sourceNoteIds = options.sourceNoteIds;
