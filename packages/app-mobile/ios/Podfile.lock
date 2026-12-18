@@ -1699,7 +1699,7 @@ PODS:
     - React
   - react-native-saf-x (3.8.0):
     - React-Core
-  - react-native-safe-area-context (5.8.1):
+  - react-native-safe-area-context (5.9.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1711,8 +1711,8 @@ PODS:
     - React-graphics
     - React-ImageManager
     - React-jsi
-    - react-native-safe-area-context/common (= 5.8.1)
-    - react-native-safe-area-context/fabric (= 5.8.1)
+    - react-native-safe-area-context/common (= 5.9.1)
+    - react-native-safe-area-context/fabric (= 5.9.1)
     - React-NativeModulesApple
     - React-RCTFabric
     - React-renderercss
@@ -1723,7 +1723,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-safe-area-context/common (5.8.1):
+  - react-native-safe-area-context/common (5.9.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1745,7 +1745,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-safe-area-context/fabric (5.8.1):
+  - react-native-safe-area-context/fabric (5.9.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1768,7 +1768,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-vector-icons (13.0.0):
+  - react-native-vector-icons (13.0.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -1790,9 +1790,9 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-vector-icons-fontawesome5 (13.1.3)
-  - react-native-vector-icons-ionicons (13.1.3)
-  - react-native-vector-icons-material-design-icons (13.1.3)
+  - react-native-vector-icons-fontawesome5 (13.1.4)
+  - react-native-vector-icons-ionicons (13.1.4)
+  - react-native-vector-icons-material-design-icons (13.1.4)
   - react-native-vector-icons-material-icons (12.5.0)
   - react-native-version-info (1.1.1):
     - React-Core
@@ -2289,7 +2289,7 @@ PODS:
     - React-Core
   - RNFileViewer (2.1.5):
     - React-Core
-  - RNLocalize (3.7.0):
+  - RNLocalize (3.7.2):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2861,11 +2861,11 @@ SPEC CHECKSUMS:
   react-native-quick-base64: 5c829c9016276132ac03c4d598c8d256b964e6ac
   react-native-rsa-native: a7931cdda1f73a8576a46d7f431378c5550f0c38
   react-native-saf-x: 9f0735be5e61d6f1115da3c7c4ba15a81656c62f
-  react-native-safe-area-context: c4a6d0fbf9c77ee28dab7e4d4c369df7753f20d4
-  react-native-vector-icons: 13bc49b91bc93d9a56f400d647cf3f368ccb1e36
-  react-native-vector-icons-fontawesome5: 8fc01ef47557fd76959033bf2ba7e0258b9ff853
-  react-native-vector-icons-ionicons: d21e610719542689d9c565106643c7a007a0170c
-  react-native-vector-icons-material-design-icons: 92ccc6b85ea78774d7f165d697036ffc166f736b
+  react-native-safe-area-context: 8368d1052ccc8fe8725adfb6a83498c8bdb48250
+  react-native-vector-icons: 0045d5cce6204dded8ccc99c4570fddb925f3e6e
+  react-native-vector-icons-fontawesome5: c0533dab7e7a5a76dd355371df19411f8ef7dcd4
+  react-native-vector-icons-ionicons: cc4bfc451b5d5c61d3c91e05f5a65c097dd0e5cb
+  react-native-vector-icons-material-design-icons: 9e98e87947156bfe95135fb523b62821486044e3
   react-native-vector-icons-material-icons: 8717ed6d0adafdea7a20475dababba112992a372
   react-native-version-info: f0b04e16111c4016749235ff6d9a757039189141
   react-native-webview: 4b1217071d94a56a6f749e25c751e51a1cec25b6
@@ -2911,7 +2911,7 @@ SPEC CHECKSUMS:
   RNDateTimePicker: 7b2738f1e595f83c14580a11c476872755c5befc
   RNDeviceInfo: 4c852998208b60dc192ae3529e5867817719ad1e
   RNFileViewer: 4b5d83358214347e4ab2d4ca8d5c1c90d869e251
-  RNLocalize: f370284ea42c48f29f0d8dd3a7bcc28a04f82155
+  RNLocalize: 74d0d3383e04991641b20342353d0776ce49a563
   RNQuickAction: c2c8f379e614428be0babe4d53a575739667744d
   RNShare: 7344a3a7d4e5df58c356ad0f79e4a3ef1325c635
   RNSVG: 6cae8d4082913be2eb43eaec2a456222c42195ed
