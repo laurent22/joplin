@@ -15,8 +15,8 @@ import Folder from '@joplin/lib/models/Folder';
 import Note from '@joplin/lib/models/Note';
 import ItemList from '../gui/ItemList';
 import HelpButton from '../gui/HelpButton';
-import { surroundKeywords, nextWhitespaceIndex, removeDiacritics, escapeRegExp, KeywordType } from '@joplin/lib/string-utils';
-import { mergeOverlappingIntervals } from '@joplin/lib/ArrayUtils';
+import { surroundKeywords, removeDiacritics, escapeRegExp, KeywordType } from '@joplin/lib/string-utils';
+import loadGotoAnythingFragments from '@joplin/lib/services/search/gotoAnythingFragments';
 import markupLanguageUtils from '@joplin/lib/utils/markupLanguageUtils';
 import focusEditorIfEditorCommand from '@joplin/lib/services/commands/focusEditorIfEditorCommand';
 import Logger from '@joplin/utils/Logger';
@@ -461,36 +461,8 @@ class DialogComponent extends React.PureComponent<Props, State> {
 							let fragments = '...';
 
 							const loadFragments = (markupLanguage: MarkupLanguage, content: string) => {
-								const indices: [number, number][] = [];
 								const body = this.markupToHtml().stripMarkup(markupLanguage, content, { collapseWhiteSpaces: true });
-								const normalizedBody = removeDiacritics(body);
-
-								// Iterate over all matches in the body for each search keyword
-								for (const keywordRegex of keywordRegexes) {
-									for (const match of normalizedBody.matchAll(keywordRegex)) {
-										// Populate 'indices' with [begin index, end index] of each note fragment
-										// Begins at the regex matching index, ends at the next whitespace after seeking 15 characters to the right
-										indices.push([match.index, nextWhitespaceIndex(body, match.index + match[0].length + 15)]);
-										if (indices.length > 20) break;
-									}
-								}
-
-								// Merge multiple overlapping fragments into a single fragment to prevent repeated content
-								// e.g. 'Joplin is a free, open source' and 'open source note taking application'
-								// will result in 'Joplin is a free, open source note taking application'
-								let mergedIndices = mergeOverlappingIntervals(indices, 3);
-
-								// Otherwise earlier stray matches can push the exact phrase out of the snippet
-								const phraseMatch = phraseRegex?.exec(normalizedBody);
-								if (phraseMatch) {
-									const phraseIndices: [number, number] = [phraseMatch.index, nextWhitespaceIndex(body, phraseMatch.index + phraseMatch[0].length + 15)];
-									const others = mergedIndices.filter(f => f[1] < phraseIndices[0] || f[0] > phraseIndices[1]);
-									mergedIndices = [phraseIndices, ...others.slice(0, 2)];
-								}
-
-								fragments = mergedIndices.map((f: [number, number]) => body.slice(f[0], f[1])).join(' ... ');
-								// Add trailing ellipsis if the final fragment doesn't end where the note is ending
-								if (mergedIndices.length && mergedIndices[mergedIndices.length - 1][1] !== body.length) fragments += ' ...';
+								fragments = loadGotoAnythingFragments(body, keywordRegexes, phraseRegex);
 							};
 
 							if (i < limit) { // Display note fragments of search keyword matches
