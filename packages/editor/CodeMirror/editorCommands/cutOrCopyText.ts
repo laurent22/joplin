@@ -1,13 +1,14 @@
 import { isolateHistory } from '@codemirror/commands';
-import { Command } from '@codemirror/view';
+import { EditorView } from '@codemirror/view';
+import { noteIdFacet } from '../extensions/selectedNoteIdExtension';
 
 export enum ClipboardAction {
 	Cut = 'cut',
 	Copy = 'copy',
 }
 
-type OnWriteClipboard = (text: string)=> void;
-const cutOrCopyText = (onWriteClipboard: OnWriteClipboard, action: ClipboardAction): Command => (view) => {
+type OnWriteClipboard = (text: string)=> Promise<void>;
+const cutOrCopyText = (onWriteClipboard: OnWriteClipboard, action: ClipboardAction) => async (view: EditorView) => {
 	const state = view.state;
 	const selections = state.selection.ranges.map(range => (
 		state.sliceDoc(range.from, range.to)
@@ -16,12 +17,12 @@ const cutOrCopyText = (onWriteClipboard: OnWriteClipboard, action: ClipboardActi
 
 	const cutTransactions = [];
 	if (nonEmptySelections.length > 0) {
-		onWriteClipboard(nonEmptySelections.join('\n'));
+		await onWriteClipboard(nonEmptySelections.join('\n'));
 
 		cutTransactions.push(state.replaceSelection(''));
 	} else {
 		const selectedLine = state.doc.lineAt(state.selection.main.anchor);
-		onWriteClipboard(`${selectedLine.text}\n`);
+		await onWriteClipboard(`${selectedLine.text}\n`);
 
 		cutTransactions.push({
 			changes: [{
@@ -37,7 +38,9 @@ const cutOrCopyText = (onWriteClipboard: OnWriteClipboard, action: ClipboardActi
 		userEvent: 'delete.cut',
 	});
 
-	if (action === ClipboardAction.Cut) {
+	const isDocUnchanged = state.doc === view.state.doc;
+	const isNoteUnchanged = state.facet(noteIdFacet) === view.state.facet(noteIdFacet);
+	if (action === ClipboardAction.Cut && isDocUnchanged && isNoteUnchanged) {
 		view.dispatch(...cutTransactions);
 	}
 

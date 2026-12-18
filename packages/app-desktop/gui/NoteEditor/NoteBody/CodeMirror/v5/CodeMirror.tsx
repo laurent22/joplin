@@ -24,7 +24,6 @@ import { themeStyle } from '@joplin/lib/theme';
 import { ThemeAppearance } from '@joplin/lib/themes/type';
 import dialogs from '../../../../dialogs';
 import { MarkupToHtml } from '@joplin/renderer';
-import { clipboard } from 'electron';
 
 import { reg } from '@joplin/lib/registry';
 import ErrorBoundary from '../../../../ErrorBoundary';
@@ -179,13 +178,13 @@ function CodeMirror(props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 							return editorRef.current.replaceSelection(value);
 						},
 						textCopy: () => {
-							editorCopyText();
+							return editorCopyText();
 						},
 						textCut: () => {
-							editorCutText();
+							return editorCutText();
 						},
 						textPaste: () => {
-							editorPaste();
+							return editorPaste();
 						},
 						textSelectAll: () => {
 							return editorRef.current.execCommand('selectAll');
@@ -283,7 +282,7 @@ function CodeMirror(props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		// eslint-disable-next-line @seiyab/react-hooks/exhaustive-deps -- Old code before rule was applied
 	}, [props.content, props.visiblePanes, props.contentMarkupLanguage, addListItem, wrapSelectionWithStrings, setEditorPercentScroll, setViewerPercentScroll, resetScroll]);
 
-	const onEditorPaste = useCallback(async (event: { preventDefault: ()=> void } | null = null) => {
+	const onEditorPaste = useCallback(async (event: ClipboardEvent | null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
 		if (!resourceMds.length) return;
 		if (editorRef.current) {
@@ -295,14 +294,14 @@ function CodeMirror(props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 		if (editorRef.current) {
 			const selections = editorRef.current.getSelections();
 			if (selections.length > 0 && selections[0]) {
-				clipboard.writeText(selections[0]);
+				void shim.clipboard.writeText(selections[0]);
 				// Easy way to wipe out just the first selection
 				selections[0] = '';
 				editorRef.current.replaceSelections(selections);
 			} else {
 				const cursor = editorRef.current.getCursor();
 				const line = editorRef.current.getLine(cursor.line);
-				clipboard.writeText(`${line}\n`);
+				void shim.clipboard.writeText(`${line}\n`);
 				const startLine = editorRef.current.getCursor('head');
 				startLine.ch = 0;
 				const endLine = {
@@ -322,27 +321,27 @@ function CodeMirror(props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 			// Handle the case when there is a selection - copy the selection to the clipboard
 			// When there is no selection, the selection array contains an empty string.
 			if (selections.length > 0 && selections[0]) {
-				clipboard.writeText(selections[0]);
+				void shim.clipboard.writeText(selections[0]);
 			} else {
 				// This is the case when there is no selection - copy the current line to the clipboard
 				const cursor = editorRef.current.getCursor();
 				const line = editorRef.current.getLine(cursor.line);
-				clipboard.writeText(line);
+				void shim.clipboard.writeText(line);
 			}
 		}
 	}, []);
 
 	const editorPasteText = useCallback(async () => {
 		if (editorRef.current) {
-			const pastedText = clipboard.readText();
+			const pastedText = await shim.clipboard.readText();
 			const resourceMd = plainTextLooksLikeAffinityImageData(pastedText) ? await getResourceFromClipboardImage() : null;
 			const modifiedMd = resourceMd || await Note.replaceResourceExternalToInternalLinks(pastedText, { useAbsolutePaths: true });
 			editorRef.current.replaceSelection(modifiedMd);
 		}
 	}, []);
 
-	const editorPaste = useCallback(() => {
-		const clipboardText = clipboard.readText();
+	const editorPaste = useCallback(async () => {
+		const clipboardText = await shim.clipboard.readText();
 
 		if (clipboardText) {
 			void editorPasteText();

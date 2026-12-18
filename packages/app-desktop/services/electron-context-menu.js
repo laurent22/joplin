@@ -37,6 +37,10 @@ const removeUnusedMenuItems = menuTemplate => {
 };
 
 const create = (win, options) => {
+	// Joplin change: Electron 44 removed the renderer-process clipboard API, and the main-process
+	// one is now async. Callers in the renderer must provide a clipboard.
+	const clipboard = options.clipboard || electron.clipboard;
+
 	webContents(win).on('context-menu', (event, props) => {
 		if (typeof options.shouldShowMenu === 'function' && options.shouldShowMenu(event, props) === false) {
 			return;
@@ -71,8 +75,10 @@ const create = (win, options) => {
 				visible: props.isEditable,
 				click(menuItem) {
 					props.selectionText = menuItem.transform ? menuItem.transform(props.selectionText) : props.selectionText;
-					electron.clipboard.writeText(props.selectionText);
-					webContents(win).delete();
+					void (async () => {
+						webContents(win).delete();
+						await clipboard.writeText(props.selectionText);
+					})();
 				},
 			}),
 			copy: decorateMenuItem({
@@ -82,7 +88,7 @@ const create = (win, options) => {
 				visible: props.isEditable || hasText,
 				click(menuItem) {
 					props.selectionText = menuItem.transform ? menuItem.transform(props.selectionText) : props.selectionText;
-					electron.clipboard.writeText(props.selectionText);
+					void clipboard.writeText(props.selectionText);
 				},
 			}),
 			paste: decorateMenuItem({
@@ -91,9 +97,11 @@ const create = (win, options) => {
 				enabled: editFlags.canPaste,
 				visible: props.isEditable,
 				click(menuItem) {
-					let clipboardContent = electron.clipboard.readText(props.selectionText);
-					clipboardContent = menuItem.transform ? menuItem.transform(clipboardContent) : clipboardContent;
-					webContents(win).insertText(clipboardContent);
+					void (async () => {
+						let clipboardContent = await clipboard.readText();
+						clipboardContent = menuItem.transform ? menuItem.transform(clipboardContent) : clipboardContent;
+						webContents(win).insertText(clipboardContent);
+					})();
 				},
 			}),
 			saveImage: decorateMenuItem({
@@ -121,10 +129,7 @@ const create = (win, options) => {
 				click(menuItem) {
 					props.linkURL = menuItem.transform ? menuItem.transform(props.linkURL) : props.linkURL;
 
-					electron.clipboard.write({
-						bookmark: props.linkText,
-						text: props.linkURL,
-					});
+					void clipboard.writeText(props.linkURL);
 				},
 			}),
 			copyImage: decorateMenuItem({
@@ -142,10 +147,7 @@ const create = (win, options) => {
 				click(menuItem) {
 					props.srcURL = menuItem.transform ? menuItem.transform(props.srcURL) : props.srcURL;
 
-					electron.clipboard.write({
-						bookmark: props.srcURL,
-						text: props.srcURL,
-					});
+					void clipboard.writeText(props.srcURL);
 				},
 			}),
 			inspect: () => ({

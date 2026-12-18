@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { CSSProperties } from 'react';
 import { connect } from 'react-redux';
-import { clipboard } from 'electron';
 import ExtensionBadge from './ExtensionBadge';
 import { themeStyle } from '@joplin/lib/theme';
 import { _ } from '@joplin/lib/locale';
@@ -36,8 +35,8 @@ class ClipperConfigScreenComponent extends React.Component<Props> {
 		void ClipperServer.instance().start();
 	}
 
-	private copyToken_click() {
-		clipboard.writeText(this.props.apiToken);
+	private async copyToken_click() {
+		await shim.clipboard.writeText(this.props.apiToken);
 
 		void shim.showMessageBox(_('Token has been copied to the clipboard!'), { type: MessageBoxType.Info });
 	}

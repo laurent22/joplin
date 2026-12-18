@@ -1,48 +1,38 @@
 /* eslint-disable multiline-comment-style */
 
+import type { ClipboardApi, ClipboardData } from '../../../shim';
 import { ClipboardContent } from './types';
 
-interface ElectronClipboardLike {
-	readText(): string;
-	writeText(text: string): void;
-	readHTML(): string;
-	writeHTML(html: string): void;
-	readImage(): { toDataURL(): string } | null;
-	writeImage(image: unknown): void;
-	availableFormats(): string[];
-	write(data: Record<string, unknown>): void;
-}
-
 interface ElectronNativeImageLike {
-	createFromDataURL(dataUrl: string): unknown;
+	createFromDataURL(dataUrl: string): { toPNG(): Buffer };
 }
 
 export default class JoplinClipboard {
 
-	private electronClipboard_: ElectronClipboardLike = null;
-	private electronNativeImage_: ElectronNativeImageLike = null;
+	private clipboard_: ClipboardApi = null;
+	private nativeImage_: ElectronNativeImageLike = null;
 
-	public constructor(electronClipboard: ElectronClipboardLike, electronNativeImage: ElectronNativeImageLike) {
-		this.electronClipboard_ = electronClipboard;
-		this.electronNativeImage_ = electronNativeImage;
+	public constructor(clipboardApi: ClipboardApi, electronNativeImage: ElectronNativeImageLike) {
+		this.clipboard_ = clipboardApi;
+		this.nativeImage_ = electronNativeImage;
 	}
 
 	public async readText(): Promise<string> {
-		return this.electronClipboard_.readText();
+		return this.clipboard_.readText();
 	}
 
 	public async writeText(text: string): Promise<void> {
-		this.electronClipboard_.writeText(text);
+		await this.clipboard_.writeText(text);
 	}
 
 	/** <span class="platform-desktop">desktop</span> */
 	public async readHtml(): Promise<string> {
-		return this.electronClipboard_.readHTML();
+		return this.clipboard_.readHTML();
 	}
 
 	/** <span class="platform-desktop">desktop</span> */
 	public async writeHtml(html: string): Promise<void> {
-		this.electronClipboard_.writeHTML(html);
+		await this.clipboard_.write({ html });
 	}
 
 	/**
@@ -51,8 +41,10 @@ export default class JoplinClipboard {
 	 * <span class="platform-desktop">desktop</span>
 	 */
 	public async readImage(): Promise<string> {
-		const image = this.electronClipboard_.readImage();
-		return image ? image.toDataURL() : '';
+		const { image } = await this.clipboard_.read({ image: true });
+		if (!image) return '';
+		const base64 = Buffer.from(await image.arrayBuffer()).toString('base64');
+		return `data:${image.type};base64,${base64}`;
 	}
 
 	/**
@@ -61,7 +53,7 @@ export default class JoplinClipboard {
 	 * <span class="platform-desktop">desktop</span>
 	 */
 	public async writeImage(dataUrl: string): Promise<void> {
-		this.electronClipboard_.writeImage(this.electronNativeImage_.createFromDataURL(dataUrl));
+		await this.clipboard_.writeImage(this.dataUrlToPng_(dataUrl));
 	}
 
 	/**
@@ -70,7 +62,7 @@ export default class JoplinClipboard {
 	 * For example [ 'text/plain', 'text/html' ]
 	 */
 	public async availableFormats(): Promise<string[]> {
-		return this.electronClipboard_.availableFormats();
+		return this.clipboard_.availableFormats();
 	}
 
 	/**
@@ -88,7 +80,7 @@ export default class JoplinClipboard {
 	 * ```
 	 */
 	public async write(content: ClipboardContent): Promise<void> {
-		const clipboardData: Record<string, unknown> = {};
+		const clipboardData: ClipboardData = {};
 
 		if (content.text !== undefined) {
 			clipboardData.text = content.text;
@@ -99,13 +91,20 @@ export default class JoplinClipboard {
 		}
 
 		if (content.image !== undefined) {
-			clipboardData.image = this.electronNativeImage_.createFromDataURL(content.image);
+			clipboardData.image = this.dataUrlToPng_(content.image);
 		}
 
 		// Only write to clipboard if there's actually data to write
 		if (Object.keys(clipboardData).length > 0) {
-			this.electronClipboard_.write(clipboardData);
+			await this.clipboard_.write(clipboardData);
 		}
+	}
+
+	private dataUrlToPng_(dataUrl: string) {
+		if (!this.nativeImage_) throw new Error('Images are not supported on this platform');
+
+		const png = this.nativeImage_.createFromDataURL(dataUrl).toPNG();
+		return new Blob([png as BlobPart], { type: 'image/png' });
 	}
 
 }

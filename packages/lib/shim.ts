@@ -93,6 +93,32 @@ export interface HttpAgentOptions {
 	publicNetworkOnly?: boolean;
 }
 
+export interface ClipboardData {
+	text?: string;
+	html?: string;
+	image?: Blob;
+}
+
+export interface ClipboardReadOptions {
+	image?: boolean;
+	text?: boolean;
+	html?: boolean;
+}
+
+export interface ClipboardReadResult extends ClipboardData {
+	formats: string[];
+}
+
+export interface ClipboardApi {
+	read(_options: ClipboardReadOptions): Promise<ClipboardReadResult>;
+	write(_data: ClipboardData): Promise<void>;
+	readText(): Promise<string>;
+	readHTML(): Promise<string>;
+	availableFormats(): Promise<string[]>;
+	writeText(text: string): Promise<void>;
+	writeImage(image: Blob): Promise<void>;
+}
+
 let isTestingEnv_ = false;
 
 // We need to ensure that there's only one instance of React being used by all
@@ -550,6 +576,21 @@ const shim = {
 	clearTimeout: (_id: any): void => {
 		throw new Error('Not implemented');
 	},
+
+	// Platforms only need to implement read() and write().
+	clipboard: {
+		read: async (_options: ClipboardReadOptions): Promise<ClipboardReadResult> => {
+			throw new Error('Not implemented: clipboard.read');
+		},
+		write: async (_data: ClipboardData) => {
+			throw new Error('Not implemented: clipboard.write');
+		},
+		readText: async (): Promise<string> => (await shim.clipboard.read({ text: true })).text ?? '',
+		readHTML: async (): Promise<string> => (await shim.clipboard.read({ html: true })).html ?? '',
+		availableFormats: async (): Promise<string[]> => (await shim.clipboard.read({ })).formats,
+		writeText: (text: string): Promise<void> => shim.clipboard.write({ text }),
+		writeImage: (image: Blob): Promise<void> => shim.clipboard.write({ image }),
+	} as ClipboardApi,
 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See clearTimeout
 	clearInterval: (_id: any): void => {

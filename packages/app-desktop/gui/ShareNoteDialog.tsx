@@ -18,8 +18,8 @@ import useShareStatusMessage from '@joplin/lib/components/shared/ShareNoteDialog
 import useEncryptionWarningMessage from '@joplin/lib/components/shared/ShareNoteDialog/useEncryptionWarningMessage';
 import { SharingStatus } from '@joplin/lib/components/shared/ShareNoteDialog/types';
 import useIsPublished from '@joplin/lib/components/shared/ShareNoteDialog/useIsPublished';
-import { clipboard } from 'electron';
 import isPublishBlockedByE2ee from '@joplin/lib/components/shared/ShareNoteDialog/isPublishBlockedByE2ee';
+import shim from '@joplin/lib/shim';
 
 interface Props {
 	themeId: number;
@@ -62,8 +62,8 @@ export function ShareNoteDialog(props: Props) {
 		props.onClose();
 	};
 
-	const onCopyLinks = useCallback((links: string[]) => {
-		clipboard.writeText(links.join('\n'));
+	const onCopyLinks = useCallback(async (links: string[]) => {
+		await shim.clipboard.writeText(links.join('\n'));
 	}, []);
 
 	const shareLinkButton_click = useOnShareLinkClick({

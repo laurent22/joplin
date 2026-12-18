@@ -4,6 +4,10 @@ import setFilePickerResponse from './util/setFilePickerResponse';
 import waitForNextOpenPath from './util/waitForNextOpenPath';
 import { basename, join } from 'path';
 import { writeFile } from 'fs-extra';
+import mockContextMenu from './util/mockContextMenu';
+import mockClipboard, { MockClipboardContent } from './util/mockClipboard';
+
+const testImagePath = join(__dirname, 'resources', 'test.png');
 
 test.describe('richTextEditor', () => {
 	test('should preserve text size in OneNote outlines with and without ink', async ({ electronApp, mainWindow, profileDirectory }) => {
@@ -400,6 +404,44 @@ test.describe('richTextEditor', () => {
 		await expect.poll(
 			() => richTextEditor.getSearchMatches(),
 		).toHaveLength(2);
+	});
+
+	test('should show paste items in the Rich Text Editor context menu only when there is something to paste', async ({ mainWindow, electronApp }) => {
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Test note');
+		const richTextEditor = await mainScreen.noteEditor.showRichTextEditor();
+		await richTextEditor.typeText('Test');
+
+		const contextMenu = await mockContextMenu(electronApp);
+		const pasteItemsFor = async (content: MockClipboardContent) => {
+			await mockClipboard(electronApp, content);
+			await richTextEditor.body.getByText('Test').click({ button: 'right' });
+			const labels = await contextMenu.nextMenuLabels();
+			return labels.filter(label => label.startsWith('Paste'));
+		};
+
+		expect(await pasteItemsFor({ text: 'Text' })).toEqual(['Paste', 'Paste as text']);
+		expect(await pasteItemsFor({ html: '<b>HTML</b>' })).toEqual(['Paste', 'Paste as text']);
+		expect(await pasteItemsFor({ image: { path: testImagePath } })).toEqual(['Paste']);
+		expect(await pasteItemsFor({})).toEqual([]);
+	});
+
+	test('should support cut from the Rich Text Editor context menu', async ({ mainWindow, electronApp }) => {
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Test note');
+		const richTextEditor = await mainScreen.noteEditor.showRichTextEditor();
+		await richTextEditor.typeText('Cut this');
+
+		const { expectClipboardToMatch } = await mockClipboard(electronApp, { text: 'Initial' });
+		const contextMenu = await mockContextMenu(electronApp);
+
+		const paragraph = richTextEditor.body.getByText('Cut this');
+		await paragraph.selectText();
+		await paragraph.click({ button: 'right' });
+		await contextMenu.clickItem({ label: 'Cut' });
+
+		await expectClipboardToMatch('Cut this');
+		await expect(richTextEditor.body).not.toContainText('Cut this');
 	});
 });
 

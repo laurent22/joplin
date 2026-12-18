@@ -10,12 +10,12 @@ import bridge from '../../services/bridge';
 import BaseModel from '@joplin/lib/BaseModel';
 import Note from '@joplin/lib/models/Note';
 import Setting from '@joplin/lib/models/Setting';
-import { clipboard } from 'electron';
 import { Dispatch } from 'redux';
 import { NoteEntity } from '@joplin/lib/services/database/types';
 import { MarkupLanguage } from '@joplin/renderer';
 import hasLockedNoteWhileSessionLocked from '@joplin/lib/services/noteLock/hasLockedNoteWhileSessionLocked';
 import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
+import shim from '@joplin/lib/shim';
 
 const Menu = bridge().Menu;
 const MenuItem = bridge().MenuItem;
@@ -132,7 +132,7 @@ export default class NoteListUtils {
 							const note = await Note.load(noteIds[i]);
 							links.push(Note.markdownTag(note));
 						}
-						clipboard.writeText(links.join(' '));
+						await shim.clipboard.writeText(links.join(' '));
 					},
 				}),
 			);
@@ -142,7 +142,7 @@ export default class NoteListUtils {
 					new MenuItem({
 						label: _('Copy external link'),
 						click: () => {
-							clipboard.writeText(getNoteCallbackUrl(noteIds[0]));
+							void shim.clipboard.writeText(getNoteCallbackUrl(noteIds[0]));
 						},
 					}),
 				);

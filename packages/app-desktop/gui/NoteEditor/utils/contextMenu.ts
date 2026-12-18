@@ -1,7 +1,7 @@
 import ResourceEditWatcher from '@joplin/lib/services/ResourceEditWatcher/index';
 import { Dispatch } from 'redux';
 import { _ } from '@joplin/lib/locale';
-import { copyHtmlToClipboard } from './clipboardUtils';
+import { htmlToClipboardData } from './clipboardUtils';
 import bridge from '../../../services/bridge';
 import { ContextMenuItemType, ContextMenuOptions, ContextMenuItems, resourceInfo, textToDataUri, svgUriToPng, svgDimensions, buildMenuItems, ContextMenuItem } from './contextMenuUtils';
 const Menu = bridge().Menu;
@@ -18,15 +18,12 @@ import { openFileWithExternalEditor } from '@joplin/lib/services/ExternalEditWat
 import CommandService from '@joplin/lib/services/CommandService';
 import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
 import * as fs from 'fs-extra';
-import { clipboard } from 'electron';
 import { toSystemSlashes } from '@joplin/lib/path-utils';
 
-function handleCopyToClipboard(options: ContextMenuOptions) {
-	if (options.textToCopy) {
-		clipboard.writeText(options.textToCopy);
-	} else if (options.htmlToCopy) {
-		copyHtmlToClipboard(options.htmlToCopy);
-	}
+function clipboardDataFromOptions(options: ContextMenuOptions) {
+	if (options.textToCopy) return { text: options.textToCopy };
+	if (options.htmlToCopy) return htmlToClipboardData(options.htmlToCopy);
+	return null;
 }
 
 async function saveFileData(data: string | NodeJS.ArrayBufferView, filename: string) {
@@ -233,7 +230,7 @@ export function menuItems(dispatch: Dispatch): ContextMenuItems {
 					if (resourcePath) path = toSystemSlashes(resourcePath);
 				}
 				if (!path) return;
-				clipboard.writeText(path);
+				await shim.clipboard.writeText(path);
 			},
 			isActive: (itemType: ContextMenuItemType) => itemType === ContextMenuItemType.Image || itemType === ContextMenuItemType.Resource,
 		},
@@ -242,14 +239,14 @@ export function menuItems(dispatch: Dispatch): ContextMenuItems {
 			onAction: async (options: ContextMenuOptions) => {
 				const { resourcePath } = await resourceInfo(options);
 				const image = bridge().createImageFromPath(resourcePath);
-				clipboard.writeImage(image);
+				await shim.clipboard.writeImage(new Blob([image.toPNG() as Buffer<ArrayBuffer>], { type: 'image/png' }));
 			},
 			isActive: (itemType: ContextMenuItemType, options: ContextMenuOptions) => !options.textToCopy && itemType === ContextMenuItemType.Image,
 		},
 		copyLinkUrl: {
 			label: _('Copy Link Address'),
 			onAction: async (options: ContextMenuOptions) => {
-				clipboard.writeText(options.linkToCopy !== null ? options.linkToCopy : options.textToCopy);
+				await shim.clipboard.writeText(options.linkToCopy !== null ? options.linkToCopy : options.textToCopy);
 			},
 			isActive: (itemType: ContextMenuItemType, options: ContextMenuOptions) => itemType === ContextMenuItemType.Link || !!options.linkToCopy,
 		},
@@ -257,15 +254,25 @@ export function menuItems(dispatch: Dispatch): ContextMenuItems {
 		cut: {
 			label: _('Cut'),
 			onAction: async (options: ContextMenuOptions) => {
-				handleCopyToClipboard(options);
+				// Avoid race conditions:
+				// - Convert before modifying so that an error cancels the cut.
+				// - Copy (which is async) after modifying so that the modification step doesn't delete the wrong
+				//   thing (e.g. a background change from sync).
+				const clipboardData = clipboardDataFromOptions(options);
 				options.insertContent('');
+				if (clipboardData) {
+					await shim.clipboard.write(clipboardData);
+				}
 			},
 			isActive: (itemType: ContextMenuItemType, options: ContextMenuOptions) => itemType !== ContextMenuItemType.Image && (!options.isReadOnly && (!!options.textToCopy || !!options.htmlToCopy)),
 		},
 		copy: {
 			label: _('Copy'),
 			onAction: async (options: ContextMenuOptions) => {
-				handleCopyToClipboard(options);
+				const clipboardData = clipboardDataFromOptions(options);
+				if (clipboardData) {
+					await shim.clipboard.write(clipboardData);
+				}
 			},
 			isActive: (itemType: ContextMenuItemType, options: ContextMenuOptions) => itemType !== ContextMenuItemType.Image && (!!options.textToCopy || !!options.htmlToCopy),
 		},
@@ -274,14 +281,14 @@ export function menuItems(dispatch: Dispatch): ContextMenuItems {
 			onAction: async (_options: ContextMenuOptions) => {
 				bridge().activeWindow().webContents.paste();
 			},
-			isActive: (_itemType: ContextMenuItemType, options: ContextMenuOptions) => !options.isReadOnly && clipboard.availableFormats().length > 0,
+			isActive: (_itemType: ContextMenuItemType, options: ContextMenuOptions) => !options.isReadOnly && options.clipboardAvailableFormats.length > 0,
 		},
 		pasteAsText: {
 			label: _('Paste as text'),
 			onAction: async (options: ContextMenuOptions) => {
 				options.fireEditorEvent(TinyMceEditorEvents.PasteAsText);
 			},
-			isActive: (_itemType: ContextMenuItemType, options: ContextMenuOptions) => !options.isReadOnly && (!!clipboard.readText() || !!clipboard.readHTML()),
+			isActive: (_itemType: ContextMenuItemType, options: ContextMenuOptions) => !options.isReadOnly && options.clipboardAvailableFormats.some(f => f === 'text/plain' || f === 'text/html'),
 		},
 	};
 }
