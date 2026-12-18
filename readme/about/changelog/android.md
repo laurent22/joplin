@@ -1,5 +1,31 @@
 # Joplin Android Changelog
 
+## [android-v3.8.4](https://github.com/laurent22/joplin/releases/tag/android-v3.8.4) - 2026-12-18T11:11:50Z
+
+- New: Add support for changing the notebook icon (#17118 by [@mrjo118](https://github.com/mrjo118))
+- Improved: Api: Return a 404 error when requesting resources with no local file (#17367 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Improved: Avoid revealing Markdown source when rendering is enabled and the editor is unfocused (#17258 by [@mrjo118](https://github.com/mrjo118))
+- Improved: Confirm before locking or removing the lock from a single note (#17122) (#17121 by [@keshav0479](https://github.com/keshav0479))
+- Improved: Held-back unencrypted uploads: banner and dialogs talk about publishing even when the cause is a notebook shared without encryption (#17176) (#17152 by [@Rygaa](https://github.com/Rygaa))
+- Improved: Migrate locked note history and keep the synced key in backups during a note lock key migration (#17081) (#16959 by [@keshav0479](https://github.com/keshav0479))
+- Improved: Open a note in the default editor state after unlocking the session for a locked note (#17299 by [@mrjo118](https://github.com/mrjo118))
+- Improved: Turn off plugins with a known security issue, and let users turn them back on (#17364)
+- Improved: Update mermaid to 12.2.0 (#17208) (#15134 by sysescool)
+- Fixed: Don't show an error when rejecting a share invitation that no longer exists (#17228) (#16943 by [@Rygaa](https://github.com/Rygaa))
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password (#17356 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix decryption failure error shown for resources in encrypted readonly shares (#17266 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix images not displayed in plugin views on iOS (7497f0f)
+- Fixed: Fix no auto scrolling when using inline search in the RTE (#17201) (#15429 by [@mrjo118](https://github.com/mrjo118))
+- Fixed: Fix pressing enter at the start of a list item removes the trailing space, breaking list continuation (#17260 by [@mrjo118](https://github.com/mrjo118))
+- Fixed: Make the reveal in notebook feature consider trashed notes and conflicts correctly (#17200) (#17173 by [@mrjo118](https://github.com/mrjo118))
+- Fixed: Send a Joplin User-Agent header in requests to Joplin Server / Cloud (#17106) (#16957 by [@Rygaa](https://github.com/Rygaa))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share (#17359 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
+## [android-v3.7.15](https://github.com/laurent22/joplin/releases/tag/android-v3.7.15) - 2026-12-18T10:00:22Z
+
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password (#17356 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share (#17359 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
 ## [android-v3.8.3](https://github.com/laurent22/joplin/releases/tag/android-v3.8.3) - 2026-11-27T10:18:37Z
 
 - Fixed: Fix WebDAV and OneDrive sync on Android (#17214) (#17209 by [@mrjo118](https://github.com/mrjo118))

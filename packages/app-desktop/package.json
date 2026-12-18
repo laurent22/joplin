@@ -1,6 +1,6 @@
 {
   "name": "@joplin/app-desktop",
-  "version": "3.8.5",
+  "version": "3.8.6",
   "installConfig": {
     "hoistingLimits": "workspaces"
   },
@@ -167,7 +167,7 @@
     "@types/jest": "30.0.0",
     "@types/markdown-it": "13.0.9",
     "@types/mustache": "4.2.6",
-    "@types/node": "24.13.5",
+    "@types/node": "24.13.6",
     "@types/react": "19.1.10",
     "@types/react-dom": "19.1.7",
     "@types/react-redux": "7.1.34",
