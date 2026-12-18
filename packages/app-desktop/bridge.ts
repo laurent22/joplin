@@ -708,7 +708,6 @@ export class Bridge {
 			if (text !== undefined) data.push(['text/plain', text]);
 			if (html !== undefined) data.push(['text/html', html]);
 			if (image) {
-				// Avoid using image.type as a key: Other types can write files or raw data to the clipboard.
 				if (!image.type.startsWith('image/')) throw new Error(`Unsupported clipboard image type: ${image.type}`);
 				data.push([image.type, new Blob([image.array], { type: image.type })]);
 			}

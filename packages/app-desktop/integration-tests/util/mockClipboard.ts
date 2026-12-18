@@ -22,8 +22,7 @@ export interface MockClipboardContent {
 	text?: string;
 	html?: string;
 	image?: ImageData;
-	// Additional content, by MIME type
-	otherFormats?: Record<string, string>;
+	otherFormats?: { [mime: string]: string };
 }
 
 // Replaces the main-process Electron clipboard API with an in-memory mock.
