@@ -306,56 +306,57 @@ export const runIntegrationTests = async (silent = false, testPerformance = fals
 	const encryptionEnabled = getEncryptionEnabled();
 	serviceInstance = EncryptionService.instance();
 	BaseItem.encryptionService_ = EncryptionService.instance();
-	setEncryptionEnabled(true);
+	if (!encryptionEnabled) setEncryptionEnabled(true);
 
-	log('Testing bufferToString...');
-	checkBufferToString();
+	try {
+		log('Testing bufferToString...');
+		checkBufferToString();
 
-	log('Testing shim.randomBytes...');
-	await checkRandomBytes();
+		log('Testing shim.randomBytes...');
+		await checkRandomBytes();
 
-	log('Decrypting using known data...');
-	for (const testLabel in decryptTestData) {
-		log(`Running decrypt test data case ${testLabel}...`);
-		await checkDecryptTestData(decryptTestData[testLabel], { silent, testLabel, throwOnError: true });
-	}
-
-	log('Decrypting using local data...');
-	const newData = await createDecryptTestData();
-	await checkDecryptTestData(newData, { silent, throwOnError: true });
-
-	// The performance test is very slow so it is disabled by default.
-	if (testPerformance) {
-		log('Testing performance...');
-		if (shim.mobilePlatform() === '') {
-			await testStringPerformance(EncryptionMethod.StringV1, 100, 1000);
-			await testStringPerformance(EncryptionMethod.StringV1, 1000000, 10);
-			await testStringPerformance(EncryptionMethod.StringV1, 5000000, 10);
-			await testStringPerformance(EncryptionMethod.SJCL1a, 100, 1000);
-			await testStringPerformance(EncryptionMethod.SJCL1a, 1000000, 10);
-			await testStringPerformance(EncryptionMethod.SJCL1a, 5000000, 10);
-			await testFilePerformance(EncryptionMethod.FileV1, 100, 1000);
-			await testFilePerformance(EncryptionMethod.FileV1, 1000000, 3);
-			await testFilePerformance(EncryptionMethod.FileV1, 5000000, 3);
-			await testFilePerformance(EncryptionMethod.SJCL1a, 100, 1000);
-			await testFilePerformance(EncryptionMethod.SJCL1a, 1000000, 3);
-			await testFilePerformance(EncryptionMethod.SJCL1a, 5000000, 3);
-		} else {
-			await testStringPerformance(EncryptionMethod.StringV1, 100, 100);
-			await testStringPerformance(EncryptionMethod.StringV1, 500000, 3);
-			await testStringPerformance(EncryptionMethod.StringV1, 1000000, 3);
-			await testStringPerformance(EncryptionMethod.SJCL1a, 100, 100);
-			await testStringPerformance(EncryptionMethod.SJCL1a, 500000, 3);
-			await testStringPerformance(EncryptionMethod.SJCL1a, 1000000, 3);
-			await testFilePerformance(EncryptionMethod.FileV1, 100, 100);
-			await testFilePerformance(EncryptionMethod.FileV1, 100000, 3);
-			await testFilePerformance(EncryptionMethod.FileV1, 500000, 3);
-			await testFilePerformance(EncryptionMethod.SJCL1a, 100, 100);
-			await testFilePerformance(EncryptionMethod.SJCL1a, 100000, 3);
-			await testFilePerformance(EncryptionMethod.SJCL1a, 500000, 3);
+		log('Decrypting using known data...');
+		for (const testLabel in decryptTestData) {
+			log(`Running decrypt test data case ${testLabel}...`);
+			await checkDecryptTestData(decryptTestData[testLabel], { silent, testLabel, throwOnError: true });
 		}
 
-	}
+		log('Decrypting using local data...');
+		const newData = await createDecryptTestData();
+		await checkDecryptTestData(newData, { silent, throwOnError: true });
 
-	setEncryptionEnabled(encryptionEnabled);
+		// The performance test is very slow so it is disabled by default.
+		if (testPerformance) {
+			log('Testing performance...');
+			if (shim.mobilePlatform() === '') {
+				await testStringPerformance(EncryptionMethod.StringV1, 100, 1000);
+				await testStringPerformance(EncryptionMethod.StringV1, 1000000, 10);
+				await testStringPerformance(EncryptionMethod.StringV1, 5000000, 10);
+				await testStringPerformance(EncryptionMethod.SJCL1a, 100, 1000);
+				await testStringPerformance(EncryptionMethod.SJCL1a, 1000000, 10);
+				await testStringPerformance(EncryptionMethod.SJCL1a, 5000000, 10);
+				await testFilePerformance(EncryptionMethod.FileV1, 100, 1000);
+				await testFilePerformance(EncryptionMethod.FileV1, 1000000, 3);
+				await testFilePerformance(EncryptionMethod.FileV1, 5000000, 3);
+				await testFilePerformance(EncryptionMethod.SJCL1a, 100, 1000);
+				await testFilePerformance(EncryptionMethod.SJCL1a, 1000000, 3);
+				await testFilePerformance(EncryptionMethod.SJCL1a, 5000000, 3);
+			} else {
+				await testStringPerformance(EncryptionMethod.StringV1, 100, 100);
+				await testStringPerformance(EncryptionMethod.StringV1, 500000, 3);
+				await testStringPerformance(EncryptionMethod.StringV1, 1000000, 3);
+				await testStringPerformance(EncryptionMethod.SJCL1a, 100, 100);
+				await testStringPerformance(EncryptionMethod.SJCL1a, 500000, 3);
+				await testStringPerformance(EncryptionMethod.SJCL1a, 1000000, 3);
+				await testFilePerformance(EncryptionMethod.FileV1, 100, 100);
+				await testFilePerformance(EncryptionMethod.FileV1, 100000, 3);
+				await testFilePerformance(EncryptionMethod.FileV1, 500000, 3);
+				await testFilePerformance(EncryptionMethod.SJCL1a, 100, 100);
+				await testFilePerformance(EncryptionMethod.SJCL1a, 100000, 3);
+				await testFilePerformance(EncryptionMethod.SJCL1a, 500000, 3);
+			}
+		}
+	} finally {
+		if (!encryptionEnabled) setEncryptionEnabled(false);
+	}
 };
