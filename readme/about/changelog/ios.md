@@ -1,5 +1,10 @@
 # Joplin iOS Changelog
 
+## [ios-v13.7.9](https://github.com/laurent22/joplin/releases/tag/ios-v13.7.9) - 2026-12-18T10:22:07Z
+
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password (#17356 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share (#17359 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
 ## [ios-v13.7.8](https://github.com/laurent22/joplin/releases/tag/ios-v13.7.8) - 2026-11-20T09:11:46Z
 
 - Improved: Create the application authorisation ID in one place (79d954a)
