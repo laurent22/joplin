@@ -192,6 +192,7 @@ export default class NoteListUtils {
 						click: async () => {
 							await InteropServiceHelper.export(props.dispatch.bind(this), module, {
 								sourceNoteIds: noteIds,
+								isDirectSingleNoteExport: noteIds.length === 1,
 								includeConflicts: props.inConflictFolder,
 								plugins: props.plugins,
 								customCss: props.customCss,
