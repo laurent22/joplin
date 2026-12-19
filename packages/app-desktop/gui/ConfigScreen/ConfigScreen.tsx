@@ -262,7 +262,7 @@ class ConfigScreenComponent extends React.Component<Props, State> {
 		}
 
 		if (section.name === 'noteLock' && isNoteLockEnabled()) {
-			settingComps.push(<NoteLockSettings key='note_lock_settings'/>);
+			settingComps.push(<NoteLockSettings key='note_lock_settings' applyPendingSettings={() => shared.saveSettings(this)}/>);
 		}
 
 		if (section.name === 'sync') {
