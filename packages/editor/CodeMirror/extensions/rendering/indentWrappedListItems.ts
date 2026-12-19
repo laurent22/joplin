@@ -3,8 +3,9 @@ import { StateEffect } from '@codemirror/state';
 import { Decoration, DecorationSet, EditorView, ViewPlugin, ViewUpdate } from '@codemirror/view';
 
 const refreshIndent = StateEffect.define<void>();
+const supportsHangingIndent = typeof CSS !== 'undefined' && CSS.supports('text-indent', '1px hanging');
 
-type ListPrefix = { from: number; to: number };
+type ListPrefix = { from: number; markerFrom: number; markerTo: number; taskMarkerTo?: number; to: number };
 type MeasuredIndent = { from: number; width: number };
 
 // A list marker is a CommonMark bullet or a one to nine digit ordered marker.
@@ -35,35 +36,78 @@ const listPrefixes = (view: EditorView): ListPrefix[] => {
 				}
 
 				visitedLines.add(line.from);
-				prefixes.push({ from: line.from, to: node.from + prefixLength });
+				prefixes.push({
+					from: line.from,
+					markerFrom: node.from,
+					markerTo: node.to,
+					taskMarkerTo: taskMarker?.to,
+					to: node.from + prefixLength,
+				});
 			},
 		});
 	}
 	return prefixes;
 };
 
-// A DOM range measures the rendered prefix itself, including a bullet or
-// checkbox widget. Caret coordinates at the start of the text are unsuitable:
-// when a long first word wraps, that caret can already be on the next row.
-const measurePrefix = (view: EditorView, { from, to }: ListPrefix): number => {
-	const start = view.domAtPos(from);
-	const end = view.domAtPos(to);
-	const range = view.dom.ownerDocument.createRange();
-	range.setStart(start.node, start.offset);
-	range.setEnd(end.node, end.offset);
+const measureIndents = (view: EditorView): MeasuredIndent[] => {
+	let probe: HTMLSpanElement | undefined;
+	const measureText = (text: string, style: CSSStyleDeclaration) => {
+		if (!probe) {
+			probe = view.dom.ownerDocument.createElement('span');
+			probe.style.cssText = 'position: fixed; visibility: hidden; pointer-events: none; white-space: pre; width: max-content';
+			view.dom.ownerDocument.body.appendChild(probe);
+		}
+		probe.style.font = style.font;
+		probe.style.letterSpacing = style.letterSpacing;
+		probe.style.tabSize = style.tabSize;
+		probe.textContent = text;
+		return probe.getBoundingClientRect().width;
+	};
+	const measureVisibleText = (from: number, to: number) => {
+		if (from === to) return 0;
+		// Start in the first source character so a widget at the same
+		// position, such as a plugin's drag handle, is never included.
+		const firstCharacterEnd = view.domAtPos(from + 1);
+		if (firstCharacterEnd.node.nodeType !== Node.TEXT_NODE || firstCharacterEnd.offset === 0) return null;
+		const end = view.domAtPos(to);
+		const range = view.dom.ownerDocument.createRange();
+		range.setStart(firstCharacterEnd.node, firstCharacterEnd.offset - 1);
+		range.setEnd(end.node, end.offset);
+		return range.getBoundingClientRect().width;
+	};
 
-	const rects = Array.from(range.getClientRects()).filter(rect => rect.width > 0);
-	if (!rects.length) return 0;
-	const firstRow = rects.filter(rect => Math.abs(rect.top - rects[0].top) < 1);
-	const left = Math.min(...firstRow.map(rect => rect.left));
-	const right = Math.max(...firstRow.map(rect => rect.right));
-	return Math.round((right - left) * 10) / 10;
+	try {
+		return listPrefixes(view).map(prefix => {
+			const domPosition = view.domAtPos(prefix.from);
+			const lineElement = (domPosition.node instanceof Element ? domPosition.node : domPosition.node.parentElement)?.closest('.cm-line');
+			if (!lineElement) return { from: prefix.from, width: 0 };
+			const style = getComputedStyle(lineElement);
+			const lineText = view.state.doc.lineAt(prefix.from).text;
+			const leadingWidth = measureVisibleText(prefix.from, prefix.markerFrom)
+				?? measureText(lineText.slice(0, prefix.markerFrom - prefix.from), style);
+
+			// Measure the list marker without the leading indentation. In
+			// particular, an editor plugin may place a drag handle before it.
+			const widget = prefix.taskMarkerTo
+				? lineElement.querySelector('.cm-ext-checkbox-toggle')
+				: lineElement.querySelector('.cm-bullet-list-marker');
+			let markerWidth = 0;
+			if (widget) {
+				const replacedTo = prefix.taskMarkerTo ?? prefix.markerTo;
+				markerWidth = widget.getBoundingClientRect().width
+					+ (measureVisibleText(replacedTo, prefix.to)
+						?? measureText(lineText.slice(replacedTo - prefix.from, prefix.to - prefix.from), style));
+			} else {
+				markerWidth = measureVisibleText(prefix.markerFrom, prefix.to)
+					?? measureText(lineText.slice(prefix.markerFrom - prefix.from, prefix.to - prefix.from), style);
+			}
+
+			return { from: prefix.from, width: Math.round((leadingWidth + markerWidth) * 10) / 10 };
+		}).filter(({ width }) => width > 0);
+	} finally {
+		probe?.remove();
+	}
 };
-
-const measureIndents = (view: EditorView): MeasuredIndent[] => listPrefixes(view).map(prefix => ({
-	from: prefix.from,
-	width: measurePrefix(view, prefix),
-})).filter(({ width }) => width > 0);
 
 const indentWrappedListItems = ViewPlugin.fromClass(class {
 	public decorations: DecorationSet = Decoration.none;
@@ -90,10 +134,12 @@ const indentWrappedListItems = ViewPlugin.fromClass(class {
 				this.measuredIndents = signature;
 				this.decorations = Decoration.set(indents.map(({ from, width }) => Decoration.line({
 					attributes: {
-						// Chrome can move an entire first word after a list prefix to the
-						// next visual row even with overflow-wrap: anywhere. break-all
-						// lets it use the space still available beside the prefix.
-						style: `margin-inline-start: ${width}px; text-indent: -${width}px; word-break: break-all`,
+						// A hanging indent keeps the line box and tab stops in place, so
+						// drag handles and nested checkboxes stay at their usual positions.
+						// Older WebViews still need the previous wrapping fallback.
+						style: supportsHangingIndent
+							? `text-indent: ${width}px hanging; word-break: break-all`
+							: `margin-inline-start: ${width}px; text-indent: -${width}px; word-break: break-all`,
 					},
 				}).range(from)), true);
 
