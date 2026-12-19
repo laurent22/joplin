@@ -402,7 +402,9 @@ describe('NoteLockKeyMigration', () => {
 		expect(dispatch).toHaveBeenLastCalledWith({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: false, failed: 0, skipped: 1, awaitingDecryption: 0, failedRevisions: 0, reencrypt: true } });
 		expect(await methodOf((await Note.load(oldNote.id)).body)).toBe(EncryptionMethod.StringV1);
 		expect(await bodyDecryptedWith(oldNote.id, decryptedLocalKey)).toBe('old');
-		expect(await methodOf(Revision.applyTextPatch('', (await Revision.load(revision.id)).body_diff))).toBe(EncryptionMethod.StringV1);
+		const revisionBody = Revision.applyTextPatch('', (await Revision.load(revision.id)).body_diff);
+		expect(await methodOf(revisionBody)).toBe(EncryptionMethod.StringV1);
+		expect(await NoteLockService.withDecryptedKey(scoped => scoped.decryptString(revisionBody), decryptedLocalKey)).toBe('old');
 		expect((await Note.load(currentNote.id)).body).toBe(currentBody);
 		expect(NoteLockKey.instance().load().id).toBe(decryptedLocalKey.id);
 		expect(Setting.value('noteLock.parkedKeyUsed')).toBe(false);
