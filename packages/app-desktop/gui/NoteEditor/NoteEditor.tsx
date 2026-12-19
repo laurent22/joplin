@@ -134,6 +134,10 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}, []);
 
 	const effectiveNoteId = useEffectiveNoteId(props);
+	// Keep a new note visible through its first visit, even after typing clears its provisional flag.
+	const newNoteVisitIdRef = useRef<string|null>(null);
+	if (props.isProvisional && effectiveNoteId) newNoteVisitIdRef.current = effectiveNoteId;
+	else if (newNoteVisitIdRef.current !== effectiveNoteId) newNoteVisitIdRef.current = null;
 	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime);
 
 	// The resolution UI needs the Markdown editor, so it replaces plugin editors and whiteboards
@@ -369,7 +373,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, conflictInstallFailed, conflictMergeUpdatedTime, nextConflictAfter, props.dispatch]);
 
 	const shownEditorViewIds = useVisiblePluginEditorViewIds(props.plugins, windowId, conflictRestrictsEditor);
-	useConnectToEditorPlugin({
+	const editorPluginActivationPending = useConnectToEditorPlugin({
 		startupPluginsLoaded: props.startupPluginsLoaded,
 		setFormNote,
 		scheduleSaveNote,
@@ -464,6 +468,9 @@ function NoteEditorContent(props: NoteEditorProps) {
 			logger.debug('Skipping change event because the component is unmounted');
 			return;
 		}
+		// A delayed editor callback can finish after another note has loaded.
+		// The previous note was flushed by onBeforeLoad; don't restore its form here.
+		if (formNoteRef.current.id !== formNote.id) return;
 
 		handleProvisionalFlag();
 
@@ -1013,6 +1020,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		);
 	}
 
+	// Keep both editors mounted so pending saves and plugin messages can complete.
 	return (
 		<div style={styles.root} onDragOver={onDragOver} onDrop={onDrop} ref={containerRef}>
 			<div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -1035,7 +1043,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 					onResolvedTitleChange={setResolvedTitle}
 				/>
 				{renderSearchInfo()}
-				<div style={{ display: 'flex', flex: 1, paddingLeft: theme.editorPaddingLeft, maxHeight: '100%', minHeight: '0' }}>
+				<div className={`note-editor-content ${editorPluginActivationPending && newNoteVisitIdRef.current !== effectiveNoteId ? '-hidden' : ''}`} style={{ display: 'flex', flex: 1, paddingLeft: theme.editorPaddingLeft, maxHeight: '100%', minHeight: '0' }}>
 					{editor}
 					{renderPluginEditor()}
 				</div>
