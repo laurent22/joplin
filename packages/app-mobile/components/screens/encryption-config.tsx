@@ -135,8 +135,8 @@ const EncryptionConfigScreen = (props: Props) => {
 		const usesMasterPassword = masterPasswordKeys[mk.id] || !passwordChecks['master'];
 
 		const inputStyle: TextStyle = {
-			flex: 1,
-			marginRight: 10,
+			flexGrow: 1,
+			flexBasis: 150,
 			color: theme.color,
 			borderWidth: 1,
 			borderColor: theme.dividerColor,
@@ -147,7 +147,7 @@ const EncryptionConfigScreen = (props: Props) => {
 
 		const renderPasswordInput = () => {
 			return (
-				<View style={{ flexDirection: 'row', alignItems: 'center' }}>
+				<View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 10 }}>
 					<TextInput
 						accessibilityLabel={_('Password:')}
 						selectionColor={theme.textSelectionColor}
