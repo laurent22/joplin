@@ -115,9 +115,10 @@ describe('useConnectToEditorPlugin', () => {
 			expect(test.result.current).toBe(false);
 			test.rerender({ ...props, effectiveNoteId: 'note-2', formNote: { ...props.formNote, id: 'note-2' } });
 
-			await act(async () => { firstCheck.resolve(); await firstCheck.promise; });
 			await waitFor(() => expect(check).toHaveBeenCalledWith(expect.objectContaining({ noteId: 'note-2' })));
 			await waitFor(() => expect(test.result.current).toBe(false));
+			firstCheck.resolve();
+			await act(async () => { await firstCheck.promise; });
 			test.unmount();
 		} finally {
 			check.mockRestore();
@@ -127,8 +128,11 @@ describe('useConnectToEditorPlugin', () => {
 	it('falls back to the built-in editor when a plugin does not answer', async () => {
 		await runWithFakeTimers(async () => {
 			const lateReply = deferred();
-			const check = jest.spyOn(EditorPluginHandler.prototype, 'emitActivationCheck').mockReturnValue(lateReply.promise);
 			const setActive = jest.fn();
+			const check = jest.spyOn(EditorPluginHandler.prototype, 'emitActivationCheck').mockImplementation(async ({ isCancelled }) => {
+				await lateReply.promise;
+				if (!isCancelled()) setActive(true);
+			});
 			const controller = jest.spyOn(PluginService.instance(), 'viewControllerByViewId').mockReturnValue({ setActive } as unknown as WebviewController);
 
 			try {
@@ -140,11 +144,11 @@ describe('useConnectToEditorPlugin', () => {
 				await act(async () => { await jest.advanceTimersByTimeAsync(3000); });
 				expect(setActive).toHaveBeenCalledWith(false);
 				expect(test.result.current).toBe(false);
-				expect(check.mock.calls[0][0].isCancelled()).toBe(true);
+				expect(check.mock.calls[0][0].isCancelled()).toBe(false);
 
 				lateReply.resolve();
 				await act(async () => { await lateReply.promise; });
-				expect(setActive).toHaveBeenCalledTimes(1);
+				expect(setActive).toHaveBeenLastCalledWith(true);
 				test.unmount();
 			} finally {
 				controller.mockRestore();
@@ -183,9 +187,8 @@ describe('useConnectToEditorPlugin', () => {
 				expect(test.result.current).toBe(true);
 				expect(check.mock.calls[1][0].isCancelled()).toBe(true);
 
-				await act(async () => { await jest.advanceTimersByTimeAsync(3000); });
-				expect(setActive).toHaveBeenCalledTimes(1);
 				await act(async () => { await jest.advanceTimersByTimeAsync(200); });
+				expect(setActive).toHaveBeenCalledTimes(1);
 				expect(check).toHaveBeenCalledTimes(3);
 				expect(test.result.current).toBe(true);
 

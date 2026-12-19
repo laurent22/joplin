@@ -96,7 +96,7 @@ const useConnectToEditorPlugin = ({
 
 	useQueuedAsyncEffect(async (event) => {
 		// Keep the previous built-in editor available to the before-load save barrier.
-		if (!startupPluginsLoaded || disabled || (effectiveNoteId && formNoteId !== effectiveNoteId)) return;
+		if (event.cancelled || !startupPluginsLoaded || disabled || (effectiveNoteId && formNoteId !== effectiveNoteId)) return;
 		logger.debug('Emitting activation check for views:', loadedViewIdCacheKey);
 
 		let timedOut = false;
@@ -106,10 +106,11 @@ const useConnectToEditorPlugin = ({
 				parentWindowId: windowId,
 				noteId: effectiveNoteId,
 				noteIsLocked,
-				isCancelled: () => disabledRef.current || event.cancelled || timedOut,
+				isCancelled: () => disabledRef.current || event.cancelled,
 			});
 			await Promise.race([
 				check,
+				event.cancellationPromise,
 				new Promise<void>(resolve => {
 					timeout = setTimeout(() => {
 						timedOut = true;
