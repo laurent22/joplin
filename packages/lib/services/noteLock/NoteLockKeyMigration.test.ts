@@ -427,6 +427,16 @@ describe('NoteLockKeyMigration', () => {
 		await expect(reencryptLockedNotes(localPassword)).rejects.toThrow('while a migration is in progress');
 	});
 
+	it('should not re-encrypt when a sync parks a key while the password is checked', async () => {
+		Setting.setValue('noteLock.conflictNoteLockKey', {});
+		const noteLockKey = NoteLockKey.instance();
+		const decrypt = noteLockKey.decrypt.bind(noteLockKey);
+		jest.spyOn(noteLockKey, 'decrypt').mockImplementation(async (password: string) => {
+			const key = await decrypt(password);
+			Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: { ...targetKey, syncMigrationId: targetSyncMigrationId } });
+			return key;
+		});
+
 		await expect(reencryptLockedNotes(localPassword)).rejects.toThrow('while a migration is in progress');
 	});
 

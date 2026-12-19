@@ -162,9 +162,10 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 // Moves the locked notes and their history to the current default encryption method, keeping the key.
 export const reencryptLockedNotes = async (password: string, onStarted: ()=> void = null, bulkChangeRunning = false, backupExportRunning = false) => {
 	if (!isNoteLockEnabled()) throw new Error('Note lock is not enabled');
-	// The key migration replaces the key these notes would be re-encrypted with.
-	if (noteLockKeyConflict()) throw new Error(_('This cannot be done while a migration is in progress.'));
 	const key = await NoteLockKey.instance().decrypt(password);
+	// The key migration replaces the key these notes would be re-encrypted with. Checked after the password, since a sync can
+	// park a key meanwhile.
+	if (noteLockKeyConflict()) throw new Error(_('This cannot be done while a migration is in progress.'));
 	return runMigration(key, key, true, onStarted, bulkChangeRunning, backupExportRunning);
 };
 
