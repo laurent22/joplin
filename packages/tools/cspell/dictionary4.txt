@@ -391,6 +391,8 @@ xcarchive
 nsis
 pluginsdir
 osslsigncode
+uncancelable
+onbeforeinput
 sigin
 globbing
 conin
