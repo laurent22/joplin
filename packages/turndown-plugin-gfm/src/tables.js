@@ -300,6 +300,34 @@ const tableHasCustomStyles = (tableNode) => {
   return false;
 };
 
+// A cell that spans several rows has no GitHub Flavored Markdown equivalent. If
+// such a table is converted anyway, the cell is only written in the first row,
+// so every following row is one cell short and its values move to the wrong
+// column. MultiMarkdown's `^^` marker would express the span, but it only reads
+// back correctly when the MultiMarkdown table extension is enabled, so the table
+// is kept as HTML instead.
+const tableHasRowSpan = (tableNode) => {
+  const rows = tableNode.rows;
+  if (!rows) return false;
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    for (let j = 0; j < row.childNodes.length; j++) {
+      const cell = row.childNodes[j];
+      if (cell.nodeName !== 'TD' && cell.nodeName !== 'TH') continue;
+      if (!cell.getAttribute) continue;
+      const rowspan = `${cell.getAttribute('rowspan')}`.trim();
+      if (!rowspan) continue;
+      const value = Number(rowspan);
+      if (Number.isNaN(value)) continue;
+      // rowspan="0" means the cell spans all the remaining rows of the table.
+      if (value === 0 || value > 1) return true;
+    }
+  }
+
+  return false;
+};
+
 const tableShouldBeHtml = (tableNode, options) => {
   const possibleTags = [
     'UL',
@@ -323,6 +351,7 @@ const tableShouldBeHtml = (tableNode, options) => {
 
   return nodeContains(tableNode, 'code') ||
     nodeContains(tableNode, possibleTags) ||
+    tableHasRowSpan(tableNode) ||
     (options.preserveTableStyles && tableHasCustomStyles(tableNode));
 }
 
