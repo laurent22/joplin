@@ -90,7 +90,10 @@ const indentWrappedListItems = ViewPlugin.fromClass(class {
 				this.measuredIndents = signature;
 				this.decorations = Decoration.set(indents.map(({ from, width }) => Decoration.line({
 					attributes: {
-						style: `margin-inline-start: ${width}px; text-indent: -${width}px; overflow-wrap: anywhere; word-break: normal`,
+						// Chrome can move an entire first word after a list prefix to the
+						// next visual row even with overflow-wrap: anywhere. break-all
+						// lets it use the space still available beside the prefix.
+						style: `margin-inline-start: ${width}px; text-indent: -${width}px; word-break: break-all`,
 					},
 				}).range(from)), true);
 
