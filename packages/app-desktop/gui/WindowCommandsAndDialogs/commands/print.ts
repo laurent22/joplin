@@ -19,7 +19,8 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 				if (noteIds.length !== 1) throw new Error(_('Only one note can be printed at a time.'));
 				// A plugin can run this with any note, so a locked one is only printed once the user agrees, as for the PDF export.
 				if (await InteropServiceHelper.confirmLockedNoteExport(context.dispatch, noteIds) !== 'export') return;
-				await comp.printTo('printer', { noteId: noteIds[0] });
+				const result = await comp.printTo('printer', { noteId: noteIds[0] });
+				if (result !== true) bridge().showErrorMessageBox(result);
 			} catch (error) {
 				bridge().showErrorMessageBox(error.message);
 			}
