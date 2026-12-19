@@ -134,6 +134,7 @@ const useConflictTitle = (noteId: string, mergeUpdatedTime = 0) => {
 		resolvedTitle: active ? (resolvedTitle ?? active.remoteTitle) : null,
 		setResolvedTitle,
 		hasTitleConflict: !!active,
+		resolvedTitleChanged: !!active && resolvedTitle !== null && resolvedTitle !== active.remoteTitle,
 		isConflictNote: loaded && isConflict,
 		conflictChecked: loaded,
 		remoteUpdatedTime: oldestUpdatedTime,

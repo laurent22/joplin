@@ -50,7 +50,6 @@ describe('conflictIsResolvable', () => {
 	test.each([
 		['an encrypted note', { encryption_applied: 1 }],
 		['a locked note', { is_locked: 1 }],
-		['an HTML note', { markup_language: MarkupLanguage.Html }],
 		['a note that is not a conflict', { is_conflict: 0 }],
 	])('should not be resolvable for %s', async (_description, noteProps) => {
 		const note = await createConflictNote(noteProps);
@@ -62,11 +61,20 @@ describe('conflictIsResolvable', () => {
 	test.each([
 		['is encrypted', { encryption_applied: 1 }],
 		['is locked', { is_locked: 1 }],
-		['is HTML', { markup_language: MarkupLanguage.Html }],
 	])('should not be resolvable when the original %s', async (_description, originalProps) => {
 		const note = await createConflictNote({}, originalProps);
 
 		expect((await conflictIsResolvable(note)).resolvable).toBe(false);
+	});
+
+	test.each([
+		[MarkupLanguage.Html, MarkupLanguage.Html, true],
+		[MarkupLanguage.Html, MarkupLanguage.Markdown, false],
+		[MarkupLanguage.Markdown, MarkupLanguage.Html, false],
+	])('should only be resolvable when both notes have the same format (%s and %s)', async (noteLanguage, originalLanguage, expected) => {
+		const note = await createConflictNote({ markup_language: noteLanguage }, { markup_language: originalLanguage });
+
+		expect((await conflictIsResolvable(note)).resolvable).toBe(expected);
 	});
 
 	test('should treat a note with no markup language as Markdown', async () => {
