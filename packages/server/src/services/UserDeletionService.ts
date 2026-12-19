@@ -125,7 +125,7 @@ export default class UserDeletionService extends BaseService {
 
 	public async autoAddForDeletion() {
 		const addedUserIds = await this.models.userDeletion().autoAdd(
-			10,
+			100,
 			this.config.USER_DATA_AUTO_DELETE_AFTER_DAYS * Day,
 			Date.now() + 3 * Day,
 			{
