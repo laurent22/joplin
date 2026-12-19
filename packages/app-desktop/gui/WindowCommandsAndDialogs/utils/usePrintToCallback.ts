@@ -1,10 +1,10 @@
 import { useCallback, useRef } from 'react';
-import bridge from '../../../services/bridge';
 import InteropServiceHelper from '../../../InteropServiceHelper';
 import Setting from '@joplin/lib/models/Setting';
 import shim from '@joplin/lib/shim';
 import { PluginStates } from '@joplin/lib/services/plugins/reducer';
 import { msleep } from '@joplin/utils/time';
+import { _ } from '@joplin/lib/locale';
 
 let isPrinting = false;
 
@@ -20,7 +20,7 @@ interface PrintOptions {
 	onWarnings?: (warnings: string[])=> void;
 }
 
-export type PrintCallback = (target: string, options: PrintOptions)=> Promise<boolean>;
+export type PrintCallback = (target: string, options: PrintOptions)=> Promise<true|string>;
 
 const usePrintToCallback = (props: Props): PrintCallback => {
 	const noteStatusesRef = useRef(props.editorNoteStatuses);
@@ -39,7 +39,7 @@ const usePrintToCallback = (props: Props): PrintCallback => {
 		if (isPrinting) {
 			// eslint-disable-next-line no-console -- Old code from before rule was applied
 			console.info(`Printing ${options.path ?? options.noteId} to ${target} disallowed, already printing.`);
-			return false;
+			return _('Another print or PDF export is already in progress.');
 		}
 
 		isPrinting = true;
@@ -66,11 +66,10 @@ const usePrintToCallback = (props: Props): PrintCallback => {
 				});
 				return true;
 			}
-			return false;
+			return _('Unsupported print target: %s', target);
 		} catch (error) {
 			console.error(error);
-			bridge().showErrorMessageBox(error.message);
-			return false;
+			return error instanceof Error ? error.message : String(error);
 		} finally {
 			isPrinting = false;
 		}

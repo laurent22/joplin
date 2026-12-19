@@ -31,6 +31,13 @@ interface ExportNoteOptions {
 	plugins?: PluginStates;
 }
 
+export const formatExportWarnings = (warnings: string[], includeHeading = true) => [
+	...(includeHeading ? [_('Completed with warnings:'), ''] : []),
+	_('If any files are reported missing, download all relevant attachments to this device and try again.'),
+	'',
+	...warnings,
+].join('\n');
+
 export default class InteropServiceHelper {
 
 	private static async exportNoteToHtmlFile(noteId: string, exportOptions: ExportNoteOptions, onWarnings?: (warnings: string[])=> void) {
@@ -297,14 +304,7 @@ export default class InteropServiceHelper {
 			console.info('Export result: ', result);
 			if (result.warnings.length) {
 				keepModalOpen = true;
-				const message = [
-					_('Completed with warnings:'),
-					'',
-					_('If any files are reported missing, download all relevant attachments to this device and try again.'),
-					'',
-					...result.warnings,
-				].join('\n');
-				void CommandService.instance().execute('showModalMessage', message, true);
+				void CommandService.instance().execute('showModalMessage', formatExportWarnings(result.warnings), true);
 			}
 		} catch (error) {
 			console.error(error);

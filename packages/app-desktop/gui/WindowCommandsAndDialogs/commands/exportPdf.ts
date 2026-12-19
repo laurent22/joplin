@@ -1,6 +1,6 @@
 import { CommandRuntime, CommandDeclaration, CommandContext } from '@joplin/lib/services/CommandService';
 import shim from '@joplin/lib/shim';
-import InteropServiceHelper from '../../../InteropServiceHelper';
+import InteropServiceHelper, { formatExportWarnings } from '../../../InteropServiceHelper';
 import { _ } from '@joplin/lib/locale';
 import Note from '@joplin/lib/models/Note';
 import bridge from '../../../services/bridge';
@@ -58,7 +58,7 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 				await CommandService.instance().execute('showModalMessage', _('Exporting to "%s" as "%s" format. Please wait...', path, ExportModuleOutputFormat.Pdf));
 				progressVisible = true;
 				const warnings: string[] = [];
-				let failedNoteCount = 0;
+				const failures: string[] = [];
 
 				for (let i = 0; i < noteIds.length; i++) {
 					const note = await Note.load(noteIds[i]);
@@ -77,21 +77,16 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 						noteId: note.id,
 						onWarnings: noteWarnings => { warnings.push(...noteWarnings); },
 					});
-					if (!exported) failedNoteCount++;
+					if (exported !== true) failures.push(_('%s: %s', note.title || note.id, exported));
 				}
 
-				if (warnings.length || failedNoteCount) {
-					const message = [
-						failedNoteCount ? (
-							failedNoteCount === noteIds.length ? _('Export failed.') : _('Export partially completed: %d of %d notes failed.', failedNoteCount, noteIds.length)
-						) : _('Completed with warnings:'),
-						...(warnings.length ? [
-							'',
-							_('If any files are reported missing, download all relevant attachments to this device and try again.'),
-							'',
-							...warnings,
-						] : []),
-					].join('\n');
+				if (warnings.length || failures.length) {
+					const message = failures.length ? [
+						failures.length === noteIds.length ? _('Export failed.') : _('Export partially completed: %d of %d notes failed.', failures.length, noteIds.length),
+						'',
+						...failures,
+						...(warnings.length ? ['', formatExportWarnings(warnings, false)] : []),
+					].join('\n') : formatExportWarnings(warnings);
 					await CommandService.instance().execute('showModalMessage', message, true);
 					progressVisible = false;
 				}

@@ -2,15 +2,13 @@ import { EventEmitter } from 'events';
 import { BrowserWindow } from 'electron';
 import InteropService from '@joplin/lib/services/interop/InteropService';
 import shim from '@joplin/lib/shim';
+import InteropServiceHelper from './InteropServiceHelper';
 
 const mockNewBrowserWindow = jest.fn();
 jest.mock('./services/bridge', () => ({
 	__esModule: true,
 	default: () => ({ newBrowserWindow: mockNewBrowserWindow }),
 }));
-
-// Generated JavaScript can be stale in a development checkout.
-const InteropServiceHelper = jest.requireActual<typeof import('./InteropServiceHelper')>('./InteropServiceHelper.ts').default;
 
 const makeWindow = (loadURL: jest.Mock) => {
 	const window = new EventEmitter();

@@ -3,22 +3,22 @@ import Note from '@joplin/lib/models/Note';
 import shim from '@joplin/lib/shim';
 import InteropServiceHelper from '../../../InteropServiceHelper';
 import { WindowControl } from '../utils/useWindowControl';
+import { runtime } from './exportPdf';
 
 const mockShowSaveDialog = jest.fn();
 const mockShowOpenDialog = jest.fn();
+const mockShowErrorMessageBox = jest.fn();
 jest.mock('../../../services/bridge', () => ({
 	__esModule: true,
-	default: () => ({ showSaveDialog: mockShowSaveDialog, showOpenDialog: mockShowOpenDialog, showErrorMessageBox: jest.fn() }),
+	default: () => ({ showSaveDialog: mockShowSaveDialog, showOpenDialog: mockShowOpenDialog, showErrorMessageBox: mockShowErrorMessageBox }),
 }));
-
-// Generated JavaScript can be stale in a development checkout.
-const { runtime } = jest.requireActual<typeof import('./exportPdf')>('./exportPdf.ts');
 
 describe('exportPdf', () => {
 	afterEach(() => {
 		jest.restoreAllMocks();
 		mockShowSaveDialog.mockReset();
 		mockShowOpenDialog.mockReset();
+		mockShowErrorMessageBox.mockReset();
 	});
 
 	it('keeps progress visible until the first export finishes', async () => {
@@ -52,7 +52,7 @@ describe('exportPdf', () => {
 		expect(mockShowSaveDialog).toHaveBeenCalledTimes(2);
 	});
 
-	it('reports partial failure when an earlier note had warnings and a later note failed', async () => {
+	it('reports all failure reasons alongside warnings in one summary', async () => {
 		jest.spyOn(InteropServiceHelper, 'confirmLockedNoteExport').mockResolvedValue('export');
 		jest.spyOn(InteropServiceHelper, 'defaultFilename').mockResolvedValue('note.pdf');
 		jest.spyOn(Note, 'load').mockImplementation(async id => ({ id }) as Note);
@@ -66,17 +66,21 @@ describe('exportPdf', () => {
 				options.onWarnings?.(['Missing attachment']);
 				return true;
 			}
-			return false;
+			return options.noteId === 'second' ? 'Disk full' : 'Permission denied';
 		});
 
-		await runtime({ printTo } as unknown as WindowControl).execute({ dispatch: jest.fn() } as unknown as CommandContext, ['first', 'second']);
+		await runtime({ printTo } as unknown as WindowControl).execute({ dispatch: jest.fn() } as unknown as CommandContext, ['first', 'second', 'third']);
 
-		expect(printTo).toHaveBeenCalledTimes(2);
+		expect(printTo).toHaveBeenCalledTimes(3);
 		const finalMessage = executeCommand.mock.calls[executeCommand.mock.calls.length - 1];
 		expect(finalMessage[0]).toBe('showModalMessage');
-		expect(finalMessage[1]).toContain('Export partially completed: 1 of 2 notes failed.');
+		expect(finalMessage[1]).toContain('Export partially completed: 2 of 3 notes failed.');
+		expect(finalMessage[1]).toContain('second: Disk full');
+		expect(finalMessage[1]).toContain('third: Permission denied');
 		expect(finalMessage[1]).toContain('Missing attachment');
 		expect(finalMessage[1]).not.toContain('Completed with warnings:');
 		expect(finalMessage[2]).toBe(true);
+		expect(executeCommand.mock.calls.filter(call => call[0] === 'showModalMessage')).toHaveLength(2);
+		expect(mockShowErrorMessageBox).not.toHaveBeenCalled();
 	});
 });
