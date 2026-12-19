@@ -101,6 +101,16 @@ describe('HtmlToMd', () => {
 		expect(htmlToMd.parse('> 1 _2_ 3.pdf', { disableEscapeContent: false })).toBe('\\> 1 \\_2_ 3.pdf');
 	});
 
+	it('should keep a table with a row span as HTML', async () => {
+		// GitHub Flavored Markdown cannot express a cell that spans several rows, so
+		// converting such a table writes that cell in the first row only, and every
+		// following row is then one cell short, which moves its values into the
+		// wrong column. The table is kept as HTML instead.
+		const htmlToMd = new HtmlToMd();
+		const html = '<table><thead><tr><th>Group</th><th>Item</th></tr></thead><tbody><tr><td rowspan="2">Alpha</td><td>One</td></tr><tr><td>Two</td></tr></tbody></table>';
+		expect(htmlToMd.parse(html, {})).toBe(`<div class="joplin-table-wrapper">${html}</div>`);
+	});
+
 	it('should support tightLists option', async () => {
 		const htmlToMd = new HtmlToMd();
 		const html = '<ul><li><p><strong>Item 1</strong></p></li><li><p><strong>Item 2</strong></p></li><li><p><strong>Item 3</strong></p></li></ul>';
