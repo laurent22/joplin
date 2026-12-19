@@ -11,6 +11,7 @@ import DialogTitle from '../DialogTitle';
 import LabelledPasswordInput from '../PasswordInput/LabelledPasswordInput';
 import { startNoteLockReencrypt } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
+import { noteLockPasswordErrorMessage } from '@joplin/lib/components/shared/config/useNoteLockMode';
 
 interface Props {
 	themeId: number;
@@ -63,7 +64,7 @@ export default function(props: Props) {
 					props.dispatch({ type: 'NAV_BACK' });
 				}, bulkChangeRunning, backupExportRunning);
 			} catch (error) {
-				setErrorMessage(error.name === 'OperationError' ? _('Invalid password') : error.message);
+				setErrorMessage(noteLockPasswordErrorMessage(error, true));
 				setReencrypting(false);
 			}
 		}
