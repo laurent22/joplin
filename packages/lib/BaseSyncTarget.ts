@@ -162,6 +162,10 @@ export default class BaseSyncTarget {
 		throw new Error('Not implemented');
 	}
 
+	public isSynchronizing() {
+		return !!this.synchronizer_ && this.synchronizer_.state() !== 'idle';
+	}
+
 	public async syncStarted() {
 		if (!this.synchronizer_) return false;
 		if (!(await this.isAuthenticated())) return false;
