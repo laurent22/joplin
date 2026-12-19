@@ -1,11 +1,8 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import Note from '@joplin/lib/models/Note';
 import Setting from '@joplin/lib/models/Setting';
-import { encryptionService, setupDatabaseAndSynchronizer, switchClient } from '@joplin/lib/testing/test-utils';
-import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
-import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
+import { setupDatabaseAndSynchronizer, setupNoteLockTest, switchClient } from '@joplin/lib/testing/test-utils';
 import NoteLockSession from '@joplin/lib/services/noteLock/NoteLockSession';
-import NoteLockService from '@joplin/lib/services/noteLock/NoteLockService';
 import BaseItem from '@joplin/lib/models/BaseItem';
 import loadConflictData, { ConflictDataStatus } from '@joplin/lib/services/conflict/loadConflictData';
 import useConflictTitle from './useConflictTitle';
@@ -39,13 +36,7 @@ describe('useConflictTitle', () => {
 	});
 
 	test('reloads a locked conflict after the session is unlocked', async () => {
-		Setting.setValue('featureFlag.noteLock', true);
-		NoteLockService.destroyInstance();
-		NoteLockSession.destroyInstance();
-		NoteLockKey.destroyInstance();
-		EncryptionService.instance_ = encryptionService();
-		await NoteLockKey.instance().create('123456');
-		await NoteLockSession.instance().unlock('123456');
+		await setupNoteLockTest();
 		const original = await Note.save({ title: 'Remote', body: 'remote', is_locked: 1 }, { useNoteLock: true });
 		const conflict = await Note.save({ title: 'Local', body: 'local', is_locked: 1, is_conflict: 1, conflict_original_id: original.id }, { useNoteLock: true });
 		expect((await loadConflictData(conflict.id)).status).toBe(ConflictDataStatus.Ok);

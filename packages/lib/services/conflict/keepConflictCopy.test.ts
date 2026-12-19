@@ -1,13 +1,10 @@
-import { setupDatabaseAndSynchronizer, switchClient, encryptionService } from '../../testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, setupNoteLockTest } from '../../testing/test-utils';
 import Note from '../../models/Note';
 import Folder from '../../models/Folder';
 import Setting from '../../models/Setting';
 import keepConflictCopy, { KeepStatus, titleForCopy } from './keepConflictCopy';
 import { CannotWriteReason } from './finishConflictResolution';
-import EncryptionService from '../e2ee/EncryptionService';
-import NoteLockKey from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
-import NoteLockService from '../noteLock/NoteLockService';
 
 const createConflict = async (title = 'Title') => {
 	const folder = await Folder.save({ title: 'Notebook' });
@@ -41,10 +38,7 @@ describe('keepConflictCopy', () => {
 	test('should keep the note beside the original and clear the conflict', async () => {
 		const { folder, conflictNote } = await createConflict();
 
-		const saveSpy = jest.spyOn(Note, 'save');
 		const result = await keepConflictCopy(conflictNote.id);
-		expect(saveSpy).toHaveBeenCalledWith(expect.objectContaining({ id: conflictNote.id }), expect.objectContaining({ useNoteLock: true }));
-		saveSpy.mockRestore();
 		const kept = await Note.load(conflictNote.id);
 
 		expect(result.status).toBe(KeepStatus.Ok);
@@ -54,26 +48,20 @@ describe('keepConflictCopy', () => {
 		expect(kept.parent_id).toBe(folder.id);
 	});
 
-	test('should keep a locked conflict encrypted after unlocking', async () => {
-		Setting.setValue('featureFlag.noteLock', true);
-		NoteLockService.destroyInstance();
-		NoteLockSession.destroyInstance();
-		NoteLockKey.destroyInstance();
-		EncryptionService.instance_ = encryptionService();
-		await NoteLockKey.instance().create('123456');
-		await NoteLockSession.instance().unlock('123456');
+	test('should keep a locked conflict encrypted while the session is locked', async () => {
+		await setupNoteLockTest();
 		const folder = await Folder.save({ title: 'Notebook' });
 		const original = await Note.save({ title: 'Title', body: 'theirs', is_locked: 1, parent_id: folder.id }, { useNoteLock: true });
 		const conflictNote = await Note.save({ title: 'Title', body: 'mine', is_locked: 1, is_conflict: 1, conflict_original_id: original.id }, { useNoteLock: true });
+		const cipher = (await Note.load(conflictNote.id)).body;
 
 		NoteLockSession.instance().lock();
-		expect(await keepConflictCopy(conflictNote.id)).toMatchObject({ status: KeepStatus.CannotWrite, reason: CannotWriteReason.Locked });
-		await NoteLockSession.instance().unlock('123456');
 		expect((await keepConflictCopy(conflictNote.id)).status).toBe(KeepStatus.Ok);
 		const kept = await Note.load(conflictNote.id);
-		expect(kept.body).toMatch(/^JLD/);
+		expect(kept.body).toBe(cipher);
 		expect(kept.is_locked).toBe(1);
 		expect(kept.is_conflict).toBe(0);
+		await NoteLockSession.instance().unlock('123456');
 		expect((await Note.load(conflictNote.id, { useNoteLock: true })).body).toBe('mine');
 	});
 

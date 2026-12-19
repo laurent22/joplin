@@ -2,11 +2,6 @@ import Note from '../../models/Note';
 import Folder from '../../models/Folder';
 import Logger from '@joplin/utils/Logger';
 import { CannotWriteReason } from './finishConflictResolution';
-import isNoteLockEnabled from '../noteLock/isNoteLockEnabled';
-import NoteLockKey, { DecryptedNoteLockKey } from '../noteLock/NoteLockKey';
-import NoteLockSession from '../noteLock/NoteLockSession';
-import { isValidNoteLockHeader } from '../e2ee/EncryptionService';
-import { NoteLockNoteEntity } from '../noteLock/NoteLockNote';
 
 const logger = Logger.create('keepConflictCopy');
 
@@ -65,29 +60,9 @@ export default async (conflictNoteId: string): Promise<KeepResult> => {
 	if (note.encryption_applied) {
 		return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.Encrypted };
 	}
-	if (note.is_locked && (!isNoteLockEnabled() || !NoteLockKey.instance().load() || !isValidNoteLockHeader(note.body) || !NoteLockSession.instance().isUnlocked())) {
-		return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.Locked };
-	}
-
 	const baseTitle = note.title ?? '';
 	const taken = await Note.titlesLike(`${escapeForLike(baseTitle)} (${suffix}%`);
 	const title = titleForCopy(baseTitle, taken);
-
-	let gatedNote: NoteLockNoteEntity;
-	let noteLockKey: DecryptedNoteLockKey|null = null;
-	try {
-		noteLockKey = note.is_locked ? NoteLockSession.instance().decryptedKey() : null;
-		gatedNote = await Note.load(note.id, { useNoteLock: true, noteLockKey });
-		if (!gatedNote || !!gatedNote.is_locked !== !!note.is_locked) {
-			return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.Locked };
-		}
-		if (noteLockKey && (!NoteLockSession.instance().isUnlocked() || NoteLockSession.instance().decryptedKey().id !== noteLockKey.id)) {
-			return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.Locked };
-		}
-	} catch (error) {
-		logger.warn('Could not load the conflict note through the note lock gate', conflictNoteId, error);
-		return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: note.is_locked ? CannotWriteReason.Locked : CannotWriteReason.SaveFailed, errorMessage: error.message };
-	}
 
 	try {
 		await Note.save({
@@ -96,12 +71,6 @@ export default async (conflictNoteId: string): Promise<KeepResult> => {
 			parent_id: original.parent_id,
 			is_conflict: 0,
 			conflict_original_id: '',
-			body: gatedNote.body,
-			is_locked: gatedNote.is_locked,
-			isDecrypted: gatedNote.isDecrypted,
-		} as NoteLockNoteEntity, {
-			useNoteLock: true,
-			noteLockKey,
 		});
 	} catch (error) {
 		logger.warn('Could not keep the conflict note', conflictNoteId, error);

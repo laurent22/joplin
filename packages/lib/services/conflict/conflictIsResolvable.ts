@@ -8,9 +8,9 @@ import { ModelType } from '../../BaseModel';
 import { itemIsReadOnlySync } from '../../models/utils/readOnly';
 import isConflictResolutionEnabled from './isConflictResolutionEnabled';
 import isNoteLockEnabled from '../noteLock/isNoteLockEnabled';
-import NoteLockKey, { DecryptedNoteLockKey } from '../noteLock/NoteLockKey';
+import NoteLockKey from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
-import NoteLockNote, { NoteLockNoteEntity } from '../noteLock/NoteLockNote';
+import NoteLockNote from '../noteLock/NoteLockNote';
 import { isValidNoteLockHeader } from '../e2ee/EncryptionService';
 
 const isMarkdown = (note: NoteEntity) => {
@@ -49,7 +49,7 @@ export const conflictNoteIsResolvable = (note: NoteEntity|null|undefined, origin
 // A conflict can only be compared when both stored bodies are note lock ciphers
 // encrypted with the current profile key. The early UI check cannot do this:
 // note list entries do not include their bodies.
-export const decryptLockedConflict = async (note: NoteEntity, original: NoteEntity): Promise<{ note: NoteLockNoteEntity; original: NoteLockNoteEntity; key: DecryptedNoteLockKey }|null> => {
+export const decryptLockedConflict = async (note: NoteEntity, original: NoteEntity) => {
 	if (!isNoteLockEnabled() || !NoteLockKey.instance().load() || !note.is_locked || !original.is_locked) return null;
 	if (!isValidNoteLockHeader(note.body) || !isValidNoteLockHeader(original.body)) return null;
 	const session = NoteLockSession.instance();

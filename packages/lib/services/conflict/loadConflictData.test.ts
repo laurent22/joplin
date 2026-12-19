@@ -1,12 +1,10 @@
-import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, encryptionService } from '../../testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, setupNoteLockTest } from '../../testing/test-utils';
 import Note from '../../models/Note';
 import Setting from '../../models/Setting';
 import BaseItem from '../../models/BaseItem';
 import loadConflictData, { ConflictDataStatus } from './loadConflictData';
-import EncryptionService from '../e2ee/EncryptionService';
 import NoteLockKey from '../noteLock/NoteLockKey';
 import NoteLockSession from '../noteLock/NoteLockSession';
-import NoteLockService from '../noteLock/NoteLockService';
 import { conflictNoteIsResolvable } from './conflictIsResolvable';
 import finishConflictResolution, { CannotWriteReason, FinishStatus } from './finishConflictResolution';
 
@@ -152,13 +150,7 @@ describe('loadConflictData', () => {
 	});
 
 	test('should compare decrypted locked notes after unlocking and save the resolution encrypted', async () => {
-		Setting.setValue('featureFlag.noteLock', true);
-		NoteLockService.destroyInstance();
-		NoteLockSession.destroyInstance();
-		NoteLockKey.destroyInstance();
-		EncryptionService.instance_ = encryptionService();
-		await NoteLockKey.instance().create('123456');
-		await NoteLockSession.instance().unlock('123456');
+		await setupNoteLockTest();
 		const { original, conflict } = await createLockedConflictNote('same\nMINE', 'same\nTHEIRS');
 		const remoteUpdatedTime = (await Note.load(original.id)).updated_time;
 
@@ -182,11 +174,7 @@ describe('loadConflictData', () => {
 	});
 
 	test('should opt out for an invalid cipher, missing key, or only one locked side', async () => {
-		Setting.setValue('featureFlag.noteLock', true);
-		NoteLockService.destroyInstance();
-		NoteLockSession.destroyInstance();
-		NoteLockKey.destroyInstance();
-		EncryptionService.instance_ = encryptionService();
+		await setupNoteLockTest({ createKey: false });
 		const withoutKey = await createConflictNote('plain', 'plain');
 		await Note.save({ id: withoutKey.id, is_locked: 1, body: 'plain' });
 		expect(conflictNoteIsResolvable(await Note.load(withoutKey.id))).toBe(false);
@@ -203,13 +191,7 @@ describe('loadConflictData', () => {
 	});
 
 	test('should opt out when the profile key cannot decrypt a locked side', async () => {
-		Setting.setValue('featureFlag.noteLock', true);
-		NoteLockService.destroyInstance();
-		NoteLockSession.destroyInstance();
-		NoteLockKey.destroyInstance();
-		EncryptionService.instance_ = encryptionService();
-		await NoteLockKey.instance().create('123456');
-		await NoteLockSession.instance().unlock('123456');
+		await setupNoteLockTest();
 		const original = await Note.save({ title: 'Title', body: 'theirs', is_locked: 1 }, { useNoteLock: true });
 		await NoteLockSession.instance().reset('new password');
 		await NoteLockSession.instance().unlock('new password');
@@ -219,13 +201,7 @@ describe('loadConflictData', () => {
 	});
 
 	test('should recheck the feature flag and both stored ciphers after a reload', async () => {
-		Setting.setValue('featureFlag.noteLock', true);
-		NoteLockService.destroyInstance();
-		NoteLockSession.destroyInstance();
-		NoteLockKey.destroyInstance();
-		EncryptionService.instance_ = encryptionService();
-		await NoteLockKey.instance().create('123456');
-		await NoteLockSession.instance().unlock('123456');
+		await setupNoteLockTest();
 		const { original, conflict } = await createLockedConflictNote('mine', 'theirs');
 		const originalCipher = (await Note.load(original.id)).body;
 
