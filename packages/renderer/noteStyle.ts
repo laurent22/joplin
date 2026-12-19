@@ -222,6 +222,7 @@ export default function(theme: RendererTheme, options: Options = null) {
 		}
 		li {
 			margin-bottom: .4em;
+			overflow-wrap: anywhere;
 		}
 		li p {
 			margin-top: 0.2em;
