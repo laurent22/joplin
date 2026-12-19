@@ -9032,7 +9032,7 @@ __metadata:
     "@types/node": "npm:24.13.6"
     "@types/react": "npm:19.2.4"
     "@types/react-redux": "npm:7.1.34"
-    "@types/serviceworker": "npm:0.0.201"
+    "@types/serviceworker": "npm:0.0.202"
     "@types/tar-stream": "npm:3.1.4"
     assert-browserify: "npm:2.0.0"
     babel-jest: "npm:30.4.1"
@@ -15332,10 +15332,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/serviceworker@npm:0.0.201":
-  version: 0.0.201
-  resolution: "@types/serviceworker@npm:0.0.201"
-  checksum: 10/3294494a735e2fdd930c100dffbb1949836fb5d08b724cec5aa65f6f4c15be975f2bdbda3676f7bf86a05e402c7687ef01543c1a894a3e04e27de37e8897ac98
+"@types/serviceworker@npm:0.0.202":
+  version: 0.0.202
+  resolution: "@types/serviceworker@npm:0.0.202"
+  checksum: 10/2014723fac7ce6061dadc2e1cd3e2f3bd7fe391037cab60950f7e9517f420b03d11efd72903b8d98ce9ffa566bcbb7d4ddc4508d02a6463b13f8e899c6c3c8cc
   languageName: node
   linkType: hard
 
