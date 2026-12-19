@@ -4,6 +4,7 @@ import { _, _n } from '../../locale';
 import type { NoteLockMigrationStatus } from '../../reducer';
 import Note from '../../models/Note';
 import Revision from '../../models/Revision';
+import RevisionService from '../RevisionService';
 import BaseModel from '../../BaseModel';
 import { ExportModuleOutputFormat } from '../interop/types';
 import time from '../../time';
@@ -71,6 +72,8 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 	NoteLockSession.instance().setMigrating(true);
 	try {
 		onStarted?.();
+		// The note history may still hold one of these as it was under the old key or method, from an earlier run.
+		const doneNoteIds: string[] = [];
 		for (const noteId of await Note.lockedNoteIds()) {
 			try {
 				const { body, encryption_applied } = await Note.load(noteId, { fields: ['id', 'body', 'encryption_applied'] });
@@ -79,7 +82,10 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 					continue;
 				}
 				const header = await encryptionService.decodeHeaderString(body, true);
-				if (isDone(header)) continue;
+				if (isDone(header)) {
+					doneNoteIds.push(noteId);
+					continue;
+				}
 				if (header.masterKeyId !== localKey.id) {
 					result.skipped++;
 					continue;
@@ -88,7 +94,7 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 				// A re-encryption keeps the key, so it leaves the parked key unused.
 				if (!reencrypt) await markParkedKeyUsed();
 				// The note keeps its own "updated" date; updated_time still moves so the re-encrypted note syncs.
-				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false });
+				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false, resetBeforeNoteJson: true });
 				result.migrated++;
 			} catch (error) {
 				logger.warn(`Could not migrate note ${noteId}:`, error);
@@ -126,6 +132,11 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 				result.failedRevisions++;
 			}
 			if (!isNoteLockEnabled()) throw new Error(_('The migration of your locked notes was cancelled because the note lock feature was turned off.'));
+		}
+		try {
+			await RevisionService.instance().resetHistoryState(doneNoteIds);
+		} catch (error) {
+			logger.warn('Could not reset the note history state of the migrated notes:', error);
 		}
 	} finally {
 		NoteLockSession.instance().setMigrating(false);

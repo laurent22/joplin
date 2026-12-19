@@ -61,6 +61,8 @@ export interface SaveOptions {
 	// Encrypt with this key captured when the note was decrypted, instead of the live session key.
 	// Lets a pending editor save complete after the session locks; a real key rotation still aborts it.
 	noteLockKey?: DecryptedNoteLockKey;
+	// Leaves the note as it was before this save out of the note history, for a save that only re-encrypts it.
+	resetBeforeNoteJson?: boolean;
 
 	changeSource?: number;
 

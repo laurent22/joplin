@@ -1058,7 +1058,7 @@ export default class Note extends BaseItem {
 		let beforeNoteJson = null;
 		// Only update the beforeNoteJson if encryption is not applied, to avoid creating a faulty revision if an encrypted profile
 		// has just been downloaded from the sync target and save is invoked when the note has not yet been decrypted
-		if (oldNote && !oldNote.encryption_applied) {
+		if (oldNote && !oldNote.encryption_applied && !options?.resetBeforeNoteJson) {
 			const changedSinceCollection = this.revisionService().changedSinceCollection(o.id);
 			// If the note is transitioning from is_locked 0 > 1, clear the beforeNoteJson to avoid creating
 			// an unencrypted revision. After the transition has taken place, it is fine to populate it,
@@ -1086,6 +1086,9 @@ export default class Note extends BaseItem {
 		syncDebugLog.info('Save Note: N:', o);
 
 		let savedNote = await super.save(o, options);
+
+		// Only once the save succeeded, so a failed one keeps what the history knows about the note.
+		if (options?.resetBeforeNoteJson) this.revisionService().removeChangedSinceCollection(savedNote.id);
 
 		if (isNoteLockEnabled() && !!options?.useNoteLock && NoteLockNote.isLocking(o, oldNote)) {
 			await ItemChange.waitForAllSaved();
