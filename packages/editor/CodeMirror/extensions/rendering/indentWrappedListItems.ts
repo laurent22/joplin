@@ -32,12 +32,16 @@ const listPrefixes = (view: EditorView): ListPrefix[] => {
 				if (!prefix) return;
 				let prefixLength = prefix[0].length;
 				const taskMarker = node.node.parent.getChild('Task')?.getChild('TaskMarker');
+				let taskMarkerTo: number|undefined;
 				if (taskMarker?.from === node.from + prefixLength) {
 					const taskPrefix = afterMarker.slice(prefixLength).match(/^\[[ xX]\][ \t]+/);
-					if (taskPrefix) prefixLength += taskPrefix[0].length;
+					if (taskPrefix) {
+						prefixLength += taskPrefix[0].length;
+						taskMarkerTo = taskMarker.to;
+					}
 				}
 
-				const marker = { from: node.from, to: node.to, taskMarkerTo: taskMarker?.to };
+				const marker = { from: node.from, to: node.to, taskMarkerTo };
 				if (currentPrefix) {
 					currentPrefix.markers.push(marker);
 					currentPrefix.to = node.from + prefixLength;
