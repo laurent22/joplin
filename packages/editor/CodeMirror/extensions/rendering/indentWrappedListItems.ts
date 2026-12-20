@@ -5,25 +5,26 @@ import { Decoration, DecorationSet, EditorView, ViewPlugin, ViewUpdate } from '@
 const refreshIndent = StateEffect.define<void>();
 const supportsHangingIndent = typeof CSS !== 'undefined' && CSS.supports('text-indent', '1px hanging');
 
-type ListPrefix = { from: number; markerFrom: number; markerTo: number; taskMarkerTo?: number; to: number };
+type ListMarker = { from: number; to: number; taskMarkerTo?: number };
+type ListPrefix = { from: number; markers: ListMarker[]; to: number };
 type MeasuredIndent = { from: number; width: number; firstTokenFrom: number; firstTokenTo: number };
 
 // A list marker is a CommonMark bullet or a one to nine digit ordered marker.
 // Use the syntax tree to decide whether it is a list, then use only this line's
-// prefix to find where its text begins. In particular, continuation lines and
-// neighbouring list items must not affect the indent.
+// prefix, including nested markers on the same line, to find where its text
+// begins. Continuation lines and neighbouring items do not affect the indent.
 const listPrefixes = (view: EditorView): ListPrefix[] => {
-	const prefixes: ListPrefix[] = [];
-	const visitedLines = new Set<number>();
+	const prefixes = new Map<number, ListPrefix>();
 	for (const { from, to } of view.visibleRanges) {
 		ensureSyntaxTree(view.state, to)?.iterate({
 			from, to,
 			enter: node => {
 				if (node.name !== 'ListMark' || node.node.parent?.name !== 'ListItem') return;
 				const line = view.state.doc.lineAt(node.from);
-				if (visitedLines.has(line.from)) return;
+				const currentPrefix = prefixes.get(line.from);
+				if (currentPrefix && node.from < currentPrefix.to) return;
 
-				const beforeMarker = line.text.slice(0, node.from - line.from);
+				const beforeMarker = line.text.slice((currentPrefix?.to ?? line.from) - line.from, node.from - line.from);
 				if (!/^(?:[ \t]|>[ \t]?)*$/.test(beforeMarker)) return;
 				const afterMarker = line.text.slice(node.from - line.from);
 				const prefix = afterMarker.match(/^(?:[-+*]|\d{1,9}[.)])[ \t]+/);
@@ -35,18 +36,17 @@ const listPrefixes = (view: EditorView): ListPrefix[] => {
 					if (taskPrefix) prefixLength += taskPrefix[0].length;
 				}
 
-				visitedLines.add(line.from);
-				prefixes.push({
-					from: line.from,
-					markerFrom: node.from,
-					markerTo: node.to,
-					taskMarkerTo: taskMarker?.to,
-					to: node.from + prefixLength,
-				});
+				const marker = { from: node.from, to: node.to, taskMarkerTo: taskMarker?.to };
+				if (currentPrefix) {
+					currentPrefix.markers.push(marker);
+					currentPrefix.to = node.from + prefixLength;
+				} else {
+					prefixes.set(line.from, { from: line.from, markers: [marker], to: node.from + prefixLength });
+				}
 			},
 		});
 	}
-	return prefixes;
+	return [...prefixes.values()];
 };
 
 const measureIndents = (view: EditorView): MeasuredIndent[] => {
@@ -85,26 +85,28 @@ const measureIndents = (view: EditorView): MeasuredIndent[] => {
 			const lineElement = (domPosition.node instanceof Element ? domPosition.node : domPosition.node.parentElement)?.closest('.cm-line');
 			if (!lineElement) return { from: prefix.from, width: 0, firstTokenFrom, firstTokenTo };
 			const style = getComputedStyle(lineElement);
-			const leadingWidth = measureVisibleText(prefix.from, prefix.markerFrom)
-				?? measureText(lineText.slice(0, prefix.markerFrom - prefix.from), style);
+			const measureSource = (from: number, to: number) => measureVisibleText(from, to)
+				?? measureText(lineText.slice(from - prefix.from, to - prefix.from), style);
 
-			// Measure the list marker without the leading indentation. In
-			// particular, an editor plugin may place a drag handle before it.
-			const widget = prefix.taskMarkerTo
-				? lineElement.querySelector('.cm-ext-checkbox-toggle')
-				: lineElement.querySelector('.cm-bullet-list-marker');
-			let markerWidth = 0;
-			if (widget) {
-				const replacedTo = prefix.taskMarkerTo ?? prefix.markerTo;
-				markerWidth = widget.getBoundingClientRect().width
-					+ (measureVisibleText(replacedTo, prefix.to)
-						?? measureText(lineText.slice(replacedTo - prefix.from, prefix.to - prefix.from), style));
-			} else {
-				markerWidth = measureVisibleText(prefix.markerFrom, prefix.to)
-					?? measureText(lineText.slice(prefix.markerFrom - prefix.from, prefix.to - prefix.from), style);
+			// Locate each rendered marker by its source position. This excludes
+			// widgets inserted before the list, such as a plugin's drag handle.
+			const widgets = new Map<number, Element>();
+			for (const widget of lineElement.querySelectorAll('.cm-ext-checkbox-toggle, .cm-bullet-list-marker')) {
+				widgets.set(view.posAtDOM(widget), widget);
 			}
 
-			return { from: prefix.from, width: Math.round((leadingWidth + markerWidth) * 10) / 10, firstTokenFrom, firstTokenTo };
+			let width = 0;
+			let sourceFrom = prefix.from;
+			for (const marker of prefix.markers) {
+				width += measureSource(sourceFrom, marker.from);
+				const replacedTo = marker.taskMarkerTo ?? marker.to;
+				const widget = widgets.get(marker.from);
+				width += widget ? widget.getBoundingClientRect().width : measureSource(marker.from, replacedTo);
+				sourceFrom = replacedTo;
+			}
+			width += measureSource(sourceFrom, prefix.to);
+
+			return { from: prefix.from, width: Math.round(width * 10) / 10, firstTokenFrom, firstTokenTo };
 		}).filter(({ width }) => width > 0);
 	} finally {
 		probe?.remove();
