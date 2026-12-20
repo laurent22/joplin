@@ -113,14 +113,19 @@ const measureIndents = (view: EditorView): MeasuredIndent[] => {
 
 const indentWrappedListItems = ViewPlugin.fromClass(class {
 	public decorations: DecorationSet = Decoration.none;
-	private measuredIndents = '';
+	private measuredIndents: string|null = '';
 
 	public constructor(view: EditorView) {
 		this.scheduleMeasure(view);
 	}
 
 	public update(update: ViewUpdate) {
-		if (update.docChanged) this.decorations = this.decorations.map(update.changes);
+		if (update.docChanged) {
+			this.decorations = this.decorations.map(update.changes);
+			// Replacing a whole checklist line can discard its first-token mark
+			// even when the measured prefix and token positions stay the same.
+			this.measuredIndents = null;
+		}
 		if (update.docChanged || update.selectionSet || update.viewportChanged || update.geometryChanged) {
 			this.scheduleMeasure(update.view);
 		}
