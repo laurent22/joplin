@@ -1,0 +1,84 @@
+import { syntaxTree, syntaxTreeAvailable } from '@codemirror/language';
+import { Annotation, EditorState, StateField, Text } from '@codemirror/state';
+import { SyntaxNode } from '@lezer/common';
+import { resolveTableSource, TextRange } from '../../../utils/markdown/tableUtils';
+
+interface TableBounds {
+	tableFrom: number;
+	tableTo: number;
+}
+
+// Marks root transactions forwarded from the cell editor, so they are not echoed back.
+export const cellSyncAnnotation = Annotation.define<boolean>();
+
+// Replacing the line under an IME removes its DOM. CodeMirror doesn't send a final
+// composition transaction, so defer the row until the next edit or the cursor leaves.
+export const composingLineEnd = StateField.define<number | null>({
+	create: () => null,
+	update(previous, tr) {
+		if (tr.isUserEvent('input.type.compose') && !tr.annotation(cellSyncAnnotation)) {
+			return tr.newDoc.lineAt(tr.newSelection.main.head).to;
+		}
+		if (tr.docChanged || previous === null) return null;
+		return tr.newDoc.lineAt(tr.newSelection.main.head).to === previous ? previous : null;
+	},
+});
+
+const isParsedThroughNextLine = (state: EditorState, pos: number) => {
+	const { doc } = state;
+	const line = doc.lineAt(pos);
+	const through = line.number < doc.lines ? doc.line(line.number + 1).to : doc.length;
+	// ensureSyntaxTree advances the parse in place, so availability can run ahead of this state's tree.
+	return syntaxTree(state).length >= through && syntaxTreeAvailable(state, through);
+};
+
+// Lezer parses a leaf block to its end in one step, so a Table node in a partial tree is already complete.
+const tableNodeAt = (state: EditorState, pos: number) => {
+	let node: SyntaxNode | null = syntaxTree(state).resolve(state.doc.lineAt(pos).to, -1);
+	while (node && node.name !== 'Table') node = node.parent;
+	return node;
+};
+
+// Lezer and markdown-it absorb following lines without pipes as rows; deliberately require at
+// least one pipe so plain text typed below a table stays outside the widget.
+export const getTableRange = (state: EditorState, node: SyntaxNode) => {
+	// Rewriting a nested table would lose its list or blockquote prefixes.
+	if (node.parent?.name !== 'Document') return null;
+	const delimiter = node.getChild('TableDelimiter');
+	if (!delimiter) return null;
+	const { doc } = state;
+	const deferredRowEnd = state.field(composingLineEnd, false);
+	let to = delimiter.to;
+	for (let row = delimiter.nextSibling; row; row = row.nextSibling) {
+		if (row.name !== 'TableRow' || row.to === deferredRowEnd || !row.getChild('TableDelimiter')) break;
+		to = row.to;
+	}
+
+	if (doc.lineAt(to).to !== to) return null;
+	return { from: doc.lineAt(node.from).from, to };
+};
+
+export const findTableRange = (state: EditorState, pos: number) => {
+	if (pos < 0 || pos > state.doc.length) return null;
+	const node = tableNodeAt(state, pos);
+	const range = node && getTableRange(state, node);
+	return range && pos >= range.from && pos <= range.to ? range : null;
+};
+
+export const tableTreeReady = (state: EditorState, pos: number) => {
+	if (pos < 0 || pos > state.doc.length) return true;
+	return !!tableNodeAt(state, pos) || isParsedThroughNextLine(state, pos);
+};
+
+// A blank line keeps the parser from absorbing the following block as table rows.
+export const needsTableSeparator = (doc: Text, tableTo: number) =>
+	tableTo < doc.length && /\S/.test(doc.lineAt(tableTo + 1).text);
+
+export const readTableSource = (doc: Text, { from, to }: TextRange) => {
+	if (from < 0 || to > doc.length || from >= to || doc.lineAt(from).from !== from || doc.lineAt(to).to !== to) return null;
+	return resolveTableSource(doc.sliceString(from, to), from);
+};
+
+// A known table can be read even while the incremental parser is catching up.
+export const readActiveTable = (doc: Text, session: TableBounds) =>
+	readTableSource(doc, { from: session.tableFrom, to: session.tableTo });
