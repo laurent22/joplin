@@ -41,6 +41,7 @@ impl RevisionManifestList {
     ) -> Result<Self> {
         // Also create a temporary map to simplify revision lookup while building
         let mut revisions_map: HashMap<ExGuid, _> = HashMap::new();
+        let mut all_revisions = Vec::new();
         let mut current_revision = None;
 
         let mut last_index = iterator.get_index();
@@ -86,6 +87,7 @@ impl RevisionManifestList {
                         )
                     })?;
                     let revision_ref = Rc::new(revision);
+                    all_revisions.push(revision_ref.clone());
                     revisions_map.insert(revision_ref.id, revision_ref);
                 }
             }
@@ -93,6 +95,12 @@ impl RevisionManifestList {
             let index = iterator.get_index();
             assert_ne!(index, last_index);
             last_index = index;
+        }
+        // No current revision, or it was not parsed: keep every revision in file order
+        if !current_revision.is_some_and(|id| revisions_map.contains_key(&id)) {
+            return Ok(RevisionManifestList {
+                revisions: all_revisions,
+            });
         }
         // The current revision builds only on its dependency chain, not on every earlier revision
         let mut revisions = Vec::new();
