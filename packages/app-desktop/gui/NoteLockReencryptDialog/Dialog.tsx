@@ -10,6 +10,7 @@ import Dialog from '@joplin/lib/components/Dialog';
 import DialogTitle from '../DialogTitle';
 import LabelledPasswordInput from '../PasswordInput/LabelledPasswordInput';
 import { startNoteLockReencrypt } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
+import { reg } from '@joplin/lib/registry';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
 import { noteLockPasswordErrorMessage } from '@joplin/lib/components/shared/config/useNoteLockMode';
 
@@ -54,6 +55,9 @@ export default function(props: Props) {
 					setReencrypting(false);
 					return;
 				}
+				// Once a change to the sync target or its path is saved, reg.syncTarget() no longer returns the target of a running
+				// sync, so the check in the run would miss it.
+				if (props.applyPendingSettings && reg.syncTarget().isSynchronizing()) throw new Error(_('Please wait until the current synchronisation has finished.'));
 				if (props.applyPendingSettings && !await props.applyPendingSettings()) {
 					setReencrypting(false);
 					return;

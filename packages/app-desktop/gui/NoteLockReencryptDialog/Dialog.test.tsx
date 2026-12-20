@@ -17,6 +17,11 @@ jest.mock('@joplin/lib/services/noteLock/NoteLockKey', () => ({
 	default: { instance: () => ({ decrypt: decryptMock }) },
 }));
 
+const isSynchronizingMock = jest.fn(() => false);
+jest.mock('@joplin/lib/registry', () => ({
+	reg: { syncTarget: () => ({ isSynchronizing: isSynchronizingMock }) },
+}));
+
 // Same jsdom setup as the migration dialog test.
 shim.setReactDom(ReactDom);
 (globalThis as unknown as { React: typeof React }).React = React;
@@ -84,6 +89,21 @@ describe('NoteLockReencryptDialog/Dialog', () => {
 		fireEvent.click(screen.getByText('Re-encrypt notes'));
 		await waitFor(() => expect(startMock).toHaveBeenCalledTimes(1));
 		expect(applyPendingSettings.mock.invocationCallOrder[1]).toBeLessThan(startMock.mock.invocationCallOrder[0]);
+		showMessageBox.mockRestore();
+	});
+
+	test('should neither apply the pending setting changes nor start while a sync is running', async () => {
+		decryptMock.mockResolvedValue({});
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(0);
+		isSynchronizingMock.mockReturnValueOnce(true);
+		const applyPendingSettings = jest.fn().mockResolvedValue(true);
+		renderDialog(applyPendingSettings);
+
+		fireEvent.click(screen.getByText('Re-encrypt notes'));
+
+		expect((await screen.findByRole('alert')).textContent).toBe('Please wait until the current synchronisation has finished.');
+		expect(applyPendingSettings).not.toHaveBeenCalled();
+		expect(startMock).not.toHaveBeenCalled();
 		showMessageBox.mockRestore();
 	});
 });
