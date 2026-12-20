@@ -19,6 +19,7 @@ const patterns = [
 	new RegExp(`\\b(can|could|may) i (please )?(start |begin )?(work(ing)? on|pick( up)?|tackle|handle|contribute to) ${target}\\b`),
 	/\bassign(ing|ed)? (it |this |this issue |this task |the issue )?(to )?me\b/,
 	/^\s*\/assign/m,
+	/\b(i('d| would| had)? (really )?(like|love|want|wish|hope|ask|request)|(can|could|may) i|(i'?m|i am) (happy|glad|willing|ready|eager)) (to )?(please )?be assigned\b/,
 	new RegExp(`\\b(i|and|but)('d| would| had) (really )?(like|love|be happy|be glad|want) to (help )?((start|begin) ${verbIng}|${verb})`),
 	new RegExp(`\\b(i'?m|i am|and|i'd be|i would be) (very |really |also )?(interested|keen) (in|on) ${verbIng}`),
 	new RegExp(`\\b(i'?m|i am) (happy|glad|willing|ready|eager) to ${verb}`),
