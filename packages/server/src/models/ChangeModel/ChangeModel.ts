@@ -19,8 +19,6 @@ export interface DeltaChange extends Change2 {
 
 export type PaginatedDeltaChanges = PaginatedResults<DeltaChange>;
 
-export type PaginatedChanges = PaginatedResults<Change2>;
-
 export interface ChangePagination {
 	limit?: number;
 	cursor?: string;
@@ -104,26 +102,27 @@ export default class ChangeModel extends BaseModel<Change2> {
 		return `${this.config.baseUrl}/changes`;
 	}
 
-	public async allFromId(id: string, limit: number = SqliteMaxVariableNum): Promise<PaginatedChanges> {
-		// Only load old changes if not starting from a point within the new changes list.
-		// If the change is not found by oldModel_ (e.g. because the change is in changes_2),
-		// it will return **all** old changes.
-		const includeOldChanges = !id || !await this.newModel_.load(id, { fields: ['id'] });
+	// Tasks that go through all the changes save their position as a counter rather than as a
+	// change ID. Changes can be deleted, for example along with their account, and the position
+	// of a deleted change can't be found anymore.
+	public async allFromCounter(counter: number, limit: number = SqliteMaxVariableNum) {
+		const firstNewChange = await this.newModel_.first({ fields: ['counter'] });
+		const includeOldChanges = !firstNewChange || counter < firstNewChange.counter;
 
 		let results: Change2[] = [];
 		if (includeOldChanges) {
 			results = oldToNewChanges(
-				await this.oldModel_.allFromId(id, limit),
+				await this.oldModel_.allFromCounter(counter, limit),
 			);
 		}
 
 		if (results.length < limit) {
-			const newResults = await this.newModel_.allFromId(id, limit - results.length);
+			const newResults = await this.newModel_.allFromCounter(counter, limit - results.length);
 			results = results.concat(newResults);
 		}
 
 		const hasMore = !!results.length;
-		const cursor = results.length ? results[results.length - 1].id : id;
+		const lastCounter = results.length ? results[results.length - 1].counter : counter;
 		results = await this.removeDeletedItems(results);
 		// We can't compress changes here, since compressChanges_ assumes:
 		// - that all changes are for the same user, which isn't the case here
@@ -134,8 +133,28 @@ export default class ChangeModel extends BaseModel<Change2> {
 		return {
 			items: results,
 			has_more: hasMore,
-			cursor,
+			counter: lastCounter,
 		};
+	}
+
+	// Positions used to be saved as change IDs under another key. That key is only read, so that
+	// a previous version of the server can still resume from it after a downgrade.
+	public async latestProcessedCounter(counterKey: string, legacyIdKey: string) {
+		const counter = await this.models().keyValue().value<number>(counterKey);
+		if (counter !== null) return counter;
+
+		const legacyId = await this.models().keyValue().value<string>(legacyIdKey);
+		if (!legacyId) return 0;
+
+		const change = await this.load(legacyId);
+		if (change) return change.counter;
+
+		// Starting again from the first change would process old changes against the current
+		// state of the items, which can remove access that users should have. Skipping the
+		// changes made since then is much less harmful.
+		const latestCounter = Math.max(await this.oldModel_.maxCounter(), await this.newModel_.maxCounter());
+		logger.error(`latestProcessedCounter: Cannot find change "${legacyId}" saved in "${legacyIdKey}". Continuing from the latest change (${latestCounter}).`);
+		return latestCounter;
 	}
 
 	public async count() {
