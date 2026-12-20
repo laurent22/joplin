@@ -1,5 +1,11 @@
 # Joplin Desktop Changelog
 
+## [v3.7.27](https://github.com/laurent22/joplin/releases/tag/v3.7.27) - 2026-12-20T20:51:45Z
+
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password ([#17356](https://github.com/laurent22/joplin/issues/17356) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix "re-encrypt everything" creates conflicts for read-only items and can re-show the unencrypted upload banner ([#17339](https://github.com/laurent22/joplin/issues/17339) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share ([#17359](https://github.com/laurent22/joplin/issues/17359) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
 ## [v3.8.6](https://github.com/laurent22/joplin/releases/tag/v3.8.6) (Pre-release) - 2026-12-18T20:54:37Z
 
 - New: Add a back button to the note lock unlock panel ([#17243](https://github.com/laurent22/joplin/issues/17243) by [@mrjo118](https://github.com/mrjo118))
