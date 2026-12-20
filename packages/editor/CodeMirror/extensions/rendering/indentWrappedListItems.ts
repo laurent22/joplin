@@ -6,7 +6,7 @@ const refreshIndent = StateEffect.define<void>();
 const supportsHangingIndent = typeof CSS !== 'undefined' && CSS.supports('text-indent', '1px hanging');
 
 type ListPrefix = { from: number; markerFrom: number; markerTo: number; taskMarkerTo?: number; to: number };
-type MeasuredIndent = { from: number; width: number };
+type MeasuredIndent = { from: number; width: number; firstTokenFrom: number; firstTokenTo: number };
 
 // A list marker is a CommonMark bullet or a one to nine digit ordered marker.
 // Use the syntax tree to decide whether it is a list, then use only this line's
@@ -78,11 +78,13 @@ const measureIndents = (view: EditorView): MeasuredIndent[] => {
 
 	try {
 		return listPrefixes(view).map(prefix => {
+			const lineText = view.state.doc.lineAt(prefix.from).text;
+			const firstTokenFrom = prefix.to;
+			const firstTokenTo = firstTokenFrom + (lineText.slice(firstTokenFrom - prefix.from).match(/^\S+/u)?.[0].length ?? 0);
 			const domPosition = view.domAtPos(prefix.from);
 			const lineElement = (domPosition.node instanceof Element ? domPosition.node : domPosition.node.parentElement)?.closest('.cm-line');
-			if (!lineElement) return { from: prefix.from, width: 0 };
+			if (!lineElement) return { from: prefix.from, width: 0, firstTokenFrom, firstTokenTo };
 			const style = getComputedStyle(lineElement);
-			const lineText = view.state.doc.lineAt(prefix.from).text;
 			const leadingWidth = measureVisibleText(prefix.from, prefix.markerFrom)
 				?? measureText(lineText.slice(0, prefix.markerFrom - prefix.from), style);
 
@@ -102,7 +104,7 @@ const measureIndents = (view: EditorView): MeasuredIndent[] => {
 					?? measureText(lineText.slice(prefix.markerFrom - prefix.from, prefix.to - prefix.from), style);
 			}
 
-			return { from: prefix.from, width: Math.round((leadingWidth + markerWidth) * 10) / 10 };
+			return { from: prefix.from, width: Math.round((leadingWidth + markerWidth) * 10) / 10, firstTokenFrom, firstTokenTo };
 		}).filter(({ width }) => width > 0);
 	} finally {
 		probe?.remove();
@@ -129,19 +131,27 @@ const indentWrappedListItems = ViewPlugin.fromClass(class {
 			key: this,
 			read: () => measureIndents(view),
 			write: (indents: MeasuredIndent[]) => {
-				const signature = indents.map(({ from, width }) => `${from}:${width}`).join(',');
+				const signature = indents.map(({ from, width, firstTokenFrom, firstTokenTo }) => `${from}:${width}:${firstTokenFrom}:${firstTokenTo}`).join(',');
 				if (signature === this.measuredIndents) return;
 				this.measuredIndents = signature;
-				this.decorations = Decoration.set(indents.map(({ from, width }) => Decoration.line({
-					attributes: {
-						// A hanging indent keeps the line box and tab stops in place, so
-						// drag handles and nested checkboxes stay at their usual positions.
-						// Older WebViews still need the previous wrapping fallback.
-						style: supportsHangingIndent
-							? `text-indent: ${width}px hanging; word-break: break-all`
-							: `margin-inline-start: ${width}px; text-indent: -${width}px; word-break: break-all`,
-					},
-				}).range(from)), true);
+				this.decorations = Decoration.set(indents.flatMap(({ from, width, firstTokenFrom, firstTokenTo }) => {
+					const ranges = [Decoration.line({
+						attributes: {
+							// A hanging indent keeps the line box and tab stops in place, so
+							// drag handles and nested checkboxes stay at their usual positions.
+							// Older WebViews still need the previous wrapping fallback.
+							style: supportsHangingIndent
+								? `text-indent: ${width}px hanging`
+								: `margin-inline-start: ${width}px; text-indent: -${width}px`,
+						},
+					}).range(from)];
+					// Let the first run break even though the prefix's space offers an
+					// earlier break point. Later prose keeps the usual wrapping rules.
+					if (firstTokenTo > firstTokenFrom) {
+						ranges.push(Decoration.mark({ attributes: { style: 'word-break: break-all' } }).range(firstTokenFrom, firstTokenTo));
+					}
+					return ranges;
+				}), true);
 
 				// The measurement callback runs during a view update. Publish the
 				// new decorations after that update has finished.
