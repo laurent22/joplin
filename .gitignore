@@ -1242,7 +1242,9 @@ packages/editor/CodeMirror/extensions/rendering/tables/cellText.js
 packages/editor/CodeMirror/extensions/rendering/tables/renderInlineMarkdown.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableDom.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableEditing.js
+packages/editor/CodeMirror/extensions/rendering/tables/tableHistoryExtension.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableLinks.js
+packages/editor/CodeMirror/extensions/rendering/tables/tableSearchExtension.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableSource.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableTransactionFilters.js
 packages/editor/CodeMirror/extensions/rendering/types.js
