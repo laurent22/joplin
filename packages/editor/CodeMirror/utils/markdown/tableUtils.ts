@@ -217,87 +217,6 @@ export const tableFromSource = (source: TableSource) => {
 	return { header, alignments, body };
 };
 
-// Legacy parser used by the old table widget. Removed when the widget is replaced.
-// Check if a pipe at position `i` in `text` is unescaped.
-// A pipe is escaped if preceded by an odd number of backslashes.
-const isUnescapedPipe = (text: string, i: number): boolean => {
-	if (text[i] !== '|') return false;
-	let backslashes = 0;
-	let j = i - 1;
-	while (j >= 0 && text[j] === '\\') {
-		backslashes++;
-		j--;
-	}
-	return backslashes % 2 === 0;
-};
-
-// Handles leading/trailing pipes and trims whitespace from each cell.
-//
-// Example: "| foo | bar |" → ["foo", "bar"]
-const splitRow = (line: string): string[] => {
-	// Remove leading/trailing pipe and whitespace
-	let trimmed = line.trim();
-	if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
-	if (trimmed.length > 0 && isUnescapedPipe(trimmed, trimmed.length - 1)) {
-		trimmed = trimmed.slice(0, -1);
-	}
-
-	// Split on unescaped pipes only
-	const cells: string[] = [];
-	let current = '';
-	for (let i = 0; i < trimmed.length; i++) {
-		if (isUnescapedPipe(trimmed, i)) {
-			cells.push(current.trim());
-			current = '';
-		} else {
-			current += trimmed[i];
-		}
-	}
-	cells.push(current.trim());
-	return cells;
-};
-
-// Parse a Markdown table string into a structured Table object.
-// Returns null if the text is not a valid Markdown table.
-//
-// Expected format:
-//   | Header1 | Header2 |
-//   |---------|---------|
-//   | Cell1   | Cell2   |
-export const parseTable = (text: string): Table | null => {
-	const lines = text.split('\n').filter(line => line.trim().length > 0);
-
-	if (lines.length < 2) return null;
-
-	const headerCells = splitRow(lines[0]);
-	if (headerCells.length === 0) return null;
-
-	// Second line must be the delimiter row
-	if (!isDelimiterRow(lines[1])) return null;
-
-	const delimiterCells = splitRow(lines[1]);
-	if (delimiterCells.length !== headerCells.length) return null;
-
-	const alignments = delimiterCells.map(parseAlignment);
-
-	const header: TableRow = {
-		cells: headerCells.map(content => ({ content })),
-	};
-
-	const body: TableRow[] = [];
-	for (let i = 2; i < lines.length; i++) {
-		const cells = splitRow(lines[i]);
-		// Pad or trim cells to match header column count
-		const normalizedCells: TableCell[] = [];
-		for (let j = 0; j < headerCells.length; j++) {
-			normalizedCells.push({ content: j < cells.length ? cells[j] : '' });
-		}
-		body.push({ cells: normalizedCells });
-	}
-
-	return { header, alignments, body };
-};
-
 // ---------------------------------------------------------------------------
 // Serialization
 // ---------------------------------------------------------------------------
@@ -457,7 +376,7 @@ const emptyRow = (colCount: number) => {
 
 // Insert a new empty row after the given index.
 // Use afterIndex = -1 to insert at the beginning of the body.
-export const addRow = (table: Table, afterIndex: number) => {
+const addRow = (table: Table, afterIndex: number) => {
 	const colCount = table.header.cells.length;
 	const newBody = [...table.body];
 	newBody.splice(afterIndex + 1, 0, emptyRow(colCount));
@@ -467,7 +386,7 @@ export const addRow = (table: Table, afterIndex: number) => {
 
 // Insert a new empty column after the given index.
 // Use afterIndex = -1 to insert at the beginning.
-export const addColumn = (table: Table, afterIndex: number) => {
+const addColumn = (table: Table, afterIndex: number) => {
 	const insertAt = afterIndex + 1;
 	const emptyCell = () => ({ content: '' });
 
@@ -490,7 +409,7 @@ export const addColumn = (table: Table, afterIndex: number) => {
 
 // Delete a body row at the given index.
 // Returns null if the index is past the last body row.
-export const deleteRow = (table: Table, rowIndex: number) => {
+const deleteRow = (table: Table, rowIndex: number) => {
 	if (rowIndex >= table.body.length) return null;
 
 	const newBody = table.body.filter((_, i) => i !== rowIndex);
@@ -499,7 +418,7 @@ export const deleteRow = (table: Table, rowIndex: number) => {
 
 // Delete a column at the given index.
 // Returns null if the index is out of range.
-export const deleteColumn = (table: Table, colIndex: number) => {
+const deleteColumn = (table: Table, colIndex: number) => {
 	const colCount = table.header.cells.length;
 	if (colIndex < 0 || colIndex >= colCount) return null;
 
@@ -517,7 +436,7 @@ export const deleteColumn = (table: Table, colIndex: number) => {
 };
 
 // Swap two body rows. Row indices are 0-based body indices.
-export const swapRows = (table: Table, indexA: number, indexB: number) => {
+const swapRows = (table: Table, indexA: number, indexB: number) => {
 	if (indexA < 0 || indexA >= table.body.length) return null;
 	if (indexB < 0 || indexB >= table.body.length) return null;
 
@@ -528,7 +447,7 @@ export const swapRows = (table: Table, indexA: number, indexB: number) => {
 };
 
 // Swap two columns by index.
-export const swapColumns = (table: Table, indexA: number, indexB: number) => {
+const swapColumns = (table: Table, indexA: number, indexB: number) => {
 	const colCount = table.header.cells.length;
 	if (indexA < 0 || indexA >= colCount) return null;
 	if (indexB < 0 || indexB >= colCount) return null;
