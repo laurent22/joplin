@@ -97,11 +97,11 @@ The bodies share one 8000-character budget, so 10 notes don't cost 10× the cont
 
 ### Related notes
 
-`related_notes(id)` returns notes close in meaning to a note. It uses the stored vectors of the note so no embedding provider is needed. At most 10 vectors are used and they are spread over the note.
+`related_notes(id)` returns notes close in meaning to a note. It uses the stored vectors of the note so no text is embedded, but embeddings must still be available since the index goes stale when the indexer is stopped. At most 10 vectors are used and they are spread over the note.
 
 The source note is never returned and each note shows once with its best chunk. Results have the same fields as `semantic_search_notes` and take the same `relevance`, `notebook_id` and `tag_id`.
 
-Errors are checked in this order: unsupported platform then embeddings not enabled then note not indexed yet.
+Errors are checked in this order: embeddings unavailable then note not found (missing, trashed or conflict) then note that can't be indexed (encrypted or empty) then note not indexed yet.
 
 ### Search results carry their section
 

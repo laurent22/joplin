@@ -2,6 +2,7 @@ import { _ } from '../../../../locale';
 import Note from '../../../../models/Note';
 import NoteEmbedding from '../../../../models/NoteEmbedding';
 import SearchService from '../../../ai/SearchService';
+import { embeddingAvailability } from '../../availability';
 import { ToolError } from '../types';
 import buildTool from '../utils/buildTool';
 
@@ -45,14 +46,12 @@ const tool = buildTool({
 			throw new ToolError('Invalid "relevance": must be "strict", "normal" or "loose"');
 		}
 
-		// vectorsByNoteId() throws without sqlite-vec and returns [] for several
-		// reasons, so tell the cases apart before searching.
-		if (!NoteEmbedding.vectorSearchAvailable()) {
-			throw new ToolError('Related notes are not supported on this platform: vector search is unavailable (sqlite-vec extension not loaded).');
-		}
-		if (!await NoteEmbedding.distinctNoteIdCount()) {
-			throw new ToolError('AI embeddings are not enabled. Enable them in Settings → AI.');
-		}
+		// When the indexer can't run, the index is stale.
+		const availability = embeddingAvailability();
+		if (!availability.available) throw new ToolError(availability.hint);
+		const note = await Note.loadByFields({ id: input.id, is_conflict: 0, deleted_time: 0 });
+		if (!note) throw new ToolError(`Note not found: ${input.id}`);
+		if (note.is_locked || !`${note.title}${note.body}`.trim()) throw new ToolError(`Note ${input.id} can't be indexed because it is encrypted or empty.`);
 		if (!await NoteEmbedding.vectorCountByNoteId(input.id)) {
 			throw new ToolError(`Note ${input.id} is not indexed yet. Try again once indexing has finished.`);
 		}

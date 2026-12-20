@@ -208,7 +208,7 @@ export default class SearchService {
 
 	// Uses the note's stored vectors as queries, so unlike search() it needs
 	// no embedding provider. Returns the best chunk of each other note.
-	public async relatedNotes(noteId: string, options: { scope?: SearchScope; relevance?: SearchRelevance } = {}): Promise<SearchResult[]> {
+	public async relatedNotes(noteId: string, options: { scope?: SearchScope; relevance?: SearchRelevance } = {}) {
 		const tuning = RELEVANCE_DEFAULTS[options.relevance ?? 'normal'];
 
 		const vectors = await NoteEmbedding.vectorsByNoteId(noteId);

@@ -325,7 +325,7 @@ export default class NoteEmbedding extends BaseModel {
 	}
 
 	// Unlike countByNoteId(), only counts chunks that actually have a vector.
-	public static async vectorCountByNoteId(noteId: string): Promise<number> {
+	public static async vectorCountByNoteId(noteId: string) {
 		this.requireVec();
 		if (!await this.vecTableExists()) return 0;
 		const row = await this.db().selectOne(

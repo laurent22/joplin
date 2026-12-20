@@ -4,8 +4,10 @@ import Folder from '../../models/Folder';
 import Tag from '../../models/Tag';
 import NoteEmbedding from '../../models/NoteEmbedding';
 import ItemChange from '../../models/ItemChange';
+import AiService from '../ai/AiService';
 import SearchEngine from '../search/SearchEngine';
 import { db, setupDatabaseAndSynchronizer, supportDir, switchClient, withWarningSilenced } from '../../testing/test-utils';
+import { setUpSemanticSearch } from '../../testing/ai/semanticSearch';
 import McpServer from './McpServer';
 import { McpProtocolVersion } from './types';
 import shim from '../../shim';
@@ -39,6 +41,7 @@ describe('McpServer', () => {
 		await switchClient(1);
 		Setting.setValue('mcp.enabled', true);
 		enableAllTools();
+		AiService.instance().setEmbeddingProvider(null);
 	});
 
 	test('returns protocol version and server info on initialize', async () => {
@@ -581,6 +584,7 @@ describe('McpServer', () => {
 
 	test('should return the best chunk of each related note from related_notes, excluding the source', async () => {
 		if (!db(1).sqliteVecAvailable()) return;
+		await setUpSemanticSearch();
 		// note_embeddings isn't reset by test-utils — start clean.
 		await NoteEmbedding.clearAll();
 		const { folder1, source, near, other } = await seedRelatedNotes();
@@ -603,6 +607,7 @@ describe('McpServer', () => {
 
 	test('should search with at most 10 vectors of a long note in related_notes, keeping the first and last chunk', async () => {
 		if (!db(1).sqliteVecAvailable()) return;
+		await setUpSemanticSearch();
 		await NoteEmbedding.clearAll();
 		const source = await Note.save({ title: 'Long' });
 		await ItemChange.waitForAllSaved();
@@ -630,6 +635,7 @@ describe('McpServer', () => {
 		['with a notebook scope', true, ['Pet insurance claim for Max']],
 	])('should not let a note with many close chunks crowd out other related_notes results, %s', async (_case, scoped, expected) => {
 		if (!db(1).sqliteVecAvailable()) return;
+		await setUpSemanticSearch();
 		await NoteEmbedding.clearAll();
 		const pets = await Folder.save({ title: 'Pets' });
 		const journal = await Folder.save({ title: 'Journal' });
@@ -654,6 +660,7 @@ describe('McpServer', () => {
 
 	test('should return related_notes for a source note with more chunks than the KNN k limit', async () => {
 		if (!db(1).sqliteVecAvailable()) return;
+		await setUpSemanticSearch();
 		await NoteEmbedding.clearAll();
 		const work = await Folder.save({ title: 'Work' });
 		const source = await Note.save({ title: 'IT support ticket log', parent_id: work.id });
@@ -692,8 +699,10 @@ describe('McpServer', () => {
 		['vector search is unavailable', async () => {
 			jest.spyOn(NoteEmbedding, 'vectorSearchAvailable').mockReturnValueOnce(false);
 			return (await Note.save({ title: 'N' })).id;
-		}, /not supported on this platform/],
-		['nothing is indexed', async () => (await Note.save({ title: 'N' })).id, /embeddings are not enabled/],
+		}, /unavailable on this platform/],
+		['nothing is indexed', async () => (await Note.save({ title: 'N' })).id, /not indexed yet/],
+		['the note does not exist', async () => 'a1b2c3d4e5f60718293a4b5c6d7e8f90', /Note not found/],
+		['the note is empty', async () => (await Note.save({})).id, /can't be indexed/],
 		['the note is not indexed yet', async () => {
 			await seedRelatedNotes();
 			return (await Note.save({ title: 'New' })).id;
@@ -707,6 +716,7 @@ describe('McpServer', () => {
 
 	test.each(relatedNotesErrorCases)('should return a clear related_notes error when %s', async (_case, setup, expected) => {
 		if (!db(1).sqliteVecAvailable()) return;
+		await setUpSemanticSearch();
 		await NoteEmbedding.clearAll();
 		const id = await setup();
 		const response = await McpServer.instance().handleRequest({
