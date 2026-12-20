@@ -60,6 +60,50 @@ describe('insertNewlineContinueMarkup', () => {
 				'\t3. ',
 			],
 		},
+		{ // Continue an ordered list nested on the same source line
+			before: ['1. 1. First'],
+			afterEnterPress: ['1. 1. First', '   2. '],
+			syntaxTags: ['OrderedList'],
+		},
+		{ // Continue a checklist nested on the same source line
+			before: ['- - [ ] First'],
+			afterEnterPress: ['- - [ ] First', '  - [ ] '],
+		},
+		{ // A tab before the marker should not add a space to the next item's indent
+			before: [
+				'- - [ ] First',
+				'\t  - [ ] Second',
+			],
+			afterEnterPress: [
+				'- - [ ] First',
+				'\t  - [ ] Second',
+				'\t  - [ ] ',
+			],
+		},
+		{ // Keep the mixed tab and space indentation of a deeper checklist
+			before: [
+				'- - [ ] First',
+				'\t  - [ ] Second',
+				'\t   - [ ] Third',
+			],
+			afterEnterPress: [
+				'- - [ ] First',
+				'\t  - [ ] Second',
+				'\t   - [ ] Third',
+				'\t   - [ ] ',
+			],
+		},
+		{
+			before: [
+				'- Parent',
+				'\t- Child',
+			],
+			afterEnterPress: [
+				'- Parent',
+				'\t- Child',
+				'\t- ',
+			],
+		},
 		{ // Should continue nested bulleted lists
 			before: [
 				'- Testing',
@@ -102,12 +146,12 @@ describe('insertNewlineContinueMarkup', () => {
 			],
 		},
 
-	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, afterEnterPress, afterEnterPressTwice }) => {
+	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, afterEnterPress, afterEnterPressTwice, syntaxTags }) => {
 		const initialDocText = before.join('\n');
 		const editor = await createTestEditor(
 			initialDocText,
 			EditorSelection.cursor(initialDocText.length),
-			['BulletList'],
+			syntaxTags ?? ['BulletList'],
 			[
 				keymap.of([
 					{ key: 'Enter', run: insertNewlineContinueMarkup },

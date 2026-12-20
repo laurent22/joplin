@@ -51,13 +51,14 @@ const listPrefixes = (view: EditorView): ListPrefix[] => {
 
 const measureIndents = (view: EditorView): MeasuredIndent[] => {
 	let probe: HTMLSpanElement | undefined;
-	const measureText = (text: string, style: CSSStyleDeclaration) => {
+	const measureText = (text: string, style: CSSStyleDeclaration, monospace: boolean) => {
 		if (!probe) {
 			probe = view.dom.ownerDocument.createElement('span');
 			probe.style.cssText = 'position: fixed; visibility: hidden; pointer-events: none; white-space: pre; width: max-content';
 			view.dom.ownerDocument.body.appendChild(probe);
 		}
 		probe.style.font = style.font;
+		if (monospace) probe.style.fontFamily = 'monospace';
 		probe.style.letterSpacing = style.letterSpacing;
 		probe.style.tabSize = style.tabSize;
 		probe.textContent = text;
@@ -79,14 +80,18 @@ const measureIndents = (view: EditorView): MeasuredIndent[] => {
 	try {
 		return listPrefixes(view).map(prefix => {
 			const lineText = view.state.doc.lineAt(prefix.from).text;
+			// Tabs use the line's tab stops, which can differ from the prefix font.
+			const monospacePrefix = !lineText.slice(0, prefix.to - prefix.from).includes('\t');
 			const firstTokenFrom = prefix.to;
 			const firstTokenTo = firstTokenFrom + (lineText.slice(firstTokenFrom - prefix.from).match(/^\S+/u)?.[0].length ?? 0);
 			const domPosition = view.domAtPos(prefix.from);
 			const lineElement = (domPosition.node instanceof Element ? domPosition.node : domPosition.node.parentElement)?.closest('.cm-line');
 			if (!lineElement) return { from: prefix.from, width: 0, firstTokenFrom, firstTokenTo };
 			const style = getComputedStyle(lineElement);
-			const measureSource = (from: number, to: number) => measureVisibleText(from, to)
-				?? measureText(lineText.slice(from - prefix.from, to - prefix.from), style);
+			const measureSource = (from: number, to: number) => {
+				const source = lineText.slice(from - prefix.from, to - prefix.from);
+				return monospacePrefix ? measureText(source, style, true) : measureVisibleText(from, to) ?? measureText(source, style, false);
+			};
 
 			// Locate each rendered marker by its source position. This excludes
 			// widgets inserted before the list, such as a plugin's drag handle.
@@ -152,6 +157,11 @@ const indentWrappedListItems = ViewPlugin.fromClass(class {
 								: `margin-inline-start: ${width}px; text-indent: -${width}px`,
 						},
 					}).range(from)];
+					// CommonMark list indentation uses character columns. Keep the
+					// prefix's columns equal even when the editor body font is proportional.
+					if (!view.state.doc.sliceString(from, firstTokenFrom).includes('\t')) {
+						ranges.push(Decoration.mark({ attributes: { style: 'font-family: monospace' } }).range(from, firstTokenFrom));
+					}
 					// Let the first run break even though the prefix's space offers an
 					// earlier break point. Later prose keeps the usual wrapping rules.
 					if (firstTokenTo > firstTokenFrom) {
@@ -172,4 +182,9 @@ const indentWrappedListItems = ViewPlugin.fromClass(class {
 	}
 }, { decorations: plugin => plugin.decorations });
 
-export default indentWrappedListItems;
+export default [
+	EditorView.theme({
+		'& .cm-bullet-list-marker, & .cm-ext-checkbox-toggle': { fontFamily: 'monospace' },
+	}),
+	indentWrappedListItems,
+];
