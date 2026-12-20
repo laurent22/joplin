@@ -18,6 +18,7 @@
     "test": "node ./tools/test.js"
   },
   "devDependencies": {
+    "@joplin/utils": "~3.8",
     "wasm-pack": "0.13.1",
     "yargs": "17.7.2"
   }

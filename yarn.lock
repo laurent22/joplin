@@ -9364,6 +9364,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@joplin/onenote-converter@workspace:packages/onenote-converter"
   dependencies:
+    "@joplin/utils": "npm:~3.8"
     wasm-pack: "npm:0.13.1"
     yargs: "npm:17.7.2"
   languageName: unknown
