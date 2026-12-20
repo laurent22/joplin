@@ -17,6 +17,7 @@ interface Props {
 	needsNoteLockKeyUpgrade: boolean;
 	dispatch: Dispatch;
 	applyPendingSettings: ()=> Promise<boolean>;
+	pendingSettingKeys: string[];
 }
 
 const NoteLockSettings: React.FC<Props> = props => {
@@ -223,8 +224,8 @@ const NoteLockSettings: React.FC<Props> = props => {
 	};
 
 	const onReencryptClick = useCallback(() => {
-		props.dispatch({ type: 'DIALOG_OPEN', name: 'noteLockReencrypt', props: { applyPendingSettings: props.applyPendingSettings } });
-	}, [props.dispatch, props.applyPendingSettings]);
+		props.dispatch({ type: 'DIALOG_OPEN', name: 'noteLockReencrypt', props: { applyPendingSettings: props.applyPendingSettings, pendingSettingKeys: props.pendingSettingKeys } });
+	}, [props.dispatch, props.applyPendingSettings, props.pendingSettingKeys]);
 
 	// Shown whenever a key exists, since finding out whether any locked note still uses an older encryption method means reading them all.
 	const renderReencryptSection = () => {

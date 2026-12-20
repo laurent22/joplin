@@ -10,7 +10,6 @@ import Dialog from '@joplin/lib/components/Dialog';
 import DialogTitle from '../DialogTitle';
 import LabelledPasswordInput from '../PasswordInput/LabelledPasswordInput';
 import { startNoteLockReencrypt } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
-import { reg } from '@joplin/lib/registry';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
 import { noteLockPasswordErrorMessage } from '@joplin/lib/components/shared/config/useNoteLockMode';
 
@@ -19,6 +18,7 @@ interface Props {
 	dispatch: Dispatch;
 	// Only set when opened from the settings screen, which the run then leaves.
 	applyPendingSettings?: ()=> Promise<boolean>;
+	pendingSettingKeys?: string[];
 }
 
 export default function(props: Props) {
@@ -51,13 +51,13 @@ export default function(props: Props) {
 			try {
 				// The password is checked first, so the question is only asked when the run can go ahead.
 				await NoteLockKey.instance().decrypt(password);
+				// Saving a change to the sync target or its path replaces the target, so the check in the run could no longer see a
+				// sync that is still running on the old one.
+				if (props.pendingSettingKeys?.some(key => key === 'sync.target' || /^sync\.\d+\.path$/.test(key))) throw new Error(_('Please apply the changes to the synchronisation settings first.'));
 				if (await shim.showMessageBox(_('Are you sure you want to re-encrypt your locked notes?'), { buttons: [_('Yes'), _('No')], type: MessageBoxType.Confirm, cancelId: 1 }) !== 0) {
 					setReencrypting(false);
 					return;
 				}
-				// Once a change to the sync target or its path is saved, reg.syncTarget() no longer returns the target of a running
-				// sync, so the check in the run would miss it.
-				if (props.applyPendingSettings && reg.syncTarget().isSynchronizing()) throw new Error(_('Please wait until the current synchronisation has finished.'));
 				if (props.applyPendingSettings && !await props.applyPendingSettings()) {
 					setReencrypting(false);
 					return;
@@ -72,7 +72,7 @@ export default function(props: Props) {
 				setReencrypting(false);
 			}
 		}
-	}, [password, onClose, props.dispatch, props.applyPendingSettings, bulkChangeRunning, backupExportRunning]);
+	}, [password, onClose, props.dispatch, props.applyPendingSettings, props.pendingSettingKeys, bulkChangeRunning, backupExportRunning]);
 
 	return (
 		<Dialog onCancel={reencrypting ? undefined : onClose} className="note-lock-migration-dialog">

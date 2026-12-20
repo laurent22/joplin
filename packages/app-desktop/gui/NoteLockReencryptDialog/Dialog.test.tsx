@@ -17,11 +17,6 @@ jest.mock('@joplin/lib/services/noteLock/NoteLockKey', () => ({
 	default: { instance: () => ({ decrypt: decryptMock }) },
 }));
 
-const isSynchronizingMock = jest.fn(() => false);
-jest.mock('@joplin/lib/registry', () => ({
-	reg: { syncTarget: () => ({ isSynchronizing: isSynchronizingMock }) },
-}));
-
 // Same jsdom setup as the migration dialog test.
 shim.setReactDom(ReactDom);
 (globalThis as unknown as { React: typeof React }).React = React;
@@ -30,10 +25,10 @@ HTMLDialogElement.prototype.close = function() { this.open = false; };
 
 const startMock = startNoteLockReencrypt as jest.Mock;
 
-const renderDialog = (applyPendingSettings?: ()=> Promise<boolean>) => {
+const renderDialog = (applyPendingSettings?: ()=> Promise<boolean>, pendingSettingKeys?: string[]) => {
 	const dispatch = jest.fn();
 	const store = createStore(() => ({ noteLockBulkChangeRunning: false, noteLockBackupExportRunning: false }));
-	render(<Provider store={store}><NoteLockReencryptDialog themeId={1} dispatch={dispatch} applyPendingSettings={applyPendingSettings}/></Provider>);
+	render(<Provider store={store}><NoteLockReencryptDialog themeId={1} dispatch={dispatch} applyPendingSettings={applyPendingSettings} pendingSettingKeys={pendingSettingKeys}/></Provider>);
 	fireEvent.change(screen.getByLabelText('Note lock password'), { target: { value: 'password' } });
 	return dispatch;
 };
@@ -80,7 +75,7 @@ describe('NoteLockReencryptDialog/Dialog', () => {
 		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(0);
 		const applyPendingSettings = jest.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 		startMock.mockImplementation(async (_password: string, _dispatch: unknown, onStarted: ()=> void) => onStarted());
-		renderDialog(applyPendingSettings);
+		renderDialog(applyPendingSettings, ['sync.interval']);
 
 		fireEvent.click(screen.getByText('Re-encrypt notes'));
 		await waitFor(() => expect(applyPendingSettings).toHaveBeenCalledTimes(1));
@@ -92,16 +87,16 @@ describe('NoteLockReencryptDialog/Dialog', () => {
 		showMessageBox.mockRestore();
 	});
 
-	test('should neither apply the pending setting changes nor start while a sync is running', async () => {
+	test.each(['sync.target', 'sync.2.path', 'sync.11.path'])('should neither apply the pending setting changes nor start while %s has a change to apply', async key => {
 		decryptMock.mockResolvedValue({});
 		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(0);
-		isSynchronizingMock.mockReturnValueOnce(true);
 		const applyPendingSettings = jest.fn().mockResolvedValue(true);
-		renderDialog(applyPendingSettings);
+		renderDialog(applyPendingSettings, [key]);
 
 		fireEvent.click(screen.getByText('Re-encrypt notes'));
 
-		expect((await screen.findByRole('alert')).textContent).toBe('Please wait until the current synchronisation has finished.');
+		expect((await screen.findByRole('alert')).textContent).toBe('Please apply the changes to the synchronisation settings first.');
+		expect(showMessageBox).not.toHaveBeenCalled();
 		expect(applyPendingSettings).not.toHaveBeenCalled();
 		expect(startMock).not.toHaveBeenCalled();
 		showMessageBox.mockRestore();
