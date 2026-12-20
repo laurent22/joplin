@@ -212,7 +212,8 @@ export default class SearchService {
 		const tuning = RELEVANCE_DEFAULTS[options.relevance ?? 'normal'];
 
 		const vectors = await NoteEmbedding.vectorsByNoteId(noteId);
-		if (!vectors.length) return [];
+		// null means the note is not indexed, [] means no related notes.
+		if (!vectors.length) return null;
 
 		const noteIds = await this.resolveScope(options.scope);
 		if (noteIds && noteIds.length === 0) return [];

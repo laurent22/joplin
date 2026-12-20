@@ -324,20 +324,6 @@ export default class NoteEmbedding extends BaseModel {
 		return rows.map(r => JSON.parse(r.embedding) as number[]);
 	}
 
-	// Unlike countByNoteId(), only counts chunks that actually have a vector.
-	public static async vectorCountByNoteId(noteId: string) {
-		this.requireVec();
-		if (!await this.vecTableExists()) return 0;
-		const row = await this.db().selectOne(
-			`SELECT COUNT(*) AS c
-			 FROM note_embeddings_vec v
-			 JOIN note_embeddings_meta m ON m.id = v.rowid
-			 WHERE m.note_id = ?`,
-			[noteId],
-		) as { c: number } | null;
-		return row?.c ?? 0;
-	}
-
 	// Drops every embedding. Used when the active model's id changes.
 	public static async clearAll() {
 		const queries: string[] = ['DELETE FROM note_embeddings_meta'];

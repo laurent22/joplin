@@ -1,6 +1,5 @@
 import { _ } from '../../../../locale';
 import Note from '../../../../models/Note';
-import NoteEmbedding from '../../../../models/NoteEmbedding';
 import SearchService from '../../../ai/SearchService';
 import { embeddingAvailability } from '../../availability';
 import { ToolError } from '../types';
@@ -49,12 +48,9 @@ const tool = buildTool({
 		// When the indexer can't run, the index is stale.
 		const availability = embeddingAvailability();
 		if (!availability.available) throw new ToolError(availability.hint);
-		const note = await Note.loadByFields({ id: input.id, is_conflict: 0, deleted_time: 0 });
-		if (!note) throw new ToolError(`Note not found: ${input.id}`);
+		const note = await Note.load(input.id);
+		if (!note || note.is_conflict || (note.deleted_time && note.deleted_time > 0)) throw new ToolError(`Note not found: ${input.id}`);
 		if (note.is_locked || !`${note.title}${note.body}`.trim()) throw new ToolError(`Note ${input.id} can't be indexed because it is encrypted or empty.`);
-		if (!await NoteEmbedding.vectorCountByNoteId(input.id)) {
-			throw new ToolError(`Note ${input.id} is not indexed yet. Try again once indexing has finished.`);
-		}
 
 		const scope = input.notebook_id
 			? { type: 'folder' as const, folderId: input.notebook_id }
@@ -66,6 +62,7 @@ const tool = buildTool({
 			scope,
 			relevance: input.relevance ?? 'normal',
 		});
+		if (!hits) throw new ToolError(`Note ${input.id} is not indexed yet. Try again once indexing has finished.`);
 
 		const notes = hits.length
 			? await Note.byIds(hits.map(h => h.noteId), { fields: ['id', 'title', 'parent_id'] })
