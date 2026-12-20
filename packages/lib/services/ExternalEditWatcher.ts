@@ -167,6 +167,12 @@ export default class ExternalEditWatcher {
 			return;
 		}
 
+		// A lock that arrived while this change was queued must not get the plaintext edit saved over it.
+		if (note.is_locked) {
+			this.logger().info(`ExternalEditWatcher: Dropping change to locked note: ${id}`);
+			return;
+		}
+
 		let noteContent: string;
 		try {
 			noteContent = await shim.fsDriver().readFile(path, 'utf-8');
@@ -208,6 +214,9 @@ export default class ExternalEditWatcher {
 			this.logger().info('ExternalEditWatcher: No changes since last write');
 			return;
 		}
+
+		// Watching may have been stopped without a flush (e.g. the note got locked) while the file was being read.
+		if (!this.noteFilePaths_.has(id)) return;
 
 		this.logger().debug('ExternalEditWatcher: Updating note object.');
 
