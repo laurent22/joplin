@@ -10,6 +10,7 @@ import { PluginStates } from '@joplin/lib/services/plugins/reducer';
 import bridge from './services/bridge';
 import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
 import { unlockNoteLockSession } from '@joplin/lib/services/noteLock/noteLockPrompts';
+import { withBackupExportRunning } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
 import noteLockPrompts from './utils/noteLockPrompts';
 import Setting from '@joplin/lib/models/Setting';
 import Note from '@joplin/lib/models/Note';
@@ -274,7 +275,7 @@ export default class InteropServiceHelper {
 		let keepModalOpen = false;
 
 		try {
-			const result = await service.export(exportOptions);
+			const result = await withBackupExportRunning(exportOptions.format, () => service.export(exportOptions));
 			// eslint-disable-next-line no-console
 			console.info('Export result: ', result);
 			if (result.warnings.length) {

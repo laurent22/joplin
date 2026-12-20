@@ -5,6 +5,7 @@ const md5 = require('md5');
 import { compareVersions } from 'compare-versions';
 import isCompatible from './utils/isCompatible';
 import { isRepoManifestBlocked } from './utils/blockedVersions';
+import { repoManifestSecurityIssues } from './utils/securityIssues';
 import { AppType } from '../../models/Setting';
 
 const logger = Logger.create('RepositoryApi');
@@ -216,7 +217,7 @@ export default class RepositoryApi {
 		const output: PluginManifest[] = [];
 
 		for (const manifest of manifests) {
-			if (this.isBlockedByInstallMode(manifest)) {
+			if (this.isBlockedByInstallMode(manifest) || repoManifestSecurityIssues(manifest).length) {
 				continue;
 			}
 
@@ -252,6 +253,7 @@ export default class RepositoryApi {
 		if (!manifest) throw new Error(`No manifest for plugin ID "${pluginId}"`);
 		if (this.isBlockedByInstallMode(manifest)) throw new Error(`Plugin is blocked by intstallation policy. ID "${pluginId}"`);
 		if (isRepoManifestBlocked(manifest)) throw new Error(`This version of the plugin has been blocked: ${pluginId}@${manifest.version}`);
+		if (repoManifestSecurityIssues(manifest).length) throw new Error(`This version of the plugin has a known security issue: ${pluginId}@${manifest.version}`);
 
 		const fileUrl = this.assetFileUrl(manifest.id); // this.repoFileUrl(`plugins/${manifest.id}/plugin.jpl`);
 		const hash = md5(Date.now() + Math.random());
@@ -291,7 +293,7 @@ export default class RepositoryApi {
 		if (!manifest) return false;
 
 		const supportsCurrentAppVersion = compareVersions(installedVersion, manifest.version) < 0 && isCompatible(this.appVersion_, this.appType_, manifest);
-		return supportsCurrentAppVersion && !this.isBlockedByInstallMode(manifest) && !isRepoManifestBlocked(manifest);
+		return supportsCurrentAppVersion && !this.isBlockedByInstallMode(manifest) && !isRepoManifestBlocked(manifest) && !repoManifestSecurityIssues(manifest).length;
 	}
 
 }

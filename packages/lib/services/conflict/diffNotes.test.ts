@@ -244,7 +244,7 @@ describe('diffNotes', () => {
 
 		const startTime = Date.now();
 		const result = twoWayDiff(local, remote);
-		expect(Date.now() - startTime).toBeLessThan(500);
+		expect(Date.now() - startTime).toBeLessThan(1000);
 		expect(result.sections.some(s => s.type === 'conflict')).toBe(true);
 		expect(result.sections.some(s => s.type === 'unchanged')).toBe(true);
 	});

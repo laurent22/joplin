@@ -48,7 +48,7 @@ export default async function(env: Env, models: Models, config: Config, services
 		{
 			id: TaskId.ProcessUserDeletions,
 			description: taskIdToLabel(TaskId.ProcessUserDeletions),
-			schedule: '10 * * * *',
+			schedule: '*/10 * * * *',
 			run: (_models: Models, services: Services) => services.userDeletion.runMaintenance(),
 		},
 

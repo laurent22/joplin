@@ -1,5 +1,39 @@
 # Joplin Desktop Changelog
 
+## [v3.8.6](https://github.com/laurent22/joplin/releases/tag/v3.8.6) (Pre-release) - 2026-12-18T20:54:37Z
+
+- New: Add a back button to the note lock unlock panel ([#17243](https://github.com/laurent22/joplin/issues/17243) by [@mrjo118](https://github.com/mrjo118))
+- New: Plugins: Add editors.onInsertText so that "Link to note" works with editor plugins ([#17270](https://github.com/laurent22/joplin/issues/17270))
+- Improved: Add UI for Resolving Conflicts ([#16272](https://github.com/laurent22/joplin/issues/16272)) ([#16239](https://github.com/laurent22/joplin/issues/16239) by Sriram Varun Kumar)
+- Improved: Add section support to update_note MCP tool ([#17273](https://github.com/laurent22/joplin/issues/17273)) ([#16789](https://github.com/laurent22/joplin/issues/16789))
+- Improved: Api: Return a 404 error when requesting resources with no local file ([#17367](https://github.com/laurent22/joplin/issues/17367) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Improved: Avoid revealing Markdown source when rendering is enabled and the editor is unfocused ([#17258](https://github.com/laurent22/joplin/issues/17258) by [@mrjo118](https://github.com/mrjo118))
+- Improved: Confirm before locking or removing the lock from a single note ([#17122](https://github.com/laurent22/joplin/issues/17122)) ([#17121](https://github.com/laurent22/joplin/issues/17121) by [@keshav0479](https://github.com/keshav0479))
+- Improved: Correct note lock command names and visibility ([#17242](https://github.com/laurent22/joplin/issues/17242) by [@mrjo118](https://github.com/mrjo118))
+- Improved: Do not log the API token in the Web Clipper request log ([a57a49d](https://github.com/laurent22/joplin/commit/a57a49d))
+- Improved: Held-back unencrypted uploads: banner and dialogs talk about publishing even when the cause is a notebook shared without encryption ([#17176](https://github.com/laurent22/joplin/issues/17176)) ([#17152](https://github.com/laurent22/joplin/issues/17152) by [@Rygaa](https://github.com/Rygaa))
+- Improved: Log MCP tool calls, with note content redacted ([da9dbdb](https://github.com/laurent22/joplin/commit/da9dbdb))
+- Improved: Mask the API token in the Web Clipper request log instead of dropping the query string ([7b6f0f2](https://github.com/laurent22/joplin/commit/7b6f0f2))
+- Improved: Migrate locked note history and keep the synced key in backups during a note lock key migration ([#17081](https://github.com/laurent22/joplin/issues/17081)) ([#16959](https://github.com/laurent22/joplin/issues/16959) by [@keshav0479](https://github.com/keshav0479))
+- Improved: Name externally edited note files after the note title ([#17275](https://github.com/laurent22/joplin/issues/17275))
+- Improved: Only display the inline PDF viewer for files with a PDF extension ([76f1de8](https://github.com/laurent22/joplin/commit/76f1de8))
+- Improved: Remove redundant code for reading and writing to the conflict_note_states table and add handling for an edge case ([#17300](https://github.com/laurent22/joplin/issues/17300) by [@mrjo118](https://github.com/mrjo118))
+- Improved: Turn off plugins with a known security issue, and let users turn them back on ([#17364](https://github.com/laurent22/joplin/issues/17364))
+- Improved: Update mermaid to 12.2.0 ([#17208](https://github.com/laurent22/joplin/issues/17208)) ([#15134](https://github.com/laurent22/joplin/issues/15134) by sysescool)
+- Fixed: Data API: Fix Unicode replacement characters sometimes added to long notes with multi-byte characters ([#17349](https://github.com/laurent22/joplin/issues/17349) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Don't show an error when rejecting a share invitation that no longer exists ([#17228](https://github.com/laurent22/joplin/issues/17228)) ([#16943](https://github.com/laurent22/joplin/issues/16943) by [@Rygaa](https://github.com/Rygaa))
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password ([#17356](https://github.com/laurent22/joplin/issues/17356) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix "re-encrypt everything" creates conflicts for read-only items and can re-show the unencrypted upload banner ([#17339](https://github.com/laurent22/joplin/issues/17339) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix PDF embed test ([8dd816e](https://github.com/laurent22/joplin/commit/8dd816e))
+- Fixed: Fix decryption failure error shown for resources in encrypted readonly shares ([#17266](https://github.com/laurent22/joplin/issues/17266) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix edits made in an external editor that could be lost ([00e31b7](https://github.com/laurent22/joplin/commit/00e31b7))
+- Fixed: Fix gotoAnything command never returning when the dialog is dismissed ([42e6817](https://github.com/laurent22/joplin/commit/42e6817))
+- Fixed: Fix issue where the first note is sometimes selected in the note list upon closing an open note window ([#17213](https://github.com/laurent22/joplin/issues/17213) by [@mrjo118](https://github.com/mrjo118))
+- Fixed: Fix pressing enter at the start of a list item removes the trailing space, breaking list continuation ([#17260](https://github.com/laurent22/joplin/issues/17260) by [@mrjo118](https://github.com/mrjo118))
+- Fixed: OneNote import: MalformedOneNoteFileData: unexpected object type: 0x60019 ([#17314](https://github.com/laurent22/joplin/issues/17314)) ([#16569](https://github.com/laurent22/joplin/issues/16569) by [@Rygaa](https://github.com/Rygaa))
+- Fixed: Send a Joplin User-Agent header in requests to Joplin Server / Cloud ([#17106](https://github.com/laurent22/joplin/issues/17106)) ([#16957](https://github.com/laurent22/joplin/issues/16957) by [@Rygaa](https://github.com/Rygaa))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share ([#17359](https://github.com/laurent22/joplin/issues/17359) by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
 ## [v3.8.4](https://github.com/laurent22/joplin/releases/tag/v3.8.4) (Pre-release) - 2026-11-26T08:37:47Z
 
 - New: Add reveal in notebook option ([#16354](https://github.com/laurent22/joplin/issues/16354) by [@mrjo118](https://github.com/mrjo118))

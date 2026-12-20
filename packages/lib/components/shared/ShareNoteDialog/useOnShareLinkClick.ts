@@ -14,7 +14,7 @@ interface Props {
 	notes: NoteEntity[];
 	recursiveShare: boolean;
 	setSharesState(state: SharingStatus): void;
-	onShareUrlsReady(urls: string[]): void;
+	onShareUrlsReady(urls: string[]): Promise<void>;
 }
 
 const getShareLinks = (shares: StateShare[]) => {
@@ -61,7 +61,7 @@ const useOnShareLinkClick = ({
 				await reg.waitForSyncFinishedThenSync();
 				setSharesState(SharingStatus.Creating);
 
-				onShareUrlsReady(getShareLinks(newShares));
+				await onShareUrlsReady(getShareLinks(newShares));
 
 				setSharesState(SharingStatus.Created);
 

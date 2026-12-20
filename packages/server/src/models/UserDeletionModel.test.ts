@@ -180,4 +180,17 @@ describe('UserDeletionModel', () => {
 		jest.useRealTimers();
 	});
 
+	test('should auto-add the oldest disabled accounts first', async () => {
+		const t0 = new Date('2022-02-22').getTime();
+		const users = [await createUser(1), await createUser(2), await createUser(3)];
+		const disabledTimes = [t0, t0 - 2 * Day, t0 - Day];
+
+		for (const [i, user] of users.entries()) {
+			await models().user().save({ id: user.id, enabled: 0, disabled_time: disabledTimes[i] });
+		}
+
+		const addedUserIds = await models().userDeletion().autoAdd(2, 90 * Day, Date.now());
+		expect(addedUserIds).toEqual([users[1].id, users[2].id]);
+	});
+
 });

@@ -3,7 +3,7 @@ use crate::one::property::layout_alignment::LayoutAlignment;
 use crate::one::property::outline_indent_distance::OutlineIndentDistance;
 use crate::one::property_set::{table_cell_node, table_node, table_row_node};
 use crate::onenote::note_tag::{NoteTag, parse_note_tags};
-use crate::onenote::outline::{OutlineElement, parse_outline_element};
+use crate::onenote::outline::{OutlineItem, parse_outline_item};
 use crate::onestore::object_space::ObjectSpaceRef;
 use crate::shared::exguid::ExGuid;
 use parser_utils::errors::{ErrorKind, Result};
@@ -127,7 +127,7 @@ impl TableRow {
 /// [\[MS-ONE\] 2.2.28]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-one/e5660d6b-72c3-4d9f-bad0-435c00f42183
 #[derive(Clone, Debug)]
 pub struct TableCell {
-    pub(crate) contents: Vec<OutlineElement>,
+    pub(crate) contents: Vec<OutlineItem>,
 
     pub(crate) background_color: Option<Color>,
     pub(crate) layout_max_width: Option<f32>,
@@ -136,7 +136,7 @@ pub struct TableCell {
 
 impl TableCell {
     /// The contents of the table cell.
-    pub fn contents(&self) -> &[OutlineElement] {
+    pub fn contents(&self) -> &[OutlineItem] {
         &self.contents
     }
 
@@ -217,7 +217,7 @@ fn parse_cell(cell_id: ExGuid, space: ObjectSpaceRef) -> Result<TableCell> {
     let contents = data
         .contents
         .into_iter()
-        .map(|element_id| parse_outline_element(element_id, space.clone()))
+        .map(|item_id| parse_outline_item(item_id, space.clone()))
         .collect::<Result<_>>()?;
 
     let cell = TableCell {

@@ -1,13 +1,15 @@
 import * as path from 'path';
 import { readJsonFile } from './utils';
-import { PluginManifest } from '@joplin/lib/services/plugins/utils/types';
+import { PluginManifest, PluginSecurityIssue } from '@joplin/lib/services/plugins/utils/types';
 import { isValidBlockedVersionEntry } from '@joplin/lib/services/plugins/utils/blockedVersions';
+import { isValidSecurityIssue } from '@joplin/lib/services/plugins/utils/securityIssues';
 
 export interface ManifestOverride {
 	_obsolete?: boolean;
 	_recommended?: boolean;
 	_superseded_package?: string;
 	_blocked_versions?: string[];
+	_security_issues?: PluginSecurityIssue[];
 }
 
 export type ManifestOverrides = Record<string, ManifestOverride>;
@@ -20,6 +22,11 @@ export function applyManifestOverrides(manifests: PluginManifests, overrides: Ma
 		if (!manifest) {
 			if (override._blocked_versions) {
 				throw new Error(`Cannot block plugin ${pluginId}: it is not in manifests.json`);
+			}
+
+			// Apps only get security issues through manifests.json
+			if (override._security_issues) {
+				throw new Error(`Cannot add security issues to plugin ${pluginId}: it is not in manifests.json`);
 			}
 
 			// If the manifest does not exist in the destination, it means the
@@ -58,9 +65,13 @@ function pluginManifestOverridesPath(repoDir: string): string {
 export const validateManifestOverrides = (overrides: ManifestOverrides) => {
 	for (const [pluginId, override] of Object.entries(overrides)) {
 		const blockedVersions = override._blocked_versions;
-		if (blockedVersions === undefined) continue;
-		if (!Array.isArray(blockedVersions) || !blockedVersions.length || !blockedVersions.every(isValidBlockedVersionEntry)) {
+		if (blockedVersions !== undefined && (!Array.isArray(blockedVersions) || !blockedVersions.length || !blockedVersions.every(isValidBlockedVersionEntry))) {
 			throw new Error(`Invalid _blocked_versions for plugin ${pluginId}: ${JSON.stringify(blockedVersions)}. It must be a non-empty array of "*", exact versions or semver ranges.`);
+		}
+
+		const securityIssues = override._security_issues;
+		if (securityIssues !== undefined && (!Array.isArray(securityIssues) || !securityIssues.length || !securityIssues.every(isValidSecurityIssue))) {
+			throw new Error(`Invalid _security_issues for plugin ${pluginId}: ${JSON.stringify(securityIssues)}. It must be a non-empty array of { versions, url }, where versions is as in _blocked_versions and url starts with https://.`);
 		}
 	}
 };
