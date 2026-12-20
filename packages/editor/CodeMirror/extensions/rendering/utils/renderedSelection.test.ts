@@ -197,9 +197,7 @@ describe('renderedSelection', () => {
 
 	it('should leave a caret after a rendered link in a task list', async () => {
 		const markdown = '- [ ] [link](https://example.com)\n\nAway';
-		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [renderingExtension({
-			resolveImageSrc: async () => '', openLink: () => {},
-		}, false)]);
+		const editor = await createFocusedTestEditor(markdown, EditorSelection.cursor(markdown.length), [], [renderingExtension()]);
 		try {
 			const position = markdown.indexOf('\n');
 			mouseDown(editor);
