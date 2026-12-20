@@ -4405,15 +4405,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@codemirror/view@npm:6.43.14":
-  version: 6.43.14
-  resolution: "@codemirror/view@npm:6.43.14"
+"@codemirror/view@npm:6.44.3":
+  version: 6.44.3
+  resolution: "@codemirror/view@npm:6.44.3"
   dependencies:
     "@codemirror/state": "npm:^6.7.0"
     crelt: "npm:^1.0.6"
     style-mod: "npm:^4.1.0"
     w3c-keyname: "npm:^2.2.4"
-  checksum: 10/bad3cd6bcb0801141eb1f2cff3d777738b575efc726615fd05e8a15321191a501afc63f8c904d77e5115447cffda8116f689053ab175b0c5ec368d5e9b5ce5f4
+  checksum: 10/ed02579bfcbb84db02d08861fdc8f30acee765b84e1dc54fbb402ed0b878c808f6dec174a243fc35909123107599e817b0ad22eac71122fc9748ab597dc0958d
   languageName: node
   linkType: hard
 
@@ -9170,7 +9170,7 @@ __metadata:
     "@codemirror/lint": "npm:6.9.5"
     "@codemirror/search": "npm:6.6.0"
     "@codemirror/state": "npm:6.7.1"
-    "@codemirror/view": "npm:6.43.14"
+    "@codemirror/view": "npm:6.44.3"
     "@joplin/fork-uslug": "npm:^2.0.0"
     "@joplin/lib": "npm:~3.8"
     "@joplin/utils": "npm:~3.8"
