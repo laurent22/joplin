@@ -19,7 +19,7 @@ const patterns = [
 	new RegExp(`\\b(can|could|may) i (please )?(start |begin )?(work(ing)? on|pick( up)?|tackle|handle|contribute to) ${target}\\b`),
 	/\bassign(ing|ed)? (it |this |this issue |this task |the issue )?(to )?me\b/,
 	/^\s*\/assign/m,
-	new RegExp(`\\b(i|and|but)('d| would) (really )?(like|love|be happy|be glad|want) to (help )?${verb}`),
+	new RegExp(`\\b(i|and|but)('d| would| had) (really )?(like|love|be happy|be glad|want) to (help )?((start|begin) ${verbIng}|${verb})`),
 	new RegExp(`\\b(i'?m|i am|and|i'd be|i would be) (very |really |also )?(interested|keen) (in|on) ${verbIng}`),
 	new RegExp(`\\b(i'?m|i am) (happy|glad|willing|ready|eager) to ${verb}`),
 	new RegExp(`\\bi (want|wanna|can|will|'ll) (to |try to )?(work on|tackle|pick up|take (this|it) on|take this (one|issue|task))`),
@@ -29,6 +29,7 @@ const patterns = [
 	/\b(i'll|i will|will) (shortly |soon )?(open|submit|raise|create|send) (a |the )?(pr|pull request)\b/,
 	/^\s*(@\S+\s+)*working on (this|it)\b/m,
 	/\bwould you be open to (a contribution|me taking|me working)/,
+	/\b(okay|ok|fine|alright|comfortable) with me (proceeding|working|taking|picking|starting|tackling|fixing|handling)\b/,
 	/\b(my first contribution|first[- ]time contributor|as an open[- ]source contribution|new to open[- ]source|contributions are welcome|up for grabs)\b/,
 	/\b(get started|start|begin) (with )?contributing\b/,
 ];
