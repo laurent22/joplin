@@ -97,8 +97,7 @@ export const enterTable = (view: EditorView, tableDecorations: StateField<Decora
 	return openCell(view, table, target, enteringForward ? 0 : undefined);
 };
 
-// A press above or below a table at the document edge would land on the table and open its
-// first or last cell, leaving touch devices without arrow keys no way to add a line there.
+// Adds a line when pressing beyond a table at the document edge. Otherwise the caret can be drawn between cells.
 export const exitAtDocumentEdge = (view: EditorView, tableDecorations: StateField<DecorationSet>, event: MouseEvent) => {
 	if (event.button !== 0 || event.target !== view.contentDOM || view.state.readOnly) return false;
 	const decorations = view.state.field(tableDecorations, false);

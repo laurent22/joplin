@@ -9,7 +9,6 @@ import { editorSettingsFacet, setEditorSettingsEffect } from '../../editorSettin
 import { showLinkEditorEffect } from '../../../utils/handleLinkEditRequests';
 import { EditorKeymap } from '../../../../types';
 import { focus } from '@joplin/lib/utils/focusHandler';
-import waitFor from '@joplin/lib/testing/waitFor';
 import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickElement, createEditor, nextFrame, openCellByClick, pressKey, simpleTable, type } from '../../../testing/tableTestUtils';
 
 describe('cellEditor', () => {
@@ -526,35 +525,25 @@ describe('cellEditor', () => {
 		expect(nested!.hasFocus).toBe(true);
 	});
 
-	test('a tap on the root should keep focus there until the browser places the cursor', async () => {
+	test.each(['tap', 'long press'])('a %s outside the table should keep root focus until selection closes the cell', async gesture => {
 		const editor = await createEditor(`${simpleTable}\n\nafter`);
 		const nested = openCellByClick(editor, 1, 0)!;
 		expect(nested.hasFocus).toBe(true);
 
 		const blur = jest.fn();
 		editor.contentDOM.addEventListener('blur', blur);
-		// CodeMirror skips mouse selection for the mousedown following a touch.
-		editor.contentDOM.dispatchEvent(new TouchEvent('touchstart', { bubbles: true }));
-		clickElement(editor.contentDOM);
+		if (gesture === 'tap') {
+			// CodeMirror skips mouse selection for the mousedown following a touch.
+			editor.contentDOM.dispatchEvent(new TouchEvent('touchstart', { bubbles: true }));
+			clickElement(editor.contentDOM);
+		}
 		focus('cellEditor.test', editor.contentDOM);
 
-		// Clear JSDOM's default caret at the table start to simulate pending cursor placement.
+		// Clear JSDOM's default caret at the table start to simulate pending selection.
 		document.getSelection()!.removeAllRanges();
 		await nextFrame();
 		expect(cellEditor(editor)).toBe(nested);
 		expect(blur).not.toHaveBeenCalled();
-		expect(editor.hasFocus).toBe(true);
-	});
-
-	test('a long press outside the table should keep focus on the root and close the cell once text is selected', async () => {
-		const editor = await createEditor(`${simpleTable}\n\nafter`);
-		openCellByClick(editor, 1, 0);
-
-		// A long press focuses the root without a mousedown.
-		focus('cellEditor.test', editor.contentDOM);
-		// Clear JSDOM's default caret at the table start to simulate pending selection.
-		document.getSelection()!.removeAllRanges();
-		await nextFrame();
 		expect(editor.hasFocus).toBe(true);
 
 		const { length } = editor.state.doc;
@@ -577,16 +566,13 @@ describe('cellEditor', () => {
 	test('a command that focuses the root and then edits it should leave the cursor where the command put it', async () => {
 		const editor = await createEditor('| a | b |\n|---|---|\n| xy | y |');
 		const nested = openCellByClick(editor, 1, 0);
-		// Like the desktop link command: a prompt takes focus, then the root is focused and edited at once.
-		const input = document.createElement('input');
-		document.body.appendChild(input);
+		// The desktop link command returns focus from a prompt and edits the root immediately.
+		const input = document.body.appendChild(document.createElement('input'));
 		focus('cellEditor.test', input);
 		focus('cellEditor.test', editor);
 		const head = editor.state.selection.main.head;
 		editor.dispatch({ changes: { from: head, insert: '[](https://x)' }, selection: EditorSelection.cursor(head + 1) });
-		await waitFor(() => {
-			expect(nested.hasFocus).toBe(true);
-		});
+		expect(nested.hasFocus).toBe(true);
 		expect(nested.state.doc.toString()).toBe('xy[](https://x)');
 		expect(nested.state.selection.main.head).toBe(3);
 		expect(editor.state.selection.main.head).toBe(getActiveCell(editor.state)!.from + 3);

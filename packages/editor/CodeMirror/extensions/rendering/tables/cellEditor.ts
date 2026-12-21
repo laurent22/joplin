@@ -91,19 +91,18 @@ class CellEditorPlugin {
 	private destroyed = false;
 	private restoredSelection: EditorSelection | null = null;
 	private restoreRootFocus = false;
-	private readonly focusRoot: ()=> void;
 
 	public constructor(private view: EditorView) {
 		// eslint-disable-next-line no-restricted-properties -- Saves the original method
-		this.focusRoot = view.focus.bind(view);
-		// Commands and panels restore focus through view.focus(), which should return to the open cell.
+		const focusRoot = view.focus.bind(view);
+		// Commands and panels call view.focus(), which should return to the open cell.
 		// Presses focus contentDOM directly, so they still reach the root.
 		// eslint-disable-next-line no-restricted-properties -- Overrides the method
 		view.focus = () => {
 			const session = getActiveCell(view.state);
 			const mounted = session && this.mountedCellFor(session);
 			if (mounted) focus('cellEditor', mounted.editor);
-			else this.focusRoot();
+			else focusRoot();
 		};
 	}
 
@@ -122,10 +121,10 @@ class CellEditorPlugin {
 		const before = getActiveCell(update.startState);
 		const after = getActiveCell(update.state);
 		if (!before && !after) return;
+		// CodeMirror's drop handler can focus the cell before moving the selection outside it.
+		if (!after && update.selectionSet && this.mounted?.editor.hasFocus) this.restoreRootFocus = true;
 		for (const tr of update.transactions) {
 			if (tr.docChanged || tr.selection) this.restoredSelection = null;
-			// Some callers, such as CodeMirror's drop handler, focus the editor before moving the selection.
-			if (tr.selection && !after && this.mounted?.editor.hasFocus) this.restoreRootFocus = true;
 			const history = tr.isUserEvent('undo') || tr.isUserEvent('redo');
 			const session = getActiveCell(tr.state);
 			// History can restore a selection in the same layout without reopening the editor.
@@ -136,10 +135,9 @@ class CellEditorPlugin {
 				const background = (history || !!tr.annotation(implicitCellOpen)) && this.hasExternalFocus(active);
 				this.focusOnMount = !background;
 			}
-			if (!history) continue;
-			this.restoreRootFocus = !after && this.view.dom.contains(this.view.dom.ownerDocument.activeElement);
+			if (!history || !after) continue;
 			const selection = tr.effects.find(effect => effect.is(historySelection));
-			if (after && selection) this.restoredSelection = selection.value;
+			if (selection) this.restoredSelection = selection.value;
 		}
 		const echo = update.transactions.length > 0 && update.transactions.every(tr => tr.annotation(cellSyncAnnotation));
 		const sameCell = before && after && before.opening === after.opening && !this.focusOnMount;
@@ -176,10 +174,7 @@ class CellEditorPlugin {
 		this.needsReconcile = false;
 		const session = getActiveCell(this.view.state);
 		if (!session) {
-			const doc = this.view.dom.ownerDocument;
-			if (this.restoreRootFocus && (this.mounted?.editor.dom.contains(doc.activeElement) || doc.activeElement === doc.body)) {
-				focus('cellEditor', this.view);
-			}
+			if (this.restoreRootFocus) focus('cellEditor', this.view);
 			this.unmount();
 		} else {
 			const mounted = this.ensureMounted(session);

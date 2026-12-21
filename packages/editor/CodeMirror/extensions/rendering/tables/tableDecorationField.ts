@@ -73,13 +73,11 @@ const syncActiveCell = (tableDecorations: StateField<DecorationSet>) => EditorSt
 	const after = afterDecorations && tableDecorationContaining(afterDecorations, sel.from, sel.to);
 	if (!after) return null;
 
-	// A long press can place the native caret at the widget edge before contextmenu.
-	// Ignore it, since opening a cell would take focus away from the gesture.
-	if (tr.selection && sel.empty && (sel.head === after.from || sel.head === after.to)) {
-		const event = tr.annotation(Transaction.userEvent);
-		// Keyboard moves such as Ctrl+Home scroll into view and should still enter the table.
-		if (!tr.docChanged && !tr.effects.length && !tr.scrollIntoView && (event === 'select' || event === 'select.pointer')) return null;
-	}
+	// Opening a cell at the widget edge can interrupt a long press before contextmenu.
+	// Keyboard moves like Ctrl+Home request scrolling and should still enter the table.
+	const event = tr.annotation(Transaction.userEvent);
+	const isNativeSelection = tr.selection && !tr.scrollIntoView && (event === 'select' || event === 'select.pointer');
+	if (isNativeSelection && sel.empty && (sel.head === after.from || sel.head === after.to)) return null;
 
 	const active = getActiveCell(tr.state);
 	if (active && selectionInCell(sel, active)) return null;
