@@ -485,10 +485,6 @@ function NoteEditorContent(props: NoteEditorProps) {
 			logger.debug('Skipping change event because the component is unmounted');
 			return;
 		}
-		// A delayed editor callback can finish after another note has loaded.
-		// The previous note was flushed by onBeforeLoad; don't restore its form here.
-		if (formNoteRef.current.id !== formNote.id) return;
-
 		handleProvisionalFlag();
 
 		const change = field === 'body' ? {

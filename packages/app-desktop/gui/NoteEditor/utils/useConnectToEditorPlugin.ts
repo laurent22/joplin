@@ -125,7 +125,7 @@ const useConnectToEditorPlugin = ({
 			clearTimeout(timeout);
 			if (timedOut && !event.cancelled && !disabledRef.current) {
 				// A view from the previous note may still be active. Let the built-in editor
-				// take over and prevent a late plugin reply from reactivating the view.
+				// take over until a late plugin reply can activate the correct view.
 				for (const viewId of JSON.parse(loadedViewIdCacheKey) as string[]) {
 					const controller = PluginService.instance().viewControllerByViewId(viewId) as WebviewController;
 					controller?.setActive(false);
