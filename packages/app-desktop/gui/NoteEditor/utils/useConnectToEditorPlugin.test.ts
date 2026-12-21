@@ -162,6 +162,7 @@ describe('useConnectToEditorPlugin', () => {
 			const lateReply = deferred();
 			const controllerState = {
 				active: true,
+				visible: true,
 				setActive: jest.fn((active: boolean) => { controllerState.active = active; }),
 				onNoteSaveRequested: jest.fn(),
 				emitUpdate: jest.fn(),
@@ -199,6 +200,53 @@ describe('useConnectToEditorPlugin', () => {
 				expect(controllerState.emitUpdate).toHaveBeenLastCalledWith({ noteId: 'note-1', newBody: 'Note B edited during fallback' });
 				test.rerender({ ...props, effectiveNoteId: 'note-2' });
 				expect(test.result.current.preservedEditorViewId).toBeNull();
+				test.unmount();
+			} finally {
+				controller.mockRestore();
+				check.mockRestore();
+			}
+		});
+	});
+
+	it('does not mark an update delivered to a closed view after late activation', async () => {
+		await runWithFakeTimers(async () => {
+			const lateReply = deferred();
+			const controllerState = {
+				active: false,
+				visible: false,
+				setActive: jest.fn((active: boolean) => { controllerState.active = active; }),
+				onNoteSaveRequested: jest.fn(),
+				emitUpdate: jest.fn(),
+			};
+			const check = jest.spyOn(EditorPluginHandler.prototype, 'emitActivationCheck').mockImplementation(async () => {
+				await lateReply.promise;
+				controllerState.setActive(true);
+			});
+			const controller = jest.spyOn(PluginService.instance(), 'viewControllerByViewId').mockReturnValue(controllerState as unknown as WebviewController);
+
+			try {
+				const props = makeProps();
+				props.plugins = pluginStates(false);
+				props.formNote = { ...props.formNote, body: 'Note B' };
+				const test = renderHook(nextProps => useConnectToEditorPlugin(nextProps), { initialProps: props });
+				await act(async () => { await jest.advanceTimersByTimeAsync(3200); });
+				expect(controllerState.setActive).toHaveBeenCalledWith(false);
+
+				lateReply.resolve();
+				await act(async () => { await lateReply.promise; });
+				await act(async () => { await jest.advanceTimersByTimeAsync(200); });
+				expect(controllerState.emitUpdate).not.toHaveBeenCalled();
+
+				controllerState.visible = true;
+				const reopenedPlugins = pluginStates();
+				test.rerender({
+					...props,
+					plugins: reopenedPlugins,
+					activeEditorView: reopenedPlugins.plugin.views.view as PluginEditorViewState,
+					shownEditorViewIds: ['view'],
+				});
+				await act(async () => { await jest.advanceTimersByTimeAsync(200); });
+				expect(controllerState.emitUpdate).toHaveBeenCalledWith({ noteId: 'note-1', newBody: 'Note B' });
 				test.unmount();
 			} finally {
 				controller.mockRestore();

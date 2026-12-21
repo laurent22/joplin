@@ -153,7 +153,7 @@ const useConnectToEditorPlugin = ({
 					if (currentNote.effectiveNoteId !== effectiveNoteId || currentNote.formNote.id !== effectiveNoteId) return;
 					const activeViewIds = loadedViewIds.filter(viewId => {
 						const controller = PluginService.instance().viewControllerByViewId(viewId) as WebviewController;
-						return controller?.active;
+						return controller?.active && controller.visible;
 					});
 					// The pre-timeout delivery may have been dropped while the view was inactive.
 					editorPluginHandler.emitUpdate({ noteId: effectiveNoteId, newBody: currentNote.formNote.body }, activeViewIds, true);

@@ -1174,9 +1174,9 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 					resourceInfos: props.resourceInfos,
 					contentKey: props.contentKey,
 				};
-				editor.getBody().setAttribute('data-joplin-render-complete', 'true');
 				props_onMessage.current({ channel: 'noteRenderComplete' });
 			}
+			editor.getBody().setAttribute('data-joplin-render-complete', 'true');
 
 			const allAssetsOptions: NoteStyleOptions = {
 				contentMaxWidthTarget: '.mce-content-body',
