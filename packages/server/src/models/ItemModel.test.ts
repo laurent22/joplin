@@ -825,4 +825,18 @@ describe('ItemModel', () => {
 		expect((await models().item().load(sharedItem.id)).owner_id).toBe(user2.id);
 	});
 
+	test('should only find the user\'s own items for names that cannot be shared', async () => {
+		const { user1, user2, name, sharedItem, privateItem } = await createSharedAndPrivateCopies();
+		const ownInfo = await models().item().saveForUser(user1.id, { name: 'info.json', content: Buffer.from('user1') });
+		await msleep(2);
+		const otherInfo = await models().item().saveForUser(user2.id, { name: 'info.json', content: Buffer.from('user2') });
+		// The API no longer allows sharing such files, but accounts shared before that may still have access to them
+		await db()('user_items').insert({ user_id: user1.id, item_id: otherInfo.id, created_time: Date.now(), updated_time: Date.now() });
+
+		const items = await models().item().loadByNames(user1.id, ['info.json', name]);
+
+		expect(items.map(i => i.id).sort()).toEqual([ownInfo.id, sharedItem.id, privateItem.id].sort());
+		expect((await models().item().loadByName(user1.id, 'info.json')).id).toBe(ownInfo.id);
+	});
+
 });

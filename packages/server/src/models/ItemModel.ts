@@ -23,6 +23,8 @@ const extractNameRegex = /^root:\/(.*):$/;
 
 const modelLogger = Logger.create('ItemModel');
 
+const canBeShared = (name: string) => isJoplinItemName(name) || isJoplinResourceBlobPath(name);
+
 export interface DeleteOptions extends BaseDeleteOptions {
 	deleteChanges?: boolean;
 	recordChanges?: boolean;
@@ -301,12 +303,21 @@ export default class ItemModel extends BaseModel<Item> {
 
 		const userIds = Array.isArray(userId) ? userId : [userId];
 
-		const rows: Item[] = await this
+		const query = (queryNames: string[]) => this
 			.db('user_items')
 			.leftJoin('items', 'items.id', 'user_items.item_id')
 			.distinct(this.selectFields(options, null, 'items', ['items.id', 'items.content_size']))
 			.whereIn('user_items.user_id', userIds)
-			.whereIn('name', names);
+			.whereIn('name', queryNames);
+
+		const shareableNames = names.filter(canBeShared);
+		const ownedNames = names.filter(name => !canBeShared(name));
+
+		const rows: Item[] = [];
+		if (shareableNames.length) rows.push(...await query(shareableNames));
+		// Every user has an "info.json", so filtering on such names makes Postgres check every item the user can access.
+		// These items cannot be shared, so filtering on the owner lets it use the (name, owner_id) index instead.
+		if (ownedNames.length) rows.push(...await query(ownedNames).whereIn('items.owner_id', userIds));
 
 		if (options.withContent) {
 			for (const row of rows) {
