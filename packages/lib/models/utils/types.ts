@@ -61,6 +61,9 @@ export interface SaveOptions {
 	// Encrypt with this key captured when the note was decrypted, instead of the live session key.
 	// Lets a pending editor save complete after the session locks; a real key rotation still aborts it.
 	noteLockKey?: DecryptedNoteLockKey;
+	// For saves based on a previously loaded note. The update fails if any of these
+	// stored fields changed before the write, including during async encryption.
+	expectedValues?: Record<string, string|number>;
 
 	changeSource?: number;
 
