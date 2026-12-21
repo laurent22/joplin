@@ -41,7 +41,7 @@ describe('renderTables', () => {
 		expect(getActiveCell(editor.state)).toMatchObject({ row: 0, column: 0 });
 	});
 
-	test('holding the modifier over a link should show the pointer cursor', async () => {
+	test('ctrl/cmd mousemove over a link in a rendered cell should toggle the modifier class', async () => {
 		const editor = await createEditor('| [label](https://example.com) | b |\n|---|---|\n| x | y |', { extensions: [modifierKeyCssExtension] });
 		const anchor = cellTextElement(editor, 0, 0).querySelector<HTMLAnchorElement>('a[href]')!;
 		const pressed = () => editor.dom.classList.contains('-ctrl-or-cmd-pressed');
