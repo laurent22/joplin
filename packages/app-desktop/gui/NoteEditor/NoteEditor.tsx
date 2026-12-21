@@ -153,6 +153,9 @@ function NoteEditorContent(props: NoteEditorProps) {
 	// The resolution UI needs only editor
 	const noteVisiblePanes = conflictRestrictsEditor ? ['editor'] : props.noteVisiblePanes;
 	const { editorPlugin, editorView } = usePluginEditorView(props.plugins, conflictRestrictsEditor);
+	// Retain the last webview while a timed-out activation check shows the built-in editor.
+	const lastPluginEditorRef = useRef<ReturnType<typeof usePluginEditorView>>(null);
+	if (editorPlugin && editorView) lastPluginEditorRef.current = { editorPlugin, editorView };
 	const builtInEditorVisible = !editorPlugin;
 	const windowId = useContext(WindowIdContext);
 	const onDecryptFailedChange = useCallback((value: boolean) => {
@@ -390,7 +393,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, onConflictReload, conflictInstallFailed, conflictMergeUpdatedTime, conflictChecked, noteHasConflict, nextConflictAfter, props.dispatch]);
 
 	const shownEditorViewIds = useVisiblePluginEditorViewIds(props.plugins, windowId, conflictRestrictsEditor);
-	const editorPluginActivationPending = useConnectToEditorPlugin({
+	const { activationCheckPending: editorPluginActivationPending, preservedEditorViewId } = useConnectToEditorPlugin({
 		startupPluginsLoaded: props.startupPluginsLoaded,
 		setFormNote,
 		scheduleSaveNote,
@@ -948,19 +951,22 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}
 
 	const renderPluginEditor = () => {
-		if (!editorPlugin) return null;
+		const pluginEditor = editorPlugin && editorView ? { editorPlugin, editorView }
+			: lastPluginEditorRef.current?.editorView?.id === preservedEditorViewId ? lastPluginEditorRef.current : null;
+		if (!pluginEditor?.editorPlugin || !pluginEditor.editorView) return null;
 
-		const html = props.pluginHtmlContents[editorPlugin.id]?.[editorView.id] ?? '';
+		const html = props.pluginHtmlContents[pluginEditor.editorPlugin.id]?.[pluginEditor.editorView.id] ?? '';
 
 		return <UserWebview
-			key={editorView.id}
-			viewId={editorView.id}
+			key={pluginEditor.editorView.id}
+			viewId={pluginEditor.editorView.id}
 			themeId={props.themeId}
 			html={html}
-			scripts={editorView.scripts}
-			pluginId={editorPlugin.id}
+			scripts={pluginEditor.editorView.scripts}
+			pluginId={pluginEditor.editorPlugin.id}
 			borderBottom={true}
 			fitToContent={false}
+			hidden={!editorPlugin}
 		/>;
 	};
 

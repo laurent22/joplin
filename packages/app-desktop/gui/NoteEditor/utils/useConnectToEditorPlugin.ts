@@ -80,6 +80,11 @@ const useConnectToEditorPlugin = ({
 	const windowId = useContext(WindowIdContext);
 	const { loadedViewIdCacheKey, hasOpenEditorView } = useLoadedViewIdsCacheKey(windowId, plugins);
 	const editorPluginHandler = useEditorPluginHandler(formNote, setFormNote, scheduleSaveNote);
+	const currentNoteRef = useRef({ effectiveNoteId, formNote });
+	currentNoteRef.current = { effectiveNoteId, formNote };
+	const activeEditorViewRef = useRef(activeEditorView);
+	activeEditorViewRef.current = activeEditorView;
+	const preservedEditorViewRef = useRef<{ viewId: string; noteId: string }|null>(null);
 	const formNoteId = formNote.id;
 	const activationCheckKey = JSON.stringify([windowId, effectiveNoteId, noteIsLocked, loadedViewIdCacheKey]);
 	// Returning to the same note starts a new check, even if its context key is unchanged.
@@ -97,12 +102,15 @@ const useConnectToEditorPlugin = ({
 	useQueuedAsyncEffect(async (event) => {
 		// Keep the previous built-in editor available to the before-load save barrier.
 		if (event.cancelled || !startupPluginsLoaded || disabled || (effectiveNoteId && formNoteId !== effectiveNoteId)) return;
+		preservedEditorViewRef.current = null;
 		logger.debug('Emitting activation check for views:', loadedViewIdCacheKey);
 
 		let timedOut = false;
 		let timeout: ReturnType<typeof setTimeout>;
+		let check: Promise<void>;
+		const loadedViewIds = JSON.parse(loadedViewIdCacheKey) as string[];
 		try {
-			const check = editorPluginHandler.emitActivationCheck({
+			check = editorPluginHandler.emitActivationCheck({
 				parentWindowId: windowId,
 				noteId: effectiveNoteId,
 				noteIsLocked,
@@ -125,13 +133,35 @@ const useConnectToEditorPlugin = ({
 			clearTimeout(timeout);
 			if (timedOut && !event.cancelled && !disabledRef.current) {
 				// A view from the previous note may still be active. Let the built-in editor
-				// take over until a late plugin reply can activate the correct view.
-				for (const viewId of JSON.parse(loadedViewIdCacheKey) as string[]) {
+				// take over until a late plugin reply can activate the correct view. Keep
+				// its iframe mounted so a late update can reach the existing webview.
+				preservedEditorViewRef.current = activeEditorViewRef.current?.id
+					? { viewId: activeEditorViewRef.current.id, noteId: effectiveNoteId } : null;
+				for (const viewId of loadedViewIds) {
 					const controller = PluginService.instance().viewControllerByViewId(viewId) as WebviewController;
 					controller?.setActive(false);
 				}
 			}
 			if (!event.cancelled && !disabledRef.current) setLastCompletedActivationCheck({ key: activationCheckKey, visit: noteVisit });
+		}
+		if (timedOut && check) {
+			const resendAfterLateActivation = async () => {
+				try {
+					await check;
+					if (event.cancelled || disabledRef.current) return;
+					const currentNote = currentNoteRef.current;
+					if (currentNote.effectiveNoteId !== effectiveNoteId || currentNote.formNote.id !== effectiveNoteId) return;
+					const activeViewIds = loadedViewIds.filter(viewId => {
+						const controller = PluginService.instance().viewControllerByViewId(viewId) as WebviewController;
+						return controller?.active;
+					});
+					// The pre-timeout delivery may have been dropped while the view was inactive.
+					editorPluginHandler.emitUpdate({ noteId: effectiveNoteId, newBody: currentNote.formNote.body }, activeViewIds, true);
+				} catch (error) {
+					logger.warn('Late editor plugin activation check failed:', error);
+				}
+			};
+			void resendAfterLateActivation();
 		}
 		// It's important to re-run the activation check when the loaded view IDs change.
 		// As such, `loadedViewIds` needs to be in the dependencies list:
@@ -157,7 +187,10 @@ const useConnectToEditorPlugin = ({
 		}, shownEditorViewIds);
 	}, [effectiveNoteId, formNoteId, formNoteBody, editorPluginHandler, shownEditorViewIds, disabled]);
 
-	return activationCheckPending;
+	return {
+		activationCheckPending,
+		preservedEditorViewId: preservedEditorViewRef.current?.noteId === effectiveNoteId ? preservedEditorViewRef.current.viewId : null,
+	};
 };
 
 export default useConnectToEditorPlugin;

@@ -60,7 +60,7 @@ export default class {
 	) {
 	}
 
-	public emitUpdate(event: UpdateEvent, shownEditorViewIds: string[]) {
+	public emitUpdate(event: UpdateEvent, shownEditorViewIds: string[], force = false) {
 		if (shownEditorViewIds.length === 0) return;
 
 		const isEventDifferentFrom = (other: UpdateEvent|null) => {
@@ -77,7 +77,7 @@ export default class {
 		// the editor):
 		const isDifferentFromSave = isEventDifferentFrom(this.lastNoteState_);
 
-		if (isDifferentFromSave || differentEditorViewsShown) {
+		if (force || isDifferentFromSave || differentEditorViewsShown) {
 			logger.info('emitUpdate:', shownEditorViewIds);
 			this.viewUpdateAsyncQueue_.push(makeNoteUpdateAction(this.pluginService_, event, shownEditorViewIds));
 
