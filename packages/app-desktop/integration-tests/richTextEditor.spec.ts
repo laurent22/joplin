@@ -383,7 +383,6 @@ test.describe('richTextEditor', () => {
 		const editor = mainScreen.noteEditor;
 		const richTextEditor = await editor.showRichTextEditor();
 		const editorBody = richTextEditor.body;
-		await editorBody.click();
 		await editorBody.pressSequentially('search-match1 note search-match2');
 		await expect(editorBody).toHaveText('search-match1 note search-match2');
 
