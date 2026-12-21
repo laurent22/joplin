@@ -8,10 +8,6 @@ import { ModelType } from '../../BaseModel';
 import { itemIsReadOnlySync } from '../../models/utils/readOnly';
 import isConflictResolutionEnabled from './isConflictResolutionEnabled';
 
-const isMarkdown = (note: NoteEntity) => {
-	return !note.markup_language || note.markup_language === MarkupLanguage.Markdown;
-};
-
 const isReadOnlyShare = (note: NoteEntity) => {
 	const shareCache = BaseItem.syncShareCache;
 	// itemIsReadOnlySync throws without a share state
@@ -34,7 +30,6 @@ export const conflictNoteIsResolvable = (note: NoteEntity|null|undefined, origin
 	if (!isConflictResolutionEnabled()) return false;
 	if (note.encryption_applied || note.is_locked) return false;
 	if (original?.encryption_applied || original?.is_locked) return false;
-	if (!isMarkdown(note)) return false;
 	return true;
 };
 
@@ -45,7 +40,7 @@ export default async (note: NoteEntity|null|undefined): Promise<{ resolvable: bo
 	if (!original) return { resolvable: false, original: null };
 
 	if (!conflictNoteIsResolvable(note, original)) return { resolvable: false, original };
-	if (!isMarkdown(original)) return { resolvable: false, original };
+	if ((note.markup_language || MarkupLanguage.Markdown) !== original.markup_language) return { resolvable: false, original };
 	if (original.deleted_time) return { resolvable: false, original };
 	if (isReadOnlyShare(original)) return { resolvable: false, original };
 

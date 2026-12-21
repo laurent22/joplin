@@ -4,7 +4,7 @@ import { stateUtils } from '@joplin/lib/reducer';
 import ExternalEditWatcher from '@joplin/lib/services/ExternalEditWatcher';
 import Note from '@joplin/lib/models/Note';
 import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
-import { conflictNoteIsResolvable } from '@joplin/lib/services/conflict/conflictIsResolvable';
+import conflictIsResolvable from '@joplin/lib/services/conflict/conflictIsResolvable';
 import bridge from '../services/bridge';
 
 export const declaration: CommandDeclaration = {
@@ -23,7 +23,7 @@ export const runtime = (): CommandRuntime => {
 				// The enabled condition can be bypassed when the command is executed directly (e.g. via
 				// toggleExternalEditing): the external editor would get ciphertext, or write plaintext to disk.
 				if (isNoteLockEnabled() && note.is_locked) throw new Error(_('Locked notes cannot be opened in an external editor'));
-				if (conflictNoteIsResolvable(note)) throw new Error(_('This conflict note cannot be opened in an external editor.'));
+				if ((await conflictIsResolvable(note)).resolvable) throw new Error(_('This conflict note cannot be opened in an external editor.'));
 				void ExternalEditWatcher.instance().openAndWatch(note);
 			} catch (error) {
 				bridge().showErrorMessageBox(_('Error opening note in editor: %s', error.message));

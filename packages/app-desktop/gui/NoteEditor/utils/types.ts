@@ -164,6 +164,7 @@ export interface NoteBodyEditorProps {
 	conflictIsInView?: boolean;
 	onConflictInstallFailed?: (failed: boolean)=> void;
 	onConflictMergeLoaded?: (remoteUpdatedTime: number)=> void;
+	onConflictChangesChange?: (hasChanges: boolean)=> void;
 }
 
 export interface NoteBodyEditorPropsAndRef extends NoteBodyEditorProps {

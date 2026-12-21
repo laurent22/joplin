@@ -27,6 +27,7 @@ import useConflictTitle, { ConflictStaleReason } from './utils/useConflictTitle'
 import ConflictFooter from './ConflictFooter/ConflictFooter';
 import ConflictBanner from './ConflictBanner/ConflictBanner';
 import bridge from '../../services/bridge';
+import { discardConflictChangesButtons, discardConflictChangesMessage } from './utils/actionLeavesConflictNote';
 import finishConflictResolution, { CannotWriteReason, FinishStatus } from '@joplin/lib/services/conflict/finishConflictResolution';
 import keepConflictCopy, { KeepStatus } from '@joplin/lib/services/conflict/keepConflictCopy';
 import { conflictNoteIsResolvable } from '@joplin/lib/services/conflict/conflictIsResolvable';
@@ -105,6 +106,8 @@ function NoteEditorContent(props: NoteEditorProps) {
 	const [conflictReloadCount, setConflictReloadCount] = useState(0);
 	const [conflictInstallFailed, setConflictInstallFailed] = useState(false);
 	const [conflictMergeUpdatedTime, setConflictMergeUpdatedTime] = useState(0);
+	const [conflictBodyChanged, setConflictBodyChanged] = useState(false);
+	const conflictHasUnsavedChangesRef = useRef(false);
 
 	// Should be constant and unique to this instance of the editor.
 	const editorId = useMemo(() => {
@@ -134,7 +137,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	}, []);
 
 	const effectiveNoteId = useEffectiveNoteId(props);
-	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime);
+	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, resolvedTitleChanged, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime);
 
 	// The resolution UI needs the Markdown editor, so it replaces plugin editors and whiteboards
 	const conflictRestrictsEditor = props.conflictIsInView && (!conflictChecked || noteHasConflict);
@@ -250,6 +253,10 @@ function NoteEditorContent(props: NoteEditorProps) {
 		if (choice === 0) onConflictReload();
 	}, [onConflictReload, staleReason]);
 
+	const clearConflictUnsavedChanges = useCallback(() => {
+		props.dispatch({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: false, windowId });
+	}, [props.dispatch, windowId]);
+
 	const nextConflictAfter = useCallback((resolvedNoteId: string) => {
 		const at = props.notes.findIndex(note => note.id === resolvedNoteId);
 		const isNext = (note: NoteEntity) => note.is_conflict && note.id !== resolvedNoteId;
@@ -278,8 +285,11 @@ function NoteEditorContent(props: NoteEditorProps) {
 				return;
 			}
 
+			if (formNoteRef.current.id !== note.id) return;
+
 			// The note kept is no longer a conflict, so the editor moves on to the
 			// next one, or to the kept note when that was the last
+			clearConflictUnsavedChanges();
 			props.dispatch({ type: 'NOTE_SELECT', id: nextConflictAfter(result.noteId) || result.noteId });
 		} catch (error) {
 			logger.error('Could not keep the conflict note', error);
@@ -287,7 +297,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		} finally {
 			conflictFinishingRef.current = false;
 		}
-	}, [nextConflictAfter, props.dispatch]);
+	}, [nextConflictAfter, clearConflictUnsavedChanges, props.dispatch]);
 
 	const onGoToConflict = useCallback((direction: 'previous'|'next') => {
 		editorRef.current?.goToConflict?.(direction);
@@ -359,6 +369,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 
 			// Move on to the next conflict so the user can keep working, falling back to
 			// the note that kept the resolved content when this was the last one
+			clearConflictUnsavedChanges();
 			props.dispatch({ type: 'NOTE_SELECT', id: nextConflictAfter(note.id) || result.originalId });
 		} catch (error) {
 			logger.error('Could not finish the conflict resolution', error);
@@ -366,7 +377,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		} finally {
 			conflictFinishingRef.current = false;
 		}
-	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, conflictInstallFailed, conflictMergeUpdatedTime, nextConflictAfter, props.dispatch]);
+	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, conflictInstallFailed, conflictMergeUpdatedTime, nextConflictAfter, clearConflictUnsavedChanges, props.dispatch]);
 
 	const shownEditorViewIds = useVisiblePluginEditorViewIds(props.plugins, windowId, conflictRestrictsEditor);
 	useConnectToEditorPlugin({
@@ -635,7 +646,14 @@ function NoteEditorContent(props: NoteEditorProps) {
 
 	useEffect(() => {
 		const dependencies = {
-			setShowRevisions,
+			setShowRevisions: (show: boolean) => {
+				if (show && conflictHasUnsavedChangesRef.current) {
+					if (!bridge().showConfirmMessageBox(discardConflictChangesMessage(), { buttons: discardConflictChangesButtons() })) return;
+					setConflictBodyChanged(false);
+					setResolvedTitle(null);
+				}
+				setShowRevisions(show);
+			},
 			isInFocusedDocument: () => {
 				return containerRef.current?.ownerDocument?.hasFocus();
 			},
@@ -650,7 +668,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		return () => {
 			registeredCommands.deregister();
 		};
-	}, [setShowRevisions]);
+	}, [setShowRevisions, setResolvedTitle]);
 
 	const onScroll = useCallback((event: { percent: number }) => {
 		const noteId = formNoteRef.current.id;
@@ -743,6 +761,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		conflictIsInView: isConflictNote,
 		onConflictInstallFailed: setConflictInstallFailed,
 		onConflictMergeLoaded: setConflictMergeUpdatedTime,
+		onConflictChangesChange: setConflictBodyChanged,
 	};
 
 	let editor = null;
@@ -765,6 +784,18 @@ function NoteEditorContent(props: NoteEditorProps) {
 	useEffect(() => {
 		props.dispatch({ type: 'CONFLICT_UI_ACTIVE_NOTE_SET', value: conflictBlocksPlugins, windowId });
 	}, [conflictBlocksPlugins, windowId, props.dispatch]);
+
+	const conflictHasUnsavedChanges = isConflictNote && (conflictBodyChanged || resolvedTitleChanged);
+	conflictHasUnsavedChangesRef.current = conflictHasUnsavedChanges;
+	useEffect(() => {
+		props.dispatch({ type: 'CONFLICT_UI_UNSAVED_CHANGES_SET', value: conflictHasUnsavedChanges, windowId });
+		if (!conflictHasUnsavedChanges) return () => {};
+
+		bridge().electronApp().setWindowHasUnsavedConflict(windowId, true);
+		return () => {
+			bridge().electronApp().setWindowHasUnsavedConflict(windowId, false);
+		};
+	}, [conflictHasUnsavedChanges, windowId, props.dispatch]);
 
 	useEffect(() => {
 		if (!conflictBlocksPlugins) return;
@@ -998,6 +1029,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		const note = props.notes.find(n => n.id === props.selectedNoteIds[0]);
 		if (!note) return null;
 		if (note.markup_language !== MarkupLanguage.Html) return null;
+		if (note.is_conflict || note.deleted_time) return null;
 		if (isNoteLockEnabled() && note.is_locked && !props.noteLockSessionUnlocked) return null;
 
 		return (
