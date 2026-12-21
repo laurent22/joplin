@@ -113,6 +113,7 @@ export default class UserDeletionModel extends BaseModel<UserDeletion> {
 			.where('users.enabled', '=', 0)
 			.where('users.disabled_time', '<', cutOffTime)
 			.whereNull('user_deletions.user_id') // Only add users not already in the user_deletions table
+			.orderBy('users.disabled_time', 'asc')
 			.limit(maxAutoAddedAccounts);
 
 		const userIds = disabledUsers.map(d => d.id);

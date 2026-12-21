@@ -18,7 +18,8 @@ export const runtime = (comp: WindowControl): CommandRuntime => {
 			try {
 				if (noteIds.length !== 1) throw new Error(_('Only one note can be printed at a time.'));
 				if (await InteropServiceHelper.confirmLockedNoteExport(context.dispatch, noteIds, null, !context.isFromPlugin) !== 'export') return;
-				await comp.printTo('printer', { noteId: noteIds[0] });
+				const result = await comp.printTo('printer', { noteId: noteIds[0] });
+				if (result !== true) bridge().showErrorMessageBox(result);
 			} catch (error) {
 				bridge().showErrorMessageBox(error.message);
 			}

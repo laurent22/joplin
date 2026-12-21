@@ -4,6 +4,7 @@ import MainScreen from './models/MainScreen';
 import { msleep, Second } from '@joplin/utils/time';
 import setSettingValue from './util/setSettingValue';
 import { ElectronApplication } from '@playwright/test';
+import mockClipboard from './util/mockClipboard';
 
 // Runs the test plugin command that opens GotoAnything in "controlled" mode, where the selected item is
 // returned to the plugin. This can't use `goToAnything.runCommand`, which waits for the dialog to
@@ -172,6 +173,34 @@ test.describe('pluginApi', () => {
 
 		await mainScreen.goToAnything.runCommand(app, 'testShowToastNotification');
 		await expect(notificationLocator).toHaveCount(3);
+	});
+
+	test('should support reading and writing the clipboard', async ({ startAppWithPlugins }) => {
+		const { app, mainWindow } = await startAppWithPlugins(['resources/test-plugins/clipboard.js']);
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Clipboard test');
+		const markdownEditor = await mainScreen.noteEditor.showMarkdownEditor();
+		await mockClipboard(app, { text: 'Initial' });
+
+		await mainScreen.goToAnything.runCommand(app, 'testClipboardApi');
+
+		// The plugin writes its results to the editor
+		await expect.poll(async () => {
+			try {
+				return JSON.parse(await markdownEditor.content.innerText());
+			} catch (error) {
+				return null;
+			}
+		}).toEqual({
+			initialText: 'Initial',
+			text: 'Test text',
+			html: '<b>Test</b>',
+			textAndHtmlFormats: ['text/plain', 'text/html'],
+			image: {
+				formats: ['image/png'],
+				isPngDataUrl: true,
+			},
+		});
 	});
 
 	test('should be possible to switch between multiple editor plugins', async ({ startAppWithPlugins }) => {

@@ -2,6 +2,7 @@ import { beforeAllDb, afterAllTests, beforeEachDb, createUserAndSession, models,
 import { deleteApi, getApiC } from '../../utils/testing/apiUtils';
 import { makeNoteSerializedBody } from '../../utils/testing/serializedItems';
 import ItemModel from '../../models/ItemModel';
+import { shareFolderWithUser } from '../../utils/testing/shareApiUtils';
 
 const unexpectedError = () => new Error('select * from "users" where "password" = \'secret\'');
 const unexpectedErrorMessage = /^Internal server error \(error ID: [\w-]+\)$/;
@@ -66,6 +67,26 @@ describe('api/batch_items', () => {
 				},
 			},
 		});
+	});
+
+	test.each([
+		{ deletedBy: 'member', expectedItemCounts: { owner: 2, member: 0 } },
+		{ deletedBy: 'owner', expectedItemCounts: { owner: 0, member: 0 } },
+	])('should handle a share root deleted together with its children by the $deletedBy', async ({ deletedBy, expectedItemCounts }) => {
+		const { user: owner, session: ownerSession } = await createUserAndSession(1);
+		const { user: member, session: memberSession } = await createUserAndSession(2);
+		const folderId = '000000000000000000000000000000F1';
+		const noteId = '00000000000000000000000000000001';
+
+		await shareFolderWithUser(ownerSession.id, memberSession.id, folderId, [
+			{ id: folderId, children: [{ id: noteId }] },
+		]);
+		expect(await models().userItem().byUserId(member.id)).toHaveLength(2);
+
+		await batchDeleteItems(deletedBy === 'owner' ? ownerSession.id : memberSession.id, [folderId, noteId]);
+
+		expect(await models().userItem().byUserId(owner.id)).toHaveLength(expectedItemCounts.owner);
+		expect(await models().userItem().byUserId(member.id)).toHaveLength(expectedItemCounts.member);
 	});
 
 	test('should not return the details of unexpected errors', async () => {

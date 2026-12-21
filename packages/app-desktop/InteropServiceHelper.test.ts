@@ -1,3 +1,7 @@
+import { EventEmitter } from 'events';
+import { BrowserWindow } from 'electron';
+import InteropService from '@joplin/lib/services/interop/InteropService';
+import shim from '@joplin/lib/shim';
 import InteropServiceHelper from './InteropServiceHelper';
 import bridge from './services/bridge';
 import Note from '@joplin/lib/models/Note';
@@ -11,6 +15,21 @@ import { WindowControl } from './gui/WindowCommandsAndDialogs/utils/useWindowCon
 import { runtime as printRuntime } from './gui/WindowCommandsAndDialogs/commands/print';
 import { runtime as exportPdfRuntime } from './gui/WindowCommandsAndDialogs/commands/exportPdf';
 
+const mockNewBrowserWindow = jest.fn();
+const makeWindow = (loadURL: jest.Mock) => {
+	const window = new EventEmitter();
+	let destroyed = false;
+	return Object.assign(window, {
+		webContents: new EventEmitter(),
+		loadURL,
+		isDestroyed: jest.fn(() => destroyed),
+		destroy: jest.fn(() => {
+			destroyed = true;
+			window.emit('closed');
+		}),
+	});
+};
+
 jest.mock('./services/bridge', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@joplin/lib/services/noteLock/isNoteLockEnabled', () => ({ __esModule: true, default: () => true }));
 jest.mock('@joplin/lib/services/noteLock/noteLockPrompts', () => ({
@@ -21,6 +40,7 @@ jest.mock('@joplin/lib/services/noteLock/noteLockPrompts', () => ({
 describe('InteropServiceHelper', () => {
 	const dispatch: Dispatch = jest.fn();
 	const showMessageBox = jest.fn();
+	const showErrorMessageBox = jest.fn();
 	const showSaveDialog = jest.fn();
 	const showOpenDialog = jest.fn();
 	const htmlFileModule = {
@@ -36,14 +56,18 @@ describe('InteropServiceHelper', () => {
 
 	beforeEach(() => {
 		jest.clearAllMocks();
+		mockNewBrowserWindow.mockReset();
 		showMessageBox.mockReset().mockReturnValue(1);
+		showErrorMessageBox.mockReset();
 		showSaveDialog.mockReset().mockResolvedValue(null);
 		showOpenDialog.mockReset().mockResolvedValue(null);
-		jest.mocked(bridge).mockReturnValue({ showMessageBox, showSaveDialog, showOpenDialog } as unknown as ReturnType<typeof bridge>);
+		jest.mocked(bridge).mockReturnValue({ showMessageBox, showErrorMessageBox, showSaveDialog, showOpenDialog, newBrowserWindow: mockNewBrowserWindow } as unknown as ReturnType<typeof bridge>);
 		jest.mocked(unlockNoteLockSession).mockResolvedValue(true);
 		jest.spyOn(Note, 'byIds').mockResolvedValue([{ is_locked: 1 }] as Awaited<ReturnType<typeof Note.byIds>>);
 		jest.spyOn(Note, 'hasLockedNoteInFolderTrees').mockResolvedValue(true);
 		jest.spyOn(InteropServiceHelper, 'defaultFilename').mockResolvedValue('note.html');
+		jest.spyOn(InteropService, 'instance').mockReturnValue({ export: jest.fn(async () => ({ warnings: [] as string[] })) } as unknown as InteropService);
+		jest.spyOn(shim, 'fsDriver').mockReturnValue({ remove: jest.fn(async () => {}) } as unknown as ReturnType<typeof shim.fsDriver>);
 	});
 
 	afterEach(() => {
@@ -91,7 +115,7 @@ describe('InteropServiceHelper', () => {
 		{ command: 'PDF export', runtime: exportPdfRuntime, source: 'plugin note ID', noteIds: ['note'], isFromPlugin: true, choiceExpected: true },
 	])('$command handles a locked note from the $source', async ({ runtime, noteIds, isFromPlugin, choiceExpected }) => {
 		const context = { state: { selectedNoteIds: ['note'] }, dispatch, isFromPlugin } as unknown as CommandContext;
-		const printTo = jest.fn();
+		const printTo = jest.fn().mockResolvedValue(true);
 		const control = { printTo } as unknown as WindowControl;
 
 		await runtime(control).execute(context, noteIds);
@@ -147,5 +171,27 @@ describe('InteropServiceHelper', () => {
 		await InteropServiceHelper.export(dispatch, htmlDirectoryModule, { sourceFolderIds: ['folder'] });
 
 		expect(order).toEqual(['choice', 'directory picker']);
+	});
+
+	it.each(['pdf', 'printer'])('settles %s when the window closes before loading', async target => {
+		const window = makeWindow(jest.fn(() => new Promise<void>(() => {})));
+		mockNewBrowserWindow.mockReturnValue(window as unknown as BrowserWindow);
+
+		const exportPromise = target === 'pdf' ? InteropServiceHelper.exportNoteToPdf('note-id') : InteropServiceHelper.printNote('note-id');
+		for (let i = 0; i < 100 && !window.listenerCount('closed'); i++) await Promise.resolve();
+		expect(window.listenerCount('closed')).toBe(1);
+		window.emit('closed');
+
+		await expect(exportPromise).rejects.toThrow('Export window closed before printing completed');
+		const fsDriver = shim.fsDriver();
+		expect(fsDriver.remove).toHaveBeenCalledTimes(1);
+	});
+
+	it('settles when loadURL rejects', async () => {
+		const window = makeWindow(jest.fn(async () => { throw new Error('Could not load export HTML'); }));
+		mockNewBrowserWindow.mockReturnValue(window as unknown as BrowserWindow);
+
+		await expect(InteropServiceHelper.exportNoteToPdf('note-id')).rejects.toThrow('Could not load export HTML');
+		expect(window.destroy).toHaveBeenCalledTimes(1);
 	});
 });

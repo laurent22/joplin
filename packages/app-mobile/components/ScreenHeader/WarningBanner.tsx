@@ -21,6 +21,8 @@ import { reg } from '@joplin/lib/registry';
 import { DialogContext } from '../DialogManager';
 import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
 import { onAllowUnencryptedUploads, onKeepHeldBackChanges, plaintextUploadBannerMessage, PlaintextUploadHeldBackCauses } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
+import { dismissPluginSecurityNotice, openPluginSecurityNoticeIssues, pluginSecurityNoticeMessage } from '@joplin/lib/services/plugins/pluginSecurityIssues';
+import { PluginSecurityNotice } from '@joplin/lib/services/plugins/utils/securityIssues';
 
 const logger = Logger.create('WarningBanner');
 
@@ -46,6 +48,7 @@ interface Props {
 	noteLockKeyConflict: boolean;
 	showNoteLockKeyConflictMessage: boolean|undefined;
 	noteLockMigrationStatus: NoteLockMigrationStatus|null;
+	pluginSecurityNotice: PluginSecurityNotice;
 	dispatch: Dispatch;
 }
 
@@ -159,6 +162,12 @@ const WarningBannerComponent: React.FC<Props> = props => {
 			renderWarningBox('unknownKeyFormat', _('One or more encryption keys are stored in an unknown format. Press for more info.'), { screen: 'EncryptionConfig' }),
 		);
 	}
+	if (Object.keys(props.pluginSecurityNotice).length) {
+		warningComps.push(renderWarningBox('pluginSecurityNotice', pluginSecurityNoticeMessage(props.pluginSecurityNotice, false), null, [
+			{ title: _('Details'), onPress: () => openPluginSecurityNoticeIssues(props.pluginSecurityNotice) },
+			{ title: _('Dismiss'), onPress: dismissPluginSecurityNotice },
+		]));
+	}
 	if (props.hasDisabledSyncItems) {
 		warningComps.push(renderWarningBox('cannotSync', _('Some items cannot be synchronised. Press for more info.'), { screen: 'Status' }));
 	}
@@ -175,7 +184,7 @@ const WarningBannerComponent: React.FC<Props> = props => {
 	if (props.showNoteLockKeyConflictMessage !== false) {
 		if (migration?.running) {
 			warningComps.push(renderWarningBox('noteLockMigration', _('Re-encrypting your locked notes with the synced key. Migration is in progress...'), null));
-		} else if (migration?.failed || migration?.awaitingDecryption) {
+		} else if (migration?.failed || migration?.awaitingDecryption || migration?.failedRevisions) {
 			warningComps.push(renderWarningBox('noteLockMigration', notMigratedMessage(migration), null, [
 				{ title: _('Retry'), onPress: () => void NavService.go('NoteLockMigration') },
 				{ title: _('Skip'), onPress: () => void confirmAndSkipNoteLockKeyMigration(props.dispatch) },
@@ -285,5 +294,6 @@ export default connect((state: AppState) => {
 		noteLockBulkChangeRunning: state.noteLockBulkChangeRunning,
 		noteLockKeyConflict: noteLockKeyConflictFromState(state),
 		noteLockMigrationStatus: state.noteLockMigrationStatus,
+		pluginSecurityNotice: state.settings['plugins.securityNotice'] ?? {},
 	};
 })(WarningBannerComponent);

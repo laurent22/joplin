@@ -1,4 +1,5 @@
 import { _ } from '@joplin/lib/locale';
+import shim from '@joplin/lib/shim';
 import { msleep, Second } from '@joplin/utils/time';
 import * as React from 'react';
 import { useCallback, useState } from 'react';
@@ -14,7 +15,7 @@ const CopyableCode: React.FC<Props> = props => {
 	const copyLabel = showCopiedFeedback ? _('Copied to clipboard') : _('Copy');
 
 	const onCopy = useCallback(async () => {
-		await navigator.clipboard.writeText(props.content);
+		await shim.clipboard.writeText(props.content);
 
 		setShowCopiedFeedback(true);
 		await msleep(Second * 0.5);

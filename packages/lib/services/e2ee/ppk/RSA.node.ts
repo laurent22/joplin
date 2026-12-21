@@ -1,9 +1,9 @@
 import { PublicKeyAlgorithm, PublicKeyCrypto, PublicKeyCryptoProvider } from '../types';
-import NodeRSA from 'node-rsa';
+import NodeRSA, { NodeRSAOptions } from 'node-rsa';
 import { webcrypto } from 'crypto';
 import buildRsaCryptoProvider from './webCrypto/buildRsaCryptoProvider';
 
-const legacyRSAOptions: NodeRSA.Options = {
+const legacyRSAOptions: NodeRSAOptions = {
 	// Must use pkcs1 otherwise any data encrypted with NodeRSA will crash the
 	// app when decrypted by RN-RSA.
 	// https://github.com/amitaymolko/react-native-rsa-native/issues/66#issuecomment-932768139
@@ -43,8 +43,8 @@ const legacyRsa: PublicKeyCrypto<NodeRSA> = {
 	maximumPlaintextLengthBytes: null,
 
 	encrypt: async (plaintextUtf8: string, rsaKeyPair: NodeRSA) => {
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Workaround for incorrect types after improving type safety
-		return rsaKeyPair.encrypt(plaintextUtf8 as any, 'buffer', 'utf8') as Buffer<ArrayBuffer>;
+		// node-rsa v2 returns a plain Uint8Array, whose toString('base64') would silently produce a comma-separated byte list
+		return Buffer.from(rsaKeyPair.encrypt(plaintextUtf8, 'buffer', 'utf8'));
 	},
 
 	decrypt: async (ciphertext: Buffer, rsaKeyPair: NodeRSA) => {

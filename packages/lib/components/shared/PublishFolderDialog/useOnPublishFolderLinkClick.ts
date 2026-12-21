@@ -14,7 +14,7 @@ interface Props {
 	folderId: string;
 	publishedShare: StateShare | null;
 	setPublishFolderStatus(state: SharingStatus): void;
-	onShareUrlReady(url: string): void;
+	onShareUrlReady(url: string): Promise<void>;
 }
 
 const useOnPublishFolderLinkClick = ({
@@ -78,7 +78,7 @@ const useOnPublishFolderLinkClick = ({
 					setPublishFolderStatus(SharingStatus.Creating);
 				}
 
-				onShareUrlReady(service.shareUrl(service.userId, share));
+				await onShareUrlReady(service.shareUrl(service.userId, share));
 
 				setPublishFolderStatus(SharingStatus.Created);
 

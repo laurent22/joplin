@@ -1,3 +1,4 @@
+import { forceParsing, syntaxTree } from '@codemirror/language';
 import { EditorSelection } from '@codemirror/state';
 import createTestEditor from '../testing/createTestEditor';
 import pressReleaseKey from '../testing/pressReleaseKey';
@@ -18,6 +19,43 @@ describe('insertNewlineContinueMarkup', () => {
 				'- Test',
 				'- ',
 			],
+		},
+		{ // Should preserve the space after an empty checklist marker
+			before: ['- [ ] Test'],
+			cursorPosition: 6,
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [ ] ', '- [ ] Test'],
+		},
+		{ // Should keep the checked state with the text when splitting at its start
+			before: ['- [x] Test'],
+			cursorPosition: 6,
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [ ] ', '- [x] Test'],
+		},
+		{
+			before: ['- [x]     Buy'],
+			cursorPosition: 10,
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [ ] ', '- [x] Buy'],
+		},
+		{
+			before: ['- [x] Test'],
+			cursorPosition: 8,
+			expectedTaskMarkers: 2,
+			afterEnterPress: ['- [x] Te', '- [ ] st'],
+		},
+		{
+			before: ['- Test'],
+			cursorPosition: 2,
+			expectedListItems: 2,
+			afterEnterPress: ['- ', '- Test'],
+		},
+		{
+			before: ['1. Test'],
+			cursorPosition: 3,
+			expectedSyntaxTreeTags: ['OrderedList'],
+			expectedListItems: 2,
+			afterEnterPress: ['1. ', '2. Test'],
 		},
 		{
 			// Should continue bulleted lists separated by blank lines
@@ -102,12 +140,12 @@ describe('insertNewlineContinueMarkup', () => {
 			],
 		},
 
-	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, afterEnterPress, afterEnterPressTwice }) => {
+	])('pressing enter should correctly end or continue lists (case %#)', async ({ before, cursorPosition, expectedSyntaxTreeTags, expectedTaskMarkers, expectedListItems, afterEnterPress, afterEnterPressTwice }) => {
 		const initialDocText = before.join('\n');
 		const editor = await createTestEditor(
 			initialDocText,
-			EditorSelection.cursor(initialDocText.length),
-			['BulletList'],
+			EditorSelection.cursor(cursorPosition ?? initialDocText.length),
+			expectedSyntaxTreeTags ?? ['BulletList'],
 			[
 				keymap.of([
 					{ key: 'Enter', run: insertNewlineContinueMarkup },
@@ -122,6 +160,11 @@ describe('insertNewlineContinueMarkup', () => {
 
 		pressEnter();
 		expect(editor.state.doc.toString()).toBe(afterEnterPress.join('\n'));
+		if (expectedTaskMarkers !== undefined || expectedListItems !== undefined) {
+			forceParsing(editor, editor.state.doc.length);
+			if (expectedTaskMarkers !== undefined) expect(syntaxTree(editor.state).toString().match(/TaskMarker/g)).toHaveLength(expectedTaskMarkers);
+			if (expectedListItems !== undefined) expect(syntaxTree(editor.state).toString().match(/ListItem/g)).toHaveLength(expectedListItems);
+		}
 
 		if (afterEnterPressTwice) {
 			pressEnter();

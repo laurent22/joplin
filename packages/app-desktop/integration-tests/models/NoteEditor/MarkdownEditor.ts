@@ -6,7 +6,8 @@ export default class MarkdownEditor implements BaseEditor {
 	public readonly content: Locator;
 	public constructor(parent: Locator) {
 		this.container = parent.locator('.CodeMirror');
-		this.content = this.container.locator('[contentEditable]');
+		// CodeMirror 6 uses contenteditable, CodeMirror 5 uses textarea
+		this.content = this.container.locator('[contentEditable], textarea');
 	}
 
 	public async waitFor() {
