@@ -1,8 +1,8 @@
 import { ShareType, ShareUserStatus } from '../../services/database/types';
 import { beforeAllDb, afterAllTests, beforeEachDb, createUserAndSession, models, createItemTree, expectHttpError } from '../../utils/testing/testUtils';
 import { getApi, patchApi } from '../../utils/testing/apiUtils';
-import { shareFolderWithUser, shareWithUserAndAccept } from '../../utils/testing/shareApiUtils';
-import { ErrorBadRequest } from '../../utils/errors';
+import { respondInvitation, shareFolderWithUser, shareWithUserAndAccept } from '../../utils/testing/shareApiUtils';
+import { ErrorBadRequest, ErrorForbidden } from '../../utils/errors';
 import { PaginatedResults } from '../../models/utils/pagination';
 
 describe('share_users', () => {
@@ -49,6 +49,25 @@ describe('share_users', () => {
 		});
 
 		await expectHttpError(async () => patchApi(session2.id, `share_users/${shareUser.id}`, { status: ShareUserStatus.Accepted }), ErrorBadRequest.httpCode);
+	});
+
+	test('should not allow the share owner to accept the invitation on behalf of the recipient', async () => {
+		const { session: session1 } = await createUserAndSession(1);
+		const { user: user2, session: session2 } = await createUserAndSession(2);
+
+		const { shareUser } = await shareFolderWithUser(session1.id, session2.id, '000000000000000000000000000000F1', {
+			'000000000000000000000000000000F1': {
+				'00000000000000000000000000000001': null,
+			},
+		}, false);
+
+		await expectHttpError(async () => patchApi(session1.id, `share_users/${shareUser.id}`, { status: ShareUserStatus.Accepted }), ErrorForbidden.httpCode);
+
+		await respondInvitation(session2.id, shareUser.id, ShareUserStatus.Rejected);
+		await expectHttpError(async () => patchApi(session1.id, `share_users/${shareUser.id}`, { status: ShareUserStatus.Accepted }), ErrorForbidden.httpCode);
+
+		expect((await models().shareUser().load(shareUser.id)).status).toBe(ShareUserStatus.Rejected);
+		expect(await models().userItem().byUserId(user2.id)).toEqual([]);
 	});
 
 });
