@@ -11,6 +11,7 @@ import nodeIntersectsSelection from './nodeIntersectsSelection';
 import clampSelectionToDocument from '../../../utils/clampSelectionToDocument';
 import renderedSelection, { hiddenSyntaxFacet, updateInlineDecorationsEffect } from './renderedSelection';
 import { HiddenSyntaxRange } from './normalizeRenderedSelection';
+import { searchPanelOpen } from '@codemirror/search';
 
 interface VisibleRange {
 	from: number;
@@ -34,6 +35,7 @@ const makeInlineReplacePlugin = (extensionSpec: ReplacementExtension) => ViewPlu
 			state = state.update({ selection }).state;
 		}
 		const cursorLine = doc.lineAt(selection.main.anchor);
+		const editorHasFocus = (this.view.plugin(renderedSelection)?.initialHasFocus ?? this.view.hasFocus) || searchPanelOpen(state);
 		this.hiddenSyntax = [];
 
 		const parentTagCounts = new Map<string, number>();
@@ -93,7 +95,7 @@ const makeInlineReplacePlugin = (extensionSpec: ReplacementExtension) => ViewPlu
 					}
 
 					const shouldHide = (
-						(extensionSpec.hideWhenContainsSelection ?? true) && isSelected
+						(extensionSpec.hideWhenContainsSelection ?? true) && editorHasFocus && isSelected
 					);
 
 					if (!shouldHide) {
@@ -142,7 +144,7 @@ const makeInlineReplacePlugin = (extensionSpec: ReplacementExtension) => ViewPlu
 			|| extensionSpec.shouldFullReRender?.(transaction)
 		));
 
-		if (update.docChanged || update.viewportChanged || update.selectionSet || forceUpdate) {
+		if (update.docChanged || update.viewportChanged || update.selectionSet || update.focusChanged || forceUpdate || searchPanelOpen(update.startState) !== searchPanelOpen(update.state)) {
 			this.updateDecorations(update.state, update.view.visibleRanges);
 		}
 	}

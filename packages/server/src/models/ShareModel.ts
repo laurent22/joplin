@@ -500,24 +500,24 @@ export default class ShareModel extends BaseModel<Share> {
 			loopCount++;
 
 			perfTimer.push('Get latestProcessedChange');
-			const latestProcessedChange = await this.models().keyValue().value<string>('ShareService::latestProcessedChange');
+			const latestProcessedCounter = await this.models().change().latestProcessedCounter('ShareService::latestProcessedCounter', 'ShareService::latestProcessedChange');
 			perfTimer.pop();
 
 			perfTimer.push('Get paginated changes');
-			const paginatedChanges = await this.models().change().allFromId(latestProcessedChange || '');
+			const paginatedChanges = await this.models().change().allFromCounter(latestProcessedCounter);
 			perfTimer.pop();
 			const changes = paginatedChanges.items;
 
-			// allFromId computes the cursor and has_more before filtering out changes for
+			// allFromCounter computes the counter and has_more before filtering out changes for
 			// deleted items, so a batch can come back empty while has_more is still true. If
 			// that keeps happening the task is spinning without making progress.
 			if (loopCount % 100 === 0) {
-				logger.warn(`updateSharedItems3: Still looping after ${loopCount} iterations: cursor=${paginatedChanges.cursor} changes=${changes.length} hasMore=${paginatedChanges.has_more}`);
+				logger.warn(`updateSharedItems3: Still looping after ${loopCount} iterations: counter=${paginatedChanges.counter} changes=${changes.length} hasMore=${paginatedChanges.has_more}`);
 			}
 
 			if (!changes.length) {
 				perfTimer.push('Set latestProcessedChange');
-				await this.models().keyValue().setValue('ShareService::latestProcessedChange', paginatedChanges.cursor);
+				await this.models().keyValue().setValue('ShareService::latestProcessedCounter', paginatedChanges.counter);
 				perfTimer.pop();
 			} else {
 				perfTimer.push(`Load items for ${changes.length} changes`);
@@ -578,7 +578,7 @@ export default class ShareModel extends BaseModel<Share> {
 
 					await checkForMissingUserItems(shares);
 
-					await this.models().keyValue().setValue('ShareService::latestProcessedChange', paginatedChanges.cursor);
+					await this.models().keyValue().setValue('ShareService::latestProcessedCounter', paginatedChanges.counter);
 
 					perfTimer.pop();
 				}, 'ShareService::updateSharedItems3');

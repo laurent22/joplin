@@ -4,13 +4,15 @@ import Folder from '../../models/Folder';
 import Note from '../../models/Note';
 import Setting from '../../models/Setting';
 import EncryptionService from '../e2ee/EncryptionService';
-import NoteLockKey, { noteLockKeyFileName } from '../noteLock/NoteLockKey';
+import NoteLockKey, { noteLockKeyFileName, syncedNoteLockKeyFileName } from '../noteLock/NoteLockKey';
 import NoteLockService from '../noteLock/NoteLockService';
 import NoteLockSession from '../noteLock/NoteLockSession';
 import Resource from '../../models/Resource';
 import { createNoteAndResource, encryptionService, exportDir, setupDatabaseAndSynchronizer, switchClient } from '../../testing/test-utils';
 import shim from '../../shim';
 import * as fs from 'fs-extra';
+import BaseModel from '../../BaseModel';
+import { withBackupExportRunning } from '../noteLock/NoteLockKeyMigration';
 
 const setUpUnlockedSession = async (password = '123456') => {
 	await NoteLockKey.instance().create(password);
@@ -206,14 +208,90 @@ describe('InteropService.noteLock', () => {
 		await expect(InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Markdown, decryptLockedNotes: true })).rejects.toThrow('1 locked note could not be unlocked and was not exported.');
 	});
 
-	it('should not write the key file when no note is locked', async () => {
+	it('should also write the synced key while a key migration is pending', async () => {
+		await setUpUnlockedSession();
+		const folder = await Folder.save({ title: 'folder' });
+		const note = await Note.save({ title: 'note', body: 'secret', parent_id: folder.id });
+		await lockNote(note.id);
+		await InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw });
+		expect(await fs.pathExists(`${exportDir()}/${syncedNoteLockKeyFileName}`)).toBe(false);
+
+		const syncedKey = { ...await encryptionService().generateMasterKey('654321'), id: 'synced-key', syncMigrationId: 'synced-lineage' };
+		Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: syncedKey });
+		await InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw });
+
+		expect(JSON.parse(await fs.readFile(`${exportDir()}/${syncedNoteLockKeyFileName}`, 'utf-8'))).toEqual(syncedKey);
+		expect(JSON.parse(await fs.readFile(`${exportDir()}/${noteLockKeyFileName}`, 'utf-8')).id).toBe(NoteLockKey.instance().load().id);
+	});
+
+	it('should not write the key files when no note is locked', async () => {
 		await setUpUnlockedSession();
 		const folder = await Folder.save({ title: 'folder' });
 		await Note.save({ title: 'note', body: 'plain body', parent_id: folder.id });
+		Setting.setValue('noteLock.conflictNoteLockKey', { noteLockKey: { ...await encryptionService().generateMasterKey('654321'), id: 'synced-key', syncMigrationId: 'synced-lineage' } });
 
 		await InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw });
 
 		expect(await fs.pathExists(`${exportDir()}/${noteLockKeyFileName}`)).toBe(false);
+		expect(await fs.pathExists(`${exportDir()}/${syncedNoteLockKeyFileName}`)).toBe(false);
+	});
+
+	it('should refuse an export while a migration runs', async () => {
+		NoteLockSession.instance().setMigrating(true);
+		try {
+			await expect(InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw })).rejects.toThrow('This cannot be done while a migration is in progress.');
+		} finally {
+			NoteLockSession.instance().setMigrating(false);
+		}
+	});
+
+	it('should refuse a backup import while a migration runs', async () => {
+		await setUpUnlockedSession();
+		await Note.save({ title: 'note', body: 'plain body', parent_id: (await Folder.save({ title: 'folder' })).id });
+		await InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw });
+		NoteLockSession.instance().setMigrating(true);
+		try {
+			await expect(InteropService.instance().import({ path: exportDir(), format: ExportModuleOutputFormat.Raw })).rejects.toThrow('This cannot be done while a migration is in progress.');
+		} finally {
+			NoteLockSession.instance().setMigrating(false);
+		}
+	});
+
+	test.each([
+		[ExportModuleOutputFormat.Jex, true],
+		[ExportModuleOutputFormat.Raw, true],
+		[ExportModuleOutputFormat.Markdown, false],
+	])('should flag a %s export as a running backup only while it runs: %s', async (format, flagged) => {
+		const originalDispatch = BaseModel.dispatch;
+		const dispatch = jest.fn();
+		BaseModel.dispatch = dispatch;
+		try {
+			await withBackupExportRunning(format, async () => {
+				expect(dispatch.mock.calls).toEqual(flagged ? [[{ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true }]] : []);
+			});
+			expect(dispatch.mock.calls.length).toBe(flagged ? 2 : 0);
+			if (flagged) expect(dispatch).toHaveBeenLastCalledWith({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+		} finally {
+			BaseModel.dispatch = originalDispatch;
+		}
+	});
+
+	it('should keep the backup flag set until the last of two overlapping backups ends', async () => {
+		const originalDispatch = BaseModel.dispatch;
+		const dispatch = jest.fn();
+		BaseModel.dispatch = dispatch;
+		try {
+			let finishFirst: ()=> void;
+			const first = withBackupExportRunning(ExportModuleOutputFormat.Jex, () => new Promise<void>(resolve => { finishFirst = resolve; }));
+			await withBackupExportRunning(ExportModuleOutputFormat.Raw, async () => {
+				finishFirst();
+				await first;
+				expect(dispatch.mock.calls).toEqual([[{ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: true }]]);
+			});
+			expect(dispatch).toHaveBeenLastCalledWith({ type: 'NOTE_LOCK_BACKUP_EXPORT_RUNNING_SET', value: false });
+		} finally {
+			BaseModel.dispatch = originalDispatch;
+		}
 	});
 
 	it('should write the key file for a note locked with the profile key even with note lock disabled', async () => {

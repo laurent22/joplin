@@ -2,6 +2,7 @@ import Setting, { AppType } from '@joplin/lib/models/Setting';
 import RepositoryApi, { InstallMode } from '@joplin/lib/services/plugins/RepositoryApi';
 import PluginService from '@joplin/lib/services/plugins/PluginService';
 import refreshBlockedPluginVersions from '@joplin/lib/services/plugins/refreshBlockedPluginVersions';
+import { checkPluginSecurityIssues } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 import { State, stateUtils } from '@joplin/lib/reducer';
 import shim from '@joplin/lib/shim';
 import time from '@joplin/lib/time';
@@ -47,10 +48,16 @@ const startBlockedPluginsCheck = (store: Store<State>) => {
 	const check = async () => {
 		try {
 			const blockedRunningPluginIds = await refreshBlockedPluginVersions(repoApi);
-			if (blockedRunningPluginIds.length) await restartForBlockedPlugins(store, blockedRunningPluginIds);
+			if (blockedRunningPluginIds.length) {
+				await restartForBlockedPlugins(store, blockedRunningPluginIds);
+				return;
+			}
 		} catch (error) {
 			logger.warn('Could not refresh blocked plugin versions:', error);
 		}
+
+		// Also applies the cached issues when the registry can't be reached
+		checkPluginSecurityIssues();
 	};
 
 	void check();

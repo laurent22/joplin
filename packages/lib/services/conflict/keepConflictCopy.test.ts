@@ -1,8 +1,10 @@
-import { setupDatabaseAndSynchronizer, switchClient } from '../../testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, setupNoteLockTest } from '../../testing/test-utils';
 import Note from '../../models/Note';
 import Folder from '../../models/Folder';
+import Setting from '../../models/Setting';
 import keepConflictCopy, { KeepStatus, titleForCopy } from './keepConflictCopy';
 import { CannotWriteReason } from './finishConflictResolution';
+import NoteLockSession from '../noteLock/NoteLockSession';
 
 const createConflict = async (title = 'Title') => {
 	const folder = await Folder.save({ title: 'Notebook' });
@@ -16,6 +18,7 @@ describe('keepConflictCopy', () => {
 	beforeEach(async () => {
 		await setupDatabaseAndSynchronizer(1);
 		await switchClient(1);
+		Setting.setValue('featureFlag.noteLock', false);
 	});
 
 	test.each([
@@ -43,6 +46,23 @@ describe('keepConflictCopy', () => {
 		expect(kept.is_conflict).toBe(0);
 		expect(kept.conflict_original_id).toBe('');
 		expect(kept.parent_id).toBe(folder.id);
+	});
+
+	test('should keep a locked conflict encrypted while the session is locked', async () => {
+		await setupNoteLockTest();
+		const folder = await Folder.save({ title: 'Notebook' });
+		const original = await Note.save({ title: 'Title', body: 'theirs', is_locked: 1, parent_id: folder.id }, { useNoteLock: true });
+		const conflictNote = await Note.save({ title: 'Title', body: 'mine', is_locked: 1, is_conflict: 1, conflict_original_id: original.id }, { useNoteLock: true });
+		const cipher = (await Note.load(conflictNote.id)).body;
+
+		NoteLockSession.instance().lock();
+		expect((await keepConflictCopy(conflictNote.id)).status).toBe(KeepStatus.Ok);
+		const kept = await Note.load(conflictNote.id);
+		expect(kept.body).toBe(cipher);
+		expect(kept.is_locked).toBe(1);
+		expect(kept.is_conflict).toBe(0);
+		await NoteLockSession.instance().unlock('123456');
+		expect((await Note.load(conflictNote.id, { useNoteLock: true })).body).toBe('mine');
 	});
 
 	test('should leave the original untouched', async () => {

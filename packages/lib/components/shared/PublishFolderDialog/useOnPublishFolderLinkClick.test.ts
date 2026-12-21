@@ -45,7 +45,7 @@ describe('useOnPublishFolderLinkClick', () => {
 			folderId: folder.id,
 			publishedShare: share,
 			setPublishFolderStatus: status => statuses.push(status),
-			onShareUrlReady: () => {},
+			onShareUrlReady: async () => {},
 		}));
 		await result.current();
 

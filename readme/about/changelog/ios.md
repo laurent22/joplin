@@ -1,5 +1,10 @@
 # Joplin iOS Changelog
 
+## [ios-v13.7.9](https://github.com/laurent22/joplin/releases/tag/ios-v13.7.9) - 2026-12-18T10:22:07Z
+
+- Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password (#17356 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Sync: Fix leaving a share deletes some items for all share members when leaving a share (#17359 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+
 ## [ios-v13.8.3](https://github.com/laurent22/joplin/releases/tag/ios-v13.8.3) - 2026-11-27T11:28:22Z
 
 - Fixed: Fix WebDAV and OneDrive sync on Android (#17214) (#17209 by [@mrjo118](https://github.com/mrjo118))

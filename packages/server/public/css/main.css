@@ -62,6 +62,12 @@ table.table tr.is-disabled {
 	opacity: 0.5;
 }
 
+.page-admin-users table.table .email {
+	white-space: normal;
+	overflow-wrap: anywhere;
+	min-width: 15rem;
+}
+
 .footer {
 	background-color: transparent;
 }

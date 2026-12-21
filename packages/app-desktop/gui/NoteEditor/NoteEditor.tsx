@@ -104,7 +104,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 	const conflictFinishingRef = useRef(false);
 	const [conflictReloadCount, setConflictReloadCount] = useState(0);
 	const [conflictInstallFailed, setConflictInstallFailed] = useState(false);
-	const [conflictMergeUpdatedTime, setConflictMergeUpdatedTime] = useState(0);
+	const [conflictMerge, setConflictMerge] = useState({ requestKey: '', updatedTime: 0 });
 
 	// Should be constant and unique to this instance of the editor.
 	const editorId = useMemo(() => {
@@ -138,7 +138,12 @@ function NoteEditorContent(props: NoteEditorProps) {
 	const newNoteVisitIdRef = useRef<string|null>(null);
 	if (props.isProvisional && effectiveNoteId) newNoteVisitIdRef.current = effectiveNoteId;
 	else if (newNoteVisitIdRef.current !== effectiveNoteId) newNoteVisitIdRef.current = null;
-	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime);
+	const conflictRequestKey = `${effectiveNoteId}:${conflictReloadCount}:${props.noteLockEnabled}:${props.noteLockSessionUnlocked}`;
+	const conflictMergeUpdatedTime = conflictMerge.requestKey === conflictRequestKey ? conflictMerge.updatedTime : 0;
+	const onConflictMergeLoaded = useCallback((updatedTime: number) => {
+		setConflictMerge({ requestKey: conflictRequestKey, updatedTime });
+	}, [conflictRequestKey]);
+	const { conflictTitle, resolvedTitle, setResolvedTitle, hasTitleConflict, isConflictNote: noteHasConflict, conflictChecked, remoteUpdatedTime, originalIsStale, staleReason, reloadConflict } = useConflictTitle(effectiveNoteId, conflictMergeUpdatedTime, props.noteLockSessionUnlocked, props.noteLockEnabled);
 
 	// The resolution UI needs the Markdown editor, so it replaces plugin editors and whiteboards
 	const conflictRestrictsEditor = props.conflictIsInView && (!conflictChecked || noteHasConflict);
@@ -236,6 +241,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		&& bodyEditor === NoteBodyEditorType.CodeMirror6;
 
 	const onConflictReload = useCallback(() => {
+		setConflictInstallFailed(false);
 		reloadConflict();
 		setConflictReloadCount(count => count + 1);
 	}, [reloadConflict]);
@@ -308,7 +314,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 				return;
 			}
 
-			if (!conflictMergeUpdatedTime) return;
+			if (!conflictMergeUpdatedTime || !conflictChecked || !noteHasConflict) return;
 
 			const note = formNoteRef.current;
 
@@ -347,6 +353,17 @@ function NoteEditorContent(props: NoteEditorProps) {
 				return;
 			}
 
+			if (result.status === FinishStatus.Partial) {
+				logger.warn('The resolved note was saved but conflict cleanup did not complete', note.id, result.errorMessage);
+				bridge().showErrorMessageBox(_('The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.'));
+				if (result.conflictNoteExists === false) {
+					props.dispatch({ type: 'NOTE_SELECT', id: nextConflictAfter(note.id) || result.originalId });
+				} else {
+					onConflictReload();
+				}
+				return;
+			}
+
 			if (result.status === FinishStatus.CannotWrite) {
 				logger.warn('Could not write the resolved note', note.id, result.reason, result.errorMessage);
 				bridge().showErrorMessageBox(result.reason === CannotWriteReason.Trashed
@@ -370,7 +387,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 		} finally {
 			conflictFinishingRef.current = false;
 		}
-	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, conflictInstallFailed, conflictMergeUpdatedTime, nextConflictAfter, props.dispatch]);
+	}, [hasTitleConflict, resolvedTitle, remoteUpdatedTime, originalIsStale, askToReloadConflict, onConflictReload, conflictInstallFailed, conflictMergeUpdatedTime, conflictChecked, noteHasConflict, nextConflictAfter, props.dispatch]);
 
 	const shownEditorViewIds = useVisiblePluginEditorViewIds(props.plugins, windowId, conflictRestrictsEditor);
 	const editorPluginActivationPending = useConnectToEditorPlugin({
@@ -748,8 +765,10 @@ function NoteEditorContent(props: NoteEditorProps) {
 		showNoteLinkIcon: props.showNoteLinkIcon,
 		conflictReloadCount,
 		conflictIsInView: isConflictNote,
+		noteLockSessionUnlocked: props.noteLockSessionUnlocked,
+		noteLockEnabled: props.noteLockEnabled,
 		onConflictInstallFailed: setConflictInstallFailed,
-		onConflictMergeLoaded: setConflictMergeUpdatedTime,
+		onConflictMergeLoaded,
 	};
 
 	let editor = null;
@@ -1050,7 +1069,7 @@ function NoteEditorContent(props: NoteEditorProps) {
 				<div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
 					{renderSearchBar()}
 				</div>
-				{isConflictNote ? <ConflictFooter onFinish={onConflictFinish} onKeepBoth={onKeepBoth} onGoToConflict={onGoToConflict} disabled={isReadOnly} finishDisabled={!conflictMergeUpdatedTime}/> : null}
+				{isConflictNote ? <ConflictFooter onFinish={onConflictFinish} onKeepBoth={onKeepBoth} onGoToConflict={onGoToConflict} disabled={isReadOnly} finishDisabled={!conflictMergeUpdatedTime || !conflictChecked || !noteHasConflict}/> : null}
 				<StatusBar
 					noteId={formNote.id}
 					setTagsToolbarButtonInfo={props.setTagsToolbarButtonInfo}

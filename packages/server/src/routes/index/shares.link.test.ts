@@ -133,6 +133,48 @@ describe('shares.link', () => {
 		await expectHttpError(async () => getShareContent(share.id), ErrorForbidden.httpCode);
 	});
 
+	test('should not display an encrypted note', async () => {
+		const { session } = await createUserAndSession();
+
+		const noteItem = await createNote(session.id, {
+			title: 'Encrypted',
+			body: '',
+			// Encrypted notes have markup_language=0
+			markup_language: 0,
+
+			encryption_applied: 1,
+			encryption_cipher_text: 'JED01ciphertext',
+		});
+
+		const share = await postApi<Share>(session.id, 'shares', {
+			type: ShareType.Note,
+			note_id: noteItem.jop_id,
+		});
+
+		await expectHttpError(async () => await getShareContent(share.id), ErrorNotFound.httpCode);
+	});
+
+	test('should not serve an encrypted resource linked from a decrypted note', async () => {
+		const { session } = await createUserAndSession();
+
+		const resource = await createResource(session.id, {
+			id: '000000000000000000000000000000E1',
+			encryption_applied: 1,
+			encryption_cipher_text: 'JED01ciphertext',
+		}, 'JED01ciphertext');
+
+		const noteItem = await createNote(session.id, {
+			body: `[](:/${resource.jop_id})`,
+		});
+
+		const share = await postApi<Share>(session.id, 'shares', {
+			type: ShareType.Note,
+			note_id: noteItem.jop_id,
+		});
+
+		await expectHttpError(async () => getShareContent(share.id, { resource_id: resource.jop_id }), ErrorNotFound.httpCode);
+	});
+
 	test('should load plugins', async () => {
 		const { session } = await createUserAndSession();
 

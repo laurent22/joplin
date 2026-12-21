@@ -17,6 +17,7 @@ import BaseModel, { DeleteOptions, ModelType } from './BaseModel';
 import time from './time';
 import ResourceService from './services/ResourceService';
 import RevisionService from './services/RevisionService';
+import Revision from './models/Revision';
 import isNoteLockEnabled from './services/noteLock/isNoteLockEnabled';
 import NoteLockNote from './services/noteLock/NoteLockNote';
 import EncryptionService from './services/e2ee/EncryptionService';
@@ -539,14 +540,15 @@ export default class Synchronizer {
 			this.api().setTempDirName(Dirnames.Temp);
 
 			try {
-				// Checked before anything is uploaded so a key without an id never reaches the target. The CLI cannot create or reset
-				// a note lock key or run a migration: it adopts the target's key, and a migration it would need (its locked notes
-				// meeting a different key, for example after switching the sync target) stops its sync. Revisit if it gains these.
-				checkNoteLockKeyMigrationId(localSyncInfo(), false);
-
 				let remoteInfo = await fetchSyncInfo(this.api());
 				logger.info('Sync target remote info:', remoteInfo.filterSyncInfo());
 				eventManager.emit(EventName.SessionEstablished);
+
+				// Checked before anything is uploaded so a key without a sync migration id never reaches the target. The CLI cannot
+				// create or reset a note lock key or run a migration: it adopts the target's key, and a migration it would need (its
+				// locked notes meeting a different key, for example after switching the sync target) stops its sync. Revisit if it
+				// gains these.
+				checkNoteLockKeyMigrationId(localSyncInfo(), remoteInfo);
 
 				let syncTargetIsNew = false;
 
@@ -577,16 +579,19 @@ export default class Synchronizer {
 					localInfo = setMasterKeyHasBeenUsed(localInfo, localInfo.activeMasterKeyId);
 				}
 
-				checkNoteLockKeyMigrationId(remoteInfo, true);
-				const hasLockedNotes = await Note.hasLockedNotes();
+				// Checked again with the latest remote info, which may have been fetched again since the first check.
+				checkNoteLockKeyMigrationId(localInfo, remoteInfo);
+
+				// Locked history depends on the local key as much as locked notes, so either needs a migration.
+				const hasLockedItems = await Note.hasLockedNotes() || await Revision.hasLockedRevisions();
 				// A reset only overwrites the target key it replaced, so a target reset elsewhere since then wins.
 				const resetPropagates = noteLockPasswordReset && (!remoteInfo.noteLockKey || remoteInfo.noteLockKey.id === noteLockKeyIdToReset);
 				const staleReset = noteLockPasswordReset && !resetPropagates;
-				const notesUseParkedKey = await parkedNoteLockKeyInUse();
+				const notesUseParkedKey = parkedNoteLockKeyInUse();
 				const hadParkedKey = !!noteLockKeyConflict();
 				// Read again after the await: a migration may have finished meanwhile. A running one is checked in the same tick
 				// as the conflict, so it cannot start in between.
-				checkNoteLockKeyConflict(localSyncInfo(), remoteInfo, hasLockedNotes, staleReset, notesUseParkedKey || NoteLockSession.instance().isMigrating());
+				checkNoteLockKeyConflict(localSyncInfo(), remoteInfo, hasLockedItems, staleReset, notesUseParkedKey || NoteLockSession.instance().isMigrating());
 				// The target no longer conflicts, so a banner left by an earlier run with nothing moved has nothing to retry.
 				if (hadParkedKey) this.dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: null });
 
@@ -625,7 +630,7 @@ export default class Synchronizer {
 							lastS1: loadLastSyncInfo('lastLocalSyncInfo'),
 							lastS2: loadLastSyncInfo('lastRemoteSyncInfo'),
 							resetPropagates,
-							hasLocalLockedNotes: hasLockedNotes,
+							hasLocalLockedNotes: hasLockedItems,
 						});
 					} catch (error) {
 						saveLastSyncInfo(localInfo, remoteInfo);
@@ -640,7 +645,6 @@ export default class Synchronizer {
 					if (localInfo.noteLockKey && newInfo.noteLockKey?.id !== localInfo.noteLockKey.id) {
 						const adoptedInfo = localSyncInfo();
 						adoptedInfo.noteLockKey = localInfo.noteLockKey = newInfo.noteLockKey;
-						adoptedInfo.syncMigrationId = localInfo.syncMigrationId = newInfo.syncMigrationId;
 						saveLocalSyncInfo(adoptedInfo);
 					}
 

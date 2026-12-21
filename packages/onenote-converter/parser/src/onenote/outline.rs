@@ -287,7 +287,7 @@ pub(crate) fn parse_outline(outline_id: ExGuid, space: ObjectSpaceRef) -> Result
     Ok(outline)
 }
 
-fn parse_outline_item(item_id: ExGuid, space: ObjectSpaceRef) -> Result<OutlineItem> {
+pub(crate) fn parse_outline_item(item_id: ExGuid, space: ObjectSpaceRef) -> Result<OutlineItem> {
     let content_type = space
         .get_object(item_id)
         .ok_or_else(|| ErrorKind::MalformedOneNoteData("outline item is missing".into()))?
