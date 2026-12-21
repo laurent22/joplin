@@ -106,7 +106,7 @@
   },
   "packageManager": "yarn@4.17.0",
   "resolutions": {
-    "@codemirror/view": "6.44.3",
+    "@codemirror/view": "patch:@codemirror/view@npm%3A6.44.3#./.yarn/patches/@codemirror-view-npm-6.44.3-24f4a8c2c7.patch",
     "@codemirror/state": "6.7.1",
     "@codemirror/language": "6.12.3",
     "@codemirror/lint": "6.9.5",

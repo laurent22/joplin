@@ -4417,6 +4417,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@codemirror/view@patch:@codemirror/view@npm%3A6.44.3#./.yarn/patches/@codemirror-view-npm-6.44.3-24f4a8c2c7.patch::locator=root%40workspace%3A.":
+  version: 6.44.3
+  resolution: "@codemirror/view@patch:@codemirror/view@npm%3A6.44.3#./.yarn/patches/@codemirror-view-npm-6.44.3-24f4a8c2c7.patch::version=6.44.3&hash=cd23fe&locator=root%40workspace%3A."
+  dependencies:
+    "@codemirror/state": "npm:^6.7.0"
+    crelt: "npm:^1.0.6"
+    style-mod: "npm:^4.1.0"
+    w3c-keyname: "npm:^2.2.4"
+  checksum: 10/6b348b57cc6797b086ec31db2879b02aa827710920705730920e8c6ab0ba5877d54ee044863e4a05c4b76d95522d3221640eed084435af6075129e8c62859d6b
+  languageName: node
+  linkType: hard
+
 "@colors/colors@npm:1.5.0":
   version: 1.5.0
   resolution: "@colors/colors@npm:1.5.0"
