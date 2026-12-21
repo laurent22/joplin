@@ -1084,6 +1084,7 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 		if (resourcesStatus(props.resourceInfos) !== 'ready') {
 			editor.getBody().removeAttribute('data-joplin-render-complete');
 			editor.setContent('');
+			lastNoteIdRef.current = null;
 			return () => {};
 		}
 
