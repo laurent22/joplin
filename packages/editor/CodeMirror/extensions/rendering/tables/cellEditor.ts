@@ -88,12 +88,24 @@ class CellEditorPlugin {
 	private needsReconcile = false;
 	private reconciling = false;
 	private focusOnMount = false;
-	private pressTimer: number | null = null;
 	private destroyed = false;
 	private restoredSelection: EditorSelection | null = null;
 	private restoreRootFocus = false;
+	private readonly focusRoot: ()=> void;
 
-	public constructor(private view: EditorView) {}
+	public constructor(private view: EditorView) {
+		// eslint-disable-next-line no-restricted-properties -- Saves the original method
+		this.focusRoot = view.focus.bind(view);
+		// Commands and panels restore focus through view.focus(), which should return to the open cell.
+		// Presses focus contentDOM directly, so they still reach the root.
+		// eslint-disable-next-line no-restricted-properties -- Overrides the method
+		view.focus = () => {
+			const session = getActiveCell(view.state);
+			const mounted = session && this.mountedCellFor(session);
+			if (mounted) focus('cellEditor', mounted.editor);
+			else this.focusRoot();
+		};
+	}
 
 	public coordsInWidget(container: HTMLElement, pos: number, side: number) {
 		const session = getActiveCell(this.view.state);
@@ -112,7 +124,8 @@ class CellEditorPlugin {
 		if (!before && !after) return;
 		for (const tr of update.transactions) {
 			if (tr.docChanged || tr.selection) this.restoredSelection = null;
-			if (tr.isUserEvent('select.search') && !after && this.mounted?.editor.hasFocus) this.restoreRootFocus = true;
+			// Some callers, such as CodeMirror's drop handler, focus the editor before moving the selection.
+			if (tr.selection && !after && this.mounted?.editor.hasFocus) this.restoreRootFocus = true;
 			const history = tr.isUserEvent('undo') || tr.isUserEvent('redo');
 			const session = getActiveCell(tr.state);
 			// History can restore a selection in the same layout without reopening the editor.
@@ -150,37 +163,9 @@ class CellEditorPlugin {
 
 	public destroy() {
 		this.destroyed = true;
-		if (this.pressTimer !== null) {
-			this.view.dom.ownerDocument.defaultView?.clearTimeout(this.pressTimer);
-			this.pressTimer = null;
-		}
+		// Removes the override, exposing the prototype's method again.
+		Reflect.deleteProperty(this.view, 'focus');
 		this.unmount();
-	}
-
-	// Marks a press until the end of the current task. On touch, the mousedown that follows pointerup
-	// focuses the root in that task, and onRootFocus must not treat it as a command refocusing the root.
-	public onPress() {
-		const win = this.view.dom.ownerDocument.defaultView;
-		if (!win) return;
-		if (this.pressTimer !== null) win.clearTimeout(this.pressTimer);
-		this.pressTimer = win.setTimeout(() => {
-			this.pressTimer = null;
-		}, 0);
-	}
-
-	// A command that refocuses the root (for example after a toolbar click) returns focus to
-	// the cell. A press means the user chose a new position instead.
-	public onRootFocus() {
-		if (this.pressTimer !== null) return;
-		queueMicrotask(() => {
-			if (this.destroyed) return;
-			const session = getActiveCell(this.view.state);
-			if (!session) return;
-			if (this.view.dom.ownerDocument.activeElement !== this.view.contentDOM) return;
-			const mounted = this.mountedCellFor(session);
-			if (!mounted) return;
-			focus('cellEditor', mounted.editor);
-		});
 	}
 
 	private reconcile() {
@@ -425,7 +410,7 @@ class CellEditorPlugin {
 }
 
 // Keep root.contentDOM out of the tab order while a cell is active so Shift+Tab
-// leaves the editor instead of focusing the root and bouncing back via onRootFocus.
+// leaves the editor instead of focusing the root.
 const rootTabIndex = Prec.high(
 	EditorView.contentAttributes.compute([activeCellField], state => getActiveCell(state) ? { tabindex: '-1' } : {}),
 );
@@ -437,12 +422,4 @@ export const cellEditorPlugin = ViewPlugin.fromClass(CellEditorPlugin, {
 		// Lowest precedence: dispatching from here before other listeners would deliver this update to them after the nested one.
 		Prec.lowest(EditorView.updateListener.of(update => update.view.plugin(plugin)?.afterUpdate())),
 	],
-	eventHandlers: {
-		mousedown() {
-			this.onPress();
-		},
-		focus() {
-			this.onRootFocus();
-		},
-	},
 });

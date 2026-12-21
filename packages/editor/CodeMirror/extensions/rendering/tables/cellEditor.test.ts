@@ -1,6 +1,7 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { cursorDocStart, undo } from '@codemirror/commands';
+import { closeSearchPanel, openSearchPanel, search } from '@codemirror/search';
 import { getActiveCell } from './activeCellState';
 import { toggleBolded } from '../../../editorCommands/markdownCommands';
 import { tableAddRow } from '../../../editorCommands/tableCommands';
@@ -543,6 +544,34 @@ describe('cellEditor', () => {
 		expect(cellEditor(editor)).toBe(nested);
 		expect(blur).not.toHaveBeenCalled();
 		expect(editor.hasFocus).toBe(true);
+	});
+
+	test('a long press outside the table should keep focus on the root and close the cell once text is selected', async () => {
+		const editor = await createEditor(`${simpleTable}\n\nafter`);
+		openCellByClick(editor, 1, 0);
+
+		// A long press focuses the root without a mousedown.
+		focus('cellEditor.test', editor.contentDOM);
+		// Clear JSDOM's default caret at the table start to simulate pending selection.
+		document.getSelection()!.removeAllRanges();
+		await nextFrame();
+		expect(editor.hasFocus).toBe(true);
+
+		const { length } = editor.state.doc;
+		editor.dispatch({ selection: EditorSelection.range(length - 5, length), userEvent: 'select' });
+		expect(getActiveCell(editor.state)).toBeNull();
+		expect(editor.hasFocus).toBe(true);
+	});
+
+	test('closing the search panel should return focus to the open cell', async () => {
+		const editor = await createEditor(simpleTable, { extensions: [search()] });
+		const nested = openCellByClick(editor, 1, 0)!;
+		openSearchPanel(editor);
+		focus('cellEditor.test', editor.dom.querySelector('.cm-search input'));
+		expect(nested.hasFocus).toBe(false);
+
+		closeSearchPanel(editor);
+		expect(nested.hasFocus).toBe(true);
 	});
 
 	test('a command that focuses the root and then edits it should leave the cursor where the command put it', async () => {

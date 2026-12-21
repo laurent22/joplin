@@ -71,7 +71,6 @@ const replaceTable = (view: EditorView, source: TableSource, { text, target, ope
 	const session = ranges && target ? createCellSession(ranges, target) : null;
 	if (target && !session) return false;
 
-	if (openTarget && !session) focus('tableEditing', view);
 	view.dispatch({
 		changes: { from: source.from, to: source.to, insert },
 		selection: session ? EditorSelection.cursor(session.to) : undefined,
@@ -80,6 +79,8 @@ const replaceTable = (view: EditorView, source: TableSource, { text, target, ope
 		userEvent: 'input.table',
 		scrollIntoView: false,
 	});
+	// After the dispatch closes the cell, since focusing the root would otherwise return to it.
+	if (openTarget && !session) focus('tableEditing', view);
 	return true;
 };
 
