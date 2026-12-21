@@ -32,18 +32,6 @@ const useSource = (rendererSource: PageSetupSources, themeId: number) => {
 				padding-right: ${Number(paddingRight)}px;
 			}
 
-			/* Keep checklist continuations under the label text. */
-			li.md-checkbox > .checkbox-wrapper {
-				display: flex;
-				align-items: baseline;
-			}
-			li.md-checkbox > .checkbox-wrapper > input {
-				flex-shrink: 0;
-			}
-			li.md-checkbox > .checkbox-wrapper > label {
-				flex: 1;
-				min-width: 0;
-			}
 		`;
 
 		return `

@@ -222,7 +222,6 @@ export default function(theme: RendererTheme, options: Options = null) {
 		}
 		li {
 			margin-bottom: .4em;
-			overflow-wrap: anywhere;
 		}
 		/* Keep a checklist label in its own wrapping area, including on desktop. */
 		li.md-checkbox > .checkbox-wrapper {
