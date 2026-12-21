@@ -1,6 +1,6 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import { undo } from '@codemirror/commands';
+import { cursorDocStart, undo } from '@codemirror/commands';
 import { getActiveCell } from './activeCellState';
 import { toggleBolded } from '../../../editorCommands/markdownCommands';
 import { tableAddRow } from '../../../editorCommands/tableCommands';
@@ -651,6 +651,30 @@ describe('cellEditor', () => {
 		editor.dispatch({ selection: EditorSelection.cursor(selectionSource.indexOf('pear') + 2) });
 		expect(getActiveCell(editor.state)).toMatchObject({ row: 1, column: 1 });
 		expect(cellEditor(editor)?.state.selection.main.head).toBe(2);
+	});
+
+	test.each([
+		{ userEvent: 'select', anchor: selectionSource.indexOf('| A') },
+		{ userEvent: 'select.pointer', anchor: selectionSource.lastIndexOf('|') + 1 },
+	])('a native $userEvent caret stays at table boundary $anchor without opening a cell', async ({ userEvent, anchor }) => {
+		const editor = await createEditor(selectionSource);
+		editor.dispatch({ selection: EditorSelection.cursor(selectionSource.lastIndexOf('|') + 2) });
+		focus('cellEditor.test', editor);
+
+		editor.dispatch({ selection: EditorSelection.cursor(anchor), userEvent });
+		expect(editor.state.selection.main.head).toBe(anchor);
+		expect(getActiveCell(editor.state)).toBeNull();
+		expect(editor.hasFocus).toBe(true);
+
+		openCellByClick(editor, 1, 1);
+		expect(getActiveCell(editor.state)).toMatchObject({ row: 1, column: 1 });
+	});
+
+	test('moving to the document start still enters the first cell of a leading table', async () => {
+		const editor = await createEditor(`${simpleTable}\n\nafter`);
+		editor.dispatch({ selection: EditorSelection.cursor(editor.state.doc.length) });
+		cursorDocStart(editor);
+		expect(getActiveCell(editor.state)).toMatchObject({ row: 0, column: 0 });
 	});
 
 	test('a pointer selection after the table closes the cell without moving the cursor', async () => {
