@@ -82,7 +82,8 @@ const replaceCheckboxes = [
 				margin: '4px',
 				// `vertical-align: middle` aligns to the parent's x-height
 				// midpoint, which sits below the visual centre of the line;
-				// nudge up without transforming the native checkbox, which can paint blurry until hover on Windows.
+				// nudge up without transforming the native checkbox. On Windows,
+				// antialiasing can leave parts of its edges missing until hover or scroll.
 				verticalAlign: 'middle',
 				position: 'relative',
 				top: 'calc(-0.1em - 1px)',
