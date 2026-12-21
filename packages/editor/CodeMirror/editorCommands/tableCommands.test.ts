@@ -31,6 +31,20 @@ describe('tableCommands', () => {
 		expect(editor.state.selection.main.head).toBe(table.rows[2].cells[0].contentFrom);
 	});
 
+	it('navigates across ragged rows in both directions', async () => {
+		const doc = '| A | B |\n|---|---|\n| 1 |\n| x | y | z |';
+		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
+		for (const expected of ['B', '1', 'x', 'y', 'z']) {
+			expect(tableNextCell(editor)).toBe(true);
+			expect(editor.state.selection.main.head).toBe(doc.indexOf(expected));
+		}
+		for (const expected of ['y', 'x', '1', 'B', 'A']) {
+			expect(tablePreviousCell(editor)).toBe(true);
+			expect(editor.state.selection.main.head).toBe(doc.indexOf(expected));
+		}
+		expect(tablePreviousCell(editor)).toBe(false);
+	});
+
 	it.each(['> | A | B |\n> |---|---|\n> | 1 | 2 |', '- | A | B |\n  |---|---|\n  | 1 | 2 |'])(
 		'leaves nested table prefixes intact in %s', async doc => {
 			const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);

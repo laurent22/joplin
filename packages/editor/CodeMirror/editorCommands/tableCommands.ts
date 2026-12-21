@@ -1,6 +1,6 @@
 import { EditorView } from '@codemirror/view';
 import { EditorState } from '@codemirror/state';
-import { adjacentCell, cellAtPosition, TableAction } from '../utils/markdown/tableUtils';
+import { cellAtPosition, TableAction } from '../utils/markdown/tableUtils';
 import { tableSourceAt } from '../extensions/rendering/tables/activeCellState';
 import { applyTableCommand, getActiveTable, moveToAdjacentCell, openCellOrAppendRow } from '../extensions/rendering/tables/tableEditing';
 
@@ -36,13 +36,15 @@ const moveTableCursor = (view: EditorView, direction: 1 | -1) => {
 	if (!ctx) return false;
 	const { source, cell } = ctx;
 
-	const target = adjacentCell(cell, source.columnCount, direction);
-	if (!target) return false;
-	if (target.row >= source.rows.length) return openCellOrAppendRow(view, source, target);
+	const nextColumn = cell.column + direction;
+	const inRow = nextColumn >= 0 && nextColumn < source.rows[cell.row].cells.length;
+	const nextRow = inRow ? cell.row : cell.row + direction;
+	if (nextRow < 0) return false;
+	if (nextRow >= source.rows.length) return openCellOrAppendRow(view, source, { row: nextRow, column: 0 });
 
-	const cellPos = source.rows[target.row].cells[target.column]?.contentFrom;
-	if (cellPos === undefined) return false;
-	view.dispatch({ selection: { anchor: cellPos } });
+	const targetCells = source.rows[nextRow].cells;
+	const targetCell = targetCells[inRow ? nextColumn : direction > 0 ? 0 : targetCells.length - 1];
+	view.dispatch({ selection: { anchor: targetCell.contentFrom } });
 	return true;
 };
 
