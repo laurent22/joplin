@@ -5,7 +5,7 @@ import { applyStructuralEdit } from './tableEditing';
 describe('tableDom', () => {
 	afterEach(cleanupEditors);
 
-	test('identical tables have distinct widgets so CodeMirror does not recycle their DOM', async () => {
+	test('should give identical tables distinct widgets so CodeMirror does not recycle their DOM', async () => {
 		const editor = await createEditor(`${simpleTable}\n\n${simpleTable}`);
 		const first = editor.lineBlockAt(0).widget!;
 		const second = editor.lineBlockAt(editor.state.doc.length).widget!;
@@ -13,7 +13,7 @@ describe('tableDom', () => {
 		expect(first.eq(second)).toBe(false);
 	});
 
-	test('structural edits, undo and redo preserve horizontal scroll independently for each table', async () => {
+	test('should preserve horizontal scroll independently for each table through structural edits, undo and redo', async () => {
 		const editor = await createEditor(`${simpleTable}\n\n${simpleTable}`);
 		const tables = () => editor.dom.querySelectorAll<HTMLElement>('.cm-tw');
 		tables()[1].scrollLeft = 75;
@@ -27,7 +27,7 @@ describe('tableDom', () => {
 		}
 	});
 
-	test('editing both tables in one transaction keeps each table\'s own horizontal scroll', async () => {
+	test('should keep each table\'s own horizontal scroll when editing both tables in one transaction', async () => {
 		const editor = await createEditor(`${simpleTable}\n\n${simpleTable}`);
 		const tables = () => [...editor.dom.querySelectorAll<HTMLElement>('.cm-tw')];
 		tables()[0].scrollLeft = 40;
@@ -39,7 +39,7 @@ describe('tableDom', () => {
 		expect(tables().map(table => table.scrollLeft)).toEqual([40, 90]);
 	});
 
-	test('direct edits, undo and redo use the latest mounted height before resize callbacks', async () => {
+	test('should use the latest mounted height before resize callbacks for direct edits, undo and redo', async () => {
 		const editor = await createEditor(simpleTable);
 		const edit = () => editor.dispatch({ changes: { from: simpleTable.indexOf('x'), insert: 'more' }, userEvent: 'input.type' });
 		let height = 9000;
@@ -53,7 +53,7 @@ describe('tableDom', () => {
 		}
 	});
 
-	test.each(['before', 'after'])('keeps the table height through normalization and consecutive edits when clicked %s the first measurement', async timing => {
+	test.each(['before', 'after'])('should keep the table height through normalization and consecutive edits when clicked %s the first measurement', async timing => {
 		const editor = await createEditor(simpleTable);
 		// JSDOM has no layout. Simulate a tall table before opening the cell.
 		const table = editor.dom.querySelector('.cm-tw');

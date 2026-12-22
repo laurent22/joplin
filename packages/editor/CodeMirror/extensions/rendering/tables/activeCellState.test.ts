@@ -58,9 +58,9 @@ describe('activeCellState', () => {
 	});
 
 	test.each([
-		{ label: 'whitespace should shift the range', insert: ' ', expected: { shift: 1, text: 'x' } },
-		{ label: 'content should end the session', insert: '!', expected: null },
-	])('inserting $label at an endpoint from outside the cell', ({ insert, expected }) => {
+		{ label: 'shift the range when whitespace is inserted', insert: ' ', expected: { shift: 1, text: 'x' } },
+		{ label: 'end the session when content is inserted', insert: '!', expected: null },
+	])('should $label at an endpoint from outside the cell', ({ insert, expected }) => {
 		let state = openCellInState(createState(simpleTable), 1, 0);
 		const { from } = getActiveCell(state)!;
 		state = applySpec(state, { selection: EditorSelection.cursor(0) });

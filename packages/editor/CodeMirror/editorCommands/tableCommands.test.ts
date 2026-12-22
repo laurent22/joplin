@@ -13,7 +13,7 @@ describe('tableCommands', () => {
 
 	const tableAtCursor = (state: EditorState) => tableSourceAt(state, state.selection.main.head);
 
-	it('wraps between rows in both directions and only appends past the last cell', async () => {
+	it('should wrap between rows in both directions and only append past the last cell', async () => {
 		const doc = 'Intro\n\n| A | B |\n|---|---|\n| x | y |';
 		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
 		expect(tablePreviousCell(editor)).toBe(false);
@@ -32,7 +32,7 @@ describe('tableCommands', () => {
 		expect(editor.state.selection.main.head).toBe(table.from + table.rows[2].cells[0].contentFrom);
 	});
 
-	it('navigates across ragged rows in both directions', async () => {
+	it('should navigate across ragged rows in both directions', async () => {
 		const doc = '| A | B |\n|---|---|\n| 1 |\n| x | y | z |';
 		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
 		for (const expected of ['B', '1', 'x', 'y', 'z']) {
@@ -47,21 +47,21 @@ describe('tableCommands', () => {
 	});
 
 	it.each(['> | A | B |\n> |---|---|\n> | 1 | 2 |', '- | A | B |\n  |---|---|\n  | 1 | 2 |'])(
-		'leaves nested table prefixes intact in %s', async doc => {
+		'should leave nested table prefixes intact in %s', async doc => {
 			const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
 			expect(tableDeleteRow(editor)).toBe(false);
 			expect(editor.state.doc.toString()).toBe(doc);
 		},
 	);
 
-	it('promoting the first body row preserves an immediately following paragraph', async () => {
+	it('should preserve an immediately following paragraph when promoting the first body row', async () => {
 		const doc = '| A | B |\n|---|---|\n| 1 | 2 |\nNext paragraph';
 		const editor = await createEditor(doc, EditorSelection.cursor(2), ['Table']);
 		expect(tableDeleteRow(editor)).toBe(true);
 		expect(editor.state.doc.toString()).toBe('| 1   | 2   |\n| --- | --- |\n\nNext paragraph');
 	});
 
-	it('uses the active cell session when the root selection is elsewhere in the table', async () => {
+	it('should use the active cell session when the root selection is elsewhere in the table', async () => {
 		const doc = '| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |';
 		const editor = await createEditor(doc, EditorSelection.cursor(0), ['Table'], [activeCellField, tableIndexField]);
 		const source = tableSourceAt(editor.state, 0)!;
@@ -71,7 +71,7 @@ describe('tableCommands', () => {
 		expect(editor.state.doc.toString()).toBe('| A   | B   |\n| --- | --- |\n| 1   | 2   |');
 	});
 
-	it('does not modify a read-only editor', async () => {
+	it('should not modify a read-only editor', async () => {
 		const doc = '| A | B |\n|---|---|\n| 1 | 2 |';
 		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table'], [EditorState.readOnly.of(true)]);
 		expect(tableAddRow(editor)).toBe(false);

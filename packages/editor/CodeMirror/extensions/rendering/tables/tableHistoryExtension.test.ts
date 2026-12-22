@@ -9,7 +9,7 @@ import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextM
 describe('tableHistoryExtension', () => {
 	afterEach(cleanupEditors);
 
-	test('normalization shares the first edit’s undo step and leaves surrounding lines alone', async () => {
+	test('should normalize in the first edit’s undo step and leave surrounding lines alone', async () => {
 		const source = 'before\n\nA|B\n---|---\nx|y\n\nafter';
 		const editor = await createEditor(source);
 		const nested = openCellByClick(editor, 1, 1);
@@ -51,7 +51,7 @@ describe('tableHistoryExtension', () => {
 	test.each([
 		{ label: 'closing the cell', leave: closeCell },
 		{ label: 'Tab', leave: (editor: EditorView) => pressKey(cellEditor(editor)!, 'Tab') },
-	])('undo and redo refresh the rendered cell after $label', async ({ leave }) => {
+	])('should refresh the rendered cell on undo and redo after $label', async ({ leave }) => {
 		const editor = await createEditor('| a   | b   |\n| --- | --- |\n| abc | y   |');
 		const rendered = () => cellTextElement(editor, 1, 0).textContent;
 		const nested = openCellByClick(editor, 1, 0);
@@ -74,7 +74,7 @@ describe('tableHistoryExtension', () => {
 	test.each([
 		{ label: 'adding a row', command: tableAddRow, row: 2, column: 0 },
 		{ label: 'deleting a column', command: tableDeleteColumn, row: 1, column: 0 },
-	])('repeated keyboard undo and redo restore the selection and focus after $label', async ({ command, row, column }) => {
+	])('should restore the selection and focus on repeated keyboard undo and redo after $label', async ({ command, row, column }) => {
 		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | cat |\n| z   | w   |\n\nafter';
 		const editor = await createEditor(source);
 		const nested = openCellByClick(editor, 1, 1);
@@ -100,7 +100,7 @@ describe('tableHistoryExtension', () => {
 		}
 	});
 
-	test('redo of a menu edit that separated the table from the next block scrolls to the edited cell', async () => {
+	test('should scroll to the edited cell on redo of a menu edit that separated the table from the next block', async () => {
 		const scrolled: number[] = [];
 		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | y   |\n| z   | w   |\n# after';
 		const editor = await createEditor(source, {
@@ -122,7 +122,7 @@ describe('tableHistoryExtension', () => {
 		expect(scrolled[scrolled.length - 1]).toBe(edited.indexOf('w'));
 	});
 
-	test('undo deletion of a whole table returns to its header and redo focuses the root', async () => {
+	test('should return to the header on undo of a whole table deletion and focus the root on redo', async () => {
 		const editor = await createEditor('| a   | b   |\n| --- | --- |');
 		openCellByClick(editor, 0, 1);
 		tableDeleteRow(editor);
@@ -136,7 +136,7 @@ describe('tableHistoryExtension', () => {
 		expect(editor.hasFocus).toBe(true);
 	});
 
-	test('a hover edit without an active cell keeps keyboard history working through the root', async () => {
+	test('should keep keyboard history working through the root after a hover edit without an active cell', async () => {
 		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | y   |';
 		const editor = await createEditor(source, { extensions: [keymap.of(historyKeymap)] });
 		clickElement(cellElement(editor, 1, 0).querySelector('.cm-tw-ar')!);
@@ -148,7 +148,7 @@ describe('tableHistoryExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
-	test('undoing a note edit from a cell returns focus to the root', async () => {
+	test('should return focus to the root when undoing a note edit from a cell', async () => {
 		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | y   |';
 		const editor = await createEditor(source);
 		withoutParseTimeout(() => type(editor, 'test'));
@@ -158,7 +158,7 @@ describe('tableHistoryExtension', () => {
 		expect(getActiveCell(editor.state)).toBeNull();
 	});
 
-	test('moving a row and undoing restores the cell even after switching cells', async () => {
+	test('should restore the cell when undoing a row move, even after switching cells', async () => {
 		const editor = await createEditor('| a   | b   |\n| --- | --- |\n| x   | y   |\n| z   | w   |');
 		openCellByClick(editor, 1, 1);
 		clickContextMenuItem(editor, 1, 1, 'Move row down');
@@ -172,7 +172,7 @@ describe('tableHistoryExtension', () => {
 		expect(cellEditor(editor)!.state.doc.toString()).toBe('y');
 	});
 
-	test('history restores the edited cell without stealing focus from another field', async () => {
+	test('should restore the edited cell on undo without stealing focus from another field', async () => {
 		const editor = await createEditor('| a   | b   |\n| --- | --- |\n| x   | y   |');
 		openCellByClick(editor, 1, 1);
 		tableAddRow(editor);

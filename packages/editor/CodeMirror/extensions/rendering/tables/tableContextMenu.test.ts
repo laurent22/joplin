@@ -6,7 +6,7 @@ import { cellEditor, cellElement, cleanupEditors, clickContextMenuItem, clickEle
 describe('tableContextMenu', () => {
 	afterEach(cleanupEditors);
 
-	test('rebuilding the table releases the menu keyboard listener immediately', async () => {
+	test('should release the menu keyboard listener immediately when the table is rebuilt', async () => {
 		const editor = await createEditor(simpleTable);
 		const menu = openContextMenu(editor, 1, 0)!;
 		const settings = editor.state.facet(editorSettingsFacet)!;
@@ -19,7 +19,7 @@ describe('tableContextMenu', () => {
 		expect(event.defaultPrevented).toBe(false);
 	});
 
-	test('structural edits open the affected cell and deletions follow an active cell', async () => {
+	test('should open the affected cell on structural edits and follow an active cell on deletions', async () => {
 		const editor = await createEditor(simpleTable);
 		clickContextMenuItem(editor, 1, 1, 'Move column left');
 		expect(getActiveCell(editor.state)).toMatchObject({ row: 1, column: 0 });

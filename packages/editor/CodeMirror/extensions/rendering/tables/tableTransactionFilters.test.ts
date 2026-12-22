@@ -7,7 +7,7 @@ import { activeCellText, applySpec, createTableState, openCellInState, simpleTab
 const createState = (doc: string) => createTableState(doc, [tableTransactionFilters]);
 
 describe('tableTransactionFilters', () => {
-	test('encodes root edits before normalizing layout and keeps both in one undo step', () => {
+	test('should encode root edits before normalizing layout and keep both in one undo step', () => {
 		let state = openCellInState(createState(simpleTable), 1, 0);
 		const { from, to } = getActiveCell(state)!;
 		state = applySpec(state, {
@@ -29,7 +29,7 @@ describe('tableTransactionFilters', () => {
 		expect(activeCellText(undone)).toBe('x');
 	});
 
-	test('re-checks pipe escaping across the whole cell when a backslash is inserted beside an escaped pipe', () => {
+	test('should re-check pipe escaping across the whole cell when a backslash is inserted beside an escaped pipe', () => {
 		let state = openCellInState(createState('| a   | b |\n|-----|---|\n| \\|x | y |'), 1, 0);
 		const { from } = getActiveCell(state)!;
 		// Inserting '\' before '\|' leaves the pipe unescaped unless the whole cell is re-checked.
@@ -46,7 +46,7 @@ describe('tableTransactionFilters', () => {
 		].join('\n'));
 	});
 
-	test('inserts a trailing blank line when normalizing a table immediately followed by text', () => {
+	test('should insert a trailing blank line when normalizing a table immediately followed by text', () => {
 		let state = openCellInState(createState(`${simpleTable}\nAfter`), 1, 0);
 		const { from, to } = getActiveCell(state)!;
 		state = applySpec(state, {
@@ -64,7 +64,7 @@ describe('tableTransactionFilters', () => {
 		expect(getActiveCell(state)!.tableTo).toBe(state.doc.line(3).to);
 	});
 
-	test('encodes root edits made while the root selection is outside the cell', () => {
+	test('should encode root edits made while the root selection is outside the cell', () => {
 		let state = openCellInState(createState('| a | b |\n|---|---|\n| xy | y |'), 1, 0);
 		state = applySpec(state, { selection: EditorSelection.cursor(0) });
 		const { from } = getActiveCell(state)!;
@@ -83,7 +83,7 @@ describe('tableTransactionFilters', () => {
 	test.each([
 		{ edge: 'start', doc: simpleTable, insert: '|', expected: '| a | b |\n|---|---|\n| |x | y |' },
 		{ edge: 'end', doc: 'A|B\n---|---\nx|y', insert: 'Z', expected: 'A|B\n---|---\nxZ|y' },
-	])('leaves an insert at the cell $edge from outside the cell untouched', ({ edge, doc, insert, expected }) => {
+	])('should leave an insert at the cell $edge from outside the cell untouched', ({ edge, doc, insert, expected }) => {
 		let state = openCellInState(createState(doc), 1, 0);
 		state = applySpec(state, { selection: EditorSelection.cursor(0) });
 		const { from, to } = getActiveCell(state)!;
@@ -92,7 +92,7 @@ describe('tableTransactionFilters', () => {
 		expect(state.doc.toString()).toBe(expected);
 	});
 
-	test('leaves root edits outside the active table literal', () => {
+	test('should leave root edits outside the active table literal', () => {
 		const doc = `before\n\n${simpleTable}`;
 		let state = openCellInState(createState(doc), 1, 0, doc.indexOf('|'));
 		state = applySpec(state, { changes: { from: 0, insert: 'a|b\n' } });

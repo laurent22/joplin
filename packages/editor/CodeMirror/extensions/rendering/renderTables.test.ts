@@ -79,7 +79,7 @@ describe('renderTables', () => {
 		expect(editor.coordsAtPos(editor.state.selection.main.head)).toEqual(caret);
 	});
 
-	test('selection highlight updates when an edit shifts a table and selects it', async () => {
+	test('should update the selection highlight when an edit shifts a table and selects it', async () => {
 		const editor = await createEditor('| a | b |\n|---|---|\n| 1 | 2 |');
 		const container = () => editor.dom.querySelector<HTMLElement>('.cm-tw')!;
 		expect(container().classList.contains('cm-tw-selected')).toBe(false);

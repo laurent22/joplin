@@ -2,7 +2,7 @@ import { EditorSelection, EditorState } from '@codemirror/state';
 import { cellText } from './cellText';
 
 describe('cellText', () => {
-	test('decodes variable-width break tags, maps positions, and preserves untouched tag spellings on edit', () => {
+	test('should decode variable-width break tags, map positions, and preserve untouched tag spellings on edit', () => {
 		const doc = '| a<BR />b<br/>c |';
 		const state = EditorState.create({ doc });
 		const range = { from: 2, to: doc.length - 2 };

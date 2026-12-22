@@ -57,7 +57,7 @@ describe('tableIndex', () => {
 	test.each(['', '\n\nAfter', '\nplain \\| text', '\n# Next | heading'].flatMap(suffix => [
 		{ suffix, indexed: true },
 		{ suffix, indexed: false },
-	]))('tableSourceAt recognizes a complete table before parsing catches up with $suffix (indexed: $indexed)', ({ suffix, indexed }) => {
+	]))('tableSourceAt should recognize a complete table before parsing catches up with $suffix (indexed: $indexed)', ({ suffix, indexed }) => {
 		const table = `| A | B |\n|---|---|\n| ${'x'.repeat(5000)} | 2 |`;
 		const state = EditorState.create({ doc: table + suffix, extensions: [markdown({ extensions: [GFM] }), indexed ? tableIndexField : []] });
 		expect(syntaxTreeAvailable(state, table.length)).toBe(false);

@@ -37,7 +37,7 @@ describe('renderInlineMarkdown', () => {
 		{ input: '[www.example.com](url)', expected: 'www.example.com', selector: 'a[href="url"]' },
 		{ input: '[a][ref]', expected: '[a][ref]' },
 		{ input: 'line1<br>line2', expected: 'line1\nline2' },
-	])('renders $input', ({ input, expected, selector, formatted }) => {
+	])('should render $input', ({ input, expected, selector, formatted }) => {
 		const div = render(input);
 		// textContent omits line breaks from <br> elements.
 		for (const br of div.querySelectorAll('br')) br.replaceWith('\n');
@@ -50,20 +50,20 @@ describe('renderInlineMarkdown', () => {
 		['<strike>**old** <sup>2</sup></strike>', 'old 2', 'strike strong', 'strike sup'],
 		['*<sub>a<sub>b</sub>c</sub>*', 'abc', 'em sub sub'],
 		['<sup>a<br>b\\|c</sup>', 'ab|c', 'sup br'],
-	])('renders supported inline HTML in %s', (source, expected, ...selectors) => {
+	])('should render supported inline HTML in %s', (source, expected, ...selectors) => {
 		const div = render(source);
 		expect(div.textContent).toBe(expected);
 		for (const selector of selectors) expect(div.querySelector(selector)).not.toBeNull();
 	});
 
-	test('renders only the outer pair when HTML tags cross', () => {
+	test('should render only the outer pair when HTML tags cross', () => {
 		const div = render('<sup><sub>x</sup></sub>');
 		expect(div.querySelector('sup')?.textContent).toBe('<sub>x');
 		expect(div.querySelector('sub')).toBeNull();
 		expect(div.textContent).toBe('<sub>x</sub>');
 	});
 
-	test('applies only the supported color from inline HTML', () => {
+	test('should apply only the supported color from inline HTML', () => {
 		const div = render('<span onclick="test()" style="position:fixed; color: red;">**red**</span><sup id="test">2</sup>');
 		expect(div.querySelector('strong')?.textContent).toBe('red');
 		expect(div.querySelector<HTMLElement>('[style]')?.style.color).toBe('red');
@@ -72,7 +72,7 @@ describe('renderInlineMarkdown', () => {
 	});
 
 	test.each(['<sup>x', '<sub></sub>', '<strike> </strike>', '<sup />', '<sup>x</sub>'])(
-		'keeps incomplete or empty HTML visible in %s', source => {
+		'should keep incomplete or empty HTML visible in %s', source => {
 			const div = render(source, EditorState.create({ extensions: syntaxHighlighting(classHighlighter) }));
 			expect(div.textContent).toBe(source);
 			expect(div.querySelector('sup, sub, strike')).toBeNull();
@@ -80,7 +80,7 @@ describe('renderInlineMarkdown', () => {
 		},
 	);
 
-	test('does not let raw HTML through', () => {
+	test('should not let raw HTML through', () => {
 		const div = render('<script>alert(1)</script>');
 		expect(div.querySelector('script')).toBeNull();
 		expect(div.textContent).toBe('<script>alert(1)</script>');
@@ -91,7 +91,7 @@ describe('renderInlineMarkdown', () => {
 		'[click](JavaScript:alert(1))',
 		'[click](data:text/html,<script>alert(1)</script>)',
 		'[click](vbscript:msgbox)',
-	])('strips dangerous href schemes: %s', (input) => {
+	])('should strip dangerous href schemes: %s', (input) => {
 		const div = render(input);
 		expect(div.textContent).toBe('click');
 		// DOMPurify may keep the anchor element but must remove the unsafe
@@ -104,14 +104,14 @@ describe('renderInlineMarkdown', () => {
 		'mailto:test@example.com',
 		'/relative/path',
 		':/abc1234567890def',
-	])('produces anchors for safe URLs: %s', url => {
+	])('should produce anchors for safe URLs: %s', url => {
 		const div = render(`[label](${url})`);
 		const a = div.querySelector('a');
 		expect(a).not.toBeNull();
 		expect(a!.getAttribute('href')).toBe(url);
 	});
 
-	test('highlights literal Markdown alongside rendered markup with the active editor theme', () => {
+	test('should highlight literal Markdown alongside rendered markup with the active editor theme', () => {
 		const settings = createEditorSettings(1);
 		settings.markdownInsertEnabled = false;
 		const state = EditorState.create({ extensions: [
@@ -131,7 +131,7 @@ describe('renderInlineMarkdown', () => {
 		expect(div.querySelector('.cm-htmlTag .tok-string')?.textContent).toBe('"test"');
 	});
 
-	test('preserves table breaks and escaped pipes inside highlighted source', () => {
+	test('should preserve table breaks and escaped pipes inside highlighted source', () => {
 		const state = EditorState.create({ extensions: syntaxHighlighting(classHighlighter) });
 		const div = render('[a\\|b<BR />c] <br> [d]', state);
 		expect(div.textContent).toBe('[a|bc]  [d]');
@@ -147,7 +147,7 @@ describe('renderInlineMarkdown', () => {
 		{ source: 'same [**sa^me**](url) same', selector: 'strong', offset: 2 },
 		{ source: '**bold^** end', selector: 'strong', offset: 4 },
 		{ source: 'a<BR />`b\\|cd^e`', selector: 'code', offset: 2 },
-	])('places the caret from a rendered cell for $source', async ({ source, selector, offset }) => {
+	])('should place the caret from a rendered cell for $source', async ({ source, selector, offset }) => {
 		const text = source.replace('^', '');
 		const editor = await createEditor(`| A | B |\n|---|---|\n| x | ${text} |`);
 		const offsetNode = cellElement(editor, 1, 1).querySelector(selector)!.lastChild!;
@@ -159,7 +159,7 @@ describe('renderInlineMarkdown', () => {
 		expect(editor.state.doc.toString()).toContain(source.replace('^', 'x'));
 	});
 
-	test('maps clicks in highlighted text', async () => {
+	test('should map clicks in highlighted text', async () => {
 		const editor = await createEditor('| a | b |\n|---|---|\n| **bold** [cat] | y |', {
 			extensions: [syntaxHighlighting(classHighlighter)],
 		});
@@ -169,7 +169,7 @@ describe('renderInlineMarkdown', () => {
 		expect(nested.state.selection.main.head).toBe('**bold** [ca'.length);
 	});
 
-	test('accepts a range at an element boundary and ignores hits in another cell', async () => {
+	test('should accept a range at an element boundary and ignore hits in another cell', async () => {
 		const editor = await createEditor('| A | B |\n|---|---|\n| **one**<br>two | other |');
 		const range = document.createRange();
 		range.setStart(cellTextElement(editor, 1, 0), 2);
@@ -181,7 +181,7 @@ describe('renderInlineMarkdown', () => {
 		expect(other.state.selection.main.head).toBe('other'.length);
 	});
 
-	test('previews inline Markdown and reveals the formatting at the cursor', async () => {
+	test('should preview inline Markdown and reveal the formatting at the cursor', async () => {
 		const text = '**bold** and [link](url) end';
 		const source = `| a | b |\n|---|---|\n| ${text} | y |`;
 		const editor = await createEditor(source);
@@ -199,7 +199,7 @@ describe('renderInlineMarkdown', () => {
 		expect(editor.state.doc.toString()).toContain('**bold** and [blink](url) end');
 	});
 
-	test.each([true, false])('uses Markdown decorations in static and active cells (inline preview = %s)', async preview => {
+	test.each([true, false])('should use Markdown decorations in static and active cells (inline preview = %s)', async preview => {
 		const text = '~~strike~~ ==mark== ++insert++ `code` [link](url) end';
 		const editor = await createEditor(`| a | b |\n|---|---|\n| ${text} | y |`, { settings: { inlineRenderingEnabled: preview } });
 		const cell = cellElement(editor, 1, 0);
@@ -217,7 +217,7 @@ describe('renderInlineMarkdown', () => {
 		expect(nested.contentDOM.querySelector('.cm-inlineCode')).not.toBeNull();
 	});
 
-	test('renders the same inline HTML in the static cell and nested editor', async () => {
+	test('should render the same inline HTML in the static cell and nested editor', async () => {
 		const source = 'x<sup>2</sup> <span style="color: red;"><sub>old</sub></span> end';
 		const editor = await createEditor(`| a | b |\n|---|---|\n| ${source} | y |`);
 		const staticCell = () => cellTextElement(editor, 1, 0);
@@ -237,7 +237,7 @@ describe('renderInlineMarkdown', () => {
 		expect(staticCell().textContent).toBe('x2 old end!');
 	});
 
-	test('refreshes static formatting when Markdown settings change', async () => {
+	test('should refresh static formatting when Markdown settings change', async () => {
 		const editor = await createEditor('| a | b |\n|---|---|\n| ==mark== | y |');
 		const cell = () => cellTextElement(editor, 1, 0);
 		expect(cell().querySelector('mark')?.textContent).toBe('mark');
@@ -246,7 +246,7 @@ describe('renderInlineMarkdown', () => {
 		expect(cell().textContent).toBe('==mark==');
 	});
 
-	test('keeps block markers literal while previewing inline formatting', async () => {
+	test('should keep block markers literal while previewing inline formatting', async () => {
 		const editor = await createEditor('| a | b |\n|---|---|\n| # **title**<br>> quote<br>- [ ] item | y |');
 		const nested = openCellByClick(editor, 1, 0);
 		expect(visibleEditorText(nested)).toBe('# title> quote- [ ] item');

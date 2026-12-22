@@ -47,7 +47,7 @@ const createUnparsedEditor = (readOnly = false) => {
 describe('tableSearchExtension', () => {
 	afterEach(cleanupEditors);
 
-	test('typing in the search panel automatically reveals the matching table', async () => {
+	test('should reveal the matching table when typing in the search panel', async () => {
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |', {
 			extensions: [searchExtension(() => {}, createEditorSettings(1))],
 		});
@@ -59,7 +59,7 @@ describe('tableSearchExtension', () => {
 		});
 	});
 
-	test('reveals all Markdown matches without stealing search focus or normalizing the table', async () => {
+	test('should reveal all Markdown matches without stealing search focus or normalizing the table', async () => {
 		const markdown = '|A|B|\n|---|---|\n|[link](apple)<br>apple|apple|\n|short|';
 		const editor = await createEditor(markdown, { extensions: [inlineRenderingExtensions, EditorView.lineWrapping] });
 		searchFor(editor, 'apple');
@@ -93,7 +93,7 @@ describe('tableSearchExtension', () => {
 		expect(editor.state.doc.toString()).toBe(markdown);
 	});
 
-	test('finding another match in the same cell keeps its editor open', async () => {
+	test('should keep the cell editor open when finding another match in the same cell', async () => {
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple apple | pear |');
 		searchFor(editor, 'apple');
 		closeSearchPanel(editor);
@@ -105,7 +105,7 @@ describe('tableSearchExtension', () => {
 		expect(selected(nested)).toBe('apple');
 	});
 
-	test('closed-panel shortcuts search the whole document from inside the nested editor', async () => {
+	test('should search the whole document from inside the nested editor with closed-panel shortcuts', async () => {
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple | apple |\n\napple');
 		searchFor(editor, 'apple');
 		closeSearchPanel(editor);
@@ -140,7 +140,7 @@ describe('tableSearchExtension', () => {
 		{ source: 'A|B\n---|---\napple|y', replacement: '', expected: '| A   | B   |\n| --- | --- |\n|     | y   |' },
 		{ source: 'A|B\n---|---\nx|apple', replacement: '', expected: '| A   | B   |\n| --- | --- |\n| x   |     |' },
 		{ source: 'A|B\n---|---\napple|y', replacement: 'x\\', expected: '| A   | B   |\n| --- | --- |\n| x\\  | y   |' },
-	])('first edit of a search match at an unpadded table edge in $source with "$replacement" preserves boundaries and focus', async ({ source, replacement, expected }) => {
+	])('should preserve boundaries and focus on the first edit of a search match at an unpadded table edge in $source with "$replacement"', async ({ source, replacement, expected }) => {
 		const editor = await createEditor(source);
 		searchFor(editor, 'apple');
 		closeSearchPanel(editor);
@@ -166,7 +166,7 @@ describe('tableSearchExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
-	test('only reveals the current table and leaves surrounding paragraphs wrapped', async () => {
+	test('should only reveal the current table and leave surrounding paragraphs wrapped', async () => {
 		const markdown = 'Intro\n\n| A | B |\n|---|---|\n| apple | pear |\n\nBetween\n\n| C | D |\n|---|---|\n| apple | plum |\n\napple';
 		const editor = await createEditor(markdown, { extensions: [EditorView.lineWrapping] });
 		searchFor(editor, 'apple');
@@ -185,7 +185,7 @@ describe('tableSearchExtension', () => {
 		expect(editor.dom.querySelector('.cm-tw-source')).toBeNull();
 	});
 
-	test('replacing a match follows the next result without reformatting the table', async () => {
+	test('should follow the next result without reformatting the table when replacing a match', async () => {
 		const markdown = '|A|B|\n|---|---|\n|apple|apple|';
 		const editor = await createEditor(markdown);
 		searchFor(editor, 'apple', 'plum');
@@ -198,7 +198,7 @@ describe('tableSearchExtension', () => {
 		expect(selected(cellEditor(editor)!)).toBe('apple');
 	});
 
-	test('cross-cell results stay in the root selection', async () => {
+	test('should keep cross-cell results in the root selection', async () => {
 		const markdown = '| A | B |\n|---|---|\n| apple | pear |';
 		const editor = await createEditor(markdown);
 		searchFor(editor, 'apple');
@@ -220,7 +220,7 @@ describe('tableSearchExtension', () => {
 	test.each([
 		{ label: 'ends outside', query: 'pear |\n\nOutro', refined: 'pear |\n\nOut', cell: [1, 1] as const },
 		{ label: 'starts before', query: 'Intro\n\n| A', refined: 'Intro\n\n|', cell: [0, 0] as const },
-	])('a multiline match that $label the table reveals it and keeps it revealed', async ({ query, refined, cell: [row, col] }) => {
+	])('should reveal the table and keep it revealed for a multiline match that $label it', async ({ query, refined, cell: [row, col] }) => {
 		const editor = await createEditor(boundaryMarkdown);
 		searchFor(editor, query);
 		findNext(editor);
@@ -235,7 +235,7 @@ describe('tableSearchExtension', () => {
 	test.each([
 		{ side: 'before', query: 'Intro\n\n' },
 		{ side: 'after', query: '\n\nOutro' },
-	])('a match immediately $side the table does not reveal or outline it', async ({ query }) => {
+	])('should not reveal or outline the table for a match immediately $side it', async ({ query }) => {
 		const editor = await createEditor(boundaryMarkdown);
 		searchFor(editor, query);
 		findNext(editor);
@@ -246,7 +246,7 @@ describe('tableSearchExtension', () => {
 		expect(outlinedCells(editor)).toEqual([]);
 	});
 
-	test.each([false, true])('closing the search panel scrolls the revealed table match into view (readOnly=%s)', async readOnly => {
+	test.each([false, true])('should scroll the revealed table match into view when closing the search panel (readOnly=%s)', async readOnly => {
 		const scrolled: TextRange[] = [];
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |', {
 			readOnly,
@@ -266,7 +266,7 @@ describe('tableSearchExtension', () => {
 		expect(scrolled).toEqual([{ from, to }]);
 	});
 
-	test('read-only search reveals source and falls back to an outline with the panel closed', async () => {
+	test('should reveal source in read-only search and fall back to an outline with the panel closed', async () => {
 		const readOnly = await createEditor('| A | B |\n|---|---|\n| apple | apple |', { readOnly: true });
 		searchFor(readOnly, 'apple');
 		findNext(readOnly);
@@ -285,7 +285,7 @@ describe('tableSearchExtension', () => {
 		expect(readOnly.dom.querySelector('.cm-tw-match-current')).toBeNull();
 	});
 
-	test('entering an unnormalized table restores the revealed table while the search panel is open', async () => {
+	test('should render the revealed table again when a cell in another table is opened with the search panel open', async () => {
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |\n\n|C|D|\n|---|---|\n|x|y|');
 		searchFor(editor, 'apple');
 		findNext(editor);
@@ -296,7 +296,7 @@ describe('tableSearchExtension', () => {
 		expect(editor.dom.querySelectorAll('.cm-tw')).toHaveLength(2);
 	});
 
-	test('moving away before an unparsed table is parsed cancels the pending match', () => {
+	test('should cancel the pending match when moving away before an unparsed table is parsed', () => {
 		const editor = createUnparsedEditor();
 		searchFor(editor, 'apple');
 		findNext(editor);
@@ -307,17 +307,17 @@ describe('tableSearchExtension', () => {
 	});
 
 	test.each([
-		{ label: 'reveals it as source with the search panel open', readOnly: false, closePanel: false, check: (editor: EditorView) => {
+		{ label: 'reveal the matching table as source with the search panel open', readOnly: false, closePanel: false, check: (editor: EditorView) => {
 			expect(editor.dom.querySelector('.cm-tw')).toBeNull();
 			expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(3);
 		} },
-		{ label: 'activates the cell editor with the search panel closed', readOnly: false, closePanel: true, check: (editor: EditorView) => {
+		{ label: 'activate the matching cell with the search panel closed', readOnly: false, closePanel: true, check: (editor: EditorView) => {
 			expect(selected(cellEditor(editor)!)).toBe('apple');
 		} },
-		{ label: 'outlines the matching cell of a read-only table with the search panel closed', readOnly: true, closePanel: true, check: (editor: EditorView) => {
+		{ label: 'outline the matching cell of a read-only table with the search panel closed', readOnly: true, closePanel: true, check: (editor: EditorView) => {
 			expect(outlinedCells(editor)).toEqual([cellElement(editor, 1, 0)]);
 		} },
-	])('a match in an unparsed table $label once parsing catches up', ({ readOnly, closePanel, check }) => {
+	])('should $label once an unparsed table is parsed', ({ readOnly, closePanel, check }) => {
 		const editor = createUnparsedEditor(readOnly);
 		searchFor(editor, 'apple');
 		if (closePanel) closeSearchPanel(editor);
@@ -328,7 +328,7 @@ describe('tableSearchExtension', () => {
 		check(editor);
 	});
 
-	test('undoing and redoing a search-panel replace activates the affected cell', async () => {
+	test('should activate the affected cell when undoing and redoing a search-panel replace', async () => {
 		const markdown = 'Intro\n\n| A | B |\n|---|---|\n| apple | pear |';
 		const editor = await createEditor(markdown);
 		searchFor(editor, 'apple', 'plum');

@@ -52,7 +52,7 @@ describe('tableUtils', () => {
 		{ row: 1, column: 1, content: '  ', expected: '|  A  |   B |       |\n| :-: | --: | ----- |\n|  x  |     |       |\n|  1  |   2 | extra |' },
 		{ row: 2, column: 0, content: 'test\\', expected: '|   A   |   B |       |\n| :---: | --: | ----- |\n|   x   |     |       |\n| test\\ |   2 | extra |' },
 		{ row: 2, column: 1, content: ' right ', expected: '|  A  |       B |       |\n| :-: | ------: | ----- |\n|  x  |         |       |\n|  1  |  right  | extra |' },
-	])('edit at ($row, $column) changes only layout around cell content', ({ row, column, content, expected }) => {
+	])('normalizeAfterEdit should change only layout around cell content at ($row, $column)', ({ row, column, content, expected }) => {
 		const prefix = 'before\n\n';
 		const text = 'A|B\n:-:|--:\nx|\n1|2|extra';
 		const source = resolveTableSource(text, prefix.length)!;
@@ -69,7 +69,7 @@ describe('tableUtils', () => {
 		expect(changes.every(change => change.to <= from || change.from >= from + content.length)).toBe(true);
 	});
 
-	test('typing within the column width removes only the excess padding', () => {
+	test('normalizeAfterEdit should remove only the excess padding when typing within the column width', () => {
 		const source = resolveTableSource('| wide | b   |\n| ---- | --- |\n| x    | y   |', 0)!;
 		const { contentFrom: from, contentTo: to } = source.rows[1].cells[0];
 		const { changes } = normalizeAfterEdit(source, { row: 1, column: 0, from, to }, 'xy');
@@ -94,7 +94,7 @@ describe('tableUtils', () => {
 		{ action: 'deleteRow', cell: { row: 2, column: 1 }, expected: { text: `${header}\n| x   | y   |`, opensCell: false, target: { row: 1, column: 1 } } },
 		{ action: 'deleteRow', cell: { row: 0, column: 1 }, expected: { text: '| x   | y   |\n| --- | --- |\n| z   | w   |', opensCell: false, target: { row: 0, column: 1 } } },
 		{ action: 'deleteColumn', cell: { row: 1, column: 1 }, expected: { text: '| a   |\n| --- |\n| x   |\n| z   |', opensCell: false, target: { row: 1, column: 0 } } },
-	])('editTable $action at row $cell.row, column $cell.column', ({ action, cell, expected }) => {
+	])('editTable should handle $action at row $cell.row, column $cell.column', ({ action, cell, expected }) => {
 		const source = resolveTableSource('| a | b |\n|---|---|\n| x | y |\n| z | w |', 0)!;
 		expect(editTable(source, cell, action)).toEqual(expected);
 	});
@@ -116,7 +116,7 @@ describe('tableUtils', () => {
 		expect(() => generateTable(rows, columns)).toThrow(RangeError);
 	});
 
-	test('cellAtPosition uses absolute positions and the actual width of each row', () => {
+	test('cellAtPosition should use absolute positions and the actual width of each row', () => {
 		const source = resolveTableSource('| long header | b |\n|---|---|\n| x |', 10)!;
 		const separator = source.from + source.rows[0].cells[0].gapTo;
 		expect(cellAtPosition(source, separator, 'ignore')).toEqual({ row: 0, column: 0 });
