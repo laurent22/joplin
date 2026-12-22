@@ -25,10 +25,10 @@ export default class InteropService_Importer_Jex extends InteropService_Importer
 
 		const importer = new InteropService_Importer_Raw();
 		await importer.init(tempDir, this.options_);
-		result = await importer.exec(result);
-
-		await shim.fsDriver().remove(tempDir);
-
-		return result;
+		try {
+			return await importer.exec(result);
+		} finally {
+			await shim.fsDriver().remove(tempDir);
+		}
 	}
 }
