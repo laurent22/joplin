@@ -192,12 +192,12 @@ export default class EncryptionService {
 	}
 
 	public isMasterKeyLoaded(masterKey: MasterKeyEntity) {
-		if (this.encryptedMasterKeys_.get(masterKey.id)) {
-			return true;
+		const loadedKey = this.encryptedMasterKeys_.get(masterKey.id) ?? this.decryptedMasterKeys_.get(masterKey.id);
+		if (!loadedKey) {
+			return false;
 		}
-		const d = this.decryptedMasterKeys_.get(masterKey.id);
-		if (!d) return false;
-		return d.updatedTime === masterKey.updated_time;
+
+		return loadedKey.updatedTime === masterKey.updated_time;
 	}
 
 	public async loadMasterKey(model: MasterKeyEntity, getPassword: string|GetPasswordCallback, makeActive = false) {

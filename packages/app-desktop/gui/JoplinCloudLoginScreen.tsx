@@ -2,7 +2,6 @@ import * as React from 'react';
 import { useEffect, useMemo, useReducer, useState } from 'react';
 import ButtonBar from './ConfigScreen/ButtonBar';
 import { _ } from '@joplin/lib/locale';
-import { clipboard } from 'electron';
 import Button, { ButtonLevel } from './Button/Button';
 import { uuidgen } from '@joplin/lib/uuid';
 import { Dispatch } from 'redux';
@@ -15,6 +14,7 @@ import bridge from '../services/bridge';
 
 const logger = Logger.create('JoplinCloudLoginScreen');
 import { connect } from 'react-redux';
+import shim from '@joplin/lib/shim';
 
 interface Props {
 	dispatch: Dispatch;
@@ -70,7 +70,7 @@ const JoplinCloudScreenComponent = (props: Props) => {
 	const onCopyToClipboardClicked = async () => {
 		const url = await generateApplicationConfirmUrl(confirmUrl(applicationAuthId));
 		await onButtonUsed();
-		clipboard.writeText(url);
+		void shim.clipboard.writeText(url);
 	};
 
 	useEffect(() => {

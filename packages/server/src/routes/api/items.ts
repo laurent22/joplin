@@ -106,6 +106,14 @@ export async function delItems(path: SubPath, ctx: AppContext, isBatch: boolean)
 		await ctx.joplin.models.item().checkIfAllowed(ctx.joplin.owner, AclAction.Delete, item);
 	};
 
+	const deleteItems = (items: Item[]) => ctx.joplin.models.item().deleteForUser(
+		ctx.joplin.owner.id,
+		items,
+		// Even though item has already been fetched, a no-op can
+		// still happen if two users try to delete the item at the same time.
+		{ allowNoOp: true },
+	);
+
 	const toDelete: Item[] = [];
 
 	const batchResponse: DelItemsResponse = Object.create(null);
@@ -124,21 +132,37 @@ export async function delItems(path: SubPath, ctx: AppContext, isBatch: boolean)
 			throw new ErrorPayloadTooLarge(`Unable to delete more than ${batchMaxDeleteCount} items at a time`);
 		}
 
-		const loadedItems = await ctx.joplin.models.item().loadByNames(
+		const checkCanDeleteBatchItems = async (items: Item[]) => {
+			const allowed: Item[] = [];
+			for (const item of items) {
+				try {
+					await checkCanDelete(item);
+					allowed.push(item);
+					batchResponse[item.name] = {};
+				} catch (error) {
+					batchResponse[item.name] = {
+						error: itemErrorToApiOutput(item.name, error),
+					};
+				}
+			}
+			return allowed;
+		};
+
+		const itemModel = ctx.joplin.models.item();
+		const loadedItems = await itemModel.loadByNames(
 			ctx.joplin.owner.id, bodyFields.items,
 		);
 
-		for (const item of loadedItems) {
-			try {
-				await checkCanDelete(item);
-				toDelete.push(item);
-				batchResponse[item.name] = {};
-			} catch (error) {
-				batchResponse[item.name] = {
-					error: itemErrorToApiOutput(item.name, error),
-				};
-			}
+		// December 2026: Work around an issue where Joplin clients delete items in a share while leaving. Clients
+		// delete the root shared folder first, then other items in the share. Since deleting the root shared folder
+		// changes whether the other deletions are allowed, delete any root shares **first**.
+		const rootFolders = loadedItems.filter(item => itemModel.isRootSharedFolder(item));
+		let otherItems = loadedItems.filter(item => !rootFolders.includes(item));
+		if (rootFolders.length) {
+			await deleteItems(await checkCanDeleteBatchItems(rootFolders));
+			otherItems = await itemModel.loadByNames(ctx.joplin.owner.id, otherItems.map(item => item.name));
 		}
+		toDelete.push(...await checkCanDeleteBatchItems(otherItems));
 
 		for (const item of bodyFields.items) {
 			const wasLoaded: boolean = hasOwnProperty(batchResponse, item);
@@ -159,13 +183,7 @@ export async function delItems(path: SubPath, ctx: AppContext, isBatch: boolean)
 		}
 	}
 
-	await ctx.joplin.models.item().deleteForUser(
-		ctx.joplin.owner.id,
-		toDelete,
-		// Even though item has already been fetched, a no-op can
-		// still happen if two users try to delete the item at the same time.
-		{ allowNoOp: true },
-	);
+	await deleteItems(toDelete);
 
 	return isBatch ? batchResponse : null;
 }

@@ -1,0 +1,28 @@
+name: Close external pull requests
+on:
+  pull_request_target:
+    types: [opened, synchronize, labeled]
+
+jobs:
+  main:
+    if: github.repository == 'laurent22/joplin' && (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      # Sparse checkout of the base branch only — we never execute PR-supplied code.
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Close if not allowed
+        uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_ACTION: ${{ github.event.action }}
+        with:
+          script: |
+            const check = require('./.github/scripts/close_external_prs.js');
+            await check({ github, context, core });

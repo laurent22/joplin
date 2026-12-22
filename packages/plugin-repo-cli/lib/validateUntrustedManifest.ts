@@ -30,6 +30,10 @@ const validateUntrustedManifest = (
 		throw new Error(`Plugin ${manifest.id} cannot set its own blocked versions.`);
 	}
 
+	if (typeof manifest._security_issues !== 'undefined') {
+		throw new Error(`Plugin ${manifest.id} cannot set its own security issues.`);
+	}
+
 	if (options.source === 'repository') {
 		if (!manifest.repository_url?.trim()) {
 			throw new Error(`Plugin ${manifest.id} must specify repository_url when published from a repository.`);

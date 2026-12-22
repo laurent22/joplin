@@ -57,7 +57,9 @@ export default async (conflictNoteId: string): Promise<KeepResult> => {
 	if (original.deleted_time || folder.deleted_time) {
 		return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.Trashed };
 	}
-
+	if (note.encryption_applied) {
+		return { status: KeepStatus.CannotWrite, noteId: conflictNoteId, reason: CannotWriteReason.Encrypted };
+	}
 	const baseTitle = note.title ?? '';
 	const taken = await Note.titlesLike(`${escapeForLike(baseTitle)} (${suffix}%`);
 	const title = titleForCopy(baseTitle, taken);

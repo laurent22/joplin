@@ -21,7 +21,7 @@ interface Props extends EditorProps {
 	pluginStates: PluginStates;
 	initialSelectionRef: RefObject<number>;
 
-	onEditorPaste: (event: Event)=> void;
+	onEditorPaste: (event: ClipboardEvent)=> void;
 	externalSearch: SearchMarkers;
 	useLocalSearch: boolean;
 }
@@ -46,7 +46,7 @@ const Editor = (props: Props, ref: ForwardedRef<CodeMirrorControl>) => {
 		}
 
 		const pasteEventHandler = (_editor: unknown, ...args: unknown[]) => {
-			const event = args[0] as Event;
+			const event = args[0] as ClipboardEvent;
 			props.onEditorPaste(event);
 		};
 

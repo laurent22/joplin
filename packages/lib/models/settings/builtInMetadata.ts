@@ -8,6 +8,7 @@ import { AppType, SettingItemSubType, SettingItemType, SettingStorage, SyncStart
 import { defaultListColumns } from '../../services/plugins/api/noteListType';
 import type { PluginSettings } from '../../services/plugins/PluginService';
 import type { BlockedPluginVersions } from '../../services/plugins/utils/blockedVersions';
+import type { PluginSecurityIssues, PluginSecurityIssueStates, PluginSecurityNotice } from '../../services/plugins/utils/securityIssues';
 import type { PublicPrivateKeyPair } from '../../services/e2ee/ppk/ppk';
 import type { NoteLockKeyConflict } from '../../services/synchronizer/syncInfoUtils';
 import { EmptyObject } from '@joplin/utils/types';
@@ -1468,6 +1469,27 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 
 		'plugins.blockedVersions': {
 			value: {} as BlockedPluginVersions,
+			type: SettingItemType.Object,
+			public: false,
+			appTypes: [AppType.Desktop, AppType.Mobile],
+		},
+
+		'plugins.securityIssues': {
+			value: {} as PluginSecurityIssues,
+			type: SettingItemType.Object,
+			public: false,
+			appTypes: [AppType.Desktop, AppType.Mobile],
+		},
+
+		'plugins.securityIssueStates': {
+			value: {} as PluginSecurityIssueStates,
+			type: SettingItemType.Object,
+			public: false,
+			appTypes: [AppType.Desktop, AppType.Mobile],
+		},
+
+		'plugins.securityNotice': {
+			value: {} as PluginSecurityNotice,
 			type: SettingItemType.Object,
 			public: false,
 			appTypes: [AppType.Desktop, AppType.Mobile],

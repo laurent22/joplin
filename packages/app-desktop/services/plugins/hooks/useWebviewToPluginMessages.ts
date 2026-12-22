@@ -45,7 +45,7 @@ export default function(webviewRef: RefObject<HTMLIFrameElement>, isReady: boole
 						label: menuItem.label ?? '',
 						click: () => {
 							const args = menuItem.commandArgs ?? [];
-							void CommandService.instance().execute(menuItem.command, ...args);
+							void CommandService.instance().executeInWindow(menuItem.command, { windowId: null, args, isFromPlugin: true });
 						},
 					};
 					return output;

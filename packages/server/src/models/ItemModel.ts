@@ -23,6 +23,8 @@ const extractNameRegex = /^root:\/(.*):$/;
 
 const modelLogger = Logger.create('ItemModel');
 
+const canBeShared = (name: string) => isJoplinItemName(name) || isJoplinResourceBlobPath(name);
+
 export interface DeleteOptions extends BaseDeleteOptions {
 	deleteChanges?: boolean;
 	recordChanges?: boolean;
@@ -301,12 +303,21 @@ export default class ItemModel extends BaseModel<Item> {
 
 		const userIds = Array.isArray(userId) ? userId : [userId];
 
-		const rows: Item[] = await this
+		const query = (queryNames: string[]) => this
 			.db('user_items')
 			.leftJoin('items', 'items.id', 'user_items.item_id')
 			.distinct(this.selectFields(options, null, 'items', ['items.id', 'items.content_size']))
 			.whereIn('user_items.user_id', userIds)
-			.whereIn('name', names);
+			.whereIn('name', queryNames);
+
+		const shareableNames = names.filter(canBeShared);
+		const ownedNames = names.filter(name => !canBeShared(name));
+
+		const rows: Item[] = [];
+		if (shareableNames.length) rows.push(...await query(shareableNames));
+		// Every user has an "info.json", so filtering on such names makes Postgres check every item the user can access.
+		// These items cannot be shared, so filtering on the owner lets it use the (name, owner_id) index instead.
+		if (ownedNames.length) rows.push(...await query(ownedNames).whereIn('items.owner_id', userIds));
 
 		if (options.withContent) {
 			for (const row of rows) {
@@ -1314,16 +1325,16 @@ export default class ItemModel extends BaseModel<Item> {
 
 		try {
 			while (true) {
-				const latestProcessedChange = await this.models().keyValue().value<string>('ItemModel::updateTotalSizes::latestProcessedChange');
+				const latestProcessedCounter = await this.models().change().latestProcessedCounter('ItemModel::updateTotalSizes::latestProcessedCounter', 'ItemModel::updateTotalSizes::latestProcessedChange');
 
-				const paginatedChanges = await this.models().change().allFromId(latestProcessedChange || '');
+				const paginatedChanges = await this.models().change().allFromCounter(latestProcessedCounter);
 				const changes = paginatedChanges.items;
 
 				if (!changes.length) {
-					// `allFromId()` may return empty pages when all items have
-					// been deleted. In that case, we only save the cursor and
+					// `allFromCounter()` may return empty pages when all items have
+					// been deleted. In that case, we only save the counter and
 					// continue.
-					await this.models().keyValue().setValue('ItemModel::updateTotalSizes::latestProcessedChange', paginatedChanges.cursor);
+					await this.models().keyValue().setValue('ItemModel::updateTotalSizes::latestProcessedCounter', paginatedChanges.counter);
 				} else {
 					const itemIds: Uuid[] = unique(changes.map(c => c.item_id));
 					const userItems: UserItem[] = await this.db('user_items').select('user_id').whereIn('item_id', itemIds);
@@ -1359,7 +1370,7 @@ export default class ItemModel extends BaseModel<Item> {
 							}
 						}
 
-						await this.models().keyValue().setValue('ItemModel::updateTotalSizes::latestProcessedChange', paginatedChanges.cursor);
+						await this.models().keyValue().setValue('ItemModel::updateTotalSizes::latestProcessedCounter', paginatedChanges.counter);
 					}, 'ItemModel::updateTotalSizes');
 				}
 

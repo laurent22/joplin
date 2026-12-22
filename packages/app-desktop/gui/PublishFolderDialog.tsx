@@ -13,7 +13,6 @@ import { ShareType, StateShare } from '@joplin/lib/services/share/reducer';
 import { connect } from 'react-redux';
 import { AppState } from '../app.reducer';
 import useEncryptionWarningMessage from '@joplin/lib/components/shared/ShareNoteDialog/useEncryptionWarningMessage';
-import { clipboard } from 'electron';
 import useOnPublishFolderLinkClick from '@joplin/lib/components/shared/PublishFolderDialog/useOnPublishFolderLinkClick';
 import useShareStatusMessage from '@joplin/lib/components/shared/ShareNoteDialog/useShareStatusMessage';
 import { SharingStatus } from '@joplin/lib/components/shared/ShareNoteDialog/types';
@@ -60,7 +59,7 @@ export function PublishFolderDialog(props: Props) {
 	}, [loadData]);
 
 	const onShareUrlReady = useCallback((url: string) => {
-		clipboard.writeText(url);
+		return shim.clipboard.writeText(url);
 	}, []);
 
 	const publishFolderLinkButton_click = useOnPublishFolderLinkClick({

@@ -9,6 +9,7 @@ import { ContextMenuItemType, ContextMenuOptions } from './NoteEditor/utils/cont
 import CommandService from '@joplin/lib/services/CommandService';
 import styled from 'styled-components';
 import { themeStyle } from '@joplin/lib/theme';
+import shim from '@joplin/lib/shim';
 
 interface StyleProps {
 	theme: { backgroundColor: string; color: string };
@@ -65,6 +66,7 @@ export default function PdfViewer(props: Props) {
 			linkToCopy: null,
 			linkToOpen: null,
 			htmlToCopy: '',
+			clipboardAvailableFormats: await shim.clipboard.availableFormats(),
 			insertContent: () => { console.warn('insertContent() not implemented'); },
 			fireEditorEvent: () => { console.warn('fireEditorEvent() not implemented'); },
 			htmlToMd: async (_a, b, _c) => b,

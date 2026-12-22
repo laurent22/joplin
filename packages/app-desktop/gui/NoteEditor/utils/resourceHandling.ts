@@ -13,13 +13,13 @@ import { HtmlToMarkdownHandler, MarkupToHtmlHandler } from './types';
 import markupRenderOptions from './markupRenderOptions';
 import { fileExtension, filename, safeFileExtension, safeFilename } from '@joplin/utils/path';
 const joplinRendererUtils = require('@joplin/renderer').utils;
-import type { NativeImage } from 'electron';
-import { clipboard } from 'electron';
 import * as mimeUtils from '@joplin/lib/mime-utils';
 import bridge from '../../../services/bridge';
 import { getCollator, getCollatorLocale } from '@joplin/lib/models/utils/getCollator';
 const md5 = require('md5');
 import * as path from 'path';
+import { nativeImage } from '@electron/remote';
+import { NativeImage } from 'electron';
 
 const logger = Logger.create('resourceHandling');
 
@@ -122,42 +122,62 @@ const clipboardImageToResource = async (image: NativeImage, mime: string) => {
 	}
 };
 
+const clipboardToNativeImage = async (blob: Blob|undefined) => {
+	if (!blob) return undefined;
+	return nativeImage.createFromBuffer(Buffer.from(await blob.arrayBuffer()));
+};
+
 export const getResourceFromClipboardImage = async () => {
-	const image = clipboard.readImage();
-	if (image.isEmpty()) return null;
+	const clipboard = await shim.clipboard.read({ image: true });
+	const image = await clipboardToNativeImage(clipboard.image);
+	if (!image || image.isEmpty()) return null;
 
 	const supportedFormats = ['image/png', 'image/jpg', 'image/jpeg'];
-	const format = clipboard.availableFormats()
+	const format = clipboard.formats
 		.map((format: string) => format.toLowerCase())
 		.find((format: string) => supportedFormats.includes(format)) || 'image/png';
 
 	return clipboardImageToResource(image, format);
 };
 
-export async function getResourcesFromPasteEvent(event: { preventDefault: ()=> void } | null) {
+export async function getResourcesFromPasteEvent(event: ClipboardEvent | null) {
+	// writeImageToFile can process only image/jpeg, image/jpg or image/png mime types
+	const isSupportedImageType = (type: string) => ['image/png', 'image/jpg', 'image/jpeg'].includes(type);
+	const items = [...(event?.clipboardData?.items ?? [])];
+	if (items.some(item => isSupportedImageType(item.type))) {
+		// preventDefault needs to be called synchronously
+		event.preventDefault();
+	}
+
 	const output = [];
-	const formats = clipboard.availableFormats();
+	const clipboard = await shim.clipboard.read({ image: true });
+	const formats = clipboard.formats;
 	for (let i = 0; i < formats.length; i++) {
 		const format = formats[i].toLowerCase();
 		const formatType = format.split('/')[0];
 
 		if (formatType === 'image') {
-			// writeImageToFile can process only image/jpeg, image/jpg or image/png mime types
-			if (['image/png', 'image/jpg', 'image/jpeg'].indexOf(format) < 0) {
-				continue;
-			}
-			if (event) event.preventDefault();
-			const md = await clipboardImageToResource(clipboard.readImage(), format);
+			if (!isSupportedImageType(format)) continue;
+			const image = clipboard.image;
+			if (!image) continue;
+			const md = await clipboardImageToResource(
+				await clipboardToNativeImage(image),
+				format,
+			);
 			if (md) output.push(md);
 		}
 	}
 
-	// Some applications (e.g. macshot) copy images to the clipboard without
+	// 2026-04: Some applications (e.g. macshot) copy images to the clipboard without
 	// an image/* format, but clipboard.readImage() can still read them.
+	//
+	// Update 2026-12 (Electron 42):
+	// - Macshot 4.4.0: Doesn't need this branch since Electron's availableFormats() includes image/png.
+	// - Finder on Mac: availableFormats() returns `['text/plain', 'text/uri-list']`, so this branch is used.
+	//   However, it pastes the preview icon rather than the actual image, so the output is probably unexpected.
 	if (!output.length) {
-		const image = clipboard.readImage();
-		if (!image.isEmpty()) {
-			if (event) event.preventDefault();
+		const image = await clipboardToNativeImage(clipboard.image);
+		if (image && !image.isEmpty()) {
 			const md = await clipboardImageToResource(image, 'image/png');
 			if (md) output.push(md);
 		}

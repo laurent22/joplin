@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { setupDatabaseAndSynchronizer, switchClient } from '@joplin/lib/testing/test-utils';
+import { mockMobilePlatform, setupDatabaseAndSynchronizer, switchClient } from '@joplin/lib/testing/test-utils';
 import { AppState } from '../../utils/types';
 import { Store } from 'redux';
 import createMockReduxStore from '../../utils/testing/createMockReduxStore';
@@ -12,6 +12,8 @@ import getWebViewDomById from '../../utils/testing/getWebViewDomById';
 import Setting from '@joplin/lib/models/Setting';
 import PluginService from '@joplin/lib/services/plugins/PluginService';
 import CommandService from '@joplin/lib/services/CommandService';
+import { MobilePlatform } from '@joplin/lib/shim';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 let store: Store<AppState>;
 
@@ -130,5 +132,57 @@ describe('PluginRunnerWebView', () => {
 		// Should show the panel again
 		await act(() => CommandService.instance().execute('showTestPanel'));
 		await expectPanelVisible();
+	});
+
+	test.each([
+		{ platform: MobilePlatform.Android, expectedResult: 'Test', expectedClipboard: 'Test' },
+		// Clipboard access is denied on iOS. The App Store guidelines prohibit exposing "native platform APIs" to plugins
+		// without permission from Apple (section 4.7, accessed December 15, 2026).
+		{ platform: MobilePlatform.Ios, expectedResult: expect.stringContaining('Not available on iOS'), expectedClipboard: '' },
+	])('plugins should only be able to access the clipboard on supported platforms ($platform)', async ({ platform, expectedResult, expectedClipboard }) => {
+		let clipboardText = '';
+		const setStringMock = jest
+			.mocked(Clipboard.setString)
+			.mockImplementation(text => { clipboardText = text; });
+		const getStringMock = jest
+			.mocked(Clipboard.getString)
+			.mockImplementation(async () => clipboardText);
+
+		const { reset } = mockMobilePlatform(platform);
+		try {
+			// PluginService and CommandService keep their state between tests
+			const commandName = `testClipboard_${platform}`;
+			await createTestPlugin({
+				...defaultManifestProperties,
+				id: `org.joplinapp.clipboard-test-${platform}`,
+			}, {
+				onStart: `
+					await joplin.commands.register({
+						name: ${JSON.stringify(commandName)},
+						label: 'Test clipboard',
+						execute: async () => {
+							try {
+								await joplin.clipboard.writeText('Test');
+								return await joplin.clipboard.readText();
+							} catch (error) {
+								return \`Error: \${error}\`;
+							}
+						},
+					});
+				`,
+			});
+			render(<WrappedPluginRunnerWebView/>);
+			await waitFor(() => {
+				expect(CommandService.instance().commandNames()).toContain(commandName);
+			});
+
+			const result = await act(() => CommandService.instance().execute(commandName));
+			expect(result).toEqual(expectedResult);
+			expect(clipboardText).toBe(expectedClipboard);
+		} finally {
+			reset();
+			getStringMock.mockReset();
+			setStringMock.mockReset();
+		}
 	});
 });
