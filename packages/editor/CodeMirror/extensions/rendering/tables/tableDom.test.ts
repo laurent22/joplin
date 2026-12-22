@@ -1,5 +1,5 @@
 import { redo, undo } from '@codemirror/commands';
-import { cellEditor, cleanupEditors, createEditor, nextFrame, openCellByClick, simpleTable, type } from '../../../testing/tableTestUtils';
+import { cellEditor, cleanupEditors, createEditor, nextFrame, openCellByClick, simpleTable, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { applyStructuralEdit } from './tableEditing';
 
 describe('tableDom', () => {
@@ -20,7 +20,7 @@ describe('tableDom', () => {
 		const insert = () => applyStructuralEdit(editor, tables()[0], { row: 1, column: 0 }, 'insertRowBelow');
 		for (const [command, offset, rows] of [[insert, 120, 3], [undo, 60, 2], [redo, 0, 3]] as const) {
 			tables()[0].scrollLeft = offset;
-			command(editor);
+			withoutParseTimeout(() => command(editor));
 			expect(tables()[0].querySelectorAll('tr')).toHaveLength(rows);
 			expect(tables()[0].scrollLeft).toBe(offset);
 			expect(tables()[1].scrollLeft).toBe(75);
@@ -33,7 +33,7 @@ describe('tableDom', () => {
 		tables()[0].scrollLeft = 40;
 		tables()[1].scrollLeft = 90;
 		const x = simpleTable.indexOf('x');
-		editor.dispatch({ changes: [{ from: x, insert: 'first ' }, { from: simpleTable.length + 2 + x, insert: 'second ' }] });
+		withoutParseTimeout(() => editor.dispatch({ changes: [{ from: x, insert: 'first ' }, { from: simpleTable.length + 2 + x, insert: 'second ' }] }));
 		expect(tables()[0].textContent).toContain('first x');
 		expect(tables()[1].textContent).toContain('second x');
 		expect(tables().map(table => table.scrollLeft)).toEqual([40, 90]);

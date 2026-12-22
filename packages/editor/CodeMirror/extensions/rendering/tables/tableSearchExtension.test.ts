@@ -1,7 +1,7 @@
 import { focus } from '@joplin/lib/utils/focusHandler';
 import { markdown as markdownLanguage } from '@codemirror/lang-markdown';
 import { GFM as GithubFlavoredMarkdownExt } from '@lezer/markdown';
-import { forceParsing, syntaxTreeAvailable } from '@codemirror/language';
+import { syntaxTreeAvailable } from '@codemirror/language';
 import { EditorState } from '@codemirror/state';
 import { redo, undo, undoDepth } from '@codemirror/commands';
 import { closeSearchPanel, findNext, findPrevious, openSearchPanel, replaceNext, searchPanelOpen, SearchQuery, setSearchQuery } from '@codemirror/search';
@@ -11,7 +11,7 @@ import renderTables from '../renderTables';
 import editorSettingsExtension from '../../editorSettingsExtension';
 import searchExtension from '../../searchExtension';
 import createEditorSettings from '../../../../testing/createEditorSettings';
-import { cellEditor, cellElement, cleanupEditors, clickElement, createEditor, nextFrame, pressKey, trackEditor, type } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cleanupEditors, clickElement, createEditor, finishParsing, nextFrame, pressKey, trackEditor, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { TextRange } from '../../../utils/markdown/tableUtils';
 import waitFor from '@joplin/lib/testing/waitFor';
 
@@ -301,7 +301,7 @@ describe('tableSearchExtension', () => {
 		searchFor(editor, 'apple');
 		findNext(editor);
 		editor.dispatch({ selection: { anchor: unparsedMarkdown.indexOf('pear') } });
-		forceParsing(editor, editor.state.doc.length);
+		finishParsing(editor);
 		expect(editor.dom.querySelector('.cm-tw-source')).toBeNull();
 		expect(editor.dom.querySelector('.cm-tw')).not.toBeNull();
 	});
@@ -324,7 +324,7 @@ describe('tableSearchExtension', () => {
 		findNext(editor);
 		expect(cellEditor(editor)).toBeNull();
 		expect(editor.dom.querySelector('.cm-tw-source, .cm-tw-match-current')).toBeNull();
-		forceParsing(editor, editor.state.doc.length);
+		finishParsing(editor);
 		check(editor);
 	});
 
@@ -333,12 +333,12 @@ describe('tableSearchExtension', () => {
 		const editor = await createEditor(markdown);
 		searchFor(editor, 'apple', 'plum');
 		findNext(editor);
-		replaceNext(editor);
+		withoutParseTimeout(() => replaceNext(editor));
 		closeSearchPanel(editor);
 		editor.dispatch({ selection: { anchor: 0 } });
 		expect(cellEditor(editor)).toBeNull();
 
-		undo(editor);
+		withoutParseTimeout(() => undo(editor));
 		expect(editor.state.doc.toString()).toBe(markdown);
 		expect(cellEditor(editor)?.state.doc.toString()).toBe('apple');
 		expect(cellElement(editor, 1, 0).contains(cellEditor(editor)!.dom)).toBe(true);
@@ -346,7 +346,7 @@ describe('tableSearchExtension', () => {
 
 		// Redoing while another cell is active switches to the affected cell.
 		clickElement(cellElement(editor, 1, 1));
-		redo(editor);
+		withoutParseTimeout(() => redo(editor));
 		expect(editor.state.doc.toString()).toBe(markdown.replace('apple', 'plum'));
 		expect(cellEditor(editor)?.state.doc.toString()).toBe('plum');
 		expect(cellElement(editor, 1, 0).contains(cellEditor(editor)!.dom)).toBe(true);

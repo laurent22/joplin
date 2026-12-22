@@ -1,4 +1,4 @@
-import { cellElement, cellTextElement, cleanupEditors, clickElement, createEditor, openCellByClick, openContextMenu } from '../../testing/tableTestUtils';
+import { cellElement, cellTextElement, cleanupEditors, clickElement, createEditor, openCellByClick, openContextMenu, withoutParseTimeout } from '../../testing/tableTestUtils';
 import { getActiveCell } from './tables/activeCellState';
 import modifierKeyCssExtension from '../modifierKeyCssExtension';
 
@@ -85,10 +85,10 @@ describe('renderTables', () => {
 		expect(container().classList.contains('cm-tw-selected')).toBe(false);
 
 		const prefix = 'Added paragraph before the table\n\n';
-		editor.dispatch({
+		withoutParseTimeout(() => editor.dispatch({
 			changes: { from: 0, insert: prefix },
 			selection: { anchor: 0, head: prefix.length + editor.state.doc.length },
-		});
+		}));
 		expect(container().classList.contains('cm-tw-selected')).toBe(true);
 
 		editor.dispatch({ selection: { anchor: 0 } });

@@ -4,7 +4,7 @@ import { historyKeymap, redo, undo } from '@codemirror/commands';
 import { getActiveCell } from './activeCellState';
 import { tableAddRow, tableDeleteColumn, tableDeleteRow } from '../../../editorCommands/tableCommands';
 import { focus } from '@joplin/lib/utils/focusHandler';
-import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextMenuItem, clickElement, closeCell, createEditor, nextFrame, openCellByClick, pressKey, type } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextMenuItem, clickElement, closeCell, createEditor, nextFrame, openCellByClick, pressKey, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 
 describe('tableHistoryExtension', () => {
 	afterEach(cleanupEditors);
@@ -151,7 +151,7 @@ describe('tableHistoryExtension', () => {
 	test('undoing a note edit from a cell returns focus to the root', async () => {
 		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | y   |';
 		const editor = await createEditor(source);
-		type(editor, 'test');
+		withoutParseTimeout(() => type(editor, 'test'));
 		pressKey(openCellByClick(editor, 1, 1), 'z', { ctrlKey: true });
 		expect(editor.state.doc.toString()).toBe(source);
 		expect(editor.hasFocus).toBe(true);

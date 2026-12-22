@@ -3,7 +3,9 @@ import editorSettingsExtension from '../extensions/editorSettingsExtension';
 import { EditorSelection, EditorState, Extension, TransactionSpec } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { history } from '@codemirror/commands';
+import { forceParsing } from '@codemirror/language';
 import createTestEditor from './createTestEditor';
+import forceFullParse from './forceFullParse';
 import renderTables from '../extensions/rendering/renderTables';
 import { RenderedContentContext } from '../extensions/rendering/types';
 import { EditorSettings } from '../../types';
@@ -91,9 +93,29 @@ export const clickContextMenuItem = (editor: EditorView, row: number, column: nu
 	clickElement(item);
 };
 
+// CodeMirror's default parsing time limits are too short when the test runner is under load.
+export const finishParsing = (editor: EditorView) => {
+	forceFullParse(editor.state);
+	// Updates the view with the completed syntax tree.
+	forceParsing(editor, editor.state.doc.length);
+};
+
+// CodeMirror parses for at most 20 ms per transaction, after which tables can disappear until parsing catches up.
+// Freezing the clock prevents synchronous edits from reaching that limit.
+export const withoutParseTimeout = <T> (action: ()=> T) => {
+	const now = jest.spyOn(Date, 'now').mockReturnValue(Date.now());
+	try {
+		return action();
+	} finally {
+		now.mockRestore();
+	}
+};
+
 export const openCellByClick = (editor: EditorView, row: number, column: number) => {
 	clickElement(cellElement(editor, row, column));
-	return cellEditor(editor);
+	const nested = cellEditor(editor);
+	if (nested) finishParsing(nested);
+	return nested;
 };
 
 export const closeCell = (editor: EditorView) => {
