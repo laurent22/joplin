@@ -79,16 +79,20 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	usePluginServiceRegistration(ref);
 
-	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed, conflictLoadCount } = useConflictResolution({
+	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed, conflictLoadCount, conflictPending } = useConflictResolution({
 		noteId: props.noteId,
 		inView: props.conflictIsInView,
 		contentMarkupLanguage: props.contentMarkupLanguage,
 		editorRef,
 		reloadCount: props.conflictReloadCount ?? 0,
+		noteLockSessionUnlocked: props.noteLockSessionUnlocked,
+		noteLockEnabled: props.noteLockEnabled,
 	});
 
 	const conflictContentRef = useRef(conflictContent);
 	conflictContentRef.current = conflictContent;
+	const conflictPendingRef = useRef(conflictPending);
+	conflictPendingRef.current = conflictPending;
 
 	const onConflictInstallFailed = props.onConflictInstallFailed;
 	useEffect(() => {
@@ -101,8 +105,8 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	}, [conflictRemoteUpdatedTime, onConflictMergeLoaded]);
 
 	const codeMirror_change = useCallback((newBody: string) => {
-		// A half-resolved merge must not be saved, so nothing is until Finish
-		if (conflictContentRef.current !== null) return;
+		// Pending checks and unfinished merges must not enter the normal save queue.
+		if (conflictPendingRef.current || conflictContentRef.current !== null) return;
 
 		if (newBody !== props.content) {
 			props_onChangeRef.current({ changeId: null, content: newBody });
@@ -112,6 +116,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	const onEditorPaste = useCallback(async (event: ClipboardEvent|null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
 		if (!resourceMds.length) return;
+		if (conflictPendingRef.current) return;
 		if (editorRef.current) {
 			editorRef.current.insertText(resourceMds.join('\n'), UserEventSource.Paste);
 		}
@@ -134,6 +139,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 			const pastedText = await shim.clipboard.readText();
 			const resourceMd = plainTextLooksLikeAffinityImageData(pastedText) ? await getResourceFromClipboardImage() : null;
 			const modifiedMd = resourceMd || await Note.replaceResourceExternalToInternalLinks(pastedText, { useAbsolutePaths: true });
+			if (conflictPendingRef.current) return;
 			editorRef.current.insertText(modifiedMd, UserEventSource.Paste);
 		}
 	}, []);
@@ -399,7 +405,7 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	const settings = useEditorSettings({
 		baseTheme: styles.globalTheme,
 		contentMarkupLanguage: props.contentMarkupLanguage,
-		disabled: props.disabled,
+		disabled: props.disabled || conflictPending,
 		keyboardMode: props.keyboardMode,
 		tabMovesFocus: props.tabMovesFocus,
 		resolvingConflict: conflictContent !== null,

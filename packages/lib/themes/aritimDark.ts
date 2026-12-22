@@ -8,7 +8,7 @@ const theme: Theme = {
 	backgroundColorTransparent: 'rgba(16, 21, 26, 0.9)', //
 	oddBackgroundColor: '#141a21',
 	color: '#d3dae3', // For regular text (everything except notebooks)
-	colorError: '#4a2608',
+	colorError: '#ff6c6c',
 	colorWarn: '#d66500',
 	colorFaded: '#666a73', // For less important text (e.g. not selected menu in settings)
 	dividerColor: '#141a21', // Borders, I wish I could remove them

@@ -639,4 +639,16 @@ describe('ShareModel', () => {
 		const remaining = (await models().item().byShareId(share.id, { fields: ['name', 'owner_id'] })).filter(i => i.name !== '000000000000000000000000000000F1.md');
 		expect(remaining.map(i => i.owner_id)).toEqual([user2.id, user2.id]);
 	});
+
+	test('should leave the change ID saved by previous versions as it is, so that they can still resume from it', async () => {
+		const { user } = await createUserAndSession(1);
+		await models().item().makeTestItems(user.id, 2);
+		const allChanges = await models().change().allFromCounter(0);
+		await models().keyValue().setValue('ShareService::latestProcessedChange', allChanges.items[0].id);
+
+		await models().share().updateSharedItems3();
+
+		expect(await models().keyValue().value('ShareService::latestProcessedChange')).toBe(allChanges.items[0].id);
+		expect(await models().keyValue().value('ShareService::latestProcessedCounter')).toBe(allChanges.counter);
+	});
 });

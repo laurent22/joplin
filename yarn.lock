@@ -9219,7 +9219,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@joplin/fork-htmlparser2@npm:^4.1.67, @joplin/fork-htmlparser2@workspace:packages/fork-htmlparser2":
+"@joplin/fork-htmlparser2@npm:^4.1.69, @joplin/fork-htmlparser2@workspace:packages/fork-htmlparser2":
   version: 0.0.0-use.local
   resolution: "@joplin/fork-htmlparser2@workspace:packages/fork-htmlparser2"
   dependencies:
@@ -9240,7 +9240,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@joplin/fork-sax@npm:^1.2.71, @joplin/fork-sax@workspace:packages/fork-sax":
+"@joplin/fork-sax@npm:^1.2.73, @joplin/fork-sax@workspace:packages/fork-sax":
   version: 0.0.0-use.local
   resolution: "@joplin/fork-sax@workspace:packages/fork-sax"
   dependencies:
@@ -9249,7 +9249,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@joplin/fork-uslug@npm:^2.0.0, @joplin/fork-uslug@npm:^2.0.10, @joplin/fork-uslug@workspace:packages/fork-uslug":
+"@joplin/fork-uslug@npm:^2.0.0, @joplin/fork-uslug@npm:^2.0.12, @joplin/fork-uslug@workspace:packages/fork-uslug":
   version: 0.0.0-use.local
   resolution: "@joplin/fork-uslug@workspace:packages/fork-uslug"
   dependencies:
@@ -9266,7 +9266,7 @@ __metadata:
   resolution: "@joplin/htmlpack@workspace:packages/htmlpack"
   dependencies:
     "@adobe/css-tools": "npm:4.5.0"
-    "@joplin/fork-htmlparser2": "npm:^4.1.67"
+    "@joplin/fork-htmlparser2": "npm:^4.1.69"
     "@types/fs-extra": "npm:11.0.4"
     "@types/jest": "npm:30.0.0"
     datauri: "npm:4.1.0"
@@ -9285,14 +9285,14 @@ __metadata:
     "@aws-sdk/client-s3": "npm:3.296.0"
     "@aws-sdk/s3-request-presigner": "npm:3.296.0"
     "@huggingface/transformers": "npm:4.2.0"
-    "@joplin/fork-htmlparser2": "npm:^4.1.67"
-    "@joplin/fork-sax": "npm:^1.2.71"
-    "@joplin/fork-uslug": "npm:^2.0.10"
+    "@joplin/fork-htmlparser2": "npm:^4.1.69"
+    "@joplin/fork-sax": "npm:^1.2.73"
+    "@joplin/fork-uslug": "npm:^2.0.12"
     "@joplin/htmlpack": "npm:~3.8"
     "@joplin/onenote-converter": "npm:~3.8"
     "@joplin/renderer": "npm:~3.8"
-    "@joplin/turndown": "npm:^4.0.89"
-    "@joplin/turndown-plugin-gfm": "npm:^1.0.71"
+    "@joplin/turndown": "npm:^4.0.91"
+    "@joplin/turndown-plugin-gfm": "npm:^1.0.73"
     "@joplin/utils": "npm:~3.8"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -9376,6 +9376,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@joplin/onenote-converter@workspace:packages/onenote-converter"
   dependencies:
+    "@joplin/utils": "npm:~3.8"
     wasm-pack: "npm:0.13.1"
     yargs: "npm:17.7.2"
   languageName: unknown
@@ -9470,14 +9471,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@joplin/renderer@workspace:packages/renderer"
   dependencies:
-    "@joplin/fork-htmlparser2": "npm:^4.1.67"
-    "@joplin/fork-uslug": "npm:^2.0.10"
+    "@joplin/fork-htmlparser2": "npm:^4.1.69"
+    "@joplin/fork-uslug": "npm:^2.0.12"
     "@joplin/utils": "npm:~3.8"
     "@types/jest": "npm:30.0.0"
     "@types/json5": "npm:2.2.0"
     "@types/markdown-it": "npm:13.0.9"
     "@types/node": "npm:24.13.6"
-    abcjs: "npm:6.7.0"
+    abcjs: "npm:6.7.1"
     font-awesome-filetypes: "npm:2.1.0"
     fs-extra: "npm:11.4.0"
     highlight.js: "npm:11.12.0"
@@ -9581,7 +9582,7 @@ __metadata:
   resolution: "@joplin/tools@workspace:packages/tools"
   dependencies:
     "@docusaurus/plugin-sitemap": "npm:3.10.2"
-    "@joplin/fork-htmlparser2": "npm:^4.1.67"
+    "@joplin/fork-htmlparser2": "npm:^4.1.69"
     "@joplin/lib": "npm:~3.8"
     "@joplin/renderer": "npm:~3.8"
     "@joplin/utils": "npm:~3.8"
@@ -9654,7 +9655,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@joplin/turndown-plugin-gfm@npm:^1.0.71, @joplin/turndown-plugin-gfm@npm:~1.0.62, @joplin/turndown-plugin-gfm@workspace:packages/turndown-plugin-gfm":
+"@joplin/turndown-plugin-gfm@npm:^1.0.73, @joplin/turndown-plugin-gfm@npm:~1.0.62, @joplin/turndown-plugin-gfm@workspace:packages/turndown-plugin-gfm":
   version: 0.0.0-use.local
   resolution: "@joplin/turndown-plugin-gfm@workspace:packages/turndown-plugin-gfm"
   dependencies:
@@ -9666,7 +9667,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@joplin/turndown@npm:^4.0.89, @joplin/turndown@npm:~4.0.80, @joplin/turndown@workspace:packages/turndown":
+"@joplin/turndown@npm:^4.0.91, @joplin/turndown@npm:~4.0.80, @joplin/turndown@workspace:packages/turndown":
   version: 0.0.0-use.local
   resolution: "@joplin/turndown@workspace:packages/turndown"
   dependencies:
@@ -9702,7 +9703,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@joplin/utils@workspace:packages/utils"
   dependencies:
-    "@joplin/fork-htmlparser2": "npm:^4.1.67"
+    "@joplin/fork-htmlparser2": "npm:^4.1.69"
     "@types/fs-extra": "npm:11.0.4"
     "@types/jest": "npm:30.0.0"
     "@types/markdown-it": "npm:13.0.9"
@@ -17062,10 +17063,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"abcjs@npm:6.7.0":
-  version: 6.7.0
-  resolution: "abcjs@npm:6.7.0"
-  checksum: 10/9d871c4f77d200b3620ce5d243a30830116595382e92dbffbe17dd147994de4804b5c5f1cf2a951af1e407f1d960e0e78577e7a51eae84fefbab77f6105923f3
+"abcjs@npm:6.7.1":
+  version: 6.7.1
+  resolution: "abcjs@npm:6.7.1"
+  checksum: 10/fad390de88d23cc0d551ac6e5007b9cbcc0cbf00f13f8e192b8cb8850b510281119f7694d5773e7fc6f541df1f0675c46b4cef0ec2c6a2b98f71c53939399a09
   languageName: node
   linkType: hard
 

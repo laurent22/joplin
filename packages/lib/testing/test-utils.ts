@@ -76,6 +76,9 @@ import { getCACertificates } from 'node:tls';
 import setExtraRootCertificates from '../utils/tls/setExtraRootCertificates';
 import reducer, { defaultState, State } from '../reducer';
 import ShareService from '../services/share/ShareService';
+import NoteLockKey from '../services/noteLock/NoteLockKey';
+import NoteLockSession from '../services/noteLock/NoteLockSession';
+import NoteLockService from '../services/noteLock/NoteLockService';
 
 // Each suite has its own separate data and temp directory so that multiple
 // suites can be run at the same time. suiteName is what is used to
@@ -553,6 +556,19 @@ async function synchronizerStart(id: number = null, extraOptions: SyncStartOptio
 function encryptionService(id: number = null) {
 	if (id === null) id = currentClient_;
 	return encryptionServices_[id];
+}
+
+async function setupNoteLockTest(options: { createKey?: boolean; password?: string } = {}) {
+	const { createKey = true, password = '123456' } = options;
+	Setting.setValue('featureFlag.noteLock', true);
+	NoteLockService.destroyInstance();
+	NoteLockSession.destroyInstance();
+	NoteLockKey.destroyInstance();
+	EncryptionService.instance_ = encryptionService();
+	if (createKey) {
+		await NoteLockKey.instance().create(password);
+		await NoteLockSession.instance().unlock(password);
+	}
 }
 
 function kvStore(id: number = null) {
@@ -1286,4 +1302,4 @@ export const withWarningSilenced = async <T> (
 	}
 };
 
-export { supportDir, withLogLevel, createNoteAndResource, createTempFile, createTestShareData, simulateReadOnlyShareEnv, waitForFolderCount, afterAllCleanUp, exportDir, synchronizerStart, afterEachCleanUp, syncTargetName, setSyncTargetName, syncDir, createTempDir, isNetworkSyncTarget, kvStore, expectThrow, logger, expectNotThrow, resourceService, resourceFetcher, tempFilePath, allSyncTargetItemsEncrypted, msleep, setupDatabase, revisionService, setupDatabaseAndSynchronizer, db, synchronizer, fileApi, sleep, clearDatabase, switchClient, syncTargetId, objectsEqual, checkThrowAsync, checkThrow, encryptionService, loadEncryptionMasterKey, fileContentEqual, decryptionWorker, currentClientId, id, ids, sortedIds, at, createNTestNotes, createNTestFolders, createNTestTags, TestApp };
+export { supportDir, withLogLevel, createNoteAndResource, createTempFile, createTestShareData, simulateReadOnlyShareEnv, waitForFolderCount, afterAllCleanUp, exportDir, synchronizerStart, afterEachCleanUp, syncTargetName, setSyncTargetName, syncDir, createTempDir, isNetworkSyncTarget, kvStore, setupNoteLockTest, expectThrow, logger, expectNotThrow, resourceService, resourceFetcher, tempFilePath, allSyncTargetItemsEncrypted, msleep, setupDatabase, revisionService, setupDatabaseAndSynchronizer, db, synchronizer, fileApi, sleep, clearDatabase, switchClient, syncTargetId, objectsEqual, checkThrowAsync, checkThrow, encryptionService, loadEncryptionMasterKey, fileContentEqual, decryptionWorker, currentClientId, id, ids, sortedIds, at, createNTestNotes, createNTestFolders, createNTestTags, TestApp };
