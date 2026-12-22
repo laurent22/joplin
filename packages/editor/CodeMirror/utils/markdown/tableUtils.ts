@@ -527,9 +527,7 @@ export const generateTable = (rows: number, columns: number) => {
 	if (!Number.isInteger(columns) || columns <= 0) throw new RangeError('columns must be a positive integer');
 	if (!Number.isInteger(rows) || rows < 0) throw new RangeError('rows must be a non-negative integer');
 
-	const header: TableRow = {
-		cells: new Array(columns).fill(null).map(() => ({ content: '   ' })),
-	};
+	const header = emptyRow(columns);
 	const alignments = new Array(columns).fill(ColumnAlignment.None);
 	const body: TableRow[] = [];
 	for (let i = 0; i < rows; i++) {
