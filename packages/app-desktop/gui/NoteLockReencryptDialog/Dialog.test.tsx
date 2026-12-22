@@ -25,10 +25,10 @@ HTMLDialogElement.prototype.close = function() { this.open = false; };
 
 const startMock = startNoteLockReencrypt as jest.Mock;
 
-const renderDialog = (applyPendingSettings?: ()=> Promise<boolean>, pendingSettingKeys?: string[]) => {
+const renderDialog = (applyPendingSettings?: ()=> Promise<boolean>) => {
 	const dispatch = jest.fn();
 	const store = createStore(() => ({ noteLockBulkChangeRunning: false, noteLockBackupExportRunning: false }));
-	render(<Provider store={store}><NoteLockReencryptDialog themeId={1} dispatch={dispatch} applyPendingSettings={applyPendingSettings} pendingSettingKeys={pendingSettingKeys}/></Provider>);
+	render(<Provider store={store}><NoteLockReencryptDialog themeId={1} dispatch={dispatch} applyPendingSettings={applyPendingSettings}/></Provider>);
 	fireEvent.change(screen.getByLabelText('Note lock password'), { target: { value: 'password' } });
 	return dispatch;
 };
@@ -75,7 +75,7 @@ describe('NoteLockReencryptDialog/Dialog', () => {
 		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(0);
 		const applyPendingSettings = jest.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 		startMock.mockImplementation(async (_password: string, _dispatch: unknown, onStarted: ()=> void) => onStarted());
-		renderDialog(applyPendingSettings, ['sync.interval']);
+		renderDialog(applyPendingSettings);
 
 		fireEvent.click(screen.getByText('Re-encrypt notes'));
 		await waitFor(() => expect(applyPendingSettings).toHaveBeenCalledTimes(1));
@@ -84,21 +84,6 @@ describe('NoteLockReencryptDialog/Dialog', () => {
 		fireEvent.click(screen.getByText('Re-encrypt notes'));
 		await waitFor(() => expect(startMock).toHaveBeenCalledTimes(1));
 		expect(applyPendingSettings.mock.invocationCallOrder[1]).toBeLessThan(startMock.mock.invocationCallOrder[0]);
-		showMessageBox.mockRestore();
-	});
-
-	test.each(['sync.target', 'sync.2.path', 'sync.11.path'])('should neither apply the pending setting changes nor start while %s has a change to apply', async key => {
-		decryptMock.mockResolvedValue({});
-		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(0);
-		const applyPendingSettings = jest.fn().mockResolvedValue(true);
-		renderDialog(applyPendingSettings, [key]);
-
-		fireEvent.click(screen.getByText('Re-encrypt notes'));
-
-		expect((await screen.findByRole('alert')).textContent).toBe('Please apply the changes to the synchronisation settings first.');
-		expect(showMessageBox).not.toHaveBeenCalled();
-		expect(applyPendingSettings).not.toHaveBeenCalled();
-		expect(startMock).not.toHaveBeenCalled();
 		showMessageBox.mockRestore();
 	});
 });

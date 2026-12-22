@@ -93,6 +93,8 @@ export default class Synchronizer {
 
 	public static verboseMode = true;
 	public static partialSyncSteps = ['update_remote', 'delete_remote'];
+	// Across all synchronizers, since one keeps running after its sync target is replaced.
+	private static inProgressCount_ = 0;
 
 	private db_: JoplinDatabase;
 	private api_: FileApi;
@@ -138,6 +140,10 @@ export default class Synchronizer {
 
 	public state() {
 		return this.state_;
+	}
+
+	public static inProgress() {
+		return Synchronizer.inProgressCount_ > 0;
 	}
 
 	public db() {
@@ -446,6 +452,7 @@ export default class Synchronizer {
 		}
 
 		this.state_ = 'in_progress';
+		Synchronizer.inProgressCount_++;
 
 		this.onProgress_ = options.onProgress ? options.onProgress : function() {};
 		this.progressReport_ = { errors: [] };
@@ -1597,6 +1604,7 @@ export default class Synchronizer {
 		this.dispatch({ type: 'SYNC_COMPLETED', isFullSync: this.isFullSync(syncSteps) });
 
 		this.state_ = 'idle';
+		Synchronizer.inProgressCount_--;
 
 		if (errorToThrow) throw errorToThrow;
 		let hasOutgoingChanges = false;

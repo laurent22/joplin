@@ -1,7 +1,7 @@
 import Setting from '../../models/Setting';
 import Note from '../../models/Note';
 import uuid from '../../uuid';
-import { afterAllCleanUp, db, encryptionService, revisionService, setupDatabaseAndSynchronizer, switchClient, withLogLevel } from '../../testing/test-utils';
+import { afterAllCleanUp, db, encryptionService, fileApi, revisionService, setupDatabaseAndSynchronizer, synchronizerStart, switchClient, withLogLevel } from '../../testing/test-utils';
 import Revision from '../../models/Revision';
 import BaseModel from '../../BaseModel';
 import EncryptionService, { EncryptionMethod } from '../e2ee/EncryptionService';
@@ -16,7 +16,6 @@ import eventManager, { EventName, NoteLockSessionChangeEvent } from '../../event
 import shim from '../../shim';
 import { LogLevel } from '@joplin/utils/Logger';
 import { ExportModuleOutputFormat } from '../interop/types';
-import { reg } from '../../registry';
 
 const localPassword = '111111';
 const targetPassword = '222222';
@@ -444,11 +443,16 @@ describe('NoteLockKeyMigration', () => {
 
 	it('should not start while a sync is running', async () => {
 		Setting.setValue('noteLock.conflictNoteLockKey', {});
-		const isSynchronizing = jest.spyOn(reg.syncTarget(), 'isSynchronizing').mockReturnValue(true);
+		let release: ()=> void;
+		const held = new Promise<void>(resolve => { release = resolve; });
+		const initialize = jest.spyOn(fileApi(), 'initialize').mockReturnValue(held);
+		const sync = synchronizerStart();
 		try {
 			await expect(reencryptLockedNotes(localPassword)).rejects.toThrow('Please wait until the current synchronisation has finished.');
 		} finally {
-			isSynchronizing.mockRestore();
+			release();
+			await sync;
+			initialize.mockRestore();
 		}
 		expect(NoteLockSession.instance().isMigrating()).toBe(false);
 	});

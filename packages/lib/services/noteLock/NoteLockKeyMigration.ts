@@ -16,7 +16,7 @@ import isNoteLockEnabled from './isNoteLockEnabled';
 import NoteLockKey, { DecryptedNoteLockKey } from './NoteLockKey';
 import NoteLockSession from './NoteLockSession';
 import NoteLockService from './NoteLockService';
-import { reg } from '../../registry';
+import Synchronizer from '../../Synchronizer';
 
 const logger = Logger.create('NoteLockKeyMigration');
 
@@ -67,7 +67,7 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 	const result: NoteLockKeyMigrationResult = { migrated: 0, skipped: 0, failed: 0, awaitingDecryption: 0, failedRevisions: 0 };
 	// A sync download could change a locked note between its load and save below, and the save would overwrite it. Checked
 	// in the same step as setMigrating, so a sync cannot start in between: once migrating, the sync refuses to start.
-	if (reg.syncTarget().isSynchronizing()) throw new Error(_('Please wait until the current synchronisation has finished.'));
+	if (Synchronizer.inProgress()) throw new Error(_('Please wait until the current synchronisation has finished.'));
 	if (backupImportsRunning) throw new Error(_('Please wait until the current import has finished.'));
 	NoteLockSession.instance().setMigrating(true);
 	try {
