@@ -41,14 +41,18 @@ export const createCellSession = (table: TableSource, target: CellLocation) => {
 // Carries post-change coordinates, so it is never mapped.
 export const openCellEffect = StateEffect.define<ActiveCellSession>();
 export const closeCellEffect = StateEffect.define<null>();
-// The cell editor knows its edits belong to the cell, so it states the exact new range.
-// Normalization keeps the table start fixed and supplies the new end before any separator.
-type CellRange = TextRange & { tableTo: number | null };
-export const cellRangeEffect = StateEffect.define<CellRange>();
+// States the exact post-edit range of the cell and the end of its table, before any separator.
+// The table start stays fixed. When layout normalization appends a second range, the last one wins.
+type CellRange = TextRange & { tableTo: number };
+const cellRangeEffect = StateEffect.define<CellRange>();
 // Marks non-structural edits whose changes outside the active cell only adjust padding,
 // delimiters, or a trailing table separator.
 export const cellScopedEdit = Annotation.define<boolean>();
 export const isCellScopedEdit = (tr: Transaction) => !!tr.annotation(cellScopedEdit);
+export const cellEditSpec = (range: CellRange) => ({
+	effects: cellRangeEffect.of(range),
+	annotations: cellScopedEdit.of(true),
+});
 // Marks cells opened automatically when the selection lands inside a rendered table.
 export const implicitCellOpen = Annotation.define<boolean>();
 // Marks whole-table replacements, which old ranges are never mapped through. The value can be the cell a
@@ -87,20 +91,18 @@ export const mapSession = (session: ActiveCellSession, tr: Transaction) => {
 		if (effect.is(cellRangeEffect)) explicitRange = effect.value;
 	}
 
-	if (explicitRange && explicitRange.tableTo !== null) {
+	if (explicitRange) {
 		const { from, to, tableTo } = explicitRange;
 		return { ...session, from, to, tableTo };
 	}
 
 	let inside = true;
 	let coversCellFromOutside = false;
-	if (!explicitRange) {
-		tr.changes.iterChangedRanges((from, to) => {
-			if (from >= session.from && to <= session.to) return;
-			inside = false;
-			coversCellFromOutside ||= from <= session.from && to >= session.to;
-		});
-	}
+	tr.changes.iterChangedRanges((from, to) => {
+		if (from >= session.from && to <= session.to) return;
+		inside = false;
+		coversCellFromOutside ||= from <= session.from && to >= session.to;
+	});
 	if (coversCellFromOutside) return null;
 
 	// Without outer pipes or padding, editing a cell can also
@@ -108,8 +110,6 @@ export const mapSession = (session: ActiveCellSession, tr: Transaction) => {
 	const tableFrom = tr.changes.mapPos(session.tableFrom, inside && session.from === session.tableFrom ? -1 : 1, MapMode.TrackDel);
 	const tableTo = tr.changes.mapPos(session.tableTo, inside && session.to === session.tableTo ? 1 : -1, MapMode.TrackDel);
 	if (tableFrom === null || tableTo === null) return null;
-
-	if (explicitRange) return { ...session, tableFrom, tableTo, from: explicitRange.from, to: explicitRange.to };
 
 	// A root edit belongs to the cell only when it acts on a selection inside it
 	// (formatting, undo, redo). Otherwise the endpoints map inward.

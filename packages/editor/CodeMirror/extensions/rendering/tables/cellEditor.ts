@@ -12,7 +12,7 @@ import { markdownLanguageExtension, markdownOpeningBrackets } from '../../../mar
 import { focusedSelectionColors } from '../../../theme';
 import decoratorExtension from '../../markdownDecorationExtension';
 import { editorSettingsFacet } from '../../editorSettingsExtension';
-import { activeCellField, ActiveCellSession, cellRangeEffect, cellScopedEdit, closeCellEffect, getActiveCell, implicitCellOpen, selectionInCell, structuralTableEdit } from './activeCellState';
+import { activeCellField, ActiveCellSession, cellEditSpec, closeCellEffect, getActiveCell, implicitCellOpen, selectionInCell, structuralTableEdit } from './activeCellState';
 import { cellSyncAnnotation } from './tableSource';
 import { cellContent, minimalTextChange } from '../../../utils/markdown/tableUtils';
 import { moveToAdjacentCell } from './tableEditing';
@@ -305,11 +305,13 @@ class CellEditorPlugin {
 		const session = getActiveCell(this.view.state);
 		if (!session) return;
 		const { length, changes, rootSelection } = cellText(this.view.state, session).encodeEdit(tr);
+		const to = session.from + length;
+		const { effects, annotations } = cellEditSpec({ from: session.from, to, tableTo: session.tableTo + to - session.to });
 		this.view.dispatch({
 			changes,
 			selection: rootSelection(tr.state.selection.main),
-			effects: cellRangeEffect.of({ from: session.from, to: session.from + length, tableTo: null }),
-			annotations: [cellSyncAnnotation.of(true), cellScopedEdit.of(true)],
+			effects,
+			annotations: [cellSyncAnnotation.of(true), annotations],
 			userEvent: tr.annotation(Transaction.userEvent),
 			scrollIntoView: false,
 		});

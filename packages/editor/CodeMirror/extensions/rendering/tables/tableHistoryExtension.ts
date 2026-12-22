@@ -71,7 +71,7 @@ const restoreHistory = EditorState.transactionExtender.of(tr => {
 	const effect = [...tr.effects].reverse().find(effect => effect.is(restoreCell));
 	if (!effect) return null;
 	const { target, structural } = effect.value;
-	const annotations = structuralTableEdit.of(structural);
+	const annotations = structural ? structuralTableEdit.of(structural) : cellScopedEdit.of(true);
 	if (!target) {
 		// A hover button or menu can edit the table while the root cursor is
 		// far away. Keep the control's row visible without reopening a cell.
@@ -92,7 +92,7 @@ const restoreHistory = EditorState.transactionExtender.of(tr => {
 	const { session, selection } = target;
 	if (session.tableTo > tr.newDoc.length) return null;
 	return {
-		annotations: structural ? annotations : [annotations, cellScopedEdit.of(true)],
+		annotations,
 		effects: [
 			openCellEffect.of(session),
 			historySelection.of(selection),
