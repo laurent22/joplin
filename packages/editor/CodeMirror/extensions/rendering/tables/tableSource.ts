@@ -28,7 +28,7 @@ const isParsedThroughNextLine = (state: EditorState, pos: number) => {
 	const { doc } = state;
 	const line = doc.lineAt(pos);
 	const through = line.number < doc.lines ? doc.line(line.number + 1).to : doc.length;
-	// ensureSyntaxTree advances the parse in place, so availability can run ahead of this state's tree.
+	// Check the length too: ensureSyntaxTree calls elsewhere advance the shared parse without updating this state's tree.
 	return syntaxTree(state).length >= through && syntaxTreeAvailable(state, through);
 };
 
