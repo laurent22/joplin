@@ -368,6 +368,7 @@ const renderTables = (context: RenderedContentContext) => {
 		tableTheme,
 		activeCellField,
 		tableIndexField,
+		// Must come before syncActiveCell. Extenders run last to first, so search's close effect wins over an open.
 		tableSearchExtension,
 		tableTransactionFilters,
 		tableHistoryExtension,

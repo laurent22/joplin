@@ -1,0 +1,70 @@
+# Table editor
+
+The Markdown editor can display tables as interactive widgets, with cells that are edited in place. It is shared between desktop and mobile, and is enabled by the `tableEditingEnabled` editor setting.
+
+## Overview
+
+The note's Markdown is the only source of truth. The widget is a rendering of it, and every edit is written straight back to it.
+
+- The **root editor** is the main CodeMirror editor. It owns the document and the undo history.
+- The **session** (`activeCellField`) records which cell is open and its range in the root document. It is part of the root editor state.
+- The **cell editor** is a small CodeMirror editor mounted inside the open cell. It has no history of its own, and is created and destroyed to match the session.
+
+Only top-level tables are rendered. Tables nested in a list or blockquote stay as Markdown, since rewriting them would lose their prefixes.
+
+## Editing a cell
+
+1. The cell editor forwards the change to the root editor. Line breaks become `<br>` and pipes are escaped.
+2. Transaction filters add any padding needed to keep the columns aligned. This is part of the same transaction, so it is undone together with the edit.
+3. The session is updated with the cell's new range.
+4. The widget keeps its DOM, so that the cell editor stays focused and IME composition isn't interrupted.
+
+Commands that change the root document directly, such as formatting, go through the same filters. The result is then copied to the cell editor.
+
+Adding, moving or deleting rows and columns is a **structural edit**: the whole table is replaced and the widget is rebuilt.
+
+## Undo and redo
+
+CodeMirror doesn't run transaction filters on undo and redo. Instead, each table edit stores the open cell and selection from before and after the edit in the history, using `restoreCell`. Undo and redo use it to reopen the right cell.
+
+## Search
+
+When the search panel is open, the table containing the current match is shown as Markdown so that the match is visible. When the panel is closed, the matching cell is opened instead, or outlined if it can't be edited.
+
+## Effects and annotations
+
+The extensions communicate using these effects and annotations on root editor transactions. When adding a new kind of table edit, check which ones it needs.
+
+| Name | Set by | Used by | Meaning |
+|---|---|---|---|
+| `openCellEffect` | Cell navigation, structural edits, `syncActiveCell`, undo/redo | Session, filters, `syncActiveCell` | Opens a cell. Its positions refer to the document after the transaction. |
+| `closeCellEffect` | Leaving a table, structural edits, `syncActiveCell`, search, undo/redo, cell editor | Session, filters, `syncActiveCell` | Closes the open cell. |
+| `cellRangeEffect` | Cell editor, layout filter (with `cellEditSpec`) | Session | The exact range of the cell after the edit. If there are several, the last one is used. |
+| `cellScopedEdit` | Cell editor, layout filter (with `cellEditSpec`), undo/redo | History, decorations | Outside the open cell, only padding, delimiters or the line after the table changed. The widget's DOM can be kept. |
+| `structuralTableEdit` | Structural edits, undo/redo | Session, filters, history, decorations, cell editor | The whole table was replaced. Positions from before the edit must not be mapped through it. |
+| `implicitCellOpen` | `syncActiveCell` | Cell editor | The cell was opened because the selection moved into it. It doesn't take focus from outside the editor, such as from the search panel. |
+| `cellSyncAnnotation` | Cell editor | Session, filters, `syncActiveCell`, IME handling, cell editor | The transaction copies a change between the root and cell editors, and must not be copied back. Also used on the cell editor's own transactions. |
+| `restoreCell` | History | History, `syncActiveCell` | The cell and selection to restore on undo and redo. |
+| `historySelection` | Undo/redo | Cell editor | The selection to apply once the cell has been reopened. |
+
+## Extension order
+
+The order of the extensions in `renderTables.ts` matters. CodeMirror runs transaction extenders from last to first, and each one only sees the original transaction, not what the others added. If both an open and a close effect are added, the last one is used.
+
+`tableSearchExtension` must therefore come before `syncActiveCell`. When a search moves to another cell of the same table, `syncActiveCell` can open that cell while search closes it to show the Markdown. Search needs to win.
+
+## Code
+
+In `packages/editor/CodeMirror`:
+
+- `extensions/rendering/renderTables.ts`: the table widget, and the list of extensions
+- `extensions/rendering/tables/activeCellState.ts`: the session, and most of the effects and annotations
+- `extensions/rendering/tables/tableSource.ts` and `tableIndex.ts`: find the tables in the document
+- `extensions/rendering/tables/cellEditor.ts`: mounts the cell editor and synchronises it with the root editor
+- `extensions/rendering/tables/cellText.ts`: converts between Markdown and the text shown in the cell editor
+- `extensions/rendering/tables/syncActiveCell.ts`: opens a cell when the selection moves into a table
+- `extensions/rendering/tables/tableTransactionFilters.ts`: escapes cell content and aligns the columns
+- `extensions/rendering/tables/tableHistoryExtension.ts`: restores the open cell on undo and redo
+- `extensions/rendering/tables/tableDecorationField.ts`: creates the widgets and decides when their DOM can be kept
+- `extensions/rendering/tables/tableSearchExtension.ts`: shows search matches inside tables
+- `utils/markdown/tableUtils.ts`: parses, edits and serialises tables, without depending on CodeMirror
