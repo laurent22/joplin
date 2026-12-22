@@ -106,7 +106,7 @@ const DialogManager: React.FC<Props> = props => {
 		<Portal>
 			<Modal
 				visible={!!dialogComponents.length}
-				scrollOverflow={true}
+				scrollOverflow={{ keyboardShouldPersistTaps: 'handled' }}
 				containerStyle={styles.modalContainer}
 				backgroundColor={theme.backgroundColorTransparent2}
 				onClose={dialogModels[dialogComponents.length - 1]?.onDismiss}
