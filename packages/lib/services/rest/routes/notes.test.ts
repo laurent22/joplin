@@ -3,6 +3,7 @@ import shim from '../../../shim';
 import { downloadMediaFile, createResourcesFromPaths } from './notes';
 import Setting from '../../../models/Setting';
 import { readFile, readdir, remove, writeFile } from 'fs-extra';
+import { pathToFileURL } from 'url';
 import Resource from '../../../models/Resource';
 import Api, { RequestMethod } from '../Api';
 import Note from '../../../models/Note';
@@ -55,7 +56,7 @@ describe('routes/notes', () => {
 	});
 
 	test('should get file from local drive if protocol allows it', async () => {
-		const url = `file:///${imagePath}`;
+		const url = pathToFileURL(imagePath).href;
 		const originalFileContent = await readFile(imagePath);
 
 		const response = await downloadMediaFile(url, null, ['file:']);
@@ -115,6 +116,34 @@ describe('routes/notes', () => {
 		const files = await readdir(Setting.value('tempDir'));
 		expect(files.length).toBe(0);
 		expect(mediaFilePath).toBe('');
+	});
+
+	test.each([
+		'file://host/share/image.png',
+		'file:////host/share/image.png',
+		'file:///%5C%5C192.168.0.1/share/image.png',
+	])('should not read network paths: %s', async (url) => {
+		const copySpy = jest.spyOn(shim.fsDriver(), 'copy');
+
+		expect(await downloadMediaFile(url, null, ['file:'])).toBe('');
+		expect(copySpy).not.toHaveBeenCalled();
+		copySpy.mockRestore();
+	});
+
+	test.each([
+		{ baseUrl: 'https://example.com/page.html', resourceCount: 0 },
+		{ baseUrl: 'file:///home/user/page.html', resourceCount: 1 },
+	])('should only attach local images when the clipped page is a local file: $baseUrl', async ({ baseUrl, resourceCount }) => {
+		const api = new Api();
+		await Folder.save({ title: 'folder' });
+
+		await api.route(RequestMethod.POST, 'notes', null, JSON.stringify({
+			title: 'clipped',
+			base_url: baseUrl,
+			body_html: `<img src="${pathToFileURL(imagePath).href}">`,
+		}));
+
+		expect((await Resource.all()).length).toBe(resourceCount);
 	});
 
 	test.each([
