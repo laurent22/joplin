@@ -23,6 +23,17 @@ Commands that change the root document directly, such as formatting, go through 
 
 Adding, moving or deleting rows and columns is a **structural edit**: the whole table is replaced and the widget is rebuilt.
 
+## Cell editor lifecycle
+
+The session determines which cell should be open. The cell editor plugin waits until CodeMirror has updated the document view, when the widget DOM is available and the plugin can dispatch transactions again.
+
+- If there is no session, the plugin removes the cell editor.
+- If the editor is still mounted in the same cell, the plugin synchronises its content and selection with the root editor.
+- If the cell has changed or its widget has been rebuilt, the plugin removes the previous editor and mounts a new one in the target cell.
+- If the target cell can't be found, the plugin closes the session.
+
+When a selection change or undo/redo opens a cell, the cell editor leaves focus with any external control that already has it, such as the search panel.
+
 ## Undo and redo
 
 CodeMirror doesn't run transaction filters on undo and redo. Instead, each table edit stores the open cell and selection from before and after the edit in the history, using `restoreCell`. Undo and redo use it to reopen the right cell.
