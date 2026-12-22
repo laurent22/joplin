@@ -51,12 +51,14 @@ export const exitTable = (view: EditorView, table: TextRange, side: 'before' | '
 
 interface Replacement {
 	text: string;
+	// Where to put the root cursor. Null leaves the selection to be mapped.
 	target: CellLocation | null;
-	openTarget: boolean;
+	// Explicitly opens the target, or closes the cell if there is none. Otherwise syncActiveCell decides.
+	updateActiveCell: boolean;
 	origin: CellLocation | null;
 }
 
-const replaceTable = (view: EditorView, source: TableSource, { text, target, openTarget, origin }: Replacement) => {
+const replaceTable = (view: EditorView, source: TableSource, { text, target, updateActiveCell, origin }: Replacement) => {
 	if (view.state.readOnly) return false;
 	const insert = text && needsTableSeparator(view.state.doc, source.to) ? `${text}\n` : text;
 	const ranges = target && resolveTableSource(text, source.from);
@@ -66,13 +68,13 @@ const replaceTable = (view: EditorView, source: TableSource, { text, target, ope
 	view.dispatch({
 		changes: { from: source.from, to: source.to, insert },
 		selection: session ? EditorSelection.cursor(session.to) : undefined,
-		effects: openTarget ? (session ? openCellEffect.of(session) : closeCellEffect.of(null)) : undefined,
+		effects: updateActiveCell ? (session ? openCellEffect.of(session) : closeCellEffect.of(null)) : undefined,
 		annotations: [structuralTableEdit.of(origin ?? target ?? true), isolateHistory.of('full')],
 		userEvent: 'input.table',
 		scrollIntoView: false,
 	});
 	// After the dispatch closes the cell, since focusing the root would otherwise return to it.
-	if (openTarget && !session) focus('tableEditing', view);
+	if (updateActiveCell && !session) focus('tableEditing', view);
 	return true;
 };
 
@@ -83,13 +85,13 @@ export const applyStructuralEdit = (view: EditorView, container: HTMLElement, or
 	if (!edit) return;
 	// Insertions and moves open the target cell. Deletions only follow an active editor.
 	const target = edit.opensCell || getActiveCell(view.state) ? edit.target : null;
-	replaceTable(view, source, { text: edit.text, target, origin, openTarget: true });
+	replaceTable(view, source, { text: edit.text, target, origin, updateActiveCell: true });
 };
 
 // Commands move the root cursor and follow it with the cell editor if active.
 export const applyTableCommand = (view: EditorView, source: TableSource, cell: CellLocation, action: TableAction) => {
 	const edit = editTable(source, cell, action);
-	return !!edit && replaceTable(view, source, { ...edit, origin: null, openTarget: !!getActiveCell(view.state) });
+	return !!edit && replaceTable(view, source, { text: edit.text, target: edit.target, origin: null, updateActiveCell: !!getActiveCell(view.state) });
 };
 
 export const openCellOrAppendRow = (view: EditorView, table: TableSource, target: CellLocation) => {
