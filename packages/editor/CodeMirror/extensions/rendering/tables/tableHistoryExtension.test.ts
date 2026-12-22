@@ -1,6 +1,6 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView, keymap } from '@codemirror/view';
-import { historyKeymap, redo, undo } from '@codemirror/commands';
+import { historyKeymap, isolateHistory, redo, undo } from '@codemirror/commands';
 import { getActiveCell } from './activeCellState';
 import { tableAddRow, tableDeleteColumn, tableDeleteRow } from '../../../editorCommands/tableCommands';
 import { focus } from '@joplin/lib/utils/focusHandler';
@@ -156,6 +156,27 @@ describe('tableHistoryExtension', () => {
 		expect(editor.state.doc.toString()).toBe(source);
 		expect(editor.hasFocus).toBe(true);
 		expect(getActiveCell(editor.state)).toBeNull();
+	});
+
+	test('should return focus to the root when undoing the pipe that turned a line into a table row', async () => {
+		const source = '| a   | b   |\n| --- | --- |\n| x   | y   |\n';
+		const editor = await createEditor(source);
+		editor.dispatch({ selection: EditorSelection.cursor(source.length) });
+		withoutParseTimeout(() => {
+			type(editor, 'a');
+			// Undo only the pipe, as when there is a pause before typing it.
+			editor.dispatch({ annotations: isolateHistory.of('full') });
+			type(editor, '|');
+		});
+		expect(getActiveCell(editor.state)).toMatchObject({ row: 2, column: 0 });
+		expect(cellEditor(editor)!.hasFocus).toBe(true);
+
+		withoutParseTimeout(() => pressKey(cellEditor(editor)!, 'z', { ctrlKey: true }));
+		expect(editor.state.doc.toString()).toBe(`${source}a`);
+		expect(getActiveCell(editor.state)).toBeNull();
+		expect(cellElement(editor, 2, 0)).toBeNull();
+		expect(editor.hasFocus).toBe(true);
+		expect(editor.state.selection.main.head).toBe(source.length + 1);
 	});
 
 	test('should restore the cell when undoing a row move, even after switching cells', async () => {

@@ -105,13 +105,12 @@ const makeCellRange = (line: string, gapFrom: number, gapTo: number, offset: num
 	};
 };
 
-const splitRowSource = (line: string, offset: number) => {
+const splitRowSource = (line: string, offset: number, delimiters: number[]) => {
 	let start = 0;
 	while (start < line.length && isLayoutChar(line[start])) start++;
 	let end = line.length;
 	while (end > start && isLayoutChar(line[end - 1])) end--;
 
-	const delimiters = scanTableDelimiters(line);
 	const lastPipe = delimiters[delimiters.length - 1];
 	// A lone pipe is a leading pipe, not a trailing one.
 	const hasTrailingPipe = lastPipe === end - 1 && lastPipe !== start;
@@ -135,7 +134,10 @@ export const resolveTableSource = (text: string, from: number) => {
 		const line = lines[i];
 		if (line.trim().length === 0) return null;
 		const lineTo = lineFrom + line.length;
-		const cells = splitRowSource(line, lineFrom);
+		const delimiters = scanTableDelimiters(line);
+		// Matches getTableRange, so an open cell can't keep plain text below the table as a row.
+		if (i > 1 && !delimiters.length) return null;
+		const cells = splitRowSource(line, lineFrom, delimiters);
 		if (i === 1 && (!isDelimiterRow(line) || cells.length !== columnCount)) {
 			return null;
 		}
