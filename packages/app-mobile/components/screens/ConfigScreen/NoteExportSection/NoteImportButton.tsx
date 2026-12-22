@@ -83,7 +83,8 @@ const NoteImportButton: FunctionComponent<Props> = props => {
 		if (props.format === 'txt') validExtensions = textImportExtensions;
 
 		// importFiles[0].fileName can be null on iOS
-		const sourceFileName = importFiles[0].fileName ?? basename(sourceFilePath);
+		// On Android the name comes from the document provider, which may be another app, and can contain "../"
+		const sourceFileName = basename(importFiles[0].fileName ?? sourceFilePath);
 		const extension = fileExtension(sourceFileName).toLowerCase();
 
 		if (!validExtensions.includes(extension)) {
