@@ -12,7 +12,7 @@ import { markdownLanguageExtension, markdownOpeningBrackets } from '../../../mar
 import { focusedSelectionColors } from '../../../theme';
 import decoratorExtension from '../../markdownDecorationExtension';
 import { editorSettingsFacet } from '../../editorSettingsExtension';
-import { activeCellField, ActiveCellSession, cellEditSpec, closeCellEffect, getActiveCell, implicitCellOpen, selectionInCell, structuralTableEdit } from './activeCellState';
+import { activeCellField, ActiveCellSession, cellEditSpec, closeCellEffect, getActiveCell, implicitCellOpen, rangeInCell, structuralTableEdit } from './activeCellState';
 import { cellSyncAnnotation } from './tableSource';
 import { cellContent, minimalTextChange } from '../../../utils/markdown/tableUtils';
 import { moveToAdjacentCell } from './tableEditing';
@@ -215,7 +215,7 @@ class CellEditorPlugin {
 
 	private localSelection(session: ActiveCellSession, toLocal: (pos: number, side: number)=> number) {
 		const selection = this.view.state.selection.main;
-		if (!selectionInCell(selection, session)) return null;
+		if (!rangeInCell(selection, session)) return null;
 		return EditorSelection.single(toLocal(selection.anchor, -1), toLocal(selection.head, -1));
 	}
 

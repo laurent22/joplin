@@ -2,7 +2,7 @@ import { Annotation, EditorState, Transaction } from '@codemirror/state';
 import { isolateHistory } from '@codemirror/commands';
 import { setNoteIdEffect } from '../../selectedNoteIdExtension';
 import { cellAtPosition } from '../../../utils/markdown/tableUtils';
-import { closeCellEffect, createCellSession, getActiveCell, implicitCellOpen, openCellEffect, selectionInCell } from './activeCellState';
+import { closeCellEffect, createCellSession, getActiveCell, implicitCellOpen, openCellEffect, rangeInCell } from './activeCellState';
 import { restoresCell } from './tableHistoryExtension';
 import { tableContaining } from './tableIndex';
 import { getRenderedTables } from './tableDecorationField';
@@ -29,7 +29,7 @@ const syncActiveCell = EditorState.transactionExtender.of(tr => {
 	if (isNativeSelection && sel.empty && (sel.head === table.from || sel.head === table.to)) return null;
 
 	const active = getActiveCell(tr.state);
-	if (active && selectionInCell(sel, active)) return null;
+	if (active && rangeInCell(sel, active)) return null;
 
 	// Only activate when the selection/doc moved or the table newly became rendered,
 	// so an unrelated effect does not reopen a closed cell.
@@ -40,7 +40,7 @@ const syncActiveCell = EditorState.transactionExtender.of(tr => {
 
 	const target = cellAtPosition(table, sel.from, sel.empty ? 'header' : 'ignore');
 	const session = target && createCellSession(table, target);
-	if (!session || (!sel.empty && !selectionInCell(sel, session))) {
+	if (!session || (!sel.empty && !rangeInCell(sel, session))) {
 		return active ? { effects: closeCellEffect.of(null) } : null;
 	}
 

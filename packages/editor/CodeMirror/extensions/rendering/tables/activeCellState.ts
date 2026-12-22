@@ -73,14 +73,14 @@ const isSessionValid = (state: EditorState, session: ActiveCellSession) => {
 	return isLayout(table.text.slice(cell.gapFrom, from)) && isLayout(table.text.slice(to, cell.gapTo));
 };
 
-export const selectionInCell = (range: TextRange, session: ActiveCellSession) => {
+export const rangeInCell = (range: TextRange, session: ActiveCellSession) => {
 	return range.from >= session.from && range.to <= session.to;
 };
 
 export const changesInCell = (changes: ChangeSet, session: ActiveCellSession) => {
 	let inside = true;
 	changes.iterChangedRanges((from, to) => {
-		if (from < session.from || to > session.to) inside = false;
+		inside &&= rangeInCell({ from, to }, session);
 	});
 	return inside;
 };
@@ -99,7 +99,7 @@ export const mapSession = (session: ActiveCellSession, tr: Transaction) => {
 	let inside = true;
 	let coversCellFromOutside = false;
 	tr.changes.iterChangedRanges((from, to) => {
-		if (from >= session.from && to <= session.to) return;
+		if (rangeInCell({ from, to }, session)) return;
 		inside = false;
 		coversCellFromOutside ||= from <= session.from && to >= session.to;
 	});
@@ -113,7 +113,7 @@ export const mapSession = (session: ActiveCellSession, tr: Transaction) => {
 
 	// A root edit belongs to the cell only when it acts on a selection inside it
 	// (formatting, undo, redo). Otherwise the endpoints map inward.
-	if (inside && selectionInCell(tr.startState.selection.main, session)) {
+	if (inside && rangeInCell(tr.startState.selection.main, session)) {
 		return { ...session, tableFrom, tableTo, from: tr.changes.mapPos(session.from, -1), to: tr.changes.mapPos(session.to, 1) };
 	}
 

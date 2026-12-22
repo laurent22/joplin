@@ -2,7 +2,7 @@ import { EditorSelection, EditorState, Transaction } from '@codemirror/state';
 import { normalizeAfterEdit } from '../../../utils/markdown/tableUtils';
 import { getActiveTable } from './tableIndex';
 import { cellSyncAnnotation, needsTableSeparator } from './tableSource';
-import { cellEditSpec, changesInCell, closeCellEffect, getActiveCell, mapSession, openCellEffect, selectionInCell, structuralTableEdit } from './activeCellState';
+import { cellEditSpec, changesInCell, closeCellEffect, getActiveCell, mapSession, openCellEffect, rangeInCell, structuralTableEdit } from './activeCellState';
 import { cellEncodingChanges } from './cellText';
 
 const resolveCellEdit = (tr: Transaction) => {
@@ -35,7 +35,7 @@ const normalizeTableLayout = EditorState.transactionFilter.of(tr => {
 	if (!edit) return tr;
 	const { session, active } = edit;
 	const selection = tr.newSelection.main;
-	if (tr.newSelection.ranges.length !== 1 || !selectionInCell(selection, active)) return tr;
+	if (tr.newSelection.ranges.length !== 1 || !rangeInCell(selection, active)) return tr;
 
 	const doc = tr.startState.doc;
 	const source = getActiveTable(tr.startState)?.table;
