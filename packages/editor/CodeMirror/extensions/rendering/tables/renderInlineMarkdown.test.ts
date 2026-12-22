@@ -94,8 +94,6 @@ describe('renderInlineMarkdown', () => {
 	])('should strip dangerous href schemes: %s', (input) => {
 		const div = render(input);
 		expect(div.textContent).toBe('click');
-		// DOMPurify may keep the anchor element but must remove the unsafe
-		// href so clicking it does nothing.
 		expect(div.querySelector('a[href]')).toBeNull();
 		expect(div.querySelector('script')).toBeNull();
 	});

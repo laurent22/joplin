@@ -204,7 +204,6 @@ class TableWidget extends WidgetType {
 					e.clientY < container.getBoundingClientRect().top + container.clientHeight) {
 					exitTable(view, range, 'after');
 				}
-				return;
 			}
 		});
 

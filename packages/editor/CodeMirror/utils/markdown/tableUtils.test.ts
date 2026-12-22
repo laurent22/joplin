@@ -24,7 +24,7 @@ describe('tableUtils', () => {
 	const parse = (text: string) => tableFromSource(resolveTableSource(text, 0)!);
 
 	test('should pad cells and delimiters according to column alignment', () => {
-		const table = parse('| left | center | right | none |\n|:--|:--:|--:|---|\n| a | a | a | a |\n| ab | ab | ab | ab |')!;
+		const table = parse('| left | center | right | none |\n|:--|:--:|--:|---|\n| a | a | a | a |\n| ab | ab | ab | ab |');
 		expect(serializeTable(table)).toBe([
 			'| left | center | right | none |',
 			'| :--- | :----: | ----: | ---- |',
@@ -130,8 +130,6 @@ describe('tableUtils', () => {
 		expect(cellAtPosition(source, marker, 'ignore')).toBeNull();
 		expect(cellAtPosition(source, marker, 'header')).toEqual({ row: 0, column: 1 });
 	});
-
-	// resolveTableSource
 
 	const bodyCellSlices = (text: string) => {
 		const ranges = resolveTableSource(text, 0)!;

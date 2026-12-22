@@ -414,8 +414,6 @@ const addColumn = (table: Table, afterIndex: number) => {
 	return { header: newHeader, alignments: newAlignments, body: newBody };
 };
 
-// Delete a body row at the given index.
-// Returns null if the index is past the last body row.
 const deleteRow = (table: Table, rowIndex: number) => {
 	if (rowIndex >= table.body.length) return null;
 
@@ -423,8 +421,6 @@ const deleteRow = (table: Table, rowIndex: number) => {
 	return { ...table, body: newBody };
 };
 
-// Delete a column at the given index.
-// Returns null if the index is out of range.
 const deleteColumn = (table: Table, colIndex: number) => {
 	const colCount = table.header.cells.length;
 	if (colIndex < 0 || colIndex >= colCount) return null;
