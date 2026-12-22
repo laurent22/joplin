@@ -197,10 +197,7 @@ export const withBackupImportRunning = async <T>(format: string, run: ()=> Promi
 
 // A run rewrites locked notes, so a sync download meanwhile could be overwritten by it. The run checks the other way round.
 export const checkNoteLockMigrationNotRunning = () => {
-	if (!NoteLockSession.instance().isMigrating()) return;
-	throw new Error(isNoteLockEnabled()
-		? _('Synchronisation is disabled until the migration of your locked notes is finished.')
-		: _('Synchronisation is disabled until the migration of your locked notes is finished. Enable the note lock feature to finish it.'));
+	if (NoteLockSession.instance().isMigrating()) throw new Error(_('Synchronisation is disabled until the migration of your locked notes is finished.'));
 };
 
 // Runs in the background once the passwords are accepted, so the app stays usable, and reports its progress for the
