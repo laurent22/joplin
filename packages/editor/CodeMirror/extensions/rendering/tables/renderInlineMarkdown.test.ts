@@ -7,7 +7,7 @@ import createEditorSettings from '../../../../testing/createEditorSettings';
 import visibleEditorText from '../../../testing/visibleEditorText';
 import { getActiveCell } from './activeCellState';
 import renderInlineMarkdown from './renderInlineMarkdown';
-import { cellElement, cellTextElement, cleanupEditors, createEditor, openCellByClick, pressKey, type } from '../../../testing/tableTestUtils';
+import { cellElement, cellTextElement, cleanupEditors, closeCell, createEditor, openCellByClick, type } from '../../../testing/tableTestUtils';
 
 describe('renderInlineMarkdown', () => {
 	const render = (source: string, state = EditorState.create()) => {
@@ -232,7 +232,7 @@ describe('renderInlineMarkdown', () => {
 		checkFormatting(nested.contentDOM);
 		expect(visibleEditorText(nested)).toBe('x2 old end');
 		type(nested, '!');
-		pressKey(nested, 'Escape');
+		closeCell(editor);
 		checkFormatting(staticCell());
 		expect(staticCell().textContent).toBe('x2 old end!');
 	});

@@ -83,7 +83,7 @@ const syncActiveCell = (tableDecorations: StateField<DecorationSet>) => EditorSt
 	if (active && selectionInCell(sel, active)) return null;
 
 	// Only activate when the selection/doc moved or the table newly became rendered,
-	// so an unrelated effect does not reopen a cell closed with Escape.
+	// so an unrelated effect does not reopen a closed cell.
 	if (!tr.selection && !tr.docChanged) {
 		const beforeDecorations = tr.startState.field(tableDecorations, false);
 		const before = beforeDecorations && tableDecorationContaining(beforeDecorations, sel.from, sel.to);

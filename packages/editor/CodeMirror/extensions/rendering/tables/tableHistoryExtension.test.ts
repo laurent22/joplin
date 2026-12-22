@@ -4,7 +4,7 @@ import { historyKeymap, redo, undo } from '@codemirror/commands';
 import { getActiveCell } from './activeCellState';
 import { tableAddRow, tableDeleteColumn, tableDeleteRow } from '../../../editorCommands/tableCommands';
 import { focus } from '@joplin/lib/utils/focusHandler';
-import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextMenuItem, clickElement, createEditor, nextFrame, openCellByClick, pressKey, type } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextMenuItem, clickElement, closeCell, createEditor, nextFrame, openCellByClick, pressKey, type } from '../../../testing/tableTestUtils';
 
 describe('tableHistoryExtension', () => {
 	afterEach(cleanupEditors);
@@ -48,12 +48,15 @@ describe('tableHistoryExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
-	test.each(['Escape', 'Tab'])('undo and redo refresh the rendered cell after %s', async key => {
+	test.each([
+		{ label: 'closing the cell', leave: closeCell },
+		{ label: 'Tab', leave: (editor: EditorView) => pressKey(cellEditor(editor)!, 'Tab') },
+	])('undo and redo refresh the rendered cell after $label', async ({ leave }) => {
 		const editor = await createEditor('| a   | b   |\n| --- | --- |\n| abc | y   |');
 		const rendered = () => cellTextElement(editor, 1, 0).textContent;
 		const nested = openCellByClick(editor, 1, 0);
 		type(nested, 'd');
-		pressKey(nested, key);
+		leave(editor);
 		expect(rendered()).toBe('abcd');
 
 		undo(editor);
@@ -64,7 +67,7 @@ describe('tableHistoryExtension', () => {
 		redo(editor);
 		expect(editor.state.doc.line(3).text).toBe('| abcd | y   |');
 		expect(cellEditor(editor)!.state.doc.toString()).toBe('abcd');
-		pressKey(cellEditor(editor)!, 'Escape');
+		closeCell(editor);
 		expect(rendered()).toBe('abcd');
 	});
 

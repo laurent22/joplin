@@ -9,7 +9,7 @@ import { editorSettingsFacet, setEditorSettingsEffect } from '../../editorSettin
 import { showLinkEditorEffect } from '../../../utils/handleLinkEditRequests';
 import { EditorKeymap } from '../../../../types';
 import { focus } from '@joplin/lib/utils/focusHandler';
-import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickElement, createEditor, nextFrame, openCellByClick, pressKey, simpleTable, type } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickElement, closeCell, createEditor, nextFrame, openCellByClick, pressKey, simpleTable, type } from '../../../testing/tableTestUtils';
 
 describe('cellEditor', () => {
 	afterEach(cleanupEditors);
@@ -302,10 +302,8 @@ describe('cellEditor', () => {
 		type(nested, ' z ');
 		const afterTyping = editor.state.doc.toString();
 
-		pressKey(nested, 'Escape');
+		closeCell(editor);
 		expect(getActiveCell(editor.state)).toBeNull();
-		expect(editor.hasFocus).toBe(false);
-		expect(editor.dom.contains(document.activeElement)).toBe(false);
 		expect(editor.state.doc.toString()).toBe(afterTyping);
 		expect(editor.dom.querySelector('.cm-tw-editor')).toBeNull();
 
@@ -649,7 +647,7 @@ describe('cellEditor', () => {
 		pressKey(first, 'Tab');
 		expect(editor.contentDOM.getAttribute('tabindex')).toBe('-1');
 
-		pressKey(cellEditor(editor)!, 'Escape');
+		closeCell(editor);
 		expect(editor.contentDOM.getAttribute('tabindex')).toBe(initial);
 	});
 
@@ -715,9 +713,10 @@ describe('cellEditor', () => {
 		else expect(session).toBeNull();
 	});
 
-	test('an unrelated effect does not reopen a cell closed with Escape', async () => {
+	test('an unrelated effect does not reopen a closed cell', async () => {
 		const editor = await createEditor(selectionSource);
-		pressKey(openCellByClick(editor, 1, 0), 'Escape');
+		openCellByClick(editor, 1, 0);
+		closeCell(editor);
 		expect(getActiveCell(editor.state)).toBeNull();
 		const settings = editor.state.facet(editorSettingsFacet)!;
 		editor.dispatch({ effects: setEditorSettingsEffect.of({ ...settings }) });

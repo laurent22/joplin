@@ -15,7 +15,7 @@ import { editorSettingsFacet } from '../../editorSettingsExtension';
 import { activeCellField, ActiveCellSession, cellRangeEffect, cellScopedEdit, closeCellEffect, getActiveCell, implicitCellOpen, selectionInCell, structuralTableEdit } from './activeCellState';
 import { cellSyncAnnotation } from './tableSource';
 import { minimalTextChange } from '../../../utils/markdown/tableUtils';
-import { closeCell, getActiveTable, moveToAdjacentCell } from './tableEditing';
+import { getActiveTable, moveToAdjacentCell } from './tableEditing';
 import { handleCellEnter, moveCellHorizontally, moveCellVertically } from './cellNavigation';
 import { historySelection } from './tableHistoryExtension';
 import { cellText, cellTextFilter } from './cellText';
@@ -379,7 +379,6 @@ class CellEditorPlugin {
 			Prec.high(keymap.of([
 				{ key: 'Tab', run: handleTab(1), shift: handleTab(-1) },
 				{ key: 'Enter', run: nested => isTouchDevice(nested) ? insertNewline(nested) : handleCellEnter(root), shift: insertNewline },
-				{ key: 'Escape', run: () => { closeCell(root); return true; } },
 				{ key: 'ArrowLeft', run: nested => moveCellHorizontally(root, nested, -1) },
 				{ key: 'ArrowRight', run: nested => moveCellHorizontally(root, nested, 1) },
 				{ key: 'ArrowUp', run: nested => moveCellVertically(root, nested, -1) },

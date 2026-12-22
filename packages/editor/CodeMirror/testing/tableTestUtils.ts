@@ -8,7 +8,7 @@ import renderTables from '../extensions/rendering/renderTables';
 import { RenderedContentContext } from '../extensions/rendering/types';
 import { EditorSettings } from '../../types';
 import { cellTextClass } from '../extensions/rendering/tables/tableDom';
-import { activeCellField, createCellSession, getActiveCell, openCellEffect } from '../extensions/rendering/tables/activeCellState';
+import { activeCellField, closeCellEffect, createCellSession, getActiveCell, openCellEffect } from '../extensions/rendering/tables/activeCellState';
 import { readTableSource } from '../extensions/rendering/tables/tableSource';
 
 interface CreateEditorOptions {
@@ -94,6 +94,10 @@ export const clickContextMenuItem = (editor: EditorView, row: number, column: nu
 export const openCellByClick = (editor: EditorView, row: number, column: number) => {
 	clickElement(cellElement(editor, row, column));
 	return cellEditor(editor);
+};
+
+export const closeCell = (editor: EditorView) => {
+	editor.dispatch({ effects: closeCellEffect.of(null) });
 };
 
 export const type = (nested: EditorView, text: string) => {

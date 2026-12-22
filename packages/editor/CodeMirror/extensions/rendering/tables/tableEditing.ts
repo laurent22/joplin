@@ -1,7 +1,7 @@
 import { EditorSelection, EditorState } from '@codemirror/state';
 import { isolateHistory } from '@codemirror/commands';
 import { EditorView } from '@codemirror/view';
-import { blur, focus } from '@joplin/lib/utils/focusHandler';
+import { focus } from '@joplin/lib/utils/focusHandler';
 import {
 	adjacentCell, CellLocation, editTable, resolveTableSource,
 	TableAction, TableSource,
@@ -28,15 +28,6 @@ export const openCell = (view: EditorView, table: TableSource, target: CellLocat
 		scrollIntoView: false,
 	});
 	return true;
-};
-
-export const closeCell = (view: EditorView) => {
-	if (!getActiveCell(view.state)) return;
-	const active = view.dom.ownerDocument.activeElement;
-	if (active && view.dom.contains(active)) {
-		blur('tableEditing', active);
-	}
-	view.dispatch({ effects: closeCellEffect.of(null) });
 };
 
 export const exitTable = (view: EditorView, table: TextRange, side: 'before' | 'after') => {
