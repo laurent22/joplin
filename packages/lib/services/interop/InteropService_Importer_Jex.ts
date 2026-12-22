@@ -28,18 +28,21 @@ export default class InteropService_Importer_Jex extends InteropService_Importer
 
 		const importer = new InteropService_Importer_Raw();
 		await importer.init(tempDir, this.options_);
-		try {
-			result = await importer.exec(result);
-		} catch (importError) {
+		const cleanupTempDir = async () => {
 			try {
 				await shim.fsDriver().remove(tempDir);
 			} catch (cleanupError) {
 				logger.warn('Could not remove temporary JEX import directory:', tempDir, cleanupError);
 			}
+		};
+		try {
+			result = await importer.exec(result);
+		} catch (importError) {
+			await cleanupTempDir();
 			throw importError;
 		}
 
-		await shim.fsDriver().remove(tempDir);
+		await cleanupTempDir();
 
 		return result;
 	}
