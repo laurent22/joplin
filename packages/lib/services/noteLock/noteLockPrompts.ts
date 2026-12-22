@@ -48,7 +48,7 @@ export const unlockNoteLockSession = async (prompts: NoteLockPrompts) => {
 // Throws a cancelled error when the user cancels any step, so the whole import stops.
 export const promptForImportedNoteLockKey = async (backupKey: MasterKeyEntity, prompts: NoteLockPrompts): Promise<DecryptedNoteLockKey|null> => {
 	if (!isNoteLockEnabled()) {
-		const answer = await shim.showMessageBox(_('This backup contains locked notes, but the note lock feature is turned off. If you continue, the notes will be imported unchanged and cannot be read while note lock is off. Enable the note lock feature before importing to update them. Continue importing as is?'), {
+		const answer = await shim.showMessageBox(_('This backup contains locked notes, but the note lock feature is turned off. If the notes require migration to a different note lock key, continuing now will import them unchanged and leave them permanently unreadable. Enable the note lock feature before importing to migrate them. Continue importing as is?'), {
 			buttons: [_('Yes'), _('No')],
 			cancelId: 1,
 		});
