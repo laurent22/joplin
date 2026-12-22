@@ -547,6 +547,18 @@ describe('SearchEngine', () => {
 		expect((await engine.search('"[ ]"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(2);
 	}));
 
+	it('should escape regular expression metacharacters in basic search', (async () => {
+		await Note.save({ title: 'C++ guide' });
+		await Note.save({ title: 'func(test)' });
+		await Note.save({ title: '[todo] item' });
+
+		await engine.syncTables();
+
+		expect((await engine.search('"C++"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(1);
+		expect((await engine.search('"func(test"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(1);
+		expect((await engine.search('"[todo"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(1);
+	}));
+
 	it('should not mistake cyrillic "l" for latin "n"', (async () => {
 		const n1 = await Note.save({ title: 'latin n', body: 'n' });
 		const n2 = await Note.save({ title: 'cyrillic l', body: 'л' });
