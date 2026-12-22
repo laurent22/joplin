@@ -2,9 +2,10 @@ import { syntaxTree } from '@codemirror/language';
 import { searchPanelOpen, setSearchQuery } from '@codemirror/search';
 import { EditorState, MapMode, StateField, Transaction } from '@codemirror/state';
 import { Decoration, EditorView, ViewPlugin, ViewUpdate } from '@codemirror/view';
-import { cellAtPosition, CellLocation, TextRange } from '../../../utils/markdown/tableUtils';
+import { cellAtPosition, CellLocation, TableSource, TextRange } from '../../../utils/markdown/tableUtils';
 import { closeCellEffect, getActiveCell } from './activeCellState';
-import { findTableRange, readTableSource, tableTreeReady } from './tableSource';
+import { tableSourceAt } from './tableIndex';
+import { readTableSource, tableTreeReady } from './tableSource';
 import { cellElementAt, findTableContainer } from './tableDom';
 
 const sourceLineClass = 'cm-tw-source';
@@ -13,13 +14,13 @@ const sourceLine = Decoration.line({ class: sourceLineClass });
 
 type TableSearchState =
 	| { type: 'pending' }
-	| { type: 'revealed'; range: TextRange }
+	| { type: 'revealed'; table: TableSource }
 	| { type: 'outlined'; tableFrom: number; target: CellLocation }
 	| null;
 
-const revealedRange = (search: TableSearchState) => search?.type === 'revealed' ? search.range : null;
+const revealedTable = (search: TableSearchState) => search?.type === 'revealed' ? search.table : null;
 
-export const getRevealedTable = (state: EditorState) => revealedRange(state.field(tableSearchState, false) ?? null);
+export const getRevealedTable = (state: EditorState) => revealedTable(state.field(tableSearchState, false) ?? null);
 
 // Opening Find with a selection seeds the query from the selected text.
 const isSearchNavigation = (tr: Transaction) => tr.isUserEvent('select.search')
@@ -35,27 +36,26 @@ const overlapsRange = (selection: TextRange, range: TextRange) => selection.from
 	? selection.from >= range.from && selection.from <= range.to
 	: selection.from < range.to && selection.to > range.from;
 
-const mapRevealedTable = (previous: TextRange, tr: Transaction) => {
+const mapRevealedTable = (previous: TableSource, tr: Transaction) => {
 	const selection = tr.newSelection.main;
 	for (const [fromAssoc, toAssoc] of [[1, -1], [-1, 1]] as const) {
 		const from = tr.changes.mapPos(previous.from, fromAssoc, MapMode.TrackDel);
 		const to = tr.changes.mapPos(previous.to, toAssoc, MapMode.TrackDel);
-		if (from !== null && to !== null && overlapsRange(selection, { from, to })
-			&& readTableSource(tr.state.doc, { from, to })) {
-			return { from, to };
-		}
+		if (from === null || to === null || !overlapsRange(selection, { from, to })) continue;
+		const table = readTableSource(tr.state.doc, { from, to });
+		if (table) return table;
 	}
 	return null;
 };
 
-const resolveSearchTable = (tr: Transaction, revealed: TextRange | null) => {
+const resolveSearchTable = (tr: Transaction, revealed: TableSource | null) => {
 	const { state } = tr;
 	const selection = tr.newSelection.main;
 	const positions = [selection.from];
 	if (selection.to > selection.from) positions.push(selection.to - 1);
 	for (const pos of positions) {
-		const range = findTableRange(state, pos);
-		if (range && overlapsRange(selection, range)) return range;
+		const table = tableSourceAt(state, pos);
+		if (table && overlapsRange(selection, table)) return table;
 	}
 	// During replacement the old table may still be readable before Lezer catches up.
 	if (tr.docChanged) return revealed && mapRevealedTable(revealed, tr);
@@ -68,7 +68,7 @@ const tableSearchState = StateField.define<TableSearchState>({
 		if (getActiveCell(tr.state)) return null;
 		const panelOpen = searchPanelOpen(tr.state);
 		const selection = tr.newSelection.main;
-		const revealed = revealedRange(previous);
+		const revealed = revealedTable(previous);
 		const navigating = isSearchNavigation(tr);
 
 		if (panelOpen && revealed && !tr.docChanged) {
@@ -82,18 +82,17 @@ const tableSearchState = StateField.define<TableSearchState>({
 		}
 
 		if (!panelOpen && (tr.newSelection.ranges.length !== 1 || selection.empty || tr.isUserEvent('input.replace'))) return null;
-		const range = resolveSearchTable(tr, revealed);
-		if (range === 'pending') return { type: 'pending' };
-		if (!range) return null;
-		if (panelOpen) return { type: 'revealed', range };
+		const table = resolveSearchTable(tr, revealed);
+		if (table === 'pending') return { type: 'pending' };
+		if (!table) return null;
+		if (panelOpen) return { type: 'revealed', table };
 
-		const source = readTableSource(tr.state.doc, range);
-		const target = source && cellAtPosition(source, Math.max(selection.from, range.from), 'header');
-		return target ? { type: 'outlined', tableFrom: range.from, target } : null;
+		const target = cellAtPosition(table, Math.max(selection.from, table.from), 'header');
+		return target ? { type: 'outlined', tableFrom: table.from, target } : null;
 	},
 	provide: field => [
 		EditorView.decorations.compute([field, 'doc'], state => {
-			const table = revealedRange(state.field(field));
+			const table = revealedTable(state.field(field));
 			if (!table) return Decoration.none;
 			const lines = [];
 			for (let pos = table.from; pos <= table.to; pos = state.doc.lineAt(pos).to + 1) {

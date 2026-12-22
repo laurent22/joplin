@@ -1,7 +1,7 @@
 import { Annotation, ChangeSet, EditorState, MapMode, StateEffect, StateField, Transaction } from '@codemirror/state';
 import { CellLocation, TableSource, TextRange } from '../../../utils/markdown/tableUtils';
 import { setNoteIdEffect } from '../../selectedNoteIdExtension';
-import { cellSyncAnnotation, findTableRange, readActiveTable, readTableSource } from './tableSource';
+import { cellSyncAnnotation, readTableSource } from './tableSource';
 
 // All positions are absolute offsets into the root document. [from, to] is the editable range:
 // the cell's text, including any edge spaces typed during this session.
@@ -32,8 +32,8 @@ export const createCellSession = (table: TableSource, target: CellLocation) => {
 		tableTo: table.to,
 		row: target.row,
 		column: target.column,
-		from: cell.contentFrom,
-		to: cell.contentTo,
+		from: table.from + cell.contentFrom,
+		to: table.from + cell.contentTo,
 		opening: {},
 	};
 };
@@ -59,11 +59,14 @@ export const structuralTableEdit = Annotation.define<StructuralEdit>();
 const isLayout = (text: string) => /^[ \t]*$/.test(text);
 
 const isSessionValid = (state: EditorState, session: ActiveCellSession) => {
-	const { doc } = state;
-	const table = readActiveTable(doc, session);
+	// The index depends on the active cell, so it can't be used here.
+	const table = readTableSource(state.doc, { from: session.tableFrom, to: session.tableTo });
 	const cell = table && sessionCell(table, session);
-	if (!cell || session.from > session.to || session.from < cell.gapFrom || session.to > cell.gapTo) return false;
-	return isLayout(doc.sliceString(cell.gapFrom, session.from)) && isLayout(doc.sliceString(session.to, cell.gapTo));
+	if (!cell) return false;
+	const from = session.from - table.from;
+	const to = session.to - table.from;
+	if (from > to || from < cell.gapFrom || to > cell.gapTo) return false;
+	return isLayout(table.text.slice(cell.gapFrom, from)) && isLayout(table.text.slice(to, cell.gapTo));
 };
 
 export const selectionInCell = (range: TextRange, session: ActiveCellSession) => {
@@ -150,16 +153,3 @@ export const activeCellField = StateField.define<ActiveCellSession | null>({
 });
 
 export const getActiveCell = (state: EditorState) => state.field(activeCellField, false) ?? null;
-
-export const tableRangeAt = (state: EditorState, pos: number) => {
-	const session = getActiveCell(state);
-	if (session && pos >= session.tableFrom && pos <= session.tableTo) {
-		return { from: session.tableFrom, to: session.tableTo };
-	}
-	return findTableRange(state, pos);
-};
-
-export const tableSourceAt = (state: EditorState, pos: number) => {
-	const range = tableRangeAt(state, pos);
-	return range && readTableSource(state.doc, range);
-};

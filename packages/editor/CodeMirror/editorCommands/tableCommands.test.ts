@@ -1,7 +1,8 @@
 import { EditorSelection, EditorState } from '@codemirror/state';
 import createTestEditor from '../testing/createTestEditor';
 import { cleanupEditors, trackEditor } from '../testing/tableTestUtils';
-import { activeCellField, tableSourceAt } from '../extensions/rendering/tables/activeCellState';
+import { activeCellField } from '../extensions/rendering/tables/activeCellState';
+import { tableIndexField, tableSourceAt } from '../extensions/rendering/tables/tableIndex';
 import { openCell } from '../extensions/rendering/tables/tableEditing';
 import { tableAddRow, tableDeleteRow, tableNextCell, tablePreviousCell } from './tableCommands';
 
@@ -13,7 +14,7 @@ describe('tableCommands', () => {
 	const tableAtCursor = (state: EditorState) => tableSourceAt(state, state.selection.main.head);
 
 	it('wraps between rows in both directions and only appends past the last cell', async () => {
-		const doc = '| A | B |\n|---|---|\n| x | y |';
+		const doc = 'Intro\n\n| A | B |\n|---|---|\n| x | y |';
 		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
 		expect(tablePreviousCell(editor)).toBe(false);
 		expect(tableNextCell(editor)).toBe(true);
@@ -28,7 +29,7 @@ describe('tableCommands', () => {
 		expect(tableNextCell(editor)).toBe(true);
 		const table = tableAtCursor(editor.state)!;
 		expect(table.rows).toHaveLength(3);
-		expect(editor.state.selection.main.head).toBe(table.rows[2].cells[0].contentFrom);
+		expect(editor.state.selection.main.head).toBe(table.from + table.rows[2].cells[0].contentFrom);
 	});
 
 	it('navigates across ragged rows in both directions', async () => {
@@ -62,7 +63,7 @@ describe('tableCommands', () => {
 
 	it('uses the active cell session when the root selection is elsewhere in the table', async () => {
 		const doc = '| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |';
-		const editor = await createEditor(doc, EditorSelection.cursor(0), ['Table'], [activeCellField]);
+		const editor = await createEditor(doc, EditorSelection.cursor(0), ['Table'], [activeCellField, tableIndexField]);
 		const source = tableSourceAt(editor.state, 0)!;
 		expect(openCell(editor, source, { row: 2, column: 1 }, undefined)).toBe(true);
 		editor.dispatch({ selection: { anchor: 0 } });

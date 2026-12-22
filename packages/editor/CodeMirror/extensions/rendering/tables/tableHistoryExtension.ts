@@ -83,7 +83,7 @@ const restoreHistory = EditorState.transactionExtender.of(tr => {
 				const rows = table?.rows;
 				const row = rows?.[Math.min(structural.row, rows.length - 1)];
 				const cell = row?.cells[Math.min(structural.column, row.cells.length - 1)];
-				effects.push(EditorView.scrollIntoView(cell?.contentFrom ?? start));
+				effects.push(EditorView.scrollIntoView(start + (cell?.contentFrom ?? 0)));
 			});
 		}
 		return { annotations, effects };

@@ -102,7 +102,7 @@ describe('tableHistoryExtension', () => {
 
 	test('redo of a menu edit that separated the table from the next block scrolls to the edited cell', async () => {
 		const scrolled: number[] = [];
-		const source = '| a   | b   |\n| --- | --- |\n| x   | y   |\n| z   | w   |\n# after';
+		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | y   |\n| z   | w   |\n# after';
 		const editor = await createEditor(source, {
 			extensions: [EditorView.scrollHandler.of((_view, range) => {
 				scrolled.push(range.head);
@@ -112,7 +112,7 @@ describe('tableHistoryExtension', () => {
 		Object.defineProperty(editor.scrollDOM, 'clientHeight', { value: 200, configurable: true });
 		clickContextMenuItem(editor, 1, 1, 'Delete row');
 		const edited = editor.state.doc.toString();
-		expect(edited).toBe('| a   | b   |\n| --- | --- |\n| z   | w   |\n\n# after');
+		expect(edited).toBe('before\n\n| a   | b   |\n| --- | --- |\n| z   | w   |\n\n# after');
 		expect(getActiveCell(editor.state)).toBeNull();
 		undo(editor);
 		scrolled.length = 0;

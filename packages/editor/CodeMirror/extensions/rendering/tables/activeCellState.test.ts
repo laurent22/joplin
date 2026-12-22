@@ -1,8 +1,5 @@
-import { syntaxTreeAvailable } from '@codemirror/language';
-import { markdown } from '@codemirror/lang-markdown';
-import { GFM } from '@lezer/markdown';
 import { Compartment, EditorSelection, EditorState } from '@codemirror/state';
-import { closeCellEffect, getActiveCell, tableSourceAt } from './activeCellState';
+import { closeCellEffect, getActiveCell } from './activeCellState';
 import { setNoteIdEffect } from '../../selectedNoteIdExtension';
 import { activeCellText, applySpec, createTableState, openCellInState, simpleTable } from '../../../testing/tableTestUtils';
 
@@ -90,14 +87,5 @@ describe('activeCellState', () => {
 	])('the session should end when $label', ({ spec }) => {
 		const state = openCellInState(createState('| a | b |\n|---|---|\n| x | y |\n\nAfter'), 1, 0);
 		expect(getActiveCell(applySpec(state, spec(state)))).toBeNull();
-	});
-
-	test.each([
-		'', '\n\nAfter', '\nplain \\| text', '\n# Next | heading',
-	])('tableSourceAt recognizes a complete table before parsing catches up with %j', suffix => {
-		const table = `| A | B |\n|---|---|\n| ${'x'.repeat(5000)} | 2 |`;
-		const state = EditorState.create({ doc: table + suffix, extensions: [markdown({ extensions: [GFM] })] });
-		expect(syntaxTreeAvailable(state, table.length)).toBe(false);
-		expect(tableSourceAt(state, 0)?.to).toBe(table.length);
 	});
 });

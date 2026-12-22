@@ -1,5 +1,5 @@
 import { EditorView, keymap, ViewPlugin, WidgetType } from '@codemirror/view';
-import { cellAtPosition, tableFromSource, TableSource } from '../../utils/markdown/tableUtils';
+import { cellAtOffset, tableFromSource, TableSource } from '../../utils/markdown/tableUtils';
 import { EditorSettings } from '../../../types';
 import { RenderedContentContext } from './types';
 import { editorSettingsFacet } from '../editorSettingsExtension';
@@ -8,11 +8,13 @@ import { applyStructuralEdit, exitTable, openCell } from './tables/tableEditing'
 import tableTransactionFilters from './tables/tableTransactionFilters';
 import tableHistoryExtension from './tables/tableHistoryExtension';
 import tableSearchExtension from './tables/tableSearchExtension';
+import { tableIndexField } from './tables/tableIndex';
+import syncActiveCell from './tables/syncActiveCell';
 import tableDecorationField from './tables/tableDecorationField';
 import tableContextMenu from './tables/tableContextMenu';
 import { activeCellClass, activeCellCoords, cellEditorPlugin } from './tables/cellEditor';
 import { followLinkAt, isLinkClick, tableContextFacet } from './tables/tableLinks';
-import { cellElementAt, cellTextClass, tableContainerClass, tableContainers, TableWidgetState, tableRangeForContainer, tableSourceForContainer } from './tables/tableDom';
+import { cellElementAt, cellTextClass, tableContainerClass, tableContainers, TableWidgetState, tableSourceForContainer } from './tables/tableDom';
 import { enterTable, exitAtDocumentEdge } from './tables/cellNavigation';
 import renderInlineMarkdown, { cellOffsetAtPoint } from './tables/renderInlineMarkdown';
 import referenceLinkStateField from '../links/referenceLinksStateField';
@@ -75,9 +77,7 @@ class TableWidget extends WidgetType {
 		if (caret) return caret;
 
 		// The Markdown delimiter has no DOM row. Use the corresponding header cell.
-		// `this.source.from` may be stale on a reused widget, but it matches the offset
-		// baked into `this.source.rows`, so adding the widget-relative `pos` cancels it out.
-		const location = cellAtPosition(this.source, this.source.from + pos, 'header');
+		const location = cellAtOffset(this.source, pos, 'header');
 		if (!location) return null;
 		return cellElementAt(dom, location)?.getBoundingClientRect() ?? null;
 	}
@@ -115,7 +115,7 @@ class TableWidget extends WidgetType {
 				const offset = cellOffsetAtPoint(textDiv, e.clientX, e.clientY);
 				const source = tableSourceForContainer(view, container);
 				const range = source?.rows[r]?.cells[c];
-				if (isLinkClick(view, e) && range && offset !== undefined && followLinkAt(view, range.contentFrom + offset)) {
+				if (isLinkClick(view, e) && range && offset !== undefined && followLinkAt(view, source.from + range.contentFrom + offset)) {
 					e.preventDefault();
 					return;
 				}
@@ -196,7 +196,7 @@ class TableWidget extends WidgetType {
 				if (view.state.readOnly) return;
 				// Use the vertical padding as a touch target, excluding the horizontal scrollbar.
 				const rect = tableEl.getBoundingClientRect();
-				const range = tableRangeForContainer(view, container);
+				const range = tableSourceForContainer(view, container);
 				if (!range) return;
 				if (range.from === 0 && e.clientY < rect.top) {
 					exitTable(view, range, 'before');
@@ -338,7 +338,7 @@ const syncSelectionHighlight = (view: EditorView) => {
 	}
 
 	for (const c of tableContainers(view)) {
-		const range = tableRangeForContainer(view, c);
+		const range = tableSourceForContainer(view, c);
 		if (!range) continue;
 		const covered = sel.from <= range.from && sel.to >= range.to;
 		c.classList.toggle(selectedTableClass, covered);
@@ -367,10 +367,12 @@ const renderTables = (context: RenderedContentContext) => {
 	return [
 		tableTheme,
 		activeCellField,
+		tableIndexField,
 		tableSearchExtension,
 		tableTransactionFilters,
 		tableHistoryExtension,
 		decorations,
+		syncActiveCell,
 		tableContextMenu,
 		tableScroll,
 		tableContextFacet.of(context),
@@ -378,13 +380,13 @@ const renderTables = (context: RenderedContentContext) => {
 		cellEditorPlugin,
 		selectionHighlight,
 		EditorView.domEventHandlers({
-			mousedown: (event, view) => exitAtDocumentEdge(view, decorations, event),
+			mousedown: (event, view) => exitAtDocumentEdge(view, event),
 		}),
 		keymap.of([
-			{ key: 'ArrowLeft', run: view => enterTable(view, decorations, 'left') },
-			{ key: 'ArrowRight', run: view => enterTable(view, decorations, 'right') },
-			{ key: 'ArrowUp', run: view => enterTable(view, decorations, 'up') },
-			{ key: 'ArrowDown', run: view => enterTable(view, decorations, 'down') },
+			{ key: 'ArrowLeft', run: view => enterTable(view, 'left') },
+			{ key: 'ArrowRight', run: view => enterTable(view, 'right') },
+			{ key: 'ArrowUp', run: view => enterTable(view, 'up') },
+			{ key: 'ArrowDown', run: view => enterTable(view, 'down') },
 		]),
 	];
 };

@@ -3,11 +3,6 @@ import { Annotation, EditorState, StateField, Text } from '@codemirror/state';
 import { SyntaxNode } from '@lezer/common';
 import { resolveTableSource, TextRange } from '../../../utils/markdown/tableUtils';
 
-interface TableBounds {
-	tableFrom: number;
-	tableTo: number;
-}
-
 // Marks root transactions forwarded from the cell editor, so they are not echoed back.
 export const cellSyncAnnotation = Annotation.define<boolean>();
 
@@ -78,7 +73,3 @@ export const readTableSource = (doc: Text, { from, to }: TextRange) => {
 	if (from < 0 || to > doc.length || from >= to || doc.lineAt(from).from !== from || doc.lineAt(to).to !== to) return null;
 	return resolveTableSource(doc.sliceString(from, to), from);
 };
-
-// A known table can be read even while the incremental parser is catching up.
-export const readActiveTable = (doc: Text, session: TableBounds) =>
-	readTableSource(doc, { from: session.tableFrom, to: session.tableTo });

@@ -1,4 +1,4 @@
-import { CellLocation, cellAtPosition, ColumnAlignment, editTable, findPipeEscapes, generateTable, normalizeAfterEdit, resolveTableSource, serializeTable, TableAction, tableFromSource, TextEdit } from './tableUtils';
+import { CellLocation, cellAtOffset, cellAtPosition, ColumnAlignment, editTable, findPipeEscapes, generateTable, normalizeAfterEdit, resolveTableSource, serializeTable, TableAction, tableFromSource, TextEdit } from './tableUtils';
 
 type EditTableCase = {
 	action: TableAction;
@@ -58,8 +58,8 @@ describe('tableUtils', () => {
 		const source = resolveTableSource(text, prefix.length)!;
 		const line = source.rows[row];
 		const cell = line.cells[column];
-		const from = cell?.contentFrom ?? line.lineTo;
-		const to = cell?.contentTo ?? line.lineTo;
+		const from = source.from + (cell?.contentFrom ?? line.lineTo);
+		const to = source.from + (cell?.contentTo ?? line.lineTo);
 		const { changes, activeFrom, tableTo } = normalizeAfterEdit(source, { row, column, from, to }, content);
 		const edited = applyEdits(prefix + text, [{ from, to, insert: content }]);
 		const result = applyEdits(edited, changes);
@@ -118,13 +118,15 @@ describe('tableUtils', () => {
 
 	test('cellAtPosition uses absolute positions and the actual width of each row', () => {
 		const source = resolveTableSource('| long header | b |\n|---|---|\n| x |', 10)!;
-		const separator = source.rows[0].cells[0].gapTo;
+		const separator = source.from + source.rows[0].cells[0].gapTo;
 		expect(cellAtPosition(source, separator, 'ignore')).toEqual({ row: 0, column: 0 });
 		expect(cellAtPosition(source, separator + 1, 'ignore')).toEqual({ row: 0, column: 1 });
 		expect(cellAtPosition(source, source.to, 'ignore')).toEqual({ row: 1, column: 0 });
 		expect(cellAtPosition(source, source.to + 1, 'ignore')).toBeNull();
 
-		const marker = source.delimiter.cells[1].contentFrom;
+		const markerOffset = source.delimiter.cells[1].contentFrom;
+		expect(cellAtOffset(source, markerOffset, 'header')).toEqual({ row: 0, column: 1 });
+		const marker = source.from + markerOffset;
 		expect(cellAtPosition(source, marker, 'ignore')).toBeNull();
 		expect(cellAtPosition(source, marker, 'header')).toEqual({ row: 0, column: 1 });
 	});
@@ -151,16 +153,17 @@ describe('tableUtils', () => {
 		expect(bodyCellSlices(`| h | i |\n|---|---|\n${row}`)).toEqual(expected);
 	});
 
-	test('resolveTableSource should use absolute offsets and leave missing cells absent', () => {
+	test('resolveTableSource should use offsets relative to the table and leave missing cells absent', () => {
 		const offset = 10;
 		const text = '| a | b | c |\n|---|---|---|\n| x |';
 		const ranges = resolveTableSource(text, offset)!;
+		expect(ranges).toMatchObject({ from: offset, to: offset + text.length });
 		expect(ranges.columnCount).toBe(3);
 		expect(ranges.rows).toHaveLength(2);
 		expect(ranges.rows[1].cells).toHaveLength(1);
-		expect(ranges.rows[1]).toMatchObject({ lineFrom: offset + text.indexOf('| x |'), lineTo: offset + text.length });
-		const gapFrom = offset + text.indexOf(' x ');
-		const contentFrom = offset + text.indexOf('x');
+		expect(ranges.rows[1]).toMatchObject({ lineFrom: text.indexOf('| x |'), lineTo: text.length });
+		const gapFrom = text.indexOf(' x ');
+		const contentFrom = text.indexOf('x');
 		expect(ranges.rows[1].cells[0]).toEqual({ gapFrom, gapTo: gapFrom + ' x '.length, contentFrom, contentTo: contentFrom + 1 });
 	});
 

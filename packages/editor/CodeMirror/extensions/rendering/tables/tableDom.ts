@@ -1,5 +1,5 @@
 import { EditorView } from '@codemirror/view';
-import { tableRangeAt, tableSourceAt } from './activeCellState';
+import { tableSourceAt } from './tableIndex';
 import { CellLocation } from '../../../utils/markdown/tableUtils';
 
 export const tableContainerClass = 'cm-tw';
@@ -19,10 +19,6 @@ export const tableContainers = (view: EditorView) => {
 
 export const tableSourceForContainer = (view: EditorView, container: Element) => {
 	return tableSourceAt(view.state, getContainerFrom(view, container));
-};
-
-export const tableRangeForContainer = (view: EditorView, container: Element) => {
-	return tableRangeAt(view.state, getContainerFrom(view, container));
 };
 
 export const findTableContainer = (view: EditorView, tableFrom: number) => {

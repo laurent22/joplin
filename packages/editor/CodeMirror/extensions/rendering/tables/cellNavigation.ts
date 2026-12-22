@@ -1,10 +1,9 @@
-import { StateField } from '@codemirror/state';
-import { DecorationSet, EditorView } from '@codemirror/view';
-import { adjacentCell, TextRange } from '../../../utils/markdown/tableUtils';
+import { EditorView } from '@codemirror/view';
+import { adjacentCell } from '../../../utils/markdown/tableUtils';
 import { getActiveCell } from './activeCellState';
-import { exitTable, getActiveTable, openCell, openCellOrAppendRow } from './tableEditing';
-import { readTableSource } from './tableSource';
-import { findTableDecoration } from './tableDecorationField';
+import { exitTable, openCell, openCellOrAppendRow } from './tableEditing';
+import { getActiveTable, tableAtBoundary } from './tableIndex';
+import { getRenderedTables } from './tableDecorationField';
 import { findTableContainer } from './tableDom';
 
 export const handleCellEnter = (view: EditorView) => {
@@ -56,39 +55,28 @@ type TableEntryDirection = 'left' | 'right' | 'up' | 'down';
 
 // Arrow keys from the root editor enter an adjacent rendered table instead of
 // skipping over its atomic block decoration.
-export const enterTable = (view: EditorView, tableDecorations: StateField<DecorationSet>, direction: TableEntryDirection) => {
+export const enterTable = (view: EditorView, direction: TableEntryDirection) => {
 	if (view.state.readOnly || getActiveCell(view.state)) return false;
 	if (view.state.selection.ranges.length !== 1) return false;
 	const sel = view.state.selection.main;
 	if (!sel.empty) return false;
 
-	const decorations = view.state.field(tableDecorations, false);
-	if (!decorations) return false;
+	const tables = getRenderedTables(view.state);
 
 	const line = view.state.doc.lineAt(sel.head);
 	const enteringForward = direction === 'right' || direction === 'down';
-	let match: TextRange | null = null;
-
-	if (enteringForward) {
-		match = findTableDecoration(decorations, sel.head, 'from');
-		if (!match && line.to < view.state.doc.length) {
-			const atBoundary = direction === 'right'
-				? sel.head === line.to
-				: view.moveToLineBoundary(sel, true, true).head === line.to;
-			if (atBoundary) match = findTableDecoration(decorations, line.to + 1, 'from');
-		}
-	} else {
-		match = findTableDecoration(decorations, sel.head, 'to');
-		if (!match && line.from > 0) {
-			const atBoundary = direction === 'left'
-				? sel.head === line.from
-				: view.moveToLineBoundary(sel, false, true).head === line.from;
-			if (atBoundary) match = findTableDecoration(decorations, line.from - 1, 'to');
-		}
+	const side = enteringForward ? 'from' : 'to';
+	let table = tableAtBoundary(tables, sel.head, side);
+	if (!table) {
+		const boundary = enteringForward ? line.to : line.from;
+		const adjacent = boundary + (enteringForward ? 1 : -1);
+		if (adjacent < 0 || adjacent > view.state.doc.length) return false;
+		const vertical = direction === 'up' || direction === 'down';
+		const head = vertical ? view.moveToLineBoundary(sel, enteringForward, true).head : sel.head;
+		if (head !== boundary) return false;
+		table = tableAtBoundary(tables, adjacent, side);
 	}
 
-	if (!match) return false;
-	const table = readTableSource(view.state.doc, match);
 	if (!table) return false;
 
 	const target = enteringForward
@@ -98,20 +86,19 @@ export const enterTable = (view: EditorView, tableDecorations: StateField<Decora
 };
 
 // Adds a line when pressing beyond a table at the document edge. Otherwise the caret can be drawn between cells.
-export const exitAtDocumentEdge = (view: EditorView, tableDecorations: StateField<DecorationSet>, event: MouseEvent) => {
+export const exitAtDocumentEdge = (view: EditorView, event: MouseEvent) => {
 	if (event.button !== 0 || event.target !== view.contentDOM || view.state.readOnly) return false;
-	const decorations = view.state.field(tableDecorations, false);
-	if (!decorations) return false;
+	const tables = getRenderedTables(view.state);
 
 	const tryExit = (side: 'before' | 'after') => {
 		const before = side === 'before';
-		const match = findTableDecoration(decorations, before ? 0 : view.state.doc.length, before ? 'from' : 'to');
-		if (!match) return false;
-		const rect = findTableContainer(view, match.from)?.getBoundingClientRect();
+		const table = before ? tables[0] : tables[tables.length - 1];
+		if (!table || (before ? table.from !== 0 : table.to !== view.state.doc.length)) return false;
+		const rect = findTableContainer(view, table.from)?.getBoundingClientRect();
 		if (!rect || (before ? event.clientY >= rect.top : event.clientY < rect.bottom)) return false;
 
 		event.preventDefault();
-		return exitTable(view, match, side);
+		return exitTable(view, table, side);
 	};
 	return tryExit('before') || tryExit('after');
 };

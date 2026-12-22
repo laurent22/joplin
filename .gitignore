@@ -1245,6 +1245,7 @@ packages/editor/CodeMirror/extensions/rendering/tables/cellText.test.js
 packages/editor/CodeMirror/extensions/rendering/tables/cellText.js
 packages/editor/CodeMirror/extensions/rendering/tables/renderInlineMarkdown.test.js
 packages/editor/CodeMirror/extensions/rendering/tables/renderInlineMarkdown.js
+packages/editor/CodeMirror/extensions/rendering/tables/syncActiveCell.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableContextMenu.test.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableContextMenu.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableDecorationField.js
@@ -1253,6 +1254,8 @@ packages/editor/CodeMirror/extensions/rendering/tables/tableDom.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableEditing.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableHistoryExtension.test.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableHistoryExtension.js
+packages/editor/CodeMirror/extensions/rendering/tables/tableIndex.test.js
+packages/editor/CodeMirror/extensions/rendering/tables/tableIndex.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableLinks.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableSearchExtension.test.js
 packages/editor/CodeMirror/extensions/rendering/tables/tableSearchExtension.js

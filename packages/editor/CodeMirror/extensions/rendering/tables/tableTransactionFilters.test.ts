@@ -84,7 +84,7 @@ describe('tableTransactionFilters', () => {
 		{ edge: 'start', doc: simpleTable, insert: '|', expected: '| a | b |\n|---|---|\n| |x | y |' },
 		{ edge: 'end', doc: 'A|B\n---|---\nx|y', insert: 'Z', expected: 'A|B\n---|---\nxZ|y' },
 	])('leaves an insert at the cell $edge from outside the cell untouched', ({ edge, doc, insert, expected }) => {
-		let state = openCellInState(createState(doc), 1, 0, 0, doc.length);
+		let state = openCellInState(createState(doc), 1, 0);
 		state = applySpec(state, { selection: EditorSelection.cursor(0) });
 		const { from, to } = getActiveCell(state)!;
 		const at = edge === 'start' ? from : to;

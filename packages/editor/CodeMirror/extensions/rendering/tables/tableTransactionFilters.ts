@@ -1,6 +1,7 @@
 import { EditorSelection, EditorState, Transaction } from '@codemirror/state';
 import { normalizeAfterEdit } from '../../../utils/markdown/tableUtils';
-import { cellSyncAnnotation, needsTableSeparator, readActiveTable } from './tableSource';
+import { getActiveTable } from './tableIndex';
+import { cellSyncAnnotation, needsTableSeparator } from './tableSource';
 import { cellRangeEffect, cellScopedEdit, changesInCell, closeCellEffect, getActiveCell, mapSession, openCellEffect, selectionInCell, structuralTableEdit } from './activeCellState';
 import { cellEncodingChanges } from './cellText';
 
@@ -37,7 +38,7 @@ const normalizeTableLayout = EditorState.transactionFilter.of(tr => {
 	if (tr.newSelection.ranges.length !== 1 || !selectionInCell(selection, active)) return tr;
 
 	const doc = tr.startState.doc;
-	const source = readActiveTable(doc, session);
+	const source = getActiveTable(tr.startState)?.table;
 	if (!source) return tr;
 	const content = tr.newDoc.sliceString(active.from, active.to);
 	// A root insert at an endpoint can fall outside the mapped range. Layout positions would then drift.

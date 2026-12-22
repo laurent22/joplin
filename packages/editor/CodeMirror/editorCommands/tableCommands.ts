@@ -1,8 +1,8 @@
 import { EditorView } from '@codemirror/view';
 import { EditorState } from '@codemirror/state';
 import { cellAtPosition, TableAction } from '../utils/markdown/tableUtils';
-import { tableSourceAt } from '../extensions/rendering/tables/activeCellState';
-import { applyTableCommand, getActiveTable, moveToAdjacentCell, openCellOrAppendRow } from '../extensions/rendering/tables/tableEditing';
+import { getActiveTable, tableSourceAt } from '../extensions/rendering/tables/tableIndex';
+import { applyTableCommand, moveToAdjacentCell, openCellOrAppendRow } from '../extensions/rendering/tables/tableEditing';
 
 const getCursorTableContext = (state: EditorState) => {
 	const pos = state.selection.main.head;
@@ -44,7 +44,7 @@ const moveTableCursor = (view: EditorView, direction: 1 | -1) => {
 
 	const targetCells = source.rows[nextRow].cells;
 	const targetCell = targetCells[inRow ? nextColumn : direction > 0 ? 0 : targetCells.length - 1];
-	view.dispatch({ selection: { anchor: targetCell.contentFrom } });
+	view.dispatch({ selection: { anchor: source.from + targetCell.contentFrom } });
 	return true;
 };
 

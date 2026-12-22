@@ -1,4 +1,4 @@
-import { EditorSelection, EditorState } from '@codemirror/state';
+import { EditorSelection } from '@codemirror/state';
 import { isolateHistory } from '@codemirror/commands';
 import { EditorView } from '@codemirror/view';
 import { focus } from '@joplin/lib/utils/focusHandler';
@@ -8,7 +8,8 @@ import {
 	TextRange,
 } from '../../../utils/markdown/tableUtils';
 import { closeCellEffect, createCellSession, getActiveCell, openCellEffect, structuralTableEdit } from './activeCellState';
-import { needsTableSeparator, readActiveTable } from './tableSource';
+import { getActiveTable } from './tableIndex';
+import { needsTableSeparator } from './tableSource';
 import { tableSourceForContainer } from './tableDom';
 
 const cursorFor = ({ from, to }: TextRange, offset: number | undefined) => {
@@ -94,12 +95,6 @@ export const applyTableCommand = (view: EditorView, source: TableSource, cell: C
 export const openCellOrAppendRow = (view: EditorView, table: TableSource, target: CellLocation) => {
 	if (target.row < table.rows.length) return openCell(view, table, target, undefined);
 	return applyTableCommand(view, table, { row: target.row - 1, column: target.column }, 'insertRowBelow');
-};
-
-export const getActiveTable = (state: EditorState) => {
-	const session = getActiveCell(state);
-	const table = session && readActiveTable(state.doc, session);
-	return session && table ? { session, table } : null;
 };
 
 export const moveToAdjacentCell = (view: EditorView, direction: 1 | -1, active: ReturnType<typeof getActiveTable>) => {

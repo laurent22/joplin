@@ -14,8 +14,9 @@ import decoratorExtension from '../../markdownDecorationExtension';
 import { editorSettingsFacet } from '../../editorSettingsExtension';
 import { activeCellField, ActiveCellSession, cellRangeEffect, cellScopedEdit, closeCellEffect, getActiveCell, implicitCellOpen, selectionInCell, structuralTableEdit } from './activeCellState';
 import { cellSyncAnnotation } from './tableSource';
-import { minimalTextChange } from '../../../utils/markdown/tableUtils';
-import { getActiveTable, moveToAdjacentCell } from './tableEditing';
+import { cellContent, minimalTextChange } from '../../../utils/markdown/tableUtils';
+import { moveToAdjacentCell } from './tableEditing';
+import { getActiveTable } from './tableIndex';
 import { handleCellEnter, moveCellHorizontally, moveCellVertically } from './cellNavigation';
 import { historySelection } from './tableHistoryExtension';
 import { cellText, cellTextFilter } from './cellText';
@@ -250,7 +251,7 @@ class CellEditorPlugin {
 		const table = container && tableSourceForContainer(this.view, container);
 		const range = table?.rows[mounted.row]?.cells[mounted.column];
 		if (textElement && table) {
-			const content = range ? this.view.state.doc.sliceString(range.contentFrom, range.contentTo) : '';
+			const content = range ? cellContent(table, range) : '';
 			renderInlineMarkdown(textElement, content, this.view.state);
 		}
 	}

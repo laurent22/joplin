@@ -26,7 +26,7 @@ describe('renderTables', () => {
 		['a footnote', '[^1]', '\n\n[^1]: Note', null],
 	])('ctrl/cmd-clicking %s in a rendered cell should follow it', async (_name, link, suffix, external) => {
 		const opened: string[] = [];
-		const editor = await createEditor(`| ${link} | b |\n|---|---|\n| x | y |${suffix}`, { context: { openLink: url => opened.push(url) } });
+		const editor = await createEditor(`before\n\n| ${link} | b |\n|---|---|\n| x | y |${suffix}`, { context: { openLink: url => opened.push(url) } });
 		const offsetNode = document.createTreeWalker(cellTextElement(editor, 0, 0), NodeFilter.SHOW_TEXT).nextNode();
 		Object.assign(document, { caretPositionFromPoint: () => ({ offsetNode, offset: 1 }) });
 

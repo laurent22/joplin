@@ -42,12 +42,13 @@ const scanTableDelimiters = (line: string) => {
 // Source ranges
 // ---------------------------------------------------------------------------
 
-// Offsets into the original source. `gap` is everything between two delimiters (or the line
-// edge when there is no outer pipe). `content` excludes edge spaces and tabs, which are layout.
-// An all-padding gap has a collapsed content range just after its first padding character.
+// Offsets from the start of the table, so they stay valid when it moves.
+// `gap` is everything between two delimiters (or the line edge when there is no outer pipe).
 interface CellSourceRange {
 	gapFrom: number;
 	gapTo: number;
+	// `content` excludes edge spaces and tabs, which are layout.
+	// An all-padding gap has a collapsed content range just after its first padding character.
 	contentFrom: number;
 	contentTo: number;
 }
@@ -76,6 +77,7 @@ export interface TextEdit {
 }
 
 export interface TableSource {
+	// [from, to] is absolute. Positions in `rows` and `delimiter` are relative to `from`.
 	from: number;
 	to: number;
 	text: string;
@@ -123,9 +125,9 @@ const splitRowSource = (line: string, offset: number) => {
 	return cells;
 };
 
-export const resolveTableSource = (text: string, offset: number) => {
+export const resolveTableSource = (text: string, from: number) => {
 	const rows: RowSourceRange[] = [];
-	let lineFrom = offset;
+	let lineFrom = 0;
 	let delimiter: RowSourceRange | null = null;
 	let columnCount = 0;
 	const lines = text.split('\n');
@@ -144,7 +146,7 @@ export const resolveTableSource = (text: string, offset: number) => {
 		else rows.push(row);
 		lineFrom = lineTo + 1;
 	}
-	return delimiter ? { from: offset, to: offset + text.length, text, rows, columnCount, delimiter } : null;
+	return delimiter ? { from, to: from + text.length, text, rows, columnCount, delimiter } : null;
 };
 
 const clampCellTarget = (table: Table, row: number, column: number) => ({
@@ -160,18 +162,23 @@ export const adjacentCell = (cell: CellLocation, columnCount: number, direction:
 	return { row: Math.floor(index / columnCount), column: index % columnCount };
 };
 
-// Positions are absolute. A cursor on a separating pipe belongs to the preceding cell.
-export const cellAtPosition = (source: TableSource, pos: number, delimiterRow: 'ignore' | 'header') => {
-	const containsPosition = (line: RowSourceRange) => pos >= line.lineFrom && pos <= line.lineTo;
+type DelimiterRow = 'ignore' | 'header';
+
+// A cursor on a separating pipe belongs to the preceding cell.
+export const cellAtOffset = (source: TableSource, offset: number, delimiterRow: DelimiterRow) => {
+	const containsPosition = (line: RowSourceRange) => offset >= line.lineFrom && offset <= line.lineTo;
 	const inDelimiter = containsPosition(source.delimiter);
 	if (inDelimiter && delimiterRow === 'ignore') return null;
 
 	const row = inDelimiter ? 0 : source.rows.findIndex(containsPosition);
 	if (row < 0) return null;
 	const { cells } = inDelimiter ? source.delimiter : source.rows[row];
-	const column = cells.findIndex(cell => pos <= cell.gapTo);
+	const column = cells.findIndex(cell => offset <= cell.gapTo);
 	return { row, column: column < 0 ? cells.length - 1 : column };
 };
+
+export const cellAtPosition = (source: TableSource, pos: number, delimiterRow: DelimiterRow) =>
+	cellAtOffset(source, pos - source.from, delimiterRow);
 
 // Unescaped pipes would split the cell when written to the Markdown source.
 export const findPipeEscapes = (text: string) =>
@@ -199,8 +206,8 @@ const isDelimiterRow = (line: string) => {
 	return /^[|\-:\s]+$/.test(trimmed);
 };
 
-const cellContent = (source: TableSource, cell: CellSourceRange) =>
-	source.text.slice(cell.contentFrom - source.from, cell.contentTo - source.from);
+export const cellContent = (source: TableSource, cell: CellSourceRange) =>
+	source.text.slice(cell.contentFrom, cell.contentTo);
 
 export const tableFromSource = (source: TableSource) => {
 	const { rows, columnCount, delimiter } = source;
@@ -311,7 +318,7 @@ export const minimalTextChange = (current: string, expected: string) => {
 
 // Use the original cell boundaries: deleting an outer cell or typing a backslash
 // next to a pipe can make the intermediate Markdown parse as a different table.
-// Emit only layout changes, in coordinates after the content edit.
+// `active` is absolute. Emit only layout changes, in absolute coordinates after the content edit.
 export const normalizeAfterEdit = (source: TableSource, active: CellLocation & TextRange, content: string) => {
 	const table = tableFromSource(source);
 	const rows = [table.header, ...table.body];
@@ -320,14 +327,14 @@ export const normalizeAfterEdit = (source: TableSource, active: CellLocation & T
 	edited.content = content;
 	const widths = computeColumnWidths(table);
 	const changes: TextEdit[] = [];
-	// pos walks the original source; shift maps it to coordinates after the content edit.
-	let shift = 0;
+	// pos walks source.text; shift maps it to absolute coordinates after the content edit.
+	let shift = source.from;
 	// Changes are applied together, so padding only shifts the returned activeFrom and tableTo, not later change positions.
 	let paddingDelta = 0;
 	let activeFrom = 0;
 
 	const layout = (from: number, to: number, insert: string) => {
-		const current = source.text.slice(from - source.from, to - source.from);
+		const current = source.text.slice(from, to);
 		const change = minimalTextChange(current, insert);
 		if (!change) return;
 		const start = from + shift;
@@ -344,11 +351,11 @@ export const normalizeAfterEdit = (source: TableSource, active: CellLocation & T
 			// Missing cells contribute only layout until we reach the edited cell or line end.
 			const range = line.cells[column];
 			if (cell === edited) {
-				layout(pos, active.from, gap);
+				layout(pos, active.from - source.from, gap);
 				// contentDelta only affects positions after the edited content.
 				activeFrom = active.from + paddingDelta;
-				shift = contentDelta;
-				pos = active.to;
+				shift += contentDelta;
+				pos = active.to - source.from;
 				gap = '';
 			} else if (range) {
 				layout(pos, range.contentFrom, gap);
