@@ -4,6 +4,7 @@ import { pathExists } from 'fs-extra';
 import { formParse, removeUploadedFiles } from './requestUtils';
 import { ErrorPayloadTooLarge } from './errors';
 import { MB } from './bytes';
+import { msleep } from './time';
 
 const makeRequest = (headers: Record<string, string>) => {
 	return Object.assign(new PassThrough(), { headers }) as unknown as IncomingMessage & PassThrough;
@@ -40,6 +41,24 @@ describe('requestUtils', () => {
 		await removeUploadedFiles(req);
 
 		for (const filePath of filePaths) expect(await pathExists(filePath)).toBe(false);
+	});
+
+	test('should not crash when an upload is aborted while a chunk is being written to disk', async () => {
+		const req = makeRequest({ 'content-type': 'application/octet-stream', 'content-length': `${100 * MB}` });
+		const promise = formParse(req);
+		req.write(Buffer.alloc(MB, 'a'));
+		await msleep(100);
+
+		// Formidable's data listener runs first and starts the disk write, so the abort lands while that write is in flight
+		req.once('data', () => req.emit('aborted'));
+		req.write(Buffer.alloc(MB, 'a'));
+
+		await expect(promise).rejects.toThrow('Request aborted');
+		await msleep(100);
+
+		const filePaths = (req as unknown as { __uploadedFilePaths: string[] }).__uploadedFilePaths;
+		expect(filePaths.length).toBe(1);
+		expect(await pathExists(filePaths[0])).toBe(false);
 	});
 
 });
