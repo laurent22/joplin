@@ -556,6 +556,7 @@ describe('services/rest/Api', () => {
 		response = await api.route(RequestMethod.POST, 'notes', null, JSON.stringify({
 			title: 'testing PDF embeds',
 			parent_id: f.id,
+			base_url: toFileProtocolPath(join(supportDir, 'page.html')),
 			body_html: `<div> <embed src="${htmlentities(url)}" type="application/pdf" /> </div>`,
 		}));
 
