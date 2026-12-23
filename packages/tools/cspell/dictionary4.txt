@@ -396,4 +396,6 @@ onbeforeinput
 sigin
 globbing
 conin
+sharedterm
+cipherneedle
 conout

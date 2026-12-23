@@ -31,14 +31,22 @@ interface ReleaseAsset {
 }
 
 interface Release {
+	draft: boolean;
 	upload_url: string;
 	html_url: string;
 	assets: ReleaseAsset[];
 }
 
-async function getRelease(): Promise<Release> {
-	const response = await fetch(`${apiBaseUrl}/releases`);
-	const releases = await response.json();
+async function getRelease(oauthToken: string): Promise<Release> {
+	// Unauthenticated requests share a 60/hour limit per IP, which CI runners regularly exceed
+	const response = await fetch(`${apiBaseUrl}/releases`, {
+		headers: {
+			'Authorization': `token ${oauthToken}`,
+		},
+	});
+	if (!response.ok) throw new Error(`Could not get releases: ${response.status}: ${await response.text()}`);
+	// Authenticated requests also return drafts, which the app cannot see
+	const releases: Release[] = (await response.json()).filter((release: Release) => !release.draft);
 	if (!releases.length) throw new Error('No existing release');
 	return releases[0];
 }
@@ -137,7 +145,8 @@ async function saveStats(statFilePath: string, stats: PluginStats) {
 }
 
 export default async function(args: Args) {
-	const release = await getRelease();
+	const oauthToken = await githubOauthToken();
+	const release = await getRelease(oauthToken);
 	console.info(`Got release with ${release.assets.length} assets from ${release.html_url}`);
 
 	const statFilePath = `${args.pluginRepoDir}/stats.json`;
@@ -166,7 +175,6 @@ export default async function(args: Args) {
 	}
 
 	const pluginInfos = await getPluginInfos(args.pluginRepoDir);
-	const oauthToken = await githubOauthToken();
 
 	for (const pluginInfo of pluginInfos) {
 		const assetName = assetNameFromPluginInfo(pluginInfo);

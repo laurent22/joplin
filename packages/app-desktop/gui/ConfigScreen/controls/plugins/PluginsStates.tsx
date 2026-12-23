@@ -15,6 +15,7 @@ import Setting, { AppType } from '@joplin/lib/models/Setting';
 import useOnInstallHandler from '@joplin/lib/components/shared/config/plugins/useOnInstallHandler';
 import useOnDeleteHandler from '@joplin/lib/components/shared/config/plugins/useOnDeleteHandler';
 import Logger from '@joplin/utils/Logger';
+import { confirmEnablePlugin, onPluginToggledByUser } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 import StyledMessage from '../../../style/StyledMessage';
 import StyledLink from '../../../style/StyledLink';
 import SettingHeader from '../SettingHeader';
@@ -168,8 +169,10 @@ export default function(props: Props) {
 		};
 	}, [manifestsLoaded, pluginItems, pluginService.appVersion]);
 
-	const onToggle = useCallback((event: ItemEvent) => {
+	const onToggle = useCallback(async (event: ItemEvent) => {
 		const item = event.item;
+		if (!item.enabled && !(await confirmEnablePlugin(item.manifest))) return;
+		onPluginToggledByUser(item.manifest.id);
 
 		const newSettings = produce(pluginSettings, (draft: PluginSettings) => {
 			if (!draft[item.manifest.id]) draft[item.manifest.id] = defaultPluginSetting();

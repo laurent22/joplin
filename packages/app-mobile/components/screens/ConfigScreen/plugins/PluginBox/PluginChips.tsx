@@ -7,6 +7,7 @@ import { _ } from '@joplin/lib/locale';
 import { PluginCallback } from '../utils/usePluginCallbacks';
 import PluginChip from './PluginChip';
 import { themeStyle } from '../../../../global-style';
+import { pluginSecurityIssues, showPluginSecurityIssues } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 
 interface Props {
 	themeId: number;
@@ -70,6 +71,17 @@ const PluginChips: React.FC<Props> = props => {
 		);
 	};
 
+	const renderSecurityIssueChip = () => {
+		if (!pluginSecurityIssues(item.manifest).length) return null;
+		return (
+			<PluginChip
+				color={theme.colorError2}
+				icon='shield-alert'
+				onPress={() => { void showPluginSecurityIssues(item.manifest); }}
+			>{_('Security issue')}</PluginChip>
+		);
+	};
+
 	const renderUpdatableChip = () => {
 		if (!props.isCompatible || !props.canUpdate) return null;
 
@@ -101,6 +113,7 @@ const PluginChips: React.FC<Props> = props => {
 
 	return <View style={containerStyle}>
 		{renderIncompatibleChip()}
+		{renderSecurityIssueChip()}
 		{renderInstalledChip()}
 		{renderErrorsChip()}
 		{renderBuiltInChip()}

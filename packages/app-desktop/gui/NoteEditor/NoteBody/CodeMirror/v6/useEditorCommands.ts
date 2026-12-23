@@ -19,9 +19,9 @@ interface Props {
 	editorRef: RefObject<CodeMirrorControl>;
 	editorContent: string;
 
-	editorCutText(): void;
-	editorCopyText(): void;
-	editorPaste(): void;
+	editorCutText(): Promise<void>;
+	editorCopyText(): Promise<void>;
+	editorPaste(): Promise<void>;
 	selectionRange: { from: number; to: number };
 
 	visiblePanes: string[];
@@ -79,13 +79,13 @@ const useEditorCommands = (props: Props) => {
 				return editorRef.current.insertText(value);
 			},
 			textCopy: () => {
-				props.editorCopyText();
+				return props.editorCopyText();
 			},
 			textCut: () => {
-				props.editorCutText();
+				return props.editorCutText();
 			},
 			textPaste: () => {
-				props.editorPaste();
+				return props.editorPaste();
 			},
 			textSelectAll: () => {
 				return editorRef.current.execCommand(EditorCommandType.SelectAll);

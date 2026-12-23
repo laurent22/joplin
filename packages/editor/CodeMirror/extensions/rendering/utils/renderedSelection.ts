@@ -9,6 +9,7 @@ export const hiddenSyntaxFacet = Facet.define<(view: EditorView)=> readonly Hidd
 interface MouseGesture {
 	initialSelection: EditorSelection;
 	initialHiddenSyntax: readonly HiddenSyntaxRange[];
+	initialHasFocus: boolean;
 	hasPointerSelection: boolean;
 }
 
@@ -31,6 +32,10 @@ const renderedSelection = ViewPlugin.fromClass(class {
 		return this.gesture?.initialSelection;
 	}
 
+	public get initialHasFocus() {
+		return this.gesture?.initialHasFocus;
+	}
+
 	private hiddenSyntax() {
 		return this.view.state.facet(hiddenSyntaxFacet).flatMap(getRanges => getRanges(this.view));
 	}
@@ -49,6 +54,7 @@ const renderedSelection = ViewPlugin.fromClass(class {
 		this.gesture = {
 			initialSelection: this.view.state.selection,
 			initialHiddenSyntax: this.hiddenSyntax(),
+			initialHasFocus: this.view.hasFocus,
 			hasPointerSelection: false,
 		};
 	};

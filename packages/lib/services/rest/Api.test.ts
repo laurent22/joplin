@@ -2,7 +2,7 @@ import { PaginationOrderDir } from '../../models/utils/types';
 import Api, { RequestMethod } from '../../services/rest/Api';
 import { extractMediaUrls } from './routes/notes';
 import shim from '../../shim';
-import { setupDatabaseAndSynchronizer, switchClient, checkThrowAsync, db, msleep, supportDir } from '../../testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, checkThrowAsync, db, msleep, supportDir, createNoteAndResource } from '../../testing/test-utils';
 import Folder from '../../models/Folder';
 import Resource from '../../models/Resource';
 import Note from '../../models/Note';
@@ -466,6 +466,44 @@ describe('services/rest/Api', () => {
 		expect(await shim.fsDriver().exists(filePath)).toBe(false);
 		expect(!(await Resource.load(resource.id))).toBe(true);
 	}));
+
+	it('should return the content of a resource', async () => {
+		const { resource } = await createNoteAndResource();
+
+		const response = await api.route(RequestMethod.GET, `resources/${resource.id}/file`);
+
+		expect(response.contentType).toBe(resource.mime);
+		expect(response.body).toEqual(await shim.fsDriver().readFile(Resource.fullPath(resource), 'Buffer'));
+	});
+
+	test.each([
+		{ label: 'is not downloaded', fetchStatus: Resource.FETCH_STATUS_IDLE, blobEncrypted: 0, fileExists: false },
+		{ label: 'is partially downloaded', fetchStatus: Resource.FETCH_STATUS_STARTED, blobEncrypted: 0, fileExists: true },
+		{ label: 'is still encrypted', fetchStatus: Resource.FETCH_STATUS_DONE, blobEncrypted: 1, fileExists: false },
+		{ label: 'is partially decrypted', fetchStatus: Resource.FETCH_STATUS_DONE, blobEncrypted: 1, fileExists: true },
+		{ label: 'is marked as downloaded but missing from disk', fetchStatus: Resource.FETCH_STATUS_DONE, blobEncrypted: 0, fileExists: false },
+	])('should respond with a 404 error when the content of a resource $label', async ({ fetchStatus, blobEncrypted, fileExists }) => {
+		const { resource } = await createNoteAndResource();
+		await Resource.save({ id: resource.id, encryption_blob_encrypted: blobEncrypted });
+		await Resource.setLocalState(resource, { fetch_status: fetchStatus });
+		if (!fileExists) await shim.fsDriver().remove(Resource.fullPath(resource));
+
+		await expect(api.route(RequestMethod.GET, `resources/${resource.id}/file`)).rejects.toMatchObject({ httpCode: 404 });
+	});
+
+	test.each([
+		{ label: 'not encrypted', blobEncrypted: 0 },
+		{ label: 'encrypted', blobEncrypted: 1 },
+	])('should return the previous content of a resource while its new content is not downloaded (new content: $label)', async ({ blobEncrypted }) => {
+		const { resource } = await createNoteAndResource();
+		// Sync sets fetch_status=idle when a resource is changed remotely. The previous file is left on disk.
+		await Resource.save({ id: resource.id, encryption_blob_encrypted: blobEncrypted });
+		await Resource.setLocalState(resource, { fetch_status: Resource.FETCH_STATUS_IDLE });
+
+		const response = await api.route(RequestMethod.GET, `resources/${resource.id}/file`);
+
+		expect(response.body).toEqual(await shim.fsDriver().readFile(Resource.fullPath(resource), 'Buffer'));
+	});
 
 	it('should create notes from HTML', (async () => {
 		let response = null;

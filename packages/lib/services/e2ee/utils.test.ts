@@ -1,6 +1,6 @@
 import { afterAllCleanUp, setupDatabaseAndSynchronizer, switchClient, encryptionService, expectNotThrow, expectThrow, kvStore, msleep, runWithFakeTimers, loadEncryptionMasterKey } from '../../testing/test-utils';
 import MasterKey from '../../models/MasterKey';
-import { activeMasterKeySanityCheck, migrateMasterPassword, migratePpk, resetMasterPassword, resolveE2eeEnabledStateConflict, setupAndEnableEncryption, showMissingMasterKeyMessage, showUnknownKeyFormatBanner, updateMasterPassword } from './utils';
+import { activeMasterKeySanityCheck, loadMasterKeysFromSettings, migrateMasterPassword, migratePpk, resetMasterPassword, resolveE2eeEnabledStateConflict, setupAndEnableEncryption, showMissingMasterKeyMessage, showUnknownKeyFormatBanner, updateMasterPassword } from './utils';
 import { localSyncInfo, masterKeyById, masterKeyEnabled, saveLocalSyncInfo, setActiveMasterKeyId, setMasterKeyEnabled, setPpk } from '../synchronizer/syncInfoUtils';
 import Setting from '../../models/Setting';
 import { generateKeyPair, generateKeyPairWithAlgorithm, getPpkAlgorithm, ppkPasswordIsValid, testing__setPpkMigrations_ } from './ppk/ppk';
@@ -158,6 +158,45 @@ describe('e2ee/utils', () => {
 		expect(await encryptionService().checkMasterKeyPassword(await MasterKey.load(mk2.id), masterPassword2)).toBe(true);
 
 		await expectThrow(async () => updateMasterPassword('wrong', masterPassword1));
+	});
+
+	it('should decrypt lazily-loaded keys successfully after changing the master password', async () => {
+		const masterPassword1 = '111111';
+		const masterPassword2 = '222222';
+		Setting.setValue('encryption.masterPassword', masterPassword1);
+		const activeKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const unloadedKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const lazyLoadedKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+
+		setActiveMasterKeyId(activeKey.id);
+		// Decrypts the active key and caches the inactive key for lazy-loading
+		await loadMasterKeysFromSettings(encryptionService());
+		// Simulate an initially-unloaded key being lazy-loaded later
+		await encryptionService().loadedMasterKey(lazyLoadedKey.id);
+
+		await msleep(1);
+		await updateMasterPassword(masterPassword1, masterPassword2);
+		await loadMasterKeysFromSettings(encryptionService());
+
+		// All keys should be loaded
+		const expectLoaded = async (keyId: string) => {
+			const updatedKey = await MasterKey.load(keyId);
+			expect(encryptionService().isMasterKeyLoaded(updatedKey)).toBe(true);
+		};
+		const expectDecrypts = async (keyId: string) => {
+			await expectNotThrow(async () => {
+				await encryptionService().loadedMasterKey(keyId);
+			});
+		};
+		const expectLoadsAndDecrypts = async (keyId: string) => {
+			await expectLoaded(keyId);
+			await expectDecrypts(keyId);
+		};
+
+		// Historically, the unloadedKey would fail to decrypt with "master key not loaded"
+		await expectLoadsAndDecrypts(activeKey.id);
+		await expectLoadsAndDecrypts(unloadedKey.id);
+		await expectLoadsAndDecrypts(lazyLoadedKey.id);
 	});
 
 	it('should set and verify master password when a data key exists', async () => {
