@@ -374,7 +374,7 @@ pub struct RevisionManifestStart4FND {
     pub rid: ExGuid,
     pub rid_dependent: ExGuid,
     reserved_time_creation: u64,
-    revision_role: u32,
+    pub revision_role: u32,
     odcs_default: u16,
 }
 
@@ -384,7 +384,7 @@ pub struct RevisionManifestStart6FND {
     pub rid: ExGuid,
     /// ID of a dependency revision
     pub rid_dependent: ExGuid,
-    revision_role: u32,
+    pub revision_role: u32,
     odcs_default: u16,
 }
 
@@ -392,7 +392,7 @@ pub struct RevisionManifestStart6FND {
 #[allow(dead_code)]
 pub struct RevisionManifestStart7FND {
     pub base: RevisionManifestStart6FND,
-    gctxid: ExGuid,
+    pub gctxid: ExGuid,
 }
 
 #[derive(Debug, Clone, Parse)]
