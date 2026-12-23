@@ -3,39 +3,149 @@
 		"يفتقد \"%s\" خاصية \"%s\" المطلوبة."
 	],
 	"%d card": [
+		"لا بطاقات",
+		"بطاقة واحدة",
+		"بطاقتان",
+		"%d بطاقات",
+		"%d بطاقة",
+		"%d بطاقة"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		"",
 		"",
 		"",
 		"",
 		"",
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		"",
+		"",
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		"",
+		"",
+		"",
+		"",
+		""
+	],
+	"%d connection": [
+		"لا اتصالات",
+		"اتصال واحد",
+		"اتصالان",
+		"%d اتصالات",
+		"%d اتصالًا",
+		"%d اتصال"
+	],
+	"%d day": [
+		"لا أيام",
+		"يوم واحد",
+		"يومان",
+		"%d أيام",
+		"%d يومًا",
+		"%d يوم"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"طُبِّق %d تعديل (تعديلات)، وتعذّر وضع %d تلقائيًا."
 	],
 	"%d edit(s) applied.": [
-		""
+		"طُبِّق %d تعديل (تعديلات)."
 	],
 	"%d GB": [
-		""
+		"%d غيغابايت"
 	],
 	"%d GB storage space": [
 		"GB %d مساحة التخزين"
 	],
-	"%d MB": [
+	"%d hour": [
+		"لا ساعات",
+		"ساعة واحدة",
+		"ساعتان",
+		"%d ساعات",
+		"%d ساعة",
+		"%d ساعة"
+	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		"",
+		"",
+		"",
+		"",
 		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		"",
+		"",
+		"",
+		"",
+		""
+	],
+	"%d MB": [
+		"%d ميغابايت"
 	],
 	"%d MB per note or attachment": [
 		"MB %d لكل ملاحظة او مرفق"
 	],
-	"%d photo(s) taken": [
+	"%d minute": [
+		"لا دقائق",
+		"دقيقة واحدة",
+		"دقيقتان",
+		"%d دقائق",
+		"%d دقيقة",
+		"%d دقيقة"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		"",
+		"",
+		"",
+		"",
 		""
 	],
+	"%d note in notebook": [
+		"لا ملاحظات في دفتر الملاحظات",
+		"ملاحظة واحدة في دفتر الملاحظات",
+		"ملاحظتان في دفتر الملاحظات",
+		"%d ملاحظات في دفتر الملاحظات",
+		"%d ملاحظة في دفتر الملاحظات",
+		"%d ملاحظة في دفتر الملاحظات"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"لا توجد ملاحظات تطابق هذا النمط. حذفها؟",
+		"ملاحظة واحدة تطابق هذا النمط. حذفها؟",
+		"ملاحظتان تطابقان هذا النمط. حذفهُما؟",
+		"%d ملاحظات تطابق هذا النمط. حذفها؟",
+		"%d ملاحظة تطابق هذا النمط. حذفها؟",
+		"%d ملاحظة تطابق هذا النمط. حذفها؟"
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"لن تُحذف أي ملاحظات. هل تريد المتابعة؟",
+		"ستُحذف ملاحظة واحدة نهائيًا. هل تريد المتابعة؟",
+		"ستُحذف ملاحظتان نهائيًا. هل تريد المتابعة؟",
+		"ستُحذف %d ملاحظات نهائيًا. هل تريد المتابعة؟",
+		"ستُحذف %d ملاحظة نهائيًا. هل تريد المتابعة؟",
+		"ستُحذف %d ملاحظة نهائيًا. هل تريد المتابعة؟"
+	],
+	"%d photo(s) taken": [
+		"التُقطت %d صورة (صور)"
+	],
 	"%d sections found": [
-		""
+		"عُثر على %d قسم (أقسام)"
+	],
+	"%s": [
+		"(%s)"
 	],
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s %s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
 		"%s (%s) لم يتم الإمكان من تحميله: %s"
@@ -47,13 +157,16 @@
 		"%s (%s): %s"
 	],
 	"%s (Beta)": [
-		""
+		"%s (تجريبي)"
 	],
 	"%s (pre-release)": [
 		"%s (ما قبل الإصدار)"
 	],
 	"%s - Copy": [
 		"%s - نسخ"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -68,34 +181,76 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"أُضيف %s إلى شريط الأدوات"
+	],
+	"%s cannot be greater than %s": [
+		"ينشئ ملاحظة جديدة."
 	],
 	"%s cannot be less than %s": [
+		"لا يمكن أن يكون %s أقل من %s"
+	],
+	"%s from %s": [
+		"إزالة الوسم \"%s\" من كل الملاحظات؟"
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		"",
+		"",
+		"",
+		"",
 		""
 	],
 	"%s input / %s output tokens used.": [
-		""
+		"استُخدم %s رمزًا (رموز) للإدخال / %s رمزًا (رموز) للإخراج."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
-		""
+		"%s غير مُحسَّن لمزامنة عدد كبير من الملفات الصغيرة، لذلك ستكون المزامنة الأولية بطيئة."
+	],
+	"%s moved down": [
+		"إغلاق القائمة المنسدلة"
 	],
 	"%s moved up": [
-		""
+		"نُقل %s إلى الأعلى"
 	],
 	"%s must be a valid whole number": [
-		""
+		"يجب أن يكون %s عددًا صحيحًا صالحًا"
+	],
+	"%s removed from toolbar": [
+		"إزالة الوسم \"%s\" من كل الملاحظات؟"
 	],
 	"%s tab opened": [
+		"فُتح تبويب %s"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		"",
+		"",
+		"",
+		"",
 		""
 	],
 	"%s: %d": [
 		"%s : %d"
+	],
+	"%s: %d note": [
+		"%s: لا ملاحظات",
+		"%s: ملاحظة واحدة",
+		"%s: ملاحظتان",
+		"%s: %d ملاحظات",
+		"%s: %d ملاحظة",
+		"%s: %d ملاحظة"
 	],
 	"%s: %d/%d": [
 		"%s: %d/%d"
 	],
 	"%s: %s": [
 		"%s: %s"
+	],
+	"%s: Missing password.": [
+		"كلمة المرور الرئيسة"
 	],
 	"&Edit": [
 		"&تعديل"
@@ -118,38 +273,56 @@
 	"&View": [
 		"&عرض"
 	],
+	"&Window": [
+		"إغلاق النافذة"
+	],
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"إلغاء"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(فارغ — انقر نقرًا مزدوجًا للتحرير)"
 	],
 	"(empty)": [
-		""
+		"(فارغ)"
 	],
 	"(In plugin: %s)": [
-		""
+		"(في الإضافة: %s)"
 	],
 	"(level %d)": [
-		""
+		"(المستوى %d)"
+	],
+	"(no message)": [
+		"المكونات الإضافية"
+	],
+	"(no title)": [
+		"عنوان الملاحظة"
 	],
 	"(None)": [
 		"(لاشيء)"
 	],
 	"(Read-only)": [
-		""
+		"(للقراءة فقط)"
+	],
+	"(untitled)": [
+		"بدون اسم"
 	],
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
 	],
-	"(You may disable this prompt in the options)": [
+	"(You can show it again from Settings → AI)": [
 		""
+	],
+	"(You may disable this prompt in the options)": [
+		"(يمكنك تعطيل هذه الرسالة في الخيارات)"
 	],
 	"+ Group": [
-		""
+		"+ مجموعة"
 	],
 	"+ Text": [
-		""
+		"+ نص"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- الكاميرا: للسماح بالتقاط صورة و إرفاقها بملاحظة."
@@ -160,8 +333,16 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- التخزين: للسماح بإرفاق ملفات للملاحظات و لتمكين المزامنة من نظام الملفات."
 	],
+	"1 day": [
+		"لا أيام",
+		"يوم واحد",
+		"يومان",
+		"%d أيام",
+		"%d يومًا",
+		"%d يوم"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"تجربة مجانية لمدة 14 يومًا. يمكنك الإلغاء في أي وقت خلال الفترة التجريبية ولن تُحاسَب."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
 		"<tag-command> (أمر-وسم) يمكن أن يكون \"add\" (أضف) ، \"remove\" (أزل) أو \"list\" (أسرد) ، وذلك لإضافة [وسم] أو إزالته من [ملاحظة] أو لسرد الملاحظات المرتبطة بال [وسم]. الأمر`tag list` يمكن استخدامه لسرد كل الوسوم (استخدم -l لخيار الوسوم الطويلة)."
@@ -169,14 +350,23 @@
 	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
 		"يمكن أن يكون <todo-command> (أمر قائمة المهام) \"toggle\" (تبديل) أو \"clear\" (مسح) فقط. استخدم \"toggle\" لتبديل حال قائمة المهام المعطاة بين مكتملة و غير مكتملة (إذا كانت الملاحظة المقصودة عادية فسيتم تحويلها إلى قائمة مهام). استخدم \"clear\" لتحويل قائمة المهام ثانيةً إلى ملاحظة عادية."
 	],
+	"[None]": [
+		"(لاشيء)"
+	],
 	"A brief description of the image:": [
-		""
+		"وصف موجز للصورة:"
 	],
 	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		"قائمة كلمات مفصولة بفواصل. يمكن استخدامها للكلمات غير الشائعة لمساعدة الإملاء الصوتي على تهجئتها بشكل صحيح."
+	],
+	"A new update (%s) is available": [
+		"تصديرملف التعريف"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
-		""
+		"اختصار لوحة مفاتيح على مستوى النظام يُبدّل نافذة Joplin. يعمل حتى عندما لا تكون نافذة Joplin في البؤرة. مثال: CommandOrControl+Shift+J. اتركه فارغًا للتعطيل."
 	],
 	"A3": [
 		"A3"
@@ -188,10 +378,10 @@
 		"A5"
 	],
 	"ABC musical notation: Options": [
-		""
+		"تدوين ABC الموسيقي: خيارات"
 	],
 	"About": [
-		""
+		"حول"
 	],
 	"About Joplin": [
 		"حول Joplin"
@@ -208,6 +398,15 @@
 	"Accept": [
 		"قبول"
 	],
+	"Accepted invitations": [
+		"قام المستلم بقبول الدعوة"
+	],
+	"Accepted: Notebook %s from %s": [
+		"دفتر ملاحظات: \"%s\""
+	],
+	"Accepting share...": [
+		"إنشاء تقرير ..."
+	],
 	"Access denied: Please check your username and password": [
 		"تم رفض الدخول: المرجو التأكد من اسم المستخدم و كلمة السر"
 	],
@@ -215,15 +414,21 @@
 		"تم رفض الدخول: المرجو إعادة إدخال كلمة السر و/أو اسم المستخدم"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"يمكنك الوصول إلى ملاحظاتك من أي متصفح ويب على %s."
 	],
 	"Accessible": [
-		""
+		"سهل الوصول"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"يحفظ وضع سهولة الوصول معلومات إضافية، مما يتيح إنشاء ملفات PDF سهلة الوصول. يزيد ذلك حجم قاعدة البيانات بنحو 10-20 كيلوبايت لكل صفحة."
 	],
 	"Account": [
+		"حساب"
+	],
+	"Account information": [
+		"معلومات اكثر"
+	],
+	"Account type": [
 		"حساب"
 	],
 	"Action": [
@@ -238,20 +443,23 @@
 	"Actual Size": [
 		"الحجم الفعلي"
 	],
+	"Add a group": [
+		"إضافة جديدة"
+	],
 	"Add a text card": [
-		""
+		"أضف بطاقة نصية"
 	],
 	"Add body": [
 		"أضف الجسم"
 	],
 	"Add column": [
-		""
+		"أضف عمودًا"
 	],
 	"Add new": [
 		"إضافة جديدة"
 	],
 	"Add note to whiteboard...": [
-		""
+		"أضف ملاحظة إلى اللوحة البيضاء..."
 	],
 	"Add or remove tags:": [
 		"إضافة أو حذف وسوم:"
@@ -259,30 +467,42 @@
 	"Add recipient:": [
 		"أضِف المستلم:"
 	],
+	"Add row": [
+		"إضافة جديدة"
+	],
+	"Add tags:": [
+		"وسوم جديدة:"
+	],
 	"Add title": [
 		"أضف العنوان"
 	],
 	"Add to dictionary": [
 		"أضف إلى القاموس"
 	],
+	"Add to note": [
+		"أضف العنوان"
+	],
 	"Added %d word": [
-		"",
-		"",
-		"",
-		"",
-		"",
-		""
+		"لم تُضَف أي كلمات",
+		"أُضيفت كلمة واحدة",
+		"أُضيفت كلمتان",
+		"أُضيفت %d كلمات",
+		"أُضيفت %d كلمة",
+		"أُضيفت %d كلمة"
+	],
+	"Added new: %s": [
+		"إضافة جديدة"
 	],
 	"Added tag: %s": [
-		"",
-		"",
-		"",
-		"",
-		"",
-		""
+		"لم تُضَف وسوم: %s",
+		"أُضيف وسم: %s",
+		"أُضيف وسيمان: %s",
+		"أُضيفت وسوم: %s",
+		"أُضيف وسم: %s",
+		"أُضيف وسم: %s"
 	],
 	"Adds tag": [
-		""
+		"يضيف وسمًا"
 	],
 	"Admin": [
 		"المشرف"
@@ -293,65 +513,107 @@
 	"Advanced options": [
 		"خيارات متقدمة"
 	],
+	"Advanced settings": [
+		"أظهر الاعدادات المتقدمة"
+	],
 	"Advanced tools": [
 		"أدوات متقدمة"
 	],
 	"AI": [
-		""
+		"الذكاء الاصطناعي"
 	],
 	"AI Chat": [
-		""
+		"دردشة الذكاء الاصطناعي"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"ميزات الذكاء الاصطناعي معطّلة. فعّلها في الإعدادات ← الذكاء الاصطناعي."
+	],
+	"AI is disabled": [
+		"أخفِ المفاتيح الرئيسة المعطَّلة"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"يعمل الذكاء الاصطناعي في وضع جودة منخفضة — تم تجاوز الحصة الشهرية. تتجدد الأرصدة على أساس 30 يومًا متجددة، أو يمكنك"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"تجاوز استخدام الذكاء الاصطناعي حصتك الشهرية — تستخدم الردود نموذجًا أقل جودة. تتجدد الأرصدة على أساس 30 يومًا متجددة. اشترِ المزيد من %s."
+	],
+	"all": [
+		"تثبيت"
 	],
 	"All data, including notes, notebooks and tags will be permanently deleted.": [
 		"جميع البيانات، بما فيها الملاحظات، ملفات الملاحظات و العلامات ستحذف بشكل دائم."
 	],
 	"All item sync failures have been marked as \"ignored\".": [
-		""
+		"وُسِمت جميع حالات فشل مزامنة العناصر بأنها \"متجاهلة\"."
 	],
 	"All notes": [
 		"جميع الملاحظات"
 	],
 	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
-		""
+		"ستبقى جميع الملاحظات المرتبطة بهذا الوسم، لكن سيُزال الوسم من جميع الملاحظات."
 	],
 	"All potential ports are in use - please report the issue at %s": [
 		"كافة المنافذ المحتملة قيد الاستخدام - الرجاء الإبلاغ عن المشكلة على %s"
 	],
 	"All shared folders:": [
-		""
+		"جميع المجلدات المشتركة:"
+	],
+	"Allow creating notebooks": [
+		"إنشاء دفتر ملاحظات"
+	],
+	"Allow creating notes": [
+		"السماح بإنشاء الملاحظات"
 	],
 	"Allow editing tags on notes": [
-		""
+		"السماح بتحرير الوسوم على الملاحظات"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"السماح بتحرير الملاحظة الحالية (لوحة الدردشة فقط)"
+	],
+	"Allow listing notebooks": [
+		"السماح بعرض قائمة دفاتر الملاحظات"
 	],
 	"Allow listing tags": [
+		"السماح بعرض قائمة الوسوم"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"السماح بقراءة الصور"
+	],
+	"Allow reading notes": [
+		"السماح بقراءة الملاحظات"
 	],
 	"Allow remote AI providers": [
-		""
+		"السماح بموفري الذكاء الاصطناعي البعيدين"
+	],
+	"Allow searching notes": [
+		"السماح بالبحث في الملاحظات"
 	],
 	"Allow semantic search of notes": [
+		"السماح بالبحث الدلالي في الملاحظات"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"السماح بنقل الملاحظات إلى سلة المهملات"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"جميع الملاحظات"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
-		""
+		"يسمح بتصحيح أخطاء إضافات الهاتف. راجع %s للتفاصيل."
 	],
 	"Already have an account? Log in": [
-		""
+		"ألديك حساب بالفعل؟ سجّل الدخول"
 	],
 	"Also displays unset and hidden config variables.": [
 		"يظهر أيضاً متغيرات الإعداد غير المضبوطة أو تلك المخفية."
@@ -359,38 +621,47 @@
 	"Also publish linked notes": [
 		"و كذلك نشر الملاحظات المربطة"
 	],
+	"Alternative instance ID: %s": [
+		"معرف العميل: %s"
+	],
 	"Always": [
 		"دائمًا"
 	],
+	"Always ask": [
+		"دائمًا"
+	],
 	"Always open %s files without asking.": [
-		""
+		"افتح ملفات %s دائمًا دون سؤال."
+	],
+	"Always resize": [
+		"دائمًا"
 	],
 	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
-		""
+		"دفتر الملاحظات \"%s\" غامض. يُرجى استخدام معرّف دفتر الملاحظات بدلًا من ذلك — اضغط \"ti\" لعرض المعرّف القصير لدفتر الملاحظات أو استخدم $b لدفتر الملاحظات المحدد حاليًا"
 	],
 	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
-		""
+		"دفتر الملاحظات \"%s\" غامض. يُرجى استخدام المعرّف القصير لدفتر الملاحظات بدلًا من ذلك — اضغط \"ti\" لعرض المعرّف القصير لدفتر الملاحظات"
 	],
 	"An autosaved drawing was found. Attach a copy of it to the note?": [
-		""
+		"عُثر على رسم محفوظ تلقائيًا. هل تريد إرفاق نسخة منه بالملاحظة؟"
 	],
 	"An error occurred: %s": [
-		""
+		"حدث خطأ: %s"
 	],
 	"An update is available, do you want to download it now?": [
 		"يتوفر تحديث ، هل تريد تنزيله الآن؟"
 	],
 	"Android API level: %d": [
-		""
+		"مستوى واجهة برمجة تطبيقات Android: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
-		""
+		"سيُحوَّل أي بريد إلكتروني يُرسل إلى هذا العنوان إلى ملاحظة وتُضاف إلى مجموعتك. ستُحفظ الملاحظة في دفتر ملاحظات صندوق الوارد"
 	],
 	"API key": [
-		""
+		"مفتاح API"
 	],
 	"Appearance": [
 		"المظهر"
@@ -398,8 +669,20 @@
 	"Application": [
 		"التطبيق"
 	],
+	"Applications": [
+		"التطبيق"
+	],
 	"Apply": [
 		"تطبيق"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		"هل أنت متأكد أنك تريد العودة للتصميم الافتراضي ؟ سيتم حذف إعدادات التصميم الحالي."
+	],
+	"Are you sure you want to delete all history for this note? This cannot be undone.": [
+		"هل أنت متأكد أنك تريد حذف كل سجلّ تاريخ هذه الملاحظة؟ لا يمكن التراجع عن ذلك."
 	],
 	"Are you sure you want to renew the authorisation token?": [
 		"هل أنت متأكد أنك تريد تجديد الرمز المميز للتصريح?"
@@ -413,20 +696,23 @@
 	"Aritim Dark": [
 		"Aritim Dark"
 	],
+	"Arrow at source": [
+		"الذهاب إلى عنوان URL المصدر"
+	],
 	"Arrow at target": [
-		""
+		"سهم عند الهدف"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"هل تريد السؤال عن هذه الملاحظة، أو طلب تغيير…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"اسأل عن هذه الملاحظة، أو اطلب تغييرات. حدّد نصًا في المحرر أولًا لحصر الطلب على ذلك التحديد."
 	],
 	"Associated tags:": [
-		""
+		"الوسوم المرتبطة:"
 	],
 	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
-		""
+		"في الوقت الحالي، لا يمكن فتح Joplin Web إلا في تبويب واحد في كل مرة. يُرجى إغلاق مثيل Joplin الآخر."
 	],
 	"Attach": [
 		"إرفاق"
@@ -446,11 +732,17 @@
 	"attachment": [
 		"المرفق"
 	],
+	"Attachment": [
+		"المرفقات"
+	],
 	"Attachment conflict: \"%s\"": [
 		"تعارض في المرفقات: \"%s\""
 	],
 	"Attachment download behaviour": [
 		"سلوك تحميل المرفقات"
+	],
+	"Attachment: %s. Size: %s": [
+		"تعارض في المرفقات: \"%s\""
 	],
 	"Attachments": [
 		"المرفقات"
@@ -459,7 +751,7 @@
 		"المرفقات التي لا يمكن تنزيلها"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"تنبيه: بعد إعادة تعيين كلمة المرور لن يكون من الممكن فك تشفير أي بيانات مشفّرة بكلمة مرورك الحالية. كما سيتم إلغاء مشاركة جميع دفاتر الملاحظات المشتركة المشفّرة، لذا يُرجى مطالبة مالك دفتر الملاحظات بمشاركته معك مرة أخرى."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"تنبيه: إذا غيرت هذا المكان ، تأكد من نسخ كافة المحتويات لديك إليه قبل البدء بالمزامنة ، وإلا فسيتم حذف كل الملفات! أنظر الأسئلة المتكررة لتفاصيل أكثر: %s"
@@ -467,55 +759,70 @@
 	"Authentication was not completed (did not receive an authentication token).": [
 		"لم تكتمل المصادقة (لم أستلم الرمز المميز للمصادقة)."
 	],
+	"Authorisation required": [
+		"الرمز المميز للتصريح:"
+	],
 	"Authorisation token:": [
+		"الرمز المميز للتصريح:"
+	],
+	"Authorise": [
 		"الرمز المميز للتصريح:"
 	],
 	"Auto": [
 		"تلقائي"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
-		""
+		"إضافة الحسابات المعطّلة تلقائيًا للحذف"
 	],
 	"Auto-format Markdown in the Rich Text Editor": [
-		""
+		"تنسيق Markdown تلقائيًا في محرر النص المنسق"
 	],
 	"Auto-pair braces, parentheses, quotations, etc.": [
 		"ادراج النصف الآخر للأقواس و علامات الإقتباس."
 	],
 	"Autocomplete Markdown and HTML": [
-		""
+		"إكمال Markdown وHTML تلقائيًا"
 	],
 	"Automatically check for updates": [
 		"البحت عن التحديثات بشكل تلقائي"
 	],
 	"Automatically delete notes in the trash after a number of days": [
+		"حذف الملاحظات في سلة المهملات تلقائيًا بعد عدد من الأيام"
+	],
+	"Automatically merge non-conflicting note changes": [
 		""
 	],
 	"Automatically switch theme to match system theme": [
 		"التبديل تلقائيا للتنسيق لمطابقة تنسيق النضام"
 	],
+	"Available": [
+		"تصديرملف التعريف"
+	],
 	"Back": [
 		"عودة"
 	],
 	"Back to %s": [
-		""
+		"العودة إلى %s"
 	],
 	"Base URL": [
-		""
+		"عنوان URL الأساسي"
 	],
 	"Basic": [
-		""
+		"أساسي"
 	],
 	"Beta": [
-		""
+		"تجريبي"
+	],
+	"Bidirectional": [
+		"إخفاء البيانات الوصفية"
 	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"تُفوتر سنويًا (%s لكل مستخدم سنويًا على التوالي)."
 	],
 	"Block code": [
+		"كتلة تعليمات برمجية"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
 		""
 	],
 	"Bold": [
@@ -528,22 +835,22 @@
 		"استعراض..."
 	],
 	"Built-in": [
-		""
+		"مضمّن"
 	],
 	"Bulleted List": [
 		"قائمة تعداد نقطي"
 	],
 	"buy more credits": [
-		""
+		"شراء المزيد من الأرصدة"
 	],
 	"by %s": [
-		""
+		"بواسطة %s"
 	],
 	"by word": [
-		""
+		"حسب الكلمة"
 	],
 	"Camera": [
-		""
+		"الكاميرا"
 	],
 	"Can Share": [
 		"يمكن المشاركة"
@@ -561,7 +868,7 @@
 		"يجري إلغاء مزامنة الخلفية... فضلاً انتظر."
 	],
 	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
-		""
+		"سيؤدي الإلغاء إلى تجاهل التسجيل. لا يمكن التراجع عن ذلك. هل أنت متأكد أنك تريد المتابعة؟"
 	],
 	"Cancelling...": [
 		"الإلغاء جارٍ..."
@@ -572,14 +879,26 @@
 	"Cannot access %s": [
 		"لا يمكن الوصول إلى"
 	],
+	"Cannot change a locked note": [
+		"لا يمكن تغيير العنصر المشفَّر"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"لا يمكن تغيير ملاحظة مقفلة بينما الجلسة مقفلة"
 	],
 	"Cannot change encrypted item": [
 		"لا يمكن تغيير العنصر المشفَّر"
 	],
+	"Cannot convert locked note: \"%s\"": [
+		"ينشئ ملاحظة جديدة."
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"ينشئ ملاحظة جديدة."
+	],
 	"Cannot copy note to \"%s\" notebook": [
 		"لا يمكن نسخ الملاحظة إلى دفتر الملاحظات \"%s\""
+	],
+	"Cannot create a new note: %s": [
+		"ينشئ ملاحظة جديدة."
 	],
 	"Cannot find \"%s\".": [
 		"لا يمكن العثور على \"%s\"."
@@ -611,14 +930,20 @@
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
 		"لا يمكن حفظ %s \"%s\" لأنه قد يتجاوز إجمالي الحجم المسموح به (%s) لهذا الحساب"
 	],
+	"Cannot share": [
+		"يمكن المشاركة"
+	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
+		"لا يمكن مشاركة دفتر ملاحظات مشفّر مع المستلم %s لأنه لم يفعّل التشفير التام بين الطرفين. يمكنه فعل ذلك من شاشة الإعداد > التشفير."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
 		""
 	],
 	"Case sensitive": [
-		""
+		"حسّاس لحالة الأحرف"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"يُعرَض بعض تنسيق Markdown الآن في المحرر افتراضيًا. على سبيل المثال، سيظهر **غامق** كنص غامق فعلي. يمكنك تغيير هذا السلوك في قسم \"المحرر\" من الإعدادات."
 	],
 	"Change application layout": [
 		"تغيير تصميم التطبيق"
@@ -626,7 +951,19 @@
 	"Change language": [
 		"تغيّير اللغة"
 	],
+	"Change master password": [
+		"إدارة كلمة المرور الرئيسة"
+	],
+	"Change note lock password": [
+		"تغيير كلمة مرور قفل الملاحظة"
+	],
+	"Change ratio": [
+		"الضبط"
+	],
 	"Change shortcut for \"%s\"": [
+		"تغيير اختصار \"%s\""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
 		""
 	],
 	"Characters": [
@@ -635,11 +972,20 @@
 	"Characters excluding spaces": [
 		"الأحرف بإستثناء المسافات"
 	],
+	"Chat message": [
+		"المكونات الإضافية"
+	],
 	"Chat provider": [
-		""
+		"موفّر الدردشة"
+	],
+	"Check": [
+		"خانة اختيار"
 	],
 	"Check elements to display in the toolbar": [
-		""
+		"حدد العناصر لعرضها في شريط الأدوات"
+	],
+	"Check for updates": [
+		"البحث جارٍ عن تحديثات..."
 	],
 	"Check for updates...": [
 		"البحث جارٍ عن تحديثات..."
@@ -647,17 +993,29 @@
 	"Check synchronisation configuration": [
 		"فحص ضبط المزامنة"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"خانة اختيار"
 	],
+	"Checkbox completion": [
+		"قائمة خانات اختيار"
+	],
 	"Checkbox list": [
 		"قائمة خانات اختيار"
+	],
+	"Checked": [
+		"خانة اختيار"
+	],
+	"Checking...": [
+		"تدقيق..."
 	],
 	"Checking... Please wait.": [
 		"التحقق جارٍ... فضلاً انتظر."
 	],
 	"Chinese/Japanese/Korean characters": [
-		""
+		"محارف صينية/يابانية/كورية"
 	],
 	"Choose an option": [
 		"إختر خيار"
@@ -671,17 +1029,20 @@
 	"Clear alarm": [
 		"مسح المنبّه"
 	],
+	"Clear search": [
+		"مسح المنبّه"
+	],
 	"Clears the console output.": [
-		""
+		"يمسح مخرجات وحدة التحكم."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
 		"انقر \"%s\" لاستعادة الملاحظة. سيتم نسخه في دفتر الملاحظات المسمى \"%s\". لن يتم استبدال أو تعديل الإصدار الحالي من الملاحظة."
 	],
 	"Click \"start\" to attach a new voice memo to the note.": [
-		""
+		"انقر \"ابدأ\" لإرفاق مذكرة صوتية جديدة بالملاحظة."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"انقر أيقونة العين في شريط الأدوات للتبديل إلى محرر Markdown وإصلاح JSON يدويًا."
 	],
 	"Click to add tags...": [
 		"اضغط لإدراج سمات..."
@@ -689,29 +1050,35 @@
 	"Client ID: %s": [
 		"معرف العميل: %s"
 	],
+	"close": [
+		"إغلاق"
+	],
 	"Close": [
 		"إغلاق"
+	],
+	"Close dialog": [
+		"إغلاق النافذة"
 	],
 	"Close dropdown": [
 		"إغلاق القائمة المنسدلة"
 	],
 	"Close side menu": [
-		""
+		"إغلاق القائمة الجانبية"
 	],
 	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
-		""
+		"أغلق التطبيق، ثم احذف ملفك الشخصي في \"%s\"، وابدأ التطبيق مرة أخرى. تأكد من إنشاء نسخة احتياطية أولًا بتصدير جميع ملاحظاتك بصيغة JEX."
 	],
 	"Close Window": [
 		"إغلاق النافذة"
 	],
 	"Closing session...": [
-		""
+		"جارٍ إغلاق الجلسة..."
 	],
 	"Cmd-click to open": [
-		""
+		"انقر مع Cmd للفتح"
 	],
 	"Cmd-click to open: %s": [
-		""
+		"انقر مع Cmd للفتح: %s"
 	],
 	"Code": [
 		"رمز"
@@ -722,8 +1089,20 @@
 	"Code View": [
 		"عرض بلغة البرمجة"
 	],
+	"Collaborate on a notebook with others": [
+		"تعاون مع الآخرين على دفاتر الملاحظات"
+	],
 	"Collaborate on notebooks with others": [
 		"تعاون مع الآخرين على دفاتر الملاحظات"
+	],
+	"Collapse all notebooks": [
+		"إنشاء دفتر ملاحظات"
+	],
+	"Collapse title": [
+		"طي"
+	],
+	"Collapsed": [
+		"طي"
 	],
 	"Coming alarms": [
 		"المنبّهات القادمة"
@@ -738,7 +1117,7 @@
 		"أمر"
 	],
 	"COMMAND": [
-		""
+		"أمر"
 	],
 	"Command palette": [
 		"لوحة الأوامر"
@@ -747,7 +1126,16 @@
 		"لوحة الأوامر..."
 	],
 	"Commands: `add`, `remove`, `list`, `delete`, `accept`, `leave`, and `reject`.": [
-		""
+		"الأوامر: `add`، `remove`، `list`، `delete`، `accept`، `leave`، و`reject`."
+	],
+	"Compact": [
+		"مكتملة"
+	],
+	"Complete": [
+		"مكتملة"
+	],
+	"Complete to-do": [
+		"مكتملة"
 	],
 	"Completed": [
 		"مكتملة"
@@ -756,13 +1144,13 @@
 		"اكتمل فك التشفير."
 	],
 	"Completed with warnings:\n%s": [
-		""
+		"اكتمل مع تحذيرات:\n%s"
 	],
 	"Completed: %s (%s)": [
 		"مكتملة: %s (%s)"
 	],
 	"completion date": [
-		""
+		"تاريخ الإكمال"
 	],
 	"Compress old changes": [
 		"كثف التعديلات الماضية"
@@ -770,14 +1158,17 @@
 	"Configuration": [
 		"الضبط"
 	],
+	"Configured keyboard shortcuts:": [
+		"اختصارات لوحة المفاتيح"
+	],
 	"Configures the size of scrollbars used in the app.": [
-		""
+		"يضبط حجم أشرطة التمرير المستخدمة في التطبيق."
 	],
 	"Confirm": [
 		"تأكيد"
 	],
 	"Confirm credentials": [
-		""
+		"تأكيد بيانات الاعتماد"
 	],
 	"Confirm password cannot be empty": [
 		"تأكيد كلمة المرور لا يمكن أن تكون فارغة"
@@ -798,19 +1189,45 @@
 		"التعارضات (المرفقات)"
 	],
 	"Connect using your organisation account": [
+		"اتصل باستخدام حساب مؤسستك"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
 		""
 	],
 	"Consolidated billing": [
-		""
+		"فوترة موحّدة"
+	],
+	"Contains %d note": [
+		"لا يحتوي على ملاحظات",
+		"يحتوي على ملاحظة واحدة",
+		"يحتوي على ملاحظتين",
+		"يحتوي على %d ملاحظات",
+		"يحتوي على %d ملاحظة",
+		"يحتوي على %d ملاحظة"
 	],
 	"Content provided by %s": [
+		"محتوى مقدم من طرف %s"
+	],
+	"Content provided by: %s": [
 		"محتوى مقدم من طرف %s"
 	],
 	"Continue": [
 		"واصل"
 	],
+	"Continue?": [
+		"واصل"
+	],
+	"Control character": [
+		"أحرف"
+	],
+	"Convert it": [
+		"تحويل إلى ملاحظة"
+	],
 	"Convert this card into a Joplin note": [
-		""
+		"حوّل هذه البطاقة إلى ملاحظة Joplin"
+	],
+	"Convert to Markdown": [
+		"تحويل إلى قائمة مهام"
 	],
 	"Convert to note": [
 		"تحويل إلى ملاحظة"
@@ -820,6 +1237,9 @@
 	],
 	"Converting speech to text...": [
 		"تحويل الصوت إلى ملاحظة..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"حدث خطأ أثناء تنزيل هذا المرفق:"
 	],
 	"Copy": [
 		"نسخ"
@@ -836,6 +1256,9 @@
 	"Copy Link Address": [
 		"نسخ عنوان الرابط"
 	],
+	"Copy link to website": [
+		"موقع ويب Joplin"
+	],
 	"Copy Markdown link": [
 		"نسخ رابط Markdown"
 	],
@@ -843,9 +1266,9 @@
 		"نسخ المسار إلى الحافظة"
 	],
 	"Copy Shareable Link": [
+		"نسخ روابط قابلة للمشاركة",
 		"نسخ رابط قابل للمشاركة",
-		"نسخ رابط قابل للمشاركة",
-		"نسخ رابطان قابلان للمشاركة",
+		"نسخ رابطين قابلين للمشاركة",
 		"نسخ روابط قابلة للمشاركة",
 		"نسخ روابط قابلة للمشاركة",
 		"نسخ روابط قابلة للمشاركة"
@@ -856,6 +1279,9 @@
 	"Copy token": [
 		"نسخ الرمز المميز"
 	],
+	"Copy version info": [
+		"عرض معلومات النسخة"
+	],
 	"Could not authorise application:\n\n%s\n\nPlease try again.": [
 		"لم يتم التصريح للتطبيق:\n%s\nفضلاً حاول ثانية."
 	],
@@ -865,6 +1291,12 @@
 	"Could not connect to plugin repository.": [
 		"تعذر الاتصال بمستودع المكونات الإضافية."
 	],
+	"Could not convert notes to Markdown: %s": [
+		"تعذر تصدير الملاحظات: %s"
+	],
+	"Could not delete conversation.": [
+		""
+	],
 	"Could not export notes: %s": [
 		"تعذر تصدير الملاحظات: %s"
 	],
@@ -872,7 +1304,7 @@
 		"تعذّر تثبيت المكوّن الإضافي : %s"
 	],
 	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
-		""
+		"تعذّر الرد على الدعوة. يُرجى المحاولة مرة أخرى، أو التحقق من مالك دفتر الملاحظات ما إذا كان لا يزال يشاركه.\n\nالخطأ كان: \"%s\""
 	],
 	"Could not switch profile: %s": [
 		"تعذر تحويل التعريف: %s"
@@ -896,13 +1328,25 @@
 		"إنشاء دفتر ملاحظات"
 	],
 	"Create accessible document": [
-		""
+		"إنشاء مستند سهل الوصول"
+	],
+	"Create new notebook": [
+		"ينشئ دفتر ملاحظات جديد."
 	],
 	"Create new profile...": [
 		"إنشاء تعريف جديد..."
 	],
+	"Create note": [
+		"إنشاء دفتر ملاحظات"
+	],
+	"Create notebook": [
+		"إنشاء دفتر ملاحظات"
+	],
 	"Create user": [
 		"إنشاء مستخدم"
+	],
+	"Create whiteboard": [
+		"إنشاء دفتر ملاحظات"
 	],
 	"Created": [
 		"أنشأ"
@@ -916,6 +1360,12 @@
 	"Created locally": [
 		"تم إنشاؤها محليًا"
 	],
+	"Created note: %s": [
+		"إنشاء دفتر ملاحظات"
+	],
+	"Created notebook: %s": [
+		"إنشاء دفتر ملاحظات"
+	],
 	"Created remote items: %d.": [
 		"العناصر البعيدة المنشأة: %d."
 	],
@@ -928,6 +1378,9 @@
 	"Created: %s": [
 		"الإنشاء في: %s"
 	],
+	"Creates a new note with an attachment of type %s": [
+		"إنشاء دفتر جديد داخل الفتر الأب."
+	],
 	"Creates a new note.": [
 		"ينشئ ملاحظة جديدة."
 	],
@@ -937,17 +1390,32 @@
 	"Creates a new to-do.": [
 		"ينشئ قائمة جديدة للمهام."
 	],
+	"Creating new note...": [
+		"إنشاء %s جديد ..."
+	],
+	"Creating new to-do...": [
+		"إنشاء %s جديد ..."
+	],
+	"Creating note \"%s\"...": [
+		"إنشاء %s جديد ..."
+	],
+	"Creating note.": [
+		"إنشاء %s جديد ..."
+	],
 	"Creating report...": [
 		"إنشاء تقرير ..."
 	],
 	"Ctrl-click to open": [
-		""
+		"انقر مع Ctrl للفتح"
 	],
 	"Ctrl-click to open: %s": [
-		""
+		"انقر مع Ctrl للفتح: %s"
 	],
 	"current match": [
-		""
+		"المطابقة الحالية"
+	],
+	"Current password": [
+		"كلمة المرور الرئيسة"
 	],
 	"Current version is up-to-date.": [
 		"النسخة الحالية محدَّثة."
@@ -968,13 +1436,16 @@
 		"شهادات TLS خاصة"
 	],
 	"Customise the note publishing banner": [
-		""
+		"تخصيص شريط نشر الملاحظة"
 	],
 	"Cut": [
 		"قص"
 	],
 	"Dark": [
 		"غامقة"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"لوحة التحكم"
@@ -989,7 +1460,7 @@
 		"أيام"
 	],
 	"Decrease indent level": [
-		""
+		"تقليل مستوى المسافة البادئة"
 	],
 	"Decrypted items: %d": [
 		"العناصر التي تم فك تشفيرها: %d"
@@ -1004,10 +1475,10 @@
 		"تلقائي"
 	],
 	"Default title to use for documents created by the scanner.": [
-		""
+		"العنوان الافتراضي المستخدم للمستندات التي ينشئها الماسح الضوئي."
 	],
 	"Default view / edit state": [
-		""
+		"حالة العرض/التحرير الافتراضية"
 	],
 	"Default: %s": [
 		"التلقائية: %s"
@@ -1015,14 +1486,23 @@
 	"Delete": [
 		"حذف"
 	],
+	"Delete attachment": [
+		"هل تريد حذف المرفقات \"%s\"؟"
+	],
 	"Delete attachment \"%s\"?": [
 		"هل تريد حذف المرفقات \"%s\"؟"
+	],
+	"Delete column": [
+		"حذف الخط"
 	],
 	"Delete expired sessions": [
 		"حذف الجلسات المنتهية الصلاحية"
 	],
 	"Delete expired tokens": [
 		"حذف الرموز المنتهية الصلاحية"
+	],
+	"Delete history": [
+		"تمكين تاريخ الملاحظة"
 	],
 	"Delete line": [
 		"حذف الخط"
@@ -1042,11 +1522,20 @@
 	"Delete profile \"%s\"": [
 		"حذف التعريف \"%s\""
 	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"جميع البيانات، بما فيها الملاحظات، ملفات الملاحظات و العلامات ستحذف بشكل دائم."
+	],
+	"Delete row": [
+		"حذف الملاحظة"
+	],
 	"Delete selected notes": [
 		"حدف الملاحظات المحددة"
 	],
+	"Delete tag \"%s\"?": [
+		"حذف المكون الإضافي \"%s\"؟"
+	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
-		""
+		"هل تريد حذف دفتر ملاحظات صندوق الوارد؟\n\nإذا حذفت دفتر ملاحظات صندوق الوارد، فقد تُفقد أي رسائل بريد إلكتروني أُرسلت إليه مؤخرًا."
 	],
 	"Delete this invitation? The recipient will no longer have access to this shared notebook.": [
 		"أحذف هذه الدعوة؟ لن يتمكن المستلم من الوصول إلى دفتر الملاحظات المشترك هذا بعد الآن."
@@ -1054,14 +1543,20 @@
 	"Delete this profile?": [
 		"حذف هذا التعريف ؟"
 	],
+	"Deleted": [
+		"حذف"
+	],
 	"Deleted local items: %d.": [
 		"العناصر المحلية المحذوفة: %d."
+	],
+	"Deleted note": [
+		"حذف الملاحظة"
 	],
 	"Deleted remote items: %d.": [
 		"العناصر البعيدة المحذوفة: %d."
 	],
 	"Deletes notes permanently, skipping the trash.": [
-		""
+		"يحذف الملاحظات نهائيًا، متجاوزًا سلة المهملات."
 	],
 	"Deletes the given notebook.": [
 		"يحذف دفتر الملاحظات المعطى."
@@ -1075,17 +1570,26 @@
 	"Deletes the notes without asking for confirmation.": [
 		"يحذف الملاحظات دون طلب تأكيد."
 	],
+	"Deletes this attachment": [
+		"هل تريد حذف المرفقات \"%s\"؟"
+	],
+	"Deletion log": [
+		"حذف الخط"
+	],
+	"Deselect": [
+		"اختر"
+	],
 	"Destination format: %s": [
 		"التنسيق الوجهة: %s"
 	],
 	"Detailed": [
-		""
+		"مفصّل"
 	],
 	"Dev": [
-		""
+		"التطوير"
 	],
 	"Device: %s": [
-		""
+		"الجهاز: %s"
 	],
 	"Directory": [
 		"دليل"
@@ -1096,11 +1600,20 @@
 	"Disable": [
 		"تعطيل"
 	],
+	"Disable %s": [
+		"تعطيل"
+	],
 	"Disable encryption": [
 		"تعطيل التشفير"
 	],
+	"Disable it": [
+		"تعطيل"
+	],
 	"Disable safe mode and restart": [
 		"تعطيل الوضع الآمن ثم إعادة التشغيل"
+	],
+	"Disable synchronisation": [
+		"إلغاء المزامنة"
 	],
 	"Disable Web Clipper Service": [
 		"تعطيل خدمة Web clipper"
@@ -1108,8 +1621,14 @@
 	"Disabled": [
 		"معطَّل"
 	],
+	"Disabled keys": [
+		"أخفِ المفاتيح الرئيسة المعطَّلة"
+	],
 	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
 		"تعطيل التشفير يعني أن *كل* ملاحظاتك ومرفقاتها ستجري إعادة مزامنتها ثم ترسل دون تشفير إلى وجهة المزامنة. هل ترغب الاستمرار؟"
+	],
+	"Discard": [
+		"تجاهل التغييرات"
 	],
 	"Discard changes": [
 		"تجاهل التغييرات"
@@ -1133,7 +1652,7 @@
 		"يعرض المعلومات الكاملة عن الملاحظة."
 	],
 	"Displays the configured keyboard shortcuts.": [
-		""
+		"يعرض اختصارات لوحة المفاتيح المُعدّة."
 	],
 	"Displays the given note.": [
 		"يعرض الملاحظة المعطاة."
@@ -1153,26 +1672,35 @@
 	"Do not ask for confirmation.": [
 		"لا تطلب التأكيد."
 	],
+	"Do not ask for user confirmation.": [
+		"لا تطلب التأكيد."
+	],
+	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
+		"تفعيل التشفير يعني أن *كل* ملاحظاتك ومرفقاتها ستجري إعادة مزامنتها ثم ترسل مشفرة إلى وجهة المزامنة. لمصلحة أمن معلوماتك ، لا تضِع كلمة المرور ، فستكون هي الطريقة *الوحيدة* لفك تشفير البيانات! فضلاً أدخل كلمة مرور خاصة بك أدناه لتفعيل التشفير."
+	],
 	"Document scanner: Title template": [
-		""
+		"ماسح المستندات: قالب العنوان"
 	],
 	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
-		""
+		"لا تسمح لمستلم المشاركة بالكتابة في دفتر الملاحظات المشترك. صالح فقط للأمر الفرعي `add`."
 	],
 	"Don't have an account yet?": [
-		""
+		"ليس لديك حساب بعد؟"
 	],
 	"Don't show again": [
-		""
+		"لا تُظهر مرة أخرى"
 	],
 	"Don't show this message again": [
-		""
+		"لا تُظهر هذه الرسالة مرة أخرى"
+	],
+	"Donate, website": [
+		"موقع ويب Joplin"
 	],
 	"Done": [
 		"تم"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"انقر نقرًا مزدوجًا لفتح هذا المرفق. اضغط مطولًا لتوسيع التفاصيل أو طيّها."
 	],
 	"Download": [
 		"تحميل"
@@ -1181,10 +1709,13 @@
 		"قم بتنزيل و تثبيت الإضافة المذكورة في المستعرض لديك:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"نزّله من إصدارات GitHub"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"نزّله من مستودع Joplin لنظام Android"
+	],
+	"Download it now": [
+		"جاري التنزيل"
 	],
 	"Downloaded": [
 		"تم التنزيل"
@@ -1204,17 +1735,20 @@
 	"Downloading resources...": [
 		"يجري تنزيل الموارد..."
 	],
+	"Downloading…": [
+		"جاري التنزيل"
+	],
 	"Dracula": [
 		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"اسحب لنقل المجموعة"
 	],
 	"Draw picture": [
-		""
+		"ارسم صورة"
 	],
 	"Drawing": [
-		""
+		"رسم"
 	],
 	"Drop notes or files here": [
 		"قم بإسقاط الملاحظات أو الملفات هنا"
@@ -1226,7 +1760,10 @@
 		"تسجيل الدخول إلى Dropbox"
 	],
 	"Due": [
-		""
+		"الاستحقاق"
+	],
+	"due date": [
+		"تاريخ التحديث"
 	],
 	"Duplicate": [
 		"تكرار"
@@ -1240,14 +1777,23 @@
 	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
 		"ينشئ نسخة من الملاحظات المطابقة لـ <note> (ملاحظة) في [notebook] (دفتر ملاحظات). إذا لم يحدد دفتر ملاحظات فستنسخ الملاحظة في دفتر الملاحظات الحالي."
 	],
+	"Duration: %s": [
+		"النسخة لديك: %s"
+	],
 	"Edit": [
 		"تحرير"
 	],
+	"Edit as Markdown": [
+		"تنسيق Markdown"
+	],
 	"Edit as Rich Text": [
-		""
+		"حرّر كنص منسق"
 	],
 	"Edit link": [
 		"تحرير الرابط"
+	],
+	"Edit mode": [
+		"تحرير الملاحظة."
 	],
 	"Edit note.": [
 		"تحرير الملاحظة."
@@ -1261,8 +1807,17 @@
 	"Edit profile configuration...": [
 		"تعديل إعدادات التعريف"
 	],
+	"Edit tag": [
+		"تحرير الملاحظة."
+	],
+	"Editing": [
+		"تحرير الرابط"
+	],
 	"Editor": [
 		"محرر"
+	],
+	"Editor actions": [
+		"خط المحرّر"
 	],
 	"Editor font": [
 		"خط المحرّر"
@@ -1297,19 +1852,25 @@
 	"Email to Note": [
 		"من بريد إلكتروني إلى ملاحظة"
 	],
+	"Email To Note, login information": [
+		"عرض معلومات النسخة"
+	],
 	"Emails": [
 		"رسائل البريد الإلكتروني"
 	],
 	"Embedding index": [
-		""
+		"فهرس التضمين"
 	],
 	"emphasised text": [
 		"نص مشدَّد علية"
 	],
 	"Empty trash": [
-		""
+		"إفراغ سلة المهملات"
 	],
 	"Enable": [
+		"تمكين"
+	],
+	"Enable %s": [
 		"تمكين"
 	],
 	"Enable ++insert++ syntax": [
@@ -1324,11 +1885,17 @@
 	"Enable abbreviation syntax": [
 		"تمكين بناء جملة الاختصار"
 	],
+	"Enable ABC musical notation support": [
+		"تمكين دعم بناء جملة Fountain"
+	],
+	"Enable AI features": [
+		"تمكين الاستراحات الناعمة"
+	],
 	"Enable audio player": [
 		"تفعيل مشغّل الصوت"
 	],
 	"Enable biometrics authentication?": [
-		""
+		"هل تريد تفعيل المصادقة البيومترية؟"
 	],
 	"Enable deflist syntax": [
 		"تمكين بناء جملة قوائم التعريفات"
@@ -1336,17 +1903,26 @@
 	"Enable encryption": [
 		"تفعيل التشفير"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
 	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"تفعيل التضمينات الخارجية (مثل مقاطع YouTube)"
+	],
 	"Enable file:// URLs for images and videos": [
-		""
+		"تفعيل عناوين file:// للصور والفيديوهات"
 	],
 	"Enable footnotes": [
 		"تمكين الحواشي السفلية"
 	],
 	"Enable Fountain syntax support": [
 		"تمكين دعم بناء جملة Fountain"
+	],
+	"Enable handwritten transcription": [
+		"تفعيل التشفير"
+	],
+	"Enable HTML-to-Markdown conversion banner": [
+		"تمكين بناء جملة ترميز رمز تعبيري"
 	],
 	"Enable Linkify": [
 		"تمكين لينكيفاي"
@@ -1357,6 +1933,9 @@
 	"Enable math expressions": [
 		"تمكين العبارات الرياضية"
 	],
+	"Enable MCP server": [
+		"تمكين عارض PDF"
+	],
 	"Enable Mermaid diagrams support": [
 		"تفعيل دعم مخططات ميرمايد"
 	],
@@ -1366,17 +1945,29 @@
 	"Enable note history": [
 		"تمكين تاريخ الملاحظة"
 	],
+	"Enable or disable plugins": [
+		"إدارة الإضافات الخاصة بك"
+	],
 	"Enable PDF viewer": [
 		"تمكين عارض PDF"
+	],
+	"Enable plugin support": [
+		"تمكين دعم صائغ الحروف"
 	],
 	"Enable soft breaks": [
 		"تمكين الاستراحات الناعمة"
 	],
+	"Enable spell checking in Markdown editor": [
+		"تمكين بناء جملة ترميز رمز تعبيري"
+	],
 	"Enable spellcheck in the text editor": [
-		""
+		"تفعيل التدقيق الإملائي في محرر النص"
 	],
 	"Enable table of contents extension": [
 		"تمكين إضافة جدول المحتويات"
+	],
+	"Enable the Markdown toolbar": [
+		"تمكين بناء جملة ترميز رمز تعبيري"
 	],
 	"Enable typographer support": [
 		"تمكين دعم صائغ الحروف"
@@ -1394,13 +1985,13 @@
 		"مفعَّل"
 	],
 	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
-		""
+		"يفعّل متابعة قوائم Markdown، والإغلاق التلقائي لوسوم HTML، وعمليات الإكمال التلقائي الأخرى للترميز."
 	],
 	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
-		""
+		"يفعّل استبدال أنماط Markdown في محرر النص المنسق. على سبيل المثال، عند التفعيل، تؤدي كتابة **غامق** إلى إنشاء نص غامق."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"يفعّل عمليات التحرير الافتراضية للملاحظات عند فتح لوحة دردشة الذكاء الاصطناعي. عند التعطيل، لا تزال لوحة الدردشة قادرة على قراءة الملاحظة المفتوحة. لا ينطبق على MCP."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
 		"تخويل التشفير يعني أن *كل* ملاحظاتك ومرفقاتها ستجري إعادة مزامنتها ثم ترسل مشفرة إلى وجهة المزامنة."
@@ -1411,14 +2002,14 @@
 	"Encrypted items cannot be modified": [
 		"لا يمكن تعديل العناصر المشفَّرة"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"التشفير"
 	],
 	"Encryption Config": [
 		"ضبط التشفير"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"التشفير هو: %s"
@@ -1427,7 +2018,7 @@
 		"رموز التشفير"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"تم إعداد التشفير سابقًا، لكن جميع المفاتيح معطّلة. للمتابعة، يُرجى استخدام تطبيق سطح المكتب لتفعيل مفتاح."
 	],
 	"Encryption:": [
 		"التشفير:"
@@ -1436,7 +2027,7 @@
 		"تشفير شامل"
 	],
 	"Ends voice typing": [
-		""
+		"ينهي الكتابة الصوتية"
 	],
 	"Enter code here": [
 		"أدخل الرمز هنا"
@@ -1444,14 +2035,23 @@
 	"Enter master password:": [
 		"أدخل كلمة المرور الرئيسة:"
 	],
+	"Enter new password": [
+		"كلمة المرور الرئيسة"
+	],
 	"Enter notebook title": [
 		"أدخل عنوان دفتر الملاحظات"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+	"Enter password": [
+		"كلمة المرور الرئيسة"
+	],
+	"Enter the code": [
+		"أدخل الرمز هنا"
+	],
+	"Enter the code:": [
+		"أدخل الرمز هنا"
 	],
 	"Entering selection mode": [
-		""
+		"الدخول إلى وضع التحديد"
 	],
 	"Enum": [
 		"سرد"
@@ -1463,13 +2063,13 @@
 		"حدث خطأ أثناء فتح الملاحظة: %s في المحرر"
 	],
 	"Error starting camera: %s": [
-		""
+		"خطأ في بدء تشغيل الكاميرا: %s"
 	],
 	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
 		"خطأ. فضلاً تحقق من صحة عنوان URL ، اسم المستخدم ، كلمة المرور وغيرها وأن جهة المزامنة المستهدفة يمكن الوصول إليها. كان الخطأ المبلّغ عنه:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"خطأ. فشل اختبار موفّر الذكاء الاصطناعي:"
 	],
 	"Error: %s": [
 		"خطأ: %s"
@@ -1483,8 +2083,26 @@
 	"Evernote Export File (as Markdown)": [
 		"ملف تصدير Evernote (بتنسيق Markdown)"
 	],
+	"Evernote Export Files (Directory, as HTML)": [
+		"ملف تصدير Evernote (بتنسيق HTML)"
+	],
+	"Evernote Export Files (Directory, as Markdown)": [
+		"ملف تصدير Evernote (بتنسيق Markdown)"
+	],
 	"Exits the application.": [
 		"الخروج من التطبيق."
+	],
+	"Expand %s": [
+		"تكبير"
+	],
+	"Expand all notebooks": [
+		"تحرير دفتر الملاحظات"
+	],
+	"Expand title": [
+		"تكبير"
+	],
+	"Expanded": [
+		"تكبير"
 	],
 	"Export": [
 		"تصدير"
@@ -1492,11 +2110,20 @@
 	"Export all": [
 		"تصدير الجميع"
 	],
+	"Export all notes as JEX": [
+		"تصدير الجميع"
+	],
 	"Export debug report": [
 		"تصدير تقرير إصلاح الأخطاء"
 	],
 	"Export Debug Report": [
 		"تصدير تقرير إصلاح الأخطاء"
+	],
+	"Export deletion log": [
+		"تصدير الجميع"
+	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
 	],
 	"Export profile": [
 		"تصديرملف التعريف"
@@ -1510,6 +2137,9 @@
 	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
 		"التصدير إلى \"%s\" بتنسيق \"%s\". فضلاً انتظر..."
 	],
+	"Exporting...": [
+		"جارٍ تصدير ملف التعريف..."
+	],
 	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
 		"تصدير بيانات Joplin إلى المسار المعطى. سيصدِّر التطبيق تلقائياً كامل قاعدة البيانات بما في ذلك دفاتر الملاحظات ، الملاحظات ، الوسوم والموارد."
 	],
@@ -1520,7 +2150,7 @@
 		"تصدير دفتر الملاحظات المعطى فقط."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"يكشف ملاحظات Joplin لتطبيقات الذكاء الاصطناعي الخارجية (Claude Desktop وCursor وغيرها) عبر بروتوكول سياق النموذج (MCP). يتطلب ذلك تشغيل خدمة Web Clipper. يمكن لأدوات الذكاء الاصطناعي المتصلة قراءة محتوى ملاحظاتك؛ وقد يُرسَل أي نص تسترجعه إلى موفّر نموذج اللغة الكبير (LLM) الخارجي الذي تستخدمه تلك الأدوات."
 	],
 	"Fail-safe": [
 		"أمان فشل"
@@ -1529,12 +2159,15 @@
 		"آمن من الفشل: لا تقم بمسح البيانات المحلية عندما يكون هدف المزامنة فارغًا (غالبًا ما يكون نتيجة لحدوث خطأ في التكوين أو خلل برمجي)"
 	],
 	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
-		""
+		"وضع الأمان: تمت مقاطعة المزامنة لمنع فقدان البيانات، لأن هدف المزامنة فارغ أو تالف. لتجاوز هذا السلوك عطّل وضع الأمان في إعدادات المزامنة."
 	],
 	"Failed to connect to your account. Please try again.": [
-		""
+		"فشل الاتصال بحسابك. يُرجى المحاولة مرة أخرى."
 	],
 	"Failed to create accessible document: %s": [
+		"فشل إنشاء مستند سهل الوصول: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1555,14 +2188,32 @@
 	"File system": [
 		"نظام الملفات"
 	],
+	"Filter": [
+		"تصفية العلامات"
+	],
 	"Filtered by section [%s]": [
-		""
+		"مُصفّى حسب القسم [%s]"
+	],
+	"Find": [
+		"بحث:"
 	],
 	"Find: ": [
 		"بحث:"
 	],
-	"Finishes recording": [
+	"Fingerprint confirmed": [
 		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
+	],
+	"Finishes recording": [
+		"ينهي التسجيل"
 	],
 	"Firefox Extension": [
 		"إضافة Firefox"
@@ -1574,7 +2225,7 @@
 		"جارٍ إصلاح فهرس البحث ..."
 	],
 	"Flip": [
-		""
+		"اقلب"
 	],
 	"Focus": [
 		"تركيز"
@@ -1586,9 +2237,18 @@
 		"التركيز على العنوان"
 	],
 	"Folder \"%s\" is shared with:": [
-		""
+		"المجلد \"%s\" مشارَك مع:"
 	],
 	"Follow link": [
+		"اتبع الرابط"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
 		""
 	],
 	"For debugging purpose only: export your profile to an external SD card.": [
@@ -1596,6 +2256,9 @@
 	],
 	"For example \"%s\"": [
 		"مثل \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"فضلاً زيارة %s لتحصل على معلومات عن كيفية تخصيص الاختصارات"
@@ -1607,7 +2270,10 @@
 		"أكتب `help keymap` للحصول على قائمة اختصارات لوحة المفاتيح و خيارات الإعداد"
 	],
 	"Force path style": [
-		""
+		"فرض نمط المسار"
+	],
+	"Forgot password?": [
+		"ضبط كلمة المرور"
 	],
 	"Forward": [
 		"إلى الأمام"
@@ -1624,6 +2290,9 @@
 	"Full name": [
 		"الإسم الكامل"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"عام"
 	],
@@ -1631,7 +2300,7 @@
 		"تم إنشاء"
 	],
 	"Generating link...": [
-		"جارٍ إنشاء الرابط...",
+		"جارٍ إنشاء الروابط...",
 		"جارٍ إنشاء الرابط...",
 		"جارٍ إنشاء الرابطين...",
 		"جارٍ إنشاء الروابط...",
@@ -1639,10 +2308,10 @@
 		"جارٍ إنشاء الروابط..."
 	],
 	"Geolocation, image resize": [
-		""
+		"الموقع الجغرافي، تغيير حجم الصورة"
 	],
 	"Get a quote": [
-		""
+		"احصل على عرض سعر"
 	],
 	"Get it now:": [
 		"احصل عليها الآن:"
@@ -1654,28 +2323,31 @@
 		"يستخرج قيمة إعداد أو يضبطها. إذا لم يجر التزويد بـ [value] (قيمة) فسيعرض التطبيق قيمة [name] (اسم). إذا لم يجر التزويد بـ [name] ولا [value] فسيسرد التطبيق الإعداد الحالي."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"اختصار عام لإظهار/إخفاء Joplin"
 	],
 	"Glossary:": [
-		""
+		"مسرد المصطلحات:"
 	],
 	"go": [
-		""
+		"انتقال"
 	],
 	"Go back": [
-		""
+		"رجوع"
 	],
 	"Go to end of note": [
-		""
+		"انتقل إلى نهاية الملاحظة"
+	],
+	"Go to Joplin Cloud profile": [
+		"Joplin Cloud"
 	],
 	"Go to line": [
-		""
+		"انتقل إلى سطر"
 	],
 	"Go to source URL": [
 		"الذهاب إلى عنوان URL المصدر"
 	],
 	"Go to start of note": [
-		""
+		"انتقل إلى بداية الملاحظة"
 	],
 	"Goto Anything...": [
 		"اذهب إلى أي شيء..."
@@ -1684,10 +2356,10 @@
 		"منح ال"
 	],
 	"Group": [
-		""
+		"مجموعة"
 	],
 	"Have you authorised the application login in the above URL?": [
-		""
+		"هل فوّضت تسجيل دخول التطبيق في عنوان URL أعلاه؟"
 	],
 	"Header %d": [
 		"الرأس %d"
@@ -1699,13 +2371,37 @@
 		"مساعدة"
 	],
 	"Here's what we do to make plugins safer:": [
-		""
+		"إليك ما نفعله لجعل الإضافات أكثر أمانًا:"
+	],
+	"Hermes enabled: %d": [
+		"FTS مفعَّلة: %d"
 	],
 	"Hide %s": [
 		"أخف %s"
 	],
+	"Hide advanced": [
+		"إخفاء البيانات الوصفية"
+	],
+	"Hide disabled": [
+		"أخفِ المفاتيح الرئيسة المعطَّلة"
+	],
+	"Hide disabled keys": [
+		"أخفِ المفاتيح الرئيسة المعطَّلة"
+	],
 	"Hide Joplin": [
 		"إخفي Joplin"
+	],
+	"Hide keyboard": [
+		"إخفاء البيانات الوصفية"
+	],
+	"Hide password": [
+		"كلمة سر غير صحيحة"
+	],
+	"Hide the AI Chat button": [
+		""
+	],
+	"Hides warning": [
+		"تحذير"
 	],
 	"Highlight": [
 		"تَمييز النَص"
@@ -1716,11 +2412,14 @@
 	"Horizontal Rule": [
 		"خط تسطير أفقي"
 	],
+	"How conflict resolution works": [
+		""
+	],
 	"HTML Directory": [
 		"دليل HTML"
 	],
 	"HTML document": [
-		""
+		"مستند HTML"
 	],
 	"HTML File": [
 		"ملف HTML"
@@ -1738,13 +2437,25 @@
 		"خامل"
 	],
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
+		"إذا كان مرفق صورة في سطر بمفرده وتلاه سطر فارغ، فسيُعرَض أسفل مصدر Markdown مباشرة."
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
 		""
 	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"إذا تم التفعيل، فإن فتح ملاحظة HTML يعرض مطالبة بتحويل الملاحظة إلى Markdown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
-		""
+		"إذا كنت قد فوّضت بالفعل، يُرجى انتظار مزامنة التطبيق مع Joplin Cloud."
 	],
 	"Ignore": [
 		"تجاهل"
@@ -1752,23 +2463,47 @@
 	"Ignore TLS certificate errors": [
 		"تجاهل أخطاء شهادات TLS"
 	],
+	"Ignored items that cannot be synchronised": [
+		"العناصر التي لا يمكن مزامنتها"
+	],
 	"Images": [
-		""
+		"صور"
 	],
 	"Import": [
 		"استيراد"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"استورد ملاحظة من ملف نصي (%s). ستُستورَد الملاحظة إلى دفتر الملاحظات '%s'."
+	],
+	"Import and Export": [
+		"تصدير تقرير إصلاح الأخطاء"
+	],
+	"Import anyway": [
+		"استيراد"
 	],
 	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
-		""
+		"فشل الاستيراد. تأكد من تحديد ملف %s.\nالتفاصيل: %s"
 	],
 	"Import from JEX": [
-		""
+		"استيراد من JEX"
+	],
+	"Import from text file": [
+		"التثبيت من ملف"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
-		""
+		"استيراد ملاحظات من ملف JEX (تصدير Joplin)."
+	],
+	"Import or export your data": [
+		"تصدير الجميع"
+	],
+	"Import...": [
+		"جارٍ تصدير ملف التعريف..."
+	],
+	"Imported Notes": [
+		"الملاحظات المستعادة"
+	],
+	"Imported successfully!": [
+		"تم التصدير بنجاح"
 	],
 	"Importing from \"%s\" as \"%s\" format. Please wait...": [
 		"الاستيراد من \"%s\" بتنسيق \"%s\". فضلاً انتظر..."
@@ -1776,32 +2511,41 @@
 	"Importing notes...": [
 		"استيراد الملاحظات جارٍ..."
 	],
+	"Importing...": [
+		"جارٍ تصدير ملف التعريف..."
+	],
 	"Imports data into Joplin.": [
 		"استيراد البيانات إلى Joplin."
 	],
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"في الوضع \"يدوي\"، يتم تنزيل المرفقات فقط عند النقر عليها. في \"تلقائي\"، يتم تنزيلها عند فتح الملاحظة. في \"دائمًا\"، يتم تنزيل جميع المرفقات سواء قمت بفتح الملاحظة أم لا."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"في أي أمر ، يمكن الإشارة إلى ملاحظة أو دفتر ملاحظات بعنوانه أو بمعرّفه ، أو باستخدام الاختصارات `$n` أو `$b` التي تشير ، على الترتيب ، إلى الملاحظة أو دفتر الملاحظات المختار حالياً. يمكن استخدام `$c` للإشارة إلى العنصر المختار حالياً."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"للقيام بذلك، يجب تشفير مجموعة بياناتك بالكامل ومزامنتها، لذا من الأفضل تشغيلها خلال الليل.\n\nللبدء، يرجى اتباع هذه التعليمات:\n\n1. قم بمزامنة جميع أجهزتك.\n2. انقر فوق \"%s\" \n3. دعها تعمل حتى الاكتمال. أثناء تشغيله، تجنب تغيير أي ملاحظة على أجهزتك الأخرى، لتجنب التعارضات.\n4. بمجرد إتمام المزامنة على هذا الجهاز، قم بمزامنة جميع أجهزتك الأخرى واتركها تعمل حتى الاكتمال.\n\nهام: ما عليك سوى تشغيل هذا مرة واحدة على جهاز واحد."
 	],
 	"In order to synchronise, Please upgrade your application to version %s": [
-		""
+		"للمزامنة، يُرجى ترقية تطبيقك إلى الإصدار %s"
 	],
 	"In order to synchronise, please upgrade your application to version %s+": [
-		""
+		"للمزامنة، يُرجى ترقية تطبيقك إلى الإصدار %s+"
 	],
 	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
-		""
+		"للمزامنة، يُرجى ترقية تطبيقك إلى الإصدار %s. لم يتمكن Joplin من التحقق من معلومات التحديث."
 	],
 	"In order to synchronise, Please upgrade your application to version %s: %s": [
-		""
+		"للمزامنة، يُرجى ترقية تطبيقك إلى الإصدار %s: %s"
 	],
 	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
-		""
+		"للمزامنة، يُرجى ترقية تطبيقك إلى الإصدار %s: %s أو حدّثه باستخدام مدير الحزم لديك"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"لاستخدام مزامنة نظام الملفات، يجب الحصول على إذن الكتابة إلى وحدة التخزين الخارجية."
@@ -1815,11 +2559,23 @@
 	"In: %s": [
 		"في: %s"
 	],
+	"Incoming shares:": [
+		"المنبّهات القادمة"
+	],
 	"Incompatible": [
+		"غير متوافق"
+	],
+	"Incomplete": [
+		"مكتملة"
+	],
+	"Incomplete to-do": [
+		"إظهار قوائم المهام المكتملة"
+	],
+	"Incorrect public key.": [
 		""
 	],
 	"Increase indent level": [
-		""
+		"زيادة مستوى المسافة البادئة"
 	],
 	"Indent less": [
 		"مسافة بادئة أقل"
@@ -1828,16 +2584,22 @@
 		"مسافة بادئة أكثر"
 	],
 	"Index notes for AI search": [
-		""
+		"فهرسة الملاحظات للبحث بالذكاء الاصطناعي"
+	],
+	"Indexed notes:": [
+		"مسافة بادئة أقل"
 	],
 	"Indexer:": [
-		""
+		"المفهرس:"
+	],
+	"Indexing is disabled": [
+		"أخفِ المفاتيح الرئيسة المعطَّلة"
 	],
 	"Indexing…": [
-		""
+		"جارٍ الفهرسة…"
 	],
 	"Info": [
-		""
+		"معلومات"
 	],
 	"Information": [
 		"معلومات"
@@ -1848,17 +2610,23 @@
 	"Insert": [
 		"إدخال"
 	],
+	"Insert column left": [
+		"إدراج الوقت"
+	],
 	"Insert column right": [
-		""
+		"إدراج عمود إلى اليمين"
 	],
 	"Insert Hyperlink": [
 		"إدراج ارتباط تشعبي"
 	],
 	"Insert row above": [
-		""
+		"إدراج صف أعلى"
 	],
 	"Insert row below": [
-		""
+		"إدراج صف أسفل"
+	],
+	"Insert table": [
+		"إدراج الوقت"
 	],
 	"Insert time": [
 		"إدراج الوقت"
@@ -1870,6 +2638,9 @@
 		"التثبيت من ملف"
 	],
 	"Installed": [
+		"مثبّت"
+	],
+	"Installed (%d):": [
 		"مثبّت"
 	],
 	"Installing...": [
@@ -1888,7 +2659,7 @@
 		"أمر غير صالح:\"%s\""
 	],
 	"Invalid format. E.g.: 48.8581372, 2.2926735": [
-		""
+		"تنسيق غير صالح. مثال: 48.8581372, 2.2926735"
 	],
 	"Invalid option value: \"%s\". Possible values are: %s.": [
 		"قيمة خيار غير صحيحة: \"%s\". القيم الممكنة هي: %s."
@@ -1897,7 +2668,13 @@
 		"كلمة سر غير صحيحة"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"كلمة المرور غير صالحة. يُرجى المحاولة مرة أخرى. إذا نسيت كلمة المرور فستحتاج إلى إعادة تعيينها."
+	],
+	"Invalid plugin manifest: %s": [
+		"إجابة غير صحيحة: %s"
+	],
+	"iOS version: %s": [
+		"النسخة الجديدة: %s"
 	],
 	"Italic": [
 		"مائل"
@@ -1905,8 +2682,11 @@
 	"Item \"%s\" could not be downloaded: %s": [
 		"العنصر \"%s\" لم يتم الإمكان من تحميله: %s"
 	],
+	"Item upload has been disabled.": [
+		"تم حفظ الملاحظة."
+	],
 	"Item upload will be disabled in %s.": [
-		""
+		"سيتم تعطيل رفع العناصر خلال %s."
 	],
 	"Items": [
 		"عناصر"
@@ -1917,17 +2697,32 @@
 	"Items that cannot be synchronised": [
 		"العناصر التي لا يمكن مزامنتها"
 	],
+	"Items with error: %s": [
+		"آخر خطأ: %s"
+	],
+	"Join us on %s": [
+		"انضم إلينا على Twitter"
+	],
 	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
 		"Joplin يستطيع مزامنة ملاحظاتك باستخدام العديد من المزوّدين. اختر واحداً من القائمة أدناه."
 	],
 	"Joplin Cloud": [
 		"Joplin Cloud"
 	],
+	"Joplin Cloud AI (beta)": [
+		"بريد Joplin Cloud"
+	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"يتطلب ذكاء Joplin Cloud الاصطناعي مزامنة Joplin Cloud. اختر موفّرًا مختلفًا أو استعد مزامنة Joplin Cloud."
+	],
+	"Joplin Cloud Login": [
+		"Joplin Cloud"
+	],
+	"Joplin Desktop": [
+		"موقع ويب Joplin"
 	],
 	"Joplin doesn't recognise the %s extension. Opening this file could be dangerous. What would you like to do?": [
-		""
+		"لا يتعرّف Joplin على الامتداد %s. قد يكون فتح هذا الملف خطرًا. ماذا تريد أن تفعل؟"
 	],
 	"Joplin Export Directory": [
 		"دليل تصدير بيانات Joplin"
@@ -1941,14 +2736,29 @@
 	"Joplin Forum": [
 		"منتدى Joplin"
 	],
+	"Joplin is already running.": [
+		"الخادم قيد التشغيل بالفعل على المنفذ %d"
+	],
+	"Joplin Mobile": [
+		"موقع ويب Joplin"
+	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"يحتاج Joplin إلى إذنك للوصول إلى حسابك %s ولمزامنة البيانات معه."
 	],
 	"Joplin Server": [
 		"خادم Joplin"
 	],
+	"Joplin Server (SAML)": [
+		"عنوان URL لخادم Joplin"
+	],
+	"Joplin Server Business": [
+		"اسم مستخدم خادم Joplin"
+	],
 	"Joplin Server email": [
 		"بريد خادم Joplin"
+	],
+	"Joplin Server Login": [
+		"عنوان URL لخادم Joplin"
 	],
 	"Joplin Server password": [
 		"كلمة مرور خادم Joplin"
@@ -1957,10 +2767,16 @@
 		"عنوان URL لخادم Joplin"
 	],
 	"Joplin SSO Authentication": [
-		""
+		"مصادقة Joplin SSO"
 	],
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
+		"يدعم Joplin حفظ الموقع الذي تُحفظ فيه الملاحظات أو تُنشأ. هل تريد تفعيل ذلك؟ يمكن تغيير هذا في أي وقت من الإعدادات."
+	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
 		""
+	],
+	"Joplin Web App": [
+		"موقع ويب Joplin"
 	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"تتيح Joplin Web clipper حفظ صفحات الويب ولقطات الشاشة من مستعرضك إلى Joplin."
@@ -1971,8 +2787,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"خدمة المزامنة العائدة لـ Joplin.  وهي تتيح الوصول أيضاً إلى ميزات تخص Joplin فقط مثل نشر الملاحظات أو التعاون عليها مع الآخرين."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"FTS مفعَّلة: %d"
+	],
 	"Keep note history for": [
 		"الاحتفاظ بتاريخ الملاحظة لـ"
+	],
+	"Keep notes in the trash for": [
+		"الاحتفاظ بتاريخ الملاحظة لـ"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"ترقية"
 	],
 	"Keyboard Mode": [
 		"وضع لوحة المفاتيح"
@@ -1987,13 +2821,13 @@
 		"سلسلة المفاتيح المدعومة: %s"
 	],
 	"KEYS": [
-		""
+		"مفاتيح"
 	],
 	"Keys that need upgrading": [
 		"المفاتيح التي تحتاج إلى ترقية"
 	],
 	"Label": [
-		""
+		"تسمية"
 	],
 	"Landscape": [
 		"عرضي"
@@ -2001,17 +2835,23 @@
 	"Language": [
 		"اللغة"
 	],
+	"Language, date format": [
+		"تنسيق التاريخ"
+	],
 	"Large": [
-		""
+		"كبير"
 	],
 	"Last error: %s": [
 		"آخر خطأ: %s"
+	],
+	"Last used": [
+		"إنشاء مستخدم"
 	],
 	"Later": [
 		"لاحقا"
 	],
 	"Latitude": [
-		""
+		"خط العرض"
 	],
 	"Layout": [
 		"تخطيط"
@@ -2019,8 +2859,17 @@
 	"Layout button sequence": [
 		"نسق زر التسلسل"
 	],
+	"Learn more": [
+		"مسافة بادئة أكثر"
+	],
 	"Leave it blank to download the language files from the default website": [
-		""
+		"اتركه فارغًا لتنزيل ملفات اللغة من الموقع الافتراضي"
+	],
+	"Leave notebook": [
+		"مشاركة الملاحظة..."
+	],
+	"Leave notebook...": [
+		"مشاركة الملاحظة..."
 	],
 	"Legal": [
 		"قانوني"
@@ -2032,7 +2881,7 @@
 		"فاتحة"
 	],
 	"Like any software you install, plugins can potentially cause security issues or data loss.": [
-		""
+		"مثل أي برنامج تثبّته، يمكن أن تسبب الإضافات مشكلات أمنية أو فقدانًا للبيانات."
 	],
 	"Lines": [
 		"خطوط"
@@ -2040,11 +2889,19 @@
 	"Link": [
 		"ربط"
 	],
+	"Link created!": [
+		"لم تُنشأ روابط!",
+		"تم إنشاء الرابط!",
+		"تم إنشاء الرابطين!",
+		"تم إنشاء الروابط!",
+		"تم إنشاء الروابط!",
+		"تم إنشاء الروابط!"
+	],
 	"Link description": [
 		"ربط الوصف"
 	],
 	"Link has been copied to clipboard!": [
-		"تم نسخ الرابط إلى الحافظة!",
+		"لم تُنسخ أي روابط إلى الحافظة!",
 		"تم نسخ الرابط إلى الحافظة!",
 		"تم نسخ الرابطين إلى الحافظة!",
 		"تم نسخ الروابط إلى الحافظة!",
@@ -2054,10 +2911,28 @@
 	"Link text": [
 		"ربط النص"
 	],
+	"Link to note": [
+		"النقل إلى دفتر ملاحظات..."
+	],
+	"Link to note...": [
+		"النقل إلى دفتر ملاحظات..."
+	],
+	"Linked item": [
+		"عنصر قائمة"
+	],
+	"Links": [
+		"ربط"
+	],
 	"List item": [
 		"عنصر قائمة"
 	],
+	"Loaded": [
+		"تم التنزيل"
+	],
 	"Loading...": [
+		"جارٍ التنزيل..."
+	],
+	"Loading…": [
 		"جارٍ التنزيل..."
 	],
 	"Location": [
@@ -2066,14 +2941,23 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"ملف القفل هو قيد الحجز بالفعل. بإمكانك حذف ملف القفل في \"%s\" واستئناف العملية إن كنت تعلم أنه لا توجد مزامنة تجري حالياً."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"ملاحظة جديدة"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"لا يمكن فتح الملاحظات المقفلة في محرر خارجي"
 	],
 	"Log": [
 		"السجل"
+	],
+	"Log in with your web browser": [
+		"تسجيل الدخول عبر Dropbox"
+	],
+	"Login to Joplin Cloud.": [
+		"Joplin Cloud"
 	],
 	"Login with Dropbox": [
 		"تسجيل الدخول عبر Dropbox"
@@ -2085,13 +2969,19 @@
 		"تسجيل الخروج"
 	],
 	"Logs, profiles, sync status": [
-		""
+		"السجلات، الملفات الشخصية، حالة المزامنة"
 	],
 	"Longitude": [
-		""
+		"خط الطول"
 	],
 	"Make a donation": [
 		"تبرَّع"
+	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"إدارة التعاريف"
 	],
 	"Manage master password": [
 		"إدارة كلمة المرور الرئيسة"
@@ -2102,17 +2992,26 @@
 	"Manage multiple users": [
 		"إدارة العديد من المستخدمين"
 	],
+	"Manage password": [
+		"إدارة كلمة المرور الرئيسة"
+	],
 	"Manage profiles": [
 		"إدارة التعاريف"
 	],
+	"Manage shared notebooks": [
+		"إدارة التعاريف"
+	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"أدر ترخيص هذا الخادم من [لوحة الإدارة](%s)."
+	],
+	"Manage toolbar options": [
+		"إدارة الإضافات الخاصة بك"
 	],
 	"Manage your plugins": [
 		"إدارة الإضافات الخاصة بك"
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
-		""
+		"أدر ملفاتك الشخصية. يمكنك إعادة تسمية الملفات الشخصية أو حذفها. لا يمكن حذف الملف الشخصي النشط."
 	],
 	"Manual": [
 		"يدوي"
@@ -2121,10 +3020,22 @@
 		"تنسيق Markdown"
 	],
 	"Markdown + Front Matter": [
-		""
+		"Markdown + بيانات أمامية"
+	],
+	"Markdown editor": [
+		"تنسيق Markdown"
+	],
+	"Markdown editor: Highlight active line": [
+		"تنسيق Markdown"
+	],
+	"Markdown editor: Interactive table editing": [
+		"تنسيق Markdown"
+	],
+	"Markdown editor: Render images": [
+		"تنسيق Markdown"
 	],
 	"Markdown editor: Render markup in editor": [
-		""
+		"محرر Markdown: عرض الترميز في المحرر"
 	],
 	"Marks a to-do as done.": [
 		"يعلّم قائمة مهام أنها تمت."
@@ -2141,47 +3052,71 @@
 	"Master password": [
 		"كلمة المرور الرئيسة"
 	],
+	"Master password status:": [
+		"كلمة المرور الرئيسة:"
+	],
 	"Master password:": [
 		"كلمة المرور الرئيسة:"
 	],
 	"match case": [
-		""
+		"مطابقة حالة الأحرف"
 	],
 	"Math": [
-		""
+		"رياضيات"
 	],
 	"Max concurrent connections": [
 		"الاتصالات المتزامنة القصوى"
 	],
 	"Max Item Size": [
-		""
+		"الحجم الأقصى للعنصر"
+	],
+	"Max note or attachment size": [
+		"مرفقات الملاحظات"
+	],
+	"Max Total Size": [
+		"الحجم الفعلي"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"يتطلب MCP خدمة Web Clipper. فعّلها في الإعدادات ← Web Clipper."
 	],
 	"Media player, math, diagrams, table of contents": [
-		""
+		"مشغل الوسائط، الرياضيات، المخططات، جدول المحتويات"
 	],
 	"Medium": [
+		"متوسط"
+	],
+	"Migrate": [
 		""
 	],
 	"Minimise": [
-		""
+		"تصغير"
+	],
+	"Missing camera permission": [
+		"المفاتيح الرئيسة مفقودة"
+	],
+	"Missing keys": [
+		"المفاتيح الرئيسة مفقودة"
 	],
 	"Missing Master Keys": [
 		"المفاتيح الرئيسة مفقودة"
 	],
+	"Missing permission to record audio.": [
+		"المفاتيح الرئيسة مفقودة"
+	],
 	"Missing required argument: %s": [
+		"المعامل المطلوب %s مفقود"
+	],
+	"Missing required flag value: %s": [
 		"المعامل المطلوب %s مفقود"
 	],
 	"Mobile data - auto-sync disabled": [
 		"بيانات الجوال - تم تعطيل المزامنة التلقائية"
 	],
 	"Model": [
-		""
+		"النموذج"
 	],
 	"Model:": [
-		""
+		"النموذج:"
 	],
 	"More info": [
 		"معلومات اكثر"
@@ -2193,19 +3128,48 @@
 		"أكثر من عنصر واحد يطابق \"%s\". يرجى تضييق الاستعلام الخاص بك."
 	],
 	"Most plugins have source code available for review on the plugin website.": [
-		""
+		"معظم الإضافات يتوفر لها رمز مصدري يمكن مراجعته على موقع الإضافة."
+	],
+	"Move %d note to notebook \"%s\"?": [
+		"نقل %d ملاحظة إلى دفتر الملاحظات \"%s\"؟",
+		"نقل ملاحظة واحدة (%d) إلى دفتر الملاحظات \"%s\"؟",
+		"نقل ملاحظتين (%d) إلى دفتر الملاحظات \"%s\"؟",
+		"نقل %d ملاحظات إلى دفتر الملاحظات \"%s\"؟",
+		"نقل %d ملاحظة إلى دفتر الملاحظات \"%s\"؟",
+		"نقل %d ملاحظة إلى دفتر الملاحظات \"%s\"؟"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"حذف دفتر الملاحظات \"%s\" ؟\n\nسيتم حذف كل الملاحظات و دفاتر الملاحظات الفرعية ضمن هذا الدفتر أيضاً."
+	],
+	"Move %s down": [
+		"إغلاق القائمة المنسدلة"
+	],
+	"Move %s up": [
+		"إزالة"
 	],
 	"Move column left": [
-		""
+		"نقل العمود إلى اليسار"
 	],
 	"Move column right": [
-		""
+		"نقل العمود إلى اليمين"
+	],
+	"Move down": [
+		"إغلاق القائمة المنسدلة"
 	],
 	"Move left": [
-		""
+		"نقل إلى اليسار"
+	],
+	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
+		"حذف دفتر الملاحظات \"%s\" ؟\n\nسيتم حذف كل الملاحظات و دفاتر الملاحظات الفرعية ضمن هذا الدفتر أيضاً."
 	],
 	"Move right": [
-		""
+		"نقل إلى اليمين"
+	],
+	"Move row down": [
+		"إغلاق القائمة المنسدلة"
+	],
+	"Move row up": [
+		"إغلاق القائمة المنسدلة"
 	],
 	"Move to notebook": [
 		"النقل إلى دفتر ملاحظات"
@@ -2217,7 +3181,10 @@
 		"النقل إلى دفتر ملاحظات:"
 	],
 	"Move up": [
-		""
+		"نقل إلى الأعلى"
+	],
+	"Moves the given <item> to [notebook]": [
+		"ينقل الملاحظات المطابقة لـ <note> إلى [notebook]."
 	],
 	"n": [
 		"لا"
@@ -2226,7 +3193,22 @@
 		"لا"
 	],
 	"Never resize": [
-		""
+		"عدم تغيير الحجم أبدًا"
+	],
+	"New attachment": [
+		"مرفقات الملاحظات"
+	],
+	"New drawing": [
+		"وسوم جديدة:"
+	],
+	"New group": [
+		"تصديرملف التعريف"
+	],
+	"New invitations": [
+		"النسخة الجديدة: %s"
+	],
+	"New model available\nA new voice typing model is available. Do you want to download it?": [
+		"يتوفر تحديث ، هل تريد تنزيله الآن؟"
 	],
 	"New note": [
 		"ملاحظة جديدة"
@@ -2240,11 +3222,23 @@
 	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
 		"سيتم إنشاء دفتر الملاحظات \"%s\" و استيراد الملف \"%s\" إليه"
 	],
+	"New notebook title": [
+		"عنوان دفتر الملاحظات:"
+	],
+	"New password": [
+		"ضبط كلمة المرور"
+	],
+	"New photo": [
+		"التقاط صورة"
+	],
+	"New profile": [
+		"تصديرملف التعريف"
+	],
 	"New sub-notebook": [
 		"دفتر ملاحظات فرعي جديد"
 	],
 	"New text card": [
-		""
+		"بطاقة نصية جديدة"
 	],
 	"New to-do": [
 		"قائمة جديدة للمهام"
@@ -2253,10 +3247,13 @@
 		"النسخة الجديدة: %s"
 	],
 	"next": [
-		""
+		"التالي"
+	],
+	"Next": [
+		"Nextcloud"
 	],
 	"Next match": [
-		""
+		"المطابقة التالية"
 	],
 	"Nextcloud": [
 		"Nextcloud"
@@ -2280,19 +3277,28 @@
 		"لا يوجد دفتر ملاحظات نشط."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"لم يُسجَّل أي استخدام للذكاء الاصطناعي بعد."
 	],
 	"No arrow": [
-		""
+		"بلا سهم"
+	],
+	"No attachments match your search.": [
+		"تتم مراقبة المرفقات التالية للتغييرات:"
+	],
+	"No attachments!": [
+		"مرفقات الملاحظات"
 	],
 	"No colour": [
-		""
+		"بلا لون"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"لم يُثبَّت أي نموذج تضمين. سيُنزل تلقائيًا عند أول استخدام — تحقق من الإعدادات ← الذكاء الاصطناعي لمعرفة التقدم."
+	],
+	"No matching results": [
+		"لا نتائج"
 	],
 	"No new invitations": [
-		""
+		"لا توجد دعوات جديدة"
 	],
 	"No notebook has been specified.": [
 		"لم يتم تحديد دفتر ملاحظات."
@@ -2304,6 +3310,9 @@
 		"لا توجد ملاحظات هنا. أنشئ واحدةً بالضغط على \"ملاحظة جديدة\"."
 	],
 	"No plugins are installed.": [
+		"لا توجد إضافات مثبتة."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
 		""
 	],
 	"No resources!": [
@@ -2312,47 +3321,68 @@
 	"No results": [
 		"لا نتائج"
 	],
+	"No revision selected": [
+		"لم يتم اختيار دفتر ملاحظات."
+	],
 	"No such command: %s": [
 		"أمر غير موجود: %s"
 	],
 	"No suggestions": [
 		"لا يوجد اقتراحات"
 	],
+	"No tab selected": [
+		"لم يتم اختيار دفتر ملاحظات."
+	],
+	"No tags": [
+		"وسوم جديدة:"
+	],
 	"No text editor is defined. Please set it using `config editor <editor-path>`": [
 		"لم يعرَّف محرر نصوص. فضلاً اضبطه باستخدام `config editor <editor-path>`"
 	],
+	"No updates available": [
+		"تصديرملف التعريف"
+	],
 	"No URL for SAML authentication set.": [
-		""
+		"لم يُعيَّن عنوان URL لمصادقة SAML."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"لا يوجد دفتر ملاحظات صالح. يُرجى إنشاء دفتر ملاحظات أو تحديد واحد ثم المحاولة مرة أخرى."
+	],
+	"None": [
+		"(لاشيء)"
 	],
 	"Nord": [
 		"Nord"
 	],
 	"Normal": [
-		""
+		"عادي"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
 		"لا يمكن المصادقة باستخدام %s. يرجى التزويد بأي من بيانات اعتماد الدخول المفقودة."
 	],
 	"Not checked": [
-		""
+		"غير مُتحقَّق منه"
 	],
 	"Not downloaded": [
 		"لم تنزّل"
 	],
 	"Not generated": [
-		""
+		"غير مُنشأ"
 	],
 	"Not now": [
 		"ليس الآن"
 	],
+	"Not published": [
+		"محتوى مقدم من طرف %s"
+	],
 	"Not set": [
-		""
+		"غير معيّن"
+	],
+	"Not started": [
+		"قائمة الملاحظات"
 	],
 	"Not Used": [
-		""
+		"غير مستخدم"
 	],
 	"note": [
 		"ملاحظة"
@@ -2381,11 +3411,17 @@
 	"Note has been saved.": [
 		"تم حفظ الملاحظة."
 	],
+	"Note history": [
+		"تاريخ الملاحظة"
+	],
 	"Note History": [
 		"تاريخ الملاحظة"
 	],
+	"Note history has been deleted.": [
+		"تم حذف تاريخ الملاحظة."
+	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"فهرسة الملاحظات متوقفة في الإعدادات ← الذكاء الاصطناعي."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"الملاحظة: \"%s\" ليست قائمة مهام"
@@ -2396,13 +3432,34 @@
 	"Note list growth factor": [
 		"عامل نمو قائمة ااملاحظات"
 	],
-	"Note lock password, auto lock": [
+	"Note list style": [
+		"قائمة الملاحظات"
+	],
+	"Note lock": [
+		"كتلة للغة البرمجة"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"كلمة مرور قفل الملاحظة"
+	],
+	"Note lock password:": [
+		"كلمة مرور قفل الملاحظة:"
+	],
+	"Note not published: %s": [
+		"محتوى مقدم من طرف %s"
+	],
+	"Note preview": [
+		"عنوان الملاحظة"
 	],
 	"Note properties": [
 		"خصائص الملاحظة"
 	],
 	"Note title": [
+		"عنوان الملاحظة"
+	],
+	"Note viewer": [
 		"عنوان الملاحظة"
 	],
 	"Note&book": [
@@ -2420,7 +3477,13 @@
 	"Notebook list growth factor": [
 		"عامل نمو قائمة المفكرة"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
+		"دفتر ملاحظات: \"%s\""
+	],
+	"Notebook: %s (%s)": [
 		"دفتر ملاحظات: \"%s\""
 	],
 	"Notebooks": [
@@ -2429,32 +3492,47 @@
 	"Notebooks cannot be named \"%s\", which is a reserved title.": [
 		"لا يمكن تسمية دفتر الملاحظات بـ \"%s\" لأنه عنوان محجوز."
 	],
+	"Notes": [
+		"ملاحظة"
+	],
 	"Notes and settings are stored in: %s": [
 		"الملاحظات و الإعدادات مخزّنة في: %s"
 	],
 	"Notes can only be created within a notebook.": [
 		"يمكن إنشاء الملاحظات فقط ضمن دفتر ملاحظات."
 	],
+	"Notifications": [
+		"المكان"
+	],
 	"Numbered List": [
 		"قائمة مرقّمة"
 	],
 	"Obsidian Vault": [
-		""
+		"خزنة Obsidian"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"هذا العنصر مشفَّر حالياً: %s \"%s\". فضلاً انتظر فك تشفير العناصر كلها ثم حاول ثانية."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"لم يكتمل التعرف الضوئي على المحارف (OCR). يُرجى انتظار اكتماله قبل إنشاء مستند سهل الوصول."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"يحتاج OCR إلى العمل لإنشاء مستند سهل الوصول. قد يستغرق ذلك لحظة. هل تريد المتابعة؟"
 	],
 	"OCR: Clear cache and re-download language data files": [
-		""
+		"OCR: مسح الذاكرة المؤقتة وإعادة تنزيل ملفات بيانات اللغة"
 	],
 	"OCR: Enable optical character recognition": [
-		""
+		"OCR: تفعيل التعرف الضوئي على المحارف"
+	],
+	"OCR: Language data URL or path": [
+		"تنسيق التاريخ"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: وضع معالجة PDF"
+	],
+	"OCR: Search in extracted content": [
+		"البحث في كل الملاحظات"
 	],
 	"OK": [
 		"موافق"
@@ -2466,10 +3544,13 @@
 		"في %s: %s"
 	],
 	"on line": [
-		""
+		"على السطر"
 	],
 	"One of your master keys use an obsolete encryption method.": [
 		"يستخدم أحد مفاتيحك الرئيسية طريقة تشفير قديمة."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"عنصر أو أكثر هو مشفّر حالياً وقد تحتاج إلى إدخال كلمة مرور رئيسة. فضلاً أكتب `e2ee decrypt` لفعل هذا. إن كنت قد أدخلت كلمة المرور فعلاً فإن فك تشفير العناصر المشفَّرة جارٍ في الخلفية وستكون متوفرة قريباً."
@@ -2483,8 +3564,11 @@
 	"OneDrive Login": [
 		"تسجيل الدخول إلى OneDrive"
 	],
+	"OneNote Notebook": [
+		"دفتر ملاحظات جديد"
+	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"لا تفعل ذلك إلا إذا نسيت كلمة المرور الحالية. سيتم إنشاء كلمة مرور جديدة، وستصبح أي ملاحظات مقفلة بالكلمة القديمة غير قابلة للفتح نهائيًا."
 	],
 	"Only one note can be printed at a time.": [
 		"يمكن طباعة ملاحظة واحدة فقط في كل مرة."
@@ -2495,35 +3579,62 @@
 	"Open %s": [
 		"افتح %s"
 	],
+	"Open a note to start chatting.": [
+		"أكتب وسوماً جديدة أو اخترها من القائمة"
+	],
+	"Open in external editor": [
+		"التحرير في محرر خارجي"
+	],
 	"Open in new window": [
-		""
+		"فتح في نافذة جديدة"
+	],
+	"Open it": [
+		"فتح"
+	],
+	"Open log": [
+		"افتح %s"
 	],
 	"Open PDF viewer": [
 		"فتح عارض PDF"
 	],
 	"Open primary app instance...": [
-		""
+		"فتح مثيل التطبيق الأساسي..."
 	],
 	"Open profile directory": [
 		"فتح مجلّد ملف التعريف"
 	],
 	"Open secondary app instance...": [
-		""
+		"فتح مثيل التطبيق الثانوي..."
+	],
+	"Open settings": [
+		"أظهر الاعدادات المتقدمة"
+	],
+	"Open Source": [
+		"المصدر"
 	],
 	"Open Sync Wizard...": [
 		"فتح معالج المزامنة..."
 	],
 	"Open-source licences": [
-		""
+		"تراخيص المصدر المفتوح"
 	],
 	"Open...": [
 		"فتح..."
 	],
 	"OpenAI-compatible": [
-		""
+		"متوافق مع OpenAI"
 	],
 	"Opening section %s": [
-		""
+		"فتح القسم %s"
+	],
+	"Opens dropdown": [
+		"إغلاق القائمة المنسدلة"
+	],
+	"Opens note": [
+		"فتح"
+	],
+	"Opens notebook": [
+		"دفتر ملاحظات جديد"
 	],
 	"Operation cancelled": [
 		"ألغيت العملية"
@@ -2532,13 +3643,19 @@
 		"خيارات"
 	],
 	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
-		""
+		"الخيارات التي يجب استخدامها عند عرض تعليمات ABC البرمجية. يجب أن تكون كائن JSON5. قائمة الخيارات الكاملة متاحة في: %s"
+	],
+	"Ordered list": [
+		"الإنشاء في: %s"
 	],
 	"Other": [
-		""
+		"أخرى"
 	],
 	"Other applications...": [
 		"تطبيقات أخزى..."
+	],
+	"Other sync options": [
+		"إختر خيار"
 	],
 	"Output format: %s": [
 		"تنسيق المصدر: %s"
@@ -2550,10 +3667,10 @@
 		"حجم الصفحة لتصدير PDF"
 	],
 	"Panel \"%s\" is visible": [
-		""
+		"اللوحة \"%s\" ظاهرة"
 	],
 	"Panel %s is hidden": [
-		""
+		"اللوحة %s مخفية"
 	],
 	"Password": [
 		"كلمة المرور"
@@ -2561,8 +3678,14 @@
 	"Password cannot be empty": [
 		"لا يمكن أن تكون كلمة المرور فارغة"
 	],
+	"Password setup": [
+		"كلمة المرور"
+	],
 	"Password:": [
 		"كلمة المرور:"
+	],
+	"Passwords do not match": [
+		"كلمات المرور غير متطابقة!"
 	],
 	"Passwords do not match!": [
 		"كلمات المرور غير متطابقة!"
@@ -2570,47 +3693,76 @@
 	"Paste": [
 		"لصق"
 	],
+	"Paste as Markdown": [
+		"تنسيق Markdown"
+	],
 	"Paste as text": [
 		"لصق على شكل نص"
 	],
 	"Path:": [
 		"المسار:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"ملف PDF"
 	],
 	"Per user. Minimum of 2 users.": [
-		""
+		"لكل مستخدم. بحد أدنى مستخدمان."
+	],
+	"Permanently delete note": [
+		"حدف الملاحظات المحددة"
+	],
+	"Permanently delete note \"%s\"?": [
+		"حذف الملاحظة \"%s\" ؟"
+	],
+	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
+		"حذف دفتر الملاحظات؟ سيتم حذف كل الملاحظات و دفاتر الملاحظات الفرعية ضمن هذا الدفتر أيضاً."
+	],
+	"Permanently delete this note?": [
+		"حذف هذه الملاحظات نهائيًا؟",
+		"حذف هذه الملاحظة نهائيًا؟",
+		"حذف هاتين الملاحظتين نهائيًا؟",
+		"حذف هذه الملاحظات (%d) نهائيًا؟",
+		"حذف هذه الملاحظات (%d) نهائيًا؟",
+		"حذف هذه الملاحظات (%d) نهائيًا؟"
+	],
+	"Permanently deletes the notebook, skipping the trash.": [
+		"حذف ملاحظات %d هذه ؟"
 	],
 	"Photo %d": [
-		""
+		"الصورة %d"
 	],
 	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
-		""
+		"يُرجى النقر على \"%s\" للمتابعة، أو تعيين كلمات المرور في قائمة \"%s\" أدناه."
 	],
 	"Please confirm that you would like to re-encrypt your complete database.": [
 		"يرجى تأكيد رغبتك في إعادة تشفير قاعدة البيانات الكاملة الخاصة بك."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"يُرجى تعطيل المستخدمين من [لوحة الإدارة](%s) لإعادة هذا الخادم إلى الحد المسموح."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
 		"الرجاء إدخال كلمة المرور الخاصة بك في قائمة المفاتيح الرئيسية أدناه قبل ترقية المفتاح."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"يُرجى التأكد من تذكّر كلمة المرور. لا يمكن استعادتها إذا فُقدت، وستصبح أي بيانات مشفّرة بها غير قابلة للوصول."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
-		""
+		"يُرجى ملاحظة أنه إذا كان دفتر الملاحظات كبيرًا، فقد يستغرق ظهور جميع الملاحظات على جهاز المستلم بضع دقائق."
 	],
 	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
 		"فضلاً افتح عنوان URL التالي في المستعرض لديك لتمكين التطبيق من المصادقة سينشئ التطبيق دليلاً في \"Apps/Joplin\" ثم يقوم فقط بقراءة وكتابة الملفات في هذا الدليل. لن يكون لديه أي وصول لأي ملف خارج هذا الدليل أو لأي بيانات شخصية أخرى. لن نشارك البيانات مع أي طرف ثالث."
 	],
 	"Please provide the recipient email": [
-		""
+		"يُرجى تقديم البريد الإلكتروني للمستلم"
 	],
 	"Please record your voice...": [
-		""
+		"يُرجى تسجيل صوتك..."
 	],
 	"Please select a notebook first.": [
 		"يرجى اختيار دفتر ملاحظات أولاً."
@@ -2628,31 +3780,55 @@
 		"فضلاً حدّد دفتر الملاحظات الذي ترغب استيراد الملاحظات إليه."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"يُرجى تحديث مفتاح الترخيص من [لوحة الإدارة](%s)."
+	],
+	"Please upgrade Joplin to version %s or later to use this plugin.": [
+		"يرجى تحديث Joplin لإستخدام هذا البرنامج الإضافي"
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"يرجى الانتظار حتى يتم تنزيل جميع المرفقات وفك تشفيرها. يمكنك أيضًا التبديل إلى %s لتحرير الملاحظة."
 	],
-	"Please wait while we load your organisation sign-in page...": [
+	"Please wait until the current export has finished.": [
 		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
+	],
+	"Please wait while we load your organisation sign-in page...": [
+		"يُرجى الانتظار بينما نحمّل صفحة تسجيل الدخول لمؤسستك..."
 	],
 	"Please wait...": [
 		"الرجاء الإنتظار..."
 	],
+	"Plugin message": [
+		"المكونات الإضافية"
+	],
+	"Plugin panels": [
+		"أدوات الإضافات"
+	],
 	"Plugin repository failed to load": [
-		""
+		"فشل تحميل مستودع الإضافات"
+	],
+	"Plugin search": [
+		"المكونات الإضافية"
+	],
+	"Plugin security": [
+		"المكونات الإضافية"
 	],
 	"Plugin tools": [
 		"أدوات الإضافات"
 	],
 	"Plugin WebView debugging": [
-		""
+		"تصحيح أخطاء WebView للإضافات"
 	],
 	"Plugins": [
 		"المكونات الإضافية"
 	],
 	"Plugins extend Joplin with features that are not present by default. Plugins can extend Joplin's editor, viewer, and more.": [
-		""
+		"توسّع الإضافات Joplin بميزات غير موجودة افتراضيًا. يمكن للإضافات توسيع محرر Joplin وعارضه وغير ذلك."
 	],
 	"Portrait": [
 		"طولي"
@@ -2664,7 +3840,7 @@
 		"القيم الممكنة : %s."
 	],
 	"Prefer JSON output.": [
-		""
+		"تفضيل مخرجات JSON."
 	],
 	"Preferences": [
 		"التفضيلات"
@@ -2679,7 +3855,7 @@
 		"التنسيق الغامق المفضّل"
 	],
 	"Preserve colours when pasting text in Rich Text Editor": [
-		""
+		"الحفاظ على الألوان عند لصق النص في محرر النص المنسق"
 	],
 	"Press Ctrl+D or type \"exit\" to exit the application": [
 		"اضغط Ctrl+D أو اكتب \"exit\" للخروج من التطبيق"
@@ -2690,14 +3866,20 @@
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"اضغط على الاختصار ثم اضغط على \"ENTER\". أو اضغط على \"BACKSPACE\" لمسح الاختصار."
 	],
+	"Press to dismiss.": [
+		""
+	],
 	"Press to set the decryption password.": [
 		"إضغط لضبط كلمة مرور فك التشفير."
 	],
 	"previous": [
-		""
+		"السابق"
 	],
 	"Previous match": [
-		""
+		"المطابقة السابقة"
+	],
+	"Previous versions": [
+		"الإصدارات السابقة من هذه الملاحظة"
 	],
 	"Previous versions of this note": [
 		"الإصدارات السابقة من هذه الملاحظة"
@@ -2706,48 +3888,96 @@
 		"اطبع"
 	],
 	"Priority support": [
-		""
+		"دعم ذو أولوية"
 	],
 	"Privacy Policy": [
 		"سياسة الخصوصية"
 	],
 	"Pro": [
-		""
+		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 غيغابايت"
 	],
 	"Process failed payment subscriptions": [
-		""
+		"معالجة اشتراكات الدفع الفاشلة"
 	],
 	"Process oversized accounts": [
-		""
+		"معالجة الحسابات التي تجاوزت الحجم"
 	],
 	"Process user deletions": [
-		""
+		"معالجة عمليات حذف المستخدمين"
 	],
 	"Processing": [
-		""
+		"جارٍ المعالجة"
+	],
+	"Processing photo...": [
+		"إنشاء تقرير ..."
 	],
 	"Profile": [
-		""
+		"الملف الشخصي"
+	],
+	"Profile name": [
+		"نسخة الملف الشخصي: %s"
+	],
+	"Profile name cannot be empty": [
+		"تأكيد كلمة المرور لا يمكن أن تكون فارغة"
+	],
+	"Profile name:": [
+		"نسخة الملف الشخصي: %s"
 	],
 	"Profile Version: %s": [
 		"نسخة الملف الشخصي: %s"
 	],
+	"Profiles": [
+		"نسخة الملف الشخصي: %s"
+	],
+	"Promote to note": [
+		"تحويل إلى ملاحظة"
+	],
 	"Properties": [
 		"الخصائص"
 	],
+	"Proxy enabled": [
+		"مفعَّل"
+	],
 	"Proxy timeout (seconds)": [
-		""
+		"مهلة الوكيل (بالثواني)"
 	],
 	"Proxy URL": [
+		"عنوان URL للوكيل"
+	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
 		""
 	],
 	"Public-private key pair:": [
+		"زوج المفاتيح العامة-الخاصة:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
 		""
 	],
+	"Publish Note": [
+		"نشر الملاحظات"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		"نشر الملاحظة \"%s\" (في دفتر الملاحظات \"%s\")؟"
+	],
 	"Publish note...": [
+		"نشر الملاحظة..."
+	],
+	"Publish notebook": [
+		"نشر الملاحظات"
+	],
+	"Publish Notebook": [
+		"نشر الملاحظات"
+	],
+	"Publish notebook...": [
 		"نشر الملاحظة..."
 	],
 	"Publish Notes": [
@@ -2757,40 +3987,102 @@
 		"أنشر الملاحظات على الإنترنت"
 	],
 	"Publish/unpublish": [
+		"نشر/إلغاء النشر"
+	],
+	"Published": [
+		"نشر الملاحظات"
+	],
+	"Published at URL: %s": [
+		"نشر الملاحظات"
+	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
 		""
 	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
+		"ينشر ملاحظة إلى Joplin Server أو Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		"",
+		"",
+		"",
+		"",
 		""
+	],
+	"QR Code": [
+		"رمز"
 	],
 	"Quit": [
 		"إغلاق"
 	],
 	"Quit anyway": [
-		""
+		"إنهاء على أي حال"
 	],
 	"Re-download model": [
+		"إعادة تنزيل النموذج"
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
 		""
 	],
 	"Re-encrypt data": [
 		"إعادة تشفير البيانات"
 	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
+	],
 	"Re-encryption": [
 		"اعادة التشفير"
+	],
+	"Re-enter password": [
+		"كلمة المرور الرئيسة"
 	],
 	"Re-upload local data to sync target": [
 		"إعادة رفع البيانات المحليّة إلى وجهة المزامنة"
 	],
 	"Read all tags": [
-		""
+		"قراءة جميع الوسوم"
+	],
+	"Read image: %s": [
+		"وقت القراءة: %s دقيقة"
+	],
+	"Read more": [
+		"مسافة بادئة أكثر"
 	],
 	"Read more about it": [
 		"إقرأ المزيد عن هذا"
 	],
+	"Read note": [
+		"مسافة بادئة أكثر"
+	],
+	"Read note: %s": [
+		"وقت القراءة: %s دقيقة"
+	],
+	"Read notebooks": [
+		"إعادة تسمية دفتر الملاحظات:"
+	],
 	"Read time: %s min": [
 		"وقت القراءة: %s دقيقة"
 	],
+	"Reading commands from standard input is only available in CLI mode.": [
+		"الأمر \"%s\" متوفر فقط في وضع الواجهة الرسومية"
+	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"تتطلب قراءة هذه الملاحظة كلمة مرور قفل الملاحظة، ولم تُعَدّ على هذا الجهاز بعد."
 	],
 	"Recipient has accepted the invitation": [
 		"قام المستلم بقبول الدعوة"
@@ -2804,8 +4096,26 @@
 	"Recipients:": [
 		"المستلمون:"
 	],
+	"Recognise text:": [
+		"نص مشدَّد علية"
+	],
+	"Recognize handwritten image": [
+		"عدم تغيير حجم الصور"
+	],
+	"Recommended": [
+		"أمر"
+	],
+	"Recommended plugins": [
+		"أمر"
+	],
 	"Record audio": [
-		""
+		"تسجيل الصوت"
+	],
+	"Recording": [
+		"ترويسة"
+	],
+	"Recording...": [
+		"جارٍ التنزيل..."
 	],
 	"Redo": [
 		"إعادة التحميل"
@@ -2813,17 +4123,54 @@
 	"Refresh": [
 		"تحديث"
 	],
+	"Regular expression": [
+		"تمكين العبارات الرياضية"
+	],
 	"Reject": [
 		"رفض"
 	],
+	"Rejecting share...": [
+		"إنشاء تقرير ..."
+	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"إزالة"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"إزالة الوسم \"%s\" من كل الملاحظات؟"
+	],
+	"Remove %s": [
+		"إزالة"
+	],
+	"Remove %s from share": [
+		"إزالة الوسم \"%s\" من كل الملاحظات؟"
 	],
 	"Remove tag \"%s\" from all notes?": [
 		"إزالة الوسم \"%s\" من كل الملاحظات؟"
 	],
 	"Remove this search from the sidebar?": [
 		"حذف هذا البحث من الشريط الجانبي؟"
+	],
+	"Removed %d word": [
+		"لم تُزال أي كلمات",
+		"أُزيلت كلمة واحدة",
+		"أُزيلت كلمتان",
+		"أُزيلت %d كلمات",
+		"أُزيلت %d كلمة",
+		"أُزيلت %d كلمة"
+	],
+	"Removed %s from share.": [
+		"إزالة الوسم \"%s\" من كل الملاحظات؟"
+	],
+	"Removed tag: %s": [
+		"لم تُزل وسوم: %s",
+		"أُزيل وسم: %s",
+		"أُزيل وسيمان: %s",
+		"أُزيلت وسوم: %s",
+		"أُزيل وسم: %s",
+		"أُزيل وسم: %s"
 	],
 	"Rename": [
 		"إعادة تسمية"
@@ -2838,48 +4185,84 @@
 		"يعيد تسمية <item> (عنصر) معطى (ملاحظة أو دفتر ملاحظات) ليصبح <name> (اسم)."
 	],
 	"Renders markup on all lines that don't include the cursor.": [
-		""
+		"يعرض الترميز على جميع الأسطر التي لا يتضمنها المؤشر."
 	],
 	"Renew token": [
 		"تجديد الرمز المميز"
 	],
+	"Repeat password": [
+		"كلمة المرور الرئيسة"
+	],
+	"replace": [
+		"اختيار الكل"
+	],
 	"Replace": [
-		""
+		"استبدال"
+	],
+	"replace all": [
+		"اختيار الكل"
+	],
+	"Replace all": [
+		"اختيار الكل"
 	],
 	"Replace with...": [
-		""
+		"استبدال بـ..."
 	],
 	"Replace: ": [
-		""
+		"استبدال: "
 	],
 	"replaced $ matches": [
-		""
+		"تم استبدال $ من المطابقات"
 	],
 	"replaced match on line $": [
-		""
+		"تم استبدال المطابقة في السطر $"
+	],
+	"Replaced selection": [
+		"اختيار الكل"
 	],
 	"Report an issue": [
-		""
+		"الإبلاغ عن مشكلة"
 	],
 	"Report any issues concerning the plugin.": [
-		""
+		"أبلغ عن أي مشكلات تتعلق بالإضافة."
 	],
 	"Report fraudulent plugin": [
-		""
+		"الإبلاغ عن إضافة احتيالية"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
+	"Report system": [
+		"نظام الملفات"
 	],
-	"Reset": [
-		""
+	"Reports": [
+		"نظام الملفات"
 	],
 	"Reset AI token usage counters?": [
-		""
+		"هل تريد إعادة تعيين عدّادات استخدام رموز الذكاء الاصطناعي؟"
+	],
+	"Reset application layout": [
+		"تغيير تصميم التطبيق"
+	],
+	"Reset master password": [
+		"أدخل كلمة المرور الرئيسة:"
+	],
+	"Reset password": [
+		"كلمة المرور الرئيسة"
+	],
+	"Reset token usage": [
+		"تجديد الرمز المميز"
+	],
+	"Resize large images:": [
+		"عدم تغيير حجم الصور"
+	],
+	"Resource not found": [
+		"الملاحظات المستعادة"
 	],
 	"Resources: %d.": [
 		"الموارد: %d."
 	],
 	"Restart and upgrade": [
+		"أعد التشغيل ورقّي"
+	],
+	"Restart in safe mode": [
 		"أعد التشغيل ورقّي"
 	],
 	"Restart now": [
@@ -2888,11 +4271,26 @@
 	"Restore": [
 		"استعادة"
 	],
+	"Restore defaults": [
+		"الملاحظات المستعادة"
+	],
+	"Restore note": [
+		"الملاحظات المستعادة"
+	],
+	"Restore notebook": [
+		"إنشاء دفتر ملاحظات"
+	],
+	"Restore the items matching <pattern> from the trash.": [
+		"يحذف الملاحظات المطابقة لـ <note-pattern> (نمط-ملاحظة)."
+	],
+	"Restored items": [
+		"الملاحظات المستعادة"
+	],
 	"Restored Notes": [
 		"الملاحظات المستعادة"
 	],
 	"Results (%d):": [
-		""
+		"النتائج (%d):"
 	],
 	"Retry": [
 		"إعادة المحاولة"
@@ -2903,35 +4301,68 @@
 	"Reveal file in folder": [
 		"اضهار الملف في المجلد"
 	],
+	"Reveal in notebook": [
+		"مشاركة الملاحظة..."
+	],
+	"Reverse notebook sort order": [
+		"عكس طريقة الترتيب"
+	],
 	"Reverse sort order": [
 		"عكس طريقة الترتيب"
 	],
 	"Reverses the sorting order.": [
 		"يعكس طريقة الترتيب."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		"المراجعة: %s (%s)"
+	],
 	"Revision: %s (%s)": [
 		"المراجعة: %s (%s)"
 	],
 	"Rich Text": [
-		""
+		"نص منسق"
 	],
 	"Rich Text editor. Press Escape then Tab to escape focus.": [
-		""
+		"محرر النص المنسق. اضغط Escape ثم Tab للخروج من التركيز."
 	],
 	"Run OCR": [
-		""
+		"تشغيل OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"تشغيل الأوامر المضمنة في الملف النصي. يجب أن يكون هناك أمر واحد لكل سطر."
 	],
 	"S3": [
-		""
+		"S3"
+	],
+	"S3 access key": [
+		"مفتاح AWS"
+	],
+	"S3 bucket": [
+		"حاوية AWS S3"
 	],
 	"S3 region": [
-		""
+		"منطقة S3"
+	],
+	"S3 secret key": [
+		"سر AWS"
+	],
+	"S3 URL": [
+		"عنوان URL ل AWS S3"
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"الوضع الآمن مفعّل حالياً.  تم تعطيل عرض الملاحظات وتعطل كل الإضافات مؤقتاً."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"حفظ"
@@ -2939,20 +4370,32 @@
 	"Save alarm": [
 		"حفظ المنبّه"
 	],
+	"Save as %s": [
+		"حفظ باسم..."
+	],
 	"Save as...": [
 		"حفظ باسم..."
 	],
 	"Save changes": [
 		"حفظ التغييرات"
 	],
+	"Save changes?": [
+		"حفظ التغييرات"
+	],
 	"Save geo-location with notes": [
 		"حفظ الموقع الجغرافي مع الملاحظات"
 	],
+	"Save geolocation?": [
+		"حفظ الموقع الجغرافي مع الملاحظات"
+	],
+	"Scan notebook": [
+		"حذف دفتر الملاحظات"
+	],
 	"Scanned code": [
-		""
+		"الرمز الممسوح ضوئيًا"
 	],
 	"Scrollbar size": [
-		""
+		"حجم شريط التمرير"
 	],
 	"Search": [
 		"بحث"
@@ -2960,11 +4403,32 @@
 	"Search for plugins...": [
 		"البحث عن الإضافات..."
 	],
+	"Search for...": [
+		"بحث..."
+	],
+	"Search hidden": [
+		"بحث"
+	],
 	"Search in all the notes": [
 		"البحث في كل الملاحظات"
 	],
 	"Search in current note": [
 		"البحث في الملاحظة الحاليّة"
+	],
+	"Search notes, notebooks...": [
+		"مشاركة الملاحظة..."
+	],
+	"Search results": [
+		"لا نتائج"
+	],
+	"Search settings...": [
+		"لا نتائج"
+	],
+	"Search shown": [
+		"بحث"
+	],
+	"Search tags": [
+		"لا نتائج"
 	],
 	"Search...": [
 		"بحث..."
@@ -2972,8 +4436,14 @@
 	"Search:": [
 		"بحث:"
 	],
+	"Searched for: %s": [
+		"تنسيق المصدر: %s"
+	],
 	"Searches for the given <pattern> in all the notes.": [
 		"يبحث عن الـ <pattern> (نمط) المعطى في كل الملاحظات."
+	],
+	"See changelog": [
+		"سجل التغيير بكامله"
 	],
 	"See the pre-release page for more details: %s": [
 		"أنظر صفحة نسخ ما قبل الإصدار للمزيد من المعلومات: %s"
@@ -2981,23 +4451,50 @@
 	"Select": [
 		"اختر"
 	],
+	"Select a revision...": [
+		"إختر التاريخ"
+	],
 	"Select all": [
 		"اختيار الكل"
 	],
+	"Select emoji...": [
+		"إختر التاريخ"
+	],
+	"Select file...": [
+		"اختيار الكل"
+	],
+	"Select notebook": [
+		"حذف دفتر الملاحظات"
+	],
 	"Select one of the other supported sync targets.": [
-		""
+		"حدد أحد أهداف المزامنة المدعومة الأخرى."
+	],
+	"Select parent notebook": [
+		"حذف دفتر الملاحظات"
 	],
 	"Select the type of file to be imported:": [
-		""
+		"حدد نوع الملف المراد استيراده:"
+	],
+	"Selected: %s": [
+		"الإنشاء في: %s"
+	],
+	"Selection deleted": [
+		"المعدّة للحذف: %d"
+	],
+	"Selects a notebook": [
+		"حذف دفتر الملاحظات"
 	],
 	"Self-hosted": [
-		""
+		"مستضاف ذاتيًا"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"لا يمكن للمثيلات المستضافة ذاتيًا من تطبيق Joplin للويب المزامنة مع Joplin Cloud. هل تريد فتح تطبيق الويب الرسمي؟"
 	],
 	"Send": [
-		""
+		"إرسال"
+	],
+	"Send bug report": [
+		"تصدير تقرير إصلاح الأخطاء"
 	],
 	"Server is already running on port %d": [
 		"الخادم قيد التشغيل بالفعل على المنفذ %d"
@@ -3008,26 +4505,41 @@
 	"Server is running on port %d": [
 		"الخادم قيد التشغيل على المنفذ %d"
 	],
+	"Set": [
+		"اختر"
+	],
 	"Set alarm": [
 		"ضبط منبّه"
 	],
 	"Set alarm:": [
 		"ضبط منبّه:"
 	],
+	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
+		"اضبطه على 0 لجعله يأخذ كل المساحة المتوفرة."
+	],
 	"Set the password": [
 		"ضبط كلمة المرور"
+	],
+	"Set up note lock": [
+		"حذف دفتر الملاحظات"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"يضبط الخاصية <name> للـ <note> المعطاة على [value] معطاة. الخصائص الممكنة هي:\n%s"
 	],
 	"Settings": [
-		""
+		"الإعدادات"
 	],
 	"Share": [
 		"مشاركة"
 	],
 	"Share a copy of all notes in a file format that can be imported by Joplin on a computer.": [
-		""
+		"شارك نسخة من جميع الملاحظات بتنسيق ملف يمكن لـ Joplin استيراده على الحاسوب."
+	],
+	"Share a notebook with others": [
+		"تعاون مع الآخرين على دفاتر الملاحظات"
+	],
+	"Share from %s (%s)": [
+		"%s = %s (%s)"
 	],
 	"Share Notebook": [
 		"مشاركة دفتر الملاحظات"
@@ -3036,10 +4548,16 @@
 		"مشاركة الملاحظة..."
 	],
 	"Share permissions": [
-		""
+		"أذونات المشاركة"
+	],
+	"Shared": [
+		"مشاركة"
+	],
+	"Shares": [
+		"مشاركة"
 	],
 	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
-		""
+		"يشارك [notebook] المحدد مع [user] أو يلغي مشاركته. يتطلب Joplin Cloud أو Joplin Server."
 	],
 	"Sharing notebook...": [
 		"تجري مشاركة الملاحظة..."
@@ -3047,46 +4565,94 @@
 	"Shortcuts are not available in CLI mode.": [
 		"الاختصارات غير متوفرة في وضع واجهة سطر الأوامر."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
+	"Show advanced": [
+		"أظهر الاعدادات المتقدمة"
+	],
 	"Show Advanced Settings": [
 		"أظهر الاعدادات المتقدمة"
 	],
 	"Show all": [
 		"إظهار الكل"
 	],
+	"Show all results": [
+		"لا نتائج"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"إظهار مخطط إكمال مربعات الاختيار في قائمة الملاحظات"
 	],
 	"Show completed to-dos": [
 		"إظهار قوائم المهام المكتملة"
 	],
+	"Show disabled": [
+		"اعرض المفاتيح الرئيسة المعطَّلة"
+	],
+	"Show disabled keys": [
+		"اعرض المفاتيح الرئيسة المعطَّلة"
+	],
 	"Show Joplin icon for note links": [
-		""
+		"إظهار أيقونة Joplin لروابط الملاحظات"
+	],
+	"Show monospace fonts only.": [
+		"نوع خط المحرّر ذَو الأحرُف أحاديَة التفريق"
 	],
 	"Show note counts": [
 		"إظهار عدد الملاحظات"
+	],
+	"Show notebook options": [
+		"إظهار عدد الملاحظات"
+	],
+	"Show password": [
+		"ضبط كلمة المرور"
+	],
+	"Show sort order buttons": [
+		"إظهار عدد الملاحظات"
+	],
+	"Show the AI Chat button in the note toolbar": [
+		""
 	],
 	"Show tray icon": [
 		"إظهار أيقونة لوحة النظام"
 	],
 	"Show/hide the sidebar": [
-		""
+		"إظهار/إخفاء الشريط الجانبي"
 	],
 	"Showing all matching settings": [
-		""
+		"عرض جميع الإعدادات المطابقة"
+	],
+	"Shows notes for tag": [
+		"إظهار عدد الملاحظات"
 	],
 	"Shrink large images before adding them to notes.": [
-		""
+		"تصغير الصور الكبيرة قبل إضافتها إلى الملاحظات."
+	],
+	"Side menu closed": [
+		"إخفاء البيانات الوصفية"
 	],
 	"Side menu opened": [
-		""
+		"فُتحت القائمة الجانبية"
 	],
 	"Sidebar": [
 		"الشريط الجانبي"
 	],
+	"Sign up to Joplin Cloud": [
+		"Joplin Cloud"
+	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"حجم"
 	],
+	"Size (largest first)": [
+		"عدم تغيير حجم الصور"
+	],
 	"Size (smallest first)": [
+		"الحجم (الأصغر أولًا)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3099,7 +4665,7 @@
 		"تم تخطيها: %d."
 	],
 	"Small": [
-		""
+		"صغير"
 	],
 	"Solarised Dark": [
 		"Solarised Dark"
@@ -3108,9 +4674,15 @@
 		"Solarised Light"
 	],
 	"Some attachments could not be downloaded. Please try to download them again.": [
-		""
+		"تعذّر تنزيل بعض المرفقات. يُرجى محاولة تنزيلها مرة أخرى."
 	],
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
+		"تحتاج بعض المرفقات إلى تنزيل. اضبط وضع تنزيل المرفقات على \"دائمًا\" ثم حاول مرة أخرى."
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
 		""
 	],
 	"Some items cannot be decrypted.": [
@@ -3119,17 +4691,32 @@
 	"Some items cannot be synchronised.": [
 		"لا يمكن مزامنة بعض العناصر."
 	],
-	"Something went wrong.": [
+	"Some items cannot be synchronised. Press for more info.": [
+		"لا يمكن مزامنة بعض العناصر."
+	],
+	"Some items could not be synchronised. Please try to synchronise them first.": [
+		"لا يمكن مزامنة بعض العناصر."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
 		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"حدث خطأ ما."
 	],
 	"Sort \"%s\" in ascending order": [
-		""
+		"فرز \"%s\" تصاعديًا"
 	],
 	"Sort \"%s\" in descending order": [
-		""
+		"فرز \"%s\" تنازليًا"
 	],
 	"Sort by size": [
-		""
+		"الفرز حسب الحجم"
+	],
+	"Sort by title": [
+		"عنوان الملاحظة"
 	],
 	"Sort notebooks by": [
 		"فرز دفاتر الملاحظات حسب"
@@ -3146,6 +4733,9 @@
 	"Source": [
 		"المصدر"
 	],
+	"Source code available": [
+		"تصديرملف التعريف"
+	],
 	"Source format: %s": [
 		"تنسيق المصدر: %s"
 	],
@@ -3153,10 +4743,10 @@
 		"المصدر: "
 	],
 	"SPACE": [
-		""
+		"مسافة"
 	],
 	"Spacer": [
-		""
+		"فاصل"
 	],
 	"Specify the port that should be used by the API server. If not set, a default will be used.": [
 		"حدد المنفذ الذي يجب استخدامه بواسطة خادم API. إذا لم يتم تعيينه، سيتم استخدام تلقائي."
@@ -3171,10 +4761,10 @@
 		"بدء التطبيق مصغراً في لوحة النظام"
 	],
 	"Start free trial": [
-		""
+		"ابدأ التجربة المجانية"
 	],
 	"Start recording": [
-		""
+		"بدء التسجيل"
 	],
 	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
 		"ابدأ، أوقف أو تحقق من خادم API. لتحديد أي منفذ يجب تشغيله، قم بتعيين متغير تكوين api.port. الأوامر هي (%s)."
@@ -3218,11 +4808,17 @@
 	"Stop": [
 		"قف"
 	],
+	"Stop editing": [
+		"إيقاف التحرير خارج التطبيق"
+	],
 	"Stop external editing": [
 		"إيقاف التحرير خارج التطبيق"
 	],
+	"Stop generating": [
+		"إيقاف التحرير خارج التطبيق"
+	],
 	"Storage space": [
-		""
+		"مساحة التخزين"
 	],
 	"Strikethrough": [
 		"توسيط خط في النص"
@@ -3236,11 +4832,17 @@
 	"Subscript": [
 		"حرف تحتي"
 	],
+	"Success": [
+		"مفتاح AWS"
+	],
 	"Success! Synchronisation configuration appears to be correct.": [
 		"نجاح! يبدو أن إعداد المزامنة صحيح."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"تم بنجاح! استجاب موفّر الذكاء الاصطناعي:"
+	],
+	"Suggestions": [
+		"لا يوجد اقتراحات"
 	],
 	"Superscript": [
 		"أحرف فوقية"
@@ -3252,25 +4854,49 @@
 		"اصطف بلمبادلة لأعلى"
 	],
 	"Swap source and target": [
-		""
+		"تبديل المصدر والهدف"
 	],
 	"Switch between note and to-do type": [
 		"التبديل بين نوعي الملاحظة و قائمة المهام"
 	],
+	"Switch profile": [
+		"تصديرملف التعريف"
+	],
 	"Switch to back-facing camera": [
-		""
+		"التبديل إلى الكاميرا الخلفية"
+	],
+	"Switch to front-facing camera": [
+		"التبديل إلى النوع ملاحظة"
 	],
 	"Switch to note type": [
+		"التبديل إلى النوع ملاحظة"
+	],
+	"Switch to profile %d": [
+		"التبديل إلى النوع ملاحظة"
+	],
+	"Switch to the %s Editor": [
+		"التبديل إلى النوع ملاحظة"
+	],
+	"Switch to the legacy editor": [
+		"التبديل إلى النوع ملاحظة"
+	],
+	"Switch to the new editor": [
 		"التبديل إلى النوع ملاحظة"
 	],
 	"Switch to to-do type": [
 		"التبديل إلى النوع قائمة مهام"
 	],
+	"Switched notes: %s": [
+		"التبديل إلى النوع ملاحظة"
+	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"التبديل إلى [notebook] - جميع العمليات التالية ستجري في هذا الدفتر."
 	],
 	"Sync as many devices as you want": [
-		""
+		"زامن أي عدد تريده من الأجهزة"
+	],
+	"Sync report": [
+		"تصدير تقرير إصلاح الأخطاء"
 	],
 	"Sync Status": [
 		"حالة المزامنة"
@@ -3284,6 +4910,9 @@
 	"Sync Target Upgrade": [
 		"ترقية هدف المزامنة"
 	],
+	"Sync target: %s": [
+		"حالة المزامنة"
+	],
 	"Sync to provided target (defaults to sync.target config value)": [
 		"يزامن مع الوجهة المذكورة (قيمة الإعداد التلقائية هي sync.target)"
 	],
@@ -3294,9 +4923,15 @@
 		"زامِن ملاحظاتك"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"زامن ملاحظاتك مع Joplin Cloud للوصول إليها على جميع أجهزتك. تتوفر أيضًا خيارات مزامنة أخرى."
+	],
+	"Sync, encryption, proxy": [
+		"تفعيل التشفير"
 	],
 	"Synchronisation": [
+		"المزامنة"
+	],
+	"Synchronisation error": [
 		"المزامنة"
 	],
 	"Synchronisation interval": [
@@ -3304,6 +4939,9 @@
 	],
 	"Synchronisation is already in progress.": [
 		"المزامنة قيد التقدم بالفعل."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"حالة المزامنة"
@@ -3314,17 +4952,38 @@
 	"Synchronisation target: %s (%s)": [
 		"وجهة المزامنة: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"زامِن"
 	],
 	"Synchronise only over WiFi connection": [
 		"مزامنة فقط عبر اتصال واي فاي"
 	],
+	"Synchronise with Joplin Cloud": [
+		"Joplin Cloud"
+	],
 	"Synchronises with remote storage.": [
 		"يزامن مع المخزن البعيد."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"جارٍ مزامنة التغييرات المتبقية، يُرجى الانتظار..."
 	],
 	"Synchronising...": [
 		"مزامنة..."
@@ -3333,13 +4992,31 @@
 		"المزامنة جارية..."
 	],
 	"Tab indents": [
-		""
+		"Tab تُدرج مسافة بادئة"
 	],
 	"Tab moves focus": [
-		""
+		"Tab ينقل التركيز"
+	],
+	"Table": [
+		"تمكين"
+	],
+	"Table: Add column": [
+		"حذف الخط"
+	],
+	"Table: Add row": [
+		"إضافة جديدة"
+	],
+	"Table: Delete column": [
+		"حذف الخط"
+	],
+	"Table: Delete row": [
+		"حذف الملاحظة"
 	],
 	"Tabloid": [
 		"صحيفة شعبية"
+	],
+	"Tag: %s": [
+		"الاستخدام : %s"
 	],
 	"Tagged: %d.": [
 		"تم وسمها: %d."
@@ -3348,28 +5025,37 @@
 		"وسوم"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"لا يمكن تغيير الوسوم للملاحظات المقفلة بينما الجلسة مقفلة"
 	],
 	"Take photo": [
 		"التقاط صورة"
 	],
 	"Task \"%s\" failed with error: %s": [
-		""
+		"فشلت المهمة \"%s\" بالخطأ: %s"
+	],
+	"Task list": [
+		"إنشاء دفتر ملاحظات"
 	],
 	"Tasks": [
-		""
+		"المهام"
 	],
 	"Teams": [
-		""
+		"الفرق"
+	],
+	"Test AI configuration": [
+		"الضبط"
+	],
+	"Text document": [
+		"أمر محرر النصوص"
 	],
 	"Text editor command": [
 		"أمر محرر النصوص"
 	],
 	"The active profile cannot be deleted. Switch to a different profile and try again.": [
-		""
+		"لا يمكن حذف الملف الشخصي النشط. بدّل إلى ملف شخصي مختلف ثم حاول مرة أخرى."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"مفتاح API مفقود. عيّنه في الإعدادات ← الذكاء الاصطناعي."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
 		"سيتم إغلاق التطبيق الآن. يرجى إعادة تشغيله لإكمال العملية."
@@ -3392,6 +5078,12 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"الأمر \"%s\" متوفر فقط في وضع الواجهة الرسومية"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"كلمة مرور المسؤول الافتراضية غير آمنة ولم يتم تغييرها! [غيرها الآن] (%s)"
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"كلمة مرور المسؤول الافتراضية غير آمنة ولم يتم تغييرها! [غيرها الآن] (%s)"
 	],
@@ -3402,7 +5094,7 @@
 		"تم تغيير طريقة التشفير الافتراضية، يجب إعادة تشفير بياناتك."
 	],
 	"The default profile has been reset.": [
-		""
+		"تمت إعادة تعيين الملف الشخصي الافتراضي."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
 		"أمر محرر النصوص (قد يتضمن معامِلات) الذي سيستخدم لفتح ملاحظة. إذا لم يجر التزويد بأي محرر فسيحاول التطبيق اكتشاف المحرِّر التلقائي آلياً."
@@ -3410,26 +5102,43 @@
 	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
 		"تحدد خاصية العامل الرياضي كيف سينمو العنصر أو يتقلص ليلائم المساحة المتوفرة في الحاوية الخاصة به فيما يتعلق بالعناصر الأخرى. وبالتالي، فإن العنصر الذي ينضرب مع العامل 2 سيأخذ ضِعف مساحة العنصر بمعامل 1. أعد تشغيل التطبيق لمشاهدة التغييرات."
 	],
+	"The following attachment matches your search query:": [
+		"المرفقات التالية تطابق استعلام البحث الخاص بك:",
+		"المرفق التالي يطابق استعلام البحث الخاص بك:",
+		"المرفقان التاليان يطابقان استعلام البحث الخاص بك:",
+		"المرفقات التالية تطابق استعلام البحث الخاص بك:",
+		"المرفقات التالية تطابق استعلام البحث الخاص بك:",
+		"المرفقات التالية تطابق استعلام البحث الخاص بك:"
+	],
 	"The following attachments are being watched for changes:": [
 		"تتم مراقبة المرفقات التالية للتغييرات:"
 	],
+	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
+		"تستخدم المفاتيح الرئيسية التالية خوارزمية تشفير قديمة ويوَصّى بترقيتها. سيظل المفتاح الرئيسي الذي تمت ترقيته قادرًا على فك تشفير بياناتك وتشفيرها كالمعتاد."
+	],
 	"The following plugins may not support the current markdown editor:": [
-		""
+		"قد لا تدعم الإضافات التالية محرر Markdown الحالي:"
 	],
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
+		"راجع فريق Joplin هذه الإضافة وهي تستوفي معاييرنا للأمان والأداء."
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
 		""
+	],
+	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		"تم استخدام المفاتيح الرئيسة ذات المعرّفات التالية لتشفير بعض العناصر لديك ، إلا أن التطبيق لم يتمكن من الوصول إليها حالياً. من المحتمل أن يجري تنزيلها فيما بعد عبر المزامنة."
 	],
 	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
-		""
+		"يبدو أن محرر Markdown القديم قد تعطل بسبب عدم توافق مع إضافة. نوصي باستخدام المحرر الجديد."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"فشل تحديث ترخيص هذا الخادم."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"انتهت صلاحية مفتاح ترخيص مثيل Joplin Server Business هذا ويحتاج إلى تجديد."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"انتهت صلاحية مفتاح ترخيص مثيل Joplin Server Business هذا أو أنه غير صالح. تم تعطيل رفع العناصر حتى يُجدَّد الترخيص."
 	],
 	"The master key has been upgraded successfully!": [
 		"تمت ترقية المفتاح الرئيسي بنجاح!"
@@ -3437,50 +5146,109 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"تم استخدام المفاتيح الرئيسة ذات المعرّفات التالية لتشفير بعض العناصر لديك ، إلا أن التطبيق لم يتمكن من الوصول إليها حالياً. من المحتمل أن يجري تنزيلها فيما بعد عبر المزامنة."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"خادم MCP معطّل. فعّله في الإعدادات ← MCP."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"معرّف النموذج المراد استخدامه، مثل gpt-4o-mini أو claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"اسم النموذج مفقود. عيّنه في الإعدادات ← الذكاء الاصطناعي."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"تمت استعادة الملاحظة \"%s\" بنجاح إلى دفتر الملاحظات \"%s\"."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"تغيّرت الملاحظة أثناء تنفيذ الطلب؛ لم تُطبَّق التعديلات. حاول مرة أخرى."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
 		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"لا يمكن تغيير حالة قفل الملاحظة من سطر الأوامر"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
 		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
+		""
+	],
+	"The note was successfully moved to the trash.": [
+		"لم تُنقل أي ملاحظات إلى سلة المهملات.",
+		"تم نقل الملاحظة إلى سلة المهملات بنجاح.",
+		"تم نقل الملاحظتين إلى سلة المهملات بنجاح.",
+		"تم نقل الملاحظات إلى سلة المهملات بنجاح.",
+		"تم نقل الملاحظات إلى سلة المهملات بنجاح.",
+		"تم نقل الملاحظات إلى سلة المهملات بنجاح."
+	],
+	"The notebook and its content was successfully moved to the trash.": [
+		"تمت استعادة الملاحظة \"%s\" بنجاح إلى دفتر الملاحظات \"%s\"."
 	],
 	"The notebook could not be saved: %s": [
 		"لم يتم حفظ دفتر الملاحظات: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"جرى استيراد الملاحظات: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"نقطة نهاية API المتوافقة مع OpenAI. على سبيل المثال، https://api.openai.com/v1 أو http://localhost:11434/v1 لـ Ollama."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"يحتاج الموفّر المتوافق مع OpenAI إلى عنوان URL أساسي. عيّنه في الإعدادات ← الذكاء الاصطناعي."
 	],
 	"The possible commands are:": [
 		"الأوامر الممكنة هي:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"أعاد الموفّر استجابة فارغة. تحقّق من أن عنوان URL الأساسي ينتهي بـ /v1 وأن هناك نموذجًا محمّلًا."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
+		"تعذّرت إزالة المستلم من القائمة. يُرجى المحاولة مرة أخرى.\n\nالخطأ كان: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
 		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
-		""
+		"لا يمكن تغيير هدف المزامنة للسبب التالي: %s\n\nإذا تعذّر حل المشكلة، فقد تحتاج إلى مسح بياناتك أولًا باتباع هذه التعليمات: %s"
 	],
 	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
 		"يجب ترقية هدف المزامنة قبل أن يتمكن Joplin من المزامنة. قد تستغرق العملية بضع دقائق حتى تكتمل ويحتاج التطبيق إلى إعادة التشغيل. للمتابعة الرجاء الضغط على الرابط."
+	],
+	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		"يجب ترقية هدف المزامنة! قم بتشغيل `%s` للمتابعة."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
+	],
+	"The synchronisation password is missing.": [
+		"فحص ضبط المزامنة"
 	],
 	"The tag \"%s\" already exists. Please choose a different name.": [
 		"الوسم \"%s\" موجود بالفعل. فضلاً إختر اسماً مختلفاً."
@@ -3489,10 +5257,13 @@
 		"الوجهة المستهدفة المزامنة إليها. كل وجهة مزامنة مستهدفة قد يكون لها معلمات إضافية تكون مسماة بـ `sync.NUM.NAME` (جميعها موثقة أدناه)."
 	],
 	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
-		""
+		"لا يدعم عميل الويب قبول دفاتر الملاحظات المشتركة المشفّرة. يُرجى التبديل إلى تطبيق سطح المكتب أو الهاتف قبل قبول المشاركة.\n\nالخطأ: %s"
 	],
 	"The Web Clipper needs your authorisation to access your data.": [
 		"Web Clipper بحاجة لتصريحك من أجل الوصول لبياناتك."
+	],
+	"The web clipper service cannot be enabled in this instance of Joplin.": [
+		"خدمة Web Clipper مفعَّلة ومضبوطة على البدء التلقائي."
 	],
 	"The web clipper service is enabled and set to auto-start.": [
 		"خدمة Web Clipper مفعَّلة ومضبوطة على البدء التلقائي."
@@ -3501,16 +5272,22 @@
 		"خدمة Web clipper غير مفعَّلة."
 	],
 	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
-		""
+		"تطبيق WebDAV الخاص بـ %s غير متوافق مع Joplin، وبالتالي لم يعد مدعومًا. يُرجى استخدام طريقة مزامنة مختلفة."
 	],
 	"Theme": [
 		"السمة"
 	],
+	"Themes, notebook sort order": [
+		"عكس طريقة الترتيب"
+	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"لا توجد ملاحظات حالياً. أنشئ واحدة بالضغط على زر (+)."
 	],
+	"There are no notes in the trash folder.": [
+		"الاحتفاظ بتاريخ الملاحظة لـ"
+	],
 	"There are unsaved changes.": [
-		""
+		"توجد تغييرات غير محفوظة."
 	],
 	"There is no data to export.": [
 		"لا يوجد بيانات للتصدير."
@@ -3521,8 +5298,17 @@
 	"There was an error downloading this attachment:": [
 		"حدث خطأ أثناء تنزيل هذا المرفق:"
 	],
-	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
 		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
+		"فشلت مزامنة هذه العناصر، لكنها وُسِمت بأنها \"متجاهلة\". لن تتسبب في ظهور تحذير المزامنة، لكنها ما تزال غير مزامنة. لإلغاء التجاهل، انقر \"إعادة المحاولة\"."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"ستبقى هذه العناصر على الجهاز إلا أنها لن يجري رفعها إلى وجهة المزامنة. لكي تجد هذه العناصر ، عليك إما البحث عن العنوان أو المعرِّف (وهو معروض أعلاه بين قوسين)."
@@ -3531,10 +5317,10 @@
 		"تعمل هذه المكونات الإضافية على تحسين عارض Markdown بميّزات إضافية. يرجى ملاحظة أنه على الرغم من أن هذه الميزات قد تكون مفيدة، إلا أنها ليست Markdown قياسية وبالتالي فإن معظمها سيعمل فقط في Joplin. بالإضافة إلى ذلك، بعضها *غير متوافق* مع محرّر WYSIWYG. إذا فتحت ملاحظة تستخدم أحد هذه المكونات الإضافية في ذلك المحرر، فستفقد تنسيق المكون الإضافي. تمت الإشارة أدناه إلى المكونات الإضافية المتوافقة مع محرر WYSIWYG و الغير متوافقة."
 	],
 	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
-		""
+		"يتيح هذا لمستخدم آخر مشاركة دفتر ملاحظات معك، ويمكنكما بعد ذلك التعاون عليه. لكنه لا يتيح لك مشاركة دفتر ملاحظات مع مستخدم آخر، إلا إذا كان لديك خادم Joplin Server أو اشتراك Joplin Cloud يتيح ذلك."
 	],
 	"This attachment does not have OCR data (Status: %s)": [
-		""
+		"لا يحتوي هذا المرفق على بيانات OCR (الحالة: %s)"
 	],
 	"This attachment is not downloaded or not decrypted yet": [
 		"لم يجر تنزيل هذا المرفق أو فك تشفيره حتى الآن"
@@ -3542,34 +5328,103 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"هذا الرمز المميز للتصريح مطلوب فقط للسماح لتطبيقات طرف ثالث للوصول إلى Joplin."
 	],
-	"This drawing may have unsaved changes.": [
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
 		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
+	"This drawing may have unsaved changes.": [
+		"قد يحتوي هذا الرسم على تغييرات غير محفوظة."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
-		""
+		"هذه الميزة معطّلة افتراضيًا، تحتاج إلى تفعيلها يدويًا بتشغيل خيار 'تفعيل النسخ بخط اليد'."
 	],
 	"This feature is only available for PDF files.": [
-		""
+		"هذه الميزة متاحة فقط لملفات PDF."
 	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
-		""
+		"هذه الميزة متاحة فقط على Joplin Cloud وJoplin Server."
+	],
+	"This file could not be opened: %s": [
+		"لم يتم حفظ دفتر الملاحظات: %s"
 	],
 	"This image type is not supported by the recognition system.": [
-		""
+		"نوع الصورة هذا غير مدعوم من نظام التعرف."
 	],
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"هذه أداة متقدمة لإظهار المرفقات المرتبطة بملاحظاتك. يرجى توخّي الحذر عند حذف أحدها حيث لا يمكن استعادتها بعد ذلك."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
-		"",
-		"",
-		"",
-		"",
-		"",
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"مثيل Joplin Server Business هذا غير مرخّص لأي مستخدم.",
+		"مثيل Joplin Server Business هذا مرخّص لمستخدم واحد فقط.",
+		"مثيل Joplin Server Business هذا مرخّص لمستخدمين اثنين فقط.",
+		"مثيل Joplin Server Business هذا مرخّص لـ %d مستخدمين فقط.",
+		"مثيل Joplin Server Business هذا مرخّص لـ %d مستخدمًا فقط.",
+		"مثيل Joplin Server Business هذا مرخّص لـ %d مستخدم فقط."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
 		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"تم حفظ الملاحظة."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note could not be deleted: %s": [
+		"تعذّر حذف هذه الملاحظات: %s",
+		"تعذّر حذف هذه الملاحظة: %s",
+		"تعذّر حذف هاتين الملاحظتين: %s",
+		"تعذّر حذف هذه الملاحظات: %s",
+		"تعذّر حذف هذه الملاحظات: %s",
+		"تعذّر حذف هذه الملاحظات: %s"
+	],
+	"This note could not be duplicated: %s": [
+		"تعذّر تكرار هذه الملاحظات: %s",
+		"تعذّر تكرار هذه الملاحظة: %s",
+		"تعذّر تكرار هاتين الملاحظتين: %s",
+		"تعذّر تكرار هذه الملاحظات: %s",
+		"تعذّر تكرار هذه الملاحظات: %s",
+		"تعذّر تكرار هذه الملاحظات: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
+	"This note could not be moved: %s": [
+		"تعذّر نقل هذه الملاحظات: %s",
+		"تعذّر نقل هذه الملاحظة: %s",
+		"تعذّر نقل هاتين الملاحظتين: %s",
+		"تعذّر نقل هذه الملاحظات: %s",
+		"تعذّر نقل هذه الملاحظات: %s",
+		"تعذّر نقل هذه الملاحظات: %s"
 	],
 	"This note does not have geolocation information.": [
 		"ليس لدى هذه الملاحظة معلومة موقع جغرافي."
@@ -3584,37 +5439,49 @@
 		"هذه المذكرة ليس لها تاريخ"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"يتم حفظ هذه الملاحظة حاليًا. يُرجى المحاولة مرة أخرى بعد قليل."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"هذه الملاحظة مشفّرة ولا يمكن استخدامها مع دردشة الذكاء الاصطناعي."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+		"هذه الملاحظة بتنسيق HTML. حوّلها إلى Markdown لتحريرها بسهولة أكبر."
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
 		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
-		""
+		"يحتوي دفتر الملاحظات هذا على ملفات خاصة بـ Windows. لأقصى توافق، يُفضّل استيراد دفتر الملاحظات من Windows."
 	],
 	"This plugin doesn't support %s.": [
-		""
+		"هذه الإضافة لا تدعم %s."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"يرسل هذا الموفّر البيانات خارج جهازك. فعّل \"السماح بموفري الذكاء الاصطناعي البعيدين\" في الإعدادات ← الذكاء الاصطناعي."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
 		"يحتوي محرر النص المنسق هذا على عدد من القيود ومن المستحسن أن تكون على دراية بها قبل استخدامه."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"يفتح هذا القسم في شاشة مستقلة ويتمت مطابقته حسب عنوان القسم."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
 		"تتيح هذه الخدمة تواصل إضافة المستعرض مع Joplin. عندما تفعّلها قد يسألك الجدار الناري أن تعطي الإذن لـ Joplin بالاستماع إلى منفذ محدّد."
 	],
 	"This subfolder of the trash has no notes.": [
+		"لا يحتوي هذا المجلد الفرعي من سلة المهملات على ملاحظات."
+	],
+	"This version has a known security issue.": [
 		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"لم يتم حفظ دفتر الملاحظات: %s"
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"هذا يتيح لـ Joplin العمل في الخلفية. نوصي بتفعيل هذا الإعداد لكي تجري مزامنة ملاحظاتك باستمرار ، مما يقلل عدد حالات التعارض."
@@ -3623,7 +5490,10 @@
 		"هذا سيفتح شاشة جديدة. حفظ التغييرات الحالية الخاصة بك؟"
 	],
 	"This will permanently delete all items in the trash. Continue?": [
-		""
+		"سيؤدي هذا إلى حذف جميع العناصر في سلة المهملات نهائيًا. هل تريد المتابعة؟"
+	],
+	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
+		"إلغاء مشاركة هذا الدفتر ؟ لن يتمكن المستلمون من الوصول إلى محتوياته بعد الآن."
 	],
 	"Time format": [
 		"تنسيق الوقت"
@@ -3634,14 +5504,29 @@
 	"Title": [
 		"العنوان"
 	],
+	"Title (A-Z)": [
+		"العنوان"
+	],
+	"Title (Z-A)": [
+		"العنوان"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"للوصول إلى رموز الاسترداد يُرجى إدخال رمز مصادقة أو كلمة المرور."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
 		"يرجى اتباع الخطوات التالية للسماح لـ Joplin بالمزامنة مع Dropbox:"
 	],
+	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
+		"يرجى اتباع الخطوات التالية للسماح لـ Joplin بالمزامنة مع Dropbox:"
+	],
+	"To allow Joplin to synchronise with your account, please follow these steps:": [
+		"يرجى اتباع الخطوات التالية للسماح لـ Joplin بالمزامنة مع Dropbox:"
+	],
+	"To continue, please enter your master password below.": [
+		"أدخل كلمة المرور الرئيسة:"
+	],
 	"To create a new tag, type the name and press enter.": [
-		""
+		"لإنشاء وسم جديد، اكتب الاسم ثم اضغط Enter."
 	],
 	"To delete a tag, untag the associated notes.": [
 		"لتحذف الوسم، أزل الوسم عن الملاحظات التي وسمت به."
@@ -3654,6 +5539,9 @@
 	],
 	"To exit command line mode, press ESCAPE": [
 		"للخروج من وضع سطر الأوامر ، اضغط ESCAPE"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
 	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"لفرز الملاحظات يدويًا، يجب تغيير ترتيب الفرز إلى \"%s\" في القائمة \"%s\" > \"%s\""
@@ -3668,6 +5556,9 @@
 		"لإعادة محاولة فك تشفير هذه العناصر. شغّل `e2ee decrypt --retry-failed-items`"
 	],
 	"To switch the profile, the app is going to restart.": [
+		"لتبديل الملف الشخصي، سيُعاد تشغيل التطبيق."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
 		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
@@ -3675,6 +5566,18 @@
 	],
 	"to-do": [
 		"قائمة مهام"
+	],
+	"To-do": [
+		"قائمة مهام"
+	],
+	"to-do: %s": [
+		"قائمة مهام"
+	],
+	"Toggle AI Chat": [
+		"تبديل الشريط الجانبي"
+	],
+	"Toggle all notebooks": [
+		"حذف دفتر الملاحظات"
 	],
 	"Toggle comment": [
 		"تبديل قائمة الملاحظات"
@@ -3685,14 +5588,32 @@
 	"Toggle editor layout": [
 		"تبديل تخطيط المحرّر"
 	],
+	"Toggle editor plugin": [
+		"تبديل تخطيط المحرّر"
+	],
+	"Toggle editor tab key navigation": [
+		"تبديل تخطيط المحرّر"
+	],
 	"Toggle editors": [
 		"تبديل المحرّرات"
 	],
 	"Toggle external editing": [
 		"تبديل وضع التحرير الخارجي"
 	],
+	"Toggle menu bar": [
+		"تبديل الشريط الجانبي"
+	],
+	"Toggle note history, keep notes for": [
+		"تبديل تاريخ الملاحظة، والاحتفاظ بالملاحظات لمدة"
+	],
 	"Toggle note list": [
 		"تبديل قائمة الملاحظات"
+	],
+	"Toggle own sort order": [
+		"تبديل الوضع الآمن"
+	],
+	"Toggle plugin editor": [
+		"تبديل المحرّرات"
 	],
 	"Toggle safe mode": [
 		"تبديل الوضع الآمن"
@@ -3700,29 +5621,41 @@
 	"Toggle sidebar": [
 		"تبديل الشريط الجانبي"
 	],
+	"Toggle sort order field": [
+		"تبديل الوضع الآمن"
+	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"تبديل عرض اللوحة البيضاء / Markdown"
 	],
 	"Token has been copied to the clipboard!": [
 		"تم نسخ الرمز المميز إلى الحافظة!"
+	],
+	"Tool not found: %s": [
+		"لا يمكن العثور على \"%s\""
+	],
+	"Toolbar": [
+		"أدوات"
 	],
 	"Tools": [
 		"أدوات"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"الأدوات والخدمات التي ستُعرَض للذكاء الاصطناعي. يمكن لوكلاء الذكاء الاصطناعي استخدام هذه الأدوات إما عبر لوحة دردشة الملاحظات أو خادم MCP الخاص بـ Joplin (إن كان مفعّلًا)."
+	],
+	"Total Size": [
+		"الحجم الفعلي"
 	],
 	"Total: %d/%d": [
 		"الإجمالي: %d/%d"
 	],
 	"Trash": [
-		""
+		"سلة المهملات"
 	],
 	"Try again": [
 		"حاول ثانية"
 	],
 	"TYPE": [
-		""
+		"النوع"
 	],
 	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
 		"أكتب `help [command]` للمزيد من المعلومات عن أمر ما ، أو `help all` لمعلومات الاستخدام الكاملة."
@@ -3733,29 +5666,32 @@
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
 		"اكتب عنوان ملاحظة أو جزء من محتواه للانتقال إليه. أو اكتب # متبوعاً بإسم وسم، أو @ متبوعاً باسم دفتر ملاحظات. أو اكتب : للبحث عن الأوامر."
 	],
+	"Type a note title to search for it.": [
+		"أكتب وسوماً جديدة أو اخترها من القائمة"
+	],
 	"Type: %s.": [
 		"النوع: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"الطباعة، التدقيق الإملائي، التخطيط"
 	],
 	"Unable to access the recording file.": [
-		""
+		"تعذّر الوصول إلى ملف التسجيل."
 	],
 	"Unable to edit resource of type %s": [
-		""
+		"تعذّر تحرير مورد من النوع %s"
 	],
 	"Unable to share log data. Reason: %s": [
-		""
+		"تعذّرت مشاركة بيانات السجل. السبب: %s"
 	],
 	"Unable to share note data. Reason: %s": [
-		""
+		"تعذّرت مشاركة بيانات الملاحظة. السبب: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"غير متاح على هذه المنصة"
 	],
 	"Unchecked": [
-		""
+		"غير محدد"
 	],
 	"Uncompleted to-dos on top": [
 		"قوائم المهام غير المكتملة في الأعلى"
@@ -3764,10 +5700,13 @@
 		"الغاء التحميل"
 	],
 	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
-		""
+		"ألغِ تثبيت التطبيق وأعد تثبيته. تأكد من إنشاء نسخة احتياطية أولًا بتصدير جميع ملاحظاتك بصيغة JEX من تطبيق سطح المكتب."
 	],
 	"Unknown": [
 		"مجهول"
+	],
+	"Unknown file type": [
+		"علامة غير معروفة: %s"
 	],
 	"Unknown flag: %s": [
 		"علامة غير معروفة: %s"
@@ -3775,23 +5714,47 @@
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
 		"تم تنزيل نوع عنصر غير معروف - يرجى ترقية Joplin إلى أحدث إصدار"
 	],
-	"Unlock": [
+	"Unknown platform": [
+		"علامة غير معروفة: %s"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"مجهول"
+	],
+	"Unlock": [
+		"إلغاء القفل"
+	],
+	"Unordered list": [
+		"الإنشاء في: %s"
+	],
+	"Unpublish": [
+		"إلغاء نشر الملاحظة"
+	],
+	"Unpublish \"%s\"": [
+		"إلغاء نشر الملاحظة"
 	],
 	"Unpublish note": [
 		"إلغاء نشر الملاحظة"
 	],
+	"Unpublish notebook": [
+		"إلغاء نشر الملاحظة"
+	],
 	"Unpublishes a note from Joplin Server or Joplin Cloud": [
-		""
+		"يلغي نشر ملاحظة من Joplin Server أو Joplin Cloud"
 	],
 	"Unshare": [
 		"إلغاء المشاركة"
 	],
 	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
-		""
+		"هل تريد إلغاء مشاركة دفتر الملاحظات \"%s\"؟ قد يؤدي ذلك إلى فقدان مستخدمين آخرين الوصول إلى دفتر الملاحظات."
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"إلغاء مشاركة هذا الدفتر ؟ لن يتمكن المستلمون من الوصول إلى محتوياته بعد الآن."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"نوع صورة غير مدعوم: %s"
 	],
 	"Unsupported image type: %s": [
 		"نوع صورة غير مدعوم: %s"
@@ -3799,29 +5762,50 @@
 	"Unsupported link or message: %s": [
 		"رابط أو رسالة غير مدعومان: %s"
 	],
+	"Unsupported link or message: %s.\nError: %s": [
+		"رابط أو رسالة غير مدعومان: %s"
+	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"تنسيق المفتاح العام غير مدعوم. يُرجى التحقق من تحديث Joplin إلى أحدث إصدار ثم المحاولة مرة أخرى."
 	],
 	"Untitled": [
 		"بدون اسم"
 	],
-	"Untitled whiteboard": [
-		""
-	],
 	"Update": [
 		"تحديث"
 	],
+	"Update available": [
+		"تصديرملف التعريف"
+	],
 	"Update it from Google Play": [
-		""
+		"حدّثه من Google Play"
+	],
+	"Update it from the App Store": [
+		"إنشاء ملاحظة من النموذج"
+	],
+	"Update later": [
+		"تاريخ التحديث"
+	],
+	"Update profile": [
+		"تصديرملف التعريف"
+	],
+	"Update total sizes": [
+		"العناصر المحلية المحدَّثة: %d."
 	],
 	"Updated": [
 		"التحديث"
+	],
+	"Updated %s block": [
+		"تم تحديثها: %s"
 	],
 	"updated date": [
 		"تاريخ التحديث"
 	],
 	"Updated local items: %d.": [
 		"العناصر المحلية المحدَّثة: %d."
+	],
+	"Updated note": [
+		"تم تحديثها: "
 	],
 	"Updated remote items: %d.": [
 		"العناصر البعيدة المحدَّثة: %d."
@@ -3841,11 +5825,20 @@
 	"Upgrade": [
 		"ترقية"
 	],
+	"Upgrade key": [
+		"ترقية"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"قم بترقية هدف المزامنة إلى أحدث إصدار."
 	],
 	"Upgrade to 100 GB": [
+		"الترقية إلى 100 غيغابايت"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
+	],
+	"Upload photo": [
+		"التقاط صورة"
 	],
 	"URL": [
 		"عنوان URL"
@@ -3854,10 +5847,13 @@
 		"الاستخدام : %s"
 	],
 	"Use biometrics to secure access to the app": [
-		""
+		"استخدم القياسات الحيوية لتأمين الوصول إلى التطبيق"
 	],
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"استخدام نسق القائمة الطويلة. النسق هو ID (معرِّف) ، NOTE_COUNT (عدد الملاحظات (لدفتر الملاحظات)) ، DATE (التاريخ) ، TODO_CHECKED (تم عنصر المهمة (لقوائم المهام)) ، TITLE (العنوان)"
+	],
+	"Use own sort order": [
+		"تبديل الوضع الآمن"
 	],
 	"Use spell checker": [
 		"إستخدام مفتش التهجأة"
@@ -3868,14 +5864,20 @@
 	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
 		"استخدم الأسهم لتحريك عناصر التخطيط. اضغط على \"Escape\" للخروج."
 	],
+	"Use the legacy Markdown editor": [
+		"تمكين بناء جملة ترميز رمز تعبيري"
+	],
+	"Use this title": [
+		""
+	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"استخدم هذا لإعادة إنشاء فهرس البحث إذا كانت هناك مشكلة في البحث. قد يستغرق الأمر وقتًا طويلًا اعتمادًا على عدد الملاحظات."
 	],
 	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
-		""
+		"استخدم القياسات الحيوية لتأمين الوصول إلى تطبيقك. يمكنك دائمًا إعداد ذلك لاحقًا في الإعدادات."
 	],
 	"Used": [
-		""
+		"مستخدم"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
 		"الخط المستخدم لأغلب النصوص في محرِّر Markdown.  سيتم استخدام خط عامّ ذو عرض تناسبي (متغيّر)."
@@ -3884,28 +5886,34 @@
 		"الخط المستخدم عند الحاجة إلى خط ثابت العرض لوضع النص بصورة مقروءة (في الجداول وخانات الاختيار والشفرة البرمجية مثلاً). عندما لا يُعثر عليه سيتم استخدام خط عامّ أحادي المسافة (ثابت العرض)."
 	],
 	"User deletions": [
-		""
+		"عمليات حذف المستخدمين"
 	],
 	"Users": [
-		""
+		"المستخدمون"
 	],
 	"Valid": [
 		"صحيح"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"البحث المتجهي غير متاح على هذه المنصة"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"البحث المتجهي غير متاح على هذه المنصة (لم يُحمَّل امتداد sqlite-vec)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
-		""
+		"تحقق من هويتك"
 	],
 	"View": [
 		"عرض"
 	],
+	"View mode": [
+		"عارض"
+	],
 	"View OCR text": [
-		""
+		"عرض نص OCR"
 	],
 	"View on map": [
 		"عرض على الخريطة"
@@ -3916,32 +5924,56 @@
 	"Viewer": [
 		"عارض"
 	],
+	"Viewer and Rich Text Editor font family": [
+		"نوع خط المحرّر"
+	],
+	"Viewer font size": [
+		"حجم خط المحرّر"
+	],
+	"Viewing": [
+		"عرض"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
+	],
 	"Vim": [
 		"Vim"
 	],
 	"Voice recorder": [
-		""
+		"مسجل الصوت"
 	],
 	"Voice typing language files (URL)": [
-		""
+		"ملفات لغة الكتابة الصوتية (URL)"
 	],
 	"Voice typing...": [
-		""
+		"جارٍ الكتابة الصوتية..."
 	],
 	"Voice typing: Glossary": [
-		""
+		"الكتابة الصوتية: المسرد"
+	],
+	"Waiting for authorisation...": [
+		"منح ال"
+	],
+	"Waiting: Notebook %s from %s": [
+		"دفتر ملاحظات: \"%s\""
 	],
 	"Warning": [
+		"تحذير"
+	],
+	"Warning:": [
 		"تحذير"
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"تحذير: لم يتم عرض كافّة الموارد لأسباب تتعلق بالأداء (الحد: %s)."
 	],
-	"We have a system for reporting and removing problematic plugins.": [
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
 		""
 	],
+	"We have a system for reporting and removing problematic plugins.": [
+		"لدينا نظام للإبلاغ عن الإضافات التي تسبب مشكلات وإزالتها."
+	],
 	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
-		""
+		"نضع علامة \"موصى بها\" على الإضافات التي يطوّرها أعضاء موثوقون في مجتمع Joplin."
 	],
 	"Web Clipper": [
 		"Web Clipper"
@@ -3962,10 +5994,19 @@
 		"موقع الويب و التوثيق"
 	],
 	"WebView package: %s": [
-		""
+		"حزمة WebView: %s"
+	],
+	"WebView version: %s": [
+		"النسخة الجديدة: %s"
 	],
 	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
 		"مرحباً بك في Joplin!\n\nأكتب `:help shortcuts` للحصول على قائمة اختصارات لوحة المفاتيح ، أو `:help` فقط لمعلومات الاستخدام.\n\nعلى سبيل المثال ، اضغط `mb` لإنشاء دفتر ملاحظات ، و اضغط `mn` لإنشاء ملاحظة."
+	],
+	"Welcome!": [
+		"مرحباً"
+	],
+	"What are plugins?": [
+		"حذف المكون الإضافي \"%s\"؟"
 	],
 	"When creating a new note:": [
 		"عند إنشاء ملاحظة جديدة:"
@@ -3974,19 +6015,28 @@
 		"عند إنشاء قائمة جديدة للمهام:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"عند التفعيل، يمكن للإضافات والميزات المضمّنة استخدام نماذج الذكاء الاصطناعي لتوليد النص أو تحليله."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
-		""
+		"عند التفعيل، يطلب نسخ الصور في الملاحظة باستخدام خدمة نسخ أعلى جودة على الخادم. يتطلب المزامنة مع نسخة من تطبيق سطح المكتب على نفس الجهاز الذي أنشأه."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"عند التفعيل، تُعرَض الجداول كعنصر تفاعلي في المحرر. عطّل هذا إذا كنت تفضّل تحرير الجداول بصيغة Markdown الخام."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
+		"عند التفعيل، سيفحص التطبيق مرفقاتك ويستخرج النص منها. سيسمح لك ذلك بالبحث عن نص داخل هذه المرفقات."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
 		""
 	],
 	"Window unresponsive.": [
-		""
+		"النافذة لا تستجيب."
 	],
 	"Words": [
 		"كلمات"
@@ -3996,6 +6046,9 @@
 	],
 	"Y": [
 		"نعم"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"نعم"
@@ -4007,15 +6060,21 @@
 		"أنت على وشك إرفاق صورة كبيرة (%dx%d بكسل). هل ترغب في تغيّير حجمة إلى %d بكسل قبل إرفاقه؟"
 	],
 	"You are logged in into Joplin Cloud, you can leave this screen now.": [
-		""
+		"أنت مسجّل الدخول إلى Joplin Cloud، يمكنك مغادرة هذه الشاشة الآن."
 	],
 	"You are now logged into your account.": [
-		""
+		"تم تسجيل دخولك إلى حسابك الآن."
 	],
 	"You are now using the latest version of the Markdown editor.": [
-		""
+		"أنت تستخدم الآن أحدث إصدار من محرر Markdown."
 	],
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
+		"أنت تشغّل إصدار Intel من Joplin على معالج Apple Silicon. نزّل إصدار Apple Silicon للحصول على أداء أفضل."
+	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"خدمة المزامنة العائدة لـ Joplin.  وهي تتيح الوصول أيضاً إلى ميزات تخص Joplin فقط مثل نشر الملاحظات أو التعاون عليها مع الآخرين."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
 		""
 	],
 	"You currently have no notebooks.": [
@@ -4025,7 +6084,7 @@
 		"ليس لديك أي مكون إضافي مثبت."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"لديك تغييرات غير محفوظة على الوسوم. هل تريد تجاهلها؟"
 	],
 	"You may also type `status` for more information.": [
 		"يمكنك أيضًا كتابة \"الحالة\" لمزيد من المعلومات."
@@ -4034,10 +6093,16 @@
 		"يمكنك استخدام الأداة أدناه لإعادة تشفير بياناتك، على سبيل المثال إذا كنت تعلم أن بعض ملاحظاتك مشفرة بطريقة تشفير قديمة."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
+		"بدّلت الملاحظات أثناء تنفيذ الطلب؛ لم تُطبَّق التعديلات. حاول مرة أخرى."
+	],
+	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
+		"حدث خطأ أثناء إعداد حساب Joplin Cloud الخاص بك. يرجى التأكد من البريد الإلكتروني وكلمة المرور والمحاولة ثانية. الخطأ كان\n\n%s"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
 		""
 	],
 	"Your account doesn't have access to this feature": [
-		""
+		"حسابك لا يملك صلاحية الوصول إلى هذه الميزة"
 	],
 	"Your choice: ": [
 		"اختيارك هو: "
@@ -4046,19 +6111,25 @@
 		"ستتم إعادة تشفير بياناتك ومزامنتها مرة أخرى."
 	],
 	"Your Joplin Cloud credentials are invalid, please login.": [
-		""
+		"بيانات اعتماد Joplin Cloud الخاصة بك غير صالحة، يُرجى تسجيل الدخول."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"تُستخدم كلمة مرورك الرئيسة لحماية المعلومات الحساسة. وعلى وجه الخصوص، تُستخدم لتشفير ملاحظاتك عند تفعيل التشفير التام بين الطرفين (E2EE)، أو لفتح الملاحظات عند تفعيل قفل الملاحظة."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"ستُرسل ملاحظتك إلى موفّر الذكاء الاصطناعي المُعدّ (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
-		""
+		"كلمة مرورك مطلوبة لفك تشفير بعض بياناتك."
 	],
 	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
-		""
+		"كلمة مرورك مطلوبة لفك تشفير بعض بياناتك. اكتب `:e2ee decrypt` لتعيينها."
 	],
 	"Your version: %s": [
 		"النسخة لديك: %s"
@@ -4070,6 +6141,6 @@
 		"تصغير"
 	],
 	"— now viewing: %s —": [
-		""
+		"« تعرض الآن: %s »"
 	]
 }

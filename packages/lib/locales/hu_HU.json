@@ -6,6 +6,18 @@
 		"%d kártya",
 		"%d kártya"
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
 	"%d connection": [
 		"%d kapcsolat",
 		"%d kapcsolat"
@@ -30,6 +42,14 @@
 		"%d óra",
 		"%d óra"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -39,6 +59,10 @@
 	"%d minute": [
 		"%d perc",
 		"%d perc"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
 	],
 	"%d note in notebook": [
 		"%d jegyzet van a jegyzetfüzetben",
@@ -85,6 +109,9 @@
 	"%s - Copy": [
 		"%s - Másolás"
 	],
+	"%s - Preview": [
+		""
+	],
 	"%s / %s": [
 		"%s / %s"
 	],
@@ -109,6 +136,10 @@
 	"%s from %s": [
 		"%s innen: %s"
 	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		""
+	],
 	"%s input / %s output tokens used.": [
 		"%s bemeneti / %s kimeneti token felhasználva."
 	],
@@ -129,6 +160,13 @@
 	],
 	"%s tab opened": [
 		"%s lap megnyitva"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -206,6 +244,9 @@
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
 		"(Ezt a promptot kikapcsolhatja a beállításokban)"
 	],
@@ -248,6 +289,9 @@
 	],
 	"A new update (%s) is available": [
 		"Új frissítés (%s) érhető el"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
 		"Rendszerszintű billentyűkombináció a Joplin ablak megjelenítéséhez/elrejtéséhez. Akkor is működik, ha a Joplin nincs fókuszban. Például: (Cmd vagy Ctrl)+Shift+J. Hagyja üresen a letiltáshoz."
@@ -452,6 +496,12 @@
 	"Allow listing tags": [
 		"Címkék listázásának engedélyezése"
 	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
 	"Allow reading images": [
 		"Képek olvasásának engedélyezése"
 	],
@@ -467,8 +517,14 @@
 	"Allow semantic search of notes": [
 		"Jegyzetek szemantikus keresésének engedélyezése"
 	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
 	"Allow trashing notes": [
 		"Jegyzetek kukába helyezésének engedélyezése"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
 	],
 	"Allow updating notes": [
 		"Jegyzetek frissítésének engedélyezése"
@@ -539,6 +595,9 @@
 	"Apply": [
 		"Alkalmaz"
 	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Biztosan visszaállítja az eszköztár alapértelmezett elrendezését?\nEz a művelet nem vonható vissza."
 	],
@@ -552,7 +611,7 @@
 		"Biztosan vissza szeretne térni az alapértelmezett elrendezéshez? A jelenlegi elrendezés konfigurációja elvész."
 	],
 	"Arguments:": [
-		"Argumentumok:"
+		"Argumentumok"
 	],
 	"Aritim Dark": [
 		"Aritim sötét"
@@ -632,9 +691,6 @@
 	"Auto": [
 		"Automatikus"
 	],
-	"Auto lock when switching note": [
-		"Automatikus zárolás jegyzetváltáskor"
-	],
 	"Auto-add disabled accounts for deletion": [
 		"Letiltott fiókok automatikus hozzáadása a törléshez"
 	],
@@ -652,6 +708,9 @@
 	],
 	"Automatically delete notes in the trash after a number of days": [
 		"Kuka tartalmának automatikus törlése bizonyos napok elteltével"
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
 	],
 	"Automatically switch theme to match system theme": [
 		"Automatikus váltás a rendszer témájával egyező témára"
@@ -682,6 +741,9 @@
 	],
 	"Block code": [
 		"Kódblokk"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Félkövér"
@@ -758,9 +820,6 @@
 	"Cannot create a new note: %s": [
 		"Nem lehet létrehozni az új jegyzetet: %s"
 	],
-	"Cannot display a locked note": [
-		"Zárolt jegyzet nem jeleníthető meg"
-	],
 	"Cannot find \"%s\".": [
 		"Nem található: „%s”."
 	],
@@ -797,6 +856,9 @@
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"A titkosított jegyzetfüzetet nem lehet megosztani a következő címzettel: %s, mert az nem engedélyezte a végpontok közötti titkosítást. Ezt megteheti a Beállítások > Titkosítás menüben."
 	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
 	"Case sensitive": [
 		"Kis- és nagybetűk megkülönböztetése"
 	],
@@ -820,6 +882,9 @@
 	],
 	"Change shortcut for \"%s\"": [
 		"A(z) „%s” parancsikonjának módosítása"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Karakterek"
@@ -848,6 +913,9 @@
 	"Check synchronisation configuration": [
 		"Szinkronizálási beállítások ellenőrzése"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Jelölőnégyzetes lista"
 	],
@@ -859,6 +927,9 @@
 	],
 	"Checked": [
 		"Ellenőrizve"
+	],
+	"Checking...": [
+		"Ellenőrzés..."
 	],
 	"Checking... Please wait.": [
 		"Ellenőrzés… Kis türelmet."
@@ -894,7 +965,7 @@
 		"Kattintson a szem ikonra az eszköztáron a Markdown szerkesztőre való váltáshoz és a JSON-fájl kézi javításához."
 	],
 	"Click to add tags...": [
-		"Kattintson ide a címkék hozzáadáshoz…"
+		"Címkék hozzáadásához kattintson ide…"
 	],
 	"Client ID: %s": [
 		"Kliensazonosító: %s"
@@ -1037,11 +1108,11 @@
 	"Conflicts (attachments)": [
 		"Ütközések (mellékletek)"
 	],
-	"Connect to Joplin Cloud": [
-		"Kapcsolódás a Joplin Cloudhoz"
-	],
 	"Connect using your organisation account": [
 		"A kapcsolódáshoz használja a saját szervezeti fiókját"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Összevont számlázás"
@@ -1090,7 +1161,7 @@
 		"Másolás"
 	],
 	"Copy dev mode command to clipboard": [
-		"A „dev mode” parancs másolása a vágólapra"
+		"„dev mode” parancs másolása a vágólapra"
 	],
 	"Copy external link": [
 		"Külső hivatkozás másolása"
@@ -1134,6 +1205,9 @@
 	],
 	"Could not convert notes to Markdown: %s": [
 		"Nem sikerült a jegyzeteket átalakítani Markdown formátumba: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"Nem sikerült exportálni a jegyzeteket: %s"
@@ -1281,6 +1355,9 @@
 	],
 	"Dark": [
 		"Sötét"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"Irányítópult"
@@ -1738,6 +1815,9 @@
 	"Enable encryption": [
 		"Titkosítás engedélyezése"
 	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
 	"Enable external embeds (e.g. YouTube Videos)": [
 		"Külső beágyazások engedélyezése (például: YouTube videók)"
 	],
@@ -1834,14 +1914,17 @@
 	"Encrypted items cannot be modified": [
 		"A titkosított elemek nem módosíthatóak"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		"A jegyzet titkosításához jegyzetzárolási jelszó szükséges, amely még nincs beállítva. Beállítja most?"
-	],
 	"Encryption": [
 		"Titkosítás"
 	],
 	"Encryption Config": [
 		"Titkosítás beállítása"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Titkosítás: %s"
@@ -1881,9 +1964,6 @@
 	],
 	"Enter the code:": [
 		"Adja meg a kódot:"
-	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		"Adja meg a jegyzetzárolási jelszót a titkosított jegyzetek feloldásához ebben a munkamenetben."
 	],
 	"Entering selection mode": [
 		"Belépés a kijelölési módba"
@@ -1957,6 +2037,9 @@
 	"Export deletion log": [
 		"Törlési napló exportálása"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Profil exportálása"
 	],
@@ -1999,6 +2082,9 @@
 	"Failed to create accessible document: %s": [
 		"Nem sikerült létrehozni az akadálymentes dokumentumot: %s"
 	],
+	"Failed to open preview window": [
+		""
+	],
 	"Fatal error:": [
 		"Végzetes hiba:"
 	],
@@ -2028,6 +2114,18 @@
 	],
 	"Find: ": [
 		"Megtalált: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Rögzítés befejezése"
@@ -2059,11 +2157,23 @@
 	"Follow link": [
 		"Hivatkozás követése"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Csak hibakeresési célra: exportálja a profilját egy külső SD-kártyára."
 	],
 	"For example \"%s\"": [
 		"Például: „%s”"
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"A gyorsbillentyűk testreszabásával kapcsolatos további tudnivalókért látogasson el a következő oldalra: %s"
@@ -2094,6 +2204,9 @@
 	],
 	"Full name": [
 		"Teljes név"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"Általános"
@@ -2195,6 +2308,9 @@
 	"Hide password": [
 		"Jelszó elrejtése"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Figyelmeztetések elrejtése"
 	],
@@ -2206,6 +2322,9 @@
 	],
 	"Horizontal Rule": [
 		"Vízszintes elválasztó vonal"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML-könyvtár"
@@ -2231,8 +2350,20 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Ha egy képmelléklet a saját sorában található, és egy üres sor követi, akkor a Markdown forrása alatt fog megjelenni."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
 		"Ha engedélyezve van, akkor egy HTML-jegyzet megnyitásakor az alkalmazás rákérdez a jegyzet Markdown formátumra való átalakítására."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
+		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
 		"Ha már engedélyezte, várja meg, amíg az alkalmazás szinkronizálódik a Joplin Clouddal."
@@ -2300,8 +2431,14 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"„Kézi” módban a mellékletek csak akkor töltődnek le, ha rájuk kattint. „Automatikus” módban a mellékletek akkor töltődnek le, amikor megnyitja a jegyzetet. „Mindig” módban az összes melléklet le lesz töltve, függetlenül attól, hogy megnyitja-e a jegyzetet, vagy sem."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"Bármely parancsban egy jegyzet vagy jegyzetfüzet hivatkozható cím vagy azonosító alapján, illetve a jelenleg kijelölt jegyzet vagy jegyzetfüzet esetén a `$n` vagy `$b` parancs használatával. A jelenlegi kijelölt elemre a `$c` paranccsal hivatkozhat."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Ehhez az összes adatának titkosítása és szinkronizálása szükséges, ezért a folyamatot érdemes éjszakára időzíteni.\n\nA kezdéshez kövesse az alábbi lépéseket:\n\n1. Szinkronizálja az összes eszközét.  \n2. Kattintson a(z) „%s” gombra.  \n3. Várja meg, amíg a folyamat befejeződik. Amíg fut, kerülje a jegyzetek módosítását más eszközein, hogy elkerülje az ütközéseket.  \n4. Miután a szinkronizálás ezen az eszközön befejeződött, szinkronizálja a többi eszközt, és várja meg, amíg ott is befejeződik.  \n\nFontos: ezt a folyamatot ELÉG egyszer lefuttatni egyetlen eszközön."
@@ -2344,6 +2481,9 @@
 	],
 	"Incomplete to-do": [
 		"Befejezetlen teendő"
+	],
+	"Incorrect public key.": [
+		""
 	],
 	"Increase indent level": [
 		"Behúzás szintjének növelése"
@@ -2543,6 +2683,9 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"A Joplin támogatja a jegyzetek mentési vagy létrehozási helyének mentését. Engedélyezni szeretné ezt a funkciót? Ez a beállításokban bármikor módosítható."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
 	"Joplin Web App": [
 		"Joplin Web App"
 	],
@@ -2555,6 +2698,12 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"A Joplin saját szinkronizálási szolgáltatása. Emellett hozzáférést biztosít a Joplin speciális funkcióihoz, például jegyzetek közzétételéhez vagy a jegyzetfüzetek megosztása másokkal a közös használathoz."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
 	"Keep it enabled": [
 		"Maradjon engedélyezve"
 	],
@@ -2563,6 +2712,9 @@
 	],
 	"Keep notes in the trash for": [
 		"Jegyzetek megőrzése a kukában"
+	],
+	"Key changed. Click to re-verify": [
+		""
 	],
 	"Key upgrade": [
 		"Kulcsfrissítés"
@@ -2689,17 +2841,14 @@
 	"Location": [
 		"Hely"
 	],
-	"Lock encrypted notes": [
-		"Titkosított jegyzetek zárolása"
-	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"A zárolási fájl már használatban van. Ha meggyőződött arról, hogy nem történik szinkronizálás a háttérben, akkor törölheti a zárolási fájlt itt: „%s”, és folytathatja a műveletet."
 	],
 	"Locked note": [
 		"Zárolt jegyzet"
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
-		"Ezen az eszközön titkosítva vannak a zárolt jegyzetek, és csak a jegyzetzárolási jelszó megadása után olvashatók. A jelszóra újra szükség van a Joplin zárolása vagy újraindítása után."
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
+		""
 	],
 	"Locked notes cannot be opened in an external editor": [
 		"Zárolt jegyzeteket nem lehet megnyitni külső szerkesztőben"
@@ -2730,6 +2879,9 @@
 	],
 	"Make a donation": [
 		"Adományozás"
+	],
+	"Manage": [
+		""
 	],
 	"Manage capabilities": [
 		"Képességek kezelése"
@@ -2764,9 +2916,6 @@
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Profilok kezelése. Átnevezheti vagy törölheti a profilokat. Az aktív profil nem törölhető."
 	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Végpontok közötti titkosításbeállítások kezelése (E2EE). A parancsok a következők: `enable` (engedélyezés), `disable` (letiltás), `decrypt` (visszafejtés), `status` (állapot), `decrypt-file` (fájl visszafejtése) és `target-status` (cél állapota)."
-	],
 	"Manual": [
 		"Kézi"
 	],
@@ -2780,16 +2929,16 @@
 		"Markdown szerkesztő"
 	],
 	"Markdown editor: Highlight active line": [
-		"Markdown szerkesztő: Aktív sor kiemelése"
+		"Markdown szerkesztő: aktív sor kiemelése"
 	],
 	"Markdown editor: Interactive table editing": [
-		"Markdown szerkesztő: Interaktív táblázatszerkesztés"
+		"Markdown szerkesztő: interaktív táblázatszerkesztés"
 	],
 	"Markdown editor: Render images": [
 		"Markdown szerkesztő: képek megjelenítése"
 	],
 	"Markdown editor: Render markup in editor": [
-		"Markdown szerkesztő: Formázás megjelenítése a szerkesztőben"
+		"Markdown szerkesztő: formázás megjelenítése a szerkesztőben"
 	],
 	"Marks a to-do as done.": [
 		"Egy teendő elkészültnek jelölése."
@@ -2838,6 +2987,9 @@
 	],
 	"Medium": [
 		"Közepes"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Minimalizálás"
@@ -3059,6 +3211,9 @@
 	"No plugins are installed.": [
 		"Nincsenek telepített bővítmények."
 	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
 	"No resources!": [
 		"Nincs erőforrás!"
 	],
@@ -3182,11 +3337,11 @@
 	"Note lock": [
 		"Jegyzetzárolás"
 	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
+		""
+	],
 	"Note lock password": [
 		"Jegyzetzárolási jelszó"
-	],
-	"Note lock password, auto lock": [
-		"Jegyzetzárolási jelszó, automatikus zárolás"
 	],
 	"Note lock password:": [
 		"Jegyzetzárolási jelszó:"
@@ -3220,6 +3375,9 @@
 	],
 	"Notebook list growth factor": [
 		"Jegyzetfüzetlista növekedési tényezője"
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
 	],
 	"Notebook: %s": [
 		"Jegyzetfüzet: %s"
@@ -3289,6 +3447,9 @@
 	],
 	"One of your master keys use an obsolete encryption method.": [
 		"Az egyik mesterkulcsa elavult titkosítási módszert használ."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Jelenleg egy vagy több elem titkosítva van, és szükség lehet egy mesterjelszó megadása. Ehhez írja be az `e2ee decrypt` (e2ee visszafejtése) parancsot. Ha már megadta a jelszót, a titkosított elemek a háttérben visszafejtődnek, és hamarosan elérhetők lesznek."
@@ -3438,7 +3599,10 @@
 		"Beillesztés szövegként"
 	],
 	"Path:": [
-		"Útvonal:"
+		"Útvonal"
+	],
+	"PDF": [
+		""
 	],
 	"PDF File": [
 		"PDF-fájl"
@@ -3480,6 +3644,9 @@
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
 		"Győződjön meg arról, hogy emlékszik a jelszavára. Jelszavának elvesztése esetén az nem állítható vissza, és a vele titkosított adatok elérhetetlenné válnak."
 	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
 		"Vegye figyelembe, hogy ha a jegyzetfüzet nagy méretű, akkor eltarthat néhány percig, amíg az összes jegyzet megjelenik a címzett eszközén."
 	],
@@ -3515,6 +3682,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Várjon, amíg minden melléklet letöltődik és visszafejtődik. A jegyzet szerkesztéséhez a(z) %s nézetre is válthat."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Várjon, amíg a szervezet bejelentkezési oldala betöltődik…"
@@ -3584,6 +3760,9 @@
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Nyomja meg a billentyűparancsot, majd nyomja meg az entert, vagy nyomja meg a backspace-t a billentyűparancs törléséhez."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
 		"Nyomja meg a visszafejtési jelszó beállításához."
@@ -3663,8 +3842,20 @@
 	"Proxy URL": [
 		"Proxy-webcím"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Nyilvános privát kulcspár:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Jegyzet közzététele"
@@ -3699,8 +3890,30 @@
 	"Published at URL: %s": [
 		"Közzétéve a következő webcímen: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Megjegyzés közzététele a Joplin Serveren vagy a Joplin Cloudon"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"QR-kód"
@@ -3714,8 +3927,14 @@
 	"Re-download model": [
 		"Modell újraletöltése"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Adatok újratitkosítása"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Újratitkosítás"
@@ -3803,6 +4022,9 @@
 	],
 	"Rejecting share...": [
 		"Megosztás elutasítása…"
+	],
+	"Reload": [
+		""
 	],
 	"Remove": [
 		"Eltávolítás"
@@ -3896,12 +4118,6 @@
 	"Reports": [
 		"Jelentések"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		"Szükséges a felhőben futtatott MI-modellek használatához, beleértve a Joplin Cloud MI-t is. Ha le van tiltva, akkor csak az eszközön lévő szolgáltatók használhatók."
-	],
-	"Reset": [
-		"Visszaállítás"
-	],
 	"Reset AI token usage counters?": [
 		"Visszaállítja az MI tokenhasználati számlálóit?"
 	],
@@ -3918,7 +4134,7 @@
 		"Tokenhasználat visszaállítása"
 	],
 	"Resize large images:": [
-		"Nagy méretű képek átméretezése:"
+		"Nagy méretű képek átméretezése"
 	],
 	"Resource not found": [
 		"Nem található erőforrás"
@@ -3980,6 +4196,12 @@
 	"Reverses the sorting order.": [
 		"Rendezés sorrendjének megfordítása."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
 	"Revision:": [
 		"Felülvizsgálat:"
 	],
@@ -4018,6 +4240,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"A biztonságos mód jelenleg aktív. A jegyzetek megjelenítése és az összes bővítmény ideiglenesen le van tiltva."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Mentés"
@@ -4220,6 +4448,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Nem érhetők el a CLI-módban a billentyűparancsok."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Speciális beállítások megjelenítése"
 	],
@@ -4262,6 +4493,9 @@
 	"Show sort order buttons": [
 		"Rendezési sorrend gombjainak megjelenítése"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Ikon megjelenítése az értesítési területen"
 	],
@@ -4289,6 +4523,9 @@
 	"Sign up to Joplin Cloud": [
 		"Regisztráció a Joplin Cloudba"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Méret"
 	],
@@ -4297,6 +4534,9 @@
 	],
 	"Size (smallest first)": [
 		"Méret (legkisebb elöl)"
+	],
+	"Skip": [
+		""
 	],
 	"Skip this version": [
 		"Ezen verzió kihagyása"
@@ -4322,6 +4562,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Néhány mellékletet le kell tölteni. Állítsa a mellékletek letöltési módját „mindig” értékre, és próbálja újra."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Néhány elemet nem sikerült visszafejteni."
 	],
@@ -4333,6 +4579,12 @@
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Néhány elemet nem sikerült szinkronizálni. Először próbálja meg szinkronizálni őket."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
 	],
 	"Something went wrong.": [
 		"Valami hiba történt."
@@ -4571,6 +4823,9 @@
 	"Synchronisation is already in progress.": [
 		"Már folyamatban van a szinkronizálás."
 	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
 	"Synchronisation Status": [
 		"Szinkronizálás állapota"
 	],
@@ -4579,6 +4834,24 @@
 	],
 	"Synchronisation target: %s (%s)": [
 		"Szinkronizálási cél: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
 	],
 	"Synchronise": [
 		"Szinkronizálás"
@@ -4688,6 +4961,9 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"A(z) „%s” parancs csak GUI módban érhető el"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
 	"The default admin password has not been changed! [Change it now](%s)": [
 		"Az alapértelmezett adminisztrátori jelszó nem lett megváltoztatva! [Változtassa meg most](%s)"
 	],
@@ -4725,6 +5001,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"A Joplin csapata ellenőrizte ezt a bővítményt, és megfelel a biztonsági és teljesítménybeli szabványainknak."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Az ezekkel az azonosítókkal rendelkező kulcsok néhány elem titkosítására szolgálnak, azonban az alkalmazásnak jelenleg nincs hozzáférése ezekhez. Valószínűleg idővel le lesznek töltve egy szinkronizációt követően."
 	],
@@ -4746,8 +5025,14 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Az ezekkel az azonosítókkal rendelkező mesterkulcsok néhány elem titkosítására szolgálnak, azonban az alkalmazásnak jelenleg nincs hozzáférése ezekhez. Valószínűleg idővel le lesznek töltve egy szinkronizációt követően."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
 		"Az MCP-kiszolgáló le van tiltva. Engedélyezze a Beállítások → MCP menüpontban."
+	],
+	"The migration of your locked notes has completed.": [
+		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
 		"A használandó modellazonosító, például gpt-4o-mini vagy claude-3-5-sonnet-latest."
@@ -4761,15 +5046,26 @@
 	"The note changed while the request was running; edits were not applied. Try again.": [
 		"A jegyzet megváltozott a kérés futása közben; a módosítások nem lettek használatba véve. Próbálja újra."
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"A jegyzet Markdown formátumba lett átalakítva, az eredeti jegyzet pedig a kukába lett áthelyezve",
-		"A jegyzetek Markdown formátumba lettek átalakítva, az eredeti jegyzetek pedig a kukába lettek áthelyezve"
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
 	],
-	"The note lock key uses an out-dated encryption algorithm and it is recommended to upgrade it. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
-		"A jegyzetzárolási kulcs elavult titkosítási algoritmust használ, és ajánlott a frissítése. A frissített kulcs továbbra is képes lesz a szokásos módon visszafejteni és titkosítani az adatait."
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
 		"A jegyzet zárolási állapota nem módosítható a parancssorból"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
+		""
 	],
 	"The note was successfully moved to the trash.": [
 		"A jegyzet sikeresen át lett helyezve a kukába.",
@@ -4780,6 +5076,9 @@
 	],
 	"The notebook could not be saved: %s": [
 		"A következő jegyzetfüzet nem menthető: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"A következő jegyzetek importálva lettek: %s"
@@ -4796,8 +5095,17 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		"A szolgáltató üres választ adott. Ellenőrizze, hogy az alap webcím /v1-re végződik-e, és hogy a modell be van-e töltve."
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"A címzettet nem sikerült törölni a listáról. Próbálja újra.\n\nA hiba a következő volt: „%s”"
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"A szinkronizálás célpontja nem módosítható a következő okból: %s\n\nHa a probléma nem oldható meg, akkor először törölnie kell az adatokat az alábbi utasítások szerint:\n\n%s"
@@ -4807,6 +5115,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"A szinkronizálási célt frissíteni kell. Az elfogadáshoz nyomja meg ezt a gombot."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"A szinkronizálási jelszó hiányzik."
@@ -4859,6 +5173,15 @@
 	"There was an error downloading this attachment:": [
 		"Hiba történt a melléklet letöltésekor:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Ezeket az elemeket nem sikerült szinkronizálni, ezért „mellőzöttként” lettek megjelölve. Ezek nem okozzák a szinkronizálási figyelmeztetés megjelenését, de mégsem szinkronizálódnak. A mellőzés megszüntetéséhez kattintson az „újrapróbálás” gombra."
 	],
@@ -4879,6 +5202,24 @@
 	],
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Erre az engedélyezési tokenre csak ahhoz van szükség, hogy harmadik fél alkalmazásai hozzáférhessenek a Joplinhoz."
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
 	],
 	"This drawing may have unsaved changes.": [
 		"Ez a rajz mentetlen módosításokat tartalmazhat."
@@ -4901,15 +5242,33 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Ez egy fejlett eszköz a jegyzetekhez kapcsolódó mellékletek megjelenítésére. Legyen óvatos, amikor törli valamelyiket, mert utólag nem lehet visszaállítani."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"Ez a Joplin Server Business példány csak %d felhasználóra van licencelve.",
 		"Ez a Joplin Server Business példány csak %d felhasználóra van licencelve."
 	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
 	"This linked item has been deleted.": [
 		"Ez a hivatkozott elem törölve lett."
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
-		"Ezt a jegyzetet nem sikerült visszafejteni. Ha a jelszó visszaállítása előtt lett titkosítva, a tartalma már nem állítható helyre."
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
+		""
 	],
 	"This note could not be deleted: %s": [
 		"Nem törölhető a következő jegyzetfüzet: %s",
@@ -4918,6 +5277,9 @@
 	"This note could not be duplicated: %s": [
 		"Nem duplikálható a következő jegyzetfüzet: %s",
 		"Nem duplikálhatók a következő jegyzetfüzetek: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"Nem helyezhető át a következő jegyzetfüzet: %s",
@@ -4941,11 +5303,14 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		"Ez a jegyzet titkosítva van, és nem használható az MI-csevegéssel."
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		"Ez a jegyzet titkosítva van. Adja meg a jegyzetzárolási jelszót a titkosított jegyzetek feloldásához ebben a munkamenetben."
-	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Ez a jegyzet HTML-formátumban van. Alakítsa át Markdown formátumba, hogy könnyebben szerkeszthesse."
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
 		"Ez a jegyzetfüzet Windows-specifikus fájlokat tartalmaz. A maximális kompatibilitás érdekében fontolja meg a jegyzetfüzet Windowsból történő importálását."
@@ -4967,6 +5332,12 @@
 	],
 	"This subfolder of the trash has no notes.": [
 		"A kuka ezen almappája nem tartalmaz jegyzeteket."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
 	],
 	"This whiteboard could not be loaded": [
 		"Ezt a tervezőtáblát nem sikerült betölteni"
@@ -5028,6 +5399,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Parancssori módból való kilépéshez nyomja meg az „ESC” billentyűt"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Jegyzetek kézi rendezéséhez a(z) „%s” > „%s” menüben a rendezési sorrendet a következőre kell módosítania:„%s”"
 	],
@@ -5042,6 +5416,9 @@
 	],
 	"To switch the profile, the app is going to restart.": [
 		"Profilváltáshoz az alkalmazás újra fog indulni."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"A megfelelő működéshez az alkalmazásnak a következő engedélyekre van szüksége. Engedélyezze ezeket a telefon beállításaiban, az Alkalmazások > Joplin > Engedélyek menüpontban"
@@ -5199,14 +5576,14 @@
 	"Unknown platform": [
 		"Ismeretlen platform"
 	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
 	"Unknown size": [
 		"Ismeretlen méret"
 	],
 	"Unlock": [
 		"Feloldás"
-	],
-	"Unlock encrypted notes": [
-		"Titkosított jegyzetek feloldása"
 	],
 	"Unordered list": [
 		"Felsorolásjeles lista"
@@ -5252,9 +5629,6 @@
 	],
 	"Untitled": [
 		"Névtelen"
-	],
-	"Untitled whiteboard": [
-		"Névtelen tervezőtábla"
 	],
 	"Update": [
 		"Frissítés"
@@ -5319,6 +5693,9 @@
 	"Upgrade to 100 GB": [
 		"Frissítés 100 GB-ra"
 	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
 	"Upload photo": [
 		"Kép feltöltése"
 	],
@@ -5348,6 +5725,9 @@
 	],
 	"Use the legacy Markdown editor": [
 		"Régi Markdown szerkesztő használata"
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Használja ezt a keresési index újjáépítéséhez, ha probléma van a kereséssel. Ez a jegyzetek számától függően sokáig tarthat."
@@ -5379,6 +5759,9 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		"Nem érhető el ezen a platformon a vektoros keresés (a sqlite-vec bővítmény nincs betöltve)."
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		"Személyazonosság ellenőrzése"
 	],
@@ -5409,6 +5792,9 @@
 	"Viewing": [
 		"Megtekintés"
 	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
+	],
 	"Vim": [
 		"Vim"
 	],
@@ -5438,6 +5824,9 @@
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Figyelmeztetés: a teljesítmény miatt nem minden erőforrás jelenik meg (korlát: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Van rendszerünk a problémás bővítmények jelentésére és eltávolítására."
@@ -5479,10 +5868,10 @@
 		"Mik azok a bővítmények?"
 	],
 	"When creating a new note:": [
-		"Új jegyzet létrehozásakor:"
+		"Új jegyzet létrehozásakor"
 	],
 	"When creating a new to-do:": [
-		"Új teendő létrehozásakor:"
+		"Új teendő létrehozásakor"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
 		"Ha engedélyezve van, a bővítmények és a beépített funkciók MI-modelleket használhatnak szöveg előállítására vagy elemzésére."
@@ -5496,6 +5885,15 @@
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"Ha engedélyezve van, az alkalmazás beolvassa a mellékleteket, és kivonatolja belőlük a szöveget. Ez lehetővé teszi a szöveg keresését ezekben a mellékletekben."
 	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
 	"Window unresponsive.": [
 		"Az ablak nem válaszol."
 	],
@@ -5507,6 +5905,9 @@
 	],
 	"Y": [
 		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"igen"
@@ -5532,6 +5933,9 @@
 	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"A saját jegyzeteit a Joplin Cloud segítségével szinkronizálhatja, amely hozzáférést biztosít a Joplin-specifikus funkciókhoz is, mint például jegyzetek közzététele vagy a jegyzetfüzetekben való közös munka másokkal."
 	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Jelenleg nincsenek jegyzetfüzetek."
 	],
@@ -5553,6 +5957,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Nem lehetett kapcsolódni a Joplin Cloudhoz. Ellenőrizze a hitelesítőadatokat, és próbálja újra. Hiba:"
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		"A fiókja nem rendelkezik hozzáférési engedéllyel ehhez a funkcióhoz"
 	],
@@ -5570,6 +5977,12 @@
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
 		"A jegyzete el lesz küldve a beállított MI-szolgáltatónak (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
+		""
 	],
 	"Your password is needed to decrypt some of your data.": [
 		"Jelszó szükséges az adatok visszafejtéséhez."

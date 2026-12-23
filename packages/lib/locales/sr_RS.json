@@ -7,6 +7,21 @@
 		"",
 		""
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		"",
+		""
+	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
 		""
 	],
@@ -19,7 +34,27 @@
 	"%d GB storage space": [
 		""
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		"",
+		""
+	],
 	"%d MB": [
+		""
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		"",
 		""
 	],
 	"%d photo(s) taken": [
@@ -49,6 +84,9 @@
 	"%s - Copy": [
 		"%s - Копирај"
 	],
+	"%s - Preview": [
+		""
+	],
 	"%s / %s": [
 		"%s / %s"
 	],
@@ -67,6 +105,11 @@
 	"%s cannot be less than %s": [
 		""
 	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		"",
+		""
+	],
 	"%s input / %s output tokens used.": [
 		""
 	],
@@ -80,6 +123,14 @@
 		""
 	],
 	"%s tab opened": [
+		""
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		"",
 		""
 	],
 	"%s: %d": [
@@ -133,6 +184,9 @@
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
 		""
 	],
@@ -167,6 +221,9 @@
 		""
 	],
 	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		""
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
@@ -314,6 +371,12 @@
 	"Allow listing tags": [
 		""
 	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
 	"Allow reading images": [
 		""
 	],
@@ -321,6 +384,12 @@
 		""
 	],
 	"Allow semantic search of notes": [
+		""
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
 		""
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
@@ -373,6 +442,9 @@
 	],
 	"Apply": [
 		"Примени"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure you want to renew the authorisation token?": [
 		"Да ли сте сигурни да желите обновити токен за ауторизацију?"
@@ -437,9 +509,6 @@
 	"Auto": [
 		"Аутоматски"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
 		""
 	],
@@ -453,6 +522,9 @@
 		""
 	],
 	"Automatically delete notes in the trash after a number of days": [
+		""
+	],
+	"Automatically merge non-conflicting note changes": [
 		""
 	],
 	"Automatically switch theme to match system theme": [
@@ -477,6 +549,12 @@
 		""
 	],
 	"Block code": [
+		""
+	],
+	"Blockquote": [
+		""
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
 		""
 	],
 	"Bold": [
@@ -566,6 +644,9 @@
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		""
 	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
 	"Case sensitive": [
 		""
 	],
@@ -579,6 +660,9 @@
 		"Промени језик"
 	],
 	"Change shortcut for \"%s\"": [
+		""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
 		""
 	],
 	"Characters": [
@@ -598,6 +682,9 @@
 	],
 	"Check synchronisation configuration": [
 		"Проверите поставке синхронизације"
+	],
+	"Check the fingerprint before sharing.": [
+		""
 	],
 	"Checkbox": [
 		"Поље за потврду"
@@ -686,6 +773,9 @@
 	"Completed decryption.": [
 		"Дешифровање је завршено."
 	],
+	"Completed with warnings:": [
+		""
+	],
 	"Completed with warnings:\n%s": [
 		""
 	],
@@ -717,6 +807,9 @@
 		"Неслагања"
 	],
 	"Connect using your organisation account": [
+		""
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
 		""
 	],
 	"Consolidated billing": [
@@ -756,6 +849,9 @@
 		"Не могу ауторизовати апликацију:\n\n%s\n\nМолимо покушајте поново."
 	],
 	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
+		""
+	],
+	"Could not delete conversation.": [
 		""
 	],
 	"Could not export notes: %s": [
@@ -836,6 +932,9 @@
 	"Dark": [
 		"Тамна"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		""
 	],
@@ -909,6 +1008,9 @@
 		"Формат одредишта: %s"
 	],
 	"Detailed": [
+		""
+	],
+	"Details": [
 		""
 	],
 	"Dev": [
@@ -1121,6 +1223,9 @@
 	"Enable encryption": [
 		"Омогући шифровање"
 	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
 	"Enable external embeds (e.g. YouTube Videos)": [
 		""
 	],
@@ -1181,11 +1286,14 @@
 	"Encrypted items cannot be modified": [
 		"Шифроване ставке се не могу мењати"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption Config": [
 		"Поставке шифровања"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Шифровање је: %s"
@@ -1202,7 +1310,10 @@
 	"Enter master password:": [
 		"Унесите главну лозинку:"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
+	"Enter the note lock password the backup was created with": [
+		""
+	],
+	"Enter your password to unlock your notes for this session.": [
 		""
 	],
 	"Entering selection mode": [
@@ -1250,6 +1361,9 @@
 	"Export Debug Report": [
 		"Извези извештај о отклањању грешака"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Exported successfully!": [
 		""
 	],
@@ -1283,6 +1397,21 @@
 	"Failed to create accessible document: %s": [
 		""
 	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
+		""
+	],
 	"Fatal error:": [
 		"Фатална грешка:"
 	],
@@ -1302,6 +1431,21 @@
 		"Фајл систем"
 	],
 	"Filtered by section [%s]": [
+		""
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Fingerprints match": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
 		""
 	],
 	"Finishes recording": [
@@ -1334,10 +1478,22 @@
 	"Follow link": [
 		""
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Само за отклањање грешака: извези свој профил на спољну СД картицу."
 	],
 	"For example \"%s\"": [
+		""
+	],
+	"For full security, review the key before sharing.": [
 		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
@@ -1363,6 +1519,9 @@
 	],
 	"Full changelog": [
 		"Потпуни списак промена"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"Опште"
@@ -1433,6 +1592,9 @@
 	"Hide disabled keys": [
 		""
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Highlight": [
 		"Истакнуто"
 	],
@@ -1441,6 +1603,9 @@
 	],
 	"Horizontal Rule": [
 		"Хоризонтална линија"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML Директоријум"
@@ -1466,7 +1631,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		""
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		""
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -1511,8 +1688,14 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"У \"Ручном\" моду, прилози се преузимају само када кликнете на њих. У \"Аутоматском\", преузимају се аутоматски када отворите белешку. У \"Увек\", сви прилози се преузимају било да отварате белешку или не."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"У свакој команди, белешка или бележница се реферира по називу или ИД-у, или коришћењем пречица `$n` or `$b` за, респективно, тренутно одабрану белешку или бележницу. `$c` се може користити за реферирање тренутно одабране ставке."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Да бисте то урадили, сви ваши подаци ће морати да се шифрују и синхронизују, стога било би добро да ово урадите преко ноћи.\n\nДа започнете, молимо пратите следеће инструкције:\n\n1. Синхронизујте све ваше уређаје.\n2. Кликните \"%s\".\n3. Сачекајте да процес заврши. Док ради, немојте мењати белешке на другим уређајима како би се избегли конфликти.\n4. Кад синхронизација заврши на овом уређају, синхронизујте све остале уређаје и сачекајте да заврши.\n\nВажно: ово требате урадити само једном на једном уређају."
@@ -1545,6 +1728,9 @@
 		"У: %s"
 	],
 	"Incompatible": [
+		""
+	],
+	"Incorrect public key.": [
 		""
 	],
 	"Increase indent level": [
@@ -1616,8 +1802,14 @@
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
 		""
 	],
+	"Invalid public-private key pair": [
+		""
+	],
 	"Italic": [
 		"Искошено"
+	],
+	"Item": [
+		""
 	],
 	"Item \"%s\" could not be downloaded: %s": [
 		"Ставка \"%s\" не може бити преузета: %s"
@@ -1685,6 +1877,9 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		""
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Џоплин веб клипер вам омогућава да сачувате веб странице и снимке екрана из вашег интернет претраживача у Џоплин."
 	],
@@ -1694,8 +1889,20 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		""
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
 	"Keep note history for": [
 		"Чувај историју белешке"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key pair is not valid.": [
+		""
 	],
 	"Keyboard Mode": [
 		"Режим тастатуре"
@@ -1763,10 +1970,13 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Фајл закључавања је већ задржан. Уколико знате да се тренутно не извршава синхронизација, можете обрисати фајл закључавања у \"%s\" и да наставите са радом."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
+		""
+	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
 		""
 	],
 	"Log": [
@@ -1789,6 +1999,9 @@
 	],
 	"Make a donation": [
 		"Донација"
+	],
+	"Manage": [
+		""
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
 		""
@@ -1842,6 +2055,9 @@
 		""
 	],
 	"Medium": [
+		""
+	],
+	"Migrate": [
 		""
 	],
 	"Minimise": [
@@ -1973,6 +2189,15 @@
 	"No plugins are installed.": [
 		""
 	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
+	"No public-private key pair": [
+		""
+	],
+	"No public-private key pair.": [
+		""
+	],
 	"No resources!": [
 		"Нема ресурса!"
 	],
@@ -2048,7 +2273,7 @@
 	"Note list growth factor": [
 		"Фактор раста листе белешки"
 	],
-	"Note lock password, auto lock": [
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
 	],
 	"Note properties": [
@@ -2066,6 +2291,9 @@
 	"Notebook list growth factor": [
 		"Фактор раста бележнице"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebooks": [
 		"Бележнице"
 	],
@@ -2077,6 +2305,9 @@
 	],
 	"Notes can only be created within a notebook.": [
 		"Белешке могу само бити креиране унутар бележнице."
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
 	],
 	"Numbered List": [
 		"Нумерисана листа"
@@ -2108,6 +2339,9 @@
 	"on line": [
 		""
 	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Једна или више ставки су тренутно енкриптоване и можда ће бити неохподно да унесете главну лозинку. Да би сте то урадили молимо вас да укуцате 'e2eee decrypt'. Уколико сте већ унели лозинку, енкриптоване ставке се декриптују у позадини и биће ускоро доступне."
 	],
@@ -2136,6 +2370,9 @@
 		""
 	],
 	"Open secondary app instance...": [
+		""
+	],
+	"Open sync wizard": [
 		""
 	],
 	"Open Sync Wizard...": [
@@ -2198,6 +2435,9 @@
 	"Path:": [
 		"Путања:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"ПДФ Фајл"
 	],
@@ -2220,6 +2460,12 @@
 		""
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
@@ -2254,6 +2500,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Молимо сачекајте док сви прилози буду скинути и дешифровани. За уређивање белешке можете прећи на %s."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		""
@@ -2306,6 +2561,9 @@
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Притисните пречицу и затим притисните ENTER. Или притисните BACKSPACE да избришете пречицу."
 	],
+	"Press to dismiss.": [
+		""
+	],
 	"Press to set the decryption password.": [
 		"Притисните да би сте поставили лозинку за шифровање."
 	],
@@ -2354,7 +2612,22 @@
 	"Proxy URL": [
 		""
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
+	"Public-private key pair": [
+		""
+	],
 	"Public-private key pair:": [
+		""
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
 		""
 	],
 	"Publish Notes": [
@@ -2369,7 +2642,30 @@
 	"Published at URL: %s": [
 		""
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
+		""
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		"",
 		""
 	],
 	"Quit": [
@@ -2379,6 +2675,12 @@
 		""
 	],
 	"Re-download model": [
+		""
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
 		""
 	],
 	"Re-upload local data to sync target": [
@@ -2420,8 +2722,14 @@
 	"Refresh": [
 		"Освежи"
 	],
+	"Regenerate key pair": [
+		""
+	],
 	"Reject": [
 		"Одбиј"
+	],
+	"Reload": [
+		""
 	],
 	"Remove": [
 		"Уклони"
@@ -2474,10 +2782,7 @@
 	"Report fraudulent plugin": [
 		""
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
 		""
 	],
 	"Reset AI token usage counters?": [
@@ -2513,6 +2818,12 @@
 	"Reverses the sorting order.": [
 		"Преокреће редослед сортирања."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
 	"Revision: %s (%s)": [
 		"Ревизија: %s (%s)"
 	],
@@ -2536,6 +2847,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Тренутно је активан сигурни режим. Приказ белешке и сви додаци су привремено деактивирани."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Сачувај"
@@ -2572,6 +2889,9 @@
 	],
 	"Searches for the given <pattern> in all the notes.": [
 		"Претражује задати <pattern> у свим белешкама."
+	],
+	"Security issue": [
+		""
 	],
 	"See the pre-release page for more details: %s": [
 		"Видите \"pre-release\" страницу за више детаља: %s"
@@ -2636,6 +2956,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Пречице нису доступне у режиму командног интерфејса."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show all": [
 		"Прикажи све"
 	],
@@ -2646,6 +2969,9 @@
 		"Прикажи одрађене ставке задужења"
 	],
 	"Show Joplin icon for note links": [
+		""
+	],
+	"Show the AI Chat button in the note toolbar": [
 		""
 	],
 	"Show tray icon": [
@@ -2666,6 +2992,9 @@
 	"Sidebar": [
 		"Бочна трака"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Величина"
 	],
@@ -2673,6 +3002,9 @@
 		""
 	],
 	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -2699,8 +3031,20 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		""
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be synchronised.": [
 		"Неке ставке се не могу синхронизовати."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
 	],
 	"Something went wrong.": [
 		""
@@ -2873,6 +3217,9 @@
 	"Synchronisation is already in progress.": [
 		"Синхронизација је већ у току."
 	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
 	"Synchronisation Status": [
 		"Статус синхронизације"
 	],
@@ -2881,6 +3228,24 @@
 	],
 	"Synchronisation target: %s (%s)": [
 		"Одредиште за синхронизацију: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
 	],
 	"Synchronise": [
 		"Синхронизуј"
@@ -2954,6 +3319,9 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"Комадна \"%s\" је доступна само у режиму графичког окружења"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Подразумевана лозинка је несигурна и мора бити промењена! [Промени је сада] (%s)"
 	],
@@ -2981,6 +3349,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		""
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
 		""
 	],
@@ -2999,7 +3370,13 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Главни кључеви са овим ИД-јевима се користе да шифрују неке од ваших ставки, ипак апликација им тренутно нема приступ. Вероватно је да ће бити евентуално преузети путем синхронизације."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		""
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
@@ -3011,14 +3388,41 @@
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Ова белешка \"%s\" је успешно враћена у бележницу \"%s\"."
 	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		""
+	],
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
 		""
 	],
 	"The note lock state cannot be changed from the command line": [
 		""
 	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
+		""
+	],
 	"The notebook could not be saved: %s": [
 		"Бележница није могла бити сачувана: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"Белешке су увезене: %s"
@@ -3035,7 +3439,16 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		""
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
+		""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
 		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
@@ -3045,6 +3458,12 @@
 		"Да би се Џоплин синхронизовао, прво се мора надоградити одредиште. Овај процес може потрајати неколико минута, а након тога програм се мора поново покренути. Да наставите, молимо кликните на линк."
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
 		""
 	],
 	"The tag \"%s\" already exists. Please choose a different name.": [
@@ -3086,11 +3505,23 @@
 	"There was an error downloading this attachment:": [
 		"Дошло је до грешке приликом преузимања овог прилога:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		""
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"Ове ставке ће остати на уређају али неће бити синхронизоване на задато одредиште. Да би сте пронашли ове ставке, или их потражите по називи или ИД-у (који је приказан у загради изнад)."
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		""
@@ -3106,6 +3537,27 @@
 	],
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Овај токен за ауторизацију је само потребан када се дозвољава апликацијама трећих страна да приступе Џоплину."
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
 	],
 	"This drawing may have unsaved changes.": [
 		""
@@ -3125,12 +3577,36 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Ово је напредни алат за приказивање прилога који су повезани са вашом бележницом. Молимо будите пажљиви приликом брисања, јер се након брисања  не могу вратити."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"",
 		"",
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
 		""
 	],
 	"This note does not have geolocation information.": [
@@ -3151,10 +3627,16 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		""
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
+	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		""
 	],
-	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
 		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
@@ -3176,6 +3658,12 @@
 		"Ова услуга дозвољава додатку за интернет претраживач да комуницира са Џоплином. Када је активирате можете добити упит од вашег заштитног зида да дате дозволу да Џоплин апликација слуша на одређеном порту."
 	],
 	"This subfolder of the trash has no notes.": [
+		""
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
 		""
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
@@ -3211,6 +3699,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Да напустите командни режим, притисните \":\""
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"За ручно сортирање белешки, редослед мора бити промењен у \"%s\" из менија \"%s\" > \"%s\""
 	],
@@ -3224,6 +3715,9 @@
 		""
 	],
 	"To switch the profile, the app is going to restart.": [
+		""
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
 		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
@@ -3289,6 +3783,9 @@
 	"Unable to share note data. Reason: %s": [
 		""
 	],
+	"Unable to sync: Invalid public-private key pair.": [
+		""
+	],
 	"Unavailable on this platform": [
 		""
 	],
@@ -3309,6 +3806,9 @@
 	],
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
 		"Непознати тип ставке је преузет - молимо вас да надоградите Џоплин на последњу верзију"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
 	],
 	"Unlock": [
 		""
@@ -3333,9 +3833,6 @@
 	],
 	"Untitled": [
 		"Неименовано"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update it from Google Play": [
 		""
@@ -3367,6 +3864,9 @@
 	"Upgrade to 100 GB": [
 		""
 	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
 	"URL": [
 		"УРЛ"
 	],
@@ -3387,6 +3887,9 @@
 	],
 	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
 		"Помоћу стрелица промените распоред ставки. Притисните \"Esc\" да бисте изашли."
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Користи ово за поновну изградњу индекса претраге ако постоји проблем са претрагом. Ово може потрајати, у зависности од броја белешки."
@@ -3415,6 +3918,9 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		""
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		""
 	],
@@ -3426,6 +3932,9 @@
 	],
 	"View them now": [
 		"Прикажи их сада"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Вим"
@@ -3447,6 +3956,9 @@
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Упозорење: нису сви ресурси приказани због перформанси (лимит: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		""
@@ -3493,6 +4005,15 @@
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		""
 	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
 	"Window unresponsive.": [
 		""
 	],
@@ -3504,6 +4025,9 @@
 	],
 	"Y": [
 		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"да"
@@ -3529,6 +4053,9 @@
 	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		""
 	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You do not have any installed plugin.": [
 		"Немате ниједан инсталиран додатак."
 	],
@@ -3547,6 +4074,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		""
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		""
 	],
@@ -3563,6 +4093,12 @@
 		""
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [

@@ -1,0 +1,6213 @@
+{
+	"\"%s\" is missing the required \"%s\" property.": [
+		""
+	],
+	"%d card": [
+		"",
+		""
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
+	"%d connection": [
+		"",
+		""
+	],
+	"%d day": [
+		"",
+		""
+	],
+	"%d edit(s) applied, %d could not be placed automatically.": [
+		""
+	],
+	"%d edit(s) applied.": [
+		""
+	],
+	"%d GB": [
+		""
+	],
+	"%d GB storage space": [
+		""
+	],
+	"%d hour": [
+		"",
+		""
+	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
+	"%d locked note could not be migrated.": [
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		""
+	],
+	"%d MB": [
+		""
+	],
+	"%d MB per note or attachment": [
+		""
+	],
+	"%d minute": [
+		"",
+		""
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"نوٹ بک میں %d نوٹ",
+		"نوٹ بک میں %d نوٹس"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"",
+		""
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"",
+		""
+	],
+	"%d photo(s) taken": [
+		""
+	],
+	"%d sections found": [
+		""
+	],
+	"%s": [
+		""
+	],
+	"%s %s (%s, %s)": [
+		""
+	],
+	"%s (%s)": [
+		""
+	],
+	"%s (%s) could not be uploaded: %s": [
+		""
+	],
+	"%s (%s) is waiting to be uploaded without encryption: %s": [
+		""
+	],
+	"%s (%s) would like to share a notebook with you.": [
+		""
+	],
+	"%s (%s): %s": [
+		""
+	],
+	"%s (Beta)": [
+		""
+	],
+	"%s (pre-release)": [
+		""
+	],
+	"%s - Copy": [
+		""
+	],
+	"%s - Preview": [
+		""
+	],
+	"%s / %s": [
+		""
+	],
+	"%s / %s / %s": [
+		""
+	],
+	"%s = %s": [
+		""
+	],
+	"%s = %s (%s)": [
+		""
+	],
+	"%s added to toolbar": [
+		""
+	],
+	"%s cannot be greater than %s": [
+		""
+	],
+	"%s cannot be less than %s": [
+		""
+	],
+	"%s from %s": [
+		""
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		""
+	],
+	"%s input / %s output tokens used.": [
+		""
+	],
+	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
+		""
+	],
+	"%s moved down": [
+		""
+	],
+	"%s moved up": [
+		""
+	],
+	"%s must be a valid whole number": [
+		""
+	],
+	"%s removed from toolbar": [
+		""
+	],
+	"%s tab opened": [
+		""
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
+	],
+	"%s: %d": [
+		""
+	],
+	"%s: %d note": [
+		"",
+		""
+	],
+	"%s: %d/%d": [
+		""
+	],
+	"%s: %s": [
+		""
+	],
+	"%s: Missing password.": [
+		""
+	],
+	"&Edit": [
+		"&ترمیم"
+	],
+	"&File": [
+		"&فائل"
+	],
+	"&Go": [
+		""
+	],
+	"&Help": [
+		"&مدد"
+	],
+	"&Note": [
+		"&نوٹ"
+	],
+	"&Tools": [
+		""
+	],
+	"&View": [
+		"&منظر"
+	],
+	"&Window": [
+		""
+	],
+	"(%s)": [
+		""
+	],
+	"(Cancelled)": [
+		""
+	],
+	"(empty — double-click to edit)": [
+		""
+	],
+	"(empty)": [
+		""
+	],
+	"(In plugin: %s)": [
+		""
+	],
+	"(level %d)": [
+		""
+	],
+	"(no message)": [
+		"(کوئی پیغام نہیں)"
+	],
+	"(no title)": [
+		"(کوئی عنوان نہیں)"
+	],
+	"(None)": [
+		""
+	],
+	"(Read-only)": [
+		""
+	],
+	"(untitled)": [
+		""
+	],
+	"(wysiwyg: %s)": [
+		""
+	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
+	"(You may disable this prompt in the options)": [
+		""
+	],
+	"+ Group": [
+		""
+	],
+	"+ Text": [
+		""
+	],
+	"- Camera: to allow taking a picture and attaching it to a note.": [
+		""
+	],
+	"- Location: to allow attaching geo-location information to a note.": [
+		""
+	],
+	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
+		""
+	],
+	"...and %d more": [
+		""
+	],
+	"1 day": [
+		"",
+		""
+	],
+	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
+		""
+	],
+	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
+		""
+	],
+	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
+		""
+	],
+	"[None]": [
+		""
+	],
+	"A brief description of the image:": [
+		""
+	],
+	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		""
+	],
+	"A new update (%s) is available": [
+		"نئی اپ ڈیٹ (%s) دستیاب ہے"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		""
+	],
+	"A3": [
+		""
+	],
+	"A4": [
+		""
+	],
+	"A5": [
+		""
+	],
+	"ABC musical notation: Options": [
+		""
+	],
+	"About": [
+		"بارے میں"
+	],
+	"About Joplin": [
+		"Joplin کے بارے میں"
+	],
+	"accelerator": [
+		""
+	],
+	"Accelerator \"%s\" is not valid.": [
+		""
+	],
+	"Accelerator \"%s\" is used for \"%s\" and \"%s\" commands. This may lead to unexpected behaviour.": [
+		""
+	],
+	"Accept": [
+		""
+	],
+	"Accepted invitations": [
+		""
+	],
+	"Accepted: Notebook %s from %s": [
+		""
+	],
+	"Accepting share...": [
+		""
+	],
+	"Access denied: Please check your username and password": [
+		""
+	],
+	"Access denied: Please re-enter your password and/or username": [
+		""
+	],
+	"Access your notes from any web browser at %s.": [
+		""
+	],
+	"Accessible": [
+		""
+	],
+	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
+		""
+	],
+	"Account": [
+		""
+	],
+	"Account information": [
+		""
+	],
+	"Account type": [
+		"اکاؤنٹ کی قسم"
+	],
+	"Action": [
+		""
+	],
+	"Actions": [
+		""
+	],
+	"Active": [
+		""
+	],
+	"Actual Size": [
+		"اصل سائز"
+	],
+	"Add a group": [
+		"گروپ شامل کریں"
+	],
+	"Add a text card": [
+		"ٹیکسٹ کارڈ شامل کریں"
+	],
+	"Add body": [
+		"متن شامل کریں"
+	],
+	"Add column": [
+		""
+	],
+	"Add new": [
+		"نیا شامل کریں"
+	],
+	"Add note to whiteboard...": [
+		"نوٹ کو وائٹ بورڈ میں شامل کریں..."
+	],
+	"Add or remove tags:": [
+		"ٹیگز شامل یا حذف کریں:"
+	],
+	"Add recipient:": [
+		"وصول کنندہ شامل کریں:"
+	],
+	"Add row": [
+		""
+	],
+	"Add tags:": [
+		"ٹیگز شامل کریں:"
+	],
+	"Add title": [
+		"عنوان شامل کریں"
+	],
+	"Add to dictionary": [
+		""
+	],
+	"Add to note": [
+		"نوٹ میں شامل کریں"
+	],
+	"Added %d word": [
+		"",
+		""
+	],
+	"Added new: %s": [
+		""
+	],
+	"Added tag: %s": [
+		"",
+		""
+	],
+	"Adds tag": [
+		"ٹیگ شامل کرتا ہے"
+	],
+	"Admin": [
+		""
+	],
+	"Admin dashboard": [
+		""
+	],
+	"Advanced options": [
+		""
+	],
+	"Advanced settings": [
+		""
+	],
+	"Advanced tools": [
+		""
+	],
+	"AI": [
+		""
+	],
+	"AI Chat": [
+		""
+	],
+	"AI features are disabled. Enable them in Settings → AI.": [
+		""
+	],
+	"AI is disabled": [
+		""
+	],
+	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
+		""
+	],
+	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
+		""
+	],
+	"all": [
+		"تمام"
+	],
+	"All data, including notes, notebooks and tags will be permanently deleted.": [
+		""
+	],
+	"All item sync failures have been marked as \"ignored\".": [
+		""
+	],
+	"All notes": [
+		"تمام نوٹس"
+	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		""
+	],
+	"All potential ports are in use - please report the issue at %s": [
+		""
+	],
+	"All shared folders:": [
+		""
+	],
+	"Allow creating notebooks": [
+		""
+	],
+	"Allow creating notes": [
+		""
+	],
+	"Allow editing tags on notes": [
+		""
+	],
+	"Allow editing the current note (chat panel only)": [
+		""
+	],
+	"Allow listing notebooks": [
+		""
+	],
+	"Allow listing tags": [
+		""
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
+	"Allow reading images": [
+		""
+	],
+	"Allow reading notes": [
+		""
+	],
+	"Allow remote AI providers": [
+		""
+	],
+	"Allow searching notes": [
+		""
+	],
+	"Allow semantic search of notes": [
+		""
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow trashing notes": [
+		""
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow unencrypted uploads?": [
+		""
+	],
+	"Allow updating notes": [
+		""
+	],
+	"Allows debugging mobile plugins. See %s for details.": [
+		""
+	],
+	"Already have an account? Log in": [
+		""
+	],
+	"Also displays unset and hidden config variables.": [
+		""
+	],
+	"Also publish linked notes": [
+		""
+	],
+	"Alternative instance ID: %s": [
+		""
+	],
+	"Always": [
+		""
+	],
+	"Always ask": [
+		""
+	],
+	"Always open %s files without asking.": [
+		""
+	],
+	"Always resize": [
+		""
+	],
+	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
+		""
+	],
+	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
+		""
+	],
+	"An autosaved drawing was found. Attach a copy of it to the note?": [
+		"ایک خودکار محفوظ شدہ ڈرائنگ ملی ہے۔ اس کی کاپی نوٹ کے ساتھ منسلک کریں؟"
+	],
+	"An error occurred: %s": [
+		""
+	],
+	"An update is available, do you want to download it now?": [
+		"اپ ڈیٹ دستیاب ہے، کیا آپ اسے ابھی ڈاؤن لوڈ کرنا چاہتے ہیں؟"
+	],
+	"Android API level: %d": [
+		""
+	],
+	"Another print or PDF export is already in progress.": [
+		""
+	],
+	"Anthropic": [
+		""
+	],
+	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
+		""
+	],
+	"API key": [
+		""
+	],
+	"Appearance": [
+		""
+	],
+	"Application": [
+		""
+	],
+	"Applications": [
+		""
+	],
+	"Apply": [
+		"لاگو کریں"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		""
+	],
+	"Are you sure you want to delete all history for this note? This cannot be undone.": [
+		"کیا آپ واقعی اس نوٹ کا تمام تاریخچہ حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں ہو سکتا۔"
+	],
+	"Are you sure you want to renew the authorisation token?": [
+		""
+	],
+	"Are you sure you want to return to the default layout? The current layout configuration will be lost.": [
+		""
+	],
+	"Arguments:": [
+		""
+	],
+	"Aritim Dark": [
+		""
+	],
+	"Arrow at source": [
+		""
+	],
+	"Arrow at target": [
+		""
+	],
+	"Ask about this note, or request a change…": [
+		"اس نوٹ کے بارے میں پوچھیں، یا تبدیلی کی درخواست کریں…"
+	],
+	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
+		""
+	],
+	"Associated tags:": [
+		""
+	],
+	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
+		"اس وقت Joplin Web ایک وقت میں صرف ایک ٹیب میں کھل سکتا ہے۔ براہ کرم Joplin کی دوسری کاپی بند کریں۔"
+	],
+	"Attach": [
+		"منسلک کریں"
+	],
+	"Attach file": [
+		"فائل منسلک کریں"
+	],
+	"Attach photo": [
+		"تصویر منسلک کریں"
+	],
+	"Attach...": [
+		"منسلک کریں..."
+	],
+	"Attaches the given file to the note.": [
+		""
+	],
+	"attachment": [
+		""
+	],
+	"Attachment": [
+		""
+	],
+	"Attachment conflict: \"%s\"": [
+		""
+	],
+	"Attachment download behaviour": [
+		""
+	],
+	"Attachment of a published note": [
+		""
+	],
+	"Attachment: %s. Size: %s": [
+		""
+	],
+	"Attachments": [
+		""
+	],
+	"Attachments that could not be downloaded": [
+		""
+	],
+	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
+		""
+	],
+	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
+		""
+	],
+	"Authentication was not completed (did not receive an authentication token).": [
+		""
+	],
+	"Authorisation required": [
+		""
+	],
+	"Authorisation token:": [
+		""
+	],
+	"Authorise": [
+		""
+	],
+	"Auto": [
+		""
+	],
+	"Auto relock when switching notes": [
+		""
+	],
+	"Auto-add disabled accounts for deletion": [
+		""
+	],
+	"Auto-format Markdown in the Rich Text Editor": [
+		""
+	],
+	"Auto-pair braces, parentheses, quotations, etc.": [
+		""
+	],
+	"Autocomplete Markdown and HTML": [
+		""
+	],
+	"Automatically check for updates": [
+		""
+	],
+	"Automatically delete notes in the trash after a number of days": [
+		""
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
+	"Automatically switch theme to match system theme": [
+		""
+	],
+	"Available": [
+		""
+	],
+	"Back": [
+		"واپس"
+	],
+	"Back to %s": [
+		""
+	],
+	"Base URL": [
+		""
+	],
+	"Basic": [
+		""
+	],
+	"Beta": [
+		""
+	],
+	"Bidirectional": [
+		""
+	],
+	"Billed annually (%s per user per year respectively).": [
+		""
+	],
+	"Block code": [
+		""
+	],
+	"Blockquote": [
+		""
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
+	],
+	"Bold": [
+		""
+	],
+	"Browse all plugins": [
+		""
+	],
+	"Browse...": [
+		""
+	],
+	"Built-in": [
+		""
+	],
+	"Bulleted List": [
+		""
+	],
+	"buy more credits": [
+		""
+	],
+	"by %s": [
+		""
+	],
+	"by word": [
+		""
+	],
+	"Camera": [
+		""
+	],
+	"Can Share": [
+		""
+	],
+	"Can view": [
+		"دیکھ سکتے ہیں"
+	],
+	"Can view and edit": [
+		"دیکھ اور ترمیم کر سکتے ہیں"
+	],
+	"Cancel": [
+		""
+	],
+	"Cancelling background synchronisation... Please wait.": [
+		""
+	],
+	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
+		""
+	],
+	"Cancelling...": [
+		""
+	],
+	"Cancelling... Please wait.": [
+		""
+	],
+	"Cannot access %s": [
+		""
+	],
+	"Cannot change a locked note": [
+		""
+	],
+	"Cannot change a locked note while the session is locked": [
+		""
+	],
+	"Cannot change encrypted item": [
+		""
+	],
+	"Cannot convert locked note: \"%s\"": [
+		""
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		""
+	],
+	"Cannot copy note to \"%s\" notebook": [
+		"نوٹ کو نوٹ بک \"%s\" میں کاپی نہیں کیا جا سکا"
+	],
+	"Cannot create a new note: %s": [
+		"نیا نوٹ نہیں بنایا جا سکا: %s"
+	],
+	"Cannot find \"%s\".": [
+		""
+	],
+	"Cannot find: \"%s\"": [
+		""
+	],
+	"Cannot initialise synchroniser.": [
+		""
+	],
+	"Cannot load \"%s\" module for format \"%s\" and output \"%s\"": [
+		""
+	],
+	"Cannot load \"%s\" module for format \"%s\" and target \"%s\"": [
+		""
+	],
+	"Cannot move note to \"%s\" notebook": [
+		"نوٹ کو نوٹ بک \"%s\" میں منتقل نہیں کیا جا سکا"
+	],
+	"Cannot move notebook to this location": [
+		"نوٹ بک کو اس جگہ منتقل نہیں کیا جا سکتا"
+	],
+	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
+		""
+	],
+	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
+		""
+	],
+	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
+		""
+	],
+	"Cannot share": [
+		"شیئر نہیں کیا جا سکا"
+	],
+	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
+		""
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
+	"Case sensitive": [
+		""
+	],
+	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
+		""
+	],
+	"Change application layout": [
+		""
+	],
+	"Change language": [
+		""
+	],
+	"Change master password": [
+		""
+	],
+	"Change note lock password": [
+		"نوٹ لاک کا پاس ورڈ بدلیں"
+	],
+	"Change ratio": [
+		""
+	],
+	"Change shortcut for \"%s\"": [
+		""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Characters": [
+		""
+	],
+	"Characters excluding spaces": [
+		""
+	],
+	"Chat message": [
+		""
+	],
+	"Chat provider": [
+		""
+	],
+	"Check": [
+		""
+	],
+	"Check connection security": [
+		""
+	],
+	"Check elements to display in the toolbar": [
+		""
+	],
+	"Check for updates": [
+		""
+	],
+	"Check for updates...": [
+		""
+	],
+	"Check synchronisation configuration": [
+		""
+	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
+	"Checkbox": [
+		""
+	],
+	"Checkbox completion": [
+		""
+	],
+	"Checkbox list": [
+		""
+	],
+	"Checked": [
+		""
+	],
+	"Checking...": [
+		""
+	],
+	"Checking... Please wait.": [
+		""
+	],
+	"Chinese/Japanese/Korean characters": [
+		""
+	],
+	"Choose an option": [
+		""
+	],
+	"Chrome Web Store": [
+		""
+	],
+	"Clear": [
+		""
+	],
+	"Clear alarm": [
+		""
+	],
+	"Clear search": [
+		"تلاش صاف کریں"
+	],
+	"Clears the console output.": [
+		""
+	],
+	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
+		""
+	],
+	"Click \"start\" to attach a new voice memo to the note.": [
+		"نوٹ کے ساتھ نیا وائس میمو منسلک کرنے کے لیے \"شروع\" پر کلک کریں۔"
+	],
+	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
+		""
+	],
+	"Click to add tags...": [
+		""
+	],
+	"Client ID: %s": [
+		""
+	],
+	"close": [
+		"بند کریں"
+	],
+	"Close": [
+		"بند کریں"
+	],
+	"Close dialog": [
+		"ڈائیلاگ بند کریں"
+	],
+	"Close dropdown": [
+		"ڈراپ ڈاؤن بند کریں"
+	],
+	"Close side menu": [
+		"سائیڈ مینو بند کریں"
+	],
+	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
+		""
+	],
+	"Close Window": [
+		"ونڈو بند کریں"
+	],
+	"Closing session...": [
+		""
+	],
+	"Cmd-click to open": [
+		"کھولنے کے لیے Cmd-کلک کریں"
+	],
+	"Cmd-click to open: %s": [
+		""
+	],
+	"Code": [
+		""
+	],
+	"Code Block": [
+		""
+	],
+	"Code View": [
+		"کوڈ منظر"
+	],
+	"Collaborate on a notebook with others": [
+		""
+	],
+	"Collaborate on notebooks with others": [
+		""
+	],
+	"Collapse all notebooks": [
+		""
+	],
+	"Collapse title": [
+		"عنوان سکیڑیں"
+	],
+	"Collapsed": [
+		""
+	],
+	"Coming alarms": [
+		""
+	],
+	"Comma-separated list of paths to directories to load the certificates from, or path to individual cert files. For example: /my/cert_dir, /other/custom.pem. Note that if you make changes to the TLS settings, you must save your changes before clicking on \"Check synchronisation configuration\".": [
+		""
+	],
+	"command": [
+		""
+	],
+	"Command": [
+		""
+	],
+	"COMMAND": [
+		""
+	],
+	"Command palette": [
+		""
+	],
+	"Command palette...": [
+		""
+	],
+	"Commands: `add`, `remove`, `list`, `delete`, `accept`, `leave`, and `reject`.": [
+		""
+	],
+	"Compact": [
+		""
+	],
+	"Complete": [
+		""
+	],
+	"Complete to-do": [
+		""
+	],
+	"Completed": [
+		""
+	],
+	"Completed decryption.": [
+		""
+	],
+	"Completed with warnings:": [
+		""
+	],
+	"Completed with warnings:\n%s": [
+		""
+	],
+	"Completed: %s (%s)": [
+		""
+	],
+	"completion date": [
+		""
+	],
+	"Compress old changes": [
+		""
+	],
+	"Configuration": [
+		""
+	],
+	"Configured keyboard shortcuts:": [
+		""
+	],
+	"Configures the size of scrollbars used in the app.": [
+		""
+	],
+	"Confirm": [
+		""
+	],
+	"Confirm credentials": [
+		""
+	],
+	"Confirm password cannot be empty": [
+		"تصدیقی پاس ورڈ خالی نہیں ہو سکتا"
+	],
+	"Confirm password:": [
+		"پاس ورڈ کی تصدیق کریں:"
+	],
+	"Confirmation": [
+		""
+	],
+	"Conflicted: %d": [
+		""
+	],
+	"Conflicts": [
+		""
+	],
+	"Conflicts (attachments)": [
+		""
+	],
+	"Connect using your organisation account": [
+		""
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
+	],
+	"Consolidated billing": [
+		""
+	],
+	"Contains %d note": [
+		"",
+		""
+	],
+	"Content provided by %s": [
+		""
+	],
+	"Content provided by: %s": [
+		""
+	],
+	"Continue": [
+		""
+	],
+	"Continue?": [
+		""
+	],
+	"Control character": [
+		""
+	],
+	"Convert it": [
+		""
+	],
+	"Convert this card into a Joplin note": [
+		""
+	],
+	"Convert to Markdown": [
+		""
+	],
+	"Convert to note": [
+		"نوٹ میں تبدیل کریں"
+	],
+	"Convert to todo": [
+		""
+	],
+	"Converting speech to text...": [
+		""
+	],
+	"Copies a Markdown link to this attachment": [
+		""
+	],
+	"Copy": [
+		"کاپی"
+	],
+	"Copy dev mode command to clipboard": [
+		""
+	],
+	"Copy external link": [
+		""
+	],
+	"Copy image": [
+		"تصویر کاپی کریں"
+	],
+	"Copy Link Address": [
+		"لنک کا پتہ کاپی کریں"
+	],
+	"Copy link to website": [
+		""
+	],
+	"Copy Markdown link": [
+		""
+	],
+	"Copy path to clipboard": [
+		""
+	],
+	"Copy Shareable Link": [
+		"",
+		""
+	],
+	"Copy to clipboard": [
+		"کلپ بورڈ پر کاپی کریں"
+	],
+	"Copy token": [
+		"ٹوکن کاپی کریں"
+	],
+	"Copy version info": [
+		""
+	],
+	"Could not authorise application:\n\n%s\n\nPlease try again.": [
+		""
+	],
+	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
+		""
+	],
+	"Could not connect to plugin repository.": [
+		""
+	],
+	"Could not convert notes to Markdown: %s": [
+		""
+	],
+	"Could not delete conversation.": [
+		""
+	],
+	"Could not export notes: %s": [
+		""
+	],
+	"Could not install plugin: %s": [
+		""
+	],
+	"Could not rename conversation.": [
+		""
+	],
+	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
+		""
+	],
+	"Could not switch profile: %s": [
+		""
+	],
+	"Could not unlock. Please try again.": [
+		""
+	],
+	"Could not update the note lock. Please try again.": [
+		""
+	],
+	"Could not upgrade master key: %s": [
+		""
+	],
+	"Could not verify the share status of this notebook - aborting. Please try again when you are connected to the internet.": [
+		""
+	],
+	"Could not verify your identity: %s": [
+		""
+	],
+	"Create": [
+		"بنائیں"
+	],
+	"Create a new notebook under a parent notebook.": [
+		"بنیادی نوٹ بک کے تحت نئی نوٹ بک بنائیں۔"
+	],
+	"Create a notebook": [
+		"نوٹ بک بنائیں"
+	],
+	"Create accessible document": [
+		""
+	],
+	"Create new notebook": [
+		"نئی نوٹ بک بنائیں"
+	],
+	"Create new profile...": [
+		"نیا پروفائل بنائیں..."
+	],
+	"Create note": [
+		"نوٹ بنائیں"
+	],
+	"Create notebook": [
+		"نوٹ بک بنائیں"
+	],
+	"Create user": [
+		""
+	],
+	"Create whiteboard": [
+		""
+	],
+	"Created": [
+		""
+	],
+	"created date": [
+		""
+	],
+	"Created local items: %d.": [
+		""
+	],
+	"Created locally": [
+		""
+	],
+	"Created note: %s": [
+		""
+	],
+	"Created notebook: %s": [
+		""
+	],
+	"Created remote items: %d.": [
+		""
+	],
+	"Created: ": [
+		""
+	],
+	"Created: %d.": [
+		""
+	],
+	"Created: %s": [
+		""
+	],
+	"Creates a new note with an attachment of type %s": [
+		""
+	],
+	"Creates a new note.": [
+		""
+	],
+	"Creates a new notebook.": [
+		""
+	],
+	"Creates a new to-do.": [
+		""
+	],
+	"Creating new note...": [
+		"نیا نوٹ بنایا جا رہا ہے..."
+	],
+	"Creating new to-do...": [
+		""
+	],
+	"Creating note \"%s\"...": [
+		""
+	],
+	"Creating note.": [
+		"نوٹ بنایا جا رہا ہے۔"
+	],
+	"Creating report...": [
+		""
+	],
+	"Ctrl-click to open": [
+		""
+	],
+	"Ctrl-click to open: %s": [
+		""
+	],
+	"current match": [
+		""
+	],
+	"Current password": [
+		"موجودہ پاس ورڈ"
+	],
+	"Current version is up-to-date.": [
+		""
+	],
+	"custom order": [
+		""
+	],
+	"Custom order": [
+		""
+	],
+	"Custom stylesheet for Joplin-wide app styles": [
+		""
+	],
+	"Custom stylesheet for rendered Markdown": [
+		""
+	],
+	"Custom TLS certificates": [
+		""
+	],
+	"Customise the note publishing banner": [
+		""
+	],
+	"Cut": [
+		"کاٹیں"
+	],
+	"Dark": [
+		""
+	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
+	"Dashboard": [
+		""
+	],
+	"Date": [
+		"تاریخ"
+	],
+	"Date format": [
+		""
+	],
+	"days": [
+		""
+	],
+	"Decrease indent level": [
+		""
+	],
+	"Decrypted items: %d": [
+		""
+	],
+	"Decrypted items: %s / %s": [
+		""
+	],
+	"Decrypting items: %d/%d": [
+		""
+	],
+	"Default": [
+		""
+	],
+	"Default title to use for documents created by the scanner.": [
+		""
+	],
+	"Default view / edit state": [
+		"طے شدہ منظر / ترمیم کی حالت"
+	],
+	"Default: %s": [
+		""
+	],
+	"Delete": [
+		"حذف کریں"
+	],
+	"Delete attachment": [
+		""
+	],
+	"Delete attachment \"%s\"?": [
+		""
+	],
+	"Delete column": [
+		"کالم حذف کریں"
+	],
+	"Delete expired sessions": [
+		""
+	],
+	"Delete expired tokens": [
+		""
+	],
+	"Delete history": [
+		"تاریخچہ حذف کریں"
+	],
+	"Delete line": [
+		"سطر حذف کریں"
+	],
+	"Delete local data and re-download from sync target": [
+		"مقامی ڈیٹا حذف کریں اور ہم آہنگی کے ہدف سے دوبارہ ڈاؤن لوڈ کریں"
+	],
+	"Delete note": [
+		"نوٹ حذف کریں"
+	],
+	"Delete notebook": [
+		"نوٹ بک حذف کریں"
+	],
+	"Delete plugin \"%s\"?": [
+		""
+	],
+	"Delete profile \"%s\"": [
+		"پروفائل \"%s\" حذف کریں"
+	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"پروفائل \"%s\" حذف کر دیں؟\n\nتمام ڈیٹا، بشمول نوٹس، نوٹ بکس اور ٹیگز، مستقل طور پر حذف ہو جائے گا۔"
+	],
+	"Delete row": [
+		"قطار حذف کریں"
+	],
+	"Delete selected notes": [
+		""
+	],
+	"Delete tag \"%s\"?": [
+		"ٹیگ \"%s\" حذف کر دیں؟"
+	],
+	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
+		""
+	],
+	"Delete this invitation? The recipient will no longer have access to this shared notebook.": [
+		"یہ دعوت حذف کر دیں؟ وصول کنندہ کو اس شیئر شدہ نوٹ بک تک رسائی نہیں رہے گی۔"
+	],
+	"Delete this profile?": [
+		"یہ پروفائل حذف کر دیں؟"
+	],
+	"Deleted": [
+		""
+	],
+	"Deleted local items: %d.": [
+		""
+	],
+	"Deleted note": [
+		""
+	],
+	"Deleted remote items: %d.": [
+		""
+	],
+	"Deletes notes permanently, skipping the trash.": [
+		""
+	],
+	"Deletes the given notebook.": [
+		""
+	],
+	"Deletes the notebook without asking for confirmation.": [
+		""
+	],
+	"Deletes the notes matching <note-pattern>.": [
+		""
+	],
+	"Deletes the notes without asking for confirmation.": [
+		""
+	],
+	"Deletes this attachment": [
+		""
+	],
+	"Deletion log": [
+		""
+	],
+	"Deselect": [
+		""
+	],
+	"Destination format: %s": [
+		""
+	],
+	"Detailed": [
+		""
+	],
+	"Details": [
+		""
+	],
+	"Dev": [
+		""
+	],
+	"Device: %s": [
+		""
+	],
+	"Directory": [
+		""
+	],
+	"Directory to synchronise with (absolute path)": [
+		""
+	],
+	"Disable": [
+		"غیر فعال کریں"
+	],
+	"Disable %s": [
+		""
+	],
+	"Disable encryption": [
+		""
+	],
+	"Disable it": [
+		""
+	],
+	"Disable safe mode and restart": [
+		""
+	],
+	"Disable synchronisation": [
+		""
+	],
+	"Disable Web Clipper Service": [
+		""
+	],
+	"Disabled": [
+		""
+	],
+	"Disabled keys": [
+		""
+	],
+	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
+		""
+	],
+	"Discard": [
+		""
+	],
+	"Discard changes": [
+		""
+	],
+	"Dismiss": [
+		""
+	],
+	"Displays a geolocation URL for the note.": [
+		""
+	],
+	"Displays only the first top <num> notes.": [
+		""
+	],
+	"Displays only the items of the specific type(s). Can be `n` for notes, `t` for to-dos, or `nt` for notes and to-dos (eg. `-tt` would display only the to-dos, while `-tnt` would display notes and to-dos.": [
+		""
+	],
+	"Displays summary about the notes and notebooks.": [
+		""
+	],
+	"Displays the complete information about note.": [
+		""
+	],
+	"Displays the configured keyboard shortcuts.": [
+		""
+	],
+	"Displays the given note.": [
+		""
+	],
+	"Displays the notes in the current notebook. Use `ls /` to display the list of notebooks.": [
+		""
+	],
+	"Displays usage information.": [
+		""
+	],
+	"Displays version information": [
+		""
+	],
+	"Do it now": [
+		""
+	],
+	"Do not ask for confirmation.": [
+		""
+	],
+	"Do not ask for user confirmation.": [
+		""
+	],
+	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
+		""
+	],
+	"Document scanner: Title template": [
+		""
+	],
+	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
+		""
+	],
+	"Don't have an account yet?": [
+		""
+	],
+	"Don't show again": [
+		"دوبارہ نہ دکھائیں"
+	],
+	"Don't show this message again": [
+		""
+	],
+	"Donate, website": [
+		""
+	],
+	"Done": [
+		"ہو گیا"
+	],
+	"Double tap to open this attachment. Long press to expand or collapse details.": [
+		""
+	],
+	"Download": [
+		"ڈاؤن لوڈ کریں"
+	],
+	"Download and install the relevant extension for your browser:": [
+		""
+	],
+	"Download it from GitHub Releases": [
+		""
+	],
+	"Download it from the Joplin Android repository": [
+		""
+	],
+	"Download it now": [
+		"اسے ابھی ڈاؤن لوڈ کریں"
+	],
+	"Downloaded": [
+		""
+	],
+	"Downloaded and decrypted": [
+		""
+	],
+	"Downloaded and encrypted": [
+		""
+	],
+	"Downloading": [
+		""
+	],
+	"Downloading %s language files...": [
+		""
+	],
+	"Downloading resources...": [
+		""
+	],
+	"Downloading…": [
+		""
+	],
+	"Dracula": [
+		""
+	],
+	"Drag to move group": [
+		""
+	],
+	"Draw picture": [
+		""
+	],
+	"Drawing": [
+		""
+	],
+	"Drop notes or files here": [
+		""
+	],
+	"Dropbox": [
+		""
+	],
+	"Dropbox Login": [
+		"Dropbox لاگ ان"
+	],
+	"Due": [
+		""
+	],
+	"due date": [
+		""
+	],
+	"Duplicate": [
+		""
+	],
+	"Duplicate line": [
+		""
+	],
+	"Duplicate selected notes": [
+		""
+	],
+	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
+		""
+	],
+	"Duration: %s": [
+		""
+	],
+	"Edit": [
+		"ترمیم"
+	],
+	"Edit as Markdown": [
+		"مارک ڈاؤن کے طور پر ترمیم کریں"
+	],
+	"Edit as Rich Text": [
+		""
+	],
+	"Edit link": [
+		"لنک میں ترمیم کریں"
+	],
+	"Edit mode": [
+		""
+	],
+	"Edit note.": [
+		"نوٹ میں ترمیم کریں۔"
+	],
+	"Edit notebook": [
+		"نوٹ بک میں ترمیم کریں"
+	],
+	"Edit profile": [
+		"پروفائل میں ترمیم کریں"
+	],
+	"Edit profile configuration...": [
+		"پروفائل ترتیب میں ترمیم کریں..."
+	],
+	"Edit tag": [
+		"ٹیگ میں ترمیم کریں"
+	],
+	"Editing": [
+		""
+	],
+	"Editor": [
+		"ایڈیٹر"
+	],
+	"Editor actions": [
+		"ایڈیٹر کے اعمال"
+	],
+	"Editor font": [
+		"ایڈیٹر فونٹ"
+	],
+	"Editor font family": [
+		"ایڈیٹر فونٹ خاندان"
+	],
+	"Editor font size": [
+		"ایڈیٹر فونٹ کا سائز"
+	],
+	"Editor maximum width": [
+		""
+	],
+	"Editor monospace font family": [
+		"ایڈیٹر مونوسپیس فونٹ خاندان"
+	],
+	"Editor: %s": [
+		""
+	],
+	"Either \"text\" or \"json\"": [
+		""
+	],
+	"Emacs": [
+		""
+	],
+	"Email": [
+		""
+	],
+	"Email to note": [
+		"ای میل سے نوٹ"
+	],
+	"Email to Note": [
+		""
+	],
+	"Email To Note, login information": [
+		""
+	],
+	"Emails": [
+		""
+	],
+	"Embedding index": [
+		""
+	],
+	"emphasised text": [
+		""
+	],
+	"Empty trash": [
+		"ردی کی ٹوکری خالی کریں"
+	],
+	"Enable": [
+		"فعال کریں"
+	],
+	"Enable %s": [
+		""
+	],
+	"Enable ++insert++ syntax": [
+		""
+	],
+	"Enable ==mark== syntax": [
+		""
+	],
+	"Enable ^sup^ syntax": [
+		""
+	],
+	"Enable abbreviation syntax": [
+		""
+	],
+	"Enable ABC musical notation support": [
+		""
+	],
+	"Enable AI features": [
+		""
+	],
+	"Enable audio player": [
+		""
+	],
+	"Enable biometrics authentication?": [
+		""
+	],
+	"Enable conflict resolution UI": [
+		""
+	],
+	"Enable deflist syntax": [
+		""
+	],
+	"Enable encryption": [
+		""
+	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
+	"Enable encryption first, using \"%s\".": [
+		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		""
+	],
+	"Enable file:// URLs for images and videos": [
+		""
+	],
+	"Enable footnotes": [
+		""
+	],
+	"Enable Fountain syntax support": [
+		""
+	],
+	"Enable handwritten transcription": [
+		""
+	],
+	"Enable HTML-to-Markdown conversion banner": [
+		""
+	],
+	"Enable Linkify": [
+		""
+	],
+	"Enable markdown emoji": [
+		""
+	],
+	"Enable math expressions": [
+		""
+	],
+	"Enable MCP server": [
+		""
+	],
+	"Enable Mermaid diagrams support": [
+		""
+	],
+	"Enable multimarkdown table extension": [
+		""
+	],
+	"Enable note history": [
+		"نوٹ تاریخچہ فعال کریں"
+	],
+	"Enable or disable plugins": [
+		"پلگ انز فعال یا غیر فعال کریں"
+	],
+	"Enable PDF viewer": [
+		""
+	],
+	"Enable plugin support": [
+		""
+	],
+	"Enable soft breaks": [
+		""
+	],
+	"Enable spell checking in Markdown editor": [
+		""
+	],
+	"Enable spellcheck in the text editor": [
+		""
+	],
+	"Enable table of contents extension": [
+		""
+	],
+	"Enable the Markdown toolbar": [
+		""
+	],
+	"Enable typographer support": [
+		""
+	],
+	"Enable video player": [
+		""
+	],
+	"Enable Web Clipper Service": [
+		""
+	],
+	"Enable ~sub~ syntax": [
+		""
+	],
+	"Enabled": [
+		""
+	],
+	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
+		""
+	],
+	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
+		""
+	],
+	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
+		""
+	],
+	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
+		""
+	],
+	"Encrypted": [
+		""
+	],
+	"Encrypted items cannot be modified": [
+		""
+	],
+	"Encryption": [
+		""
+	],
+	"Encryption Config": [
+		""
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
+	],
+	"Encryption is: %s": [
+		""
+	],
+	"Encryption keys": [
+		""
+	],
+	"Encryption needs to be reconfigured.": [
+		""
+	],
+	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
+		""
+	],
+	"Encryption:": [
+		""
+	],
+	"End-to-end encryption": [
+		""
+	],
+	"Ends voice typing": [
+		""
+	],
+	"Enter code here": [
+		""
+	],
+	"Enter emoji": [
+		""
+	],
+	"Enter master password:": [
+		""
+	],
+	"Enter new password": [
+		"نیا پاس ورڈ درج کریں"
+	],
+	"Enter notebook title": [
+		"نوٹ بک کا عنوان درج کریں"
+	],
+	"Enter password": [
+		"پاس ورڈ درج کریں"
+	],
+	"Enter the code": [
+		""
+	],
+	"Enter the code:": [
+		""
+	],
+	"Enter the note lock password the backup was created with": [
+		""
+	],
+	"Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"Entering selection mode": [
+		""
+	],
+	"Enum": [
+		""
+	],
+	"Error": [
+		"خرابی"
+	],
+	"Error opening note in editor: %s": [
+		"ایڈیٹر میں نوٹ کھولنے میں خرابی: %s"
+	],
+	"Error starting camera: %s": [
+		""
+	],
+	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
+		""
+	],
+	"Error. The AI provider test failed:": [
+		""
+	],
+	"Error: %s": [
+		""
+	],
+	"Errors only": [
+		""
+	],
+	"Evernote Export File (as HTML)": [
+		"Evernote برآمد فائل (HTML کے طور پر)"
+	],
+	"Evernote Export File (as Markdown)": [
+		""
+	],
+	"Evernote Export Files (Directory, as HTML)": [
+		""
+	],
+	"Evernote Export Files (Directory, as Markdown)": [
+		""
+	],
+	"Exits the application.": [
+		""
+	],
+	"Expand %s": [
+		""
+	],
+	"Expand all notebooks": [
+		""
+	],
+	"Expand title": [
+		"عنوان پھیلائیں"
+	],
+	"Expanded": [
+		""
+	],
+	"Export": [
+		"برآمد کریں"
+	],
+	"Export all": [
+		"سب برآمد کریں"
+	],
+	"Export all notes as JEX": [
+		"تمام نوٹس JEX کے طور پر برآمد کریں"
+	],
+	"Export debug report": [
+		""
+	],
+	"Export Debug Report": [
+		""
+	],
+	"Export deletion log": [
+		""
+	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
+	"Export profile": [
+		"پروفائل برآمد کریں"
+	],
+	"Export without locked notes": [
+		""
+	],
+	"Exported successfully!": [
+		""
+	],
+	"Exporting profile...": [
+		""
+	],
+	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
+		""
+	],
+	"Exporting...": [
+		""
+	],
+	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
+		""
+	],
+	"Exports only the given note.": [
+		""
+	],
+	"Exports only the given notebook.": [
+		""
+	],
+	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
+		""
+	],
+	"Fail-safe": [
+		""
+	],
+	"Fail-safe: Do not wipe out local data when sync target is empty (often the result of a misconfiguration or bug)": [
+		""
+	],
+	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
+		""
+	],
+	"Failed to connect to your account. Please try again.": [
+		""
+	],
+	"Failed to create accessible document: %s": [
+		""
+	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
+		""
+	],
+	"Failed: %s": [
+		""
+	],
+	"Fatal error:": [
+		""
+	],
+	"Feature flags": [
+		""
+	],
+	"Fetched items: %d/%d.": [
+		""
+	],
+	"Fetching resources: %d/%d": [
+		""
+	],
+	"File": [
+		"فائل"
+	],
+	"File system": [
+		""
+	],
+	"Filter": [
+		""
+	],
+	"Filtered by section [%s]": [
+		""
+	],
+	"Find": [
+		""
+	],
+	"Find: ": [
+		""
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Fingerprints match": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
+	],
+	"Finishes recording": [
+		""
+	],
+	"Firefox Extension": [
+		""
+	],
+	"Fix search index": [
+		"تلاش انڈیکس درست کریں"
+	],
+	"Fixing search index...": [
+		""
+	],
+	"Flip": [
+		""
+	],
+	"Focus": [
+		""
+	],
+	"Focus body": [
+		""
+	],
+	"Focus title": [
+		""
+	],
+	"Folder \"%s\" is shared with:": [
+		""
+	],
+	"Follow link": [
+		""
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
+	"For debugging purpose only: export your profile to an external SD card.": [
+		""
+	],
+	"For example \"%s\"": [
+		""
+	],
+	"For full security, review the key before sharing.": [
+		""
+	],
+	"For information on how to customise the shortcuts please visit %s": [
+		""
+	],
+	"For more information about End-To-End Encryption (E2EE) and advice on how to enable it please check the documentation:": [
+		""
+	],
+	"For the list of keyboard shortcuts and config options, type `help keymap`": [
+		""
+	],
+	"Force path style": [
+		""
+	],
+	"Forgot password?": [
+		"پاس ورڈ بھول گئے؟"
+	],
+	"Forward": [
+		""
+	],
+	"Found: %d.": [
+		""
+	],
+	"FTS enabled: %d": [
+		""
+	],
+	"Full changelog": [
+		""
+	],
+	"Full name": [
+		""
+	],
+	"Full public key: %s": [
+		""
+	],
+	"General": [
+		""
+	],
+	"Generated": [
+		""
+	],
+	"Generating link...": [
+		"",
+		""
+	],
+	"Geolocation, image resize": [
+		""
+	],
+	"Get a quote": [
+		""
+	],
+	"Get it now:": [
+		""
+	],
+	"Get pre-releases when checking for updates": [
+		""
+	],
+	"Gets or sets a config value. If [value] is not provided, it will show the value of [name]. If neither [name] nor [value] is provided, it will list the current configuration.": [
+		""
+	],
+	"Global shortcut to show/hide Joplin": [
+		""
+	],
+	"Glossary:": [
+		""
+	],
+	"go": [
+		""
+	],
+	"Go back": [
+		"واپس جائیں"
+	],
+	"Go to end of note": [
+		""
+	],
+	"Go to Joplin Cloud profile": [
+		""
+	],
+	"Go to line": [
+		""
+	],
+	"Go to source URL": [
+		""
+	],
+	"Go to start of note": [
+		""
+	],
+	"Goto Anything...": [
+		""
+	],
+	"Grant authorisation": [
+		""
+	],
+	"Group": [
+		""
+	],
+	"Have you authorised the application login in the above URL?": [
+		""
+	],
+	"Header %d": [
+		""
+	],
+	"Heading": [
+		""
+	],
+	"Help": [
+		"مدد"
+	],
+	"Here's what we do to make plugins safer:": [
+		""
+	],
+	"Hermes enabled: %d": [
+		""
+	],
+	"Hide %s": [
+		""
+	],
+	"Hide advanced": [
+		"تفصیلی اختیارات چھپائیں"
+	],
+	"Hide disabled": [
+		""
+	],
+	"Hide disabled keys": [
+		""
+	],
+	"Hide Joplin": [
+		"Joplin چھپائیں"
+	],
+	"Hide keyboard": [
+		"کی بورڈ چھپائیں"
+	],
+	"Hide password": [
+		"پاس ورڈ چھپائیں"
+	],
+	"Hide the AI Chat button": [
+		""
+	],
+	"Hides warning": [
+		"انتباہ چھپاتا ہے"
+	],
+	"Highlight": [
+		""
+	],
+	"Home": [
+		""
+	],
+	"Horizontal Rule": [
+		""
+	],
+	"How conflict resolution works": [
+		""
+	],
+	"HTML": [
+		""
+	],
+	"HTML Directory": [
+		""
+	],
+	"HTML document": [
+		""
+	],
+	"HTML File": [
+		""
+	],
+	"Hyperlink": [
+		""
+	],
+	"Icon": [
+		""
+	],
+	"ID": [
+		""
+	],
+	"Idle": [
+		""
+	],
+	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
+		""
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
+	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		""
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
+		""
+	],
+	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
+		""
+	],
+	"Ignore": [
+		""
+	],
+	"Ignore TLS certificate errors": [
+		""
+	],
+	"Ignored items that cannot be synchronised": [
+		""
+	],
+	"Images": [
+		""
+	],
+	"Import": [
+		"درآمد کریں"
+	],
+	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
+		"ٹیکسٹ فائل (%s) سے نوٹ درآمد کریں۔ نوٹ کو نوٹ بک '%s' میں درآمد کیا جائے گا۔"
+	],
+	"Import and Export": [
+		"درآمد اور برآمد"
+	],
+	"Import anyway": [
+		"بہر حال درآمد کریں"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		""
+	],
+	"Import from JEX": [
+		"JEX سے درآمد کریں"
+	],
+	"Import from text file": [
+		"ٹیکسٹ فائل سے درآمد کریں"
+	],
+	"Import notes from a JEX (Joplin Export) file.": [
+		"JEX (Joplin برآمد) فائل سے نوٹس درآمد کریں۔"
+	],
+	"Import or export your data": [
+		"اپنا ڈیٹا درآمد یا برآمد کریں"
+	],
+	"Import...": [
+		"درآمد کریں..."
+	],
+	"Imported Notes": [
+		""
+	],
+	"Imported successfully!": [
+		""
+	],
+	"Importing from \"%s\" as \"%s\" format. Please wait...": [
+		""
+	],
+	"Importing notes...": [
+		""
+	],
+	"Importing...": [
+		""
+	],
+	"Imports data into Joplin.": [
+		""
+	],
+	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
+		""
+	],
+	"In a notebook shared without encryption": [
+		""
+	],
+	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
+		""
+	],
+	"In notebook %s, shared without encryption": [
+		""
+	],
+	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
+		""
+	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		""
+	],
+	"In order to synchronise, please upgrade your application to version %s+": [
+		""
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		""
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		""
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		""
+	],
+	"In order to use file system synchronisation your permission to write to external storage is required.": [
+		""
+	],
+	"In order to use the web clipper, you need to do the following:": [
+		""
+	],
+	"In progress": [
+		""
+	],
+	"In: %s": [
+		""
+	],
+	"Incoming shares:": [
+		""
+	],
+	"Incompatible": [
+		""
+	],
+	"Incomplete": [
+		""
+	],
+	"Incomplete to-do": [
+		""
+	],
+	"Incorrect public key.": [
+		""
+	],
+	"Increase indent level": [
+		""
+	],
+	"Indent less": [
+		""
+	],
+	"Indent more": [
+		""
+	],
+	"Index notes for AI search": [
+		""
+	],
+	"Indexed notes:": [
+		""
+	],
+	"Indexer:": [
+		""
+	],
+	"Indexing is disabled": [
+		""
+	],
+	"Indexing…": [
+		""
+	],
+	"Info": [
+		""
+	],
+	"Information": [
+		""
+	],
+	"Inline Code": [
+		""
+	],
+	"Insert": [
+		""
+	],
+	"Insert column left": [
+		""
+	],
+	"Insert column right": [
+		""
+	],
+	"Insert Hyperlink": [
+		""
+	],
+	"Insert row above": [
+		""
+	],
+	"Insert row below": [
+		""
+	],
+	"Insert table": [
+		""
+	],
+	"Insert time": [
+		"وقت شامل کریں"
+	],
+	"Install": [
+		""
+	],
+	"Install from file": [
+		""
+	],
+	"Installed": [
+		""
+	],
+	"Installed (%d):": [
+		""
+	],
+	"Installing...": [
+		""
+	],
+	"Invalid": [
+		""
+	],
+	"Invalid %s: %s.": [
+		""
+	],
+	"Invalid answer: %s": [
+		""
+	],
+	"Invalid command: \"%s\"": [
+		""
+	],
+	"Invalid format. E.g.: 48.8581372, 2.2926735": [
+		""
+	],
+	"Invalid option value: \"%s\". Possible values are: %s.": [
+		""
+	],
+	"Invalid password": [
+		""
+	],
+	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
+		""
+	],
+	"Invalid plugin manifest: %s": [
+		""
+	],
+	"Invalid public-private key pair": [
+		""
+	],
+	"iOS version: %s": [
+		""
+	],
+	"Italic": [
+		""
+	],
+	"Item": [
+		""
+	],
+	"Item \"%s\" could not be downloaded: %s": [
+		""
+	],
+	"Item upload has been disabled.": [
+		""
+	],
+	"Item upload will be disabled in %s.": [
+		""
+	],
+	"Items": [
+		""
+	],
+	"Items that cannot be decrypted": [
+		""
+	],
+	"Items that cannot be synchronised": [
+		""
+	],
+	"Items with error: %s": [
+		""
+	],
+	"Join us on %s": [
+		""
+	],
+	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
+		""
+	],
+	"Joplin Cloud": [
+		""
+	],
+	"Joplin Cloud AI (beta)": [
+		""
+	],
+	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
+		""
+	],
+	"Joplin Cloud Login": [
+		""
+	],
+	"Joplin Desktop": [
+		""
+	],
+	"Joplin doesn't recognise the %s extension. Opening this file could be dangerous. What would you like to do?": [
+		""
+	],
+	"Joplin Export Directory": [
+		""
+	],
+	"Joplin Export File": [
+		"Joplin برآمد فائل"
+	],
+	"Joplin failed to decrypt these items multiple times, possibly because they are corrupted or too large. These items will remain on the device but Joplin will no longer attempt to decrypt them.": [
+		""
+	],
+	"Joplin Forum": [
+		""
+	],
+	"Joplin is already running.": [
+		""
+	],
+	"Joplin Mobile": [
+		""
+	],
+	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
+		""
+	],
+	"Joplin Server": [
+		""
+	],
+	"Joplin Server (SAML)": [
+		""
+	],
+	"Joplin Server Business": [
+		""
+	],
+	"Joplin Server email": [
+		""
+	],
+	"Joplin Server Login": [
+		""
+	],
+	"Joplin Server password": [
+		""
+	],
+	"Joplin Server URL": [
+		""
+	],
+	"Joplin SSO Authentication": [
+		""
+	],
+	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
+		""
+	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		""
+	],
+	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
+		""
+	],
+	"Joplin website": [
+		""
+	],
+	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		""
+	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep encryption enabled": [
+		""
+	],
+	"Keep it enabled": [
+		""
+	],
+	"Keep note history for": [
+		"نوٹ کا تاریخچہ اتنی مدت رکھیں"
+	],
+	"Keep notes in the trash for": [
+		""
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key pair is not valid.": [
+		""
+	],
+	"Key upgrade": [
+		""
+	],
+	"Keyboard Mode": [
+		""
+	],
+	"Keyboard Shortcut": [
+		""
+	],
+	"Keyboard Shortcuts": [
+		""
+	],
+	"Keychain Supported: %s": [
+		""
+	],
+	"KEYS": [
+		""
+	],
+	"Keys that need upgrading": [
+		""
+	],
+	"Label": [
+		""
+	],
+	"Landscape": [
+		""
+	],
+	"Language": [
+		""
+	],
+	"Language, date format": [
+		"زبان، تاریخ کا فارمیٹ"
+	],
+	"Large": [
+		""
+	],
+	"Last error: %s": [
+		""
+	],
+	"Last used": [
+		""
+	],
+	"Later": [
+		""
+	],
+	"Latitude": [
+		""
+	],
+	"Layout": [
+		""
+	],
+	"Layout button sequence": [
+		""
+	],
+	"Learn more": [
+		""
+	],
+	"Leave it blank to download the language files from the default website": [
+		"زبان کی فائلیں طے شدہ ویب سائٹ سے ڈاؤن لوڈ کرنے کے لیے اسے خالی چھوڑیں"
+	],
+	"Leave notebook": [
+		"نوٹ بک چھوڑیں"
+	],
+	"Leave notebook...": [
+		""
+	],
+	"Legal": [
+		""
+	],
+	"Letter": [
+		""
+	],
+	"Light": [
+		""
+	],
+	"Like any software you install, plugins can potentially cause security issues or data loss.": [
+		""
+	],
+	"Lines": [
+		""
+	],
+	"Link": [
+		""
+	],
+	"Link created!": [
+		"",
+		""
+	],
+	"Link description": [
+		""
+	],
+	"Link has been copied to clipboard!": [
+		"",
+		""
+	],
+	"Link text": [
+		""
+	],
+	"Link to note": [
+		"نوٹ کا لنک"
+	],
+	"Link to note...": [
+		"نوٹ کا لنک..."
+	],
+	"Linked item": [
+		""
+	],
+	"Links": [
+		""
+	],
+	"List item": [
+		""
+	],
+	"Loaded": [
+		""
+	],
+	"Loading...": [
+		"لوڈ ہو رہا ہے..."
+	],
+	"Loading…": [
+		"لوڈ ہو رہا ہے…"
+	],
+	"Local only": [
+		""
+	],
+	"Location": [
+		""
+	],
+	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
+		""
+	],
+	"Locked note": [
+		"لاک شدہ نوٹ"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
+		""
+	],
+	"Locked notes cannot be opened in an external editor": [
+		""
+	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
+		""
+	],
+	"Log": [
+		""
+	],
+	"Log in with your web browser": [
+		""
+	],
+	"Login to Joplin Cloud.": [
+		""
+	],
+	"Login with Dropbox": [
+		""
+	],
+	"Login with OneDrive": [
+		""
+	],
+	"Logout": [
+		"لاگ آؤٹ"
+	],
+	"Logs, profiles, sync status": [
+		""
+	],
+	"Longitude": [
+		""
+	],
+	"Make a donation": [
+		""
+	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		""
+	],
+	"Manage master password": [
+		""
+	],
+	"Manage master password...": [
+		""
+	],
+	"Manage multiple users": [
+		""
+	],
+	"Manage password": [
+		"پاس ورڈ کا انتظام کریں"
+	],
+	"Manage profiles": [
+		""
+	],
+	"Manage shared notebooks": [
+		""
+	],
+	"Manage this server's license from the [admin dashboard](%s).": [
+		""
+	],
+	"Manage toolbar options": [
+		""
+	],
+	"Manage your plugins": [
+		""
+	],
+	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
+		"اپنے پروفائلز کا انتظام کریں۔ آپ پروفائلز کا نام بدل سکتے ہیں یا انہیں حذف کر سکتے ہیں۔ فعال پروفائل حذف نہیں ہو سکتی۔"
+	],
+	"Manages E2EE configuration. Commands are `enable`, `re-enable`, `disable`, `decrypt`, `status`, `public-key`, `decrypt-file`, and `target-status`.": [
+		""
+	],
+	"Manual": [
+		""
+	],
+	"Markdown": [
+		""
+	],
+	"Markdown + Front Matter": [
+		""
+	],
+	"Markdown editor": [
+		"مارک ڈاؤن ایڈیٹر"
+	],
+	"Markdown editor: Highlight active line": [
+		""
+	],
+	"Markdown editor: Interactive table editing": [
+		""
+	],
+	"Markdown editor: Render images": [
+		""
+	],
+	"Markdown editor: Render markup in editor": [
+		""
+	],
+	"Marks a to-do as done.": [
+		""
+	],
+	"Marks a to-do as non-completed.": [
+		""
+	],
+	"Markup": [
+		""
+	],
+	"Master Key %s": [
+		""
+	],
+	"Master password": [
+		"ماسٹر پاس ورڈ"
+	],
+	"Master password status:": [
+		""
+	],
+	"Master password:": [
+		"ماسٹر پاس ورڈ:"
+	],
+	"match case": [
+		""
+	],
+	"Math": [
+		""
+	],
+	"Max concurrent connections": [
+		""
+	],
+	"Max Item Size": [
+		""
+	],
+	"Max note or attachment size": [
+		"نوٹ یا منسلکے کا زیادہ سے زیادہ سائز"
+	],
+	"Max Total Size": [
+		""
+	],
+	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
+		""
+	],
+	"Media player, math, diagrams, table of contents": [
+		""
+	],
+	"Medium": [
+		""
+	],
+	"Migrate": [
+		""
+	],
+	"Migrate your locked notes": [
+		""
+	],
+	"Minimise": [
+		""
+	],
+	"Missing camera permission": [
+		""
+	],
+	"Missing keys": [
+		""
+	],
+	"Missing Master Keys": [
+		""
+	],
+	"Missing permission to record audio.": [
+		""
+	],
+	"Missing required argument: %s": [
+		""
+	],
+	"Missing required flag value: %s": [
+		""
+	],
+	"Mobile data - auto-sync disabled": [
+		""
+	],
+	"Model": [
+		""
+	],
+	"Model:": [
+		""
+	],
+	"More info": [
+		""
+	],
+	"More information": [
+		""
+	],
+	"More than one item match \"%s\". Please narrow down your query.": [
+		""
+	],
+	"Most plugins have source code available for review on the plugin website.": [
+		""
+	],
+	"Move %d note to notebook \"%s\"?": [
+		"%d نوٹ کو نوٹ بک \"%s\" میں منتقل کریں؟",
+		"%d نوٹس کو نوٹ بک \"%s\" میں منتقل کریں؟"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		""
+	],
+	"Move %s down": [
+		""
+	],
+	"Move %s up": [
+		""
+	],
+	"Move column left": [
+		"کالم بائیں لے جائیں"
+	],
+	"Move column right": [
+		""
+	],
+	"Move down": [
+		"نیچے لے جائیں"
+	],
+	"Move left": [
+		"بائیں لے جائیں"
+	],
+	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
+		""
+	],
+	"Move right": [
+		"دائیں لے جائیں"
+	],
+	"Move row down": [
+		"قطار نیچے لے جائیں"
+	],
+	"Move row up": [
+		"قطار اوپر لے جائیں"
+	],
+	"Move to notebook": [
+		"نوٹ بک میں منتقل کریں"
+	],
+	"Move to notebook...": [
+		"نوٹ بک میں منتقل کریں..."
+	],
+	"Move to notebook:": [
+		"نوٹ بک میں منتقل کریں:"
+	],
+	"Move up": [
+		"اوپر لے جائیں"
+	],
+	"Moves the given <item> to [notebook]": [
+		""
+	],
+	"n": [
+		""
+	],
+	"N": [
+		""
+	],
+	"Never resize": [
+		""
+	],
+	"New attachment": [
+		"نیا منسلکہ"
+	],
+	"New drawing": [
+		"نئی ڈرائنگ"
+	],
+	"New group": [
+		"نیا گروپ"
+	],
+	"New invitations": [
+		"نئی دعوتیں"
+	],
+	"New model available\nA new voice typing model is available. Do you want to download it?": [
+		""
+	],
+	"New note": [
+		"نیا نوٹ"
+	],
+	"New notebook": [
+		"نئی نوٹ بک"
+	],
+	"New Notebook": [
+		"نئی نوٹ بک"
+	],
+	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
+		"نئی نوٹ بک \"%s\" بنائی جائے گی اور فائل \"%s\" اس میں درآمد کی جائے گی"
+	],
+	"New notebook title": [
+		"نئی نوٹ بک کا عنوان"
+	],
+	"New password": [
+		"نیا پاس ورڈ"
+	],
+	"New photo": [
+		"نئی تصویر"
+	],
+	"New profile": [
+		"نیا پروفائل"
+	],
+	"New sub-notebook": [
+		"نئی ذیلی نوٹ بک"
+	],
+	"New text card": [
+		"نیا ٹیکسٹ کارڈ"
+	],
+	"New to-do": [
+		"نیا کرنے کا کام"
+	],
+	"New version: %s": [
+		""
+	],
+	"next": [
+		"اگلا"
+	],
+	"Next": [
+		"اگلا"
+	],
+	"Next match": [
+		"اگلی مطابقت"
+	],
+	"Nextcloud": [
+		""
+	],
+	"Nextcloud password": [
+		""
+	],
+	"Nextcloud username": [
+		""
+	],
+	"Nextcloud WebDAV URL": [
+		""
+	],
+	"no": [
+		""
+	],
+	"No": [
+		"نہیں"
+	],
+	"No active notebook.": [
+		""
+	],
+	"No AI usage recorded yet.": [
+		""
+	],
+	"No arrow": [
+		"کوئی تیر نہیں"
+	],
+	"No attachments match your search.": [
+		"کوئی منسلکہ آپ کی تلاش سے مطابقت نہیں رکھتا۔"
+	],
+	"No attachments!": [
+		"کوئی منسلکہ نہیں!"
+	],
+	"No colour": [
+		"کوئی رنگ نہیں"
+	],
+	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
+		""
+	],
+	"No matching results": [
+		""
+	],
+	"No new invitations": [
+		"کوئی نئی دعوت نہیں"
+	],
+	"No notebook has been specified.": [
+		""
+	],
+	"No notebook selected.": [
+		""
+	],
+	"No notes in here. Create one by clicking on \"New note\".": [
+		"یہاں کوئی نوٹ نہیں ہے۔ \"نیا نوٹ\" پر کلک کر کے ایک بنائیں۔"
+	],
+	"No plugins are installed.": [
+		""
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
+	"No public-private key pair": [
+		""
+	],
+	"No public-private key pair.": [
+		""
+	],
+	"No resources!": [
+		"کوئی وسائل نہیں!"
+	],
+	"No results": [
+		"کوئی نتیجہ نہیں"
+	],
+	"No revision selected": [
+		""
+	],
+	"No such command: %s": [
+		""
+	],
+	"No suggestions": [
+		""
+	],
+	"No tab selected": [
+		"کوئی ٹیب منتخب نہیں"
+	],
+	"No tags": [
+		"کوئی ٹیگ نہیں"
+	],
+	"No text editor is defined. Please set it using `config editor <editor-path>`": [
+		""
+	],
+	"No updates available": [
+		""
+	],
+	"No URL for SAML authentication set.": [
+		""
+	],
+	"No valid notebook is available. Please create or select a notebook and try again.": [
+		"کوئی درست نوٹ بک دستیاب نہیں ہے۔ براہ کرم نوٹ بک بنائیں یا منتخب کریں اور دوبارہ کوشش کریں۔"
+	],
+	"None": [
+		""
+	],
+	"Nord": [
+		""
+	],
+	"Normal": [
+		""
+	],
+	"Not authenticated with %s. Please provide any missing credentials.": [
+		""
+	],
+	"Not checked": [
+		""
+	],
+	"Not downloaded": [
+		""
+	],
+	"Not generated": [
+		""
+	],
+	"Not now": [
+		""
+	],
+	"Not published": [
+		""
+	],
+	"Not set": [
+		""
+	],
+	"Not started": [
+		""
+	],
+	"Not Used": [
+		""
+	],
+	"note": [
+		"نوٹ"
+	],
+	"Note": [
+		"نوٹ"
+	],
+	"Note area growth factor": [
+		""
+	],
+	"Note attachments": [
+		"نوٹ کے منسلکات"
+	],
+	"Note attachments...": [
+		""
+	],
+	"Note body": [
+		"نوٹ کا متن"
+	],
+	"Note does not exist: \"%s\". Create it?": [
+		""
+	],
+	"Note editor": [
+		"نوٹ ایڈیٹر"
+	],
+	"Note has been saved.": [
+		""
+	],
+	"Note history": [
+		"نوٹ کا تاریخچہ"
+	],
+	"Note History": [
+		"نوٹ کا تاریخچہ"
+	],
+	"Note history has been deleted.": [
+		"نوٹ کا تاریخچہ حذف ہو گیا ہے۔"
+	],
+	"Note indexing is turned off in Settings → AI.": [
+		""
+	],
+	"Note is not a to-do: \"%s\"": [
+		""
+	],
+	"Note list": [
+		"نوٹس کی فہرست"
+	],
+	"Note list growth factor": [
+		""
+	],
+	"Note list style": [
+		"نوٹس کی فہرست کا انداز"
+	],
+	"Note lock": [
+		""
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
+		""
+	],
+	"Note lock password": [
+		"نوٹ لاک کا پاس ورڈ"
+	],
+	"Note lock password:": [
+		"نوٹ لاک کا پاس ورڈ:"
+	],
+	"Note not published: %s": [
+		""
+	],
+	"Note preview": [
+		"نوٹ کا پیش منظر"
+	],
+	"Note properties": [
+		"نوٹ کی خصوصیات"
+	],
+	"Note title": [
+		"نوٹ کا عنوان"
+	],
+	"Note viewer": [
+		"نوٹ ویور"
+	],
+	"Note&book": [
+		"نوٹ&بک"
+	],
+	"Note: Does not work in all desktop environments.": [
+		""
+	],
+	"Note: When a note is shared, it will no longer be encrypted on the server.": [
+		""
+	],
+	"Notebook": [
+		"نوٹ بک"
+	],
+	"Notebook list growth factor": [
+		""
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
+	"Notebook: %s": [
+		""
+	],
+	"Notebook: %s (%s)": [
+		""
+	],
+	"Notebooks": [
+		""
+	],
+	"Notebooks cannot be named \"%s\", which is a reserved title.": [
+		""
+	],
+	"Notes": [
+		""
+	],
+	"Notes and settings are stored in: %s": [
+		""
+	],
+	"Notes can only be created within a notebook.": [
+		""
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
+	],
+	"Notifications": [
+		""
+	],
+	"Numbered List": [
+		""
+	],
+	"Obsidian Vault": [
+		""
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		""
+	],
+	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
+		""
+	],
+	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
+		""
+	],
+	"OCR: Clear cache and re-download language data files": [
+		""
+	],
+	"OCR: Enable optical character recognition": [
+		""
+	],
+	"OCR: Language data URL or path": [
+		""
+	],
+	"OCR: PDF processing mode": [
+		""
+	],
+	"OCR: Search in extracted content": [
+		""
+	],
+	"OK": [
+		""
+	],
+	"OLED Dark": [
+		""
+	],
+	"On %s: %s": [
+		""
+	],
+	"on line": [
+		""
+	],
+	"One of your master keys use an obsolete encryption method.": [
+		""
+	],
+	"One or more encryption keys are stored in an unknown format.": [
+		""
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
+	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
+		""
+	],
+	"One or more master keys need a password.": [
+		""
+	],
+	"OneDrive": [
+		""
+	],
+	"OneDrive Login": [
+		"OneDrive لاگ ان"
+	],
+	"OneNote Notebook": [
+		""
+	],
+	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
+		""
+	],
+	"Only one note can be printed at a time.": [
+		"ایک وقت میں صرف ایک نوٹ پرنٹ ہو سکتا ہے۔"
+	],
+	"Open": [
+		"کھولیں"
+	],
+	"Open %s": [
+		""
+	],
+	"Open a note to start chatting.": [
+		"چیٹ شروع کرنے کے لیے نوٹ کھولیں۔"
+	],
+	"Open in external editor": [
+		"بیرونی ایڈیٹر میں کھولیں"
+	],
+	"Open in new window": [
+		"نئی ونڈو میں کھولیں"
+	],
+	"Open it": [
+		"اسے کھولیں"
+	],
+	"Open log": [
+		"لاگ کھولیں"
+	],
+	"Open PDF viewer": [
+		"PDF ویور کھولیں"
+	],
+	"Open primary app instance...": [
+		""
+	],
+	"Open profile directory": [
+		"پروفائل ڈائریکٹری کھولیں"
+	],
+	"Open secondary app instance...": [
+		""
+	],
+	"Open settings": [
+		"ترتیبات کھولیں"
+	],
+	"Open Source": [
+		"اوپن سورس"
+	],
+	"Open Sync Wizard...": [
+		"ہم آہنگی وزرڈ کھولیں..."
+	],
+	"Open-source licences": [
+		""
+	],
+	"Open...": [
+		"کھولیں..."
+	],
+	"OpenAI-compatible": [
+		""
+	],
+	"Opening section %s": [
+		""
+	],
+	"Opens dropdown": [
+		""
+	],
+	"Opens note": [
+		"نوٹ کھولتا ہے"
+	],
+	"Opens notebook": [
+		"نوٹ بک کھولتا ہے"
+	],
+	"Operation cancelled": [
+		""
+	],
+	"Options": [
+		""
+	],
+	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
+		""
+	],
+	"Ordered list": [
+		""
+	],
+	"Other": [
+		""
+	],
+	"Other applications...": [
+		""
+	],
+	"Other sync options": [
+		""
+	],
+	"Output format: %s": [
+		""
+	],
+	"Page orientation for PDF export": [
+		""
+	],
+	"Page size for PDF export": [
+		"PDF برآمد کے لیے صفحے کا سائز"
+	],
+	"Panel \"%s\" is visible": [
+		""
+	],
+	"Panel %s is hidden": [
+		""
+	],
+	"Password": [
+		"پاس ورڈ"
+	],
+	"Password cannot be empty": [
+		""
+	],
+	"Password setup": [
+		"پاس ورڈ کی تنصیب"
+	],
+	"Password:": [
+		"پاس ورڈ:"
+	],
+	"Passwords do not match": [
+		""
+	],
+	"Passwords do not match!": [
+		""
+	],
+	"Paste": [
+		"چسپاں کریں"
+	],
+	"Paste as Markdown": [
+		""
+	],
+	"Paste as text": [
+		"ٹیکسٹ کے طور پر چسپاں کریں"
+	],
+	"Path:": [
+		""
+	],
+	"PDF": [
+		""
+	],
+	"PDF File": [
+		"PDF فائل"
+	],
+	"Per user. Minimum of 2 users.": [
+		""
+	],
+	"Permanently delete note": [
+		"نوٹ مستقل طور پر حذف کریں"
+	],
+	"Permanently delete note \"%s\"?": [
+		"نوٹ \"%s\" مستقل طور پر حذف کر دیں؟"
+	],
+	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
+		""
+	],
+	"Permanently delete this note?": [
+		"یہ نوٹ مستقل طور پر حذف کر دیں؟",
+		"یہ %d نوٹس مستقل طور پر حذف کر دیں؟"
+	],
+	"Permanently deletes the notebook, skipping the trash.": [
+		""
+	],
+	"Photo %d": [
+		""
+	],
+	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
+		""
+	],
+	"Please confirm that you would like to re-encrypt your complete database.": [
+		""
+	],
+	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
+		""
+	],
+	"Please enter your password in the master key list below before upgrading the key.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
+	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
+		""
+	],
+	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
+		""
+	],
+	"Please provide the recipient email": [
+		""
+	],
+	"Please record your voice...": [
+		""
+	],
+	"Please select a notebook first.": [
+		""
+	],
+	"Please select the note or notebook to be deleted first.": [
+		"براہ کرم پہلے وہ نوٹ یا نوٹ بک منتخب کریں جسے حذف کرنا ہے۔"
+	],
+	"Please select where the sync status should be exported to": [
+		""
+	],
+	"Please specify import format for %s": [
+		""
+	],
+	"Please specify the notebook where the notes should be imported to.": [
+		""
+	],
+	"Please update the license key from the [admin dashboard](%s).": [
+		""
+	],
+	"Please upgrade Joplin to version %s or later to use this plugin.": [
+		""
+	],
+	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
+		"براہ کرم تمام منسلکات کے ڈاؤن لوڈ اور ڈی کرپٹ ہونے کا انتظار کریں۔ آپ نوٹ میں ترمیم کے لیے %s پر بھی جا سکتے ہیں۔"
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
+	],
+	"Please wait while we load your organisation sign-in page...": [
+		""
+	],
+	"Please wait...": [
+		""
+	],
+	"Plugin message": [
+		""
+	],
+	"Plugin panels": [
+		""
+	],
+	"Plugin repository failed to load": [
+		""
+	],
+	"Plugin search": [
+		"پلگ ان تلاش"
+	],
+	"Plugin security": [
+		""
+	],
+	"Plugin tools": [
+		""
+	],
+	"Plugin WebView debugging": [
+		""
+	],
+	"Plugins": [
+		""
+	],
+	"Plugins extend Joplin with features that are not present by default. Plugins can extend Joplin's editor, viewer, and more.": [
+		""
+	],
+	"Portrait": [
+		""
+	],
+	"Possible keys/values:": [
+		""
+	],
+	"Possible values: %s.": [
+		""
+	],
+	"Prefer JSON output.": [
+		""
+	],
+	"Preferences": [
+		""
+	],
+	"Preferences...": [
+		""
+	],
+	"Preferred dark theme": [
+		""
+	],
+	"Preferred light theme": [
+		""
+	],
+	"Preserve colours when pasting text in Rich Text Editor": [
+		""
+	],
+	"Press Ctrl+D or type \"exit\" to exit the application": [
+		""
+	],
+	"Press the shortcut": [
+		""
+	],
+	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
+		""
+	],
+	"Press to dismiss.": [
+		""
+	],
+	"Press to set the decryption password.": [
+		""
+	],
+	"previous": [
+		""
+	],
+	"Previous change": [
+		""
+	],
+	"Previous match": [
+		""
+	],
+	"Previous versions": [
+		""
+	],
+	"Previous versions of this note": [
+		""
+	],
+	"Print": [
+		"پرنٹ کریں"
+	],
+	"Priority support": [
+		""
+	],
+	"Privacy Policy": [
+		""
+	],
+	"Pro": [
+		""
+	],
+	"Pro 100 GB": [
+		""
+	],
+	"Process failed payment subscriptions": [
+		""
+	],
+	"Process oversized accounts": [
+		""
+	],
+	"Process user deletions": [
+		""
+	],
+	"Processing": [
+		""
+	],
+	"Processing photo...": [
+		""
+	],
+	"Profile": [
+		""
+	],
+	"Profile name": [
+		"پروفائل کا نام"
+	],
+	"Profile name cannot be empty": [
+		"پروفائل کا نام خالی نہیں ہو سکتا"
+	],
+	"Profile name:": [
+		"پروفائل کا نام:"
+	],
+	"Profile Version: %s": [
+		""
+	],
+	"Profiles": [
+		""
+	],
+	"Promote to note": [
+		"نوٹ بنا دیں"
+	],
+	"Properties": [
+		""
+	],
+	"Proxy enabled": [
+		""
+	],
+	"Proxy timeout (seconds)": [
+		""
+	],
+	"Proxy URL": [
+		""
+	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
+	"Public-private key pair": [
+		""
+	],
+	"Public-private key pair:": [
+		""
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
+	],
+	"Publish Note": [
+		"نوٹ شائع کریں"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		""
+	],
+	"Publish note...": [
+		"نوٹ شائع کریں..."
+	],
+	"Publish notebook": [
+		"نوٹ بک شائع کریں"
+	],
+	"Publish Notebook": [
+		"نوٹ بک شائع کریں"
+	],
+	"Publish notebook...": [
+		""
+	],
+	"Publish Notes": [
+		""
+	],
+	"Publish notes to the internet": [
+		""
+	],
+	"Publish/unpublish": [
+		""
+	],
+	"Published": [
+		""
+	],
+	"Published at URL: %s": [
+		""
+	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
+	"Publishes a note to Joplin Server or Joplin Cloud": [
+		""
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
+	],
+	"QR Code": [
+		""
+	],
+	"Quit": [
+		""
+	],
+	"Quit anyway": [
+		""
+	],
+	"Re-download model": [
+		""
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
+	"Re-encrypt data": [
+		""
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
+	],
+	"Re-encryption": [
+		""
+	],
+	"Re-enter password": [
+		""
+	],
+	"Re-upload local data to sync target": [
+		""
+	],
+	"Read %d notes": [
+		""
+	],
+	"Read all tags": [
+		""
+	],
+	"Read image: %s": [
+		""
+	],
+	"Read more": [
+		""
+	],
+	"Read more about it": [
+		""
+	],
+	"Read note": [
+		""
+	],
+	"Read note: %s": [
+		""
+	],
+	"Read notebooks": [
+		""
+	],
+	"Read time: %s min": [
+		""
+	],
+	"Reading commands from standard input is only available in CLI mode.": [
+		""
+	],
+	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
+		""
+	],
+	"Recipient has accepted the invitation": [
+		""
+	],
+	"Recipient has not yet accepted the invitation": [
+		""
+	],
+	"Recipient has rejected the invitation": [
+		""
+	],
+	"Recipients:": [
+		""
+	],
+	"Recognise text:": [
+		""
+	],
+	"Recognize handwritten image": [
+		""
+	],
+	"Recommended": [
+		""
+	],
+	"Recommended plugins": [
+		""
+	],
+	"Record audio": [
+		""
+	],
+	"Recording": [
+		""
+	],
+	"Recording...": [
+		""
+	],
+	"Redo": [
+		""
+	],
+	"Refresh": [
+		""
+	],
+	"Regenerate key pair": [
+		""
+	],
+	"Regular expression": [
+		""
+	],
+	"Reject": [
+		""
+	],
+	"Rejecting share...": [
+		""
+	],
+	"Reload": [
+		""
+	],
+	"Remove": [
+		"ہٹائیں"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		""
+	],
+	"Remove %s": [
+		""
+	],
+	"Remove %s from share": [
+		"%s کو شیئر سے ہٹائیں"
+	],
+	"Remove tag \"%s\" from all notes?": [
+		"ٹیگ \"%s\" تمام نوٹس سے ہٹا دیں؟"
+	],
+	"Remove this search from the sidebar?": [
+		"یہ تلاش سائیڈ بار سے ہٹا دیں؟"
+	],
+	"Removed %d word": [
+		"",
+		""
+	],
+	"Removed %s from share.": [
+		""
+	],
+	"Removed tag: %s": [
+		"",
+		""
+	],
+	"Rename": [
+		"نام بدلیں"
+	],
+	"Rename notebook:": [
+		"نوٹ بک کا نام بدلیں:"
+	],
+	"Rename tag:": [
+		"ٹیگ کا نام بدلیں:"
+	],
+	"Renames the given <item> (note or notebook) to <name>.": [
+		""
+	],
+	"Renders markup on all lines that don't include the cursor.": [
+		""
+	],
+	"Renew token": [
+		""
+	],
+	"Repeat password": [
+		"پاس ورڈ دہرائیں"
+	],
+	"replace": [
+		""
+	],
+	"Replace": [
+		""
+	],
+	"replace all": [
+		"سب تبدیل کریں"
+	],
+	"Replace all": [
+		"سب تبدیل کریں"
+	],
+	"Replace with...": [
+		""
+	],
+	"Replace: ": [
+		""
+	],
+	"replaced $ matches": [
+		""
+	],
+	"replaced match on line $": [
+		""
+	],
+	"Replaced selection": [
+		""
+	],
+	"Report an issue": [
+		""
+	],
+	"Report any issues concerning the plugin.": [
+		""
+	],
+	"Report fraudulent plugin": [
+		""
+	],
+	"Report system": [
+		""
+	],
+	"Reports": [
+		""
+	],
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
+		""
+	],
+	"Reset AI token usage counters?": [
+		""
+	],
+	"Reset application layout": [
+		""
+	],
+	"Reset master password": [
+		""
+	],
+	"Reset password": [
+		"پاس ورڈ دوبارہ ترتیب دیں"
+	],
+	"Reset token usage": [
+		""
+	],
+	"Resize large images:": [
+		""
+	],
+	"Resolve Conflicts": [
+		""
+	],
+	"Resource not found": [
+		""
+	],
+	"Resources: %d.": [
+		""
+	],
+	"Restart and upgrade": [
+		""
+	],
+	"Restart in safe mode": [
+		""
+	],
+	"Restart now": [
+		""
+	],
+	"Restore": [
+		"بحال کریں"
+	],
+	"Restore defaults": [
+		"طے شدہ ترتیبات بحال کریں"
+	],
+	"Restore note": [
+		"نوٹ بحال کریں"
+	],
+	"Restore notebook": [
+		"نوٹ بک بحال کریں"
+	],
+	"Restore the items matching <pattern> from the trash.": [
+		""
+	],
+	"Restored items": [
+		""
+	],
+	"Restored Notes": [
+		""
+	],
+	"Results (%d):": [
+		""
+	],
+	"Retry": [
+		""
+	],
+	"Retry All": [
+		"سب دوبارہ کوشش کریں"
+	],
+	"Reveal file in folder": [
+		"فائل کو فولڈر میں دکھائیں"
+	],
+	"Reveal in notebook": [
+		""
+	],
+	"Reverse notebook sort order": [
+		"نوٹ بک کی ترتیب الٹ دیں"
+	],
+	"Reverse sort order": [
+		""
+	],
+	"Reverses the sorting order.": [
+		""
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		""
+	],
+	"Revision: %s (%s)": [
+		""
+	],
+	"Rich Text": [
+		""
+	],
+	"Rich Text editor. Press Escape then Tab to escape focus.": [
+		""
+	],
+	"Run OCR": [
+		""
+	],
+	"Runs the commands contained in the text file. There should be one command per line.": [
+		""
+	],
+	"S3": [
+		""
+	],
+	"S3 access key": [
+		""
+	],
+	"S3 bucket": [
+		""
+	],
+	"S3 region": [
+		""
+	],
+	"S3 secret key": [
+		""
+	],
+	"S3 URL": [
+		""
+	],
+	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
+		""
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
+	],
+	"Save": [
+		"محفوظ کریں"
+	],
+	"Save alarm": [
+		"الارم محفوظ کریں"
+	],
+	"Save as %s": [
+		""
+	],
+	"Save as...": [
+		"اس طرح محفوظ کریں..."
+	],
+	"Save changes": [
+		"تبدیلیاں محفوظ کریں"
+	],
+	"Save changes?": [
+		"تبدیلیاں محفوظ کریں؟"
+	],
+	"Save geo-location with notes": [
+		""
+	],
+	"Save geolocation?": [
+		""
+	],
+	"Scan notebook": [
+		"نوٹ بک اسکین کریں"
+	],
+	"Scanned code": [
+		""
+	],
+	"Scrollbar size": [
+		""
+	],
+	"Search": [
+		"تلاش کریں"
+	],
+	"Search for plugins...": [
+		""
+	],
+	"Search for...": [
+		"تلاش کریں..."
+	],
+	"Search hidden": [
+		"تلاش پوشیدہ ہے"
+	],
+	"Search in all the notes": [
+		"تمام نوٹس میں تلاش کریں"
+	],
+	"Search in current note": [
+		"موجودہ نوٹ میں تلاش کریں"
+	],
+	"Search notes, notebooks...": [
+		""
+	],
+	"Search results": [
+		"تلاش کے نتائج"
+	],
+	"Search settings...": [
+		""
+	],
+	"Search shown": [
+		"تلاش دکھائی گئی"
+	],
+	"Search tags": [
+		"ٹیگز تلاش کریں"
+	],
+	"Search...": [
+		"تلاش کریں..."
+	],
+	"Search:": [
+		""
+	],
+	"Searched for: %s": [
+		""
+	],
+	"Searches for the given <pattern> in all the notes.": [
+		""
+	],
+	"Security issue": [
+		""
+	],
+	"See %s for more information.": [
+		""
+	],
+	"See changelog": [
+		""
+	],
+	"See the pre-release page for more details: %s": [
+		""
+	],
+	"Select": [
+		"منتخب کریں"
+	],
+	"Select a revision...": [
+		""
+	],
+	"Select all": [
+		"سب منتخب کریں"
+	],
+	"Select emoji...": [
+		"ایموجی منتخب کریں..."
+	],
+	"Select file...": [
+		"فائل منتخب کریں..."
+	],
+	"Select notebook": [
+		"نوٹ بک منتخب کریں"
+	],
+	"Select one of the other supported sync targets.": [
+		"دیگر تعاون یافتہ ہم آہنگی اہداف میں سے ایک منتخب کریں۔"
+	],
+	"Select parent notebook": [
+		"بنیادی نوٹ بک منتخب کریں"
+	],
+	"Select the type of file to be imported:": [
+		"درآمد کی جانے والی فائل کی قسم منتخب کریں:"
+	],
+	"Selected: %s": [
+		""
+	],
+	"Selection deleted": [
+		""
+	],
+	"Selects a notebook": [
+		""
+	],
+	"Self-hosted": [
+		""
+	],
+	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
+		""
+	],
+	"Send": [
+		""
+	],
+	"Send bug report": [
+		""
+	],
+	"Server is already running on port %d": [
+		""
+	],
+	"Server is not running.": [
+		""
+	],
+	"Server is running on port %d": [
+		""
+	],
+	"Set": [
+		""
+	],
+	"Set alarm": [
+		""
+	],
+	"Set alarm:": [
+		""
+	],
+	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
+		""
+	],
+	"Set the password": [
+		"پاس ورڈ مقرر کریں"
+	],
+	"Set up note lock": [
+		"نوٹ لاک ترتیب دیں"
+	],
+	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
+		""
+	],
+	"Settings": [
+		""
+	],
+	"Share": [
+		"شیئر کریں"
+	],
+	"Share a copy of all notes in a file format that can be imported by Joplin on a computer.": [
+		"تمام نوٹس کی ایک کاپی اس فائل فارمیٹ میں شیئر کریں جسے کمپیوٹر پر Joplin میں درآمد کیا جا سکے۔"
+	],
+	"Share a notebook with others": [
+		"نوٹ بک دوسروں کے ساتھ شیئر کریں"
+	],
+	"Share from %s (%s)": [
+		""
+	],
+	"Share Notebook": [
+		"نوٹ بک شیئر کریں"
+	],
+	"Share notebook...": [
+		"نوٹ بک شیئر کریں..."
+	],
+	"Share permissions": [
+		""
+	],
+	"Shared": [
+		""
+	],
+	"Shares": [
+		""
+	],
+	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
+		""
+	],
+	"Sharing notebook...": [
+		""
+	],
+	"Shortcuts are not available in CLI mode.": [
+		""
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
+	"Show advanced": [
+		"تفصیلی اختیارات دکھائیں"
+	],
+	"Show Advanced Settings": [
+		""
+	],
+	"Show all": [
+		"سب دکھائیں"
+	],
+	"Show all results": [
+		"تمام نتائج دکھائیں"
+	],
+	"Show checkbox completion chart in note list": [
+		""
+	],
+	"Show completed to-dos": [
+		""
+	],
+	"Show disabled": [
+		""
+	],
+	"Show disabled keys": [
+		""
+	],
+	"Show Joplin icon for note links": [
+		""
+	],
+	"Show monospace fonts only.": [
+		""
+	],
+	"Show note counts": [
+		"نوٹس کی تعداد دکھائیں"
+	],
+	"Show notebook options": [
+		"نوٹ بک کے اختیارات دکھائیں"
+	],
+	"Show password": [
+		"پاس ورڈ دکھائیں"
+	],
+	"Show sort order buttons": [
+		"ترتیب کے بٹن دکھائیں"
+	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
+	"Show tray icon": [
+		""
+	],
+	"Show/hide the sidebar": [
+		"سائیڈ بار دکھائیں/چھپائیں"
+	],
+	"Showing all matching settings": [
+		""
+	],
+	"Shows notes for tag": [
+		""
+	],
+	"Shrink large images before adding them to notes.": [
+		""
+	],
+	"Side menu closed": [
+		""
+	],
+	"Side menu opened": [
+		""
+	],
+	"Sidebar": [
+		""
+	],
+	"Sign up to Joplin Cloud": [
+		""
+	],
+	"Signed in as:": [
+		""
+	],
+	"Size": [
+		"سائز"
+	],
+	"Size (largest first)": [
+		""
+	],
+	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
+		""
+	],
+	"Skip this version": [
+		""
+	],
+	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
+		""
+	],
+	"Skipped: %d.": [
+		""
+	],
+	"Small": [
+		""
+	],
+	"Solarised Dark": [
+		""
+	],
+	"Solarised Light": [
+		""
+	],
+	"Some attachments could not be downloaded. Please try to download them again.": [
+		""
+	],
+	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
+		""
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
+	"Some items cannot be decrypted.": [
+		""
+	],
+	"Some items cannot be synchronised.": [
+		""
+	],
+	"Some items cannot be synchronised. Press for more info.": [
+		""
+	],
+	"Some items could not be synchronised. Please try to synchronise them first.": [
+		""
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		""
+	],
+	"Sort \"%s\" in ascending order": [
+		""
+	],
+	"Sort \"%s\" in descending order": [
+		""
+	],
+	"Sort by size": [
+		"سائز کے مطابق ترتیب"
+	],
+	"Sort by title": [
+		"عنوان کے مطابق ترتیب"
+	],
+	"Sort notebooks by": [
+		""
+	],
+	"Sort notes by": [
+		"نوٹس کو اس طرح ترتیب دیں"
+	],
+	"Sort selected lines": [
+		""
+	],
+	"Sorts the item by <field> (eg. title, updated_time, created_time).": [
+		""
+	],
+	"Source": [
+		""
+	],
+	"Source code available": [
+		""
+	],
+	"Source format: %s": [
+		""
+	],
+	"Source: ": [
+		""
+	],
+	"SPACE": [
+		""
+	],
+	"Spacer": [
+		""
+	],
+	"Specify the port that should be used by the API server. If not set, a default will be used.": [
+		""
+	],
+	"Spell checker": [
+		""
+	],
+	"Split View": [
+		""
+	],
+	"Start application minimised in the tray icon": [
+		""
+	],
+	"Start free trial": [
+		""
+	],
+	"Start recording": [
+		""
+	],
+	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
+		""
+	],
+	"Starting decryption... Please wait as it may take several minutes depending on how much there is to decrypt.": [
+		""
+	],
+	"Starting synchronisation...": [
+		""
+	],
+	"Starting to edit note. Close the editor to get back to the prompt.": [
+		"نوٹ کی ترمیم شروع ہو رہی ہے۔ پرامپٹ پر واپس جانے کے لیے ایڈیٹر بند کریں۔"
+	],
+	"Statistics": [
+		""
+	],
+	"Statistics...": [
+		""
+	],
+	"Status": [
+		""
+	],
+	"Status: %s": [
+		""
+	],
+	"Status: Started on port %d": [
+		""
+	],
+	"Status: Unsupported key format": [
+		""
+	],
+	"Step 1: Enable the clipper service": [
+		""
+	],
+	"Step 1: Open this URL in your browser to authorise the application:": [
+		""
+	],
+	"Step 2: Enter the code provided by Dropbox:": [
+		""
+	],
+	"Step 2: Install the extension": [
+		""
+	],
+	"Stop": [
+		""
+	],
+	"Stop editing": [
+		""
+	],
+	"Stop external editing": [
+		""
+	],
+	"Stop generating": [
+		""
+	],
+	"Storage space": [
+		""
+	],
+	"Strikethrough": [
+		""
+	],
+	"strong text": [
+		""
+	],
+	"Submit": [
+		""
+	],
+	"Subscript": [
+		""
+	],
+	"Success": [
+		""
+	],
+	"Success! Synchronisation configuration appears to be correct.": [
+		""
+	],
+	"Success! The AI provider responded:": [
+		""
+	],
+	"Suggestions": [
+		""
+	],
+	"Superscript": [
+		""
+	],
+	"Swap line down": [
+		""
+	],
+	"Swap line up": [
+		""
+	],
+	"Swap source and target": [
+		""
+	],
+	"Switch between note and to-do type": [
+		""
+	],
+	"Switch profile": [
+		"پروفائل بدلیں"
+	],
+	"Switch to back-facing camera": [
+		""
+	],
+	"Switch to front-facing camera": [
+		""
+	],
+	"Switch to note type": [
+		""
+	],
+	"Switch to profile %d": [
+		""
+	],
+	"Switch to the %s Editor": [
+		""
+	],
+	"Switch to the legacy editor": [
+		""
+	],
+	"Switch to the new editor": [
+		"نئے ایڈیٹر پر جائیں"
+	],
+	"Switch to to-do type": [
+		""
+	],
+	"Switched notes: %s": [
+		""
+	],
+	"Switches to [notebook] - all further operations will happen within this notebook.": [
+		""
+	],
+	"Sync as many devices as you want": [
+		""
+	],
+	"Sync report": [
+		"ہم آہنگی رپورٹ"
+	],
+	"Sync Status": [
+		"ہم آہنگی کی حالت"
+	],
+	"Sync status (synced items / total items)": [
+		""
+	],
+	"Sync target must be upgraded! Run `%s` to proceed.": [
+		""
+	],
+	"Sync Target Upgrade": [
+		""
+	],
+	"Sync target: %s": [
+		""
+	],
+	"Sync to provided target (defaults to sync.target config value)": [
+		""
+	],
+	"Sync Version: %s": [
+		""
+	],
+	"Sync your notes": [
+		"اپنے نوٹس ہم آہنگ کریں"
+	],
+	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
+		""
+	],
+	"Sync, encryption, proxy": [
+		""
+	],
+	"Synchronisation": [
+		""
+	],
+	"Synchronisation error": [
+		""
+	],
+	"Synchronisation interval": [
+		""
+	],
+	"Synchronisation is already in progress.": [
+		""
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
+	"Synchronisation Status": [
+		""
+	],
+	"Synchronisation target": [
+		""
+	],
+	"Synchronisation target: %s (%s)": [
+		""
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
+	"Synchronise": [
+		""
+	],
+	"Synchronise only over WiFi connection": [
+		""
+	],
+	"Synchronise with Joplin Cloud": [
+		""
+	],
+	"Synchronises with remote storage.": [
+		""
+	],
+	"Synchronising remaining changes, please wait...": [
+		""
+	],
+	"Synchronising...": [
+		""
+	],
+	"Synchronizing...": [
+		""
+	],
+	"Tab indents": [
+		""
+	],
+	"Tab moves focus": [
+		""
+	],
+	"Table": [
+		""
+	],
+	"Table: Add column": [
+		""
+	],
+	"Table: Add row": [
+		"جدول: قطار شامل کریں"
+	],
+	"Table: Delete column": [
+		""
+	],
+	"Table: Delete row": [
+		""
+	],
+	"Tabloid": [
+		""
+	],
+	"Tag": [
+		""
+	],
+	"Tag: %s": [
+		""
+	],
+	"Tagged: %d.": [
+		""
+	],
+	"Tags": [
+		""
+	],
+	"Tags cannot be changed for locked notes while the session is locked": [
+		""
+	],
+	"Take photo": [
+		""
+	],
+	"Task \"%s\" failed with error: %s": [
+		""
+	],
+	"Task list": [
+		""
+	],
+	"Tasks": [
+		""
+	],
+	"Teams": [
+		""
+	],
+	"Test AI configuration": [
+		""
+	],
+	"Text document": [
+		""
+	],
+	"Text editor command": [
+		""
+	],
+	"The active profile cannot be deleted. Switch to a different profile and try again.": [
+		""
+	],
+	"The API key is missing. Set it in Settings → AI.": [
+		""
+	],
+	"The app is now going to close. Please relaunch it to complete the process.": [
+		""
+	],
+	"The application has been authorised - you may now close this browser tab.": [
+		""
+	],
+	"The application has been authorised!": [
+		""
+	],
+	"The application has been successfully authorised.": [
+		""
+	],
+	"The application must be restarted for these changes to take effect.": [
+		""
+	],
+	"The attachments will no longer be watched when you switch to a different note.": [
+		""
+	],
+	"The command \"%s\" is only available in GUI mode": [
+		""
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		""
+	],
+	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
+		""
+	],
+	"The default encryption method has been changed to a more secure one and it is recommended that you apply it to your data.": [
+		""
+	],
+	"The default encryption method has been changed, you should re-encrypt your data.": [
+		""
+	],
+	"The default profile has been reset.": [
+		"طے شدہ پروفائل دوبارہ ترتیب دی گئی ہے۔"
+	],
+	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
+		""
+	],
+	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
+		""
+	],
+	"The following attachment matches your search query:": [
+		"",
+		""
+	],
+	"The following attachments are being watched for changes:": [
+		""
+	],
+	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
+		""
+	],
+	"The following plugins may not support the current markdown editor:": [
+		""
+	],
+	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
+		""
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
+	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		""
+	],
+	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
+		""
+	],
+	"The license for this server failed to refresh.": [
+		""
+	],
+	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
+		""
+	],
+	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
+		""
+	],
+	"The master key has been upgraded successfully!": [
+		""
+	],
+	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		""
+	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
+	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		""
+	],
+	"The migration of your locked notes has completed.": [
+		""
+	],
+	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
+		""
+	],
+	"The model name is missing. Set it in Settings → AI.": [
+		""
+	],
+	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
+		""
+	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
+	"The note changed while the request was running; edits were not applied. Try again.": [
+		""
+	],
+	"The note has been converted to Markdown and an HTML copy has been moved to the trash": [
+		"",
+		""
+	],
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock could not be removed from %d note.": [
+		"",
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
+	],
+	"The note lock state cannot be changed from the command line": [
+		""
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
+		""
+	],
+	"The note was successfully moved to the trash.": [
+		"نوٹ کامیابی سے ردی کی ٹوکری میں منتقل ہو گیا۔",
+		"نوٹس کامیابی سے ردی کی ٹوکری میں منتقل ہو گئے۔"
+	],
+	"The notebook and its content was successfully moved to the trash.": [
+		""
+	],
+	"The notebook could not be saved: %s": [
+		""
+	],
+	"The notebook icon could not be set: %s": [
+		""
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
+	"The notes have been imported: %s": [
+		""
+	],
+	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
+		""
+	],
+	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
+		""
+	],
+	"The possible commands are:": [
+		""
+	],
+	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		""
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
+	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
+		""
+	],
+	"The resolved note could not be read. Please try again.": [
+		""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
+	],
+	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
+		""
+	],
+	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
+		""
+	],
+	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
+	],
+	"The synchronisation password is missing.": [
+		""
+	],
+	"The tag \"%s\" already exists. Please choose a different name.": [
+		""
+	],
+	"The target to synchronise to. Each sync target may have additional parameters which are named as `sync.NUM.NAME` (all documented below).": [
+		""
+	],
+	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
+		""
+	],
+	"The Web Clipper needs your authorisation to access your data.": [
+		""
+	],
+	"The web clipper service cannot be enabled in this instance of Joplin.": [
+		""
+	],
+	"The web clipper service is enabled and set to auto-start.": [
+		""
+	],
+	"The web clipper service is not enabled.": [
+		""
+	],
+	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
+		""
+	],
+	"Theme": [
+		""
+	],
+	"Themes, notebook sort order": [
+		"تھیمز، نوٹ بک کی ترتیب"
+	],
+	"There are currently no notes. Create one by clicking on the (+) button.": [
+		""
+	],
+	"There are no notes in the trash folder.": [
+		"ردی کی ٹوکری کے فولڈر میں کوئی نوٹ نہیں ہے۔"
+	],
+	"There are unsaved changes.": [
+		""
+	],
+	"There is no data to export.": [
+		"برآمد کرنے کے لیے کوئی ڈیٹا نہیں ہے۔"
+	],
+	"There was a [conflict](%s) on the attachment below.\n\n%s": [
+		""
+	],
+	"There was an error downloading this attachment:": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
+		""
+	],
+	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
+		""
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
+	],
+	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
+		""
+	],
+	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
+		""
+	],
+	"This attachment does not have OCR data (Status: %s)": [
+		""
+	],
+	"This attachment is not downloaded or not decrypted yet": [
+		""
+	],
+	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
+		""
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
+	"This drawing may have unsaved changes.": [
+		""
+	],
+	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
+		""
+	],
+	"This feature is only available for PDF files.": [
+		""
+	],
+	"This feature is only available on Joplin Cloud and Joplin Server.": [
+		""
+	],
+	"This file could not be opened: %s": [
+		""
+	],
+	"This image type is not supported by the recognition system.": [
+		""
+	],
+	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
+		""
+	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"",
+		""
+	],
+	"This key has changed:": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		""
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note could not be deleted: %s": [
+		"",
+		""
+	],
+	"This note could not be duplicated: %s": [
+		"",
+		""
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
+	"This note could not be moved: %s": [
+		"",
+		""
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		""
+	],
+	"This note does not have geolocation information.": [
+		""
+	],
+	"This note has been modified:": [
+		""
+	],
+	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
+		"اس نوٹ میں کوئی مواد نہیں ہے۔ ایڈیٹر کھولنے اور نوٹ میں ترمیم کرنے کے لیے \"%s\" پر کلک کریں۔"
+	],
+	"This note has no history": [
+		"اس نوٹ کا کوئی تاریخچہ نہیں ہے"
+	],
+	"This note is currently being saved. Please try again in a moment.": [
+		""
+	],
+	"This note is encrypted and cannot be used with AI Chat.": [
+		""
+	],
+	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+		""
+	],
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		""
+	],
+	"This plugin doesn't support %s.": [
+		""
+	],
+	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
+		""
+	],
+	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
+		""
+	],
+	"This section opens in its own screen and is matched by section title.": [
+		""
+	],
+	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
+		""
+	],
+	"This subfolder of the trash has no notes.": [
+		""
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		""
+	],
+	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
+		""
+	],
+	"This will open a new screen. Save your current changes?": [
+		"اس سے نئی اسکرین کھلے گی۔ کیا آپ اپنی موجودہ تبدیلیاں محفوظ کرنا چاہتے ہیں؟"
+	],
+	"This will permanently delete all items in the trash. Continue?": [
+		"اس سے ردی کی ٹوکری کی تمام اشیاء مستقل طور پر حذف ہو جائیں گی۔ جاری رکھیں؟"
+	],
+	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
+		""
+	],
+	"Time format": [
+		""
+	],
+	"title": [
+		""
+	],
+	"Title": [
+		"عنوان"
+	],
+	"Title (A-Z)": [
+		"عنوان (A-Z)"
+	],
+	"Title (Z-A)": [
+		"عنوان (Z-A)"
+	],
+	"To access your recovery codes please enter an authentication code or your password.": [
+		""
+	],
+	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
+		""
+	],
+	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
+		""
+	],
+	"To allow Joplin to synchronise with your account, please follow these steps:": [
+		""
+	],
+	"To continue, please enter your master password below.": [
+		""
+	],
+	"To create a new tag, type the name and press enter.": [
+		"نیا ٹیگ بنانے کے لیے نام لکھیں اور انٹر دبائیں۔"
+	],
+	"To delete a tag, untag the associated notes.": [
+		""
+	],
+	"To delete: %d": [
+		""
+	],
+	"To enter command line mode, press \":\"": [
+		""
+	],
+	"To exit command line mode, press ESCAPE": [
+		""
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
+	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
+		""
+	],
+	"To maximise/minimise the console, press \"tc\".": [
+		""
+	],
+	"To move from one pane to another, press Tab or Shift+Tab.": [
+		""
+	],
+	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
+		""
+	],
+	"To switch the profile, the app is going to restart.": [
+		""
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
+	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
+		""
+	],
+	"to-do": [
+		""
+	],
+	"To-do": [
+		""
+	],
+	"to-do: %s": [
+		""
+	],
+	"Toggle AI Chat": [
+		""
+	],
+	"Toggle all notebooks": [
+		""
+	],
+	"Toggle comment": [
+		""
+	],
+	"Toggle development tools": [
+		""
+	],
+	"Toggle editor layout": [
+		""
+	],
+	"Toggle editor plugin": [
+		""
+	],
+	"Toggle editor tab key navigation": [
+		""
+	],
+	"Toggle editors": [
+		""
+	],
+	"Toggle external editing": [
+		""
+	],
+	"Toggle menu bar": [
+		""
+	],
+	"Toggle note history, keep notes for": [
+		""
+	],
+	"Toggle note list": [
+		"نوٹس کی فہرست دکھائیں/چھپائیں"
+	],
+	"Toggle own sort order": [
+		""
+	],
+	"Toggle plugin editor": [
+		""
+	],
+	"Toggle safe mode": [
+		""
+	],
+	"Toggle sidebar": [
+		""
+	],
+	"Toggle sort order field": [
+		""
+	],
+	"Toggle whiteboard / Markdown view": [
+		""
+	],
+	"Token has been copied to the clipboard!": [
+		""
+	],
+	"Tool not found: %s": [
+		""
+	],
+	"Toolbar": [
+		""
+	],
+	"Tools": [
+		""
+	],
+	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
+		""
+	],
+	"Total Size": [
+		""
+	],
+	"Total: %d/%d": [
+		""
+	],
+	"Trash": [
+		""
+	],
+	"Try again": [
+		""
+	],
+	"TYPE": [
+		""
+	],
+	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
+		""
+	],
+	"Type `joplin help` for usage information.": [
+		""
+	],
+	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
+		""
+	],
+	"Type a note title to search for it.": [
+		"نوٹ تلاش کرنے کے لیے اس کا عنوان لکھیں۔"
+	],
+	"Type: %s.": [
+		""
+	],
+	"Typography, spellcheck, layout": [
+		""
+	],
+	"Unable to access the recording file.": [
+		""
+	],
+	"Unable to edit resource of type %s": [
+		""
+	],
+	"Unable to share log data. Reason: %s": [
+		""
+	],
+	"Unable to share note data. Reason: %s": [
+		""
+	],
+	"Unable to sync: Invalid public-private key pair.": [
+		""
+	],
+	"Unavailable on this platform": [
+		""
+	],
+	"Unchecked": [
+		""
+	],
+	"Uncompleted to-dos on top": [
+		""
+	],
+	"Undo": [
+		""
+	],
+	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
+		""
+	],
+	"Unknown": [
+		""
+	],
+	"Unknown file type": [
+		""
+	],
+	"Unknown flag: %s": [
+		""
+	],
+	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
+		""
+	],
+	"Unknown platform": [
+		""
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
+	"Unknown size": [
+		"نامعلوم سائز"
+	],
+	"Unlock": [
+		""
+	],
+	"Unordered list": [
+		""
+	],
+	"Unpublish": [
+		""
+	],
+	"Unpublish \"%s\"": [
+		""
+	],
+	"Unpublish note": [
+		"نوٹ کی اشاعت ختم کریں"
+	],
+	"Unpublish notebook": [
+		""
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		""
+	],
+	"Unshare": [
+		""
+	],
+	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
+		""
+	],
+	"Unshare this notebook? The recipients will no longer have access to its content.": [
+		""
+	],
+	"Unsupported file extension. Expected: %s": [
+		""
+	],
+	"Unsupported image type: %s": [
+		""
+	],
+	"Unsupported key format": [
+		""
+	],
+	"Unsupported link or message: %s": [
+		""
+	],
+	"Unsupported link or message: %s.\nError: %s": [
+		""
+	],
+	"Unsupported print target: %s": [
+		""
+	],
+	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
+		""
+	],
+	"Untitled": [
+		""
+	],
+	"Update": [
+		"اپ ڈیٹ کریں"
+	],
+	"Update available": [
+		"اپ ڈیٹ دستیاب ہے"
+	],
+	"Update it from Google Play": [
+		""
+	],
+	"Update it from the App Store": [
+		""
+	],
+	"Update later": [
+		"بعد میں اپ ڈیٹ کریں"
+	],
+	"Update profile": [
+		"پروفائل اپ ڈیٹ کریں"
+	],
+	"Update total sizes": [
+		""
+	],
+	"Updated": [
+		""
+	],
+	"Updated %s block": [
+		""
+	],
+	"updated date": [
+		""
+	],
+	"Updated local items: %d.": [
+		""
+	],
+	"Updated note": [
+		""
+	],
+	"Updated remote items: %d.": [
+		""
+	],
+	"Updated: ": [
+		""
+	],
+	"Updated: %d.": [
+		""
+	],
+	"Updated: %s": [
+		""
+	],
+	"Updating...": [
+		""
+	],
+	"Upgrade": [
+		""
+	],
+	"Upgrade key": [
+		""
+	],
+	"Upgrade the sync target to the latest version.": [
+		""
+	],
+	"Upgrade to 100 GB": [
+		""
+	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
+	"Upload photo": [
+		"تصویر اپ لوڈ کریں"
+	],
+	"URL": [
+		""
+	],
+	"Usage: %s": [
+		""
+	],
+	"Use biometrics to secure access to the app": [
+		""
+	],
+	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
+		"لمبی فہرست کا فارمیٹ استعمال کریں۔ فارمیٹ یہ ہے: ID، NOTE_COUNT (نوٹ بک کے لیے)، DATE، TODO_CHECKED (کرنے کے کاموں کے لیے)، TITLE"
+	],
+	"Use my version": [
+		""
+	],
+	"Use own sort order": [
+		""
+	],
+	"Use spell checker": [
+		""
+	],
+	"Use the arrows and page up/down to scroll the lists and text areas (including this console).": [
+		""
+	],
+	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
+		""
+	],
+	"Use the legacy Markdown editor": [
+		""
+	],
+	"Use this title": [
+		""
+	],
+	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
+		""
+	],
+	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
+		""
+	],
+	"Used": [
+		""
+	],
+	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
+		""
+	],
+	"Used where a fixed width font is needed to lay out text legibly (e.g. tables, checkboxes, code). If not found, a generic monospace (fixed width) font is used.": [
+		""
+	],
+	"User deletions": [
+		""
+	],
+	"Users": [
+		""
+	],
+	"Valid": [
+		""
+	],
+	"Vector search is not available on this platform": [
+		""
+	],
+	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		""
+	],
+	"Verify public key": [
+		""
+	],
+	"Verify your identity": [
+		""
+	],
+	"View": [
+		"منظر"
+	],
+	"View mode": [
+		""
+	],
+	"View OCR text": [
+		"OCR ٹیکسٹ دیکھیں"
+	],
+	"View on map": [
+		"نقشے پر دیکھیں"
+	],
+	"View them now": [
+		"انہیں ابھی دیکھیں"
+	],
+	"Viewer": [
+		""
+	],
+	"Viewer and Rich Text Editor font family": [
+		""
+	],
+	"Viewer font size": [
+		"ویور فونٹ کا سائز"
+	],
+	"Viewing": [
+		""
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
+	],
+	"Vim": [
+		""
+	],
+	"Voice recorder": [
+		""
+	],
+	"Voice typing language files (URL)": [
+		""
+	],
+	"Voice typing...": [
+		""
+	],
+	"Voice typing: Glossary": [
+		""
+	],
+	"Waiting for authorisation...": [
+		""
+	],
+	"Waiting: Notebook %s from %s": [
+		""
+	],
+	"Warning": [
+		"انتباہ"
+	],
+	"Warning:": [
+		"انتباہ:"
+	],
+	"Warning: not all resources shown for performance reasons (limit: %s).": [
+		""
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
+	],
+	"We have a system for reporting and removing problematic plugins.": [
+		""
+	],
+	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
+		""
+	],
+	"Web Clipper": [
+		""
+	],
+	"WebDAV": [
+		""
+	],
+	"WebDAV password": [
+		""
+	],
+	"WebDAV URL": [
+		""
+	],
+	"WebDAV username": [
+		""
+	],
+	"Website and documentation": [
+		""
+	],
+	"WebView package: %s": [
+		""
+	],
+	"WebView version: %s": [
+		""
+	],
+	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
+		""
+	],
+	"Welcome!": [
+		""
+	],
+	"What are plugins?": [
+		""
+	],
+	"When creating a new note:": [
+		"نیا نوٹ بناتے وقت:"
+	],
+	"When creating a new to-do:": [
+		""
+	],
+	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
+		""
+	],
+	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
+		""
+	],
+	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
+		""
+	],
+	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
+		""
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
+	"Window unresponsive.": [
+		""
+	],
+	"Words": [
+		""
+	],
+	"y": [
+		""
+	],
+	"Y": [
+		""
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
+	],
+	"yes": [
+		""
+	],
+	"Yes": [
+		"ہاں"
+	],
+	"You are about to attach a large image (%dx%d pixels). Would you like to resize it down to %d pixels before attaching it?": [
+		""
+	],
+	"You are logged in into Joplin Cloud, you can leave this screen now.": [
+		""
+	],
+	"You are now logged into your account.": [
+		""
+	],
+	"You are now using the latest version of the Markdown editor.": [
+		""
+	],
+	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
+		""
+	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		""
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
+	"You currently have no notebooks.": [
+		""
+	],
+	"You do not have any installed plugin.": [
+		""
+	],
+	"You have unsaved tag changes. Discard them?": [
+		""
+	],
+	"You may also type `status` for more information.": [
+		""
+	],
+	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
+		""
+	],
+	"You switched notes while the request was running; edits were not applied. Try again.": [
+		""
+	],
+	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
+		""
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
+	"Your account doesn't have access to this feature": [
+		""
+	],
+	"Your choice: ": [
+		""
+	],
+	"Your data is going to be re-encrypted and synced again.": [
+		""
+	],
+	"Your Joplin Cloud credentials are invalid, please login.": [
+		""
+	],
+	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
+		""
+	],
+	"Your note will be sent to the configured AI provider (%s).": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
+		""
+	],
+	"Your password is needed to decrypt some of your data.": [
+		""
+	],
+	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
+		""
+	],
+	"Your version: %s": [
+		""
+	],
+	"Zoom In": [
+		""
+	],
+	"Zoom Out": [
+		""
+	],
+	"— now viewing: %s —": [
+		""
+	]
+}

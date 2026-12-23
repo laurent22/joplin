@@ -7,6 +7,21 @@
 		"",
 		""
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		"",
+		""
+	],
 	"%d day": [
 		"%d zi",
 		"%d zile",
@@ -29,6 +44,21 @@
 		"%d ore",
 		"%d de ore"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MO"
 	],
@@ -39,6 +69,11 @@
 		"%d minut",
 		"%d minute",
 		"%d de minute"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		"",
+		""
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d notiță se potrivește acestui șablon. Dorești să o ștergi?",
@@ -77,6 +112,9 @@
 	"%s - Copy": [
 		"%s - copie"
 	],
+	"%s - Preview": [
+		""
+	],
 	"%s / %s": [
 		"%s / %s"
 	],
@@ -101,6 +139,11 @@
 	"%s from %s": [
 		"%s din %s"
 	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		"",
+		""
+	],
 	"%s input / %s output tokens used.": [
 		""
 	],
@@ -115,6 +158,14 @@
 	],
 	"%s tab opened": [
 		"Fila %s a fost deschisă"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -181,6 +232,9 @@
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
 		"(Poți dezactiva această solicitare în opțiuni)"
 	],
@@ -216,6 +270,9 @@
 	],
 	"A new update (%s) is available": [
 		"O nouă actualizare (%s) este disponibilă"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
 		""
@@ -399,6 +456,12 @@
 	"Allow listing tags": [
 		""
 	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
 	"Allow reading images": [
 		""
 	],
@@ -406,6 +469,12 @@
 		""
 	],
 	"Allow semantic search of notes": [
+		""
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
 		""
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
@@ -470,6 +539,9 @@
 	],
 	"Apply": [
 		"Aplică"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Ești sigur că dorești să restaurezi aspectul implicit al barelor de unelte?\nAcest lucru nu poate fi anulat."
@@ -555,9 +627,6 @@
 	"Auto": [
 		"Auto"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
 		"Adaugă automat conturile dezactivate pentru ștergere"
 	],
@@ -575,6 +644,9 @@
 	],
 	"Automatically delete notes in the trash after a number of days": [
 		"Șterge automat notițele din coșul de gunoi după un anumit număr de zile"
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
 	],
 	"Automatically switch theme to match system theme": [
 		"Comută automat tema pentru a se potrivi cu tema sistemului"
@@ -599,6 +671,9 @@
 	],
 	"Block code": [
 		"Bloc de cod"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Aldin"
@@ -702,6 +777,9 @@
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Nu se poate partaja caietul criptat cu destinatarul %s deoarece acesta nu a activat criptarea end-to-end. Acesta poate face acest lucru din ecranul Configurare > Criptare."
 	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
 	"Case sensitive": [
 		"Case sensitive"
 	],
@@ -719,6 +797,9 @@
 	],
 	"Change shortcut for \"%s\"": [
 		"Schimbă scurtătura pentru „%s”"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Caractere"
@@ -741,6 +822,9 @@
 	"Check synchronisation configuration": [
 		"Verifică configurația de sincronizare"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Căsuțe de selecție"
 	],
@@ -749,6 +833,9 @@
 	],
 	"Checked": [
 		"Bifat"
+	],
+	"Checking...": [
+		"Verificare..."
 	],
 	"Checking... Please wait.": [
 		"Se verifică... Te rog să aștepți."
@@ -927,11 +1014,11 @@
 	"Conflicts (attachments)": [
 		"Conflicte (atașamente)"
 	],
-	"Connect to Joplin Cloud": [
-		"Conectare la Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Conectează-te folosind contul tău organizațional"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Facturare consolidată"
@@ -1020,6 +1107,9 @@
 	],
 	"Could not convert notes to Markdown: %s": [
 		"Nu s-au putut converti notițele în Markdown: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"Nu s-au putut exporta notițele: %s"
@@ -1158,6 +1248,9 @@
 	],
 	"Dark": [
 		"Întunecat"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"Dashboard"
@@ -1579,6 +1672,9 @@
 	"Enable encryption": [
 		"Activează criptarea"
 	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
 	"Enable external embeds (e.g. YouTube Videos)": [
 		""
 	],
@@ -1672,14 +1768,17 @@
 	"Encrypted items cannot be modified": [
 		"Elementele criptate nu pot fi editate"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Criptare"
 	],
 	"Encryption Config": [
 		"Configurație de criptare"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Criptarea este: %s"
@@ -1717,7 +1816,10 @@
 	"Enter the code:": [
 		"Introdu codul:"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
+	"Enter the note lock password the backup was created with": [
+		""
+	],
+	"Enter your password to unlock your notes for this session.": [
 		""
 	],
 	"Entering selection mode": [
@@ -1792,6 +1894,9 @@
 	"Export deletion log": [
 		"Exportă jurnal ștergeri"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Exportă profilul"
 	],
@@ -1834,6 +1939,21 @@
 	"Failed to create accessible document: %s": [
 		""
 	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
+		""
+	],
 	"Fatal error:": [
 		"Eroare fatală:"
 	],
@@ -1863,6 +1983,18 @@
 	],
 	"Find: ": [
 		"Găsește: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Finalizează înregistrarea"
@@ -1894,11 +2026,23 @@
 	"Follow link": [
 		"Urmează legătura"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Numai în scop de depanare: exportă profilul pe un card SD extern."
 	],
 	"For example \"%s\"": [
 		"De exemplu, „%s”"
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Pentru informații despre cum să personalizezi comenzile rapide, vizitează %s"
@@ -1926,6 +2070,9 @@
 	],
 	"Full name": [
 		"Nume și prenume"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"General"
@@ -2025,6 +2172,9 @@
 	"Hide password": [
 		"Ascunde parola"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Ascunde atenționarea"
 	],
@@ -2036,6 +2186,9 @@
 	],
 	"Horizontal Rule": [
 		"Linie orizontală"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"Dosar HTML"
@@ -2061,7 +2214,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Dacă un atașament imagine este pe linia proprie și urmat de o linie goală, va fi redat imediat sub sursa lui Markdown."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		""
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2118,8 +2283,14 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"În modul „Manual”, atașamentele sunt descărcate numai atunci când faci clic pe ele. În modul „Auto”, acestea sunt descărcate când deschizi notița. În modul „Mereu”, toate atașamentele sunt descărcate indiferent dacă deschizi notița sau nu."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"În orice comandă, se poate face referire la o notă sau la un caiet de notițe prin titlu sau ID, sau folosind comenzile rapide `$n` sau `$b` pentru nota sau caietul selectat în acel moment. Se poate utiliza `$c` pentru a se referi la elementul selectat în mod curent."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Pentru a face acest lucru, întregul set de date va trebui să fie criptat și sincronizat, așa că cel mai bine este să îl execuți peste noapte.\n\nPentru a începe, te rog să urmezi aceste instrucțiuni:\n\n1. Sincronizează-ți toate dispozitivele.\n2. Fă clic pe „%s”.\n3. Lasă-l să se execute până la finalizare. În timp ce se execută, evită să modifici orice notiță pe celelalte dispozitive, pentru a evita conflictele.\n4. Odată ce sincronizarea este finalizată pe acest dispozitiv, sincronizează toate celelalte dispozitive și las-o să se execute până la finalizare.\n\nImportant: nu trebuie să execuți acest lucru decât O SINGURĂ dată pe un singur dispozitiv."
@@ -2150,6 +2321,9 @@
 	],
 	"Incomplete to-do": [
 		"Sarcini de făcut incomplete"
+	],
+	"Incorrect public key.": [
+		""
 	],
 	"Increase indent level": [
 		"Mărește nivelul de indentare"
@@ -2328,6 +2502,9 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin suportă salvarea locației în care notițele sunt salvate sau create. Dorești să o activezi? Acest lucru poate fi modificat oricând din setări."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Web Clipper permite salvarea paginilor web și a capturilor de ecran din navigatorul tău web în Joplin."
 	],
@@ -2337,11 +2514,20 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Serviciul propriu de sincronizare al Joplin. Oferă de asemenea acces la caracteristici specifice Joplin, cum ar fi publicarea de notițe sau colaborarea la caiete cu alte persoane."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
 	"Keep note history for": [
 		"Păstrează istoricul notițelor pentru"
 	],
 	"Keep notes in the trash for": [
 		"Păstrează notițele în coș pentru"
+	],
+	"Key changed. Click to re-verify": [
+		""
 	],
 	"Keyboard Mode": [
 		"Mod tastatură"
@@ -2458,10 +2644,13 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Fișierul de blocare este deja luat. Dacă știi că nu are loc nicio sincronizare, poți șterge fișierul de blocare de la „%s” și relua operația."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
+		""
+	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
 		""
 	],
 	"Log": [
@@ -2491,6 +2680,9 @@
 	"Make a donation": [
 		"Donează"
 	],
+	"Manage": [
+		""
+	],
 	"Manage master password": [
 		"Gestionează parola master"
 	],
@@ -2517,9 +2709,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Administrează profilurile. Poți redenumi sau șterge profiluri. Profilul activ nu poate fi șters."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Gestionează configurația E2EE. Comenzile sunt `enable`, `disable`, `decrypt`, `status`, `decrypt-file` și `target-status`."
 	],
 	"Manual": [
 		"Manual"
@@ -2586,6 +2775,9 @@
 	],
 	"Medium": [
 		"Medie"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Minimizează"
@@ -2775,6 +2967,9 @@
 	"No plugins are installed.": [
 		"Niciun plugin instalat."
 	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
 	"No resources!": [
 		"Fără resurse!"
 	],
@@ -2883,7 +3078,7 @@
 	"Note list style": [
 		"Stilul listei de notițe"
 	],
-	"Note lock password, auto lock": [
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
 	],
 	"Note not published: %s": [
@@ -2916,6 +3111,9 @@
 	"Notebook list growth factor": [
 		"Factor de mărire listă caiete de notițe"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Caiet: %s"
 	],
@@ -2936,6 +3134,9 @@
 	],
 	"Notes can only be created within a notebook.": [
 		"Notițele pot fi create numai în cadrul unui caiet de notițe."
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
 	],
 	"Notifications": [
 		"Notificări"
@@ -2978,6 +3179,9 @@
 	],
 	"One of your master keys use an obsolete encryption method.": [
 		"Una dintre cheile dvs. master utilizează o metodă de criptare învechită."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Unul sau mai multe elemente sunt criptate și este posibil să fie necesar să furnizezi o parolă master. Pentru a face acest lucru, te rog să tastezi `e2ee decrypt`. Dacă ai furnizat deja parola, elementele criptate sunt decriptate în fundal și vor fi disponibile în curând."
@@ -3111,6 +3315,9 @@
 	"Path:": [
 		"Cale:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"Fișier PDF"
 	],
@@ -3152,6 +3359,12 @@
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
 		""
 	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
 		"Te rog ia aminte că dacă este vorba de un caiet de notițe mare, este posibil să dureze câteva minute pentru ca toate notițele să apară pe dispozitivul destinatarului."
 	],
@@ -3187,6 +3400,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Te rog să aștepți descărcarea și decriptarea tuturor atașamentelor. De asemenea, poți comuta la %s pentru a edita notița."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Te rog așteaptă cât timp se încarcă pagina de autentificare a organizației tale..."
@@ -3256,6 +3478,9 @@
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Apasă scurtătura și apoi apasă ENTER. Sau apasă BACKSPACE pentru a șterge scurtătura."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
 		"Apasă pentru a seta parola de decriptare."
@@ -3332,8 +3557,20 @@
 	"Proxy URL": [
 		"URL proxy"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Pereche de chei publice-private:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Publică notița"
@@ -3356,8 +3593,31 @@
 	"Published at URL: %s": [
 		"Publicat la URL: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Publică o notiță pe un server Joplin sau în Cloud-ul Joplin"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		"",
+		""
 	],
 	"QR Code": [
 		"Cod QR"
@@ -3371,8 +3631,14 @@
 	"Re-download model": [
 		"Descarcă din nou modelul"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Re-criptează datele"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Re-criptare"
@@ -3448,6 +3714,9 @@
 	],
 	"Rejecting share...": [
 		"Se respinge partajarea..."
+	],
+	"Reload": [
+		""
 	],
 	"Remove": [
 		"Șterge"
@@ -3527,10 +3796,7 @@
 	"Reports": [
 		"Rapoarte"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
 		""
 	],
 	"Reset AI token usage counters?": [
@@ -3596,6 +3862,12 @@
 	"Reverses the sorting order.": [
 		"Inversează ordinea sortării."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
 	"Revision:": [
 		"Revizie:"
 	],
@@ -3634,6 +3906,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Modul safe este activ în prezent. Notă redarea și toate plugin-urile sunt temporar dezactivate."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Salvează"
@@ -3821,6 +4099,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Scurtăturile nu sunt disponibile în modul CLI."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Afișează avansat"
 	],
@@ -3860,6 +4141,9 @@
 	"Show sort order buttons": [
 		"Afișează butoanele de ordonare"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Afișează pictograma în zona de notificări"
 	],
@@ -3887,10 +4171,16 @@
 	"Sign up to Joplin Cloud": [
 		"Creează cont Joplin Cloud"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Mărime"
 	],
 	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3917,6 +4207,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Unele atașamente trebuie să fie descărcate. Setează module de descărcare al atașamentelor la „mereu” și încearcă din nou."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Unele elemente nu pot fi decriptate."
 	],
@@ -3928,6 +4224,12 @@
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Unele elemente nu au putut fi sincronizate. Te rog încearcă să le sincronizezi mai întâi."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
 	],
 	"Something went wrong.": [
 		""
@@ -4139,6 +4441,9 @@
 	"Synchronisation is already in progress.": [
 		"Sincronizarea este deja în progres."
 	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
 	"Synchronisation Status": [
 		"Starea sincronizării"
 	],
@@ -4147,6 +4452,24 @@
 	],
 	"Synchronisation target: %s (%s)": [
 		"Destinație sincronizare: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
 	],
 	"Synchronise": [
 		"Sincronizează"
@@ -4238,6 +4561,9 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"Comanda „%s” este disponibilă doar în modul GUI"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Parola implicită a administratorului este nesigură și nu a fost schimbată! [Change it now](%s)"
 	],
@@ -4270,6 +4596,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Echipa Joplin a verificat acest plugin și acesta îndeplinește standardele noastre de securitate și performanță."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Cheile cu aceste ID-uri sunt folosite pentru a cripta unele dintre elementele dvs., însă aplicația nu are în prezent acces la ele. Este probabil ca acestea să fie descărcate în cele din urmă prin sincronizare."
 	],
@@ -4291,7 +4620,13 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Cheile master cu aceste ID-uri sunt utilizate pentru a cripta unele dintre elementele dvs., însă aplicația nu are în prezent acces la ele. Este probabil ca acestea să fie descărcate în cele din urmă prin sincronizare."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		""
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
@@ -4303,15 +4638,34 @@
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Notița „%s” a fost restaurată cu succes în caietul „%s”."
 	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"Notița a fost convertită în Markdown și notița originală a fost mutată în coșul de gunoi",
-		"Notițele au fost convertite în Markdown și notițele originale au fost mutate în coșul de gunoi",
-		"Notițele au fost convertite în Markdown și notițele originale au fost mutate în coșul de gunoi"
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		""
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4324,6 +4678,9 @@
 	],
 	"The notebook could not be saved: %s": [
 		"Caietul de notițe nu a puut fi salvat: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"Notițele au fost importante: %s"
@@ -4340,8 +4697,17 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		""
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Destinatarul nu a putut fi eliminat din listă. Te rog să încerci din nou.\n\nEroarea a fost: „%s”"
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Destinația de sincronizare nu poate fi schimbată din următorul motiv: %s\n\nDacă problema nu poate fi rezolvată, va trebui să cureți datele mai întâi, urmând următoarele instrucțiuni:\n\n%s"
@@ -4351,6 +4717,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Destinația de sincronizare trebuie să fie actualizată. Apasă pe acest banner pentru a continua."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Lipsește parola de sincronizare."
@@ -4400,11 +4772,23 @@
 	"There was an error downloading this attachment:": [
 		"A apărut o eroare la descărcarea acestui atașament:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Sincronizarea acestor elemente a eșuat și au fost marcate ca „ignorate”. Astfel ele nu vor mai cauza apariția atenționărilor de sincronizare, dar nici nu vor fi sincronizate. Pentru a nu le marca ca ignorate, apasă pe „reîncearcă”."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"Aceste elemente vor rămâne pe dispozitiv, dar nu vor fi încărcate în destinația de sincronizare. Pentru a găsi aceste elemente, caută fie titlul, fie ID-ul (care este afișat în paranteze mai sus)."
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		"Aceste plugin-uri îmbunătățesc funcția de redare Markdown cu caracteristici suplimentare. Te rog să reții că, deși aceste caracteristici ar putea fi utile, ele nu sunt Markdown standard și, prin urmare, cele mai multe dintre ele vor funcționa numai în Joplin. În plus, unele dintre ele sunt *incompatibile* cu editorul WYSIWYG. Dacă deschizi o notiță care utilizează unul dintre aceste plugin-uri în acel editor, vei pierde formatarea plugin-ului. Mai jos este indicat ce plugin-uri sunt compatibile sau nu cu editorul WYSIWYG."
@@ -4421,6 +4805,27 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Acest token de autorizare este necesar doar pentru a permite aplicațiilor terțe părți să acceseze Joplin."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Acest desen poate avea modificări nesalvate."
 	],
@@ -4436,12 +4841,30 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Acesta este un instrument avansat de listare al atașamentelor care sunt legate la notițele tale. Te rog să fii atent dacă intenționezi să ștergi vreunul din ele, deoarece acestea nu pot fi restaurate ulterior."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"",
 		"",
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4454,10 +4877,16 @@
 		"Aceste notițe nu au putut fi duplicate: %s",
 		"Aceste notițe nu au putut fi duplicate: %s"
 	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
 	"This note could not be moved: %s": [
 		"Această notiță nu a putut fi mutată: %s",
 		"Aceste notițe nu au putut fi mutate: %s",
 		"Aceste notițe nu au putut fi mutate: %s"
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		""
 	],
 	"This note does not have geolocation information.": [
 		"Această notă nu conține informații despre geolocalizare."
@@ -4477,11 +4906,17 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		""
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
-	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Această notiță este în format HTML. Convertește-o în Markdown pentru a o putea edita mai ușor."
+	],
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
 		""
@@ -4503,6 +4938,12 @@
 	],
 	"This subfolder of the trash has no notes.": [
 		"Acest sub-dosar din coșul de gunoi nu conține notițe."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Acest lucru va permite ca Joplin să ruleze în fundal. Se recomandă să  această setare pentru ca notele dvs. să fie sincronizate în mod constant, reducând astfel numărul de conflicte."
@@ -4555,6 +4996,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Pentru a ieși din modul linie de comandă, apasă ESCAPE"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Pentru a sorta notițele manual, ordinea trebuie sa fie schimbată în „%s” în meniu „%s” > „%s”"
 	],
@@ -4566,6 +5010,9 @@
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Pentru a reîncerca decriptarea acestor elemente. Rulează `e2ee decrypt --retry-failed-items`"
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"Pentru a funcționa corect, aplicația are nevoie de următoarele permisiuni. Te rog să le activezi din setările telefonului tău în Aplicații > Joplin > Permisiuni"
@@ -4717,6 +5164,9 @@
 	"Unknown platform": [
 		"Platformă necunoscută"
 	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
 	"Unlock": [
 		""
 	],
@@ -4755,9 +5205,6 @@
 	],
 	"Untitled": [
 		"Fără nume"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Actualizează"
@@ -4810,6 +5257,9 @@
 	"Upgrade to 100 GB": [
 		""
 	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
 	"Upload photo": [
 		"Încarcă fotografie"
 	],
@@ -4836,6 +5286,9 @@
 	],
 	"Use the legacy Markdown editor": [
 		"Folosește editorul Markdown învechit"
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Folosește această opțiune pentru a reconstrui indexul de căutare dacă există o problemă cu căutarea. Poate dura mult timp, în funcție de numărul de notițe."
@@ -4867,6 +5320,9 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		""
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		"Verifică-ți identitatea"
 	],
@@ -4890,6 +5346,9 @@
 	],
 	"Viewer font size": [
 		"Mărime font vizualizator"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4917,6 +5376,9 @@
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Atenție: nu toate resursele sunt afișate din motive de performanță (limită: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Dispunem de un sistem pentru raportarea și eliminarea plugin-urilor problematice."
@@ -4975,6 +5437,15 @@
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"Atunci când este activată, aplicația va scana atașamentele și va extrage textul din ele. Acest lucru îți va permite să cauți text în atașamente."
 	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
 	"Window unresponsive.": [
 		"Fereastra nu răspunde."
 	],
@@ -4986,6 +5457,9 @@
 	],
 	"Y": [
 		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"da"
@@ -5008,6 +5482,9 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Rulezi versiunea Intel a Joplin pe un procesor cu siliciu Apple. Descarcă versiunea pentru procesoare Apple pentru o performanță mai mare."
 	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Nu ai niciun caiet de notițe."
 	],
@@ -5029,6 +5506,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Nu ai putut să te conectezi la Joplin Cloud. Te rog verifică-ți datele de conectare și încearcă din nou. Eroare:"
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		"Contul tău nu are acces la această funcție"
 	],
@@ -5045,6 +5525,12 @@
 		""
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [

@@ -3,18 +3,34 @@
 		"“%s”, işlemler için gerekli olan “%s” özelliğini barındırmıyor."
 	],
 	"%d card": [
+		"%d kart",
+		"%d kart"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		"",
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
+	"%d connection": [
+		"%d bağlantı",
+		"%d bağlantı"
 	],
 	"%d day": [
 		"%d gün",
 		"%d gün"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"%d düzenleme uygulandı, %d düzenleme otomatik olarak uygulanamadı."
 	],
 	"%d edit(s) applied.": [
-		""
+		"%d düzenleme uygulandı."
 	],
 	"%d GB": [
 		"%d GB"
@@ -26,6 +42,14 @@
 		"%d saat",
 		"%d saat"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -35,6 +59,14 @@
 	"%d minute": [
 		"%d dakika",
 		"%d dakika"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"not defterinde %d not",
+		"not defterinde %d not"
 	],
 	"%d note matches this pattern. Delete it?": [
 		"Bu desene uyan %d not var. Silinsin mi?",
@@ -48,13 +80,16 @@
 		"%d fotoğraf çekildi"
 	],
 	"%d sections found": [
-		""
+		"%d bölüm bulundu"
 	],
 	"%s": [
 		"%s"
 	],
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
 		"%s (%s) yüklenemedi: %s"
@@ -65,11 +100,17 @@
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
 	"%s (pre-release)": [
 		"%s (ön-sürüm)"
 	],
 	"%s - Copy": [
 		"%s - Kopyala"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -84,7 +125,7 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s adet öğe araç çubuğuna taşındı"
 	],
 	"%s cannot be greater than %s": [
 		"%s, %s değerinden büyük olamaz"
@@ -95,20 +136,37 @@
 	"%s from %s": [
 		"%s , şundan: %s"
 	],
-	"%s input / %s output tokens used.": [
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
 		""
+	],
+	"%s input / %s output tokens used.": [
+		"%s giriş / %s çıkış tokenı kullanıldı."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"%s pek çok dosyanın senkronu için optimize bir değil, bu sebeple ilk senkronizasyon zaman alabilir."
 	],
+	"%s moved down": [
+		"%s aşağı taşındı"
+	],
 	"%s moved up": [
-		""
+		"%s yukarı taşındı"
 	],
 	"%s must be a valid whole number": [
 		"%s geçerli bir tamsayı olmalıdır"
 	],
+	"%s removed from toolbar": [
+		"%s araç çubuğundan kaldırıldı"
+	],
 	"%s tab opened": [
 		"%s sekme açık"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -153,11 +211,14 @@
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(İptal edildi)"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(boş — düzenlemek için çift tıklayın)"
 	],
 	"(empty)": [
-		""
+		"(boş)"
 	],
 	"(In plugin: %s)": [
 		"(Şu eklentide: %s)"
@@ -165,20 +226,35 @@
 	"(level %d)": [
 		"(seviye %d)"
 	],
+	"(no message)": [
+		"(mesaj yok)"
+	],
+	"(no title)": [
+		"(başlık yok)"
+	],
 	"(None)": [
 		"(Hiçbiri)"
 	],
 	"(Read-only)": [
 		"(Salt-okunur)"
 	],
+	"(untitled)": [
+		"(başlıksız)"
+	],
 	"(wysiwyg: %s)": [
 		"(ne görürsen onu alırsın: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
 	],
 	"(You may disable this prompt in the options)": [
 		"(Ayarlardan bu istemi kapatabilirsiniz)"
 	],
 	"+ Group": [
-		""
+		"+ Grup"
+	],
+	"+ Text": [
+		"+ Metin"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- Kamera: fotoğraf çekimi ve fotoğrafın nota eklenebilmesi için."
@@ -189,8 +265,12 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- Depolama: notlara dosya eklenmesine ve dosya sistemi senkronizasyonunun etkinleştirilmesine izin vermek için."
 	],
+	"1 day": [
+		"1 gün",
+		"%d gün"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"14 günlük ücretsiz deneme. Deneme süresi boyunca istediğiniz zaman iptal edebilir ve ücretlendirilmezsiniz."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
 		"<tag-command> [note] öğesine [tag] koymak yada silmek için “add”, “remove”, “list”, veya “notetags” kullanabilirsiniz, [tag] ile iliştirilmiş notları listeler veya [note] ile iliştirilmiş etiketleri listeler. `tag list` komutu ile tüm kullanılabilinir etiketleri listeleyebilirsiniz. (-l kullanarak uzun versiyona ulaşabilirsiniz)."
@@ -210,8 +290,11 @@
 	"A new update (%s) is available": [
 		"Yeni bir güncelleme (%s) mevcut"
 	],
-	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"Joplin penceresini açıp kapatan sistem genelinde geçerli bir klavye kısayolu. Joplin odakta değilken bile çalışır. Örnek: CommandYaDaControl+Shift+J. Devre dışı bırakmak için boş bırakın."
 	],
 	"A3": [
 		"A3"
@@ -259,13 +342,13 @@
 		"Erişim reddedildi: Lütfen parolanızı ve/veya kullanıcı adınızı yeniden girin"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"Notlarınıza herhangi bir web tarayıcısından %s adresinden erişin."
 	],
 	"Accessible": [
-		""
+		"Erişilebilir"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"Erişilebilirlik modu, erişilebilir PDF'ler oluşturulmasını sağlayan ek bilgiler kaydeder. Veritabanı boyutunu sayfa başına yaklaşık 10-20 KB artırır."
 	],
 	"Account": [
 		"Hesap"
@@ -288,8 +371,11 @@
 	"Actual Size": [
 		"Asıl Boyut"
 	],
+	"Add a group": [
+		"Grup ekle"
+	],
 	"Add a text card": [
-		""
+		"Yeni bir metin kartı ekle"
 	],
 	"Add body": [
 		"Gövde Ekle"
@@ -301,7 +387,7 @@
 		"Yeni bir şey ekle"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Notu beyaz tahtaya ekle..."
 	],
 	"Add or remove tags:": [
 		"Etiket ekle veya kaldır:"
@@ -325,11 +411,15 @@
 		"Nota ekle"
 	],
 	"Added %d word": [
-		"",
-		""
+		"%d kelime eklendi",
+		"%d kelime eklendi"
 	],
 	"Added new: %s": [
 		"Yeni bir %s eklendi"
+	],
+	"Added tag: %s": [
+		"Etiket eklendi: %s",
+		"Etiket eklendi: %s"
 	],
 	"Adds tag": [
 		"Etiket ekler"
@@ -350,19 +440,22 @@
 		"Gelişmiş araçlar"
 	],
 	"AI": [
-		""
+		"AI"
 	],
 	"AI Chat": [
-		""
+		"Yapay zekâ sohbeti"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"Yapay zekâ özellikleri devre dışı. Bunları Ayarlar → Yapay zekâ bölümünden etkinleştirin."
+	],
+	"AI is disabled": [
+		"Yapay zekâ devre dışı"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"Yapay zekâ, düşük kaliteli modda çalışıyor — aylık kullanım sınırı aşıldı. Krediler 30 günlük dönemler halinde yenilenir veya"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"Yapay zekâ kullanımı aylık kullanım sınırınızı aştı — yanıtlar düşük kaliteli bir model kullanıyor. Krediler 30 günlük dönemler halinde yenilenir. %s adresinden daha fazla kredi satın alabilirsiniz."
 	],
 	"all": [
 		"tümü"
@@ -376,35 +469,71 @@
 	"All notes": [
 		"Tüm notlar"
 	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		"Bu etiketle ilişkili tüm notlar kalacak, ancak etiket tüm notlardan kaldırılacaktır."
+	],
 	"All potential ports are in use - please report the issue at %s": [
 		"Tüm potensiyel portlar kullanımdadır - lütfen %s hata bildirimi yapınız"
 	],
 	"All shared folders:": [
 		"Tüm paylaşılan klasörler:"
 	],
+	"Allow creating notebooks": [
+		"Not defteri oluşturmaya izin ver"
+	],
+	"Allow creating notes": [
+		"Not oluşturmaya izin ver"
+	],
 	"Allow editing tags on notes": [
-		""
+		"Notlardaki etiketlerin düzenlenmesine izin ver"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"Geçerli notun düzenlenmesine izin ver (yalnızca sohbet panelinde)"
+	],
+	"Allow listing notebooks": [
+		"Not defterlerini listelemeye izin ver"
 	],
 	"Allow listing tags": [
+		"Etiketlerin listelenmesine izin ver"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"Görüntülerin okunmasına izin ver"
+	],
+	"Allow reading notes": [
+		"Notları okumaya izin ver"
 	],
 	"Allow remote AI providers": [
-		""
+		"Uzak yapay zekâ sağlayıcılarına izin ver"
+	],
+	"Allow searching notes": [
+		"Notlarda arama yapmaya izin ver"
 	],
 	"Allow semantic search of notes": [
+		"Notlarda anlamsal aramaya izin ver"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"Notları çöp kutusuna taşımaya izin ver"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Notları güncellemeye izin ver"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
 		"Mobil eklentilerde hata ayıklamayı etkinleştir. Detaylar için %s ."
 	],
 	"Already have an account? Log in": [
-		""
+		"Zaten bir hesabınız var mı? Giriş yapın"
 	],
 	"Also displays unset and hidden config variables.": [
 		"Ayrıca ayarlanmamış ve gizlenmiş yapılandırma değişkenlerini de görüntüler."
@@ -434,7 +563,7 @@
 		"\"%s\" not defteri belirlenemedi. Lütfen kısa not defteri id'sini kullanın. \"ti\" a basarak kısa not defteri id'sini görebilirsiniz"
 	],
 	"An autosaved drawing was found. Attach a copy of it to the note?": [
-		"Otomatik kaydedilmiş bir çizim bulundu. Not'a bunun kopyasını iliştirmek ister misiniz?"
+		"Otomatik kaydedilmiş bir çizim bulundu. Bir kopyası nota eklensin mi?"
 	],
 	"An error occurred: %s": [
 		"Bir hata oluştu: %s"
@@ -446,13 +575,13 @@
 		"Android API Level'ı: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
 		"Bu adrese gönderilen her e-posta bir nota dönüştürülecek ve koleksiyonunuza eklenecektir. Not Gelen Kutusu not defterine kaydedilecektir"
 	],
 	"API key": [
-		""
+		"API anahtarı"
 	],
 	"Appearance": [
 		"Görünüm"
@@ -460,8 +589,14 @@
 	"Application": [
 		"Uygulama"
 	],
+	"Applications": [
+		"Uygulamalar"
+	],
 	"Apply": [
 		"Uygula"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Standart araç çubuğu görünümüne geri dönmek istediğinizden emin misiniz?\nBu işlem geri alınamaz."
@@ -481,14 +616,17 @@
 	"Aritim Dark": [
 		"Aritim Dark"
 	],
+	"Arrow at source": [
+		"Kaynakta ok"
+	],
 	"Arrow at target": [
-		""
+		"Hedefte ok"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"Bu not hakkında soru sorun veya bir değişiklik isteyin…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"Bu not hakkında soru sorun veya değişiklik isteyin. İsteği bu seçimle sınırlandırmak için önce düzenleyicide metni seçin."
 	],
 	"Associated tags:": [
 		"Tanımlı etiketler:"
@@ -523,6 +661,9 @@
 	"Attachment download behaviour": [
 		"Ek indirme davranışı"
 	],
+	"Attachment: %s. Size: %s": [
+		"Ek: %s. Boyut: %s"
+	],
 	"Attachments": [
 		"Ek Dosyalar"
 	],
@@ -530,13 +671,16 @@
 		"Eklenti dosyası indirilemedi"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"Dikkat: Parolanızı sıfırladıktan sonra mevcut parolanızla şifrelenmiş hiçbir verinin şifresi çözülemeyecektir. Şifrelenmiş tüm paylaşılan not defterlerinin paylaşımı da kaldırılacaktır. Bu nedenle not defteri sahibinden not defterini sizinle tekrar paylaşmasını isteyin."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"Dikkat: Bu konumu değiştirirseniz, senkronize etmeden önce tüm içeriğinizi kopyaladığınızdan emin olun, aksi takdirde tüm dosyalar kaldırılır! Daha fazla bilgi için SSS bölümüne bakın: %s"
 	],
 	"Authentication was not completed (did not receive an authentication token).": [
 		"Yetkilendirme tamamlanmadı (yetkilendirme anahtarı karşılanmadı)"
+	],
+	"Authorisation required": [
+		"Yetkilendirme gerekli"
 	],
 	"Authorisation token:": [
 		"Yetkilendirme anahtarı:"
@@ -546,9 +690,6 @@
 	],
 	"Auto": [
 		"Otomatik"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"Silmek için devre dışı bırakılmış hesapları otomatik olarak ekle"
@@ -568,17 +709,23 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"Çöp kutusundaki notları belirli bir gün ardından siler"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"Temayı system temasına göre otomatik olarak değiştir"
+	],
+	"Available": [
+		"Kullanılabilir"
 	],
 	"Back": [
 		"Geri"
 	],
 	"Back to %s": [
-		""
+		"%s bölümüne dön"
 	],
 	"Base URL": [
-		""
+		"Temel/Ana URL"
 	],
 	"Basic": [
 		"Temel"
@@ -586,11 +733,17 @@
 	"Beta": [
 		"Beta"
 	],
+	"Bidirectional": [
+		"Çift yönlü"
+	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"Yıllık olarak faturalandırılır (kullanıcı başına yıllık %s)."
 	],
 	"Block code": [
 		"Blok kod"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Kalın"
@@ -608,7 +761,7 @@
 		"Maddeli liste"
 	],
 	"buy more credits": [
-		""
+		"daha fazla kredi satın alın"
 	],
 	"by %s": [
 		"%s tarafından"
@@ -646,11 +799,17 @@
 	"Cannot access %s": [
 		"%s erişilemiyor"
 	],
+	"Cannot change a locked note": [
+		"Kilitli bir not değiştirilemez"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"Oturum kilitliyken kilitli bir not değiştirilemez"
 	],
 	"Cannot change encrypted item": [
 		"Şifrelenmiş öğe değiştirilemiyor"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Kilitli not dönüştürülemiyor: \"%s\""
 	],
 	"Cannot convert read-only item: \"%s\"": [
 		"Salt okunur öğe dönüştürülemiyor: “%s”"
@@ -691,14 +850,20 @@
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
 		"%s \"%s\" kaydedilemedi, çünkü bu hesap için izin verilen limitten (%s) daha büyük"
 	],
+	"Cannot share": [
+		"Paylaşılamıyor"
+	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Şifrelenmiş not defteri %s ile paylaşılamadı, çünkü alıcı uçtan uca şifreleme aktifleştirmemiş. Ayarlar > Şifreleme kısmından bu ayarı açabilir."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"Büyük küçük harf duyarlı"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"Bazı Markdown biçimlendirmeleri artık düzenleyicide varsayılan olarak işleniyor. Örneğin, **kalın** ifadesi gerçekten kalın metin olarak görüntülenecek. Bu davranışı Ayarlar'ın \"Düzenleyici\" bölümünden değiştirebilirsiniz."
 	],
 	"Change application layout": [
 		"Ugulama görünümünü değiştir"
@@ -706,11 +871,20 @@
 	"Change language": [
 		"Dil değiştir"
 	],
+	"Change master password": [
+		"Ana parolayı değiştir"
+	],
+	"Change note lock password": [
+		"Not kilitleme parolasını değiştir"
+	],
 	"Change ratio": [
 		"Oranı değiştir"
 	],
 	"Change shortcut for \"%s\"": [
 		"\"%s\" için kısayolu değiştir"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Karakter"
@@ -718,8 +892,11 @@
 	"Characters excluding spaces": [
 		"Karakter (boşluklar hariç)"
 	],
+	"Chat message": [
+		"Sohbet mesajı"
+	],
 	"Chat provider": [
-		""
+		"Sohbet sağlayıcısı"
 	],
 	"Check": [
 		"Onayla"
@@ -727,20 +904,32 @@
 	"Check elements to display in the toolbar": [
 		"Araç çubuğunda görüntülenecek öğeleri kontrol edin"
 	],
+	"Check for updates": [
+		"Güncellemeleri kontrol et"
+	],
 	"Check for updates...": [
 		"Güncellemeleri kontrol et..."
 	],
 	"Check synchronisation configuration": [
 		"Senkronizasyon yapılandırmasını kontrol et"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Onay Kutusu"
+	],
+	"Checkbox completion": [
+		"Onay kutusu tamamlanması"
 	],
 	"Checkbox list": [
 		"Onay Kutusu listesi"
 	],
 	"Checked": [
 		"Onaylı"
+	],
+	"Checking...": [
+		"Kontrol ediliyor..."
 	],
 	"Checking... Please wait.": [
 		"Kontrol ediliyor... Lütfen bekleyin."
@@ -764,7 +953,7 @@
 		"Aramayı temizle"
 	],
 	"Clears the console output.": [
-		""
+		"Konsol çıktısını temizler."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
 		"Notu geri yükleme için şuna tıklayın: \"%s\". %s isimli not defterine kopyalanacak. Notun güncel versiyonunun yeri değiştirilmeyecek ya da üzerinde değişiklik yapılmayacak."
@@ -773,7 +962,7 @@
 		"Notla yeni bir sesli not eklemek için 'başlat'a tıklayın."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"Markdown düzenleyicisine geçmek ve JSON’ı elle düzeltmek için araç çubuğundaki göz simgesine tıklayın."
 	],
 	"Click to add tags...": [
 		"Etiket eklemek için tıklayın..."
@@ -797,7 +986,7 @@
 		"Yan menüyü kapat"
 	],
 	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
-		"Uygulamayı kapatın, ardından \"%s\" klasöründeki profilinizi silin, ve de uygulamayı yeniden başlatın. Bunları yapmadan once tüm notlarınızı JEX biçiminde dışları aktarmayı unutmayın."
+		"Uygulamayı kapatın, ardından \"%s\" klasöründeki profilinizi silin ve uygulamayı yeniden başlatın. Önce tüm notlarınızı JEX olarak dışa aktararak yedek aldığınızdan emin olun."
 	],
 	"Close Window": [
 		"Pencereyi Kapat"
@@ -899,10 +1088,10 @@
 		"Onayla"
 	],
 	"Confirm credentials": [
-		""
+		"Kimlik bilgilerini onayla"
 	],
 	"Confirm password cannot be empty": [
-		"Şifre boş olamaz"
+		"Parola boş olamaz"
 	],
 	"Confirm password:": [
 		"Parolayı doğrula:"
@@ -919,11 +1108,11 @@
 	"Conflicts (attachments)": [
 		"Çakışmalar (ek dosyalar)"
 	],
-	"Connect to Joplin Cloud": [
-		"Joplin Cloud'a bağlan"
-	],
 	"Connect using your organisation account": [
 		"Kuruluş hesabınızı kullanarak bağlanın"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Birleştirilmiş faturalandırma"
@@ -941,6 +1130,9 @@
 	"Continue": [
 		"Devam et"
 	],
+	"Continue?": [
+		"Devam edilsin mi?"
+	],
 	"Control character": [
 		"Kontrol karakteri"
 	],
@@ -948,7 +1140,7 @@
 		"Dönüştür"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"Bu kartı Joplin notuna dönüştür"
 	],
 	"Convert to Markdown": [
 		"Markdown'a dönüştür"
@@ -961,6 +1153,9 @@
 	],
 	"Converting speech to text...": [
 		"Ses metne dönüştürülüyor..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"Bu eke ait Markdown bağlantısını kopyalar"
 	],
 	"Copy": [
 		"Kopyala"
@@ -1011,6 +1206,9 @@
 	"Could not convert notes to Markdown: %s": [
 		"Notlar Markdown'a dönüştürülemedi: %s"
 	],
+	"Could not delete conversation.": [
+		""
+	],
 	"Could not export notes: %s": [
 		"Notlar dışarı aktarılamadı: %s"
 	],
@@ -1042,7 +1240,7 @@
 		"Yeni bir not defteri oluşturur"
 	],
 	"Create accessible document": [
-		""
+		"Erişilebilir belge oluştur"
 	],
 	"Create new notebook": [
 		"Yeni bir not defteri oluştur"
@@ -1059,6 +1257,9 @@
 	"Create user": [
 		"Kullanıcı oluştur"
 	],
+	"Create whiteboard": [
+		"Beyaz tahta oluştur"
+	],
 	"Created": [
 		"Oluşturuldu"
 	],
@@ -1070,6 +1271,12 @@
 	],
 	"Created locally": [
 		"Yerel olarak oluşturuldu"
+	],
+	"Created note: %s": [
+		"Not oluşturuldu: %s"
+	],
+	"Created notebook: %s": [
+		"Not defteri oluşturuldu: %s"
 	],
 	"Created remote items: %d.": [
 		"Oluşturulan uzak öğeler: %d."
@@ -1149,6 +1356,9 @@
 	"Dark": [
 		"Karanlık"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		"Kontrol Paneli"
 	],
@@ -1180,13 +1390,16 @@
 		"Tarayıcı tarafından oluşturulan belgeler için kullanılacak varsayılan başlık."
 	],
 	"Default view / edit state": [
-		""
+		"Varsayılan görüntüleme / düzenleme durumu"
 	],
 	"Default: %s": [
 		"Varsayılan: %s"
 	],
 	"Delete": [
 		"Sil"
+	],
+	"Delete attachment": [
+		"Eki sil"
 	],
 	"Delete attachment \"%s\"?": [
 		"\"%s\" eki silinsin mi?"
@@ -1230,6 +1443,9 @@
 	"Delete selected notes": [
 		"Seçili notları sil"
 	],
+	"Delete tag \"%s\"?": [
+		"\"%s\" etiketi silinsin mi?"
+	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
 		"Gelen Kutusu not defteri silinsin mi?\n\nGelen kutusu not defterini silerseniz, yakın zamanda gönderilen tüm e-postalar kaybolabilir."
 	],
@@ -1244,6 +1460,9 @@
 	],
 	"Deleted local items: %d.": [
 		"Silinen yerel öğeler: %d."
+	],
+	"Deleted note": [
+		"Not silindi"
 	],
 	"Deleted remote items: %d.": [
 		"Silinen uzaktaki öğeler: %d."
@@ -1262,6 +1481,9 @@
 	],
 	"Deletes the notes without asking for confirmation.": [
 		"Onay istemeden notları siler."
+	],
+	"Deletes this attachment": [
+		"Bu eki siler"
 	],
 	"Deletion log": [
 		"Silinme geçmişi"
@@ -1290,14 +1512,20 @@
 	"Disable": [
 		"Pasif"
 	],
+	"Disable %s": [
+		"%s özelliğini devre dışı bırak"
+	],
 	"Disable encryption": [
 		"Şifrelemeyi devre dışı bırak"
+	],
+	"Disable it": [
+		"Devre dışı bırak"
 	],
 	"Disable safe mode and restart": [
 		"Güvenli modu kapatıp yeniden başlat"
 	],
 	"Disable synchronisation": [
-		"Senkronizasyonu kapat"
+		"Senkronizasyonu devre dışı bırak"
 	],
 	"Disable Web Clipper Service": [
 		"Web Alıntılama Servisini Kapat"
@@ -1369,7 +1597,10 @@
 		"Paylaşım alıcısının paylaşılan not defterine yazmasına izin verme. Yalnızca `ekle` alt komutu için geçerlidir."
 	],
 	"Don't have an account yet?": [
-		""
+		"Henüz bir hesabınız yok mu?"
+	],
+	"Don't show again": [
+		"Bir daha gösterme"
 	],
 	"Don't show this message again": [
 		"Bu mesajı bir daha görüntüleme"
@@ -1381,7 +1612,7 @@
 		"Tamam"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"Bu eki açmak için iki kez dokunun. Ayrıntıları genişletmek veya daraltmak için uzun basın."
 	],
 	"Download": [
 		"İndirme"
@@ -1390,10 +1621,10 @@
 		"Tarayıcınız için uygun uzantıyı indirin ve yükleyin:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"GitHub Releases'dan indirin"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Joplin Android deposundan indirin"
 	],
 	"Download it now": [
 		"Şimdi indir"
@@ -1416,11 +1647,14 @@
 	"Downloading resources...": [
 		"Kaynaklar indiriliyor..."
 	],
+	"Downloading…": [
+		"İndiriliyor…"
+	],
 	"Dracula": [
 		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"Grubu taşımak için sürükleyin"
 	],
 	"Draw picture": [
 		"Çizim yap"
@@ -1438,7 +1672,7 @@
 		"Dropbox Girişi"
 	],
 	"Due": [
-		"Şu tarihe kadar:"
+		"Şu tarihe kadar: "
 	],
 	"due date": [
 		"şu tarihe kadar"
@@ -1468,7 +1702,10 @@
 		"Zengin metin biçimiyle düzenle"
 	],
 	"Edit link": [
-		"Link'i düzenle"
+		"Bağlantıyı düzenle"
+	],
+	"Edit mode": [
+		"Düzenleme modu"
 	],
 	"Edit note.": [
 		"Notu düzenle."
@@ -1484,6 +1721,9 @@
 	],
 	"Edit tag": [
 		"Etiketi düzenle"
+	],
+	"Editing": [
+		"Düzenleniyor"
 	],
 	"Editor": [
 		"Düzenleyici"
@@ -1531,7 +1771,7 @@
 		"E-posta"
 	],
 	"Embedding index": [
-		""
+		"Gömme (Embedding) dizini"
 	],
 	"emphasised text": [
 		"vurgulanan metin"
@@ -1541,6 +1781,9 @@
 	],
 	"Enable": [
 		"Etkinleştir"
+	],
+	"Enable %s": [
+		"%s özelliğini etkinleştir"
 	],
 	"Enable ++insert++ syntax": [
 		"++insert++ söz dizimini etkinleştir"
@@ -1557,6 +1800,9 @@
 	"Enable ABC musical notation support": [
 		"ABC müzik notasyon desteğini etkinleştir"
 	],
+	"Enable AI features": [
+		"Yapay zekâ özelliklerini etkinleştir"
+	],
 	"Enable audio player": [
 		"Ses / Müzik oynatıcıyı aktifleştir"
 	],
@@ -1569,8 +1815,11 @@
 	"Enable encryption": [
 		"Şifrelemeyi etkinleştir"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"Harici embedleri etkinleştir (ör. YouTube videoları)"
 	],
 	"Enable file:// URLs for images and videos": [
 		"Resim ve videolar için file:// URL şemasını etkinleştir"
@@ -1588,13 +1837,16 @@
 		"HTML'den Markdown'a dönüştürme araç çubuğu başlığını etkinleştir"
 	],
 	"Enable Linkify": [
-		"Linkify’ı aktifleştir"
+		"Linkify'ı etkinleştir"
 	],
 	"Enable markdown emoji": [
 		"Markdown emoji desteğini etkinleştir"
 	],
 	"Enable math expressions": [
 		"Matematik ifadelerini etkinleştir"
+	],
+	"Enable MCP server": [
+		"MCP sunucusunu etkinleştir"
 	],
 	"Enable Mermaid diagrams support": [
 		"Mermaid flowchart tipi diagram desteğini etkinleştir"
@@ -1651,7 +1903,7 @@
 		"Zengin Metin Düzenleyici'de Markdown biçim kalıplarının dönüştürülmesini etkinleştirir. Örneğin, bu özellik etkinleştirildiğinde **kalın** yazmak kalın metne dönüştürülür."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"Açık bir yapay zekâ sohbet paneline sahip notlar için varsayılan düzenleme işlemlerini etkinleştirir. Devre dışı bırakıldığında sohbet paneli açık notu yine de okuyabilir. MCP için geçerli değildir."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
 		"Şifrelemeyi devre devreye alırsanız *tüm* notlarınızın ve eklerinizin yeniden senkronize edileceği ve senkronizasyon hedefine şifrelenmemiş olarak gönderileceği anlamına gelir."
@@ -1662,14 +1914,14 @@
 	"Encrypted items cannot be modified": [
 		"Şifrelenmiş öğeler değiştirilemez"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Şifreleme"
 	],
 	"Encryption Config": [
 		"Yapılandırmayı şifrele"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Şifreleme: %s"
@@ -1678,7 +1930,7 @@
 		"Şifreleme anahtarları"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"Şifreleme daha önce ayarlanmış, ancak tüm anahtarlar devre dışı bırakılmış. Devam etmek için lütfen masaüstü uygulamasını kullanarak bir anahtarı etkinleştirin."
 	],
 	"Encryption:": [
 		"Şifreleme:"
@@ -1695,6 +1947,9 @@
 	"Enter master password:": [
 		"Ana parolayı girin:"
 	],
+	"Enter new password": [
+		"Yeni parolayı girin"
+	],
 	"Enter notebook title": [
 		"Not defteri başlığını girin"
 	],
@@ -1706,9 +1961,6 @@
 	],
 	"Enter the code:": [
 		"Kodu girin:"
-	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
 	],
 	"Entering selection mode": [
 		"Seçim modu açılıyor"
@@ -1726,10 +1978,10 @@
 		"%s kamerası başlatılamadı"
 	],
 	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
-		"Hata. Lütfen URL, kullanıcı adı, şifre vb .'nin doğru olduğunu ve senkronizasyon hedefinin erişilebilir olduğunu kontrol edin. Raporlanan hata:"
+		"Hata. Lütfen URL, kullanıcı adı, parola vb.'nin doğru olduğunu ve senkronizasyon hedefinin erişilebilir olduğunu kontrol edin. Bildirilen hata:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"Hata. Yapay zekâ sağlayıcısı testi başarısız oldu:"
 	],
 	"Error: %s": [
 		"Hata: %s"
@@ -1782,6 +2034,9 @@
 	"Export deletion log": [
 		"Silinme geçmişini dışa aktar"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Profili dışarı aktar"
 	],
@@ -1807,7 +2062,7 @@
 		"Yalnızca seçilen not defterini dışa aktarır."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Model Context Protocol aracılığıyla Joplin notlarını harici yapay zekâ uygulamalarına (Claude Desktop, Cursor vb.) sunar. Web Clipper hizmetinin çalışıyor olması gerekir. Bağlı yapay zekâ araçları not içeriğinizi okuyabilir; aldıkları herhangi bir metin, bu araçların kullandığı harici LLM sağlayıcısına gönderilebilir."
 	],
 	"Fail-safe": [
 		"Tedbir Modu"
@@ -1822,6 +2077,9 @@
 		"Hesabınıza bağlanılamadı. Lütfen tekrar deneyin."
 	],
 	"Failed to create accessible document: %s": [
+		"Erişilebilir belge oluşturulamadı: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1846,13 +2104,25 @@
 		"Filtrele"
 	],
 	"Filtered by section [%s]": [
-		""
+		"Bölüme göre filtrelendi [%s]"
 	],
 	"Find": [
 		"Ara"
 	],
 	"Find: ": [
 		"Ara: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Kaydı tamamlar"
@@ -1867,7 +2137,7 @@
 		"Arama indeksi düzeltiliyor..."
 	],
 	"Flip": [
-		""
+		"Çevir"
 	],
 	"Focus": [
 		"Odaklan"
@@ -1882,13 +2152,25 @@
 		"“%s” klasörü şunlarla paylaşılıyor:"
 	],
 	"Follow link": [
-		"Link'i takip et"
+		"Bağlantıyı takip et"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
 	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Sadece hata ayıklama amacıyla için: Profilinizi harici SD kart'a çıktı alın."
 	],
 	"For example \"%s\"": [
 		"Örneğin \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Kısayolları nasıl özelleştirebileceğiniz hakkında bilgi için lütfen %s adresini ziyaret edin"
@@ -1901,6 +2183,9 @@
 	],
 	"Force path style": [
 		"Yol biçimini zorla"
+	],
+	"Forgot password?": [
+		"Parolanızı mı unuttunuz?"
 	],
 	"Forward": [
 		"İleri"
@@ -1917,6 +2202,9 @@
 	"Full name": [
 		"Tam adı"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"Genel"
 	],
@@ -1926,6 +2214,9 @@
 	"Generating link...": [
 		"Bağlantı oluşturuluyor...",
 		"Bağlantılar oluşturuluyor..."
+	],
+	"Geolocation, image resize": [
+		"Coğrafi konum, görüntü yeniden boyutlandırma"
 	],
 	"Get a quote": [
 		"Teklif Al"
@@ -1940,7 +2231,7 @@
 		"Ayar değeri alınır veya ayarlanır. Eğer [değer] sağlanmamışsa, [isim] kısmı gözükecektir. Eğer [isim] ve [değer] bilgilerinin ikisi de mevcut değilse, mevcut olan yapılandırmayı listeleyecek."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Joplin'u gösterme/gizleme için genel kısayol"
 	],
 	"Glossary:": [
 		"Sözlük:"
@@ -1952,19 +2243,19 @@
 		"Geri dön"
 	],
 	"Go to end of note": [
-		""
+		"Notun sonuna git"
 	],
 	"Go to Joplin Cloud profile": [
 		"Joplin Cloud profiline git"
 	],
 	"Go to line": [
-		"Şu satıra git:"
+		"Şu satıra git: "
 	],
 	"Go to source URL": [
 		"URL kaynağına git"
 	],
 	"Go to start of note": [
-		""
+		"Notun başına git"
 	],
 	"Goto Anything...": [
 		"Şuraya Git..."
@@ -1973,7 +2264,7 @@
 		"Yetkilendirme ver"
 	],
 	"Group": [
-		""
+		"Grup"
 	],
 	"Have you authorised the application login in the above URL?": [
 		"Uygulamanın giriş yapması için yukarıdaki URL'i kullanıp izin verdiniz mi?"
@@ -2012,7 +2303,10 @@
 		"Klavyeyi gizle"
 	],
 	"Hide password": [
-		"Parolayo gizle"
+		"Parolayı gizle"
+	],
+	"Hide the AI Chat button": [
+		""
 	],
 	"Hides warning": [
 		"Uyarıları gizler"
@@ -2026,6 +2320,9 @@
 	"Horizontal Rule": [
 		"Yatay kural"
 	],
+	"How conflict resolution works": [
+		""
+	],
 	"HTML Directory": [
 		"HTML Dizini"
 	],
@@ -2036,7 +2333,7 @@
 		"HTML Dosyası"
 	],
 	"Hyperlink": [
-		"Köprü link"
+		"Köprü bağlantısı"
 	],
 	"Icon": [
 		"İkon"
@@ -2050,7 +2347,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Bir resim eki kendi satırındaysa ve ardından boş bir satır geliyorsa, Markdown kaynağının hemen altında görüntülenecektir."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Etkinleştirildiğinde, bir HTML notu açılırken notu Markdown'a dönüştürmeniz için bir istem görüntülenir."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2072,13 +2381,22 @@
 		"İçe aktar"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"Bir metin dosyasından (%s) not içe aktarın. Not, '%s' not defterine aktarılacaktır."
 	],
 	"Import and Export": [
 		"İçeri ve Dışarı Aktar"
 	],
+	"Import anyway": [
+		"Yine de içe aktar"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"İçe aktarma başarısız. Bir %s dosyasının seçildiğinden emin olun.\nAyrıntılar: %s"
+	],
 	"Import from JEX": [
 		"JEX dosyasından içe aktar"
+	],
+	"Import from text file": [
+		"Metin dosyasından içe aktar"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
 		"Notları JEX (Joplin Export, dışa aktarım) dosyasından içe aktar."
@@ -2088,6 +2406,9 @@
 	],
 	"Import...": [
 		"İçe aktar…"
+	],
+	"Imported Notes": [
+		"İçe Aktarılan Notlar"
 	],
 	"Imported successfully!": [
 		"Başarıyla içe aktarıldı!"
@@ -2105,16 +2426,34 @@
 		"Joplin'e veri aktarır."
 	],
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
-		"“Manuel” modda, ek dosyalar sadece tıklanıldığında indirilir. “Otomatik” modda, notlar açıldığında indirilir. “Her zaman” modunda, tüm ek dosyalar notu açsanız da açmasanız da indirilir."
+		"\"Manuel\" modda ek dosyalar yalnızca üzerlerine tıkladığınızda indirilir. \"Otomatik\" modda notu açtığınızda indirilir. \"Her zaman\" modunda ise notu açıp açmadığınıza bakılmaksızın tüm ek dosyalar indirilir."
+	],
+	"In a notebook shared without encryption": [
+		""
 	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
-		"Herhangi bir komutta, bir not veya note defteri başlık veya ID ile, veya `$n` `$b` kestirmelerini kullanılarak atfedilebilinir. Sırasıyla, güncel seçili not veya not defteri. `$c` kullanarak güncel seçili öğeye atıf yapılabilinir."
+		"Herhangi bir komutta bir nota veya not defterine başlığı veya ID'si ile ya da sırasıyla seçili not veya not defteri için `$n` veya `$b` kısayolları kullanılarak başvurulabilir. `$c` ise seçili öğeye başvurmak için kullanılabilir."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Bu işlemi yapmak için tüm veriniz yeniden şifrelenip senkron edilecek. Bu işlemi bu sebeple gece yapmanız önerilir.\n\nBaşlamak için lütfen aşağıdaki aşamaları takip edin:\n\n1. Tüm cihazlarınızla notlarınızı senkron edin.\n2. \"%s\"' imgesine tıklayın.\n3. İşlemin tamamlanmasını bekleyin. İşlem çalışırken notlarınızda çakışmayı önlemek için notlarınızda değişiklik yapmayın.\n4. Senkronizasyon işlemi cihazınızda bitince diğer tüm cihazlarınızla da senkron ederek işlemi tammalayın.\n\nÖnemli: Bu işlemi cihaz başına SADECE BİR KERE yapmanız yeterlidir."
 	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"Senkronizasyon yapabilmek için uygulamanızı %s sürümüne yükseltin"
+	],
 	"In order to synchronise, please upgrade your application to version %s+": [
-		"Senkron etmek için uygulamayı en az %s sürümüne veya daha yeni bir sürüme güncelleyin"
+		"Senkronizasyon yapabilmek için uygulamanızı %s+ sürümüne yükseltin"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"Senkronizasyon yapabilmek için uygulamanızı %s sürümüne yükseltin. Joplin güncelleme bilgilerini kontrol edemedi."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"Senkronizasyon yapabilmek için uygulamanızı %s sürümüne yükseltin: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"Senkronizasyon yapabilmek için uygulamanızı %s sürümüne yükseltin: %s veya paket yöneticinizi kullanarak güncelleyin"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"Dosya sistemi senkronizasyonu için, hedef depolamada sizin yazma yetkiniz gereklidir."
@@ -2140,6 +2479,9 @@
 	"Incomplete to-do": [
 		"Tamamlanmamış yapılacaklar listesi (todo)"
 	],
+	"Incorrect public key.": [
+		""
+	],
 	"Increase indent level": [
 		"Girintileme seviyesini artır"
 	],
@@ -2150,13 +2492,19 @@
 		"Daha çok girintile"
 	],
 	"Index notes for AI search": [
-		""
+		"Yapay zekâ araması için notları dizine ekle"
+	],
+	"Indexed notes:": [
+		"Dizine eklenen notlar:"
 	],
 	"Indexer:": [
-		""
+		"Dizinleyici:"
+	],
+	"Indexing is disabled": [
+		"Dizine ekleme devre dışı"
 	],
 	"Indexing…": [
-		""
+		"Dizine ekleniyor…"
 	],
 	"Info": [
 		"Bilgi"
@@ -2170,17 +2518,23 @@
 	"Insert": [
 		"Gir"
 	],
+	"Insert column left": [
+		"Sola sütun ekle"
+	],
 	"Insert column right": [
-		""
+		"Sağına sütun ekle"
 	],
 	"Insert Hyperlink": [
-		"Köprü Link ekle"
+		"Köprü bağlantısı ekle"
 	],
 	"Insert row above": [
-		""
+		"Üstüne satır ekle"
 	],
 	"Insert row below": [
-		""
+		"Altına satır ekle"
+	],
+	"Insert table": [
+		"Tablo ekle"
 	],
 	"Insert time": [
 		"Zaman ekle"
@@ -2222,7 +2576,10 @@
 		"Hatalı parola"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"Geçersiz parola. Lütfen tekrar deneyin. Parolanızı unuttuysanız sıfırlamanız gerekir."
+	],
+	"Invalid plugin manifest: %s": [
+		"Geçersiz eklenti bildirimi(manifest’i): %s"
 	],
 	"iOS version: %s": [
 		"iOS sürümü: %s"
@@ -2233,8 +2590,11 @@
 	"Item \"%s\" could not be downloaded: %s": [
 		"\"%s\" öğesi indirilemedi: %s"
 	],
+	"Item upload has been disabled.": [
+		"Öğe yükleme devre dışı bırakıldı."
+	],
 	"Item upload will be disabled in %s.": [
-		""
+		"Öğe yükleme %s içinde devre dışı bırakılacak."
 	],
 	"Items": [
 		"Öğeler"
@@ -2252,13 +2612,16 @@
 		"%s üzerinde bize katılın"
 	],
 	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
-		"Joplin notlarınızı pek çok sağlayıcıyı kullanarak senkron edebilir. Lütfen aşağıdan bunlardan birini seçin."
+		"Joplin, çeşitli sağlayıcıları kullanarak notlarınızı senkronize edebilir. Aşağıdaki listeden birini seçin."
 	],
 	"Joplin Cloud": [
 		"Joplin Cloud"
 	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud yapay zekâ (beta)"
+	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud yapay zekâ için Joplin Cloud senkronizasyonu gerekir. Farklı bir sağlayıcı seçin veya Joplin Cloud senkronizasyonunu geri yükleyin."
 	],
 	"Joplin Cloud Login": [
 		"Joplin Cloud Giriş"
@@ -2288,7 +2651,7 @@
 		"Joplin Mobil"
 	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin'ın %s hesabınıza erişmesi ve verileri bu hesapla senkronlaması için izniniz gerekiyor."
 	],
 	"Joplin Server": [
 		"Joplin Sunucusu"
@@ -2317,6 +2680,12 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin notların oluşturulduğu veya güncellemelerin kaydedildiği konumları saklayabilme özelliğine sahip. Bu özelliği aktifleştirmek ister misiniz? Bu özelliği istediğiniz zaman ayarlardan açıp kapatabilirsiniz."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Joplin Web Uygulaması"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Web Alıntılama, tarayıcınızdaki web sayfalarını ve ekran görüntülerini Joplin'e kaydetmenizi sağlar."
 	],
@@ -2326,11 +2695,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Joplin’in kendi senkronizasyon servisi. Bu servis ayrıca Joplin’e özel, notları paylaşma veya başkalarıyla işbirliği yaparak ortak yönetmenizi sağlar."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Etkin bırak"
+	],
 	"Keep note history for": [
 		"Not tarihçesini şu kadar süre tut"
 	],
 	"Keep notes in the trash for": [
-		"Çöp kutusunda notları şu kadar süre tut:"
+		"Çöp kutusunda notları şu kadar süre tut: "
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Anahtarı yükselt"
 	],
 	"Keyboard Mode": [
 		"Klavye modu"
@@ -2367,6 +2751,9 @@
 	],
 	"Last error: %s": [
 		"Son hata: %s"
+	],
+	"Last used": [
+		"Son kullanılan"
 	],
 	"Later": [
 		"Daha sonra"
@@ -2415,7 +2802,7 @@
 		"Bağlantlar oluşturuldu!"
 	],
 	"Link description": [
-		"Link açıklaması"
+		"Bağlantı açıklaması"
 	],
 	"Link has been copied to clipboard!": [
 		"Bağlantı panoya kopyalandı!",
@@ -2424,8 +2811,14 @@
 	"Link text": [
 		"Bağlantı metni"
 	],
+	"Link to note": [
+		"Nota bağlantı"
+	],
 	"Link to note...": [
-		"Nota link…"
+		"Nota bağlantı…"
+	],
+	"Linked item": [
+		"Bağlantılı öğe"
 	],
 	"Links": [
 		"Bağlantılar"
@@ -2439,17 +2832,23 @@
 	"Loading...": [
 		"Yükleniyor..."
 	],
+	"Loading…": [
+		"Yükleniyor…"
+	],
 	"Location": [
 		"Konum"
 	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Kilit dosyası zaten tutuluyor. Senkronizasyon yapılmadığını biliyorsanız, kilit dosyasını \"%s\" konumunda silebilir ve işleme devam edebilirsiniz."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Kilitli not"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"Kilitli notlar harici bir düzenleyicide açılamaz"
 	],
 	"Log": [
 		"Log"
@@ -2478,6 +2877,12 @@
 	"Make a donation": [
 		"Bağış yapın"
 	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Yetenekleri yönet"
+	],
 	"Manage master password": [
 		"Ana parolayı yönet"
 	],
@@ -2487,6 +2892,9 @@
 	"Manage multiple users": [
 		"Çoklu kullanıcıları yönet"
 	],
+	"Manage password": [
+		"Parolayı yönet"
+	],
 	"Manage profiles": [
 		"Profilleri yönet"
 	],
@@ -2494,7 +2902,7 @@
 		"Paylaşılan not defterlerini yönet"
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"Bu sunucunun lisansını [yönetici panelinden](%s) yönetin."
 	],
 	"Manage toolbar options": [
 		"Araç çubuğu seçeneklerini yönet"
@@ -2504,9 +2912,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Profillerini yönet. Profilleri yeniden adlandırabilir veya silebilirsin. O an kullanılan aktif profil silinemez."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Uçtan Uca Şifreleme ayarını yönetir. Komutlar: `enable`, `disable`, `decrypt`, `status`, `decrypt-file` ve `target-status`."
 	],
 	"Manual": [
 		"Manuel"
@@ -2522,6 +2927,9 @@
 	],
 	"Markdown editor: Highlight active line": [
 		"Markdown düzenleyici: Mevcut satırı rengini değiştirerek vurgula"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Markdown düzenleyici: Etkileşimli tablo düzenleme"
 	],
 	"Markdown editor: Render images": [
 		"Markdown düzenleyici: Resimleri görüntüle"
@@ -2543,6 +2951,9 @@
 	],
 	"Master password": [
 		"Ana parola"
+	],
+	"Master password status:": [
+		"Ana parola durumu:"
 	],
 	"Master password:": [
 		"Ana parola:"
@@ -2566,13 +2977,16 @@
 		"Maks. Toplam Boyut"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP için Web Clipper hizmeti gerekir. Ayarlar → Web Clipper bölümünden etkinleştirin."
 	],
 	"Media player, math, diagrams, table of contents": [
 		"Medya oynatıcı, matematik, diyagramlar, içindekiler"
 	],
 	"Medium": [
 		"Orta"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Küçült"
@@ -2599,10 +3013,10 @@
 		"Mobil veri - otomatik senkronizasyon devre dışı"
 	],
 	"Model": [
-		""
+		"Model"
 	],
 	"Model:": [
-		""
+		"Model:"
 	],
 	"More info": [
 		"Daha fazla bilgi"
@@ -2623,6 +3037,18 @@
 	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
 		"“%s” not defteri çöp kutusuna taşınsın mı?\n\nNot defteri içersindeki tüm not ve alt not defterleri de çöp kutusuna taşınacak."
 	],
+	"Move %s down": [
+		"%s aşağı taşı"
+	],
+	"Move %s up": [
+		"%s yukarı taşı"
+	],
+	"Move column left": [
+		"Sütunu sola taşı"
+	],
+	"Move column right": [
+		"Sütunu sağa taşı"
+	],
 	"Move down": [
 		"Aşağı taşı"
 	],
@@ -2634,6 +3060,12 @@
 	],
 	"Move right": [
 		"Sağa taşı"
+	],
+	"Move row down": [
+		"Satırı aşağı taşı"
+	],
+	"Move row up": [
+		"Satırı yukarı taşı"
 	],
 	"Move to notebook": [
 		"Not defterine taşı"
@@ -2665,6 +3097,9 @@
 	"New drawing": [
 		"Yeni çizim"
 	],
+	"New group": [
+		"Yeni grup"
+	],
 	"New invitations": [
 		"Yeni davetiyeler"
 	],
@@ -2686,6 +3121,9 @@
 	"New notebook title": [
 		"Yeni not defteri başlığı"
 	],
+	"New password": [
+		"Yeni parola"
+	],
 	"New photo": [
 		"Yeni fotoğraf"
 	],
@@ -2696,7 +3134,7 @@
 		"Yeni alt not defteri"
 	],
 	"New text card": [
-		""
+		"Yeni metin kartı"
 	],
 	"New to-do": [
 		"Yeni yapılacak"
@@ -2735,16 +3173,25 @@
 		"Aktif not defteri yok."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"Henüz yapay zekâ kullanımı kaydedilmedi."
 	],
 	"No arrow": [
-		""
+		"Ok yok"
+	],
+	"No attachments match your search.": [
+		"No attachments match your search."
+	],
+	"No attachments!": [
+		"Ek yok!"
 	],
 	"No colour": [
-		""
+		"Renk yok"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"Hiçbir embedding modeli yüklü değil. İlk kullanımda otomatik olarak indirilir — ilerlemeyi Ayarlar → Yapay zekâ bölümünden kontrol edin."
+	],
+	"No matching results": [
+		"Eşleşen sonuç yok"
 	],
 	"No new invitations": [
 		"Yeni davetiye bulunamadı"
@@ -2760,6 +3207,9 @@
 	],
 	"No plugins are installed.": [
 		"Yüklü eklenti yok."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
 	],
 	"No resources!": [
 		"Kaynak yok!"
@@ -2792,7 +3242,7 @@
 		"URL veya SAML doğrulaması ayarlanmamış."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"Geçerli bir not defteri mevcut değil. Lütfen bir not defteri oluşturun veya seçin ve tekrar deneyin."
 	],
 	"None": [
 		"Hiçbiri"
@@ -2801,7 +3251,7 @@
 		"Nord"
 	],
 	"Normal": [
-		""
+		"Normal"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
 		"%s ile doğrulama sağlanamadı. Lütfen eksik olan tüm bilgileri girin."
@@ -2817,6 +3267,18 @@
 	],
 	"Not now": [
 		"Şimdi değil"
+	],
+	"Not published": [
+		"Yayımlanmadı"
+	],
+	"Not set": [
+		"Ayarlanmadı"
+	],
+	"Not started": [
+		"Başlatılmadı"
+	],
+	"Not Used": [
+		"Kullanılmıyor"
 	],
 	"note": [
 		"not"
@@ -2855,7 +3317,7 @@
 		"Not geçmişi silindi."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"Notların dizine eklenmesi Ayarlar → Yapay zekâ bölümünde kapalı."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"Bu not yapılacaklar listesi değildir: “%s”"
@@ -2869,8 +3331,17 @@
 	"Note list style": [
 		"Not listeleme biçimi"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"Not kilidi"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"Not kilitleme parolası"
+	],
+	"Note lock password:": [
+		"Not kilitleme parolası:"
 	],
 	"Note not published: %s": [
 		"Not paylaşılamadı: %s"
@@ -2902,6 +3373,9 @@
 	"Notebook list growth factor": [
 		"Not defteri listesi büyüme faktörü"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Not defteri: %s"
 	],
@@ -2930,22 +3404,28 @@
 		"Numaralı liste"
 	],
 	"Obsidian Vault": [
-		""
+		"Obsidian Vault"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"OCR kuyruğa alındı. Lütfen tamamlanmasını bekleyin ve ardından tekrar deneyin."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"OCR tamamlanmadı. Erişilebilir bir belge oluşturmadan önce lütfen OCR işleminin tamamlanmasını bekleyin."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"Erişilebilir bir belge oluşturmak için OCR'nin çalıştırılması gerekiyor. Bu işlem biraz zaman alabilir. Devam etmek istiyor musunuz?"
 	],
 	"OCR: Clear cache and re-download language data files": [
 		"OCR: Önbelleği temizleyip dil veri dosyalarını yeniden indir"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Optik karakter tanımayı etkinleştir"
 	],
 	"OCR: Language data URL or path": [
 		"OCR: Dil verisi URL ya da yolu"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: PDF işleme modu"
 	],
 	"OCR: Search in extracted content": [
 		"OCR: Ayıklanmış içerikte ara"
@@ -2965,6 +3445,9 @@
 	"One of your master keys use an obsolete encryption method.": [
 		"Ana şifreleme anahtarlarınızdan biri eski bir şifreleme yolunu kullanıyor."
 	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Bir veya daha fazla öğe şu anda şifreli ve bir ana parola girmeniz gerekebilir. Bunu yapmak için lütfen `e2ee decrypt` yazınız. Parolayı daha önce vermişseniz, şifreli öğelerin arka planda şifresi çözülür ve yakında kullanımınıza hazır olur."
 	],
@@ -2981,7 +3464,7 @@
 		"OneNote Not Defteri"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"Bunu yalnızca mevcut parolanızı unuttuysanız yapın. Yeni bir parola oluşturulacak ve eski parolayla kilitlenmiş tüm notlar kalıcı olarak okunamaz hale gelecektir."
 	],
 	"Only one note can be printed at a time.": [
 		"Bir seferde yalnızca bir not yazdırılabilir."
@@ -2991,6 +3474,9 @@
 	],
 	"Open %s": [
 		"Aç %s"
+	],
+	"Open a note to start chatting.": [
+		"Sohbete başlamak için bir not açın."
 	],
 	"Open in external editor": [
 		"Harici editörde aç"
@@ -3031,6 +3517,9 @@
 	"Open...": [
 		"Aç..."
 	],
+	"OpenAI-compatible": [
+		"OpenAI uyumlu"
+	],
 	"Opening section %s": [
 		"Şu bölüm açılıyor: %s"
 	],
@@ -3061,6 +3550,9 @@
 	"Other applications...": [
 		"Diğer uygulamalar..."
 	],
+	"Other sync options": [
+		"Başka senkronizasyon seçenekleri"
+	],
 	"Output format: %s": [
 		"Çıktı biçimi: %s"
 	],
@@ -3082,8 +3574,14 @@
 	"Password cannot be empty": [
 		"Parola boş olamaz"
 	],
+	"Password setup": [
+		"Parola kurulumu"
+	],
 	"Password:": [
 		"Parola:"
+	],
+	"Passwords do not match": [
+		"Parolalar eşleşmiyor"
 	],
 	"Passwords do not match!": [
 		"Parolalar eşleşmiyor!"
@@ -3091,11 +3589,17 @@
 	"Paste": [
 		"Yapıştır"
 	],
+	"Paste as Markdown": [
+		"Markdown olarak yapıştır"
+	],
 	"Paste as text": [
 		"Metin olarak yapıştır"
 	],
 	"Path:": [
 		"Yol:"
+	],
+	"PDF": [
+		""
 	],
 	"PDF File": [
 		"PDF Dosyası"
@@ -3129,12 +3633,15 @@
 		"Lütfen tüm veritabanınızı yeniden şifrelemek istediğinizi doğrulayın."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"Bu sunucuyu sınırın altına getirmek için lütfen [yönetici panelinden](%s) kullanıcıları devre dışı bırakın."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
 		"Anahtarı güncellemek için lütfen ana şifreleme anahtarının parolasını girin."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Lütfen parolanızı hatırladığınızdan emin olun. Kaybederseniz kurtarılamaz ve parolayla şifrelenmiş tüm verilere erişilemez hale gelir."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
@@ -3165,13 +3672,22 @@
 		"Lütfen notların alınacağı not defterini belirtin."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"Lütfen lisans anahtarını [yönetici panelinden](%s) güncelleyin."
 	],
 	"Please upgrade Joplin to version %s or later to use this plugin.": [
 		"Bu eklentiyi kullanmak için lütfen Joplin’i %s veya daha yeni sürüme güncelleyin."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Tüm ek dosyaların indirilip şifrelerinin çözülmesi için lütfen bekleyin. Ayrıca %s ile notu düzenleyebilirsiniz."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Lütfen kuruluşunuzun oturum açma sayfasını yüklememizi bekleyin..."
@@ -3242,6 +3758,9 @@
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Kısayolu girin ve ardından ENTER tuşuna basın. Veya BACKSPACE tuşuna basarak kısayolu temizleyin."
 	],
+	"Press to dismiss.": [
+		""
+	],
 	"Press to set the decryption password.": [
 		"Şifre çözücü parolayı belirlemek için basın."
 	],
@@ -3270,7 +3789,7 @@
 		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
 		"Ödeme hatası almış abonelikleri işle"
@@ -3305,6 +3824,9 @@
 	"Profiles": [
 		"Profiller"
 	],
+	"Promote to note": [
+		"Nota dönüştür"
+	],
 	"Properties": [
 		"Özellikler"
 	],
@@ -3317,8 +3839,20 @@
 	"Proxy URL": [
 		"Proxy URL"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Açık - gizli anahtar çifti:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Notu Yayımla"
@@ -3329,6 +3863,15 @@
 	"Publish note...": [
 		"Notu yayımla…"
 	],
+	"Publish notebook": [
+		"Not defterini yayımla"
+	],
+	"Publish Notebook": [
+		"Not defterini yayımla"
+	],
+	"Publish notebook...": [
+		"Not defterini yayımla…"
+	],
 	"Publish Notes": [
 		"Notları Yayımla"
 	],
@@ -3338,11 +3881,36 @@
 	"Publish/unpublish": [
 		"Yayımla/yayından kaldır"
 	],
+	"Published": [
+		"Yayımlandı"
+	],
 	"Published at URL: %s": [
 		"Şu URL’de yayımlandı: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Notu Joplin Server veya Joplin Cloud’a yayımlar"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"Kare Kod"
@@ -3351,13 +3919,19 @@
 		"Çıkış"
 	],
 	"Quit anyway": [
-		""
+		"Yine de çık"
 	],
 	"Re-download model": [
 		"Modeli yeniden indir"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Verini yeniden şifrele"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Yeniden şifreleme"
@@ -3369,13 +3943,25 @@
 		"Yerel veriyi senkronizasyon sunucusuna yeniden yükle"
 	],
 	"Read all tags": [
-		""
+		"Tüm etiketleri oku"
+	],
+	"Read image: %s": [
+		"Read image: %s"
 	],
 	"Read more": [
 		"Daha fazla oku"
 	],
 	"Read more about it": [
 		"Hakkında daha fazlasını oku"
+	],
+	"Read note": [
+		"Notu oku"
+	],
+	"Read note: %s": [
+		"Notu oku: %s"
+	],
+	"Read notebooks": [
+		"Not defterlerini oku"
 	],
 	"Read time: %s min": [
 		"Okuma süresü: %s dk"
@@ -3384,7 +3970,7 @@
 		"Standart girdiden komut okuma yalnızca CLI modunda mevcuttur."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"Bu notu okumak için bu cihazda henüz ayarlanmamış olan not kilitleme parolası gerekir."
 	],
 	"Recipient has accepted the invitation": [
 		"Alıcı davetiyeyi Kabul etti"
@@ -3434,6 +4020,9 @@
 	"Rejecting share...": [
 		"Paylaşım reddediliyor…"
 	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"Sil"
 	],
@@ -3452,8 +4041,16 @@
 	"Remove this search from the sidebar?": [
 		"Bu aramayı kenar çubuğundan kaldır?"
 	],
+	"Removed %d word": [
+		"%d kelime kaldırıldı",
+		"%d kelime kaldırıldı"
+	],
 	"Removed %s from share.": [
 		"“%s” paylaşımdan kaldırıldı."
+	],
+	"Removed tag: %s": [
+		"Etiket kaldırıldı: %s",
+		"Etiket kaldırıldı: %s"
 	],
 	"Rename": [
 		"Yeniden adlandır"
@@ -3472,6 +4069,9 @@
 	],
 	"Renew token": [
 		"Jetonu yenile"
+	],
+	"Repeat password": [
+		"Parolayı tekrarlayın"
 	],
 	"replace": [
 		"değiştir"
@@ -3497,6 +4097,9 @@
 	"replaced match on line $": [
 		"satır $ üzerindeki eşleştirme değiştirildi"
 	],
+	"Replaced selection": [
+		"Seçim değiştirildi"
+	],
 	"Report an issue": [
 		"Hata bildir"
 	],
@@ -3512,14 +4115,8 @@
 	"Reports": [
 		"Raporlar"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
-		""
-	],
 	"Reset AI token usage counters?": [
-		""
+		"Yapay zekâ token kullanım sayaçları sıfırlansın mı?"
 	],
 	"Reset application layout": [
 		"Ugulama görünümünü sıfırla"
@@ -3527,8 +4124,17 @@
 	"Reset master password": [
 		"Ana parolayı sıfırla"
 	],
+	"Reset password": [
+		"Parolayı sıfırla"
+	],
+	"Reset token usage": [
+		"Token kullanımını sıfırla"
+	],
 	"Resize large images:": [
 		"Büyük resimleri yeniden boyutlandır:"
+	],
+	"Resource not found": [
+		"Kaynak bulunamadı"
 	],
 	"Resources: %d.": [
 		"Kaynaklar: %d."
@@ -3575,11 +4181,23 @@
 	"Reveal file in folder": [
 		"Dosyayı klasörde görüntüle"
 	],
+	"Reveal in notebook": [
+		"Not defterinde göster"
+	],
+	"Reverse notebook sort order": [
+		"Not defteri sıralama düzenini tersine çevir"
+	],
 	"Reverse sort order": [
 		"Sıralamayı değiştir"
 	],
 	"Reverses the sorting order.": [
 		"Sıralama düzenini tersine çevirir."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
 	],
 	"Revision:": [
 		"Sürüm:"
@@ -3594,7 +4212,7 @@
 		"Zengin metin editörü. Önce Escape, sonra da Tab'a basarak fokustan çıkabilirsiniz."
 	],
 	"Run OCR": [
-		""
+		"OCR’ı çalıştır"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"Metin dosyasındaki komutları çalıştırır. Her bir komut ayrı satırda olmalıdır."
@@ -3619,6 +4237,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Güvenli mod şu an aktif. Not görselleştirme ve tüm ekelntiler geçici olarak devre dışı."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Kaydet"
@@ -3671,8 +4295,14 @@
 	"Search in current note": [
 		"Mevcut notta ara"
 	],
+	"Search notes, notebooks...": [
+		"Notlarda, not defterlerinde ara..."
+	],
 	"Search results": [
 		"Arama sonuçları"
+	],
+	"Search settings...": [
+		"Ayarlarda ara..."
 	],
 	"Search shown": [
 		"Görünür öğeler içerisinde arama"
@@ -3685,6 +4315,9 @@
 	],
 	"Search:": [
 		"Ara:"
+	],
+	"Searched for: %s": [
+		"Aranan: %s"
 	],
 	"Searches for the given <pattern> in all the notes.": [
 		"Tüm notlarda girilen <pattern> i arar."
@@ -3735,10 +4368,10 @@
 		"Kendi barındırılan (self-hosted)"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"Joplin web uygulamasının kendi sunucunuzda barındırılan örnekleri Joplin Cloud ile eşzamanlanamaz. Resmî web uygulaması açılsın mı?"
 	],
 	"Send": [
-		""
+		"Gönder"
 	],
 	"Send bug report": [
 		"Hata raporu gönder"
@@ -3752,6 +4385,9 @@
 	"Server is running on port %d": [
 		"Sunucu %d portunda çalışıyor"
 	],
+	"Set": [
+		"Ayarla"
+	],
 	"Set alarm": [
 		"Alarm kur"
 	],
@@ -3763,6 +4399,9 @@
 	],
 	"Set the password": [
 		"Parola belirle"
+	],
+	"Set up note lock": [
+		"Not kilidini ayarla"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"<name> özelliğini verilen <note> içinde verilen [value] ile değiştirir. Olası özellikler şunlardır:\n\n%s"
@@ -3798,13 +4437,16 @@
 		"Paylaşım"
 	],
 	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
-		"Belirtilen [notebook] not defterini [user] kullancısı ile paylaşır veya paylaşımını kaldırır. Joplin Cloud veya Joplin Server gerektirir."
+		"Belirtilen [notebook] not defterini [user] kullanıcısıyla paylaşır veya paylaşımını kaldırır. Joplin Cloud veya Joplin Server gerektirir."
 	],
 	"Sharing notebook...": [
 		"Not paylaşılıyor..."
 	],
 	"Shortcuts are not available in CLI mode.": [
 		"CLI modunda kısayollar mevcut değil."
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
 	],
 	"Show advanced": [
 		"Gelişmiş seçenekleri göster"
@@ -3815,8 +4457,11 @@
 	"Show all": [
 		"Tümünü göster"
 	],
+	"Show all results": [
+		"Tüm sonuçları göster"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Not listesinde onay kutusu tamamlanma grafiğini göster"
 	],
 	"Show completed to-dos": [
 		"Tamamlanan yapılacaklar listesini göster"
@@ -3828,7 +4473,7 @@
 		"İnaktif anahtarları görüntüle"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"Not bağlantıları için Joplin simgesini göster"
 	],
 	"Show monospace fonts only.": [
 		"Sadece monospace (sabit genişlikteki) yazı tiplerini göster."
@@ -3845,6 +4490,9 @@
 	"Show sort order buttons": [
 		"Not sıralama butonlarını göster"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Tepsi simgesini göster"
 	],
@@ -3852,7 +4500,7 @@
 		"Kenar çubuğunu göster/gizle"
 	],
 	"Showing all matching settings": [
-		""
+		"Eşleşen tüm ayarlar gösteriliyor"
 	],
 	"Shows notes for tag": [
 		"Etiketle ilişkilendirilmiş notları görüntüle"
@@ -3872,10 +4520,19 @@
 	"Sign up to Joplin Cloud": [
 		"Joplin Cloud'a kaydol"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Boyut"
 	],
+	"Size (largest first)": [
+		"Boyut (en büyük önce)"
+	],
 	"Size (smallest first)": [
+		"Boyut (en küçük önce)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3900,7 +4557,13 @@
 		"Bazı ek dosyalar indirilemedi. Lütfen yeniden indirmeyi deneyin."
 	],
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
-		"Bazı ek dosyaların indirilmesi gerekmekte. Ek dosya indirme biçimini \"her zaman\" olarak seçip yeniden deneyin."
+		"Bazı ek dosyaların indirilmesi gerekiyor. Ek dosya indirme modunu \"her zaman\" olarak ayarlayıp tekrar deneyin."
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
 	],
 	"Some items cannot be decrypted.": [
 		"Bazı öğelerin şifresi çözülemiyor."
@@ -3909,19 +4572,31 @@
 		"Bazı öğeler senkronize edilemiyor."
 	],
 	"Some items cannot be synchronised. Press for more info.": [
-		"Bazı öğeler senkronize edilemiyor. Detayları için tıklayın."
+		"Bazı öğeler senkronize edilemiyor. Daha fazla ayrıntı için tıklayın."
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Bazı öğeler senkronize edilemiyor. Lütfen ilk olarak bunları senkronize etmeyi deneyin."
 	],
-	"Something went wrong.": [
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
 		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"Bir şeyler ters gitti."
 	],
 	"Sort \"%s\" in ascending order": [
 		"\"%s\" verisini artan biçimde sırala"
 	],
 	"Sort \"%s\" in descending order": [
 		"\"%s\" verisini azalan biçimde sırala"
+	],
+	"Sort by size": [
+		"Boyuta göre sırala"
+	],
+	"Sort by title": [
+		"Başlığa göre sırala"
 	],
 	"Sort notebooks by": [
 		"Notları şuna göre sırala"
@@ -3965,6 +4640,9 @@
 	"Start application minimised in the tray icon": [
 		"Uygulamayı tepsi simgesinde küçültülmüş olarak başlat"
 	],
+	"Start free trial": [
+		"Ücretsiz denemeyi başlat"
+	],
 	"Start recording": [
 		"Kaydı başlat"
 	],
@@ -3978,7 +4656,7 @@
 		"Senkronizasyon başlatılıyor..."
 	],
 	"Starting to edit note. Close the editor to get back to the prompt.": [
-		"Notu düzenlemeye başlıyorsunuz. Doğrulamaya dönmek için editörü kapamanız gerekmekte."
+		"Not düzenlenmeye başlanıyor. İsteme geri dönmek için düzenleyiciyi kapatın."
 	],
 	"Statistics": [
 		"İstatistik"
@@ -4010,8 +4688,14 @@
 	"Stop": [
 		"Dur"
 	],
+	"Stop editing": [
+		"Düzenlemeyi durdur"
+	],
 	"Stop external editing": [
 		"Dış düzenlemeyi durdur"
+	],
+	"Stop generating": [
+		"Oluşturmayı durdur"
 	],
 	"Storage space": [
 		"Depolama alanı"
@@ -4035,7 +4719,7 @@
 		"Başarılı! Senkronizasyon yapılandırması doğru görünüyor."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"Başarılı! Yapay zekâ sağlayıcısı yanıt verdi:"
 	],
 	"Suggestions": [
 		"Öneriler"
@@ -4050,7 +4734,7 @@
 		"Satırı yukarıdaki ile değiştir"
 	],
 	"Swap source and target": [
-		""
+		"Kaynak ve hedefi değiştir"
 	],
 	"Switch between note and to-do type": [
 		"Not ve yapılacaklar tipi arasında değişim yap"
@@ -4082,11 +4766,17 @@
 	"Switch to to-do type": [
 		"Yapılacaklar tipine dönüştür"
 	],
+	"Switched notes: %s": [
+		"Not değiştirildi: %s"
+	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"[notebook] not defterine geçer - daha sonraki tüm işlemler bu not defterinde gerçekleşecektir."
 	],
 	"Sync as many devices as you want": [
 		"İstediğin kadar cihazı senkronize et"
+	],
+	"Sync report": [
+		"Senkronizasyon raporu"
 	],
 	"Sync Status": [
 		"Senkronizasyon Durumu"
@@ -4100,6 +4790,9 @@
 	"Sync Target Upgrade": [
 		"Senkronizasyon Hedefi Güncellemesi"
 	],
+	"Sync target: %s": [
+		"Senkronizasyon hedefi: %s"
+	],
 	"Sync to provided target (defaults to sync.target config value)": [
 		"Sağlanan hedefe senkronize et (varsayılan olarak sync.target değeri kullanılır)"
 	],
@@ -4107,10 +4800,10 @@
 		"Yeni sürüm: %s"
 	],
 	"Sync your notes": [
-		"Notları senkron et"
+		"Notlarınızı senkronize edin"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Notlarınıza tüm cihazlarınızdan erişmek için notlarınızı Joplin Cloud ile senkronlayın. Diğer senkronlama seçenekleri de mevcuttur."
 	],
 	"Sync, encryption, proxy": [
 		"Senkronizasyon, şifreleme, proxy"
@@ -4118,11 +4811,17 @@
 	"Synchronisation": [
 		"Senkronizasyon"
 	],
+	"Synchronisation error": [
+		"Senkronizasyon hatası"
+	],
 	"Synchronisation interval": [
 		"Senkronizasyon aralığı"
 	],
 	"Synchronisation is already in progress.": [
 		"Senkronizasyon zaten devam ediyor."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"Senkronizasyon Durumu"
@@ -4133,17 +4832,38 @@
 	"Synchronisation target: %s (%s)": [
 		"Senkronizasyon hedefi: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"Senkronize Et"
 	],
 	"Synchronise only over WiFi connection": [
-		"Sadece WiFi bağlantısı varken senkronize et"
+		"Yalnızca Wi-Fi bağlantısı üzerinden senkronize et"
+	],
+	"Synchronise with Joplin Cloud": [
+		"Joplin Cloud ile senkronize et"
 	],
 	"Synchronises with remote storage.": [
 		"Uzak depolama ile senkronize eder."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"Kalan değişiklikler senkronlanıyor, lütfen bekleyin..."
 	],
 	"Synchronising...": [
 		"Senkronize Ediliyor..."
@@ -4160,6 +4880,18 @@
 	"Table": [
 		"Tablo"
 	],
+	"Table: Add column": [
+		"Tablo: Sütun ekle"
+	],
+	"Table: Add row": [
+		"Tablo: Satır ekle"
+	],
+	"Table: Delete column": [
+		"Tablo: Sütunu sil"
+	],
+	"Table: Delete row": [
+		"Tablo: Satırı sil"
+	],
 	"Tabloid": [
 		"Tablo"
 	],
@@ -4173,7 +4905,7 @@
 		"Etiketler"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"Oturum kilitliyken kilitli notların etiketleri değiştirilemez"
 	],
 	"Take photo": [
 		"Fotoğraf çek"
@@ -4190,6 +4922,9 @@
 	"Teams": [
 		"Ekipler"
 	],
+	"Test AI configuration": [
+		"Yapay zekâ yapılandırmasını test et"
+	],
 	"Text document": [
 		"Metin belgesi"
 	],
@@ -4200,7 +4935,7 @@
 		"Profil aktifken silinemez. Bir başka profile geçip yeniden deneyin."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"API anahtarı eksik. Ayarlar → Yapay zekâ bölümünden ayarlayın."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
 		"Uygulama şimdi kapanacak. İşlemi tamamlamak için lütfen uygulamayı kapandıktan sonar yeniden çalıştırın."
@@ -4218,10 +4953,16 @@
 		"Değişikliklerin uygulanabilmesi için uygulama yeniden başlatılmalıdır."
 	],
 	"The attachments will no longer be watched when you switch to a different note.": [
-		"Eğer başka bir not'a geçerseniz ek dosyalar artık izlenmeyecek."
+		"Farklı bir nota geçtiğinizde ek dosyalar artık izlenmeyecek."
 	],
 	"The command \"%s\" is only available in GUI mode": [
 		"\"%s\" komutu sadece grafik arayüzünde kullanılabilir"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"Varsayılan yönetici parolası değiştirilmedi! [Şimdi değiştirin](%s)"
 	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Varsayılan admin parolası güvenli değil ve de henüz güncellenmedi! [Şimdi güncelle](%s)"
@@ -4231,6 +4972,9 @@
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
 		"Varsayılan şifreleme yolu daha güvenli bir yola güncellendi, bu sebeple tüm verinizi yeniden şifrelemelisiniz."
+	],
+	"The default profile has been reset.": [
+		"Varsayılan profil sıfırlandı."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
 		"Editör komutu (argüman içerebilir) not açmak için kullanılacaktır. Eğer sağlanmadıysa, varsayılan düzenleyiciyi otomatik olarak algılamaya çalışır."
@@ -4246,13 +4990,16 @@
 		"Şu ek dosyaları değişiklikler için izlenmekte:"
 	],
 	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
-		"Mevcut anahtarlarınız eski bir şifreleme algoritmasını kullanıyor, bu sebeple güncellenmesi gerekir. Güncellenen şifreleme ahatarları eskisi gibi verinizi şifreleme ve şifre çözmede kullanılacaktır."
+		"Mevcut anahtarlarınız eski bir şifreleme algoritması kullanıyor, bu sebeple güncellenmesi gerekiyor. Güncellenen şifreleme anahtarları eskisi gibi verilerinizin şifrelenmesi ve şifresinin çözülmesi için kullanılacaktır."
 	],
 	"The following plugins may not support the current markdown editor:": [
 		"Aşağıdaki eklentiler mevcut markdown düzenleyicisini desteklemeyebilir:"
 	],
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Joplin ekibi bu eklentinin güvenlik ve performans konusunda standartlarını sağladığını beyan eder."
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
 	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Bu kimlikleri olan anahtarlar öğelerinizden bazılarını şifrelemek için kullanılır, ancak uygulama şu anda bunlara erişemez. Büyük olasılıkla senkronizasyon yoluyla indirilmeleri sağlanacaktır."
@@ -4261,13 +5008,13 @@
 		"Eski Markdown düzenleyici bir eklentiyle uyumsuzluk nedeniyle çökmüş gibi görünüyor. Yeni düzenleyiciyi kullanmanızı öneririz."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"Bu sunucunun lisansı yenilenemedi."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"Bu Joplin Server Business örneğinin lisans anahtarının süresi doldu ve yenilenmesi gerekiyor."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"Bu Joplin Server Business örneğinin lisans anahtarının süresi dolmuş veya geçersiz. Lisans yenilenene kadar öğe yükleme devre dışı bırakıldı."
 	],
 	"The master key has been upgraded successfully!": [
 		"Ana anahtar başarıyla güncellendi!"
@@ -4275,26 +5022,46 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Bu kimlikleri olan ana anahtarlar öğelerinizden bazılarını şifrelemek için kullanılır, ancak uygulama şu anda bunlara erişemez. Büyük olasılıkla senkronizasyon yoluyla indirilmeleri sağlanacaktır."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"MCP sunucusu devre dışı. Ayarlar → MCP bölümünden etkinleştirin."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"Kullanılacak model tanımlayıcısı; örneğin gpt-4o-mini veya claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"Model adı eksik. Ayarlar → Yapay zekâ bölümünden ayarlayın."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"“%s” notu başarılı bir şekilde “%s” not defterine geri yüklendi."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"İstek çalışırken not değişti; düzenlemeler uygulanmadı. Tekrar deneyin."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"Not Markdown'a dönüştürüldü ve orijinal not çöp kutusuna taşındı",
-		"Notlar Markdown'a dönüştürüldü ve orijinal notlar çöp kutusuna taşındı"
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"Not kilitleme durumu komut satırından değiştirilemez"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4307,32 +5074,50 @@
 	"The notebook could not be saved: %s": [
 		"Not defteri kaydedilemedi: %s"
 	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
 	"The notes have been imported: %s": [
 		"Notlar içe aktarıldı: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"OpenAI uyumlu API uç noktası. Örneğin, https://api.openai.com/v1 veya Ollama için http://localhost:11434/v1."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"OpenAI uyumlu sağlayıcının bir temel URL'ye ihtiyacı var. Ayarlar → Yapay zekâ bölümünden ayarlayın."
 	],
 	"The possible commands are:": [
 		"Kullanılabilir komutlar:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"Sağlayıcı boş bir yanıt döndürdü. Temel URL'nin /v1 ile bittiğini ve bir modelin yüklendiğini kontrol edin."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Alıcı listeden çıkarılamadı. Lütfen yeniden deneyin.\n\nHata mesajı: \"%s\""
 	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
+	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Senkronizasyon hedef yolu şu sebepten değiştirilemiyor: %s\n\nEğer bu sorun çözülemezse, verinizi temizleyip aşağıdaki adımları uygulamanız gerekebilir:\n\n%s"
 	],
 	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
-		"Senkronizasyon hedefi'nin Joplin senkronizasyona yeniden başlamadan once güncellenmesi gerekir. Bu işlem notlarınızıın yoğunluğuna göre birkaç dakika sürebilir, ve de bu işlem ardından uygulama yeniden başlatılacaktır. Bu işlemi başlatmak için lütfen linke tıklayın."
+		"Joplin senkronizasyon yapabilmeden önce senkronizasyon hedefinin güncellenmesi gerekiyor. İşlemin tamamlanması birkaç dakika sürebilir ve uygulamanın yeniden başlatılması gerekir. Devam etmek için lütfen bağlantıya tıklayın."
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
-		"Senkronizasyon hedefinin güncellenmesi gerekmekte. Devam etmek için bu butona basın."
+		"Senkronizasyon hedefinin güncellenmesi gerekiyor. Devam etmek için bu başlığa tıklayın."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Senkronizasyon parolası eksik."
@@ -4364,6 +5149,9 @@
 	"Theme": [
 		"Tema"
 	],
+	"Themes, notebook sort order": [
+		"Temalar, not defteri sıralama düzeni"
+	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"Şu anda not yok. (+) butonuna tıklayarak bir tane oluşturun."
 	],
@@ -4381,6 +5169,15 @@
 	],
 	"There was an error downloading this attachment:": [
 		"Bu eki indirirken bir hata oluştu:"
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Öğeler senkronize edilemedi, ama \"yoksayılmış\" olarak işaretlendi. Bu aksiyon hata mesajlarının çıkmasını engelleyecek, ama bu dosyalar hala senkronize edilmeyecek. Eğer yoksayılmayı geri almak istiyorsanız \"yeniden dene\" tuşuna basın."
@@ -4403,14 +5200,38 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Bu yetkilendirme yalnızca üçüncü taraf uygulamaların Joplin'e erişmesine izin vermek için gereklidir."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Çizimde kaydedilmemiş değişiklikler olabilir."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
 		"Bu özellik varsayılan olarak devre dışıdır, 'El yazısı transkripsiyonunu etkinleştir' seçeneğini açarak manuel olarak etkinleştirmeniz gerekir."
 	],
+	"This feature is only available for PDF files.": [
+		"Bu özellik yalnızca PDF dosyalarında kullanılabilir."
+	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
 		"Bu özellik yalnızca Joplin Cloud ve Joplin Server'da kullanılabilir."
+	],
+	"This file could not be opened: %s": [
+		"Bu dosya açılamadı: %s"
 	],
 	"This image type is not supported by the recognition system.": [
 		"Bu resim türü tanıma sistemi tarafından desteklenmiyor."
@@ -4418,11 +5239,32 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Bu gelişmiş araç notlarınıza iliştirdiğiniz ek dosyaları görmenizi sağlar. Lütfen bu aracı kullanırken dikkatli olun, çünkü bu dosyalar silinirse sonrasında geri döndürülemez."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
-		"",
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"Bu Joplin Server Business örneği yalnızca %d kullanıcı için lisanslıdır.",
+		"Bu Joplin Server Business örneği yalnızca %d kullanıcı için lisanslıdır."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Bu bağlantılı öğe silindi."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4432,6 +5274,9 @@
 	"This note could not be duplicated: %s": [
 		"Bu not klonlanamadı: %s",
 		"Bu notlar klonlanamadı: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"Not taşınamadı: %s",
@@ -4450,37 +5295,49 @@
 		"Bu notun hiç değişiklik geçmişi yok"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"Bu not şu anda kaydediliyor. Lütfen biraz sonra tekrar deneyin."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"Bu not şifrelenmiş ve Yapay zekâ sohbeti ile kullanılamaz."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Bu not HTML formatında. Daha kolay düzenlemek için Markdown'a dönüştürün."
 	],
-	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
 		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"Bu not defteri Windows'a özgü dosyalar içeriyor. En yüksek uyumluluk için not defterini Windows'tan içe aktarmayı düşünün."
 	],
 	"This plugin doesn't support %s.": [
 		"Bu eklenti %s desteklemiyor."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"Bu sağlayıcı verileri cihazınızın dışına gönderir. Ayarlar → Yapay zekâ bölümünden \"Uzak yapay zekâ sağlayıcılarına izin ver\" seçeneğini açın."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
 		"Zengin metin editöründe bazı kısıtlamalar mevcuttur, ve de kullanmadan önce bunun bilincinde olmanızı öneririz."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"Bu bölüm kendi ekranında açılır ve bölüm başlığına göre eşleştirilir."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
 		"Bu hizmet, tarayıcı uzantısının Joplin ile iletişim kurmasını sağlar. Etkinleştirme anında güvenlik duvarınız Joplin’e belirli bir bağlantı portunu dinlemek için izin vermenizi isteyebilir."
 	],
 	"This subfolder of the trash has no notes.": [
 		"Çöp kutusunun bu alt klasöründe not bulunmuyor."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Bu beyaz tahta yüklenemedi"
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Bu Joplin'in arka planda çalışmasına izin verecektir. Bu ayarı etkinleştirmeniz önerilir; böylece notlarınız sürekli olarak eşitlenir, çakışma sayısı azalır."
@@ -4503,8 +5360,14 @@
 	"Title": [
 		"Başlık"
 	],
+	"Title (A-Z)": [
+		"Başlık (A-Z)"
+	],
+	"Title (Z-A)": [
+		"Başlık (Z-A)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"Kurtarma kodlarınıza erişmek için lütfen bir kimlik doğrulama kodu veya parolanızı girin."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
 		"Joplin'in Dropbox ile senkronize edilmesine izin vermek için lütfen aşağıdaki adımları izleyin:"
@@ -4533,6 +5396,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Komut satırı modundan çıkmak için ESCAPE tuşuna basın"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Notları manuel olarak sıralamak istiyorsanız menüdeki sıoralama ayarı \"%s\" olarak, \"%s\" > \"%s\" yerinden değiştirilmelidir"
 	],
@@ -4545,6 +5411,12 @@
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Bu notların şifesini çözmeyi yeniden denemek için şu kodu çalıştırın: `e2ee decrypt —retry-failed-items`"
 	],
+	"To switch the profile, the app is going to restart.": [
+		"Profili değiştirmek için uygulama yeniden başlatılacak."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"Düzgün çalışması için uygulamanın aşağıdaki izinlere ihtiyacı var. Lütfen bunları telefon ayarlarınızda, Uygulamalar> Joplin> İzinler’de etkinleştirin"
 	],
@@ -4556,6 +5428,9 @@
 	],
 	"to-do: %s": [
 		"yapılacak: %s"
+	],
+	"Toggle AI Chat": [
+		"Yapay zekâ sohbetini aç/kapat"
 	],
 	"Toggle all notebooks": [
 		"Tüm not defterlerini aç/kapat"
@@ -4606,10 +5481,13 @@
 		"Sıralama alanine aç / kapat"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"Beyaz tahta / Markdown görünümü arasında geçiş yap"
 	],
 	"Token has been copied to the clipboard!": [
 		"Anahtar panoya kopyalandı!"
+	],
+	"Tool not found: %s": [
+		"Araç bulunamadı: %s"
 	],
 	"Toolbar": [
 		"Araç Çubuğu"
@@ -4618,7 +5496,7 @@
 		"Araçlar"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"Yapay zekâya sunulacak araçlar ve hizmetler. Yapay zekâ aracıları bu araçları not sohbet paneli veya Joplin'ın MCP sunucusu (etkinleştirilmişse) aracılığıyla kullanabilir."
 	],
 	"Total Size": [
 		"Toplam Boyut"
@@ -4642,7 +5520,7 @@
 		"Kullanım bilgisi için `joplin help` yazın."
 	],
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
-		"Geçiş yapmak için not başlığını veya içeriğin bir kısmın yazın. Alternatif olarak # ile etiket ismi ya da @ ile not defteri ismi yazın. Ayrıca : yazarak komutlar içinde arama yapabilirsiniz."
+		"Geçiş yapmak için not başlığını veya içeriğinin bir kısmını yazın. Alternatif olarak # ile etiket adını veya @ ile not defteri adını yazın. Komutlarda arama yapmak için : yazabilirsiniz."
 	],
 	"Type a note title to search for it.": [
 		"Aramak için bir not başlığı yazın."
@@ -4651,10 +5529,10 @@
 		"Tip: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"Tipografi, yazım denetimi, düzen"
 	],
 	"Unable to access the recording file.": [
-		""
+		"Kayıt dosyasına erişilemiyor."
 	],
 	"Unable to edit resource of type %s": [
 		"Kaynak tipi %s düzenlenemedi"
@@ -4666,7 +5544,7 @@
 		"Not verisi paylaşılamadı. Sebep: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"Bu platformda kullanılamaz"
 	],
 	"Unchecked": [
 		"İşaretlenmemiş"
@@ -4695,8 +5573,14 @@
 	"Unknown platform": [
 		"Bilinmeyen platform"
 	],
-	"Unlock": [
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"Bilinmeyen boyut"
+	],
+	"Unlock": [
+		"Kilidi aç"
 	],
 	"Unordered list": [
 		"Dizilmemiş liste"
@@ -4710,6 +5594,12 @@
 	"Unpublish note": [
 		"Notu paylaşmayı bırak"
 	],
+	"Unpublish notebook": [
+		"Not defterinin yayımını kaldır"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Bir notun Joplin Server veya Joplin Cloud üzerindeki yayımını kaldırır"
+	],
 	"Unshare": [
 		"Paylaşmayı bırak"
 	],
@@ -4718,6 +5608,9 @@
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"Not paylaşımı kaldırılsın mı? Alıcı artık not içeriğine erişemeyecek."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Desteklenmeyen dosya uzantısı. Beklenen: %s"
 	],
 	"Unsupported image type: %s": [
 		"Desteklenmeyen resim türü: %s"
@@ -4729,13 +5622,10 @@
 		"Desteklenmeyen bağlantı veya mesaj: %s\nHata: %s"
 	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"Desteklenmeyen ortak anahtar (public key) biçimi. Lütfen Joplin'ın en son sürüme güncellendiğini kontrol edin ve tekrar deneyin."
 	],
 	"Untitled": [
 		"Başlıksız"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Güncelle"
@@ -4744,7 +5634,10 @@
 		"Güncelleme mevcut"
 	],
 	"Update it from Google Play": [
-		""
+		"Google Play'den güncelleyin"
+	],
+	"Update it from the App Store": [
+		"App Store'dan güncelleyin"
 	],
 	"Update later": [
 		"Daha sonra güncelle"
@@ -4758,11 +5651,17 @@
 	"Updated": [
 		"Güncellendi"
 	],
+	"Updated %s block": [
+		"%s bloğu güncellendi"
+	],
 	"updated date": [
 		"güncelleme zamanı"
 	],
 	"Updated local items: %d.": [
 		"Güncellenen yerel öğeler: %d."
+	],
+	"Updated note": [
+		"Not güncellendi"
 	],
 	"Updated remote items: %d.": [
 		"Güncellenen uzak öğeler: %d."
@@ -4782,10 +5681,16 @@
 	"Upgrade": [
 		"Güncelle"
 	],
+	"Upgrade key": [
+		"Anahtarı yükselt"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"Senkronizasyon hedefini en son sürüme yükseltin."
 	],
 	"Upgrade to 100 GB": [
+		"100 GB'a yükselt"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
 	],
 	"Upload photo": [
@@ -4803,6 +5708,9 @@
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"Uzun liste formatını kullan. Format: ID, NOTE_COUNT (not defterleri için), DATE, TODO_CHECKED (yapılacak listesi için), TITLE"
 	],
+	"Use own sort order": [
+		"Kendi sıralama düzenini kullan"
+	],
 	"Use spell checker": [
 		"Metin doğrulamayı aktifleştir"
 	],
@@ -4815,6 +5723,9 @@
 	"Use the legacy Markdown editor": [
 		"Eski Markdown düzenleyiciyi kullan"
 	],
+	"Use this title": [
+		""
+	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Arama ile ilgili bir sorun olduğunda bunu kullanın. Not sayısına göre bu işlem uzun sürebilir."
 	],
@@ -4822,7 +5733,7 @@
 		"Biyometriğinizi kullanarak uygulamaya güvenli bir biçimde giriş yapabilirsiniz. Bu ayarı dilediğiniz zaman Ayarlar kısmından sonra da aktifleştirebilirsiniz."
 	],
 	"Used": [
-		""
+		"Kullanılan"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
 		"Markdown metin düzenleyicilerde pek çok metinde kullanılır. Bu değer bulunamazsa, genişliği karakterlerce değişebilen jenerik bir font kullanılacak."
@@ -4840,9 +5751,12 @@
 		"Geçerli"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"Vektör araması bu platformda kullanılamaz"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"Vektör araması bu platformda kullanılamıyor (sqlite-vec uzantısı yüklenmemiş)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
@@ -4850,6 +5764,9 @@
 	],
 	"View": [
 		"Görüntüle"
+	],
+	"View mode": [
+		"Görüntüleme modu"
 	],
 	"View OCR text": [
 		"OCR metnini görüntüle"
@@ -4861,13 +5778,19 @@
 		"Şimdi görüntüle"
 	],
 	"Viewer": [
-		"Görünteleyici"
+		"Görüntüleyici"
 	],
 	"Viewer and Rich Text Editor font family": [
 		"Görüntüleyici ve Zengin Metin Düzenleyici yazı tipi ailesi"
 	],
 	"Viewer font size": [
 		"Görüntüleyici yazı boyutu"
+	],
+	"Viewing": [
+		"Görüntüleniyor"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4893,8 +5816,14 @@
 	"Warning": [
 		"Uyarı"
 	],
+	"Warning:": [
+		"Uyarı:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Uyarı: performans sebebi ile tüm kaynaklar görüntülenmedi (limit: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Sorunlu eklentilerin raporlama ve kaldırılması için bir sistemimiz mevcut."
@@ -4942,16 +5871,25 @@
 		"Yeni bir yapılacak oluşturulurken:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Etkinleştirildiğinde eklentiler ve yerleşik özellikler metin oluşturmak veya analiz etmek için yapay zekâ modellerini kullanabilir."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
 		"Etkinleştirildiğinde, nottaki resimlerin sunucu tabanlı daha yüksek kaliteli transkripsiyon servisi ile çözümlenmesini ister. Masaüstü uygulamasının bir kopyasıyla senkronizasyon gerektirir."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Etkinleştirildiğinde tablolar düzenleyicide etkileşimli bir bileşen olarak görüntülenir. Tabloları ham Markdown olarak düzenlemeyi tercih ediyorsanız bunu devre dışı bırakın."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
-		"Eğer bu özellik aktifleştirilirse, uygulama iliştirilen ek dosyaları tarayarak içindeki metinleri ayıklayacak. Bu sayede bu metinler üzerinden de arama yapabileceksiniz."
+		"Etkinleştirildiğinde uygulama ek dosyalarınızı tarar ve içlerindeki metni çıkarır. Bu sayede bu metinler üzerinden de arama yapabileceksiniz."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"Pencere tepkisiz, cevap vermiyor."
@@ -4964,6 +5902,9 @@
 	],
 	"Y": [
 		"E"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"evet"
@@ -4986,6 +5927,12 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Joplin'in Intel sürümünü Apple Silicon işlemcide çalıştırıyorsunuz. Daha iyi performans için Apple Silicon sürümünü indirin."
 	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Notlarınızı Joplin Cloud ile eşzamanlayabilirsiniz. Joplin Cloud ayrıca notları yayımlama veya başkalarıyla not defterleri üzerinde ortak çalışma gibi Joplin'e özgü özelliklere erişim sağlar."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Şuan bir note defteriniz yok."
 	],
@@ -4993,7 +5940,7 @@
 		"Herhangi bir yüklü eklentiniz bulunmamakta."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"Kaydedilmemiş etiket değişiklikleriniz var. Değişiklikler atılsın mı?"
 	],
 	"You may also type `status` for more information.": [
 		"Daha fazla bilgi için `durum` yazabilirsiniz."
@@ -5002,10 +5949,13 @@
 		"Bu aracı kullanarak verinizi yeniden şifreleyebilirsiniz. Bu metodu örneğin bazı notlarınızın eski bir şifreleme metoduyla şifrelendiği zamanlarda kullanabilirsiniz."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"İstek çalışırken notları değiştirdiniz; düzenlemeler uygulanmadı. Tekrar deneyin."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Joplin Cloud'a bağlanılamadı. Lütfen giriş bilgilerinizi control ederek yeniden deneyin. Hata Mesajı:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
 	],
 	"Your account doesn't have access to this feature": [
 		"Hesabınızın bu özelliğe erişimi yok"
@@ -5020,16 +5970,22 @@
 		"Joplin Cloud giriş bilgileriniz geçersiz, lütfen giriş yapın."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"Ana parolanız hassas bilgileri korumak için kullanılır. Özellikle uçtan uca şifreleme (E2EE) etkinleştirildiğinde notlarınızı şifrelemek veya E2EE'yi etkinleştirmiş biriyle notları paylaşmak ve şifrelemek için kullanılır."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"Notunuz yapılandırılmış yapay zekâ sağlayıcısına (%s) gönderilecek."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
 		"Verilerinizin bir kısmının şifrelemesinin çözülmesi için parolanız gerekmektedir."
 	],
 	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
-		"Verilerinizin bir kısmının şifrelelemesinin çözülmesi için ana parolanız gerekmektedir. `:e2ee decrypt` yazarak ayarlayabilirsiniz."
+		"Verilerinizin bir kısmının şifresini çözmek için parolanız gerekiyor. Ayarlamak için `:e2ee decrypt` yazın."
 	],
 	"Your version: %s": [
 		"Sürümünüz: %s"
@@ -5041,6 +5997,6 @@
 		"Uzaklaştır"
 	],
 	"— now viewing: %s —": [
-		""
+		"— şimdi görüntüleniyor: %s —"
 	]
 }
