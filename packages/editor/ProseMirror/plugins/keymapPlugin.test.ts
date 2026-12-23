@@ -6,7 +6,7 @@ import keymapExtension from './keymapPlugin';
 import { onResourceDownloaded } from './imagePlugin';
 
 const pressEnter = (view: ReturnType<typeof createTestEditor>) => {
-	const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+	const event = new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true, cancelable: true });
 	view.dom.dispatchEvent(event);
 	return event;
 };
@@ -198,20 +198,28 @@ describe('keymapPlugin', () => {
 		view.destroy();
 	});
 
-	it.each([1, 9])('inserts a hard break at a nonempty paragraph edge with no keydown (position %s)', position => {
+	it('inserts a hard break at the start of a nonempty paragraph with no keydown', () => {
 		const view = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
-		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, position)));
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 1)));
 		expect(insertParagraph(view).defaultPrevented).toBe(true);
 		expect(view.state.doc.childCount).toBe(1);
-		expect(view.state.doc.firstChild.toJSON().content).toEqual(position === 1 ? [
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
 			{ type: 'hard_break' }, { type: 'text', text: 'Existing' },
-		] : [
-			{ type: 'text', text: 'Existing' }, { type: 'hard_break' },
 		]);
 		expect(insertParagraph(view).defaultPrevented).toBe(true);
 		expect(view.state.doc.childCount).toBe(2);
-		expect(view.state.doc.child(position === 1 ? 0 : 1).content.size).toBe(0);
-		expect(view.state.doc.child(position === 1 ? 1 : 0).textContent).toBe('Existing');
+		expect(view.state.doc.child(0).content.size).toBe(0);
+		expect(view.state.doc.child(1).textContent).toBe('Existing');
+		view.destroy();
+	});
+
+	it('inserts a hard break at the end of a nonempty paragraph with no keydown', () => {
+		const view = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 9)));
+		expect(insertParagraph(view).defaultPrevented).toBe(true);
+		expect(view.state.doc.firstChild.toJSON().content).toEqual([
+			{ type: 'text', text: 'Existing' }, { type: 'hard_break' },
+		]);
 		view.destroy();
 	});
 
@@ -234,6 +242,62 @@ describe('keymapPlugin', () => {
 			{ type: 'text', text: 'Existing' }, { type: 'hard_break' },
 		]);
 		view.destroy();
+	});
+
+	it.each([1, 4, 9])('inserts only one hard break per Enter on iOS (position %s)', async position => {
+		jest.resetModules();
+		jest.useFakeTimers();
+		const userAgentMock = jest.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+			'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+		);
+		try {
+			// ProseMirror detects iOS when first imported, so load new copies of all modules
+			const { TextSelection } = await import('prosemirror-state');
+			const { default: createTestEditor } = await import('../testing/createTestEditor');
+			const { default: keymapExtension } = await import('./keymapPlugin');
+
+			const view = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
+			view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, position)));
+			expect(pressEnter(view).defaultPrevented).toBe(false);
+			expect(insertParagraph(view).defaultPrevented).toBe(false);
+			// On iOS, ProseMirror handles Enter again after 200ms if it doesn't detect a DOM change
+			jest.advanceTimersByTime(300);
+
+			const textBefore = 'Existing'.slice(0, position - 1);
+			const textAfter = 'Existing'.slice(position - 1);
+			const expectSingleHardBreak = (view: ReturnType<typeof createTestEditor>) => {
+				expect(view.state.doc.childCount).toBe(1);
+				expect(view.state.doc.firstChild.textBetween(0, view.state.doc.firstChild.content.size, '', '\n'))
+					.toBe(`${textBefore}\n${textAfter}`);
+			};
+			expectSingleHardBreak(view);
+			view.destroy();
+
+			const beforeInputOnlyView = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
+			beforeInputOnlyView.dispatch(beforeInputOnlyView.state.tr.setSelection(TextSelection.create(beforeInputOnlyView.state.doc, position)));
+			expect(insertParagraph(beforeInputOnlyView).defaultPrevented).toBe(true);
+			jest.advanceTimersByTime(300);
+			expectSingleHardBreak(beforeInputOnlyView);
+			beforeInputOnlyView.destroy();
+
+			const nativeSplitView = createTestEditor({ html: '<p>Existing</p>', plugins: keymapExtension });
+			nativeSplitView.dispatch(nativeSplitView.state.tr.setSelection(TextSelection.create(nativeSplitView.state.doc, position)));
+			expect(pressEnter(nativeSplitView).defaultPrevented).toBe(false);
+			expect(insertParagraph(nativeSplitView).defaultPrevented).toBe(false);
+			const paragraph = nativeSplitView.dom.querySelector('p');
+			paragraph.textContent = textBefore;
+			const remainder = document.createElement('p');
+			remainder.textContent = textAfter;
+			paragraph.after(remainder);
+			(nativeSplitView as typeof nativeSplitView & { domObserver: { flush(): void } }).domObserver.flush();
+			jest.advanceTimersByTime(300);
+			expectSingleHardBreak(nativeSplitView);
+			nativeSplitView.destroy();
+		} finally {
+			userAgentMock.mockRestore();
+			jest.useRealTimers();
+			jest.resetModules();
+		}
 	});
 
 	it('leaves Enter in an empty paragraph to the existing handling', () => {

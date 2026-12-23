@@ -74,14 +74,19 @@ const isInNonEmptyRootParagraph = (selection: Selection) => {
 
 const isInMiddleOfParagraph = (selection: Selection) => {
 	const { $from } = selection;
-	return isInRootParagraph(selection) &&
-		$from.parentOffset > 0 && $from.parentOffset < $from.parent.content.size;
+	return isInNonEmptyRootParagraph(selection) && $from.parentOffset > 0 &&
+		$from.parentOffset < $from.parent.content.size;
 };
+
+// Match ProseMirror's iOS detection so an Enter keydown follows its iOS input path.
+const isIos = typeof navigator !== 'undefined' && /Apple Computer/.test(navigator.vendor) &&
+	(/Mobile\/\w+/.test(navigator.userAgent) || navigator.maxTouchPoints > 2);
 
 // Keep double-hard-break -> paragraph conversion in a DOM handler to avoid
 // the cursor issue described in https://github.com/laurent22/joplin/issues/12960.
 const compositionEndedAt = new WeakMap<EditorView, number>();
 const pendingViewByState = new WeakMap<EditorState, EditorView>();
+const iosEnterKeydownByView = new WeakMap<EditorView, { position: number; at: number }>();
 type PendingEnter = { position: number; storedMarks: EditorState['storedMarks'] };
 type EnterInputState = { pending: PendingEnter|null; recentHardBreakAt: number|null };
 type EnterInputMeta = { pending: PendingEnter|null }|{ hardBreak: true }|{ clear: true };
@@ -96,6 +101,7 @@ const trackEnter = (view: EditorView) => {
 	pendingViewByState.set(view.state, view);
 };
 const clearEnterInput = (view: EditorView) => {
+	iosEnterKeydownByView.delete(view);
 	const state = enterInputKey.getState(view.state);
 	if (state && (state.pending || state.recentHardBreakAt !== null)) {
 		view.dispatch(view.state.tr.setMeta(enterInputKey, { clear: true } satisfies EnterInputMeta));
@@ -148,6 +154,7 @@ const handleEnterInput = new Plugin<EnterInputState>({
 		view.dom.addEventListener('compositionend', onCompositionEnd, true);
 		return {
 			update: (view, previousState) => {
+				if (previousState.doc !== view.state.doc) iosEnterKeydownByView.delete(view);
 				if (enterInputKey.getState(previousState)?.pending && enterInputKey.getState(view.state)?.pending) {
 					pendingViewByState.set(view.state, view);
 				}
@@ -178,6 +185,13 @@ const handleEnterInput = new Plugin<EnterInputState>({
 						event.preventDefault();
 						return true;
 					}
+					if (isIos && view.editable && !view.composing && !event.isComposing &&
+						!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
+						isInNonEmptyRootParagraph(view.state.selection)) {
+						iosEnterKeydownByView.set(view, { position: view.state.selection.from, at: Date.now() });
+						trackEnter(view);
+						return false;
+					}
 					// Leave the browser action intact so beforeinput can handle this Enter.
 					if (view.editable && 'onbeforeinput' in view.dom && !view.composing && !event.isComposing &&
 						!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
@@ -198,6 +212,10 @@ const handleEnterInput = new Plugin<EnterInputState>({
 					return false;
 				}
 				if (event.isComposing || !view.editable || view.composing) return false;
+				const iosEnterKeydown = iosEnterKeydownByView.get(view);
+				iosEnterKeydownByView.delete(view);
+				if (isIos && iosEnterKeydown?.position === view.state.selection.from &&
+					Date.now() - iosEnterKeydown.at < 500) return false;
 				if (!event.cancelable) {
 					if (!shouldConvertDoubleHardBreak(view.state) && isInNonEmptyRootParagraph(view.state.selection)) trackEnter(view);
 					return false;
