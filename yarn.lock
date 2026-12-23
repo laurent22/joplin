@@ -9050,7 +9050,7 @@ __metadata:
     expo: "patch:expo@npm%3A57.0.23#~/.yarn/patches/expo-npm-57.0.23-a2b19bd138.patch"
     expo-audio: "npm:57.0.5"
     expo-camera: "npm:57.0.5"
-    expo-image-manipulator: "npm:57.0.17"
+    expo-image-manipulator: "npm:57.0.20"
     expo-local-authentication: "npm:57.0.3"
     expo-print: "npm:57.0.2"
     expo-sqlite: "npm:57.0.3"
@@ -26689,14 +26689,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-image-manipulator@npm:57.0.17":
-  version: 57.0.17
-  resolution: "expo-image-manipulator@npm:57.0.17"
+"expo-image-manipulator@npm:57.0.20":
+  version: 57.0.20
+  resolution: "expo-image-manipulator@npm:57.0.20"
   dependencies:
     expo-image-loader: "npm:~57.0.1"
   peerDependencies:
     expo: "*"
-  checksum: 10/6d29d5c506fb9a01c36c54d3d394fb36402ec673e54988d12f8285a4a9187b3171c451033759a35c25ba7ab4465c80b70c502b19f5f62f3f48c9777c00dd44b4
+  checksum: 10/db91f844cde8bccac2b0f088de96b1ea0521cd7087661e442989921d0fa41d6f0781a8426c599abff6efb6117d37acb92414190f00a5482aa09e3423c439b59d
   languageName: node
   linkType: hard
 
