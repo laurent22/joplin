@@ -20,6 +20,8 @@ import NoteLockService from '../noteLock/NoteLockService';
 import NoteLockSession from '../noteLock/NoteLockSession';
 import NoteLockKey, { DecryptedNoteLockKey, noteLockKeyFileName } from '../noteLock/NoteLockKey';
 
+const importableItemTypes = [BaseModel.TYPE_NOTE, BaseModel.TYPE_FOLDER, BaseModel.TYPE_RESOURCE, BaseModel.TYPE_TAG, BaseModel.TYPE_NOTE_TAG];
+
 export default class InteropService_Importer_Raw extends InteropService_Importer_Base {
 	public async exec(result: ImportExportResult) {
 		const itemIdMap: Record<string, string> = {};
@@ -113,6 +115,12 @@ export default class InteropService_Importer_Raw extends InteropService_Importer
 				let useNoteLockSave = false;
 
 				delete item.type_;
+
+				// Other types, such as master keys or revisions, keep their IDs and would overwrite or attach to existing items
+				if (!importableItemTypes.includes(itemType)) {
+					result.warnings.push(sprintf('Skipped unsupported item: %s', stat.path));
+					continue;
+				}
 
 				if (itemType === BaseModel.TYPE_NOTE) {
 					await setFolderToImportTo(item.parent_id);
