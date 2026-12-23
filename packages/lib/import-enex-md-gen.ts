@@ -897,7 +897,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					section.lines.push(NEWLINE);
 				}
 			} else if (n === 'en-media') {
-				const hash = nodeAttributes.hash;
+				const hash = nodeAttributes.hash?.toLowerCase();
 
 				let resource = null;
 				for (let i = 0; i < resources.length; i++) {
