@@ -177,28 +177,26 @@ const handleEnterInput = new Plugin<EnterInputState>({
 					}
 					return false;
 				}
-				if (event.key === 'Enter' || event.keyCode === 13) {
-					if (lastCompositionEnd !== undefined && Math.abs(event.timeStamp - lastCompositionEnd) < 500) return false;
-					const commandResult = shouldConvertDoubleHardBreak(view.state) &&
-						convertDoubleHardBreakToNewParagraph(view.state, view.dispatch);
-					if (commandResult) {
-						event.preventDefault();
-						return true;
-					}
-					if (isIos && view.editable && !view.composing && !event.isComposing &&
-						!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
-						isInNonEmptyRootParagraph(view.state.selection)) {
-						iosEnterKeydownByView.set(view, { position: view.state.selection.from, at: Date.now() });
-						trackEnter(view);
-						return false;
-					}
-					// Leave the browser action intact so beforeinput can handle this Enter.
-					if (view.editable && 'onbeforeinput' in view.dom && !view.composing && !event.isComposing &&
-						!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
-						isInMiddleOfParagraph(view.state.selection)) {
-						trackEnter(view);
-						return true;
-					}
+				if (lastCompositionEnd !== undefined && Math.abs(event.timeStamp - lastCompositionEnd) < 500) return false;
+				const commandResult = shouldConvertDoubleHardBreak(view.state) &&
+					convertDoubleHardBreakToNewParagraph(view.state, view.dispatch);
+				if (commandResult) {
+					event.preventDefault();
+					return true;
+				}
+				if (isIos && view.editable && !view.composing && !event.isComposing &&
+					!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
+					isInNonEmptyRootParagraph(view.state.selection)) {
+					iosEnterKeydownByView.set(view, { position: view.state.selection.from, at: Date.now() });
+					trackEnter(view);
+					return false;
+				}
+				// Leave the browser action intact so beforeinput can handle this Enter.
+				if (view.editable && 'onbeforeinput' in view.dom && !view.composing && !event.isComposing &&
+					!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
+					isInMiddleOfParagraph(view.state.selection)) {
+					trackEnter(view);
+					return true;
 				}
 				return false;
 			},
@@ -207,10 +205,7 @@ const handleEnterInput = new Plugin<EnterInputState>({
 				return false;
 			},
 			beforeinput: (view, event) => {
-				if (event.inputType !== 'insertParagraph') {
-					clearEnterInput(view);
-					return false;
-				}
+				if (event.inputType !== 'insertParagraph') return false;
 				if (event.isComposing || !view.editable || view.composing) return false;
 				const iosEnterKeydown = iosEnterKeydownByView.get(view);
 				iosEnterKeydownByView.delete(view);

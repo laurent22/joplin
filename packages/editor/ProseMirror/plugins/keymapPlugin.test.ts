@@ -19,13 +19,21 @@ const insertParagraph = (view: ReturnType<typeof createTestEditor>, isComposing 
 	return event;
 };
 
-const applyNativeParagraphSplit = (view: ReturnType<typeof createTestEditor>) => {
+type NativeParagraphSplitOptions = { beforeHtml?: string; afterHtml?: string; splitPosition?: number };
+const applyNativeParagraphSplit = (
+	view: ReturnType<typeof createTestEditor>,
+	{ beforeHtml = 'New', afterHtml = 'Existing', splitPosition }: NativeParagraphSplitOptions = {},
+) => {
 	const paragraph = view.dom.querySelector('p');
-	paragraph.textContent = 'New';
+	paragraph.innerHTML = beforeHtml;
 	const remainder = document.createElement('p');
-	remainder.textContent = 'Existing';
+	remainder.innerHTML = afterHtml;
 	paragraph.after(remainder);
-	(view as typeof view & { domObserver: { flush(): void } }).domObserver.flush();
+	if (splitPosition === undefined) {
+		(view as typeof view & { domObserver: { flush(): void } }).domObserver.flush();
+	} else {
+		view.dispatch(view.state.tr.split(splitPosition));
+	}
 };
 
 describe('keymapPlugin', () => {
@@ -73,12 +81,7 @@ describe('keymapPlugin', () => {
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
 		pressEnter(view);
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 8)));
-		const paragraph = view.dom.querySelector('p');
-		paragraph.textContent = 'New';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(4));
+		applyNativeParagraphSplit(view, { splitPosition: 4 });
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.toJSON().content).toEqual([
 			{ type: 'text', text: 'New' },
@@ -95,12 +98,7 @@ describe('keymapPlugin', () => {
 		view.dispatch(view.state.tr.setStoredMarks([view.state.schema.marks.strong.create()]));
 		pressEnter(view);
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 8)));
-		const paragraph = view.dom.querySelector('p');
-		paragraph.textContent = 'New';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(4));
+		applyNativeParagraphSplit(view, { splitPosition: 4 });
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.child(1).marks[0].type).toBe(view.state.schema.marks.strong);
 		view.destroy();
@@ -110,12 +108,7 @@ describe('keymapPlugin', () => {
 		const view = createTestEditor({ html: '<p>New Existing</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
 		pressEnter(view);
-		const paragraph = view.dom.querySelector('p');
-		paragraph.textContent = 'New ';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(5));
+		applyNativeParagraphSplit(view, { beforeHtml: 'New ', splitPosition: 5 });
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.toJSON().content).toEqual([
 			{ type: 'text', text: 'New ' },
@@ -129,12 +122,7 @@ describe('keymapPlugin', () => {
 		const view = createTestEditor({ html: '<p>New<img src="/image.png">Existing</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
 		pressEnter(view);
-		const paragraph = view.dom.querySelector('p');
-		paragraph.innerHTML = 'New<img src="/image.png"><br class="ProseMirror-trailingBreak">';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(5));
+		applyNativeParagraphSplit(view, { beforeHtml: 'New<img src="/image.png"><br class="ProseMirror-trailingBreak">', splitPosition: 5 });
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.child(2).type.name).toBe('hard_break');
 		view.destroy();
@@ -159,12 +147,7 @@ describe('keymapPlugin', () => {
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
 		expect(view.dom.children.length).toBe(2);
 		pressEnter(view);
-		const paragraph = view.dom.querySelector('p');
-		paragraph.textContent = 'New';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(4));
+		applyNativeParagraphSplit(view, { splitPosition: 4 });
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.child(1).type.name).toBe('hard_break');
 		view.destroy();
@@ -229,12 +212,9 @@ describe('keymapPlugin', () => {
 		view.dom.dispatchEvent(new InputEvent('beforeinput', {
 			bubbles: true, cancelable: false, inputType: 'insertParagraph',
 		}));
-		const paragraph = view.dom.querySelector('p');
-		paragraph.textContent = position === 1 ? '' : 'Existing';
-		const remainder = document.createElement('p');
-		remainder.textContent = position === 1 ? 'Existing' : '';
-		paragraph.after(remainder);
-		(view as typeof view & { domObserver: { flush(): void } }).domObserver.flush();
+		applyNativeParagraphSplit(view, {
+			beforeHtml: position === 1 ? '' : 'Existing', afterHtml: position === 1 ? 'Existing' : '',
+		});
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.toJSON().content).toEqual(position === 1 ? [
 			{ type: 'hard_break' }, { type: 'text', text: 'Existing' },
@@ -284,12 +264,7 @@ describe('keymapPlugin', () => {
 			nativeSplitView.dispatch(nativeSplitView.state.tr.setSelection(TextSelection.create(nativeSplitView.state.doc, position)));
 			expect(pressEnter(nativeSplitView).defaultPrevented).toBe(false);
 			expect(insertParagraph(nativeSplitView).defaultPrevented).toBe(false);
-			const paragraph = nativeSplitView.dom.querySelector('p');
-			paragraph.textContent = textBefore;
-			const remainder = document.createElement('p');
-			remainder.textContent = textAfter;
-			paragraph.after(remainder);
-			(nativeSplitView as typeof nativeSplitView & { domObserver: { flush(): void } }).domObserver.flush();
+			applyNativeParagraphSplit(nativeSplitView, { beforeHtml: textBefore, afterHtml: textAfter });
 			jest.advanceTimersByTime(300);
 			expectSingleHardBreak(nativeSplitView);
 			nativeSplitView.destroy();
@@ -310,6 +285,20 @@ describe('keymapPlugin', () => {
 		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
 		expect(insertParagraph(view, true).defaultPrevented).toBe(false);
+		view.destroy();
+	});
+
+	it('does not dispatch for composition text after Enter and a style change', () => {
+		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+		insertParagraph(view);
+		view.dispatch(view.state.tr.setStoredMarks([view.state.schema.marks.strong.create()]));
+		const dispatch = jest.spyOn(view, 'dispatch');
+		view.dom.dispatchEvent(new InputEvent('beforeinput', {
+			bubbles: true, cancelable: true, inputType: 'insertCompositionText', isComposing: true, data: 'a',
+		}));
+		expect(dispatch).not.toHaveBeenCalled();
+		dispatch.mockRestore();
 		view.destroy();
 	});
 
@@ -431,12 +420,7 @@ describe('keymapPlugin', () => {
 		firstEnter.setSelection(TextSelection.create(firstEnter.doc, 5));
 		view.dispatch(firstEnter);
 		nativeEnter();
-		const paragraph = view.dom.querySelector('p');
-		paragraph.innerHTML = 'New<br>';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(5));
+		applyNativeParagraphSplit(view, { beforeHtml: 'New<br>', splitPosition: 5 });
 		expect(view.state.doc.childCount).toBe(2);
 		view.destroy();
 	});
@@ -528,12 +512,7 @@ describe('keymapPlugin', () => {
 		const view = createTestEditor({ html: '<p>New<br>Existing</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 5)));
 		pressEnter(view);
-		const paragraph = view.dom.querySelector('p');
-		paragraph.innerHTML = 'New<br>';
-		const remainder = document.createElement('p');
-		remainder.textContent = 'Existing';
-		paragraph.after(remainder);
-		view.dispatch(view.state.tr.split(5));
+		applyNativeParagraphSplit(view, { beforeHtml: 'New<br>', splitPosition: 5 });
 		expect(view.state.doc.childCount).toBe(1);
 		expect(view.state.doc.firstChild.toJSON().content).toEqual([
 			{ type: 'text', text: 'New' },
