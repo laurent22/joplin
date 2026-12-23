@@ -34,7 +34,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:147
 msgid "— now viewing: %s —"
-msgstr ""
+msgstr "— در حال مشاهده: %s —"
 
 #: packages/lib/services/KeymapService.ts:350
 #: packages/lib/services/KeymapService.ts:356
@@ -52,12 +52,12 @@ msgstr "لغو"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/TextNode.tsx:141
 msgid "(empty — double-click to edit)"
-msgstr ""
+msgstr "(خالی — برای ویرایش دوبار کلیک کنید)"
 
 #: packages/lib/services/ai/tools/global/searchNotes.ts:19
 #: packages/lib/services/ai/tools/global/semanticSearchNotes.ts:16
 msgid "(empty)"
-msgstr ""
+msgstr "(خالی)"
 
 #: packages/lib/services/plugins/api/JoplinViewsDialogs.ts:75
 msgid "(In plugin: %s)"
@@ -164,11 +164,11 @@ msgstr[1] "%d روز"
 
 #: packages/app-desktop/gui/ChatPanel/ChatMessageItem.tsx:29
 msgid "%d edit(s) applied, %d could not be placed automatically."
-msgstr ""
+msgstr "%d ویرایش اعمال شد، %d ویرایش به‌طور خودکار قابل اعمال نبود."
 
 #: packages/app-desktop/gui/ChatPanel/ChatMessageItem.tsx:27
 msgid "%d edit(s) applied."
-msgstr ""
+msgstr "%d ویرایش اعمال شد."
 
 #: packages/lib/utils/joplinCloud/index.ts:279
 #: packages/lib/utils/joplinCloud/index.ts:280
@@ -239,7 +239,7 @@ msgstr "%d عکس ها گرفته شدند"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:552
 msgid "%d sections found"
-msgstr ""
+msgstr "%d بخش یافت شد"
 
 #: packages/app-desktop/gui/NoteListControls/NoteListControls.tsx:231
 #: packages/app-desktop/gui/NoteListControls/NoteListControls.tsx:241
@@ -301,7 +301,7 @@ msgstr "%s = %s (%s)"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:280
 msgid "%s added to toolbar"
-msgstr ""
+msgstr "%s به نوار ابزار افزوده شد"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ValidatedIntegerInput.tsx:32
 msgid "%s cannot be greater than %s"
@@ -334,7 +334,7 @@ msgstr "رفتن به پایین"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:215
 msgid "%s moved up"
-msgstr ""
+msgstr "%s به بالا منتقل شد"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ValidatedIntegerInput.tsx:26
 msgid "%s must be a valid whole number"
@@ -378,7 +378,7 @@ msgstr "%s: گذرواژه وجود ندارد."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:473
 msgid "+ Group"
-msgstr ""
+msgstr "+ گروه"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:472
 #, fuzzy
@@ -420,7 +420,7 @@ msgstr[1] "%d روز"
 #: packages/lib/utils/joplinCloud/index.ts:732
 msgid ""
 "14-day free trial. Cancel anytime during the trial and you won't be charged."
-msgstr ""
+msgstr "آزمایش رایگان ۱۴ روزه. هر زمان در دوره آزمایش لغو کنید، هزینه‌ای از شما دریافت نمی‌شود."
 
 #: packages/editor/ProseMirror/plugins/imagePlugin.ts:148
 msgid "A brief description of the image:"
@@ -443,7 +443,7 @@ msgid ""
 "A system-wide keyboard shortcut that toggles the Joplin window. Works even "
 "when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty "
 "to disable."
-msgstr ""
+msgstr "میان‌بر صفحه‌کلید سراسری که پنجره Joplin را نمایش یا پنهان می‌کند. حتی وقتی Joplin در تمرکز نیست هم کار می‌کند. مثال: CommandOrControl+Shift+J. برای غیرفعال‌کردن خالی بگذارید."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1876
 msgid "A3"
@@ -515,18 +515,18 @@ msgstr "دسترسی غیرمجاز: لطفاً نام کاربری و یا گذ
 
 #: packages/lib/utils/joplinCloud/index.ts:310
 msgid "Access your notes from any web browser at %s."
-msgstr ""
+msgstr "از هر مرورگر وب در %s به یادداشت‌های خود دسترسی داشته باشید."
 
 #: packages/lib/models/settings/builtInMetadata.ts:589
 msgid "Accessible"
-msgstr ""
+msgstr "دسترس‌پذیر"
 
 #: packages/lib/models/settings/builtInMetadata.ts:586
 msgid ""
 "Accessible mode saves additional information, enabling creation of "
 "accessible PDFs. It increases database size by approximately 10-20 KB per "
 "page."
-msgstr ""
+msgstr "حالت دسترس‌پذیر اطلاعات بیشتری ذخیره می‌کند و امکان ساخت PDFهای دسترس‌پذیر را فراهم می‌کند. حجم پایگاه داده را تقریباً ۱۰ تا ۲۰ کیلوبایت به ازای هر صفحه افزایش می‌دهد."
 
 #: packages/server/src/routes/admin/users.ts:159
 msgid "Account"
@@ -685,13 +685,13 @@ msgstr "پنهان‌سازی غیرفعال است"
 msgid ""
 "AI is running in reduced-quality mode — monthly allowance exceeded. Credits "
 "replenish on a rolling 30-day basis, or you can"
-msgstr ""
+msgstr "هوش مصنوعی در حالت کیفیت کاهش‌یافته اجرا می‌شود — سهمیه ماهانه تمام شده است. اعتبارها به‌صورت چرخشی هر ۳۰ روز شارژ می‌شوند، یا می‌توانید"
 
 #: packages/app-desktop/services/aiStatusBridge.ts:62
 msgid ""
 "AI usage has exceeded your monthly allowance — responses are using a reduced-"
 "quality model. Credits replenish on a rolling 30-day basis. Buy more at %s."
-msgstr ""
+msgstr "مصرف هوش مصنوعی از سهمیه ماهانه شما بیشتر شده است — پاسخ‌ها از مدلی با کیفیت کاهش‌یافته استفاده می‌کنند. اعتبارها به‌صورت چرخشی هر ۳۰ روز شارژ می‌شوند. اعتبار بیشتر از %s بخرید."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:18
 msgid "all"
@@ -799,7 +799,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/SyncWizard/Dialog.tsx:267
 msgid "Already have an account? Log in"
-msgstr ""
+msgstr "قبلاً حساب دارید؟ وارد شوید"
 
 #: packages/app-cli/app/command-config.ts:19
 msgid "Also displays unset and hidden config variables."
@@ -866,7 +866,7 @@ msgstr "سطح api اندروید : %d"
 
 #: packages/lib/models/settings/builtInMetadata.ts:701
 msgid "Anthropic"
-msgstr ""
+msgstr "Anthropic"
 
 #: packages/app-desktop/gui/JoplinCloudConfigScreen.tsx:48
 #: packages/app-mobile/components/screens/ConfigScreen/JoplinCloudConfig.tsx:24
@@ -942,7 +942,7 @@ msgstr "رفتن به آدرس منبع"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:482
 msgid "Arrow at target"
-msgstr ""
+msgstr "پیکان در مقصد"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:390
 msgid "Ask about this note, or request a change…"
@@ -952,7 +952,7 @@ msgstr "دربارهٔ این یادداشت بپرسید یا تغییری در
 msgid ""
 "Ask about this note, or request changes. Select text in the editor first to "
 "scope the request to that selection."
-msgstr ""
+msgstr "درباره این یادداشت بپرسید یا درخواست تغییر بدهید. برای محدودکردن درخواست به یک بخش، ابتدا متن را در ویرایشگر انتخاب کنید."
 
 #: packages/app-mobile/components/TagEditor.tsx:188
 msgid "Associated tags:"
@@ -1025,7 +1025,7 @@ msgid ""
 "decrypt any data encrypted with your current password. All encrypted shared "
 "notebooks will also be unshared, so please ask the notebook owner to share "
 "it again with you."
-msgstr ""
+msgstr "توجه: پس از بازنشانی رمز عبور، دیگر نمی‌توان داده‌هایی را که با رمز فعلی رمزنگاری شده‌اند رمزگشایی کرد. اشتراک همه دفترچه‌های مشترک رمزنگاری‌شده نیز لغو می‌شود، پس از مالک دفترچه بخواهید دوباره آن را با شما به اشتراک بگذارد."
 
 #: packages/lib/models/settings/builtInMetadata.ts:68
 msgid ""
@@ -1065,7 +1065,7 @@ msgstr "خودکار"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2312
 msgid "Auto lock when switching note"
-msgstr ""
+msgstr "قفل خودکار هنگام جابه‌جایی یادداشت"
 
 #: packages/server/src/services/TaskService.ts:31
 msgid "Auto-add disabled accounts for deletion"
@@ -1112,7 +1112,7 @@ msgstr "بازگشت"
 
 #: packages/lib/utils/joplinCloud/index.ts:449
 msgid "Back to %s"
-msgstr ""
+msgstr "بازگشت به %s"
 
 #: packages/lib/models/settings/builtInMetadata.ts:725
 msgid "Base URL"
@@ -1133,7 +1133,7 @@ msgstr "پنهان‌سازی اقدامات بیشتر"
 
 #: packages/lib/utils/joplinCloud/index.ts:604
 msgid "Billed annually (%s per user per year respectively)."
-msgstr ""
+msgstr "صورت‌حساب سالانه (%s به ازای هر کاربر در سال)."
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:122
 msgid "Block code"
@@ -1267,7 +1267,7 @@ msgstr "آیتم رمزنگاری شده را نمی‌توان تغییر دا�
 #: packages/app-desktop/gui/utils/NoteListUtils.ts:76
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/toggleNoteType.ts:18
 msgid "Cannot change a locked note while the session is locked"
-msgstr ""
+msgstr "در حالی که نشست قفل است نمی‌توان یادداشت قفل‌شده را تغییر داد"
 
 #: packages/app-cli/app/base-command.ts:24
 msgid "Cannot change encrypted item"
@@ -1392,7 +1392,7 @@ msgid ""
 "Certain Markdown formatting is now rendered in the editor by default. For "
 "example, **bold** will appear as actual bold text. You can change this "
 "behaviour in the \"Editor\" section of Settings."
-msgstr ""
+msgstr "اکنون برخی قالب‌بندی‌های Markdown به‌طور پیش‌فرض در ویرایشگر نمایش داده می‌شوند. برای مثال، **bold** به‌صورت متن پررنگ واقعی دیده می‌شود. می‌توانید این رفتار را در بخش «ویرایشگر» تنظیمات تغییر دهید."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/toggleLayoutMoveMode.ts:7
 msgid "Change application layout"
@@ -1514,7 +1514,7 @@ msgstr "پاکسازی جستجو"
 
 #: packages/app-cli/app/command-clear.ts:11
 msgid "Clears the console output."
-msgstr ""
+msgstr "خروجی کنسول را پاک می‌کند."
 
 #: packages/lib/components/shared/NoteRevisionViewer/getHelpMessage.ts:5
 msgid ""
@@ -1533,7 +1533,7 @@ msgstr ""
 msgid ""
 "Click the eye icon in the toolbar to switch to the Markdown editor and fix "
 "the JSON manually."
-msgstr ""
+msgstr "برای رفتن به ویرایشگر Markdown و اصلاح دستی JSON، روی نماد چشم در نوار ابزار کلیک کنید."
 
 #: packages/app-desktop/gui/NoteEditor/StatusBar.tsx:79
 msgid "Click to add tags..."
@@ -1742,7 +1742,7 @@ msgstr "تایید"
 
 #: packages/server/src/routes/index/recovery_codes.ts:28
 msgid "Confirm credentials"
-msgstr ""
+msgstr "تأیید اعتبارنامه‌ها"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:163
 msgid "Confirm password cannot be empty"
@@ -1993,7 +1993,7 @@ msgstr "ایجاد دفترچه"
 
 #: packages/app-desktop/gui/NoteEditor/utils/contextMenu.ts:215
 msgid "Create accessible document"
-msgstr ""
+msgstr "ساخت سند دسترس‌پذیر"
 
 #: packages/app-mobile/components/FolderPicker.tsx:112
 msgid "Create new notebook"
@@ -2203,7 +2203,7 @@ msgstr "عنوان پیشفرض برای استفاده در مستندات سا
 
 #: packages/lib/models/settings/builtInMetadata.ts:1681
 msgid "Default view / edit state"
-msgstr ""
+msgstr "حالت پیش‌فرض نمایش / ویرایش"
 
 #: packages/app-cli/app/help-utils.ts:76
 msgid "Default: %s"
@@ -2571,7 +2571,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/JoplinCloudSignUpCallToAction.tsx:31
 msgid "Don't have an account yet?"
-msgstr ""
+msgstr "هنوز حساب ندارید؟"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:381
 #, fuzzy
@@ -2598,7 +2598,7 @@ msgstr "انجام‌شده"
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:368
 msgid ""
 "Double tap to open this attachment. Long press to expand or collapse details."
-msgstr ""
+msgstr "برای بازکردن این پیوست دوبار ضربه بزنید. برای باز یا بسته‌کردن جزئیات، طولانی فشار دهید."
 
 #: packages/app-desktop/checkForUpdates.ts:116
 msgid "Download"
@@ -2611,11 +2611,11 @@ msgstr "افزونه های مرتبط را برای مرورگر خود دان�
 #: packages/app-desktop/gui/MainScreen.tsx:641
 #: packages/app-desktop/gui/MainScreen.tsx:653
 msgid "Download it from GitHub Releases"
-msgstr ""
+msgstr "آن را از GitHub Releases دانلود کنید"
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:84
 msgid "Download it from the Joplin Android repository"
-msgstr ""
+msgstr "آن را از مخزن اندروید Joplin دانلود کنید"
 
 #: packages/app-desktop/gui/MainScreen.tsx:669
 msgid "Download it now"
@@ -2920,7 +2920,7 @@ msgstr "فعال‌سازی رمزنگاری"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1508
 msgid "Enable external embeds (e.g. YouTube Videos)"
-msgstr ""
+msgstr "فعال‌کردن جاسازی‌های خارجی (مثل ویدیوهای YouTube)"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1519
 msgid "Enable file:// URLs for images and videos"
@@ -3045,7 +3045,7 @@ msgid ""
 "Enables the default edit operations for notes with an open AI chat panel. "
 "When disabled, the chat panel can still read the open note. Does not apply "
 "to MCP."
-msgstr ""
+msgstr "عملیات ویرایش پیش‌فرض را برای یادداشت‌هایی که پنل گفت‌وگوی هوش مصنوعی باز دارند فعال می‌کند. وقتی غیرفعال باشد، پنل گفت‌وگو همچنان می‌تواند یادداشت باز را بخواند. شامل MCP نمی‌شود."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:52
 msgid ""
@@ -3067,7 +3067,7 @@ msgstr "موارد رمزنگاری شده نمی‌توانند تغییر پی
 msgid ""
 "Encrypting a note requires a note lock password, which has not yet been set. "
 "Set it up now?"
-msgstr ""
+msgstr "رمزنگاری یادداشت به رمز قفل یادداشت نیاز دارد که هنوز تنظیم نشده است. اکنون تنظیم شود؟"
 
 #: packages/lib/models/Setting.ts:1366
 msgid "Encryption"
@@ -3092,7 +3092,7 @@ msgstr "کلیدهای رمزنگاری"
 msgid ""
 "Encryption was setup previously, but all keys have been disabled. To "
 "continue, please use the desktop app to enable a key."
-msgstr ""
+msgstr "رمزنگاری قبلاً تنظیم شده بود، اما همه کلیدها غیرفعال شده‌اند. برای ادامه، از برنامه دسکتاپ برای فعال‌کردن یک کلید استفاده کنید."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:438
 msgid "Encryption:"
@@ -3140,7 +3140,7 @@ msgstr "کد را وارد نمایید:"
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:68
 msgid ""
 "Enter the note lock password to unlock encrypted notes for this session."
-msgstr ""
+msgstr "رمز قفل یادداشت را وارد کنید تا یادداشت‌های رمزنگاری‌شده برای این نشست باز شوند."
 
 #: packages/app-mobile/components/NoteItem.tsx:156
 msgid "Entering selection mode"
