@@ -1,6 +1,14 @@
 import { redo, undo } from '@codemirror/commands';
+import { closeSearchPanel, openSearchPanel } from '@codemirror/search';
 import { cellEditor, cleanupEditors, createEditor, nextFrame, openCellByClick, simpleTable, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { applyStructuralEdit } from './tableEditing';
+
+const createScrolledTables = async (markdown: string, offsets: number[]) => {
+	const editor = await createEditor(markdown);
+	const tables = () => [...editor.dom.querySelectorAll<HTMLElement>('.cm-tw')];
+	for (const [i, offset] of offsets.entries()) tables()[i].scrollLeft = offset;
+	return { editor, tables, scrollOffsets: () => tables().map(table => table.scrollLeft) };
+};
 
 describe('tableDom', () => {
 	afterEach(cleanupEditors);
@@ -28,15 +36,55 @@ describe('tableDom', () => {
 	});
 
 	test('should keep each table\'s own horizontal scroll when editing both tables in one transaction', async () => {
-		const editor = await createEditor(`${simpleTable}\n\n${simpleTable}`);
-		const tables = () => [...editor.dom.querySelectorAll<HTMLElement>('.cm-tw')];
-		tables()[0].scrollLeft = 40;
-		tables()[1].scrollLeft = 90;
+		const { editor, tables, scrollOffsets } = await createScrolledTables(`${simpleTable}\n\n${simpleTable}`, [40, 90]);
 		const x = simpleTable.indexOf('x');
 		withoutParseTimeout(() => editor.dispatch({ changes: [{ from: x, insert: 'first ' }, { from: simpleTable.length + 2 + x, insert: 'second ' }] }));
 		expect(tables()[0].textContent).toContain('first x');
 		expect(tables()[1].textContent).toContain('second x');
-		expect(tables().map(table => table.scrollLeft)).toEqual([40, 90]);
+		expect(scrollOffsets()).toEqual([40, 90]);
+	});
+
+	test('should preserve each table\'s horizontal scroll and height while the search panel shows source', async () => {
+		const { editor, tables, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}\n\n${simpleTable}`, [40, 90]);
+		for (const table of tables()) Object.defineProperty(table, 'offsetHeight', { value: 500, configurable: true });
+
+		openSearchPanel(editor);
+		expect(tables()).toHaveLength(0);
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: 0, insert: 'Edited ' } }));
+		closeSearchPanel(editor);
+		expect(scrollOffsets()).toEqual([40, 90]);
+		expect(editor.contentHeight).toBeGreaterThanOrEqual(1000);
+	});
+
+	test.each([
+		{ edit: 'inserting a paragraph at the table start', searching: true, changes: { from: 7, insert: 'New paragraph\n\n' } },
+		{ edit: 'inserting a paragraph at the table start', searching: false, changes: { from: 7, insert: 'New paragraph\n\n' } },
+		{ edit: 'deleting the preceding newline', searching: true, changes: { from: 6, to: 7 } },
+		{ edit: 'deleting the preceding newline', searching: false, changes: { from: 6, to: 7 } },
+	])('should preserve table state after $edit (searching: $searching)', async ({ searching, changes }) => {
+		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}\n\n${simpleTable}`, [40, 90]);
+
+		if (searching) openSearchPanel(editor);
+		withoutParseTimeout(() => editor.dispatch({ changes }));
+		if (searching) closeSearchPanel(editor);
+		expect(scrollOffsets()).toEqual([40, 90]);
+	});
+
+	test.each([true, false])('should not transfer state between tables when replacing both (searching: %s)', async searching => {
+		const bothTables = `${simpleTable}\n\n${simpleTable}`;
+		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${bothTables}`, [40, 90]);
+
+		if (searching) openSearchPanel(editor);
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, to: 7 + bothTables.length, insert: bothTables } }));
+		if (searching) closeSearchPanel(editor);
+		expect(scrollOffsets()).toEqual([40, 0]);
+	});
+
+	test('should not give a table pasted before another table its state', async () => {
+		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}`, [40]);
+
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, insert: `${simpleTable}\n\n` } }));
+		expect(scrollOffsets()).toEqual([0, 40]);
 	});
 
 	test('should use the latest mounted height before resize callbacks for direct edits, undo and redo', async () => {

@@ -70,6 +70,7 @@ export class TableWidgetState {
 
 	public stopObserving(container: HTMLElement) {
 		this.scrollLeft = container.scrollLeft;
+		this.measure(container);
 		if (this.pending === container) this.pending = null;
 		this.observers.get(container)?.disconnect();
 		this.observers.delete(container);
