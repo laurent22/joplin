@@ -367,7 +367,7 @@ const renderTables = (context: RenderedContentContext) => {
 		tableTheme,
 		activeCellField,
 		tableIndexField,
-		tableSearchExtension,
+		tableSearchExtension(),
 		tableTransactionFilters,
 		tableHistoryExtension,
 		decorations,

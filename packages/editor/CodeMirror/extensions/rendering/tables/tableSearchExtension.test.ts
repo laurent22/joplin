@@ -10,7 +10,7 @@ import inlineRenderingExtensions from '../inlineRenderingExtensions';
 import renderTables from '../renderTables';
 import editorSettingsExtension from '../../editorSettingsExtension';
 import createEditorSettings from '../../../../testing/createEditorSettings';
-import { cellEditor, cellElement, cleanupEditors, clickElement, createEditor, finishParsing, nextFrame, pressKey, trackEditor, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cleanupEditors, clickElement, createEditor, finishParsing, nextFrame, pressKey, simpleTable, trackEditor, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { TextRange } from '../../../utils/markdown/tableUtils';
 
 const searchFor = (editor: EditorView, search: string, replace?: string) => {
@@ -40,6 +40,20 @@ const createUnparsedEditor = (readOnly = false) => {
 	document.body.appendChild(editor.dom);
 	expect(syntaxTreeAvailable(editor.state, unparsedMarkdown.length)).toBe(false);
 	return editor;
+};
+
+type ScrollRequest = { head: number; y: string; yMargin: number };
+
+const createScrollEditor = async (markdown: string) => {
+	const scrollRequests: ScrollRequest[] = [];
+	const editor = await createEditor(markdown, {
+		extensions: [EditorView.scrollHandler.of((_view, range, { y, yMargin }) => {
+			scrollRequests.push({ head: range.head, y, yMargin });
+			return true;
+		})],
+	});
+	Object.defineProperty(editor.scrollDOM, 'clientHeight', { value: 200, configurable: true });
+	return { editor, scrollRequests };
 };
 
 describe('tableSearchExtension', () => {
@@ -237,6 +251,96 @@ describe('tableSearchExtension', () => {
 		closeSearchPanel(editor);
 		await nextFrame();
 		expect(scrolled).toEqual([{ from, to }]);
+	});
+
+	test.each([
+		{ label: 'keep the cursor line in place when it is on screen', offset: 50, pinsCursor: true },
+		{ label: 'keep the scroll position when the cursor line starts above the visible area', offset: -5, pinsCursor: false },
+		{ label: 'keep the scroll position when the cursor is off screen', offset: -300, pinsCursor: false },
+	])('should $label while toggling the search panel', async ({ offset, pinsCursor }) => {
+		const markdown = `${simpleTable}\n\n${'text\n'.repeat(500)}`;
+		const { editor, scrollRequests } = await createScrollEditor(markdown);
+		const cursorLine = editor.state.doc.line(250).from;
+		editor.dispatch({ selection: { anchor: cursorLine + 2 } });
+		await nextFrame();
+		const lineOffset = (pos: number) => editor.lineBlockAt(pos).top + editor.documentPadding.top - editor.scrollDOM.scrollTop;
+		// jsdom has no layout. Place the text below the top of its line block, as line spacing does.
+		const textInset = 3;
+		jest.spyOn(editor, 'coordsAtPos').mockImplementation(pos => {
+			const top = lineOffset(pos) + textInset;
+			return { top, bottom: top + 10, left: 0, right: 0 };
+		});
+
+		for (const toggle of [openSearchPanel, closeSearchPanel]) {
+			editor.scrollDOM.scrollTop += lineOffset(cursorLine) - offset;
+			await nextFrame();
+			const topLine = editor.lineBlockAtHeight(editor.scrollDOM.scrollTop + 8).from;
+			const topLineOffset = lineOffset(topLine);
+			scrollRequests.length = 0;
+			toggle(editor);
+			// Browsers reduce the scroll position when the document becomes too short for it.
+			editor.scrollDOM.scrollTop = 0;
+			await nextFrame();
+			expect(scrollRequests).toEqual(pinsCursor ? [{ head: cursorLine, y: 'start', yMargin: offset + textInset }] : []);
+			if (!pinsCursor) expect(lineOffset(topLine)).toBe(topLineOffset);
+		}
+	});
+
+	test.each([
+		{ label: 'keep a table cursor in place when it is on screen', top: 50, pinsCursor: true },
+		{ label: 'not scroll back to a table cursor that is off screen', top: -300, pinsCursor: false },
+	])('should $label while toggling the search panel', async ({ top, pinsCursor }) => {
+		const { editor, scrollRequests } = await createScrollEditor(simpleTable);
+		const cursor = simpleTable.indexOf('y');
+		editor.dispatch({ selection: { anchor: cursor } });
+		await nextFrame();
+		// jsdom has no layout.
+		jest.spyOn(editor, 'coordsAtPos').mockReturnValue({ top, bottom: top + 10, left: 0, right: 0 });
+
+		for (const toggle of [openSearchPanel, closeSearchPanel]) {
+			scrollRequests.length = 0;
+			toggle(editor);
+			await nextFrame();
+			expect(scrollRequests).toEqual(pinsCursor ? [{ head: cursor, y: 'start', yMargin: top }] : []);
+		}
+	});
+
+	test('should keep the cursor line in place when the window scrolls instead of the editor', async () => {
+		const { editor, scrollRequests } = await createScrollEditor(`${simpleTable}\n\ntext`);
+		const cursorLine = editor.state.doc.line(5).from;
+		editor.dispatch({ selection: { anchor: cursorLine } });
+		await nextFrame();
+		// jsdom has no layout. On mobile, the editor is as tall as the note, so its top is above the window.
+		Object.defineProperty(editor.scrollDOM, 'clientHeight', { value: 5000, configurable: true });
+		jest.spyOn(editor.scrollDOM, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, -1000, 400, 5000));
+		jest.spyOn(editor, 'coordsAtPos').mockReturnValue({ top: 90, bottom: 100, left: 0, right: 0 });
+
+		openSearchPanel(editor);
+		await nextFrame();
+		expect(scrollRequests).toEqual([{ head: cursorLine, y: 'start', yMargin: 90 }]);
+	});
+
+	test('should keep the top table row in place while toggling the search panel with the cursor off screen', async () => {
+		const { editor, scrollRequests } = await createScrollEditor(`| a | b |\n|---|---|\n${'| x | y |\n'.repeat(20)}\ntext`);
+		editor.dispatch({ selection: { anchor: editor.state.doc.length } });
+		await nextFrame();
+		// jsdom has no layout. Rendered rows are taller than source lines.
+		const topRow = editor.state.doc.line(5).from + 2;
+		let hiddenHeight = 0;
+		jest.spyOn(editor, 'lineBlockAtHeight').mockImplementation(() => editor.lineBlockAt(topRow));
+		jest.spyOn(editor, 'coordsAtPos').mockImplementation(pos => {
+			const height = searchPanelOpen(editor.state) ? 20 : 40;
+			const top = (editor.state.doc.lineAt(pos).number - 5) * height - hiddenHeight;
+			return { top, bottom: top + height, left: 0, right: 0 };
+		});
+
+		for (const { toggle, hidden } of [{ toggle: openSearchPanel, hidden: 15 }, { toggle: closeSearchPanel, hidden: 0 }]) {
+			hiddenHeight = hidden;
+			scrollRequests.length = 0;
+			toggle(editor);
+			await nextFrame();
+			expect(scrollRequests).toEqual([{ head: topRow, y: 'start', yMargin: 0 }]);
+		}
 	});
 
 	test('should reveal source in read-only search and fall back to an outline with the panel closed', async () => {
