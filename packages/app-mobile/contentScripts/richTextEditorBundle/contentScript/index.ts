@@ -43,6 +43,14 @@ export const initialize = async (
 		throw new Error('Parent node is not an element.');
 	}
 
+	document.addEventListener('scrollend', () => {
+		const fraction = document.scrollingElement.scrollTop / (document.scrollingElement.scrollHeight || 1);
+		void messenger.remoteApi.onEditorEvent({
+			kind: EditorEventType.Scroll,
+			fraction,
+		});
+	});
+
 	const assetContainer = document.createElement('div');
 	assetContainer.id = 'joplin-container-pluginAssetsContainer';
 	document.body.appendChild(assetContainer);
@@ -105,22 +113,9 @@ export const initialize = async (
 	if (initialSelection) {
 		editor.select(initialSelection.start, initialSelection.end);
 	}
-	const scrollElement = document.scrollingElement ?? document.documentElement;
 	if (initialScroll) {
-		scrollElement.scrollTop = initialScroll * scrollElement.scrollHeight;
+		editor.setScrollPercent(initialScroll);
 	}
-	const restoredScrollTop = scrollElement.scrollTop;
-	let hasScrolledSinceRestore = false;
-	document.addEventListener('scrollend', () => {
-		const scrollTop = scrollElement.scrollTop;
-		if (Math.abs(scrollTop - restoredScrollTop) >= 1) {
-			hasScrolledSinceRestore = true;
-		}
-		// Rendering can change scrollHeight after restoration without moving the viewport.
-		const fraction = !hasScrolledSinceRestore && typeof initialScroll === 'number'
-			? initialScroll : scrollTop / (scrollElement.scrollHeight || 1);
-		void messenger.remoteApi.onEditorEvent({ kind: EditorEventType.Scroll, fraction });
-	});
 
 	messenger.setLocalInterface({
 		editor,
