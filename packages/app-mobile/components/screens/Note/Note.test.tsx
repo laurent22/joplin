@@ -4,6 +4,7 @@ import { describe, it, beforeEach } from '@jest/globals';
 import { act, fireEvent, render, screen, userEvent, waitFor, within } from '../../../utils/testing/testingLibrary';
 
 import NoteScreen from './Note';
+import MarkdownEditor from '../../NoteEditor/MarkdownEditor';
 import { deferred, createNoteTestHelpers } from './testUtils';
 import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, supportDir, synchronizerStart, resourceFetcher, runWithFakeTimers, encryptionService, mockMobilePlatform } from '@joplin/lib/testing/test-utils';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
@@ -44,6 +45,7 @@ import JoplinViewsEditors from '@joplin/lib/services/plugins/api/JoplinViewsEdit
 import WebviewController from '@joplin/lib/services/plugins/WebviewController';
 import getShownPluginEditorView from '@joplin/lib/services/plugins/utils/getShownPluginEditorView';
 import { defaultWindowId } from '@joplin/lib/reducer';
+import NotePositionService from '@joplin/lib/services/NotePositionService';
 import { ALL_NOTES_FILTER_ID } from '@joplin/lib/reserved-ids';
 
 jest.mock('@joplin/lib/hooks/plugins/useVisiblePluginEditorViewIds', () => jest.fn((): string[] => []));
@@ -191,6 +193,39 @@ describe('screens/Note/Note', () => {
 		await Folder.save({ title: 'test', parent_id: '' });
 		mockUseVisiblePluginEditorViewIds.mockReturnValue([]);
 		jest.useRealTimers();
+	});
+
+	it('remembers the Markdown viewport as a document position when reopening a note', async () => {
+		Setting.setValue('editor.mobile.defaultEditState', 'last');
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes: ['editor'] });
+		const noteId = await openNewNote({ title: 'Long note', body: Array(100).fill('A line of text').join('\n') });
+		NotePositionService.instance().updateScrollPosition(noteId, defaultWindowId, 0.2);
+		const firstScreen = render(<WrappedNoteScreen />);
+		const editor = await getMarkdownEditorControl();
+		const view = editor.editor;
+		const position = view.state.doc.line(40).from;
+		const block = view.lineBlockAt(position);
+		const lineBlockAtHeight = jest.spyOn(view, 'lineBlockAtHeight').mockReturnValue(block);
+		await act(async () => {
+			view.scrollDOM.dispatchEvent(new view.scrollDOM.ownerDocument.defaultView.Event('scroll'));
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBe(position));
+		const pagePosition = view.state.doc.line(60).from;
+		lineBlockAtHeight.mockReturnValue(view.lineBlockAt(pagePosition));
+		await act(async () => {
+			view.scrollDOM.ownerDocument.dispatchEvent(new view.scrollDOM.ownerDocument.defaultView.Event('scroll'));
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBe(pagePosition));
+		expect(NotePositionService.instance().getScrollPercent(noteId, defaultWindowId)).toBe(0.2);
+		firstScreen.unmount();
+
+		await openExistingNote(noteId);
+		NotePositionService.instance().updateCursorPosition(noteId, defaultWindowId, { markdown: 25 });
+		const reopened = render(<WrappedNoteScreen />);
+		const reopenedEditor = await getMarkdownEditorControl();
+		expect(reopenedEditor.editor.state.selection.main.anchor).toBe(25);
+		expect(reopened.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toBe(pagePosition);
+		reopened.unmount();
 	});
 
 	it('should show the currently selected note', async () => {
