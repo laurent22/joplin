@@ -235,7 +235,7 @@ export default class InteropService_Importer_Obsidian extends InteropService_Imp
 	private async handleCssClasses(filePath: string, note: NoteEntity) {
 		const frontMatter = readFrontMatter(stripBom(await shim.fsDriver().readFile(filePath)));
 		const { cssclasses = [] } = (yaml.load(frontMatter, { schema: yaml.FAILSAFE_SCHEMA }) as { cssclasses?: string[] }) ?? {};
-		if (!cssclasses.length) return note;
+		if (!(cssclasses ?? []).length) return note;
 
 		note.body = `---\n${yaml.dump({ cssclasses }, { schema: yaml.FAILSAFE_SCHEMA }).trimEnd()}\n---\n\n${note.body}`;
 		await Note.save(note, { isNew: false, autoTimestamp: false });

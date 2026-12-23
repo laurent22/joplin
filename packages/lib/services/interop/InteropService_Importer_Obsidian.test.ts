@@ -252,6 +252,20 @@ describe('InteropService_Importer_Obsidian', () => {
 		expect(tags).toEqual(['home', 'work']);
 	});
 
+	it('should import empty cssclasses', async () => {
+		const vaultPath = `${tempDir}/My vault`;
+		await fs.mkdirp(vaultPath);
+		await fs.writeFile(`${vaultPath}/empty-cssclasses.md`, '---\ncssclasses:\n---\n\nHello.');
+
+		await InteropService.instance().import({
+			format: 'obsidian',
+			path: vaultPath,
+		});
+
+		const note = await Note.loadByTitle('empty-cssclasses');
+		expect(note.body).toBe('Hello.');
+	});
+
 	test.each([
 		['longer front matter closing line', '----'],
 		['front matter closing line with trailing spaces', '---   '],
