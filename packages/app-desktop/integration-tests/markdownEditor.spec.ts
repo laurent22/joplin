@@ -85,18 +85,19 @@ test.describe('markdownEditor', () => {
 			// has rendered.
 			await expect(pdfViewer).toBeAttached();
 
-			// Verify that the PDF viewer has rendered. This relies on how Chrome/Electron loads custom PDFs
-			// in an object.
+			// Verify that the PDF viewer has rendered. This relies on how Chrome/Electron loads PDFs: The viewer is
+			// a chrome-extension:// child frame of the <object>, and the title is currently only if the PDF loads.
 			// If this breaks due to an Electron upgrade,
 			// 1. manually verify that the PDF viewer has loaded and
 			// 2. replace this test with a screenshot comparison (https://playwright.dev/docs/test-snapshots)
-			await expect.poll(
-				() => pdfViewer.evaluate((handle) => {
-					const contentDocument = (handle as HTMLObjectElement).contentDocument;
-					const pdfViewerAsset = contentDocument.querySelector('link[href*=pdf_embedder]');
-					return !!pdfViewerAsset;
-				}),
-			).toBe(true);
+			const pdfUrl = await pdfViewer.evaluate(handle => (handle as HTMLObjectElement).data);
+			await expect.poll(async () => {
+				const pdfViewerFrame = mainWindow.frames().find(
+					frame => frame.url().startsWith('chrome-extension://') && frame.parentFrame()?.url() === pdfUrl,
+				);
+				// Caution: Without the title check, this also matches failed loads.
+				return await pdfViewerFrame?.evaluate(() => document.title) ?? '';
+			}).not.toBe('');
 		};
 
 		await expectToBeRendered();

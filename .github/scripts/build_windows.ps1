@@ -60,7 +60,7 @@ function Build-WindowsApp {
 			'-c.publish.channel=latest-win-arm64'
 		)
 	} else {
-		$archArgs = @('--x64', '--ia32')
+		$archArgs = @('--x64')
 	}
 
 	cd packages/app-desktop

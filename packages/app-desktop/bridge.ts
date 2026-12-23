@@ -1,7 +1,7 @@
 import ElectronAppWrapper from './ElectronAppWrapper';
-import shim, { ClipboardData, ClipboardReadOptions, ClipboardReadResult, MessageBoxType } from '@joplin/lib/shim';
+import shim, { ClipboardData, ClipboardReadOptions, MessageBoxType } from '@joplin/lib/shim';
 import { _, setLocale } from '@joplin/lib/locale';
-import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut, clipboard, Data as ElectronClipboardData } from 'electron';
+import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut, clipboard, ClipboardItem } from 'electron';
 import { dirname, toSystemSlashes } from '@joplin/lib/path-utils';
 import { fileUriToPath } from '@joplin/utils/url';
 import { urlDecode } from '@joplin/lib/string-utils';
@@ -15,6 +15,7 @@ import { closeSync, openSync, readSync, statSync } from 'fs';
 import { KB } from '@joplin/utils/bytes';
 import { defaultWindowId } from '@joplin/lib/reducer';
 import { execCommand } from '@joplin/utils';
+import { unique } from '@joplin/lib/ArrayUtils';
 
 const allowedExternalProtocols = ['http:', 'https:', 'mailto:', 'joplin:'];
 
@@ -38,7 +39,6 @@ interface MessageDialogOptions extends Omit<MessageBoxSyncOptions, 'message'> {
 // Blobs are lost over @electron/remote's IPC, but Uint8Arrays survive
 type BlobLike = { array: Uint8Array<ArrayBuffer>; type: string };
 type SerializedClipboardData = Omit<ClipboardData, 'image'> & { image?: BlobLike };
-type SerializedClipboardReadResult = Omit<ClipboardReadResult, 'image'> & { image?: BlobLike };
 
 export class Bridge {
 
@@ -704,23 +704,45 @@ export class Bridge {
 
 	public clipboardApi = {
 		write: async ({ text, html, image }: SerializedClipboardData) => {
-			const data: ElectronClipboardData = {};
-			if (text !== undefined) data.text = text;
-			if (html !== undefined) data.html = html;
-			if (image) data.image = nativeImage.createFromBuffer(Buffer.from(image.array));
-			if (!Object.keys(data).length) return;
+			const data: [string, string|Blob][] = [];
+			if (text !== undefined) data.push(['text/plain', text]);
+			if (html !== undefined) data.push(['text/html', html]);
+			if (image) {
+				if (!image.type.startsWith('image/')) throw new Error(`Unsupported clipboard image type: ${image.type}`);
+				data.push([image.type, new Blob([image.array], { type: image.type })]);
+			}
+			if (!data.length) return;
 
-			clipboard.write(data);
+			await clipboard.write([new ClipboardItem(Object.fromEntries(data))]);
 		},
 		read: async (options: ClipboardReadOptions) => {
-			const image = options.image ? clipboard.readImage() : null;
-			const result: SerializedClipboardReadResult = {
-				formats: clipboard.availableFormats(),
-				text: options.text ? clipboard.readText() : undefined,
-				html: options.html ? clipboard.readHTML() : undefined,
-				image: image && !image.isEmpty() ? { array: new Uint8Array(image.toPNG()), type: 'image/png' } : undefined,
+			const clipboardItems = await clipboard.read();
+			const formats = unique(
+				clipboardItems
+					.flatMap(item => item.types)
+					// Electron >=44 includes some items that are present even when the clipboard
+					// is empty. Exclude these, since Joplin checks formats.length to determine when
+					// the clipboard has content.
+					// https://github.com/electron/electron/blob/v45.7.0/docs/api/clipboard.md
+					.filter(type => !type.startsWith('electron application/')),
+			);
+
+			const readBlob = async (type: `text/${string}`|`image/${string}`) => {
+				return clipboardItems.find(item => item.types.includes(type))?.getType(type);
 			};
-			return result;
+			const text = options.text ? await readBlob('text/plain') : undefined;
+			const html = options.html ? await readBlob('text/html') : undefined;
+			// PNG, then JPEG: Matches the readImage example in Electron's migration guide and these are
+			// the formats supported by nativeImage:
+			// https://github.com/electron/electron/blob/v45.7.0/docs/breaking-changes.md
+			const image = options.image ? (await readBlob('image/png') ?? await readBlob('image/jpeg')) : undefined;
+
+			return {
+				formats,
+				text: await text?.text(),
+				html: await html?.text(),
+				image: image?.size ? { array: await image.bytes(), type: image.type } : undefined,
+			};
 		},
 	};
 }

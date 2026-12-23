@@ -1,6 +1,5 @@
 import { ElectronApplication, Locator } from '@playwright/test';
 import { expect } from './test';
-import { type Data as ElectronClipboardData } from 'electron';
 import type shim from '@joplin/lib/shim';
 
 interface ExtendedWindow extends Window {
@@ -23,40 +22,42 @@ export interface MockClipboardContent {
 	text?: string;
 	html?: string;
 	image?: ImageData;
+	otherFormats?: { [mime: string]: string };
 }
 
 // Replaces the main-process Electron clipboard API with an in-memory mock.
 // Note: Clipboard events (e.g. from Ctrl+C) still use the system clipboard.
 const mockClipboard = async (electronApp: ElectronApplication, content: MockClipboardContent) => {
-	await electronApp.evaluate(({ clipboard, nativeImage }, content) => {
-		const toData = ({ text, html, image }: MockClipboardContent): ElectronClipboardData => {
+	await electronApp.evaluate(({ clipboard, ClipboardItem, nativeImage }, content) => {
+		const toData = ({ text, html, image, otherFormats }: MockClipboardContent) => {
 			let loadedImage;
 			if (image?.path) {
 				loadedImage = nativeImage.createFromPath(image.path);
 			} else if (image?.dataUri) {
 				loadedImage = nativeImage.createFromDataURL(image.dataUri);
 			}
-			return {
-				text,
-				html,
-				image: loadedImage,
+			const formats: Record<string, string|Blob> = {
+				...(loadedImage ? { 'image/png': new Blob([loadedImage.toPNG() as BlobPart], { type: 'image/png' }) } : {}),
+				...(text !== undefined ? { 'text/plain': text } : {}),
+				...(html !== undefined ? { 'text/html': html } : {}),
+				...otherFormats,
 			};
+			// new ClipboardItem fails if formats is empty
+			return Object.keys(formats).length ? [new ClipboardItem(formats)] : [];
 		};
 
 		let data = toData(content as MockClipboardContent);
-		clipboard.availableFormats = () => [
-			...(data.text !== undefined ? ['text/plain'] : []),
-			...(data.html !== undefined ? ['text/html'] : []),
-			...(data.image && !data.image.isEmpty() ? ['image/png'] : []),
-		];
-		clipboard.readText = () => data.text ?? '';
-		clipboard.readHTML = () => data.html ?? '';
-		clipboard.readImage = () => data.image ?? nativeImage.createEmpty();
-		clipboard.write = (newData) => {
-			data = { ...newData };
+		clipboard.read = async () => {
+			return [...data];
 		};
-		clipboard.writeText = (text) => {
-			data = { text };
+		clipboard.readText = async () => {
+			const textItem = data.find(item => item.types.includes('text/plain'));
+			if (!textItem) return '';
+			return (await textItem.getType('text/plain')).text();
+		};
+		clipboard.writeText = (text) => clipboard.write([new ClipboardItem({ 'text/plain': text })]);
+		clipboard.write = async (items) => {
+			data = [...items];
 		};
 	}, content);
 
