@@ -1,18 +1,27 @@
+import { searchPanelOpen } from '@codemirror/search';
 import { Decoration, DecorationSet, EditorView, WidgetType } from '@codemirror/view';
 import { EditorState, StateField, Transaction } from '@codemirror/state';
 import { editorSettingsFacet } from '../../editorSettingsExtension';
 import { TableSource } from '../../../utils/markdown/tableUtils';
 import { getActiveCell, isCellScopedEdit, structuralTableEdit } from './activeCellState';
 import { getTables } from './tableIndex';
-import { getRevealedTable } from './tableSearchExtension';
 
 type CreateTableWidget = (source: TableSource, state: EditorState, previous: WidgetType | undefined, reuseActiveDOM: boolean)=> WidgetType;
 
-export const getRenderedTables = (state: EditorState) => {
-	const revealed = getRevealedTable(state);
-	const tables = getTables(state);
-	return revealed ? tables.filter(table => table.from !== revealed.from) : tables;
-};
+export const getRenderedTables = (state: EditorState) => searchPanelOpen(state) ? [] : getTables(state);
+
+const sourceLineClass = 'cm-tw-source';
+const sourceLine = Decoration.line({ class: sourceLineClass });
+
+const sourceTheme = EditorView.theme({
+	[`& .cm-line.${sourceLineClass}`]: {
+		// A long row must not increase the wrapping width of surrounding paragraphs.
+		contain: 'inline-size',
+		whiteSpace: 'pre',
+		overflowWrap: 'normal',
+		wordBreak: 'normal',
+	},
+});
 
 const findTableWidget = (decorations: DecorationSet, tableFrom: number) => {
 	let found: WidgetType | undefined;
@@ -23,8 +32,18 @@ const findTableWidget = (decorations: DecorationSet, tableFrom: number) => {
 };
 
 const buildDecorations = (state: EditorState, createWidget: CreateTableWidget, previous: DecorationSet, activeWidget: WidgetType | undefined) => {
+	if (searchPanelOpen(state)) {
+		const lines = [];
+		for (const table of getTables(state)) {
+			for (let pos = table.from; pos <= table.to; pos = state.doc.lineAt(pos).to + 1) {
+				lines.push(sourceLine.range(pos));
+			}
+		}
+		return Decoration.set(lines);
+	}
+
 	const activeFrom = getActiveCell(state)?.tableFrom;
-	return Decoration.set(getRenderedTables(state).map(source => {
+	return Decoration.set(getTables(state).map(source => {
 		const reuseDOM = !!activeWidget && source.from === activeFrom;
 		// Even a whole-table replacement can reuse the previous measurement.
 		const prev = reuseDOM ? activeWidget : findTableWidget(previous, source.from);
@@ -58,8 +77,8 @@ const tableDecorationField = (createWidget: CreateTableWidget) => StateField.def
 		const tablesChanged = getTables(tr.state) !== getTables(tr.startState);
 		const readOnlyChanged = tr.startState.readOnly !== tr.state.readOnly;
 		const settingsChanged = tr.startState.facet(editorSettingsFacet) !== tr.state.facet(editorSettingsFacet);
-		const revealChanged = getRevealedTable(tr.state) !== getRevealedTable(tr.startState);
-		if (!tablesChanged && !revealChanged && !readOnlyChanged && !settingsChanged) return decorations;
+		const panelChanged = searchPanelOpen(tr.state) !== searchPanelOpen(tr.startState);
+		if (!tablesChanged && !panelChanged && !readOnlyChanged && !settingsChanged) return decorations;
 
 		// An unpadded first cell can start at the widget boundary. Inserting
 		// padding there moves the mapped decoration past the table start.
@@ -70,6 +89,7 @@ const tableDecorationField = (createWidget: CreateTableWidget) => StateField.def
 		return buildDecorations(tr.state, createWidget, decorations.map(tr.changes), activeWidget);
 	},
 	provide: f => [
+		sourceTheme,
 		EditorView.decorations.from(f),
 		EditorView.atomicRanges.of(view => view.state.field(f)),
 	],

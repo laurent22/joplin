@@ -1,3 +1,4 @@
+import { searchPanelOpen } from '@codemirror/search';
 import { Annotation, ChangeSet, EditorState, MapMode, StateEffect, StateField, Transaction } from '@codemirror/state';
 import { CellLocation, TableSource, TextRange } from '../../../utils/markdown/tableUtils';
 import { setNoteIdEffect } from '../../selectedNoteIdExtension';
@@ -125,6 +126,7 @@ export const mapSession = (session: ActiveCellSession, tr: Transaction) => {
 export const activeCellField = StateField.define<ActiveCellSession | null>({
 	create: () => null,
 	update(session, tr) {
+		if (searchPanelOpen(tr.state)) return null;
 		let explicit: ActiveCellSession | null | undefined;
 		for (const effect of tr.effects) {
 			if (effect.is(openCellEffect)) explicit = effect.value;

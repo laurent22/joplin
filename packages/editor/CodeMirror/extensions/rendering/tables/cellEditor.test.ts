@@ -550,15 +550,15 @@ describe('cellEditor', () => {
 		expect(editor.hasFocus).toBe(true);
 	});
 
-	test('closing the search panel should return focus to the open cell', async () => {
+	test('opening the search panel should close the active cell, and closing the panel should reopen and focus it', async () => {
 		const editor = await createEditor(simpleTable, { extensions: [search()] });
-		const nested = openCellByClick(editor, 1, 0)!;
+		openCellByClick(editor, 1, 0);
 		openSearchPanel(editor);
 		focus('cellEditor.test', editor.dom.querySelector('.cm-search input'));
-		expect(nested.hasFocus).toBe(false);
+		expect(cellEditor(editor)).toBeNull();
 
 		closeSearchPanel(editor);
-		expect(nested.hasFocus).toBe(true);
+		expect(cellEditor(editor)?.hasFocus).toBe(true);
 	});
 
 	test('a command that focuses the root and then edits it should leave the cursor where the command put it', async () => {

@@ -32,7 +32,7 @@ The session determines which cell should be open. The cell editor plugin waits u
 - If the cell has changed or its widget has been rebuilt, the plugin removes the previous editor and mounts a new one in the target cell.
 - If the target cell can't be found, the plugin closes the session.
 
-When a selection change or undo/redo opens a cell, the cell editor leaves focus with any external control that already has it, such as the search panel.
+When a selection change or undo/redo opens a cell, the cell editor leaves focus with any external control that already has it.
 
 ## Undo and redo
 
@@ -40,7 +40,7 @@ CodeMirror doesn't run transaction filters on undo and redo. Instead, each table
 
 ## Search
 
-When the search panel is open, the table containing the current match is shown as Markdown so that the match is visible. When the panel is closed, the matching cell is opened instead, or outlined if it can't be edited.
+When the search panel is open, all tables are shown as Markdown so every match is visible. When the panel is closed, the matching cell is opened instead, or the first matching cell is outlined if the match spans cells or cannot be edited.
 
 ## Effects and annotations
 
@@ -49,20 +49,14 @@ The extensions communicate using these effects and annotations on root editor tr
 | Name | Set by | Used by | Meaning |
 |---|---|---|---|
 | `openCellEffect` | Cell navigation, structural edits, `syncActiveCell`, undo/redo | Session, filters, `syncActiveCell` | Opens a cell. Its positions refer to the document after the transaction. |
-| `closeCellEffect` | Leaving a table, structural edits, `syncActiveCell`, search, undo/redo, cell editor | Session, filters, `syncActiveCell` | Closes the open cell. |
+| `closeCellEffect` | Leaving a table, structural edits, `syncActiveCell`, undo/redo, cell editor | Session, filters, `syncActiveCell` | Closes the open cell. |
 | `cellRangeEffect` | Cell editor, layout filter (with `cellEditSpec`) | Session | The exact range of the cell after the edit. If there are several, the last one is used. |
 | `cellScopedEdit` | Cell editor, layout filter (with `cellEditSpec`), undo/redo | History, decorations | Outside the open cell, only padding, delimiters or the line after the table changed. The widget's DOM can be kept. |
 | `structuralTableEdit` | Structural edits, undo/redo | Session, filters, history, decorations, cell editor | The whole table was replaced. Positions from before the edit must not be mapped through it. |
-| `implicitCellOpen` | `syncActiveCell` | Cell editor | The cell was opened because the selection moved into it. It doesn't take focus from outside the editor, such as from the search panel. |
+| `implicitCellOpen` | `syncActiveCell` | Cell editor | The cell was opened because the selection moved into it. It doesn't take focus from outside the editor. |
 | `cellSyncAnnotation` | Cell editor | Session, filters, `syncActiveCell`, IME handling, cell editor | The transaction copies a change between the root and cell editors, and must not be copied back. Also used on the cell editor's own transactions. |
 | `restoreCell` | History | History, `syncActiveCell` | The cell and selection to restore on undo and redo. |
 | `historySelection` | Undo/redo | Cell editor | The selection to apply once the cell has been reopened. |
-
-## Extension order
-
-The order of the extensions in `renderTables.ts` matters. CodeMirror runs transaction extenders from last to first, and each one only sees the original transaction, not what the others added. If both an open and a close effect are added, the last one is used.
-
-`tableSearchExtension` must therefore come before `syncActiveCell`. When a search moves to another cell of the same table, `syncActiveCell` can open that cell while search closes it to show the Markdown. Search needs to win.
 
 ## Code
 

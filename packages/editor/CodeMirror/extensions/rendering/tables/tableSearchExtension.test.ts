@@ -9,11 +9,9 @@ import { EditorView } from '@codemirror/view';
 import inlineRenderingExtensions from '../inlineRenderingExtensions';
 import renderTables from '../renderTables';
 import editorSettingsExtension from '../../editorSettingsExtension';
-import searchExtension from '../../searchExtension';
 import createEditorSettings from '../../../../testing/createEditorSettings';
 import { cellEditor, cellElement, cleanupEditors, clickElement, createEditor, finishParsing, nextFrame, pressKey, trackEditor, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { TextRange } from '../../../utils/markdown/tableUtils';
-import waitFor from '@joplin/lib/testing/waitFor';
 
 const searchFor = (editor: EditorView, search: string, replace?: string) => {
 	openSearchPanel(editor);
@@ -47,18 +45,6 @@ const createUnparsedEditor = (readOnly = false) => {
 describe('tableSearchExtension', () => {
 	afterEach(cleanupEditors);
 
-	test('should reveal the matching table when typing in the search panel', async () => {
-		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |', {
-			extensions: [searchExtension(() => {}, createEditorSettings(1))],
-		});
-		searchFor(editor, 'pear');
-		await waitFor(() => {
-			expect(editor.dom.querySelector('.cm-tw')).toBeNull();
-			expect(editor.dom.querySelector('.cm-searchMatch-selected')?.textContent).toBe('pear');
-			expect(selected(editor)).toBe('pear');
-		});
-	});
-
 	test('should reveal all Markdown matches without stealing search focus or normalizing the table', async () => {
 		const markdown = '|A|B|\n|---|---|\n|[link](apple)<br>apple|apple|\n|short|';
 		const editor = await createEditor(markdown, { extensions: [inlineRenderingExtensions, EditorView.lineWrapping] });
@@ -87,10 +73,6 @@ describe('tableSearchExtension', () => {
 		expect(nested.hasFocus).toBe(true);
 		expect(selected(nested)).toBe('apple');
 		expect(selected(editor)).toBe('apple');
-		type(nested, 'pear');
-		expect(cellEditor(editor)!.state.doc.toString()).toBe('pear');
-		undo(editor);
-		expect(editor.state.doc.toString()).toBe(markdown);
 	});
 
 	test('should keep the cell editor open when finding another match in the same cell', async () => {
@@ -166,21 +148,19 @@ describe('tableSearchExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
-	test('should only reveal the current table and leave surrounding paragraphs wrapped', async () => {
+	test('should show all tables as source until Find closes and leave surrounding paragraphs wrapped', async () => {
 		const markdown = 'Intro\n\n| A | B |\n|---|---|\n| apple | pear |\n\nBetween\n\n| C | D |\n|---|---|\n| apple | plum |\n\napple';
 		const editor = await createEditor(markdown, { extensions: [EditorView.lineWrapping] });
-		searchFor(editor, 'apple');
-		expect(editor.dom.querySelectorAll('.cm-tw')).toHaveLength(2);
-		findNext(editor);
-		expect(editor.dom.querySelectorAll('.cm-tw')).toHaveLength(1);
-		expect(editor.dom.querySelector('.cm-tw-source')?.textContent).toBe('| A | B |');
-		expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(3);
+		openSearchPanel(editor);
+		expect(editor.dom.querySelector('.cm-tw')).toBeNull();
+		expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(6);
 		expect(editor.dom.querySelector('.cm-line')?.classList.contains('cm-tw-source')).toBe(false);
-		editor.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: 'app' })) });
-		expect(editor.dom.querySelector('.cm-tw-source')?.textContent).toBe('| A | B |');
+
+		searchFor(editor, 'Between');
 		findNext(editor);
-		expect(editor.dom.querySelector('.cm-tw-source')?.textContent).toBe('| C | D |');
-		findNext(editor);
+		expect(selected(editor)).toBe('Between');
+		expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(6);
+		closeSearchPanel(editor);
 		expect(editor.dom.querySelectorAll('.cm-tw')).toHaveLength(2);
 		expect(editor.dom.querySelector('.cm-tw-source')).toBeNull();
 	});
@@ -201,9 +181,6 @@ describe('tableSearchExtension', () => {
 	test('should keep cross-cell results in the root selection', async () => {
 		const markdown = '| A | B |\n|---|---|\n| apple | pear |';
 		const editor = await createEditor(markdown);
-		searchFor(editor, 'apple');
-		findNext(editor);
-		expect(editor.dom.querySelector('.cm-tw')).toBeNull();
 		searchFor(editor, 'apple | pear');
 		findNext(editor);
 		expect(cellEditor(editor)).toBeNull();
@@ -218,16 +195,13 @@ describe('tableSearchExtension', () => {
 	const boundaryMarkdown = 'Intro\n\n| A | B |\n|---|---|\n| apple | pear |\n\nOutro';
 
 	test.each([
-		{ label: 'ends outside', query: 'pear |\n\nOutro', refined: 'pear |\n\nOut', cell: [1, 1] as const },
-		{ label: 'starts before', query: 'Intro\n\n| A', refined: 'Intro\n\n|', cell: [0, 0] as const },
-	])('should reveal the table and keep it revealed for a multiline match that $label it', async ({ query, refined, cell: [row, col] }) => {
+		{ label: 'ends outside', query: 'pear |\n\nOutro', cell: [1, 1] as const },
+		{ label: 'starts before', query: 'Intro\n\n| A', cell: [0, 0] as const },
+	])('should outline the first matching cell after closing Find on a multiline match that $label the table', async ({ query, cell: [row, col] }) => {
 		const editor = await createEditor(boundaryMarkdown);
 		searchFor(editor, query);
 		findNext(editor);
-		expect(editor.dom.querySelector('.cm-tw')).toBeNull();
-		expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(3);
-		editor.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: refined })) });
-		expect(editor.dom.querySelector('.cm-tw')).toBeNull();
+		expect(selected(editor)).toBe(query);
 		closeSearchPanel(editor);
 		expect(outlinedCells(editor)).toEqual([cellElement(editor, row, col)]);
 	});
@@ -235,18 +209,17 @@ describe('tableSearchExtension', () => {
 	test.each([
 		{ side: 'before', query: 'Intro\n\n' },
 		{ side: 'after', query: '\n\nOutro' },
-	])('should not reveal or outline the table for a match immediately $side it', async ({ query }) => {
+	])('should not outline the table for a match immediately $side it', async ({ query }) => {
 		const editor = await createEditor(boundaryMarkdown);
 		searchFor(editor, query);
 		findNext(editor);
 		expect(selected(editor)).toBe(query);
-		expect(editor.dom.querySelector('.cm-tw')).not.toBeNull();
-		expect(editor.dom.querySelector('.cm-tw-source')).toBeNull();
 		closeSearchPanel(editor);
+		expect(editor.dom.querySelector('.cm-tw')).not.toBeNull();
 		expect(outlinedCells(editor)).toEqual([]);
 	});
 
-	test.each([false, true])('should scroll the revealed table match into view when closing the search panel (readOnly=%s)', async readOnly => {
+	test.each([false, true])('should scroll the table match into view when closing the search panel (readOnly=%s)', async readOnly => {
 		const scrolled: TextRange[] = [];
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |', {
 			readOnly,
@@ -285,29 +258,8 @@ describe('tableSearchExtension', () => {
 		expect(readOnly.dom.querySelector('.cm-tw-match-current')).toBeNull();
 	});
 
-	test('should render the revealed table again when a cell in another table is opened with the search panel open', async () => {
-		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |\n\n|C|D|\n|---|---|\n|x|y|');
-		searchFor(editor, 'apple');
-		findNext(editor);
-		expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(3);
-		clickElement(cellElement(editor, 1, 0));
-		expect(cellEditor(editor)).not.toBeNull();
-		expect(editor.dom.querySelector('.cm-tw-source')).toBeNull();
-		expect(editor.dom.querySelectorAll('.cm-tw')).toHaveLength(2);
-	});
-
-	test('should cancel the pending match when moving away before an unparsed table is parsed', () => {
-		const editor = createUnparsedEditor();
-		searchFor(editor, 'apple');
-		findNext(editor);
-		editor.dispatch({ selection: { anchor: unparsedMarkdown.indexOf('pear') } });
-		finishParsing(editor);
-		expect(editor.dom.querySelector('.cm-tw-source')).toBeNull();
-		expect(editor.dom.querySelector('.cm-tw')).not.toBeNull();
-	});
-
 	test.each([
-		{ label: 'reveal the matching table as source with the search panel open', readOnly: false, closePanel: false, check: (editor: EditorView) => {
+		{ label: 'show the table as source with the search panel open', readOnly: false, closePanel: false, check: (editor: EditorView) => {
 			expect(editor.dom.querySelector('.cm-tw')).toBeNull();
 			expect(editor.dom.querySelectorAll('.cm-tw-source')).toHaveLength(3);
 		} },

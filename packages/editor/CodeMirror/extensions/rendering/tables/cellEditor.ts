@@ -1,5 +1,5 @@
 import { EditorSelection, EditorState, Prec, SelectionRange, Transaction, TransactionSpec } from '@codemirror/state';
-import { closeSearchPanel, findNext, openSearchPanel, searchKeymap, searchPanelOpen } from '@codemirror/search';
+import { findNext, openSearchPanel, searchKeymap } from '@codemirror/search';
 import { Command, EditorView, KeyBinding, keymap, ViewPlugin, ViewUpdate } from '@codemirror/view';
 import { closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
 import { emacsStyleKeymap, historyKeymap, insertNewline, redo, standardKeymap, undo } from '@codemirror/commands';
@@ -96,7 +96,7 @@ class CellEditorPlugin {
 	public constructor(private view: EditorView) {
 		// eslint-disable-next-line no-restricted-properties -- Saves the original method
 		const focusRoot = view.focus.bind(view);
-		// Commands and panels call view.focus(), which should return to the open cell.
+		// Programmatic focus should return to the active cell editor.
 		// Presses focus contentDOM directly, so they still reach the root.
 		// eslint-disable-next-line no-restricted-properties -- Overrides the method
 		view.focus = () => {
@@ -121,7 +121,9 @@ class CellEditorPlugin {
 	public update(update: ViewUpdate) {
 		const before = getActiveCell(update.startState);
 		const after = getActiveCell(update.state);
-		if (!before && !after) return;
+		// With Find open no cell is active, but history still needs to place the root cursor.
+		const restoresSelection = update.transactions.some(tr => tr.effects.some(effect => effect.is(historySelection)));
+		if (!before && !after && !restoresSelection) return;
 		// CodeMirror's drop handler can focus the cell before moving the selection outside it.
 		if (!after && update.selectionSet && this.mounted?.editor.hasFocus) this.restoreRootFocus = true;
 		for (const tr of update.transactions) {
@@ -136,7 +138,6 @@ class CellEditorPlugin {
 				const background = (history || !!tr.annotation(implicitCellOpen)) && this.hasExternalFocus(active);
 				this.focusOnMount = !background;
 			}
-			if (!history || !after) continue;
 			const selection = tr.effects.find(effect => effect.is(historySelection));
 			if (selection) this.restoredSelection = selection.value;
 		}
@@ -386,7 +387,7 @@ class CellEditorPlugin {
 				{ key: 'ArrowRight', run: nested => moveCellHorizontally(root, nested, 1) },
 				{ key: 'ArrowUp', run: nested => moveCellVertically(root, nested, -1) },
 				{ key: 'ArrowDown', run: nested => moveCellVertically(root, nested, 1) },
-				{ key: 'Mod-f', run: this.rootCommand(view => searchPanelOpen(view.state) ? closeSearchPanel(view) : openSearchPanel(view)) },
+				{ key: 'Mod-f', run: this.rootCommand(openSearchPanel) },
 				...this.forwardToRoot(searchKeymap, [findNext]),
 				...this.forwardToRoot(historyKeymap, [undo, redo]),
 			])),
