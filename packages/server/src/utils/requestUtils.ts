@@ -2,8 +2,9 @@ import { cookieGet } from './cookies';
 import { ErrorForbidden, ErrorPayloadTooLarge } from './errors';
 import { AppContext } from './types';
 import formidable from 'formidable';
-import { Fields, Files } from 'formidable';
+import { Fields, File, Files } from 'formidable';
 import { IncomingMessage } from 'http';
+import { EventEmitter } from 'events';
 import { uuidgen } from './uuid';
 import { safeRemove } from './fileUtils';
 import { MB } from './bytes';
@@ -128,8 +129,16 @@ export async function formParse(request: IncomingMessage): Promise<FormParseResu
 			// removeUploadedFiles()
 			const uploadedFilePaths: string[] = [];
 			(req as IncomingMessage & { __uploadedFilePaths?: string[] }).__uploadedFilePaths = uploadedFilePaths;
-			form.on('fileBegin', (_name: string, file: { filepath: string }) => {
+			form.on('fileBegin', (_name: string, file: File) => {
 				uploadedFilePaths.push(file.filepath);
+
+				// Formidable doesn't listen for errors on octet-stream files. When a request is aborted, it destroys the
+				// file while a write may be in progress, and the resulting error would otherwise crash the process.
+				(file as unknown as EventEmitter).on('error', (error: Error) => {
+					if (promiseCompleted) return;
+					promiseCompleted = true;
+					reject(new Error(`Could not parse form (4): ${error.message}`));
+				});
 			});
 
 			form.parse(req, (error: Error, fields: Fields, files: Files) => {
