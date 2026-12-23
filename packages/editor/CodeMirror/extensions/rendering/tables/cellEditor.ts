@@ -141,6 +141,12 @@ class CellEditorPlugin {
 			const selection = tr.effects.find(effect => effect.is(historySelection));
 			if (selection) this.restoredSelection = selection.value;
 		}
+		// A settings change rebuilds the table DOM after this update, which would drop focus from the cell.
+		const settingsChanged = update.startState.facet(editorSettingsFacet) !== update.state.facet(editorSettingsFacet);
+		// Unlike `hasFocus`, this also holds while the window is in the background (e.g. when the system theme changes).
+		const editor = this.mounted?.editor;
+		const cellFocused = !!editor && editor.root.activeElement === editor.contentDOM;
+		if (after && settingsChanged && cellFocused) this.focusOnMount = true;
 		const echo = update.transactions.length > 0 && update.transactions.every(tr => tr.annotation(cellSyncAnnotation));
 		const sameCell = before && after && before.opening === after.opening && !this.focusOnMount;
 		if (echo && sameCell && this.mounted) return;
