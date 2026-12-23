@@ -59,7 +59,7 @@ class TableWidget extends WidgetType {
 	}
 
 	public updateDOM(dom: HTMLElement, _view: EditorView, previous: TableWidget) {
-		return this.reuseActiveDOM && this.widgetState === previous.widgetState && !!dom.querySelector(`.${activeCellClass}`);
+		return this.reuseActiveDOM && this.settings === previous.settings && this.widgetState === previous.widgetState && !!dom.querySelector(`.${activeCellClass}`);
 	}
 
 	public get estimatedHeight() {

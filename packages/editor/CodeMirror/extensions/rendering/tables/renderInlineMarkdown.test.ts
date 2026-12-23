@@ -235,8 +235,12 @@ describe('renderInlineMarkdown', () => {
 		expect(staticCell().textContent).toBe('x2 old end!');
 	});
 
-	test('should refresh static formatting when Markdown settings change', async () => {
+	test.each([
+		{ label: 'no cell is open', openCell: false },
+		{ label: 'another cell is open', openCell: true },
+	])('should refresh static formatting when Markdown settings change while $label', async ({ openCell }) => {
 		const editor = await createEditor('| a | b |\n|---|---|\n| ==mark== | y |');
+		if (openCell) openCellByClick(editor, 1, 1);
 		const cell = () => cellTextElement(editor, 1, 0);
 		expect(cell().querySelector('mark')?.textContent).toBe('mark');
 		const settings = editor.state.facet(editorSettingsFacet)!;
