@@ -38,9 +38,8 @@ msgid "— now viewing: %s —"
 msgstr "— affichage en cours : %s —"
 
 #: packages/app-cli/app/command-sync.ts:303
-#, fuzzy
 msgid "...and %d more"
-msgstr "En savoir plus"
+msgstr "...et %d de plus"
 
 #: packages/lib/services/KeymapService.ts:350
 #: packages/lib/services/KeymapService.ts:356
@@ -103,7 +102,7 @@ msgstr "(wysiwyg : %s)"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:461
 msgid "(You can show it again from Settings → AI)"
-msgstr ""
+msgstr "(Vous pouvez l'afficher à nouveau depuis Paramètres → IA)"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1072
 #: packages/lib/shim-init-node.ts:255
@@ -160,21 +159,30 @@ msgid "%d change to a notebook shared without encryption wasn't uploaded."
 msgid_plural ""
 "%d changes to notebooks shared without encryption weren't uploaded."
 msgstr[0] ""
+"%d modification d'un carnet partagé sans chiffrement n'a pas été envoyée."
 msgstr[1] ""
+"%d modifications de carnets partagés sans chiffrement n'ont pas été envoyées."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:369
 msgid "%d change wasn't uploaded because it may be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they may be sent without encryption."
 msgstr[0] ""
+"%d modification n'a pas été envoyée car elle pourrait être envoyée sans "
+"chiffrement."
 msgstr[1] ""
+"%d modifications n'ont pas été envoyées car elles pourraient être envoyées "
+"sans chiffrement."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:376
 msgid "%d change wasn't uploaded because it would be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they would be sent without encryption."
 msgstr[0] ""
+"%d modification n'a pas été envoyée car elle serait envoyée sans chiffrement."
 msgstr[1] ""
+"%d modifications n'ont pas été envoyées car elles seraient envoyées sans "
+"chiffrement."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:514
 msgid "%d connection"
@@ -227,30 +235,36 @@ msgid ""
 msgid_plural ""
 "%d locked items are still waiting to be decrypted and were not migrated yet."
 msgstr[0] ""
+"%d élément verrouillé est toujours en attente de déchiffrement et n'a pas "
+"encore été migré."
 msgstr[1] ""
+"%d éléments verrouillés sont toujours en attente de déchiffrement et n'ont "
+"pas encore été migrés."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:215
 msgid "%d locked item was skipped because it is locked with another key."
 msgid_plural ""
 "%d locked items were skipped because they are locked with another key."
 msgstr[0] ""
+"%d élément verrouillé a été ignoré car il est verrouillé avec une autre clé."
 msgstr[1] ""
+"%d éléments verrouillés ont été ignorés car ils sont verrouillés avec une "
+"autre clé."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:201
-#, fuzzy
 msgid "%d locked note could not be migrated."
 msgid_plural "%d locked notes could not be migrated."
-msgstr[0] "Cette note n'a pas pu être dupliquée : %s"
-msgstr[1] "Ces notes n'ont pas pu être dupliquées : %s"
+msgstr[0] "%d note verrouillée n'a pas pu être migrée."
+msgstr[1] "%d notes verrouillées n'ont pas pu être migrées."
 
 #: packages/lib/services/interop/InteropService.ts:467
-#, fuzzy
 msgid "%d locked note could not be unlocked and was not exported."
 msgid_plural "%d locked notes could not be unlocked and were not exported."
 msgstr[0] ""
-"Les notes verrouillées ne peuvent pas être ouvertes dans un éditeur externe"
+"%d note verrouillée n'a pas pu être déverrouillée et n'a pas été exportée."
 msgstr[1] ""
-"Les notes verrouillées ne peuvent pas être ouvertes dans un éditeur externe"
+"%d notes verrouillées n'ont pas pu être déverrouillées et n'ont pas été "
+"exportées."
 
 #: packages/lib/utils/joplinCloud/index.ts:269
 #: packages/lib/utils/joplinCloud/index.ts:270
@@ -275,17 +289,18 @@ msgstr[0] "%d minute"
 msgstr[1] "%d minutes"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:100
-#, fuzzy
 msgid "%d note could not be locked."
 msgid_plural "%d notes could not be locked."
-msgstr[0] "Cette note n'a pas pu être déplacée : %s"
-msgstr[1] "Ces notes n'ont pas pu être déplacées : %s"
+msgstr[0] "%d note n'a pas pu être verrouillée."
+msgstr[1] "%d notes n'ont pas pu être verrouillées."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:202
 msgid "%d note history version of a locked note could not be migrated."
 msgid_plural "%d note history versions of locked notes could not be migrated."
 msgstr[0] ""
+"%d version de l'historique d'une note verrouillée n'a pas pu être migrée."
 msgstr[1] ""
+"%d versions de l'historique de notes verrouillées n'ont pas pu être migrées."
 
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:98
 msgid "%d note in notebook"
@@ -324,7 +339,7 @@ msgstr "%s – Copie"
 
 #: packages/app-mobile/commands/util/showResource.ts:46
 msgid "%s - Preview"
-msgstr ""
+msgstr "%s - Aperçu"
 
 #: packages/lib/services/commands/ToolbarButtonUtils.ts:65
 msgid "%s (%s)"
@@ -335,9 +350,8 @@ msgid "%s (%s) could not be uploaded: %s"
 msgstr "%s (%s) n'a pas pu être envoyé : %s"
 
 #: packages/lib/services/ReportService.ts:207
-#, fuzzy
 msgid "%s (%s) is waiting to be uploaded without encryption: %s"
-msgstr "%s (%s) n'a pas pu être envoyé : %s"
+msgstr "%s (%s) est en attente d'envoi sans chiffrement : %s"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:268
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:247
@@ -402,7 +416,11 @@ msgid_plural ""
 "These plugins have been turned off because of known security issues: %s. You "
 "can turn them back on in the plugin settings."
 msgstr[0] ""
+"%s a été désactivé en raison d'un problème de sécurité connu. Vous pouvez le "
+"réactiver dans les paramètres des modules."
 msgstr[1] ""
+"Ces modules ont été désactivés en raison de problèmes de sécurité connus : "
+"%s. Vous pouvez les réactiver dans les paramètres des modules."
 
 #: packages/lib/models/settings/builtInMetadata.ts:852
 msgid "%s input / %s output tokens used."
@@ -441,6 +459,8 @@ msgid ""
 "%s was shared with you without end-to-end encryption, so your changes to it "
 "can only be uploaded unencrypted."
 msgstr ""
+"%s a été partagé avec vous sans chiffrement de bout en bout, vos "
+"modifications ne peuvent donc être envoyées que sans chiffrement."
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:104
 msgid ""
@@ -450,7 +470,11 @@ msgid_plural ""
 "These plugins will be turned off when Joplin restarts, because of known "
 "security issues: %s."
 msgstr[0] ""
+"%s sera désactivé au redémarrage de Joplin, en raison d'un problème de "
+"sécurité connu."
 msgstr[1] ""
+"Ces modules seront désactivés au redémarrage de Joplin, en raison de "
+"problèmes de sécurité connus : %s."
 
 #: packages/lib/services/ReportService.ts:344
 #: packages/lib/services/ReportService.ts:345
@@ -547,6 +571,9 @@ msgid ""
 "A note lock key is required to update these notes, but hasn't been set up "
 "yet on your profile. Would you like to set one up now?"
 msgstr ""
+"Une clé de verrouillage de note est nécessaire pour mettre à jour ces notes, "
+"mais elle n'a pas encore été configurée sur votre profil. Voulez-vous la "
+"configurer maintenant ?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1646
 msgid ""
@@ -883,11 +910,12 @@ msgstr "Permettre de lister les étiquettes"
 #: packages/app-desktop/gui/WarningBanner.tsx:240
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
 msgid "Allow on this device"
-msgstr ""
+msgstr "Autoriser sur cet appareil"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:324
 msgid "Allow publishing with end-to-end encryption on?"
 msgstr ""
+"Autoriser la publication lorsque le chiffrement de bout en bout est activé ?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:966
 msgid "Allow reading images"
@@ -913,6 +941,8 @@ msgstr "Permettre la recherche sémantique des notes"
 msgid ""
 "Allow this on this device? You can turn it off in Settings > Synchronisation."
 msgstr ""
+"Autoriser cela sur cet appareil ? Vous pouvez le désactiver dans Paramètres "
+"> Synchronisation."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1021
 msgid "Allow trashing notes"
@@ -921,12 +951,13 @@ msgstr "Permettre de mettre les notes dans la corbeilles"
 #: packages/lib/models/settings/builtInMetadata.ts:1691
 msgid "Allow unencrypted uploads when end-to-end encryption is on"
 msgstr ""
+"Autoriser les envois non chiffrés lorsque le chiffrement de bout en bout est "
+"activé"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:304
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:310
-#, fuzzy
 msgid "Allow unencrypted uploads?"
-msgstr "Déverrouiller les notes chiffrées"
+msgstr "Autoriser les envois non chiffrés ?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1010
 msgid "Allow updating notes"
@@ -1005,9 +1036,8 @@ msgid "Android API level: %d"
 msgstr "Niveau d'API Android : %d"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.ts:42
-#, fuzzy
 msgid "Another print or PDF export is already in progress."
-msgstr "La synchronisation est déjà en cours."
+msgstr "Une autre impression ou exportation PDF est déjà en cours."
 
 #: packages/lib/models/settings/builtInMetadata.ts:742
 msgid "Anthropic"
@@ -1047,6 +1077,7 @@ msgstr "Appliquer"
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:234
 msgid "Applying note lock changes. Please wait…"
 msgstr ""
+"Application des modifications de verrouillage de note. Veuillez patienter…"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:365
 msgid ""
@@ -1066,44 +1097,38 @@ msgstr ""
 "opération est irréversible."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:88
-#, fuzzy
 msgid ""
 "Are you sure you want to lock all notes in this notebook and its nested "
 "notebooks?"
 msgstr ""
-"Êtes-vous sûr de vouloir supprimer tout l'historique de cette note ? Cette "
-"opération est irréversible."
+"Voulez-vous vraiment verrouiller toutes les notes de ce carnet et de ses "
+"sous-carnets ?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:91
-#, fuzzy
 msgid "Are you sure you want to lock the selected notes?"
-msgstr "Êtes-vous sûr de vouloir renouveler le jeton d'authentification ?"
+msgstr "Voulez-vous vraiment verrouiller les notes sélectionnées ?"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:49
 #: packages/app-mobile/components/screens/Note/Note.tsx:1023
-#, fuzzy
 msgid "Are you sure you want to lock this note?"
-msgstr "Êtes-vous sûr de vouloir renouveler le jeton d'authentification ?"
+msgstr "Voulez-vous vraiment verrouiller cette note ?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:89
-#, fuzzy
 msgid ""
 "Are you sure you want to remove lock from all notes in this notebook and its "
 "nested notebooks?"
 msgstr ""
-"Êtes-vous sûr de vouloir supprimer tout l'historique de cette note ? Cette "
-"opération est irréversible."
+"Voulez-vous vraiment retirer le verrouillage de toutes les notes de ce "
+"carnet et de ses sous-carnets ?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:91
-#, fuzzy
 msgid "Are you sure you want to remove lock from the selected notes?"
-msgstr "Êtes-vous sûr de vouloir renouveler le jeton d'authentification ?"
+msgstr "Voulez-vous vraiment retirer le verrouillage des notes sélectionnées ?"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:27
 #: packages/app-mobile/components/screens/Note/Note.tsx:1023
-#, fuzzy
 msgid "Are you sure you want to remove lock from this note?"
-msgstr "Êtes-vous sûr de vouloir renouveler le jeton d'authentification ?"
+msgstr "Voulez-vous vraiment retirer le verrouillage de cette note ?"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:45
 msgid "Are you sure you want to renew the authorisation token?"
@@ -1200,9 +1225,8 @@ msgid "Attachment download behaviour"
 msgstr "Comportement de téléchargement des pièces jointes"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:184
-#, fuzzy
 msgid "Attachment of a published note"
-msgstr "Publier également les notes liées"
+msgstr "Pièce jointe d'une note publiée"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:367
 msgid "Attachment: %s. Size: %s"
@@ -1265,9 +1289,8 @@ msgid "Auto"
 msgstr "Auto"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2440
-#, fuzzy
 msgid "Auto relock when switching notes"
-msgstr "Verrouiller automatiquement lors du changement de note"
+msgstr "Reverrouiller automatiquement lors du changement de note"
 
 #: packages/server/src/services/TaskService.ts:31
 msgid "Auto-add disabled accounts for deletion"
@@ -1296,7 +1319,7 @@ msgstr ""
 
 #: packages/lib/models/settings/builtInMetadata.ts:2428
 msgid "Automatically merge non-conflicting note changes"
-msgstr ""
+msgstr "Fusionner automatiquement les modifications de notes sans conflit"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1080
 msgid "Automatically switch theme to match system theme"
@@ -1347,9 +1370,8 @@ msgstr "Bloc de code"
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:112
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:118
-#, fuzzy
 msgid "Blockquote"
-msgstr "Bloc de code"
+msgstr "Citation"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:96
 msgid ""
@@ -1357,6 +1379,9 @@ msgid ""
 "device(s). If present, this content will be kept by default, and can be "
 "edited directly."
 msgstr ""
+"Section bleue - contenu de la version synchronisée avec vos autres "
+"appareils. S'il est présent, ce contenu sera conservé par défaut et peut "
+"être modifié directement."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:72
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:80
@@ -1551,9 +1576,8 @@ msgstr "Impossible de trouver \"%s\"."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1352
 #: packages/app-mobile/components/screens/Note/Note.tsx:1357
-#, fuzzy
 msgid "Cannot find the note to share."
-msgstr "Impossible de déplacer la note vers le carnet \"%s\""
+msgstr "Impossible de trouver la note à partager."
 
 #: packages/app-cli/app/command-mkbook.ts:28
 msgid "Cannot find: \"%s\""
@@ -1625,6 +1649,8 @@ msgid ""
 "Cannot verify public key fingerprint: Recipient has not enabled end-to-end "
 "encryption."
 msgstr ""
+"Impossible de vérifier l'empreinte de la clé publique : le destinataire n'a "
+"pas activé le chiffrement de bout en bout."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:340
 msgid "Case sensitive"
@@ -1674,6 +1700,12 @@ msgid ""
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
 msgstr ""
+"Les modifications des notes publiées et des carnets partagés sans "
+"chiffrement de bout en bout resteront sur cet appareil, et les autres "
+"personnes ne les verront donc pas. Les modifications ultérieures des mêmes "
+"notes resteront également sur cet appareil. Pour les envoyer, activez "
+"\"Autoriser les envois non chiffrés lorsque le chiffrement de bout en bout "
+"est activé\" dans Paramètres > Synchronisation."
 
 #: packages/app-desktop/gui/NoteContentPropertiesDialog.tsx:114
 msgid "Characters"
@@ -1685,9 +1717,8 @@ msgstr "Caractères sans espaces"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:552
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:553
-#, fuzzy
 msgid "Chat history"
-msgstr "Historique des notes"
+msgstr "Historique des discussions"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:511
 msgid "Chat message"
@@ -1702,9 +1733,8 @@ msgid "Check"
 msgstr "Cocher"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:94
-#, fuzzy
 msgid "Check connection security"
-msgstr "Vérifier config. synchronisation"
+msgstr "Vérifier la sécurité de la connexion"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:387
 msgid "Check elements to display in the toolbar"
@@ -1726,7 +1756,7 @@ msgstr "Vérifier config. synchronisation"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:118
 msgid "Check the fingerprint before sharing."
-msgstr ""
+msgstr "Vérifiez l'empreinte avant de partager."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:107
 msgid "Checkbox"
@@ -1901,9 +1931,8 @@ msgid "Collaborate on notebooks with others"
 msgstr "Collaborer sur des carnets avec d'autres personnes"
 
 #: packages/app-mobile/components/SideMenuContent/SideMenuItem.tsx:46
-#, fuzzy
 msgid "Collapse %s"
-msgstr "Réduit"
+msgstr "Réduire %s"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderListWrapper.tsx:30
 msgid "Collapse all notebooks"
@@ -1983,11 +2012,8 @@ msgid "Completed decryption."
 msgstr "Déchiffrement complété."
 
 #: packages/app-desktop/InteropServiceHelper.ts:37
-#, fuzzy
 msgid "Completed with warnings:"
-msgstr ""
-"Complété avec des avertissements :\n"
-"%s"
+msgstr "Terminé avec des avertissements :"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/TaskButton.tsx:93
 msgid ""
@@ -2047,9 +2073,8 @@ msgid "Confirmation"
 msgstr "Confirmation"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:111
-#, fuzzy
 msgid "Conflict note title"
-msgstr "Entrez le titre du carnet"
+msgstr "Titre de la note en conflit"
 
 #: packages/lib/services/ReportService.ts:388
 msgid "Conflicted: %d"
@@ -2064,9 +2089,8 @@ msgid "Conflicts (attachments)"
 msgstr "Conflits (pièces jointes)"
 
 #: packages/lib/models/settings/builtInMetadata.ts:47
-#, fuzzy
 msgid "Connect to %s"
-msgstr "Convertir en note"
+msgstr "Se connecter à %s"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:314
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:472
@@ -2078,6 +2102,8 @@ msgid ""
 "Connected successfully, but the model used its entire output budget on "
 "reasoning and returned no text."
 msgstr ""
+"Connexion réussie, mais le modèle a utilisé tout son budget de sortie pour "
+"le raisonnement et n'a renvoyé aucun texte."
 
 #: packages/lib/utils/joplinCloud/index.ts:377
 msgid "Consolidated billing"
@@ -2113,14 +2139,12 @@ msgid "Control character"
 msgstr "Caractère de contrôle"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:86
-#, fuzzy
 msgid "Conversation title"
-msgstr "Convertir"
+msgstr "Titre de la conversation"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:71
-#, fuzzy
 msgid "Conversations"
-msgstr "Confirmation"
+msgstr "Conversations"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:1027
 msgid "Convert it"
@@ -2147,9 +2171,8 @@ msgid "Converting speech to text..."
 msgstr "Conversion de la parole en texte..."
 
 #: packages/app-desktop/gui/CopyableCode.tsx:15
-#, fuzzy
 msgid "Copied to clipboard"
-msgstr "Copier"
+msgstr "Copié dans le presse-papiers"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:378
 msgid "Copies a Markdown link to this attachment"
@@ -2255,7 +2278,7 @@ msgstr "Impossible de convertir les notes en Markdown : %s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:417
 msgid "Could not delete conversation."
-msgstr ""
+msgstr "Impossible de supprimer la conversation."
 
 #: packages/app-desktop/InteropServiceHelper.ts:315
 msgid "Could not export notes: %s"
@@ -2266,9 +2289,8 @@ msgid "Could not install plugin: %s"
 msgstr "Impossible d'installer le module : %s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:431
-#, fuzzy
 msgid "Could not rename conversation."
-msgstr "Ne pas demander de confirmation."
+msgstr "Impossible de renommer la conversation."
 
 #: packages/lib/services/share/invitationRespond.ts:22
 msgid ""
@@ -2287,24 +2309,13 @@ msgid "Could not switch profile: %s"
 msgstr "Impossible de changer de profil : %s"
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:11
-#, fuzzy
 msgid "Could not unlock. Please try again."
-msgstr ""
-"Impossible d'autoriser le logiciel :\n"
-"\n"
-"%s\n"
-"\n"
-"Veuillez réessayer."
+msgstr "Impossible de déverrouiller. Veuillez réessayer."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1001
-#, fuzzy
 msgid "Could not update the note lock. Please try again."
 msgstr ""
-"Impossible d'autoriser le logiciel :\n"
-"\n"
-"%s\n"
-"\n"
-"Veuillez réessayer."
+"Impossible de mettre à jour le verrouillage de note. Veuillez réessayer."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:257
 msgid "Could not upgrade master key: %s"
@@ -2461,9 +2472,8 @@ msgid "Current password"
 msgstr "Mot de passe actuel"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:45
-#, fuzzy
 msgid "Current version"
-msgstr "La version actuelle est à jour."
+msgstr "Version actuelle"
 
 #: packages/app-desktop/checkForUpdates.ts:97
 msgid "Current version is up-to-date."
@@ -2505,7 +2515,7 @@ msgstr "Sombre"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:97
 msgid "Darker highlights show the words that differ."
-msgstr ""
+msgstr "Les surlignages plus foncés indiquent les mots qui diffèrent."
 
 #: packages/server/src/services/MustacheService.ts:117
 msgid "Dashboard"
@@ -2745,9 +2755,8 @@ msgstr "Détaillé"
 #: packages/app-desktop/gui/WarningBanner.tsx:181
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:167
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:138
-#, fuzzy
 msgid "Details"
-msgstr "Détaillé"
+msgstr "Détails"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginBox/PluginChips.tsx:111
 msgid "Dev"
@@ -2942,9 +2951,8 @@ msgstr "Ne plus afficher ce message"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:242
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
-#, fuzzy
 msgid "Don't upload"
-msgstr "Télécharger"
+msgstr "Ne pas envoyer"
 
 #: packages/lib/models/Setting.ts:1416
 msgid "Donate, website"
@@ -3264,9 +3272,8 @@ msgid "Enable AI features"
 msgstr "Activer les fonctionnalités d'IA"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:153
-#, fuzzy
 msgid "Enable anyway"
-msgstr "Activer \"Linkify\" (conversion des URLs en liens)"
+msgstr "Activer quand même"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1583
 msgid "Enable audio player"
@@ -3277,9 +3284,8 @@ msgid "Enable biometrics authentication?"
 msgstr "Activer l'authentification biométrique ?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2503
-#, fuzzy
 msgid "Enable conflict resolution UI"
-msgstr "Activer le chiffrement"
+msgstr "Activer l'interface de résolution des conflits"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1591
 msgid "Enable deflist syntax"
@@ -3293,12 +3299,11 @@ msgstr "Activer le chiffrement"
 
 #: packages/app-cli/app/command-e2ee.ts:192
 msgid "Enable encryption (\"%s\") to create a key pair."
-msgstr ""
+msgstr "Activez le chiffrement (\"%s\") pour créer une paire de clés."
 
 #: packages/app-cli/app/command-share.ts:82
-#, fuzzy
 msgid "Enable encryption first, using \"%s\"."
-msgstr "Activer le chiffrement"
+msgstr "Activez d'abord le chiffrement, avec \"%s\"."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1596
 msgid "Enable external embeds (e.g. YouTube Videos)"
@@ -3386,9 +3391,8 @@ msgid "Enable the Markdown toolbar"
 msgstr "Activer la barre d'outils Markdown"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:150
-#, fuzzy
 msgid "Enable this plugin anyway?"
-msgstr "Activer ou désactiver les modules"
+msgstr "Activer ce module quand même ?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1575
 msgid "Enable typographer support"
@@ -3463,15 +3467,16 @@ msgstr "Config. chiffrement"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:225
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:218
-#, fuzzy
 msgid "Encryption has been disabled on the sync target."
-msgstr "Le chiffrement sera activé avec la clé maître créée le %s"
+msgstr "Le chiffrement a été désactivé sur la cible de synchronisation."
 
 #: packages/app-cli/app/command-sync.ts:252
 msgid ""
 "Encryption has been disabled remotely: Run either \"%s\" (to disable "
 "encryption) or \"%s\" (to keep encryption enabled)"
 msgstr ""
+"Le chiffrement a été désactivé à distance : exécutez \"%s\" (pour désactiver "
+"le chiffrement) ou \"%s\" (pour garder le chiffrement activé)"
 
 #: packages/app-cli/app/command-e2ee.ts:148
 #: packages/app-mobile/components/screens/encryption-config.tsx:450
@@ -3484,9 +3489,8 @@ msgid "Encryption keys"
 msgstr "Clefs de chiffrement"
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:205
-#, fuzzy
 msgid "Encryption needs to be reconfigured."
-msgstr "Config. chiffrement"
+msgstr "Le chiffrement doit être reconfiguré."
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:207
 msgid ""
@@ -3514,9 +3518,8 @@ msgid "Enter code here"
 msgstr "Entrez le code ici"
 
 #: packages/app-mobile/components/screens/folder.tsx:235
-#, fuzzy
 msgid "Enter emoji"
-msgstr "Entrez le code"
+msgstr "Saisir un émoji"
 
 #: packages/app-cli/app/command-e2ee.ts:104
 #: packages/app-cli/app/command-e2ee.ts:42
@@ -3545,23 +3548,19 @@ msgid "Enter the code:"
 msgstr "Entrez le code :"
 
 #: packages/lib/services/noteLock/noteLockPrompts.ts:61
-#, fuzzy
 msgid "Enter the note lock password the backup was created with"
 msgstr ""
-"Saisissez le mot de passe de verrouillage de note pour déverrouiller les "
-"notes chiffrées pendant cette session."
+"Saisissez le mot de passe de verrouillage de note utilisé lors de la "
+"création de la sauvegarde"
 
 #: packages/lib/services/noteLock/noteLockPrompts.ts:35
-#, fuzzy
 msgid "Enter your current note lock password"
-msgstr "Changer le mot de passe de verrouillage de note"
+msgstr "Saisissez votre mot de passe de verrouillage de note actuel"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:72
-#, fuzzy
 msgid "Enter your password to unlock your notes for this session."
 msgstr ""
-"Saisissez le mot de passe de verrouillage de note pour déverrouiller les "
-"notes chiffrées pendant cette session."
+"Saisissez votre mot de passe pour déverrouiller vos notes pour cette session."
 
 #: packages/app-mobile/components/NoteItem.tsx:188
 msgid "Entering selection mode"
@@ -3681,27 +3680,24 @@ msgid "Export deletion log"
 msgstr "Exporter le journal des suppressions"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
-#, fuzzy
 msgid "Export failed."
-msgstr "Exporter le profil"
+msgstr "L'exportation a échoué."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
 msgid "Export partially completed: %d of %d notes failed."
-msgstr ""
+msgstr "Exportation partiellement terminée : %d notes sur %d ont échoué."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:16
 msgid "Export profile"
 msgstr "Exporter le profil"
 
 #: packages/app-desktop/InteropServiceHelper.ts:247
-#, fuzzy
 msgid "Export unprotected"
-msgstr "Exporter le profil"
+msgstr "Exporter sans protection"
 
 #: packages/app-desktop/InteropServiceHelper.ts:247
-#, fuzzy
 msgid "Export without locked notes"
-msgstr "Impossible de convertir l'élément en lecture seule : \"%s\""
+msgstr "Exporter sans les notes verrouillées"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/NoteExportButton.test.tsx:42
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/NoteExportButton.tsx:70
@@ -3786,33 +3782,28 @@ msgid "Failed to create accessible document: %s"
 msgstr "Échec de la création du document accessible : %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:66
-#, fuzzy
 msgid "Failed to fetch public key: %s"
-msgstr "Échec de la création du document accessible : %s"
+msgstr "Impossible de récupérer la clé publique : %s"
 
 #: packages/app-cli/app/command-e2ee.ts:197
-#, fuzzy
 msgid "Failed to get public key fingerprint: %s"
-msgstr "Échec de la création du document accessible : %s"
+msgstr "Impossible d'obtenir l'empreinte de la clé publique : %s"
 
 #: packages/app-mobile/commands/util/showResource.ts:39
 msgid "Failed to open preview window"
-msgstr ""
+msgstr "Impossible d'ouvrir la fenêtre d'aperçu"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:41
-#, fuzzy
 msgid "Failed to reset key pair: %s"
-msgstr "Échec de la création du document accessible : %s"
+msgstr "Impossible de réinitialiser la paire de clés : %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:82
-#, fuzzy
 msgid "Failed to save confirmation: %s"
-msgstr "Filtré par section [%s]"
+msgstr "Impossible d'enregistrer la confirmation : %s"
 
 #: packages/app-mobile/components/screens/ConfigScreen/SettingComponent.tsx:179
-#, fuzzy
 msgid "Failed: %s"
-msgstr "Créé : %s"
+msgstr "Échec : %s"
 
 #: packages/app-cli/app/main.js:107
 msgid "Fatal error:"
@@ -3862,25 +3853,24 @@ msgstr "Rechercher : "
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:26
 msgid "Fingerprint confirmed"
-msgstr ""
+msgstr "Empreinte confirmée"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:106
 msgid "Fingerprint confirmed:"
-msgstr ""
+msgstr "Empreinte confirmée :"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:124
-#, fuzzy
 msgid "Fingerprints match"
-msgstr "occurence en cours"
+msgstr "Les empreintes correspondent"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:29
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish"
-msgstr ""
+msgstr "Terminer"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish resolving this conflict?"
-msgstr ""
+msgstr "Terminer la résolution de ce conflit ?"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:228
 msgid "Finishes recording"
@@ -3935,12 +3925,17 @@ msgid ""
 "For \"share add\": Expected recipient public key fingerprint (default: "
 "accept any public key)"
 msgstr ""
+"Pour \"share add\" : empreinte attendue de la clé publique du destinataire "
+"(par défaut : accepter toute clé publique)"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:96
 msgid ""
 "For added security, check that this public key fingerprint matches what's "
 "shown in the recipient's app (in settings > encryption):"
 msgstr ""
+"Pour plus de sécurité, vérifiez que cette empreinte de clé publique "
+"correspond à celle affichée dans l'application du destinataire (dans "
+"paramètres > chiffrement) :"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:200
 msgid ""
@@ -3948,6 +3943,10 @@ msgid ""
 "method. Enter your password to upgrade it. Your notes will keep locking and "
 "unlocking as usual."
 msgstr ""
+"Pour une meilleure sécurité, la protection de verrouillage de vos notes peut "
+"être mise à niveau vers une méthode plus récente. Saisissez votre mot de "
+"passe pour la mettre à niveau. Vos notes continueront à se verrouiller et se "
+"déverrouiller comme d'habitude."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:38
 msgid "For debugging purpose only: export your profile to an external SD card."
@@ -3960,7 +3959,7 @@ msgstr "Par exemple \"%s\""
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:245
 msgid "For full security, review the key before sharing."
-msgstr ""
+msgstr "Pour une sécurité optimale, vérifiez la clé avant de partager."
 
 #: packages/app-cli/app/command-help.ts:36
 msgid "For information on how to customise the shortcuts please visit %s"
@@ -4012,7 +4011,7 @@ msgstr "Nom complet"
 
 #: packages/app-cli/app/command-e2ee.ts:186
 msgid "Full public key: %s"
-msgstr ""
+msgstr "Clé publique complète : %s"
 
 #: packages/lib/models/Setting.ts:1356
 #: packages/server/src/services/MustacheService.ts:114
@@ -4169,7 +4168,7 @@ msgstr "Masquer le mot de passe"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:458
 msgid "Hide the AI Chat button"
-msgstr ""
+msgstr "Masquer le bouton Chat IA"
 
 #: packages/app-mobile/components/NoteEditor/WarningBanner.tsx:46
 msgid "Hides warning"
@@ -4191,12 +4190,11 @@ msgstr "Règle horizontale"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:87
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:89
 msgid "How conflict resolution works"
-msgstr ""
+msgstr "Fonctionnement de la résolution des conflits"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1453
-#, fuzzy
 msgid "HTML"
-msgstr "Fichier HTML"
+msgstr "HTML"
 
 #: packages/lib/services/interop/InteropService.ts:207
 msgid "HTML Directory"
@@ -4246,6 +4244,8 @@ msgid ""
 "If any files are reported missing, download all relevant attachments to this "
 "device and try again."
 msgstr ""
+"Si des fichiers sont signalés comme manquants, téléchargez toutes les pièces "
+"jointes concernées sur cet appareil et réessayez."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1192
 msgid ""
@@ -4260,6 +4260,8 @@ msgid ""
 "If the fingerprint doesn't match what's shown in the recipient's settings, "
 "do not add them as a share recipient."
 msgstr ""
+"Si l'empreinte ne correspond pas à celle affichée dans les paramètres du "
+"destinataire, ne l'ajoutez pas comme destinataire du partage."
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:99
 msgid ""
@@ -4267,11 +4269,16 @@ msgid ""
 "The box on the right is the title that will be saved - edit it, or click the "
 "arrow to use the one on the left"
 msgstr ""
+"Si le titre a été modifié, les deux versions du titre sont affichées côte à "
+"côte. La zone de droite contient le titre qui sera enregistré - modifiez-le "
+"ou cliquez sur la flèche pour utiliser celui de gauche"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:455
 msgid ""
 "If you do not want to use the AI features, you may hide the toolbar button:"
 msgstr ""
+"Si vous ne souhaitez pas utiliser les fonctionnalités d'IA, vous pouvez "
+"masquer le bouton de la barre d'outils :"
 
 #: packages/lib/services/joplinCloudUtils.ts:40
 msgid ""
@@ -4388,12 +4395,11 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In a notebook shared without encryption"
-msgstr ""
+msgstr "Dans un carnet partagé sans chiffrement"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:197
-#, fuzzy
 msgid "In a shared notebook"
-msgstr "Gérer les carnets partagés"
+msgstr "Dans un carnet partagé"
 
 #: packages/app-cli/app/command-help.ts:77
 msgid ""
@@ -4408,7 +4414,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In notebook %s, shared without encryption"
-msgstr ""
+msgstr "Dans le carnet %s, partagé sans chiffrement"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:565
 msgid ""
@@ -4495,9 +4501,8 @@ msgid "In progress"
 msgstr "En cours"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:185
-#, fuzzy
 msgid "In published notebook %s"
-msgstr "Annuler la publication du carnet"
+msgstr "Dans le carnet publié %s"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:930
 msgid "In: %s"
@@ -4521,7 +4526,7 @@ msgstr "Tâche non-complétée"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:56
 msgid "Incorrect public key."
-msgstr ""
+msgstr "Clé publique incorrecte."
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:138
 msgid "Increase indent level"
@@ -4655,9 +4660,8 @@ msgid "Invalid format. E.g.: 48.8581372, 2.2926735"
 msgstr "Format non valide. Ex. : 48.8581372, 2.2926735"
 
 #: packages/app-cli/app/command-e2ee.ts:156
-#, fuzzy
 msgid "Invalid master password"
-msgstr "Mot de passe invalide"
+msgstr "Mot de passe maître invalide"
 
 #: packages/lib/models/Setting.ts:817
 msgid "Invalid option value: \"%s\". Possible values are: %s."
@@ -4683,9 +4687,8 @@ msgid "Invalid plugin manifest: %s"
 msgstr "Manifeste de module invalide : %s"
 
 #: packages/app-cli/app/command-e2ee.ts:163
-#, fuzzy
 msgid "Invalid public-private key pair"
-msgstr "Paire de clefs publiques privées :"
+msgstr "Paire de clés publique-privée invalide"
 
 #: packages/app-mobile/utils/getVersionInfoText.ts:24
 msgid "iOS version: %s"
@@ -4697,9 +4700,8 @@ msgid "Italic"
 msgstr "Italique"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:100
-#, fuzzy
 msgid "Item"
-msgstr "Objets"
+msgstr "Élément"
 
 #: packages/lib/services/ReportService.ts:211
 msgid "Item \"%s\" could not be downloaded: %s"
@@ -4870,6 +4872,10 @@ msgid ""
 "\n"
 "We recommend uninstalling them."
 msgstr ""
+"Joplin a été redémarré car les modules suivants ont été désactivés par "
+"l'équipe Joplin pour des raisons de sécurité : %s\n"
+"\n"
+"Nous vous recommandons de les désinstaller."
 
 #: packages/lib/utils/joplinCloud/index.ts:314
 msgid "Joplin Web App"
@@ -4899,22 +4905,20 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both"
-msgstr ""
+msgstr "Garder les deux"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:28
-#, fuzzy
 msgid "Keep both versions"
-msgstr "Ignorer cette version"
+msgstr "Garder les deux versions"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both versions as separate notes?"
-msgstr ""
+msgstr "Garder les deux versions en tant que notes séparées ?"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:226
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:221
-#, fuzzy
 msgid "Keep encryption enabled"
-msgstr "La garder activée"
+msgstr "Garder le chiffrement activé"
 
 #: packages/lib/components/shared/NoteEditor/WarningBanner/useEditorTypeMigrationBanner.ts:33
 msgid "Keep it enabled"
@@ -4930,12 +4934,11 @@ msgstr "Conservez les notes dans la corbeille pendant"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:30
 msgid "Key changed. Click to re-verify"
-msgstr ""
+msgstr "La clé a changé. Cliquez pour la vérifier à nouveau"
 
 #: packages/app-cli/app/command-e2ee.ts:179
-#, fuzzy
 msgid "Key pair is not valid."
-msgstr "Le raccourci \"%s\" n'est pas valide."
+msgstr "La paire de clés n'est pas valide."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:199
 msgid "Key upgrade"
@@ -5123,9 +5126,8 @@ msgstr "Chargement…"
 #: packages/lib/services/noteList/defaultLeftToRightListRenderer.ts:211
 #: packages/lib/services/noteList/defaultListRenderer.ts:232
 #: packages/lib/services/noteList/defaultMultiColumnsRenderer.ts:188
-#, fuzzy
 msgid "Local only"
-msgstr "Lieu"
+msgstr "Local uniquement"
 
 #: packages/app-desktop/gui/NotePropertiesDialog.tsx:80
 msgid "Location"
@@ -5133,9 +5135,8 @@ msgstr "Lieu"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:279
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:234
-#, fuzzy
 msgid "Lock all notes"
-msgstr "Note verrouillée"
+msgstr "Verrouiller toutes les notes"
 
 #: packages/app-cli/app/command-sync.ts:155
 msgid ""
@@ -5148,24 +5149,21 @@ msgstr ""
 "vous pouvez supprimer le fichier \"%s\" pour reprendre l'opération."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNotes.ts:8
-#, fuzzy
 msgid "Lock these notes"
-msgstr "Note verrouillée"
+msgstr "Verrouiller ces notes"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:13
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
 #: packages/app-mobile/components/screens/Note/Note.tsx:1772
-#, fuzzy
 msgid "Lock this note"
-msgstr "Note verrouillée"
+msgstr "Verrouiller cette note"
 
 #: packages/app-mobile/components/NoteItem.tsx:250
 #: packages/lib/services/noteList/defaultLeftToRightListRenderer.ts:209
 #: packages/lib/services/noteList/defaultListRenderer.ts:230
 #: packages/lib/services/noteList/defaultMultiColumnsRenderer.ts:186
-#, fuzzy
 msgid "Locked"
-msgstr "Note verrouillée"
+msgstr "Verrouillée"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:99
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:144
@@ -5180,6 +5178,12 @@ msgid ""
 "restarting Joplin. To protect your privacy, locking a note also permanently "
 "deletes its note history."
 msgstr ""
+"Les notes verrouillées sont des notes chiffrées sur l'appareil et protégées "
+"par votre mot de passe de verrouillage de note. Elles ne peuvent être lues "
+"qu'en les déverrouillant avec ce mot de passe, et le mot de passe est à "
+"nouveau demandé après le reverrouillage des notes ou le redémarrage de "
+"Joplin. Pour protéger votre vie privée, le verrouillage d'une note supprime "
+"également définitivement son historique."
 
 #: packages/app-desktop/commands/startExternalEditing.ts:25
 msgid "Locked notes cannot be opened in an external editor"
@@ -5188,13 +5192,12 @@ msgstr ""
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:34
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
-#, fuzzy
 msgid ""
 "Locking a note requires the note lock password, which has not been set up "
 "yet. Set it up now?"
 msgstr ""
-"Le chiffrement d'une note nécessite un mot de passe de verrouillage de note, "
-"qui n'a pas encore été défini. Le configurer maintenant ?"
+"Le verrouillage d'une note nécessite le mot de passe de verrouillage de "
+"note, qui n'a pas encore été configuré. Le configurer maintenant ?"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:569
 #: packages/app-mobile/components/screens/LogScreen.tsx:214
@@ -5239,7 +5242,7 @@ msgstr "Faire un don"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:325
 msgid "Manage"
-msgstr ""
+msgstr "Gérer"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:490
 msgid "Manage capabilities"
@@ -5295,14 +5298,13 @@ msgstr ""
 
 #. `generate-ppk`
 #: packages/app-cli/app/command-e2ee.ts:23
-#, fuzzy
 msgid ""
 "Manages E2EE configuration. Commands are `enable`, `re-enable`, `disable`, "
 "`decrypt`, `status`, `public-key`, `decrypt-file`, and `target-status`."
 msgstr ""
-"Gérer la configuration E2EE (Chiffrement de bout à bout). Les commandes sont "
-"`enable`, `disable`, `decrypt` et `status`, `decrypt-file` et `target-"
-"status`."
+"Gère la configuration du chiffrement de bout en bout (E2EE). Les commandes "
+"sont `enable`, `re-enable`, `disable`, `decrypt`, `status`, `public-key`, "
+"`decrypt-file` et `target-status`."
 
 #: packages/lib/models/settings/builtInMetadata.ts:512
 msgid "Manual"
@@ -5415,18 +5417,16 @@ msgstr "Moyen"
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:88
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:123
 msgid "Migrate"
-msgstr ""
+msgstr "Migrer"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:68
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:92
-#, fuzzy
 msgid "Migrate locked notes"
-msgstr "Dupliquer les notes sélectionnées"
+msgstr "Migrer les notes verrouillées"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:210
-#, fuzzy
 msgid "Migrate your locked notes"
-msgstr "Impossible de convertir l'élément en lecture seule : \"%s\""
+msgstr "Migrer vos notes verrouillées"
 
 #: packages/app-desktop/gui/KeymapConfig/utils/getLabel.ts:24
 msgid "Minimise"
@@ -5445,9 +5445,8 @@ msgid "Missing Master Keys"
 msgstr "Clefs maître manquantes"
 
 #: packages/app-cli/app/command-e2ee.ts:154
-#, fuzzy
 msgid "Missing master password"
-msgstr "Gestion du mot de passe maître"
+msgstr "Mot de passe maître manquant"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:120
 msgid "Missing permission to record audio."
@@ -5603,9 +5602,8 @@ msgid "New attachment"
 msgstr "Nouvelle pièce jointe"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:532
-#, fuzzy
 msgid "New chat"
-msgstr "Nouvelle photo"
+msgstr "Nouvelle discussion"
 
 #: packages/app-mobile/setupQuickActions.ts:34
 msgid "New drawing"
@@ -5692,9 +5690,8 @@ msgid "New version: %s"
 msgstr "Nouvelle version : %s"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/newWhiteboard.ts:16
-#, fuzzy
 msgid "New whiteboard"
-msgstr "Créer un tableau blanc"
+msgstr "Nouveau tableau blanc"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:16
 msgid "next"
@@ -5705,9 +5702,8 @@ msgid "Next"
 msgstr "Suivant"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:24
-#, fuzzy
 msgid "Next change"
-msgstr "Enregistrer les changements"
+msgstr "Modification suivante"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:280
 msgid "Next match"
@@ -5786,9 +5782,8 @@ msgstr ""
 "progression."
 
 #: packages/app-mobile/utils/pickImageFile.ts:46
-#, fuzzy
 msgid "No image was selected"
-msgstr "Aucun onglet sélectionné"
+msgstr "Aucune image n'a été sélectionnée"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:511
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:525
@@ -5821,16 +5816,16 @@ msgid ""
 "No public key. Please ask \"%s\" to enable encryption in settings > "
 "encryption."
 msgstr ""
+"Aucune clé publique. Veuillez demander à \"%s\" d'activer le chiffrement "
+"dans paramètres > chiffrement."
 
 #: packages/app-cli/app/command-e2ee.ts:158
-#, fuzzy
 msgid "No public-private key pair"
-msgstr "Paire de clefs publiques privées :"
+msgstr "Aucune paire de clés publique-privée"
 
 #: packages/app-cli/app/command-e2ee.ts:189
-#, fuzzy
 msgid "No public-private key pair."
-msgstr "Paire de clefs publiques privées :"
+msgstr "Aucune paire de clés publique-privée."
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:315
 msgid "No resources!"
@@ -6026,6 +6021,8 @@ msgstr "Verrouillage de note"
 msgid ""
 "Note lock changes were cancelled because the note lock feature was disabled."
 msgstr ""
+"Les modifications de verrouillage de note ont été annulées car la "
+"fonctionnalité de verrouillage de note a été désactivée."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:82
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:74
@@ -6037,20 +6034,17 @@ msgstr "Mot de passe de verrouillage de note"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:78
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:108
-#, fuzzy
 msgid "Note lock password on the sync target"
-msgstr "Mot de passe de verrouillage de note, verrouillage automatique"
+msgstr "Mot de passe de verrouillage de note sur la cible de synchronisation"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:73
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:95
-#, fuzzy
 msgid "Note lock password on this device"
-msgstr "Mot de passe de verrouillage de note, verrouillage automatique"
+msgstr "Mot de passe de verrouillage de note sur cet appareil"
 
 #: packages/lib/models/Setting.ts:1407
-#, fuzzy
 msgid "Note lock password, auto relock"
-msgstr "Mot de passe de verrouillage de note, verrouillage automatique"
+msgstr "Mot de passe de verrouillage de note, reverrouillage automatique"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteLockConfig.tsx:189
 msgid "Note lock password:"
@@ -6109,6 +6103,8 @@ msgid ""
 "Notebook not found with ID \"%s\". Please check that the notebook still "
 "exists locally."
 msgstr ""
+"Aucun carnet trouvé avec l'ID \"%s\". Veuillez vérifier que le carnet existe "
+"toujours localement."
 
 #: packages/app-desktop/gui/NoteListHeader/utils/getColumnTitle.ts:6
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:96
@@ -6145,13 +6141,12 @@ msgid "Notes can only be created within a notebook."
 msgstr "Les notes ne peuvent être créées que dans un carnet."
 
 #: packages/lib/services/noteLock/setNoteLockState.ts:33
-#, fuzzy
 msgid ""
 "Notes cannot be locked or unlocked while a note lock key migration is "
 "required."
 msgstr ""
-"Les étiquettes des notes verrouillées ne peuvent pas être modifiées tant que "
-"la session est verrouillée"
+"Les notes ne peuvent pas être verrouillées ou déverrouillées tant qu'une "
+"migration de la clé de verrouillage de note est nécessaire."
 
 #: packages/app-desktop/gui/PopupNotification/PopupNotificationList.tsx:32
 msgid "Notifications"
@@ -6257,15 +6252,17 @@ msgstr "L'une des clefs maîtres utilise une méthode de chiffrement obsolète."
 
 #: packages/app-desktop/gui/WarningBanner.tsx:324
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:234
-#, fuzzy
 msgid "One or more encryption keys are stored in an unknown format."
-msgstr "L'une des clefs maîtres requiert un mot de passe."
+msgstr ""
+"Une ou plusieurs clés de chiffrement sont stockées dans un format inconnu."
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:162
 msgid ""
 "One or more encryption keys are stored in an unknown format. Press for more "
 "info."
 msgstr ""
+"Une ou plusieurs clés de chiffrement sont stockées dans un format inconnu. "
+"Appuyez pour plus d'informations."
 
 #: packages/app-cli/app/gui/NoteWidget.ts:56
 msgid ""
@@ -6363,9 +6360,8 @@ msgid "Open Source"
 msgstr "Open Source"
 
 #: packages/app-desktop/commands/openSyncWizard.ts:6
-#, fuzzy
 msgid "Open sync wizard"
-msgstr "Ouvrir l'assistant de synchronisation…"
+msgstr "Ouvrir l'assistant de synchronisation"
 
 #: packages/lib/models/settings/builtInMetadata.ts:151
 msgid "Open Sync Wizard..."
@@ -6512,7 +6508,7 @@ msgstr "Chemin :"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1455
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:15
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:39
@@ -6557,9 +6553,8 @@ msgid "Photo %d"
 msgstr "Photo %d"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1452
-#, fuzzy
 msgid "Plain text"
-msgstr "Texte du lien"
+msgstr "Texte brut"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:467
 msgid ""
@@ -6602,13 +6597,12 @@ msgstr ""
 "inaccessibles."
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:56
-#, fuzzy
 msgid ""
 "Please make sure you remember your password. It cannot be recovered if lost, "
 "and any locked notes will become inaccessible."
 msgstr ""
-"Veillez à bien mémoriser votre mot de passe. Il ne peut pas être récupéré "
-"s'il est perdu, et toutes les données chiffrées avec celui-ci deviendront "
+"Assurez-vous de bien retenir votre mot de passe. Il ne peut pas être "
+"récupéré en cas de perte, et toutes les notes verrouillées deviendront "
 "inaccessibles."
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:55
@@ -6619,6 +6613,13 @@ msgid ""
 "as the information required to access your locked notes is updated when you "
 "set up sync."
 msgstr ""
+"Assurez-vous de bien retenir votre mot de passe. Il ne peut pas être "
+"récupéré en cas de perte, et toutes les notes verrouillées deviendront "
+"inaccessibles. Si vous avez déjà configuré le mot de passe de verrouillage "
+"de note sur un autre appareil, il n'est pas nécessaire de le configurer à "
+"nouveau, car les informations nécessaires pour accéder à vos notes "
+"verrouillées sont mises à jour lors de la configuration de la "
+"synchronisation."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:499
 msgid ""
@@ -6697,16 +6698,18 @@ msgstr ""
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:178
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:69
 msgid "Please wait until the current export has finished."
-msgstr ""
+msgstr "Veuillez patienter jusqu'à la fin de l'exportation en cours."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:70
 msgid "Please wait until the current import has finished."
-msgstr ""
+msgstr "Veuillez patienter jusqu'à la fin de l'importation en cours."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:77
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:176
 msgid "Please wait until the current note lock change has finished."
 msgstr ""
+"Veuillez patienter jusqu'à la fin de la modification de verrouillage de note "
+"en cours."
 
 #: packages/server/src/utils/saml.ts:102
 msgid "Please wait while we load your organisation sign-in page..."
@@ -6819,7 +6822,7 @@ msgstr ""
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "Press to dismiss."
-msgstr ""
+msgstr "Appuyez pour fermer."
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:155
 msgid "Press to set the decryption password."
@@ -6830,9 +6833,8 @@ msgid "previous"
 msgstr "précédent"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:21
-#, fuzzy
 msgid "Previous change"
-msgstr "Résultat précédent"
+msgstr "Modification précédente"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:290
 msgid "Previous match"
@@ -6936,21 +6938,21 @@ msgstr "Proxy : URL"
 #: packages/app-cli/app/command-share.ts:93
 msgid "Public key fingerprint mismatch. Was %s but expected %s."
 msgstr ""
+"L'empreinte de la clé publique ne correspond pas. Reçue : %s, attendue : %s."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:35
 #: packages/app-mobile/components/screens/encryption-config.tsx:532
 msgid "Public key fingerprint:"
-msgstr ""
+msgstr "Empreinte de la clé publique :"
 
 #: packages/app-cli/app/command-e2ee.ts:183
 msgid "Public key fingerprint: %s"
-msgstr ""
+msgstr "Empreinte de la clé publique : %s"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:41
 #: packages/app-mobile/components/screens/encryption-config.tsx:542
-#, fuzzy
 msgid "Public-private key pair"
-msgstr "Paire de clefs publiques privées :"
+msgstr "Paire de clés publique-privée"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:446
 msgid "Public-private key pair:"
@@ -6962,6 +6964,8 @@ msgid ""
 "Public-private key pairs are used when sending and receiving share "
 "invitations."
 msgstr ""
+"Les paires de clés publique-privée sont utilisées pour envoyer et recevoir "
+"des invitations de partage."
 
 #: packages/app-mobile/components/screens/ShareNoteDialog.tsx:222
 msgid "Publish Note"
@@ -7012,38 +7016,44 @@ msgstr "Publié à l'URL : %s"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:188
 msgid "Published attachment, not linked from a published note"
-msgstr ""
+msgstr "Pièce jointe publiée, non liée à une note publiée"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:183
-#, fuzzy
 msgid "Published note"
-msgstr "Publier une note"
+msgstr "Note publiée"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:325
 msgid ""
 "Published notes and their attachments are uploaded without encryption, so "
 "that they can be viewed on the web."
 msgstr ""
+"Les notes publiées et leurs pièces jointes sont envoyées sans chiffrement, "
+"afin de pouvoir être consultées sur le web."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1692
 msgid ""
 "Published notes and their attachments are uploaded without encryption. Also "
 "needed to edit notebooks shared by users who don't use encryption."
 msgstr ""
+"Les notes publiées et leurs pièces jointes sont envoyées sans chiffrement. "
+"Également nécessaire pour modifier les carnets partagés par des utilisateurs "
+"qui n'utilisent pas le chiffrement."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:311
 msgid ""
 "Published notes, and notebooks shared with you without end-to-end "
 "encryption, can only be uploaded unencrypted."
 msgstr ""
+"Les notes publiées, ainsi que les carnets partagés avec vous sans "
+"chiffrement de bout en bout, ne peuvent être envoyés que sans chiffrement."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:186
 msgid "Published, in a notebook that hasn't been decrypted yet"
-msgstr ""
+msgstr "Publiée, dans un carnet qui n'a pas encore été déchiffré"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:187
 msgid "Published, in a notebook that hasn't been downloaded yet"
-msgstr ""
+msgstr "Publiée, dans un carnet qui n'a pas encore été téléchargé"
 
 #: packages/app-cli/app/command-publish.ts:28
 msgid "Publishes a note to Joplin Server or Joplin Cloud"
@@ -7057,7 +7067,11 @@ msgid_plural ""
 "Publishing is turned off while end-to-end encryption is on: %d changes "
 "weren't uploaded."
 msgstr[0] ""
+"La publication est désactivée lorsque le chiffrement de bout en bout est "
+"activé : %d modification n'a pas été envoyée."
 msgstr[1] ""
+"La publication est désactivée lorsque le chiffrement de bout en bout est "
+"activé : %d modifications n'ont pas été envoyées."
 
 #: packages/app-mobile/components/CameraView/ScannedBarcodes.tsx:79
 msgid "QR Code"
@@ -7081,6 +7095,8 @@ msgstr "Re-télécharger le modèle"
 #: packages/app-cli/app/command-e2ee.ts:98
 msgid "Re-enabled E2EE. Sync to apply changes."
 msgstr ""
+"Chiffrement de bout en bout réactivé. Synchronisez pour appliquer les "
+"modifications."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:561
 msgid "Re-encrypt data"
@@ -7092,6 +7108,8 @@ msgid ""
 "Re-encrypting your locked notes with the synced key. Migration is in "
 "progress..."
 msgstr ""
+"Rechiffrement de vos notes verrouillées avec la clé synchronisée. Migration "
+"en cours..."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:573
 msgid "Re-encryption"
@@ -7106,9 +7124,8 @@ msgid "Re-upload local data to sync target"
 msgstr "Envoyer à nouveau les données locales vers la cible de synchronisation"
 
 #: packages/lib/services/ai/tools/global/readNotes.ts:15
-#, fuzzy
 msgid "Read %d notes"
-msgstr "Lire la note"
+msgstr "%d notes lues"
 
 #: packages/lib/services/ai/tools/global/listTags.ts:7
 msgid "Read all tags"
@@ -7216,9 +7233,8 @@ msgstr "Rafraîchir"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:30
 #: packages/app-mobile/components/screens/encryption-config.tsx:525
-#, fuzzy
 msgid "Regenerate key pair"
-msgstr "Paire de clefs publiques privées :"
+msgstr "Régénérer la paire de clés"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:325
 msgid "Regular expression"
@@ -7237,13 +7253,12 @@ msgstr "Rejet du partage..."
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:26
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:254
 msgid "Reload"
-msgstr ""
+msgstr "Recharger"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/relockAllNotes.ts:8
 #: packages/app-mobile/components/screens/Note/Note.tsx:1795
-#, fuzzy
 msgid "Relock all notes"
-msgstr "Toutes les notes"
+msgstr "Reverrouiller toutes les notes"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:159
 msgid "Remove"
@@ -7265,20 +7280,17 @@ msgstr "Supprimer %s du partage"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:280
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:234
-#, fuzzy
 msgid "Remove lock from all notes"
-msgstr "Enlever l’étiquette \"%s\" de toutes les notes ?"
+msgstr "Retirer le verrouillage de toutes les notes"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:9
 #: packages/app-mobile/components/screens/Note/Note.tsx:1781
-#, fuzzy
 msgid "Remove note lock"
-msgstr "Configurer le verrouillage de note"
+msgstr "Retirer le verrouillage de la note"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLockFromNotes.ts:8
-#, fuzzy
 msgid "Remove note lock from these notes"
-msgstr "Enlever l’étiquette \"%s\" de toutes les notes ?"
+msgstr "Retirer le verrouillage de ces notes"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:164
 msgid "Remove tag \"%s\" from all notes?"
@@ -7398,14 +7410,13 @@ msgid "Reports"
 msgstr "Rapports"
 
 #: packages/lib/models/settings/builtInMetadata.ts:716
-#, fuzzy
 msgid ""
 "Required to use cloud-hosted AI models, including Joplin Cloud AI. When "
 "disabled, only providers on your own device or private network can be used."
 msgstr ""
 "Nécessaire pour utiliser des modèles d'IA hébergés dans le cloud, y compris "
-"l'IA Joplin Cloud. Lorsque cette option est désactivée, seuls les "
-"fournisseurs locaux peuvent être utilisés."
+"Joplin Cloud AI. Lorsque cette option est désactivée, seuls les fournisseurs "
+"sur votre propre appareil ou réseau privé peuvent être utilisés."
 
 #: packages/lib/components/shared/config/config-shared.ts:411
 msgid "Reset AI token usage counters?"
@@ -7434,14 +7445,12 @@ msgid "Resize large images:"
 msgstr "Redimensionner les grandes images :"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:71
-#, fuzzy
 msgid "Resolve Conflicts"
-msgstr "Conflits"
+msgstr "Résoudre les conflits"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:124
-#, fuzzy
 msgid "Resolved note title"
-msgstr "Nouveau titre du carnet"
+msgstr "Titre de la note résolue"
 
 #: packages/app-desktop/commands/createAccessibleDocument.ts:21
 msgid "Resource not found"
@@ -7545,11 +7554,11 @@ msgstr "Inverser l'ordre."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
 msgid "Review key"
-msgstr ""
+msgstr "Vérifier la clé"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:77
 msgid "Review the highlighted changes below"
-msgstr ""
+msgstr "Examinez les modifications surlignées ci-dessous"
 
 #: packages/app-mobile/components/screens/NoteRevisionViewer.tsx:255
 msgid "Revision:"
@@ -7616,11 +7625,11 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:28
 msgid "Same key as last share"
-msgstr ""
+msgstr "Même clé que lors du dernier partage"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:110
 msgid "Same key as last share:"
-msgstr ""
+msgstr "Même clé que lors du dernier partage :"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:122
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:200
@@ -7691,9 +7700,8 @@ msgstr "Chercher"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:62
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:63
-#, fuzzy
 msgid "Search conversations"
-msgstr "Résultats de la recherche"
+msgstr "Rechercher dans les conversations"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/plugins/SearchPlugins.tsx:118
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/SearchPlugins.tsx:157
@@ -7762,14 +7770,12 @@ msgid "Searches for the given <pattern> in all the notes."
 msgstr "Chercher le motif <pattern> dans toutes les notes."
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginBox/PluginChips.tsx:81
-#, fuzzy
 msgid "Security issue"
-msgstr "Signaler un problème"
+msgstr "Problème de sécurité"
 
 #: packages/app-cli/app/command-sync.ts:305
-#, fuzzy
 msgid "See %s for more information."
-msgstr "Plus d'information"
+msgstr "Voir %s pour plus d'informations."
 
 #: packages/app-desktop/gui/UpdateNotification/UpdateNotification.tsx:39
 msgid "See changelog"
@@ -7802,9 +7808,8 @@ msgid "Select file..."
 msgstr "Sélectionner fichier..."
 
 #: packages/app-mobile/components/screens/folder.tsx:241
-#, fuzzy
 msgid "Select image..."
-msgstr "Sélectionner fichier..."
+msgstr "Sélectionner une image..."
 
 #: packages/app-mobile/components/screens/DocumentScanner/NotePreview.tsx:188
 msgid "Select notebook"
@@ -7935,9 +7940,8 @@ msgid "Share a notebook with others"
 msgstr "Partager des carnets avec d'autres personnes"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
-#, fuzzy
 msgid "Share anyway"
-msgstr "Importer quand même"
+msgstr "Partager quand même"
 
 #: packages/app-mobile/components/screens/ShareManager/AcceptedShareItem.tsx:82
 #: packages/app-mobile/components/screens/ShareManager/IncomingShareItem.tsx:33
@@ -7983,6 +7987,8 @@ msgstr "Les raccourcis ne sont pas disponible en mode de ligne de commande."
 #: packages/lib/models/settings/builtInMetadata.ts:2504
 msgid "Show a view to review and merge the two versions of a conflicted note."
 msgstr ""
+"Afficher une vue permettant d'examiner et de fusionner les deux versions "
+"d'une note en conflit."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:220
 msgid "Show advanced"
@@ -8043,7 +8049,7 @@ msgstr "Afficher les boutons pour trier les notes"
 
 #: packages/lib/models/settings/builtInMetadata.ts:803
 msgid "Show the AI Chat button in the note toolbar"
-msgstr ""
+msgstr "Afficher le bouton Chat IA dans la barre d'outils de la note"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1622
 msgid "Show tray icon"
@@ -8088,7 +8094,7 @@ msgstr "Inscrivez-vous à Joplin Cloud"
 
 #: packages/server/src/routes/index/applications.ts:35
 msgid "Signed in as:"
-msgstr ""
+msgstr "Connecté en tant que :"
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:115
 msgid "Size"
@@ -8107,7 +8113,7 @@ msgstr "Taille (les plus petits d'abord)"
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:190
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:124
 msgid "Skip"
-msgstr ""
+msgstr "Ignorer"
 
 #: packages/app-desktop/checkForUpdates.ts:116
 msgid "Skip this version"
@@ -8154,11 +8160,15 @@ msgstr ""
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:305
 msgid "Some changes may be uploaded without end-to-end encryption."
 msgstr ""
+"Certaines modifications peuvent être envoyées sans chiffrement de bout en "
+"bout."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1381
 msgid ""
 "Some content may be missing from the note. Do you still want to share it?"
 msgstr ""
+"Il se peut qu'une partie du contenu manque dans la note. Voulez-vous quand "
+"même la partager ?"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:247
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:181
@@ -8185,6 +8195,8 @@ msgid ""
 "Some notebooks were shared with you without end-to-end encryption, so your "
 "changes to them can only be uploaded unencrypted."
 msgstr ""
+"Certains carnets ont été partagés avec vous sans chiffrement de bout en "
+"bout, vos modifications ne peuvent donc être envoyées que sans chiffrement."
 
 #: packages/app-desktop/InteropServiceHelper.ts:246
 msgid ""
@@ -8192,6 +8204,9 @@ msgid ""
 "Would you like to export these notes unprotected, or export without these "
 "notes?"
 msgstr ""
+"Certaines notes sont verrouillées et ce format d'exportation nécessite "
+"qu'elles soient déverrouillées. Voulez-vous exporter ces notes sans "
+"protection, ou exporter sans ces notes ?"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:372
 msgid "Something went wrong."
@@ -8343,9 +8358,8 @@ msgid "Status: Started on port %d"
 msgstr "État : Démarré sur le port %d"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:177
-#, fuzzy
 msgid "Status: Unsupported key format"
-msgstr "État : Démarré sur le port %d"
+msgstr "Statut : format de clé non pris en charge"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:142
 msgid "Step 1: Enable the clipper service"
@@ -8573,6 +8587,8 @@ msgid ""
 "Synchronisation is stopped because the sync target uses a different note "
 "lock key to the one on your device."
 msgstr ""
+"La synchronisation est arrêtée car la cible de synchronisation utilise une "
+"clé de verrouillage de note différente de celle de votre appareil."
 
 #: packages/app-desktop/gui/MenuBar.tsx:487
 #: packages/app-desktop/gui/Root.tsx:171
@@ -8592,30 +8608,43 @@ msgid ""
 "Synchronisation was stopped because a note lock key migration is required. "
 "Enable the note lock feature to migrate your locked notes."
 msgstr ""
+"La synchronisation a été arrêtée car une migration de la clé de verrouillage "
+"de note est nécessaire. Activez la fonctionnalité de verrouillage de note "
+"pour migrer vos notes verrouillées."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:802
 msgid ""
 "Synchronisation was stopped because the note lock key changed on this device "
 "during the sync. Please synchronise again."
 msgstr ""
+"La synchronisation a été arrêtée car la clé de verrouillage de note a changé "
+"sur cet appareil pendant la synchronisation. Veuillez synchroniser à nouveau."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:807
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target "
 "changed during the sync. Please synchronise again."
 msgstr ""
+"La synchronisation a été arrêtée car la clé de verrouillage de note de la "
+"cible de synchronisation a changé pendant la synchronisation. Veuillez "
+"synchroniser à nouveau."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:817
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target has "
 "no sync migration ID."
 msgstr ""
+"La synchronisation a été arrêtée car la clé de verrouillage de note de la "
+"cible de synchronisation n'a pas d'ID de migration de synchronisation."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:816
 msgid ""
 "Synchronisation was stopped because the note lock key on this device has no "
 "sync migration ID. Please reset the note lock password."
 msgstr ""
+"La synchronisation a été arrêtée car la clé de verrouillage de note de cet "
+"appareil n'a pas d'ID de migration de synchronisation. Veuillez "
+"réinitialiser le mot de passe de verrouillage de note."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:790
 msgid ""
@@ -8623,6 +8652,10 @@ msgid ""
 "lock key to the one on your device. Your locked notes must be migrated to "
 "the synced key before synchronisation can continue."
 msgstr ""
+"La synchronisation a été arrêtée car la cible de synchronisation utilise une "
+"clé de verrouillage de note différente de celle de votre appareil. Vos notes "
+"verrouillées doivent être migrées vers la clé synchronisée avant que la "
+"synchronisation puisse continuer."
 
 #: packages/app-desktop/gui/Sidebar/Sidebar.tsx:33
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:408
@@ -8690,9 +8723,8 @@ msgid "Tabloid"
 msgstr "Tabloïde"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:99
-#, fuzzy
 msgid "Tag"
-msgstr "Étiquettes"
+msgstr "Étiquette"
 
 #: packages/app-mobile/components/screens/tags.tsx:222
 msgid "Tag: %s"
@@ -8807,6 +8839,8 @@ msgid ""
 "The conflict could not be resolved. The note may have been deleted or "
 "changed elsewhere."
 msgstr ""
+"Le conflit n'a pas pu être résolu. La note a peut-être été supprimée ou "
+"modifiée ailleurs."
 
 #: packages/server/src/middleware/notificationHandler.ts:43
 msgid "The default admin password has not been changed! [Change it now](%s)"
@@ -8906,6 +8940,8 @@ msgstr ""
 msgid ""
 "The key pair format is not supported on this device. Click to regenerate it."
 msgstr ""
+"Le format de la paire de clés n'est pas pris en charge sur cet appareil. "
+"Cliquez pour la régénérer."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:540
 msgid ""
@@ -8966,6 +9002,8 @@ msgid ""
 "The master password cannot decrypt the private key. The key pair may have "
 "been replaced."
 msgstr ""
+"Le mot de passe maître ne peut pas déchiffrer la clé privée. La paire de "
+"clés a peut-être été remplacée."
 
 #: packages/lib/services/ai/availability.ts:84
 msgid "The MCP server is disabled. Enable it in Settings → MCP."
@@ -8974,7 +9012,7 @@ msgstr "Le serveur MCP est désactivé. Activez-le dans Paramètres → MCP."
 #: packages/app-desktop/gui/WarningBanner.tsx:203
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "The migration of your locked notes has completed."
-msgstr ""
+msgstr "La migration de vos notes verrouillées est terminée."
 
 #: packages/lib/models/settings/builtInMetadata.ts:791
 msgid ""
@@ -8994,11 +9032,8 @@ msgid "The note \"%s\" has been successfully restored to the notebook \"%s\"."
 msgstr "La note \"%s\" a été restaurée dans le carnet \"%s\"."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:323
-#, fuzzy
 msgid "The note changed while finishing. Please try again."
-msgstr ""
-"La note a changé pendant l'exécution de la requête ; les modifications n'ont "
-"pas été appliquées. Réessayez."
+msgstr "La note a été modifiée pendant la finalisation. Veuillez réessayer."
 
 #: packages/lib/services/ai/noteChat.ts:348
 msgid ""
@@ -9009,7 +9044,6 @@ msgstr ""
 "pas été appliquées. Réessayez."
 
 #: packages/lib/commands/convertNoteToMarkdown.ts:82
-#, fuzzy
 msgid ""
 "The note has been converted to Markdown and an HTML copy has been moved to "
 "the trash"
@@ -9017,31 +9051,30 @@ msgid_plural ""
 "The notes have been converted to Markdown and HTML copies have been moved to "
 "the trash"
 msgstr[0] ""
-"La note a été convertie en Markdown et la note originale a été déplacée vers "
-"la corbeille"
+"La note a été convertie en Markdown et une copie HTML a été placée dans la "
+"corbeille"
 msgstr[1] ""
-"Les notes ont été converties en Markdown et les notes originales ont été "
-"déplacées vers la corbeille"
+"Les notes ont été converties en Markdown et des copies HTML ont été placées "
+"dans la corbeille"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:28
-#, fuzzy
 msgid "The note lock cannot be changed while a migration is in progress."
 msgstr ""
-"L'état de verrouillage d'une note ne peut pas être modifié depuis la ligne "
-"de commande"
+"Le verrouillage de note ne peut pas être modifié pendant une migration."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:27
 msgid ""
 "The note lock cannot be changed while your locked notes need to be migrated "
 "to the synced key."
 msgstr ""
+"Le verrouillage de note ne peut pas être modifié tant que vos notes "
+"verrouillées doivent être migrées vers la clé synchronisée."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:101
-#, fuzzy
 msgid "The note lock could not be removed from %d note."
 msgid_plural "The note lock could not be removed from %d notes."
-msgstr[0] "Cette note n'a pas pu être déplacée : %s"
-msgstr[1] "Ces notes n'ont pas pu être déplacées : %s"
+msgstr[0] "Le verrouillage n'a pas pu être retiré de %d note."
+msgstr[1] "Le verrouillage n'a pas pu être retiré de %d notes."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:127
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:97
@@ -9049,16 +9082,22 @@ msgid ""
 "The note lock key migration was cancelled because the note lock feature was "
 "turned off."
 msgstr ""
+"La migration de la clé de verrouillage de note a été annulée car la "
+"fonctionnalité de verrouillage de note a été désactivée."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:67
 msgid "The note lock key on the sync target changed. Please try again."
 msgstr ""
+"La clé de verrouillage de note de la cible de synchronisation a changé. "
+"Veuillez réessayer."
 
 #: packages/lib/services/noteLock/NoteLockSession.ts:55
 msgid ""
 "The note lock password cannot be reset while a note lock key migration is in "
 "progress."
 msgstr ""
+"Le mot de passe de verrouillage de note ne peut pas être réinitialisé "
+"pendant une migration de la clé de verrouillage de note."
 
 #: packages/app-cli/app/command-set.ts:40
 msgid "The note lock state cannot be changed from the command line"
@@ -9072,12 +9111,16 @@ msgid ""
 "The note this conflict belongs to is in the trash. Restore it to finish "
 "resolving the conflict."
 msgstr ""
+"La note à laquelle appartient ce conflit est dans la corbeille. Restaurez-la "
+"pour terminer la résolution du conflit."
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:60
 msgid ""
 "The note title \"%s\" was truncated to \"%s\" in the exported file name. "
 "Note ID: %s"
 msgstr ""
+"Le titre de note \"%s\" a été tronqué en \"%s\" dans le nom du fichier "
+"exporté. ID de la note : %s"
 
 #: packages/app-desktop/gui/TrashNotification/TrashNotification.tsx:45
 msgid "The note was successfully moved to the trash."
@@ -9095,15 +9138,16 @@ msgid "The notebook could not be saved: %s"
 msgstr "Ce carnet n'a pas pu être sauvegardé : %s"
 
 #: packages/app-mobile/components/screens/folder.tsx:117
-#, fuzzy
 msgid "The notebook icon could not be set: %s"
-msgstr "Ce carnet n'a pas pu être sauvegardé : %s"
+msgstr "L'icône du carnet n'a pas pu être définie : %s"
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:59
 msgid ""
 "The notebook title \"%s\" was truncated to \"%s\" in the exported folder "
 "name. Notebook ID: %s"
 msgstr ""
+"Le titre de carnet \"%s\" a été tronqué en \"%s\" dans le nom du dossier "
+"exporté. ID du carnet : %s"
 
 #: packages/app-cli/app/command-import.ts:81
 #: packages/app-desktop/gui/ImportScreen.tsx:117
@@ -9142,6 +9186,8 @@ msgid ""
 "The public key fingerprint matches the last share invitation sent to \"%s\" "
 "from this device."
 msgstr ""
+"L'empreinte de la clé publique correspond à la dernière invitation de "
+"partage envoyée à \"%s\" depuis cet appareil."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:354
 msgid ""
@@ -9154,20 +9200,20 @@ msgstr ""
 "L'erreur était : \"%s\""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:328
-#, fuzzy
 msgid "The resolved note could not be read. Please try again."
-msgstr ""
-"Cette note est en cours d'enregistrement. Veuillez réessayer dans un instant."
+msgstr "La note résolue n'a pas pu être lue. Veuillez réessayer."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:354
 msgid ""
 "The resolved note was saved, but conflict cleanup did not complete. Check "
 "whether the conflict copy remains before trying again."
 msgstr ""
+"La note résolue a été enregistrée, mais le nettoyage du conflit n'a pas "
+"abouti. Vérifiez si la copie en conflit existe toujours avant de réessayer."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:242
 msgid "The share key for \"%s\" has changed."
-msgstr ""
+msgstr "La clé de partage de \"%s\" a changé."
 
 #: packages/lib/models/settings/settingValidations.ts:35
 msgid ""
@@ -9207,6 +9253,9 @@ msgid ""
 "The sync target uses a different note lock key to the one on your device. "
 "Press to migrate your locked notes."
 msgstr ""
+"La cible de synchronisation utilise une clé de verrouillage de note "
+"différente de celle de votre appareil. Appuyez pour migrer vos notes "
+"verrouillées."
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:70
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:94
@@ -9216,6 +9265,11 @@ msgid ""
 "synchronisation can continue. Locked notes cannot be read while they are "
 "being migrated."
 msgstr ""
+"La cible de synchronisation utilise une clé de verrouillage de note "
+"différente de celle de votre appareil. Vos notes verrouillées doivent être "
+"rechiffrées avec la clé synchronisée avant que la synchronisation puisse "
+"continuer. Les notes verrouillées ne peuvent pas être lues pendant leur "
+"migration."
 
 #: packages/app-desktop/gui/WarningBanner.tsx:185
 msgid "The synchronisation password is missing."
@@ -9319,6 +9373,11 @@ msgid ""
 "people won't see them. To upload them, enable \"Allow unencrypted uploads "
 "when end-to-end encryption is on\" in Settings > Synchronisation."
 msgstr ""
+"Ces modifications, ainsi que les modifications ultérieures des mêmes notes, "
+"resteront sur cet appareil, car elles pourraient devoir être envoyées sans "
+"chiffrement de bout en bout. Les autres personnes ne les verront pas. Pour "
+"les envoyer, activez \"Autoriser les envois non chiffrés lorsque le "
+"chiffrement de bout en bout est activé\" dans Paramètres > Synchronisation."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:344
 msgid ""
@@ -9327,6 +9386,11 @@ msgid ""
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
 msgstr ""
+"Ces modifications, ainsi que les modifications ultérieures des mêmes notes, "
+"resteront sur cet appareil. Les autres personnes du carnet partagé ne les "
+"verront pas. Pour les envoyer, activez \"Autoriser les envois non chiffrés "
+"lorsque le chiffrement de bout en bout est activé\" dans Paramètres > "
+"Synchronisation."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:346
 msgid ""
@@ -9334,6 +9398,10 @@ msgid ""
 "device. To upload them, enable \"Allow unencrypted uploads when end-to-end "
 "encryption is on\" in Settings > Synchronisation."
 msgstr ""
+"Ces modifications, ainsi que les modifications ultérieures des mêmes notes, "
+"resteront sur cet appareil. Pour les envoyer, activez \"Autoriser les envois "
+"non chiffrés lorsque le chiffrement de bout en bout est activé\" dans "
+"Paramètres > Synchronisation."
 
 #: packages/lib/services/ReportService.ts:261
 msgid ""
@@ -9357,13 +9425,12 @@ msgstr ""
 "titre ou l'identifiant de l'objet (affiché ci‑dessus entre parenthèses)."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:235
-#, fuzzy
 msgid ""
 "These keys were most likely created by a newer version of Joplin. Please "
 "check that Joplin has been updated to the latest version."
 msgstr ""
-"Format de clé publique non pris en charge. Veuillez vérifier que Joplin est "
-"à jour et réessayer."
+"Ces clés ont probablement été créées par une version plus récente de Joplin. "
+"Veuillez vérifier que Joplin a été mis à jour vers la dernière version."
 
 #: packages/lib/models/Setting.ts:1384
 msgid ""
@@ -9416,39 +9483,49 @@ msgid ""
 "now to use your current key, or they'll remain inaccessible and cannot be "
 "updated later. Would you like to update them?"
 msgstr ""
+"Cette sauvegarde contient des notes verrouillées avec une clé différente. "
+"Elles doivent être mises à jour maintenant pour utiliser votre clé actuelle, "
+"sinon elles resteront inaccessibles et ne pourront pas être mises à jour "
+"plus tard. Voulez-vous les mettre à jour ?"
 
 #: packages/lib/services/interop/InteropService.ts:384
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:163
 msgid "This cannot be done while a migration is in progress."
-msgstr ""
+msgstr "Cette opération est impossible pendant une migration."
 
 #: packages/app-cli/app/command-e2ee.ts:88
 msgid ""
 "This command can only be used to resolve E2EE enabled state conflicts. To "
 "enable encryption for the first time, use \"e2ee enable\"."
 msgstr ""
+"Cette commande ne peut être utilisée que pour résoudre les conflits d'état "
+"d'activation du chiffrement de bout en bout. Pour activer le chiffrement "
+"pour la première fois, utilisez \"e2ee enable\"."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:309
 msgid ""
 "This conflict could not be loaded, so it cannot be saved. Reload the note "
 "and try again."
 msgstr ""
+"Ce conflit n'a pas pu être chargé, il ne peut donc pas être enregistré. "
+"Rechargez la note et réessayez."
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:18
 msgid ""
 "This conflict could not be loaded, so your version is not shown. Reload the "
 "note to try again."
 msgstr ""
+"Ce conflit n'a pas pu être chargé, votre version n'est donc pas affichée. "
+"Rechargez la note pour réessayer."
 
 #: packages/app-desktop/commands/startExternalEditing.ts:26
-#, fuzzy
 msgid "This conflict note cannot be opened in an external editor."
 msgstr ""
-"Les notes verrouillées ne peuvent pas être ouvertes dans un éditeur externe"
+"Cette note en conflit ne peut pas être ouverte dans un éditeur externe."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:115
 msgid "This device remembers a different key for \"%s\"."
-msgstr ""
+msgstr "Cet appareil a mémorisé une clé différente pour \"%s\"."
 
 #: packages/app-mobile/components/NoteEditor/ImageEditor/ImageEditor.tsx:45
 msgid "This drawing may have unsaved changes."
@@ -9498,6 +9575,9 @@ msgid ""
 "This is expected if the recipient recently updated Joplin or regenerated the "
 "key pair. Otherwise, someone else may be trying to receive the invitation."
 msgstr ""
+"C'est normal si le destinataire a récemment mis à jour Joplin ou régénéré sa "
+"paire de clés. Sinon, quelqu'un d'autre essaie peut-être de recevoir "
+"l'invitation."
 
 #: packages/server/src/middleware/notificationHandler.ts:92
 msgid "This Joplin Server Business instance is only licensed for %d user."
@@ -9511,21 +9591,24 @@ msgstr[1] ""
 "utilisateurs."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:114
-#, fuzzy
 msgid "This key has changed:"
-msgstr "Cette note a été modifiée :"
+msgstr "Cette clé a changé :"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:228
 msgid ""
 "This linked item cannot be displayed because the note is locked and could "
 "not be unlocked"
 msgstr ""
+"Cet élément lié ne peut pas être affiché car la note est verrouillée et n'a "
+"pas pu être déverrouillée"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:227
 msgid ""
 "This linked item cannot be displayed because the note is locked. Unlock the "
 "session to view it"
 msgstr ""
+"Cet élément lié ne peut pas être affiché car la note est verrouillée. "
+"Déverrouillez la session pour l'afficher"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:257
 msgid "This linked item has been deleted."
@@ -9537,24 +9620,32 @@ msgstr "Cet élément lié a été supprimé."
 msgid ""
 "This note cannot be read while a note lock key migration is in progress."
 msgstr ""
+"Cette note ne peut pas être lue pendant une migration de la clé de "
+"verrouillage de note."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:367
 msgid ""
 "This note cannot be updated, so the conflict was left as it is. It may be "
 "read-only, locked or encrypted."
 msgstr ""
+"Cette note ne peut pas être mise à jour, le conflit a donc été laissé tel "
+"quel. Elle est peut-être en lecture seule, verrouillée ou chiffrée."
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:20
 msgid ""
 "This note changed elsewhere while you were resolving it. Reload to see the "
 "latest changes."
 msgstr ""
+"Cette note a été modifiée ailleurs pendant que vous la résolviez. Rechargez "
+"pour voir les dernières modifications."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:253
 msgid ""
 "This note changed while you were resolving it. Reload to see the latest "
 "changes."
 msgstr ""
+"Cette note a été modifiée pendant que vous la résolviez. Rechargez pour voir "
+"les dernières modifications."
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:274
 msgid "This note could not be deleted: %s"
@@ -9572,6 +9663,8 @@ msgstr[1] "Ces notes n'ont pas pu être dupliquées : %s"
 msgid ""
 "This note could not be kept. It may have been deleted or changed elsewhere."
 msgstr ""
+"Cette note n'a pas pu être conservée. Elle a peut-être été supprimée ou "
+"modifiée ailleurs."
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:627
 msgid "This note could not be moved: %s"
@@ -9581,13 +9674,12 @@ msgstr[1] "Ces notes n'ont pas pu être déplacées : %s"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:65
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:103
-#, fuzzy
 msgid ""
 "This note could not be unlocked. If it was locked prior to a password reset, "
 "the content is no longer recoverable."
 msgstr ""
-"Cette note n'a pas pu être déchiffrée. Si elle a été chiffrée avant une "
-"réinitialisation du mot de passe, son contenu n'est plus récupérable."
+"Cette note n'a pas pu être déverrouillée. Si elle a été verrouillée avant "
+"une réinitialisation du mot de passe, son contenu n'est plus récupérable."
 
 #: packages/lib/models/Note.ts:158
 msgid "This note does not have geolocation information."
@@ -9631,13 +9723,12 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:79
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:120
-#, fuzzy
 msgid ""
 "This note is locked. Enter your password to unlock your notes for this "
 "session."
 msgstr ""
-"Cette note est chiffrée. Saisissez le mot de passe de verrouillage de note "
-"pour déverrouiller les notes chiffrées pendant cette session."
+"Cette note est verrouillée. Saisissez votre mot de passe pour déverrouiller "
+"vos notes pour cette session."
 
 #: packages/app-desktop/gui/NoteEditor/WarningBanner/WarningBanner.tsx:61
 #: packages/app-desktop/gui/NoteListItem/NoteListItem.tsx:70
@@ -9648,11 +9739,15 @@ msgid ""
 "This note is read-only because it is locked and contained within a share. To "
 "enable editing, it must be moved outside of the share."
 msgstr ""
+"Cette note est en lecture seule car elle est verrouillée et se trouve dans "
+"un partage. Pour pouvoir la modifier, elle doit être déplacée hors du "
+"partage."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:103
 #: packages/app-mobile/components/screens/Note/Note.tsx:2308
 msgid "This note may not be readable because it is contained within a share."
 msgstr ""
+"Cette note n'est peut-être pas lisible car elle se trouve dans un partage."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/importFrom.ts:127
 msgid ""
@@ -9707,13 +9802,15 @@ msgstr "Ce sous-carnet de la corbeille ne contient aucune note."
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:151
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:159
 msgid "This version has a known security issue."
-msgstr ""
+msgstr "Cette version présente un problème de sécurité connu."
 
 #: packages/lib/services/plugins/PluginService.ts:611
 msgid ""
 "This version of the plugin has been disabled by the Joplin team for security "
 "reasons."
 msgstr ""
+"Cette version du module a été désactivée par l'équipe Joplin pour des "
+"raisons de sécurité."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardEditor.tsx:181
 msgid "This whiteboard could not be loaded"
@@ -9836,6 +9933,8 @@ msgstr "Pour sortir du mode ligne de commande, pressez ECHAP"
 msgid ""
 "To keep both versions of the full note, click \"Keep both versions\" instead."
 msgstr ""
+"Pour garder les deux versions de la note complète, cliquez plutôt sur "
+"\"Garder les deux versions\"."
 
 #: packages/app-desktop/gui/NoteList/utils/canManuallySortNotes.ts:10
 msgid ""
@@ -9869,6 +9968,8 @@ msgid ""
 "To upload them, run \"%s\". Only do this if you use published notes or "
 "unencrypted shared notebooks."
 msgstr ""
+"Pour les envoyer, exécutez \"%s\". Ne le faites que si vous utilisez des "
+"notes publiées ou des carnets partagés non chiffrés."
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:618
 msgid ""
@@ -10062,9 +10163,8 @@ msgstr "Impossible de partager les données de la note. Raison : %s"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:233
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:230
-#, fuzzy
 msgid "Unable to sync: Invalid public-private key pair."
-msgstr "Paire de clefs publiques privées :"
+msgstr "Synchronisation impossible : paire de clés publique-privée invalide."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:16
 msgid "Unavailable on this platform"
@@ -10113,9 +10213,8 @@ msgid ""
 msgstr "Objet inconnu téléchargé – veuillez mettre Joplin à jour"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:215
-#, fuzzy
 msgid "Unknown key format"
-msgstr "Plateforme inconnue"
+msgstr "Format de clé inconnu"
 
 #: packages/app-mobile/utils/getVersionInfoText.ts:28
 msgid "Unknown platform"
@@ -10126,6 +10225,8 @@ msgid ""
 "Unknown public key format. The key may have been created by a newer version "
 "of Joplin. Update Joplin or regenerate the key pair."
 msgstr ""
+"Format de clé publique inconnu. La clé a peut-être été créée par une version "
+"plus récente de Joplin. Mettez à jour Joplin ou régénérez la paire de clés."
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:42
 msgid "Unknown size"
@@ -10138,9 +10239,8 @@ msgid "Unlock"
 msgstr "Déverrouiller"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:70
-#, fuzzy
 msgid "Unlock notes"
-msgstr "Déverrouiller les notes chiffrées"
+msgstr "Déverrouiller les notes"
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:108
 msgid "Unordered list"
@@ -10194,9 +10294,8 @@ msgid "Unsupported image type: %s"
 msgstr "Type d'image non géré : %s"
 
 #: packages/lib/services/e2ee/utils.ts:418
-#, fuzzy
 msgid "Unsupported key format"
-msgstr "Lien ou message non géré : %s"
+msgstr "Format de clé non pris en charge"
 
 #: packages/app-desktop/gui/NoteRevisionViewer.tsx:198
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/openItem.ts:55
@@ -10212,9 +10311,8 @@ msgstr ""
 "Erreur : %s"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.ts:69
-#, fuzzy
 msgid "Unsupported print target: %s"
-msgstr "Type d'image non géré : %s"
+msgstr "Cible d'impression non prise en charge : %s"
 
 #: packages/lib/services/e2ee/ppk/ppk.ts:75
 msgid ""
@@ -10329,7 +10427,7 @@ msgstr "Passer à 100 Go"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:319
 msgid "Upload changes to notebooks shared without encryption?"
-msgstr ""
+msgstr "Envoyer les modifications des carnets partagés sans chiffrement ?"
 
 #: packages/app-mobile/components/CameraView/CameraView.web.tsx:45
 msgid "Upload photo"
@@ -10360,9 +10458,8 @@ msgstr ""
 "les carnets), DATE, TACHE_TERMINE (pour les tâches), TITRE"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:44
-#, fuzzy
 msgid "Use my version"
-msgstr "Nouvelle version : %s"
+msgstr "Utiliser ma version"
 
 #: packages/app-mobile/components/screens/Notes/Notes.tsx:113
 msgid "Use own sort order"
@@ -10392,9 +10489,8 @@ msgstr "Utiliser l'ancien éditeur Markdown"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:119
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:120
-#, fuzzy
 msgid "Use this title"
-msgstr "edit <titre>"
+msgstr "Utiliser ce titre"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:571
 msgid ""
@@ -10464,7 +10560,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:24
 msgid "Verify public key"
-msgstr ""
+msgstr "Vérifier la clé publique"
 
 #: packages/app-mobile/components/biometrics/biometricAuthenticate.ts:9
 msgid "Verify your identity"
@@ -10514,6 +10610,8 @@ msgstr "Affichage"
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:102
 msgid "Viewing a public key fingerprint requires a recent version of Joplin."
 msgstr ""
+"L'affichage de l'empreinte d'une clé publique nécessite une version récente "
+"de Joplin."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2015
 msgid "Vim"
@@ -10558,9 +10656,8 @@ msgid "Warning:"
 msgstr "Avertissement :"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:424
-#, fuzzy
 msgid "Warning: "
-msgstr "Avertissement :"
+msgstr "Attention : "
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:319
 msgid "Warning: not all resources shown for performance reasons (limit: %s)."
@@ -10576,6 +10673,12 @@ msgid ""
 "if the correct password is used. Are you sure you want to continue without "
 "migrating the remaining notes?"
 msgstr ""
+"Attention : les notes encore verrouillées avec la clé de verrouillage de "
+"note actuelle deviendront définitivement illisibles. Avant de continuer, il "
+"est recommandé d'exporter d'abord toutes les notes de cet appareil sous "
+"forme de sauvegarde JEX, qui pourra être importée à nouveau plus tard si le "
+"bon mot de passe est utilisé. Voulez-vous vraiment continuer sans migrer les "
+"notes restantes ?"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/EnablePluginSupportPage.tsx:116
 msgid "We have a system for reporting and removing problematic plugins."
@@ -10700,6 +10803,9 @@ msgid ""
 "yellow sections which have not been accepted will be discarded upon "
 "completion. Click \"Finish\" to complete resolution."
 msgstr ""
+"S'il reste des sections, seules les sections bleues sont conservées, tandis "
+"que les sections jaunes restantes qui n'ont pas été acceptées seront "
+"supprimées à la fin. Cliquez sur \"Terminer\" pour terminer la résolution."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2429
 msgid ""
@@ -10707,10 +10813,14 @@ msgid ""
 "are usually merged automatically. In rare cases, automatic merging may "
 "result in duplicated content or formatting changes"
 msgstr ""
+"Lorsque la même note est modifiée sur deux appareils, les modifications "
+"apportées à des lignes différentes sont généralement fusionnées "
+"automatiquement. Dans de rares cas, la fusion automatique peut entraîner du "
+"contenu dupliqué ou des changements de mise en forme"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:198
 msgid "Will be uploaded on the next sync"
-msgstr ""
+msgstr "Sera envoyé lors de la prochaine synchronisation"
 
 #: packages/app-desktop/ElectronAppWrapper.ts:320
 msgid "Window unresponsive."
@@ -10734,6 +10844,8 @@ msgid ""
 "Yellow section - content from your version on this device. Click \"Use my "
 "version\" to keep it."
 msgstr ""
+"Section jaune - contenu de votre version sur cet appareil. Cliquez sur "
+"\"Utiliser ma version\" pour le conserver."
 
 #: packages/lib/models/settings/builtInMetadata.ts:97
 msgid "yes"
@@ -10804,6 +10916,8 @@ msgid ""
 "You confirmed on this device that this fingerprint matches what's shown in "
 "%s's app."
 msgstr ""
+"Vous avez confirmé sur cet appareil que cette empreinte correspond à celle "
+"affichée dans l'application de %s."
 
 #: packages/app-mobile/components/NoteList.tsx:98
 msgid "You currently have no notebooks."
@@ -10852,6 +10966,9 @@ msgid ""
 "You're reviewing changes between your copy of this note and the latest "
 "synced version. Some changes may have been merged automatically."
 msgstr ""
+"Vous examinez les différences entre votre copie de cette note et la dernière "
+"version synchronisée. Certaines modifications ont peut-être été fusionnées "
+"automatiquement."
 
 #: packages/app-desktop/gui/JoplinCloudConfigScreen.tsx:55
 #: packages/app-mobile/components/screens/ConfigScreen/JoplinCloudConfig.tsx:70
@@ -10894,12 +11011,17 @@ msgid ""
 "\"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > "
 "Synchronisation."
 msgstr ""
+"Vos notes sont protégées par le chiffrement de bout en bout. Pour publier "
+"des notes, activez \"Autoriser les envois non chiffrés lorsque le "
+"chiffrement de bout en bout est activé\" dans Paramètres > Synchronisation."
 
 #: packages/app-cli/app/command-publish.ts:48
 msgid ""
 "Your notes are protected by end-to-end encryption. To publish notes, run "
 "\"%s\"."
 msgstr ""
+"Vos notes sont protégées par le chiffrement de bout en bout. Pour publier "
+"des notes, exécutez \"%s\"."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:465
 msgid "Your password is needed to decrypt some of your data."
