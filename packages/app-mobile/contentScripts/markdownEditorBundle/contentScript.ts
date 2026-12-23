@@ -135,7 +135,8 @@ export const createMainEditor = (props: EditorProps) => {
 	const onScroll = (event: Event) => {
 		// documentTop uses screen coordinates, so use the top of whichever viewport scrolled.
 		const viewportTop = event.target === view.scrollDOM ? view.scrollDOM.getBoundingClientRect().top : 0;
-		const position = view.lineBlockAtHeight(Math.max(0, viewportTop - view.documentTop)).from;
+		// A block ending exactly at the viewport top is not the first visible block.
+		const position = view.lineBlockAtHeight(Math.max(0, viewportTop - view.documentTop) + 1).from;
 		if (position !== lastPosition) {
 			lastPosition = position;
 			void messenger.remoteApi.onMarkdownScrollPosition(position);
@@ -160,7 +161,7 @@ export const createMainEditor = (props: EditorProps) => {
 export const restoreScrollPosition = (position: number) => {
 	if (!mainEditor) return;
 	const view = mainEditor.editor;
-	view.dispatch({ effects: EditorView.scrollIntoView(Math.min(position, view.state.doc.length), { y: 'start' }) });
+	view.dispatch({ effects: EditorView.scrollIntoView(Math.min(position, view.state.doc.length), { y: 'start', yMargin: 0 }) });
 };
 
 window.createEditorWithParent = createEditorWithParent;

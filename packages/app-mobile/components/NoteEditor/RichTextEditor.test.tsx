@@ -31,8 +31,10 @@ interface WrapperProps {
 	noteResources?: ResourceInfos;
 	onBodyChange: (newBody: string)=> void;
 	onLinkClick?: (link: string)=> void;
+	onScroll?: (fraction: number)=> void;
 	note?: NoteEntity;
 	noteBody: string;
+	initialScroll?: number;
 	readOnly?: boolean;
 }
 
@@ -44,7 +46,9 @@ const WrappedEditor: React.FC<WrapperProps> = (
 		note,
 		onBodyChange,
 		onLinkClick,
+		onScroll,
 		noteResources,
+		initialScroll,
 		ref,
 		readOnly = false,
 	}: WrapperProps,
@@ -58,8 +62,10 @@ const WrappedEditor: React.FC<WrapperProps> = (
 			}
 
 			onLinkClick(event.link);
+		} else if (event.kind === EditorEventType.Scroll) {
+			onScroll?.(event.fraction);
 		}
-	}, [onBodyChange, onLinkClick]);
+	}, [onBodyChange, onLinkClick, onScroll]);
 
 	const editorSettings = useMemo((): EditorSettings => {
 		const isHtml = note?.markup_language === MarkupLanguage.Html;
@@ -75,6 +81,7 @@ const WrappedEditor: React.FC<WrapperProps> = (
 			{...defaultEditorProps}
 			editorSettings={editorSettings}
 			onEditorEvent={onEvent}
+			initialScroll={initialScroll ?? defaultEditorProps.initialScroll}
 			initialText={noteBody}
 			noteId={note?.id ?? defaultEditorProps.noteId}
 			noteResources={noteResources ?? defaultEditorProps.noteResources}
@@ -160,6 +167,32 @@ describe('RichTextEditor', () => {
 		expect((await findElement('h3')).textContent).toBe('Test');
 		expect(dom.querySelector('p').textContent).toBe('Paragraph test');
 		expect(dom.querySelector('p code').textContent).toBe('test');
+	});
+
+	it('keeps the restored scroll fraction until the viewport moves', async () => {
+		let savedFraction = 0.2;
+		const onScroll = jest.fn((fraction: number) => { savedFraction = fraction; });
+		const firstEditor = render(<WrappedEditor noteBody='Test' initialScroll={savedFraction} onBodyChange={jest.fn()} onScroll={onScroll}/>);
+		let editorWindow = await getEditorWindow();
+		await findElement('.prosemirror-editor');
+		let scrollElement = editorWindow.document.scrollingElement ?? editorWindow.document.documentElement;
+		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1000, configurable: true });
+		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
+		await waitFor(() => expect(onScroll).toHaveBeenLastCalledWith(0.2));
+		firstEditor.unmount();
+
+		const reopened = render(<WrappedEditor noteBody='Test' initialScroll={savedFraction} onBodyChange={jest.fn()} onScroll={onScroll}/>);
+		editorWindow = await getEditorWindow();
+		await findElement('.prosemirror-editor');
+		scrollElement = editorWindow.document.scrollingElement ?? editorWindow.document.documentElement;
+		Object.defineProperty(scrollElement, 'scrollHeight', { value: 1200, configurable: true });
+		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
+		await waitFor(() => expect(onScroll).toHaveBeenLastCalledWith(0.2));
+
+		scrollElement.scrollTop = 300;
+		editorWindow.document.dispatchEvent(new editorWindow.Event('scrollend'));
+		await waitFor(() => expect(onScroll).toHaveBeenLastCalledWith(0.25));
+		reopened.unmount();
 	});
 
 	it('should dispatch events when the editor content changes', async () => {

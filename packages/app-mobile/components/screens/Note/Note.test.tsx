@@ -203,6 +203,15 @@ describe('screens/Note/Note', () => {
 		const firstScreen = render(<WrappedNoteScreen />);
 		const editor = await getMarkdownEditorControl();
 		const view = editor.editor;
+		const boundaryBlock = view.lineBlockAt(view.state.doc.line(30).from);
+		const viewportTop = view.scrollDOM.getBoundingClientRect().top;
+		const documentTop = jest.spyOn(view, 'documentTop', 'get').mockReturnValue(viewportTop - boundaryBlock.top);
+		await act(async () => {
+			view.scrollDOM.dispatchEvent(new view.scrollDOM.ownerDocument.defaultView.Event('scroll'));
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBe(boundaryBlock.from));
+		documentTop.mockRestore();
+
 		const position = view.state.doc.line(40).from;
 		const block = view.lineBlockAt(position);
 		const lineBlockAtHeight = jest.spyOn(view, 'lineBlockAtHeight').mockReturnValue(block);
