@@ -409,7 +409,7 @@ describe('keymapPlugin', () => {
 		view.destroy();
 	});
 
-	it('leaves an uncancelable second Enter to form a native paragraph', () => {
+	it.each([true, false])('removes the preceding hard break only for a matching uncancelable split: %s', matchesEnter => {
 		const view = createTestEditor({ html: '<p>NewExisting</p>', plugins: keymapExtension });
 		view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
 		const nativeEnter = () => view.dom.dispatchEvent(new InputEvent('beforeinput', {
@@ -420,8 +420,21 @@ describe('keymapPlugin', () => {
 		firstEnter.setSelection(TextSelection.create(firstEnter.doc, 5));
 		view.dispatch(firstEnter);
 		nativeEnter();
-		applyNativeParagraphSplit(view, { beforeHtml: 'New<br>', splitPosition: 5 });
+		applyNativeParagraphSplit(view, {
+			beforeHtml: matchesEnter ? 'New<br>' : 'New<br>E',
+			afterHtml: matchesEnter ? 'Existing' : 'xisting',
+			splitPosition: matchesEnter ? 5 : 6,
+		});
 		expect(view.state.doc.childCount).toBe(2);
+		expect(view.state.doc.child(0).toJSON().content).toEqual(matchesEnter ? [
+			{ type: 'text', text: 'New' },
+		] : [
+			{ type: 'text', text: 'New' }, { type: 'hard_break' }, { type: 'text', text: 'E' },
+		]);
+		expect(view.state.doc.child(1).toJSON().content).toEqual([
+			{ type: 'text', text: matchesEnter ? 'Existing' : 'xisting' },
+		]);
+		if (matchesEnter) expect(view.state.selection.from).toBe(6);
 		view.destroy();
 	});
 

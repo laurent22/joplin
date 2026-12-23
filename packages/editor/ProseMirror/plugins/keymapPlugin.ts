@@ -87,16 +87,16 @@ const isIos = typeof navigator !== 'undefined' && /Apple Computer/.test(navigato
 const compositionEndedAt = new WeakMap<EditorView, number>();
 const pendingViewByState = new WeakMap<EditorState, EditorView>();
 const iosEnterKeydownByView = new WeakMap<EditorView, { position: number; at: number }>();
-type PendingEnter = { position: number; storedMarks: EditorState['storedMarks'] };
+type PendingEnter = { position: number; storedMarks: EditorState['storedMarks']; removePrecedingBreak: boolean };
 type EnterInputState = { pending: PendingEnter|null; recentHardBreakAt: number|null };
 type EnterInputMeta = { pending: PendingEnter|null }|{ hardBreak: true }|{ clear: true };
 const enterInputKey = new PluginKey<EnterInputState>('enterInput');
 const shouldConvertDoubleHardBreak = (state: EditorState) => {
 	return state.selection.empty && enterInputKey.getState(state)?.recentHardBreakAt === state.selection.from;
 };
-const trackEnter = (view: EditorView) => {
+const trackEnter = (view: EditorView, removePrecedingBreak = false) => {
 	view.dispatch(view.state.tr.setMeta(enterInputKey, { pending: {
-		position: view.state.selection.from, storedMarks: view.state.storedMarks,
+		position: view.state.selection.from, storedMarks: view.state.storedMarks, removePrecedingBreak,
 	} } satisfies EnterInputMeta));
 	pendingViewByState.set(view.state, view);
 };
@@ -212,7 +212,7 @@ const handleEnterInput = new Plugin<EnterInputState>({
 				if (isIos && iosEnterKeydown?.position === view.state.selection.from &&
 					Date.now() - iosEnterKeydown.at < 500) return false;
 				if (!event.cancelable) {
-					if (!shouldConvertDoubleHardBreak(view.state) && isInNonEmptyRootParagraph(view.state.selection)) trackEnter(view);
+					if (isInNonEmptyRootParagraph(view.state.selection)) trackEnter(view, shouldConvertDoubleHardBreak(view.state));
 					return false;
 				}
 				if (shouldConvertDoubleHardBreak(view.state) && convertDoubleHardBreakToNewParagraph(view.state, view.dispatch)) {
@@ -255,6 +255,10 @@ const handleEnterInput = new Plugin<EnterInputState>({
 			($from.nodeBefore?.type === schema.nodes.hard_break && parsedContent.eq(before.content.cut(0, before.content.size - 1))))) return null;
 		for (let i = 0; i < oldState.doc.childCount; i++) {
 			if (i !== index && !oldState.doc.child(i).eq(newState.doc.child(i + (i > index ? 1 : 0)))) return null;
+		}
+		if (pendingEnter.removePrecedingBreak) {
+			if ($from.nodeBefore?.type !== schema.nodes.hard_break) return null;
+			return newState.tr.delete(pendingEnter.position - 1, pendingEnter.position);
 		}
 
 		const hardBreakTransaction = oldState.tr.setSelection(originalSelection);
