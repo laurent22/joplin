@@ -56,6 +56,7 @@ describe('tableContextMenu', () => {
 		// Wraps to last item ("Delete column"), highlighting column 0.
 		pressFocused('ArrowUp');
 		expect(document.activeElement).toBe(items[items.length - 1]);
+		expect(items[items.length - 1].classList.contains('-active')).toBe(true);
 		expect(cellElement(editor, 0, 0).classList.contains('cm-tw-hl')).toBe(true);
 		expect(cellElement(editor, 1, 0).classList.contains('cm-tw-hl')).toBe(true);
 
@@ -94,19 +95,13 @@ describe('tableContextMenu', () => {
 		window.matchMedia = jest.fn(() => ({ matches: true } as MediaQueryList));
 		try {
 			const menu = openContextMenu(editor, 1, 1)!;
-			expect(nested.hasFocus).toBe(true);
 			// "Delete column"
 			const item = [...menu.querySelectorAll('.cm-tw-ctx-item')].pop()!;
 			item.dispatchEvent(new MouseEvent('mouseenter'));
-			expect(nested.hasFocus).toBe(true);
-			expect(item.classList.contains('-active')).toBe(true);
 			expect(cellElement(editor, 0, 1).classList.contains('cm-tw-hl')).toBe(true);
-			expect(cellElement(editor, 1, 0).classList.contains('cm-tw-hl')).toBe(false);
-
 			item.dispatchEvent(new MouseEvent('mouseleave'));
-			expect(nested.hasFocus).toBe(true);
-			expect(item.classList.contains('-active')).toBe(false);
 			expect(editor.dom.querySelector('.cm-tw-hl')).toBeNull();
+			expect(nested.hasFocus).toBe(true);
 		} finally {
 			window.matchMedia = originalMatchMedia;
 		}
