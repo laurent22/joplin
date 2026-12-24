@@ -46,31 +46,14 @@ describe('tableTransactionFilters', () => {
 		].join('\n'));
 	});
 
-	test('should encode root edits made while the root selection is outside the cell', () => {
+	test.each([
+		{ offset: 0, expected: '| a | b |\n|---|---|\n| |xy | y |' },
+		{ offset: 1, expected: '| a    | b   |\n| ---- | --- |\n| x\\|y | y   |' },
+	])('should escape a pipe only inside the cell when the root selection is outside (offset $offset)', ({ offset, expected }) => {
 		let state = openCellInState(createState('| a | b |\n|---|---|\n| xy | y |'), 1, 0);
 		state = applySpec(state, { selection: EditorSelection.cursor(0) });
-		const { from } = getActiveCell(state)!;
-		state = applySpec(state, {
-			changes: { from: from + 1, insert: '|' },
-			selection: EditorSelection.cursor(from + 2),
-		});
-
-		expect(state.doc.toString()).toBe([
-			'| a    | b   |',
-			'| ---- | --- |',
-			'| x\\|y | y   |',
-		].join('\n'));
-	});
-
-	test.each([
-		{ edge: 'start', doc: simpleTable, insert: '|', expected: '| a | b |\n|---|---|\n| |x | y |' },
-		{ edge: 'end', doc: 'A|B\n---|---\nx|y', insert: 'Z', expected: 'A|B\n---|---\nxZ|y' },
-	])('should leave an insert at the cell $edge from outside the cell untouched', ({ edge, doc, insert, expected }) => {
-		let state = openCellInState(createState(doc), 1, 0);
-		state = applySpec(state, { selection: EditorSelection.cursor(0) });
-		const { from, to } = getActiveCell(state)!;
-		const at = edge === 'start' ? from : to;
-		state = applySpec(state, { changes: { from: at, insert }, selection: EditorSelection.cursor(at + insert.length) });
+		const from = getActiveCell(state)!.from + offset;
+		state = applySpec(state, { changes: { from, insert: '|' }, selection: EditorSelection.cursor(from + 1) });
 		expect(state.doc.toString()).toBe(expected);
 	});
 

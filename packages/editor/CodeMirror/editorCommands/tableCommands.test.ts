@@ -13,27 +13,8 @@ describe('tableCommands', () => {
 
 	const tableAtCursor = (state: EditorState) => tableSourceAt(state, state.selection.main.head);
 
-	it('should wrap between rows in both directions and only append past the last cell', async () => {
-		const doc = 'Intro\n\n| A | B |\n|---|---|\n| x | y |';
-		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
-		expect(tablePreviousCell(editor)).toBe(false);
-		expect(tableNextCell(editor)).toBe(true);
-		expect(editor.state.selection.main.head).toBe(doc.indexOf('B'));
-		expect(tableNextCell(editor)).toBe(true);
-		expect(editor.state.selection.main.head).toBe(doc.indexOf('x'));
-		expect(tablePreviousCell(editor)).toBe(true);
-		expect(editor.state.selection.main.head).toBe(doc.indexOf('B'));
-		expect(editor.state.doc.toString()).toBe(doc);
-
-		editor.dispatch({ selection: { anchor: doc.indexOf('y') } });
-		expect(tableNextCell(editor)).toBe(true);
-		const table = tableAtCursor(editor.state)!;
-		expect(table.rows).toHaveLength(3);
-		expect(editor.state.selection.main.head).toBe(table.from + table.rows[2].cells[0].contentFrom);
-	});
-
-	it('should navigate across ragged rows in both directions', async () => {
-		const doc = '| A | B |\n|---|---|\n| 1 |\n| x | y | z |';
+	it('should navigate ragged rows in both directions and only append past the last cell', async () => {
+		const doc = 'Intro\n\n| A | B |\n|---|---|\n| 1 |\n| x | y | z |';
 		const editor = await createEditor(doc, EditorSelection.cursor(doc.indexOf('A')), ['Table']);
 		for (const expected of ['B', '1', 'x', 'y', 'z']) {
 			expect(tableNextCell(editor)).toBe(true);
@@ -44,6 +25,13 @@ describe('tableCommands', () => {
 			expect(editor.state.selection.main.head).toBe(doc.indexOf(expected));
 		}
 		expect(tablePreviousCell(editor)).toBe(false);
+		expect(editor.state.doc.toString()).toBe(doc);
+
+		editor.dispatch({ selection: { anchor: doc.indexOf('z') } });
+		expect(tableNextCell(editor)).toBe(true);
+		const table = tableAtCursor(editor.state)!;
+		expect(table.rows).toHaveLength(4);
+		expect(editor.state.selection.main.head).toBe(table.from + table.rows[3].cells[0].contentFrom);
 	});
 
 	it.each(['> | A | B |\n> |---|---|\n> | 1 | 2 |', '- | A | B |\n  |---|---|\n  | 1 | 2 |'])(

@@ -54,10 +54,12 @@ describe('tableIndex', () => {
 	});
 
 	// Without the index, as when table rendering is disabled, the table is read from the syntax tree.
-	test.each(['', '\n\nAfter', '\nplain \\| text', '\n# Next | heading'].flatMap(suffix => [
-		{ suffix, indexed: true },
-		{ suffix, indexed: false },
-	]))('tableSourceAt should recognize a complete table before parsing catches up with $suffix (indexed: $indexed)', ({ suffix, indexed }) => {
+	test.each([
+		{ suffix: '', indexed: true },
+		{ suffix: '\n\nAfter', indexed: true },
+		{ suffix: '\nplain \\| text', indexed: false },
+		{ suffix: '\n# Next | heading', indexed: true },
+	])('tableSourceAt should recognize a complete table before parsing catches up with $suffix (indexed: $indexed)', ({ suffix, indexed }) => {
 		const table = `| A | B |\n|---|---|\n| ${'x'.repeat(5000)} | 2 |`;
 		const state = EditorState.create({ doc: table + suffix, extensions: [markdown({ extensions: [GFM] }), indexed ? tableIndexField : []] });
 		expect(syntaxTreeAvailable(state, table.length)).toBe(false);

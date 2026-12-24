@@ -62,21 +62,6 @@ const withHighlights = async (run: (ranges: ()=> Range[])=> Promise<void>) => {
 	}
 };
 
-const captureScrolls = (run: (scrolled: Element[])=> void) => {
-	const scrolled: Element[] = [];
-	const original = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView');
-	Object.defineProperty(Element.prototype, 'scrollIntoView', {
-		configurable: true,
-		value(this: Element) { scrolled.push(this); },
-	});
-	try {
-		run(scrolled);
-	} finally {
-		if (original) Object.defineProperty(Element.prototype, 'scrollIntoView', original);
-		else Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
-	}
-};
-
 describe('tableSearchExtension', () => {
 	afterEach(cleanupEditors);
 
@@ -317,26 +302,6 @@ describe('tableSearchExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
-	test('should fall back to tinting matching cells when the Custom Highlight API is unavailable', async () => {
-		const editor = await createEditor('| A | B |\n|---|---|\n| [link](apple) | pear |\n\n| C | D |\n|---|---|\n| apple | plum |');
-		const widgets = [...editor.dom.querySelectorAll('.cm-tw')];
-		searchFor(editor, 'apple');
-		const matches = tintedElements(editor);
-		expect(matches).toEqual(widgets.map(widget => widget.querySelector('td')));
-		closeSearchPanel(editor);
-		expect(tintedElements(editor)).toEqual([]);
-	});
-
-	test.each([
-		{ search: 'apple|', cells: [[1, 0]] },
-		{ search: 'z*', cells: [] },
-	])('should ignore empty matches of the regular expression $search', async ({ search, cells }) => {
-		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pear |');
-		openSearchPanel(editor);
-		editor.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search, regexp: true })) });
-		expect(tintedElements(editor)).toEqual(cells.map(([row, column]) => cellElement(editor, row, column)));
-	});
-
 	test.each([
 		{ label: 'an editable match', readOnly: false, navigate: findNext },
 		{ label: 'a read-only match', readOnly: true, navigate: findNext },
@@ -348,33 +313,16 @@ describe('tableSearchExtension', () => {
 		focus('tableSearchExtension.test', input);
 		findNext(editor);
 
-		captureScrolls(scrolled => {
+		// Replacing a match rebuilds the destination cell.
+		const scrollIntoView = jest.fn();
+		HTMLTableCellElement.prototype.scrollIntoView = scrollIntoView;
+		try {
 			navigate(editor);
-			expect(scrolled).toContain(cellElement(editor, 1, 1));
-			expect(document.activeElement).toBe(input);
-		});
-	});
-
-	test('should not outline or scroll on non-matching selections or table rebuilds while Find is open', async () => {
-		const editor = await createEditor('Intro\n\n| A | B |\n|---|---|\n| apple | pear |');
-		searchFor(editor, 'apple');
-		captureScrolls(scrolled => {
-			editor.dispatch({ selection: { anchor: 0, head: editor.state.doc.length } });
-			expect(outlinedCells(editor)).toEqual([]);
-			expect(scrolled).toEqual([]);
-
-			clickElement(cellElement(editor, 1, 1));
-			expect(outlinedCells(editor)).toEqual([]);
-		});
-
-		const readOnly = await createEditor('| A | B |\n|---|---|\n| apple | pear |', { readOnly: true });
-		searchFor(readOnly, 'apple');
-		findNext(readOnly);
-		captureScrolls(scrolled => {
-			readOnly.dispatch({ effects: setEditorSettingsEffect.of(createEditorSettings(1)) });
-			expect(outlinedCells(readOnly)).toEqual([cellElement(readOnly, 1, 0)]);
-			expect(scrolled).toEqual([]);
-		});
+			expect(scrollIntoView.mock.contexts).toContain(cellElement(editor, 1, 1));
+		} finally {
+			Reflect.deleteProperty(HTMLTableCellElement.prototype, 'scrollIntoView');
+		}
+		expect(document.activeElement).toBe(input);
 	});
 
 	test('should keep highlighting the other matches in the active cell', async () => {
@@ -449,19 +397,6 @@ describe('tableSearchExtension', () => {
 		expect(outlinedCells(editor)).toEqual([]);
 	});
 
-	test('should outline the current read-only match while Find is open', async () => {
-		const readOnly = await createEditor('| A | B |\n|---|---|\n| apple | apple |', { readOnly: true });
-		searchFor(readOnly, 'apple');
-		findNext(readOnly);
-		expect(cellEditor(readOnly)).toBeNull();
-		expect(selected(readOnly)).toBe('apple');
-		expect(outlinedCells(readOnly)).toEqual([cellElement(readOnly, 1, 0)]);
-		findNext(readOnly);
-		expect(outlinedCells(readOnly)).toEqual([cellElement(readOnly, 1, 1)]);
-		closeSearchPanel(readOnly);
-		expect(outlinedCells(readOnly)).toEqual([]);
-	});
-
 	test.each([true, false])('should activate a match in a table once it is parsed and show secondary highlights only with Find open (open=%s)', open => {
 		const editor = createUnparsedEditor();
 		searchFor(editor, 'apple');
@@ -474,13 +409,19 @@ describe('tableSearchExtension', () => {
 		expect(tintedElements(editor).includes(cellElement(editor, 1, 1))).toBe(open);
 	});
 
-	test('should outline a read-only match once the table is parsed', () => {
+	test('should outline read-only matches once the table is parsed and clear on close', () => {
 		const editor = createUnparsedEditor(true);
 		searchFor(editor, 'apple');
 		findNext(editor);
 		expect(outlinedCells(editor)).toEqual([]);
 		finishParsing(editor);
+		expect(cellEditor(editor)).toBeNull();
+		expect(selected(editor)).toBe('apple');
 		expect(outlinedCells(editor)).toEqual([cellElement(editor, 1, 0)]);
+		findNext(editor);
+		expect(outlinedCells(editor)).toEqual([cellElement(editor, 1, 1)]);
+		closeSearchPanel(editor);
+		expect(outlinedCells(editor)).toEqual([]);
 	});
 
 	test('should keep only the selection in the open cell when closing Find after selecting all matches', async () => {

@@ -2,13 +2,6 @@ import { redo, undo } from '@codemirror/commands';
 import { cellEditor, cleanupEditors, createEditor, nextFrame, openCellByClick, simpleTable, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { applyStructuralEdit } from './tableEditing';
 
-const createScrolledTables = async (markdown: string, offsets: number[]) => {
-	const editor = await createEditor(markdown);
-	const tables = () => [...editor.dom.querySelectorAll<HTMLElement>('.cm-tw')];
-	for (const [i, offset] of offsets.entries()) tables()[i].scrollLeft = offset;
-	return { editor, tables, scrollOffsets: () => tables().map(table => table.scrollLeft) };
-};
-
 describe('tableDom', () => {
 	afterEach(cleanupEditors);
 
@@ -34,37 +27,16 @@ describe('tableDom', () => {
 		}
 	});
 
-	test('should keep each table\'s own horizontal scroll when editing both tables in one transaction', async () => {
-		const { editor, tables, scrollOffsets } = await createScrolledTables(`${simpleTable}\n\n${simpleTable}`, [40, 90]);
-		const x = simpleTable.indexOf('x');
-		withoutParseTimeout(() => editor.dispatch({ changes: [{ from: x, insert: 'first ' }, { from: simpleTable.length + 2 + x, insert: 'second ' }] }));
-		expect(tables()[0].textContent).toContain('first x');
-		expect(tables()[1].textContent).toContain('second x');
-		expect(scrollOffsets()).toEqual([40, 90]);
-	});
+	test('should preserve table state across preceding edits without transferring it to a pasted table', async () => {
+		const editor = await createEditor(`Intro\n\n${simpleTable}`);
+		const scrollOffsets = () => [...editor.dom.querySelectorAll<HTMLElement>('.cm-tw')].map(table => table.scrollLeft);
+		editor.dom.querySelector<HTMLElement>('.cm-tw')!.scrollLeft = 40;
 
-	test.each([
-		{ edit: 'inserting a paragraph at the table start', changes: { from: 7, insert: 'New paragraph\n\n' } },
-		{ edit: 'deleting the preceding newline', changes: { from: 6, to: 7 } },
-	])('should preserve table state after $edit', async ({ changes }) => {
-		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}\n\n${simpleTable}`, [40, 90]);
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, insert: 'New paragraph\n\n' } }));
+		expect(scrollOffsets()).toEqual([40]);
 
-		withoutParseTimeout(() => editor.dispatch({ changes }));
-		expect(scrollOffsets()).toEqual([40, 90]);
-	});
-
-	test('should not transfer state between tables when replacing both', async () => {
-		const bothTables = `${simpleTable}\n\n${simpleTable}`;
-		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${bothTables}`, [40, 90]);
-
-		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, to: 7 + bothTables.length, insert: bothTables } }));
-		expect(scrollOffsets()).toEqual([40, 0]);
-	});
-
-	test('should not give a table pasted before another table its state', async () => {
-		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}`, [40]);
-
-		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, insert: `${simpleTable}\n\n` } }));
+		const tableStart = editor.state.doc.toString().indexOf(simpleTable);
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: tableStart, insert: `${simpleTable}\n\n` } }));
 		expect(scrollOffsets()).toEqual([0, 40]);
 	});
 

@@ -143,9 +143,12 @@ describe('renderInlineMarkdown', () => {
 		{ source: 'same [**sa^me**](url) same', selector: 'strong', offset: 2 },
 		{ source: '**bold^** end', selector: 'strong', offset: 4 },
 		{ source: 'a<BR />`b\\|cd^e`', selector: 'code', offset: 2 },
+		{ source: '**bold** [ca^t]', selector: '.tok-link:not(.tok-meta)', offset: 2 },
 	])('should place the caret from a rendered cell for $source', async ({ source, selector, offset }) => {
 		const text = source.replace('^', '');
-		const editor = await createEditor(`| A | B |\n|---|---|\n| x | ${text} |`);
+		const editor = await createEditor(`| A | B |\n|---|---|\n| x | ${text} |`, {
+			extensions: [syntaxHighlighting(classHighlighter)],
+		});
 		const offsetNode = cellElement(editor, 1, 1).querySelector(selector)!.lastChild!;
 		Object.assign(document, { caretPositionFromPoint: () => ({ offsetNode, offset }) });
 		const nested = openCellByClick(editor, 1, 1);
@@ -153,16 +156,6 @@ describe('renderInlineMarkdown', () => {
 		expect(nested.state.selection.main.head).toBe(source.replace('<BR />', '\n').indexOf('^'));
 		type(nested, 'x');
 		expect(editor.state.doc.toString()).toContain(source.replace('^', 'x'));
-	});
-
-	test('should map clicks in highlighted text', async () => {
-		const editor = await createEditor('| a | b |\n|---|---|\n| **bold** [cat] | y |', {
-			extensions: [syntaxHighlighting(classHighlighter)],
-		});
-		const offsetNode = cellTextElement(editor, 1, 0).querySelector('.tok-link:not(.tok-meta)')!.firstChild;
-		Object.assign(document, { caretPositionFromPoint: () => ({ offsetNode, offset: 2 }) });
-		const nested = openCellByClick(editor, 1, 0);
-		expect(nested.state.selection.main.head).toBe('**bold** [ca'.length);
 	});
 
 	test('should accept a range at an element boundary and ignore hits in another cell', async () => {

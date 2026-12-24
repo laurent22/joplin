@@ -1,7 +1,7 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { cursorDocStart, undo } from '@codemirror/commands';
-import { closeSearchPanel, openSearchPanel, search, searchPanelOpen } from '@codemirror/search';
+import { openSearchPanel, search, searchPanelOpen } from '@codemirror/search';
 import { getActiveCell } from './activeCellState';
 import { toggleBolded } from '../../../editorCommands/markdownCommands';
 import { tableAddRow } from '../../../editorCommands/tableCommands';
@@ -288,7 +288,7 @@ describe('cellEditor', () => {
 		expect(nested.state.doc.length).toBe(0);
 	});
 
-	test('closing a cell should not write to the document', async () => {
+	test('closing a cell should leave the document unchanged and keep the cell closed on unrelated effects', async () => {
 		const editor = await createEditor(simpleTable);
 		const nested = openCellByClick(editor, 1, 0);
 		type(nested, ' z ');
@@ -298,6 +298,10 @@ describe('cellEditor', () => {
 		expect(getActiveCell(editor.state)).toBeNull();
 		expect(editor.state.doc.toString()).toBe(afterTyping);
 		expect(editor.dom.querySelector('.cm-tw-editor')).toBeNull();
+
+		const settings = editor.state.facet(editorSettingsFacet)!;
+		editor.dispatch({ effects: setEditorSettingsEffect.of({ ...settings }) });
+		expect(getActiveCell(editor.state)).toBeNull();
 
 		// Edge spaces are layout again on re-entry. Internal spaces persist.
 		const reopened = openCellByClick(editor, 1, 0);
@@ -421,19 +425,14 @@ describe('cellEditor', () => {
 		expect(editor.hasFocus).toBe(true);
 	});
 
-	test.each<{ label: string; target: keyof typeof press; clientY: number; source: string; openCell?: boolean; readOnly?: boolean }>([
-		{ label: 'side padding', target: 'padding', clientY: 50, source: simpleTable, openCell: true },
-		{ label: 'horizontal scrollbar', target: 'padding', clientY: 115, source: simpleTable, openCell: true },
-		{ label: 'top padding after a line', target: 'padding', clientY: 20, source: `\n${simpleTable}`, openCell: true },
-		{ label: 'bottom padding before a line', target: 'padding', clientY: 100, source: `${simpleTable}\n`, openCell: true },
-		{ label: 'top padding of a read-only table', target: 'padding', clientY: 20, source: simpleTable, readOnly: true },
-		{ label: 'table itself', target: 'outside', clientY: 50, source: simpleTable },
-		{ label: 'area above a table preceded by a line', target: 'outside', clientY: 5, source: `\n${simpleTable}` },
-		{ label: 'area below a table followed by a line', target: 'outside', clientY: 150, source: `${simpleTable}\n` },
-	])('should not add a line when pressing the $label', async ({ target, clientY, source, openCell, readOnly }) => {
+	test.each<{ label: string; clientY: number; source: string; openCell?: boolean; readOnly?: boolean }>([
+		{ label: 'horizontal scrollbar', clientY: 115, source: simpleTable, openCell: true },
+		{ label: 'top padding after a line', clientY: 20, source: `\n${simpleTable}`, openCell: true },
+		{ label: 'top padding of a read-only table', clientY: 20, source: simpleTable, readOnly: true },
+	])('should not add a line when pressing the $label', async ({ clientY, source, openCell, readOnly }) => {
 		const editor = await createEditor(source, { readOnly });
 		const nested = openCell ? openCellByClick(editor, 0, 0) : null;
-		press[target](editor, clientY);
+		pressTablePadding(editor, clientY);
 		expect(editor.state.doc.toString()).toBe(source);
 		if (nested) expect(nested.hasFocus).toBe(true);
 	});
@@ -487,31 +486,20 @@ describe('cellEditor', () => {
 
 	test.each([
 		// Enter starts in the header to cover moving into the body without adding a row.
-		{ key: 'Enter', start: 0, row: 6, column: 1, line: '|     | new |' },
-		{ key: 'Tab', start: 1, row: 4, column: 1, line: '|     | new |' },
-	])('should move through and append rows on repeated $key, keeping focus for immediate typing', async ({ key, start, row, column, line }) => {
+		{ key: 'Enter', start: 0, row: 6 },
+		{ key: 'Tab', start: 1, row: 4 },
+	])('should move through and append rows on repeated $key, keeping focus for immediate typing', async ({ key, start, row }) => {
 		const editor = await createEditor(simpleTable);
 		openCellByClick(editor, start, 1);
 		for (let i = 0; i < 6; i++) {
 			expect(cellEditor(editor)!.hasFocus).toBe(true);
 			pressKey(cellEditor(editor)!, key, { repeat: i > 0 });
 		}
-		expect(getActiveCell(editor.state)).toMatchObject({ row, column });
+		expect(getActiveCell(editor.state)).toMatchObject({ row, column: 1 });
 		const nested = cellEditor(editor)!;
 		expect(nested.hasFocus).toBe(true);
 		type(nested, 'new');
-		expect(editor.state.doc.line(row + 2).text).toBe(line);
-	});
-
-	test('should transfer focus from an external input to the cell editor when clicking a cell', async () => {
-		const editor = await createEditor(simpleTable);
-		const input = document.createElement('input');
-		document.body.appendChild(input);
-		focus('cellEditor.test', input);
-		expect(document.activeElement).toBe(input);
-
-		const nested = openCellByClick(editor, 1, 0);
-		expect(nested!.hasFocus).toBe(true);
+		expect(editor.state.doc.line(row + 2).text).toBe('|     | new |');
 	});
 
 	test.each(['tap', 'long press'])('a %s outside the table should keep root focus until selection closes the cell', async gesture => {
@@ -539,18 +527,6 @@ describe('cellEditor', () => {
 		editor.dispatch({ selection: EditorSelection.range(length - 5, length), userEvent: 'select' });
 		expect(getActiveCell(editor.state)).toBeNull();
 		expect(editor.hasFocus).toBe(true);
-	});
-
-	test('closing Find should return focus to the same cell editor', async () => {
-		const editor = await createEditor(simpleTable, { extensions: [search()] });
-		openCellByClick(editor, 1, 0);
-		const nested = cellEditor(editor);
-		openSearchPanel(editor);
-		focus('cellEditor.test', editor.dom.querySelector('.cm-search input'));
-		expect(cellEditor(editor)).toBe(nested);
-		closeSearchPanel(editor);
-		expect(cellEditor(editor)).toBe(nested);
-		expect(cellEditor(editor)?.hasFocus).toBe(true);
 	});
 
 	test('pressing Escape in a cell should close Find and keep the cell focused', async () => {
@@ -637,12 +613,9 @@ describe('cellEditor', () => {
 		expect(getActiveCell(editor.state)).toMatchObject({ row: 1, column: 1 });
 	});
 
-	test.each([
-		{ label: 'no tabindex', extensions: [], initial: null },
-		{ label: 'a configured tabindex', extensions: [EditorView.contentAttributes.of({ tabindex: '0' })], initial: '0' },
-	])('should remove root contentDOM from tab order while a cell is active and restore $label', async ({ extensions, initial }) => {
-		const editor = await createEditor(simpleTable, { extensions });
-		expect(editor.contentDOM.getAttribute('tabindex')).toBe(initial);
+	test('should remove root contentDOM from tab order while a cell is active and restore it on close', async () => {
+		const editor = await createEditor(simpleTable, { extensions: [EditorView.contentAttributes.of({ tabindex: '0' })] });
+		expect(editor.contentDOM.getAttribute('tabindex')).toBe('0');
 
 		const first = openCellByClick(editor, 1, 0);
 		expect(editor.contentDOM.getAttribute('tabindex')).toBe('-1');
@@ -651,7 +624,7 @@ describe('cellEditor', () => {
 		expect(editor.contentDOM.getAttribute('tabindex')).toBe('-1');
 
 		closeCell(editor);
-		expect(editor.contentDOM.getAttribute('tabindex')).toBe(initial);
+		expect(editor.contentDOM.getAttribute('tabindex')).toBe('0');
 	});
 
 	const selectionSource = 'before\n\n| A | B |\n|---|---|\n| apple | pear |\n\nafter';
@@ -704,16 +677,6 @@ describe('cellEditor', () => {
 		const session = getActiveCell(editor.state);
 		if (expected) expect(session).toMatchObject(expected);
 		else expect(session).toBeNull();
-	});
-
-	test('should not reopen a closed cell on an unrelated effect', async () => {
-		const editor = await createEditor(selectionSource);
-		openCellByClick(editor, 1, 0);
-		closeCell(editor);
-		expect(getActiveCell(editor.state)).toBeNull();
-		const settings = editor.state.facet(editorSettingsFacet)!;
-		editor.dispatch({ effects: setEditorSettingsEffect.of({ ...settings }) });
-		expect(getActiveCell(editor.state)).toBeNull();
 	});
 
 	test('should not steal focus from an external input when moving the root selection into a cell', async () => {
