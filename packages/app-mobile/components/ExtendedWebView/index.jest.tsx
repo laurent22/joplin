@@ -13,6 +13,11 @@ import polyfillScrollFunctions from './utils/polyfillScrollFunctions';
 
 const logger = Logger.create('ExtendedWebView');
 
+let beforeWebViewLoad: ((webViewWindow: JSDOM['window'], testID?: string)=> void)|null = null;
+export const setBeforeWebViewLoadForTesting = (callback: typeof beforeWebViewLoad) => {
+	beforeWebViewLoad = callback;
+};
+
 const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 	const dom = useMemo(() => {
 		// Note: Adding `runScripts: 'dangerously'` to allow running inline <script></script>s.
@@ -53,6 +58,8 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 	// Don't re-load when injected JS changes. This should match the behavior of the native webview.
 	const injectedJavaScriptRef = useRef(props.injectedJavaScript);
 	injectedJavaScriptRef.current = props.injectedJavaScript + cssInjectedJavaScript;
+	const testIDRef = useRef(props.testID);
+	testIDRef.current = props.testID;
 
 	useEffect(() => {
 		// JSDOM polyfills
@@ -124,6 +131,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 		dom.window.eval(`(() => {
 			${injectedJavaScriptRef.current}
 		})()`);
+		beforeWebViewLoad?.(dom.window, testIDRef.current);
 	}, [dom]);
 
 	const onLoadEndRef = useRef(props.onLoadEnd);
