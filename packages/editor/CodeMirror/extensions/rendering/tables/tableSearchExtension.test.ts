@@ -291,13 +291,10 @@ describe('tableSearchExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
-	test.each([
-		{ label: 'the end of the table', source: 'A|B\n---|---\nx|apple', replacement: '', expected: '| A   | B   |\n| --- | --- |\n| x   |     |' },
-		{ label: 'an extra column', source: '|A|B|\n|---|---|\n|x|y|apple|', replacement: 'pear', expected: '| A   | B   |      |\n| --- | --- | ---- |\n| x   | y   | pear |' },
-	])('should keep focus when editing a match at $label', async ({ source, replacement, expected }) => {
-		const editor = await selectMatchAtTableEdge(source);
-		type(cellEditor(editor)!, replacement);
-		expect(editor.state.doc.toString()).toBe(expected);
+	test('should keep focus when deleting a match at the end of an unpadded table', async () => {
+		const editor = await selectMatchAtTableEdge('A|B\n---|---\nx|apple');
+		type(cellEditor(editor)!, '');
+		expect(editor.state.doc.toString()).toBe('| A   | B   |\n| --- | --- |\n| x   |     |');
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 

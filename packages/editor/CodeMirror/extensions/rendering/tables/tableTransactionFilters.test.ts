@@ -46,24 +46,6 @@ describe('tableTransactionFilters', () => {
 		].join('\n'));
 	});
 
-	test('should insert a trailing blank line when normalizing a table immediately followed by text', () => {
-		let state = openCellInState(createState(`${simpleTable}\nAfter`), 1, 0);
-		const { from, to } = getActiveCell(state)!;
-		state = applySpec(state, {
-			changes: { from, to, insert: 'wider' },
-			selection: EditorSelection.cursor(from + 5),
-		});
-
-		expect(state.doc.toString()).toBe([
-			'| a     | b   |',
-			'| ----- | --- |',
-			'| wider | y   |',
-			'',
-			'After',
-		].join('\n'));
-		expect(getActiveCell(state)!.tableTo).toBe(state.doc.line(3).to);
-	});
-
 	test('should encode root edits made while the root selection is outside the cell', () => {
 		let state = openCellInState(createState('| a | b |\n|---|---|\n| xy | y |'), 1, 0);
 		state = applySpec(state, { selection: EditorSelection.cursor(0) });

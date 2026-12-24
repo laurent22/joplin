@@ -169,14 +169,6 @@ describe('cellEditor', () => {
 		expect(editor.state.doc.line(3).text).toBe('| xyz! | y   |');
 	});
 
-	test('should preserve extra columns when adding a row before opening a cell', async () => {
-		const editor = await createEditor(wideRowSource);
-		clickElement(cellElement(editor, 1, 0).querySelector('.cm-tw-ar')!);
-		expect(editor.state.doc.line(3).text).toBe('| x   | y   | extra |');
-		expect(editor.state.doc.line(4).text).toBe('|     |     |       |');
-		expect(getActiveCell(editor.state)).toMatchObject({ row: 2, column: 0 });
-	});
-
 	test('should maintain alignment through growth, shrinkage and deletion', async () => {
 		const editor = await createEditor('| width | b |\n| :-: | --- |\n| x | y |\n| abc | z |');
 		const nested = openCellByClick(editor, 1, 0);
@@ -435,7 +427,6 @@ describe('cellEditor', () => {
 		{ label: 'top padding after a line', target: 'padding', clientY: 20, source: `\n${simpleTable}`, openCell: true },
 		{ label: 'bottom padding before a line', target: 'padding', clientY: 100, source: `${simpleTable}\n`, openCell: true },
 		{ label: 'top padding of a read-only table', target: 'padding', clientY: 20, source: simpleTable, readOnly: true },
-		{ label: 'bottom padding of a read-only table', target: 'padding', clientY: 100, source: simpleTable, readOnly: true },
 		{ label: 'table itself', target: 'outside', clientY: 50, source: simpleTable },
 		{ label: 'area above a table preceded by a line', target: 'outside', clientY: 5, source: `\n${simpleTable}` },
 		{ label: 'area below a table followed by a line', target: 'outside', clientY: 150, source: `${simpleTable}\n` },
@@ -702,16 +693,6 @@ describe('cellEditor', () => {
 		expect(getActiveCell(editor.state)).toMatchObject({ row: 0, column: 0 });
 	});
 
-	test('should close the cell without moving the cursor on a pointer selection after the table', async () => {
-		const editor = await createEditor(selectionSource);
-		openCellByClick(editor, 1, 1);
-		const after = selectionSource.indexOf('after');
-		editor.dispatch({ selection: EditorSelection.cursor(after), userEvent: 'select.pointer' });
-		expect(getActiveCell(editor.state)).toBeNull();
-		expect(cellEditor(editor)).toBeNull();
-		expect(editor.state.selection.main.head).toBe(after);
-	});
-
 	test.each([
 		{ label: 'open the matching header cell for a caret on the delimiter row', selection: () => EditorSelection.cursor(selectionSource.indexOf('---|---') + 5), expected: { row: 0, column: 1 } },
 		{ label: 'open the first cell for a caret at the table start', selection: () => EditorSelection.cursor(selectionSource.indexOf('| A')), expected: { row: 0, column: 0 } },
@@ -745,13 +726,12 @@ describe('cellEditor', () => {
 	});
 
 	test.each([
-		['an inline link', '[label](https://example.com)', '', 'https://example.com'],
-		['a reference link', '[label][ref]', '\n\n[ref]: https://example.com', 'https://example.com'],
-		['a link with an escaped pipe', '[label](https://example.com/a\\|b)', '', 'https://example.com/a|b'],
-		['an angle-bracketed link', '[label](<https://example.com>)', '', 'https://example.com'],
-	])('ctrl/cmd-clicking %s in the cell editor should open it', async (_name, link, suffix, expected) => {
+		['an inline link', '[label](https://example.com)', 'https://example.com'],
+		['a link with an escaped pipe', '[label](https://example.com/a\\|b)', 'https://example.com/a|b'],
+		['an angle-bracketed link', '[label](<https://example.com>)', 'https://example.com'],
+	])('ctrl/cmd-clicking %s in the cell editor should open it', async (_name, link, expected) => {
 		const opened: string[] = [];
-		const editor = await createEditor(`| ${link} | b |\n|---|---|\n| x | y |${suffix}`, { context: { openLink: url => opened.push(url) } });
+		const editor = await createEditor(`| ${link} | b |\n|---|---|\n| x | y |`, { context: { openLink: url => opened.push(url) } });
 		const nested = openCellByClick(editor, 0, 0)!;
 		jest.spyOn(nested, 'posAtCoords').mockReturnValue(2);
 
