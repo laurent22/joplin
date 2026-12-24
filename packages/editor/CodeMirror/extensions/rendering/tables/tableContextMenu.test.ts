@@ -1,22 +1,27 @@
 import { EditorView } from '@codemirror/view';
+import { focus } from '@joplin/lib/utils/focusHandler';
 import { editorSettingsFacet, setEditorSettingsEffect } from '../../editorSettingsExtension';
 import { getActiveCell } from './activeCellState';
-import { cellEditor, cellElement, cleanupEditors, clickContextMenuItem, clickElement, createEditor, openCellByClick, openContextMenu, pressKey, simpleTable, type } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cleanupEditors, clickContextMenuItem, clickElement, createEditor, openCellByClick, openContextMenu, simpleTable, type } from '../../../testing/tableTestUtils';
+
+const pressFocused = (key: string) => {
+	const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+	document.activeElement!.dispatchEvent(event);
+	return event;
+};
 
 describe('tableContextMenu', () => {
 	afterEach(cleanupEditors);
 
-	test('should release the menu keyboard listener immediately when the table is rebuilt', async () => {
+	test('should return focus to the cell when the table is rebuilt', async () => {
 		const editor = await createEditor(simpleTable);
+		openCellByClick(editor, 1, 0);
 		const menu = openContextMenu(editor, 1, 0)!;
 		const settings = editor.state.facet(editorSettingsFacet)!;
 		// Changing any setting reconfigures the editor, which rebuilds the table widget.
 		editor.dispatch({ effects: setEditorSettingsEffect.of({ ...settings, markdownMarkEnabled: !settings.markdownMarkEnabled }) });
 		expect(menu.isConnected).toBe(false);
-
-		const event = new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true });
-		window.dispatchEvent(event);
-		expect(event.defaultPrevented).toBe(false);
+		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	});
 
 	test('should open the affected cell on structural edits and follow an active cell on deletions', async () => {
@@ -31,38 +36,40 @@ describe('tableContextMenu', () => {
 		expect(cellEditor(editor)!.state.doc.toString()).toBe('x');
 	});
 
-	test('keyboard navigation should select, highlight, and activate items without moving the cell caret', async () => {
+	test('keyboard navigation should focus, highlight, and activate items without affecting the cell', async () => {
 		const editor = await createEditor(simpleTable);
 		const nested = openCellByClick(editor, 1, 0)!;
 		nested.dispatch({ selection: { anchor: 1 } });
 
 		const menu = openContextMenu(editor, 1, 0)!;
 		expect(menu.getAttribute('aria-label')).toBe('Table actions');
+		expect(document.activeElement).toBe(menu);
 		const items = [...menu.querySelectorAll<HTMLElement>('.cm-tw-ctx-item')];
 
-		pressKey(nested, 'ArrowDown');
-		expect(items[0].classList.contains('cm-tw-ctx-active')).toBe(true);
-		expect(nested.state.selection.main.head).toBe(1);
+		pressFocused('ArrowDown');
+		expect(document.activeElement).toBe(items[0]);
 
-		pressKey(nested, 'ArrowLeft');
-		expect(items[0].classList.contains('cm-tw-ctx-active')).toBe(true);
-		expect(nested.state.selection.main.head).toBe(1);
+		// Keys that the menu doesn't use are blocked and leave it open.
+		expect(pressFocused('a').defaultPrevented).toBe(true);
+		expect(document.activeElement).toBe(items[0]);
 
 		// Wraps to last item ("Delete column"), highlighting column 0.
-		pressKey(nested, 'ArrowUp');
-		expect(items[items.length - 1].classList.contains('cm-tw-ctx-active')).toBe(true);
+		pressFocused('ArrowUp');
+		expect(document.activeElement).toBe(items[items.length - 1]);
 		expect(cellElement(editor, 0, 0).classList.contains('cm-tw-hl')).toBe(true);
 		expect(cellElement(editor, 1, 0).classList.contains('cm-tw-hl')).toBe(true);
 
 		const before = editor.state.doc.toString();
-		pressKey(nested, 'Escape');
+		pressFocused('Escape');
 		expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
 		expect(editor.dom.querySelector('.cm-tw-hl')).toBeNull();
 		expect(editor.state.doc.toString()).toBe(before);
+		expect(nested.hasFocus).toBe(true);
+		expect(nested.state.selection.main.head).toBe(1);
 
 		openContextMenu(editor, 1, 0);
-		pressKey(nested, 'ArrowDown');
-		pressKey(nested, 'Enter');
+		pressFocused('ArrowDown');
+		pressFocused('Enter');
 		expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
 		expect(editor.state.doc.lines).toBe(4);
 	});
@@ -77,6 +84,44 @@ describe('tableContextMenu', () => {
 		expect(openContextMenu(editor, 1, 0)).not.toBeNull();
 		close(nested);
 		expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
+		expect(nested.hasFocus).toBe(true);
+	});
+
+	test('should highlight on hover while keeping focus in the cell editor on touch devices', async () => {
+		const editor = await createEditor(simpleTable);
+		const nested = openCellByClick(editor, 1, 0)!;
+		const originalMatchMedia = window.matchMedia;
+		window.matchMedia = jest.fn(() => ({ matches: true } as MediaQueryList));
+		try {
+			const menu = openContextMenu(editor, 1, 1)!;
+			expect(nested.hasFocus).toBe(true);
+			// "Delete column"
+			const item = [...menu.querySelectorAll('.cm-tw-ctx-item')].pop()!;
+			item.dispatchEvent(new MouseEvent('mouseenter'));
+			expect(nested.hasFocus).toBe(true);
+			expect(item.classList.contains('-active')).toBe(true);
+			expect(cellElement(editor, 0, 1).classList.contains('cm-tw-hl')).toBe(true);
+			expect(cellElement(editor, 1, 0).classList.contains('cm-tw-hl')).toBe(false);
+
+			item.dispatchEvent(new MouseEvent('mouseleave'));
+			expect(nested.hasFocus).toBe(true);
+			expect(item.classList.contains('-active')).toBe(false);
+			expect(editor.dom.querySelector('.cm-tw-hl')).toBeNull();
+		} finally {
+			window.matchMedia = originalMatchMedia;
+		}
+	});
+
+	test('closing should not take focus back from another element', async () => {
+		const editor = await createEditor(simpleTable);
+		openCellByClick(editor, 1, 0);
+		openContextMenu(editor, 1, 0);
+		const input = document.createElement('input');
+		document.body.appendChild(input);
+		focus('tableContextMenu.test', input);
+		window.dispatchEvent(new Event('blur'));
+		expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
+		expect(document.activeElement).toBe(input);
 	});
 
 	test('a menu item should wait for a click and ignore right-clicks', async () => {

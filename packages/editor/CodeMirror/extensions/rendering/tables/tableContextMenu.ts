@@ -1,12 +1,13 @@
+import { Prec } from '@codemirror/state';
 import { EditorView, ViewPlugin, ViewUpdate } from '@codemirror/view';
+import { focus } from '@joplin/lib/utils/focusHandler';
 import { CellLocation, TableAction } from '../../../utils/markdown/tableUtils';
-import { tableSourceForContainer } from './tableDom';
+import { isTouchDevice, tableSourceForContainer } from './tableDom';
 import { applyStructuralEdit } from './tableEditing';
 
 const menuClass = 'cm-tw-ctx';
 const highlightClass = 'cm-tw-hl';
-const activeItemClass = 'cm-tw-ctx-active';
-const modifierKeys = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta']);
+const activeItemClass = '-active';
 
 type HighlightAxis = 'row' | 'column';
 
@@ -20,7 +21,8 @@ interface MenuItem {
 
 interface OpenMenu {
 	menu: HTMLElement;
-	close: ()=> void;
+	container: HTMLElement;
+	removeListeners: ()=> void;
 }
 
 interface MenuEntry {
@@ -46,6 +48,7 @@ const createItemElement = (doc: Document, item: MenuItem) => {
 	const div = doc.createElement('div');
 	div.classList.add('cm-tw-ctx-item');
 	div.setAttribute('role', 'menuitem');
+	div.tabIndex = -1;
 	if (item.danger) div.classList.add('cm-tw-ctx-danger');
 	const icon = doc.createElement('span');
 	icon.classList.add('cm-tw-ctx-icon');
@@ -105,19 +108,26 @@ const menuGroups = (view: EditorView, container: HTMLElement, { row: r, column: 
 
 class TableContextMenu {
 	private current: OpenMenu | null = null;
+	private restoreFocusAfterUpdate = false;
 
 	public constructor(private view: EditorView) {}
 
 	public update(update: ViewUpdate) {
 		// Menu items capture row and column indices, which an edit can invalidate.
 		if (update.docChanged || update.startState.readOnly !== update.state.readOnly) {
-			this.close();
+			this.closeDuringUpdate();
 		}
 	}
 
 	public docViewUpdate() {
 		// Rebuilding or unmounting the table widget removes the menu with it, but not its listeners.
-		if (this.current && !this.current.menu.isConnected) this.close();
+		if (this.current && !this.current.menu.isConnected) this.closeDuringUpdate();
+	}
+
+	public afterUpdate() {
+		if (!this.restoreFocusAfterUpdate) return;
+		this.restoreFocusAfterUpdate = false;
+		this.restoreFocus();
 	}
 
 	public destroy() {
@@ -126,7 +136,7 @@ class TableContextMenu {
 
 	public open(event: MouseEvent, container: HTMLElement, location: CellLocation) {
 		event.preventDefault();
-		this.close();
+		this.dismiss();
 
 		const groups = menuGroups(this.view, container, location);
 		if (!groups) return;
@@ -136,6 +146,7 @@ class TableContextMenu {
 		const menu = doc.createElement('div');
 		menu.classList.add(menuClass);
 		menu.setAttribute('role', 'menu');
+		menu.tabIndex = -1;
 		menu.setAttribute('aria-label', this.view.state.phrase('Table actions'));
 		menu.oncontextmenu = (event) => event.preventDefault();
 		menu.onmousedown = (event) => {
@@ -146,58 +157,48 @@ class TableContextMenu {
 		menu.style.top = `${event.clientY}px`;
 
 		const entries: MenuEntry[] = [];
-		// Mouse hover and arrow keys share one active item.
-		let activeIndex = -1;
-		const setActive = (index: number) => {
-			entries[activeIndex]?.element.classList.remove(activeItemClass);
-			activeIndex = index;
+		// On touch devices, taking focus from the editor would hide the on-screen keyboard and let a long press select cell text.
+		const keepEditorFocus = isTouchDevice(this.view);
+		const focusElement = (element: HTMLElement) => {
+			// Focusing must not scroll, since scrolling closes the menu.
+			if (!keepEditorFocus) focus('tableContextMenu', element, { preventScroll: true });
+		};
+		// Tracked separately from DOM focus, which stays in the editor on touch devices.
+		let activeEntry: MenuEntry | null = null;
+		const setActiveEntry = (entry: MenuEntry | null) => {
+			activeEntry?.element.classList.remove(activeItemClass);
 			clearHighlight(container);
-			if (index < 0) return;
-			entries[index].element.classList.add(activeItemClass);
-			highlight(container, location, entries[index].item.highlight);
-		};
-		const activate = (index: number) => {
-			close();
-			entries[index].item.action();
-		};
-
-		// The cell editor keeps focus, so menu keys are captured on the window before it sees them.
-		// Other keys close the menu and keep their usual effect, such as typing in the cell.
-		const onKeyDown = (event: KeyboardEvent) => {
-			if (event.isComposing || modifierKeys.has(event.key)) return;
-			const last = entries.length - 1;
-			let handled = true;
-			if (event.key === 'ArrowDown') setActive(activeIndex >= last ? 0 : activeIndex + 1);
-			else if (event.key === 'ArrowUp') setActive(activeIndex <= 0 ? last : activeIndex - 1);
-			else if (event.key === 'Home') setActive(0);
-			else if (event.key === 'End') setActive(last);
-			else if ((event.key === 'Enter' || event.key === ' ') && activeIndex >= 0) activate(activeIndex);
-			else if (event.key === 'Escape') close();
-			// There are no submenus, but the arrows must not move the cell behind the menu.
-			else handled = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
-
-			if (handled) {
-				event.preventDefault();
-				event.stopPropagation();
-			} else {
-				close();
+			activeEntry = entry;
+			if (entry) {
+				entry.element.classList.add(activeItemClass);
+				highlight(container, location, entry.item.highlight);
 			}
+			focusElement(entry?.element ?? menu);
 		};
+		const activate = ({ item }: MenuEntry) => {
+			this.dismiss();
+			item.action();
+		};
+
+		// The menu is modal, so keys it doesn't use are ignored instead of reaching the editor.
+		menu.onkeydown = (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			const last = entries.length - 1;
+			const activeIndex = entries.indexOf(activeEntry);
+			if (event.key === 'ArrowDown') setActiveEntry(entries[activeIndex >= last ? 0 : activeIndex + 1]);
+			else if (event.key === 'ArrowUp') setActiveEntry(entries[activeIndex <= 0 ? last : activeIndex - 1]);
+			else if (event.key === 'Home') setActiveEntry(entries[0]);
+			else if (event.key === 'End') setActiveEntry(entries[last]);
+			else if ((event.key === 'Enter' || event.key === ' ') && activeEntry) activate(activeEntry);
+			else if (event.key === 'Escape') this.dismiss();
+		};
+
+		const onDismiss = () => this.dismiss();
 		// Captured because the cell editor and "+" buttons stop mousedown propagation.
 		const onMouseDown = (event: MouseEvent) => {
-			if (!menu.contains(event.target as Node)) close();
+			if (!menu.contains(event.target as Node)) this.dismiss();
 		};
-		const close = () => {
-			if (this.current?.menu !== menu) return;
-			this.current = null;
-			clearHighlight(container);
-			menu.remove();
-			doc.removeEventListener('mousedown', onMouseDown, true);
-			win.removeEventListener('scroll', close, true);
-			win.removeEventListener('keydown', onKeyDown, true);
-			win.removeEventListener('blur', close);
-		};
-		this.current = { menu, close };
 
 		for (const [groupIndex, group] of groups.entries()) {
 			if (groupIndex > 0) {
@@ -207,15 +208,15 @@ class TableContextMenu {
 				menu.appendChild(divider);
 			}
 			for (const item of group) {
-				const index = entries.length;
 				const element = createItemElement(doc, item);
-				element.onmouseenter = () => setActive(index);
-				element.onmouseleave = () => setActive(-1);
+				const entry = { item, element };
+				element.onmouseenter = () => setActiveEntry(entry);
+				element.onmouseleave = () => setActiveEntry(null);
 				element.onclick = (event) => {
 					event.stopPropagation();
-					activate(index);
+					activate(entry);
 				};
-				entries.push({ item, element });
+				entries.push(entry);
 				menu.appendChild(element);
 			}
 		}
@@ -224,15 +225,46 @@ class TableContextMenu {
 		const menuRect = menu.getBoundingClientRect();
 		if (menuRect.right > win.innerWidth) menu.style.left = `${win.innerWidth - menuRect.width - 4}px`;
 		if (menuRect.bottom > win.innerHeight) menu.style.top = `${win.innerHeight - menuRect.height - 4}px`;
-		win.addEventListener('keydown', onKeyDown, true);
-		win.addEventListener('blur', close);
+		focusElement(menu);
+
+		win.addEventListener('blur', onDismiss);
 		doc.addEventListener('mousedown', onMouseDown, true);
 		// Capture catches scrolling in any parent, not just the window.
-		win.addEventListener('scroll', close, true);
+		win.addEventListener('scroll', onDismiss, true);
+		this.current = {
+			menu,
+			container,
+			removeListeners: () => {
+				win.removeEventListener('blur', onDismiss);
+				doc.removeEventListener('mousedown', onMouseDown, true);
+				win.removeEventListener('scroll', onDismiss, true);
+			},
+		};
 	}
 
 	private close() {
-		this.current?.close();
+		const current = this.current;
+		if (!current) return false;
+		this.current = null;
+		current.removeListeners();
+		clearHighlight(current.container);
+		current.menu.remove();
+		return true;
+	}
+
+	private dismiss() {
+		if (this.close()) this.restoreFocus();
+	}
+
+	// Focusing a cell can dispatch, which CodeMirror rejects until the update is done.
+	private closeDuringUpdate() {
+		if (this.close()) this.restoreFocusAfterUpdate = true;
+	}
+
+	private restoreFocus() {
+		// Removing the focused menu moves focus to the body. Otherwise, something else has taken focus.
+		const doc = this.view.dom.ownerDocument;
+		if (doc.activeElement === doc.body) focus('tableContextMenu', this.view);
 	}
 }
 
@@ -249,6 +281,7 @@ const menuTheme = EditorView.theme({
 		zIndex: '100',
 		minWidth: '190px',
 		padding: '4px 0',
+		outline: 'none',
 		fontSize: '13px',
 		'& .cm-tw-ctx-item': {
 			display: 'flex',
@@ -258,6 +291,9 @@ const menuTheme = EditorView.theme({
 			cursor: 'pointer',
 			whiteSpace: 'nowrap',
 			color: 'var(--joplin-color, #222)',
+			'&:focus': {
+				outline: 'none',
+			},
 			[`&.${activeItemClass}`]: {
 				backgroundColor: 'var(--joplin-background-color-hover3, #f0f0f0)',
 			},
@@ -282,7 +318,11 @@ const menuTheme = EditorView.theme({
 });
 
 const tableContextMenu = ViewPlugin.fromClass(TableContextMenu, {
-	provide: () => menuTheme,
+	provide: plugin => [
+		menuTheme,
+		// Runs after the cell editor's own listener, so that focus returns to a remounted cell.
+		Prec.lowest(EditorView.updateListener.of(update => update.view.plugin(plugin)?.afterUpdate())),
+	],
 });
 
 export default tableContextMenu;

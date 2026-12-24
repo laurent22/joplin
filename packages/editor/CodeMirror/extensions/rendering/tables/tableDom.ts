@@ -81,3 +81,5 @@ export class TableWidgetState {
 		this.observers.delete(container);
 	}
 }
+
+export const isTouchDevice = (view: EditorView) => !!view.dom.ownerDocument.defaultView?.matchMedia?.('(pointer: coarse)').matches;

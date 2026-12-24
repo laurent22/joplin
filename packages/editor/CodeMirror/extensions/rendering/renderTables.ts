@@ -375,11 +375,12 @@ const renderTables = (context: RenderedContentContext) => {
 		tableHistoryExtension,
 		decorations,
 		syncActiveCell,
-		tableContextMenu,
 		tableScroll,
 		tableContextFacet.of(context),
 		referenceLinkStateField,
 		cellEditorPlugin,
+		// After cellEditorPlugin, so that its update listener runs last.
+		tableContextMenu,
 		tableSearchExtension,
 		selectionHighlight,
 		EditorView.domEventHandlers({
