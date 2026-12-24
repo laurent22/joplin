@@ -48,23 +48,38 @@ const wrappers = new Map<string, string>([
 // text node counts characters, while a caret in an element counts child nodes.
 const sourceRanges = new WeakMap<Node, TextRange>();
 
-// The innermost rendered element, such as a link, whose source contains the match. Defaults to `parent`.
-const elementContaining = (parent: HTMLElement, match: TextRange) => {
-	let element = parent;
-	for (;;) {
-		const child = [...element.children].find((child): child is HTMLElement => {
-			const source = sourceRanges.get(child);
-			return !!source && source.from <= match.from && source.to >= match.to && !!child.textContent;
-		});
-		if (!child) return element;
-		element = child;
-	}
+// The innermost rendered element, such as a link, whose source contains each sorted match. Defaults to `parent`.
+const createElementCursor = (parent: HTMLElement) => {
+	const stack = [{ element: parent, next: parent.firstElementChild }];
+	return (match: TextRange) => {
+		while (stack.length > 1) {
+			const source = sourceRanges.get(stack[stack.length - 1].element)!;
+			if (source.from <= match.from && source.to >= match.to) break;
+			stack.pop();
+		}
+		for (;;) {
+			const frame = stack[stack.length - 1];
+			while (frame.next) {
+				const source = sourceRanges.get(frame.next);
+				// Keep a sibling overlapping match.from in case a later match falls inside it.
+				if (source && source.to > match.from) break;
+				frame.next = frame.next.nextElementSibling;
+			}
+			const child = frame.next;
+			const source = child && sourceRanges.get(child);
+			if (!child || !source || source.from > match.from || source.to < match.to || !child.textContent) {
+				return frame.element;
+			}
+			stack.push({ element: child as HTMLElement, next: child.firstElementChild });
+		}
+	};
 };
 
 // Both matches and rendered text nodes are in source order. Hidden markup has no text node.
 export const renderedMatchRanges = (parent: HTMLElement, matches: TextRange[]) => {
 	const doc = parent.ownerDocument;
 	const walker = doc.createTreeWalker(parent, NodeFilter.SHOW_TEXT);
+	const elementContaining = createElementCursor(parent);
 	const ranges: Range[] = [];
 	let node = walker.nextNode();
 	const hiddenIn = new Set<HTMLElement>();
@@ -84,7 +99,7 @@ export const renderedMatchRanges = (parent: HTMLElement, matches: TextRange[]) =
 			}
 			node = walker.nextNode();
 		}
-		if (before === ranges.length) hiddenIn.add(elementContaining(parent, match));
+		if (before === ranges.length) hiddenIn.add(elementContaining(match));
 	}
 	return { ranges, hiddenIn };
 };

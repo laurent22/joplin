@@ -185,6 +185,18 @@ describe('tableSearchExtension', () => {
 		expect(tintedElements(editor)).toEqual([]);
 	}));
 
+	test.each([
+		{ label: 'repeated siblings', content: '**a** **b** **c**', search: '**', regexp: false, selectors: ['strong'] },
+		{ label: 'nested siblings before a closing outer tag', content: '<sup>[a](u1) [b](u2)</sup>', search: 'u1|u2|</sup>', regexp: true, selectors: ['sup', 'a'] },
+		{ label: 'a boundary-spanning match before an inner match', content: 'a<br>**foo**', search: '<br>\\*\\*|\\*\\*', regexp: true, selectors: [null, 'strong'] },
+	])('should mark all containing constructs for $label', ({ content, search, regexp, selectors }) => withHighlights(async () => {
+		const editor = await createEditor(`| A | B |\n|---|---|\n| ${content} | other |`);
+		const cell = cellElement(editor, 1, 0);
+		searchFor(editor, search, undefined, regexp);
+		const expected = selectors.flatMap(selector => selector ? [...cell.querySelectorAll(selector)] : [cell]);
+		expect(tintedElements(editor)).toEqual(expected);
+	}));
+
 	test('should keep highlights in other editors when replacing matches or destroying an editor', () => withHighlights(async ranges => {
 		const first = await createEditor('|A|B|\n|---|---|\n|apple|pear|');
 		const second = await createEditor('|A|B|\n|---|---|\n|orange|pear|');
