@@ -266,7 +266,7 @@ describe('screens/Note/Note', () => {
 		expect(scrollTopBeforeRestore).toBe(0);
 		expect(reopenedEditor.editor.scrollDOM.clientHeight).toBe(viewportHeight);
 		expect(reopenedEditor.editor.scrollDOM.scrollHeight).toBeGreaterThanOrEqual(viewportHeight * 4);
-		expect(reopenedEditor.editor.scrollDOM.scrollTop).toBe(pagePosition / rowWidth * rowHeight);
+		await waitFor(() => expect(reopenedEditor.editor.scrollDOM.scrollTop).toBe(pagePosition / rowWidth * rowHeight));
 		reopened.unmount();
 		setBeforeWebViewLoadForTesting(null);
 	});
