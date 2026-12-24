@@ -34,6 +34,11 @@ const withTouchDevice = (run: ()=> void) => {
 };
 
 describe('tableContextMenu', () => {
+	beforeAll(() => {
+		// Not implemented by jsdom.
+		HTMLElement.prototype.scrollIntoView = jest.fn();
+	});
+
 	afterEach(cleanupEditors);
 
 	test('should return focus to the cell when the table is rebuilt', async () => {
@@ -246,5 +251,39 @@ describe('tableContextMenu', () => {
 		target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
 		expect(editor.state.doc.toString()).toBe(before);
 		expect(editor.dom.querySelector('.cm-tw-ctx')).not.toBeNull();
+	});
+
+	test('should clamp an oversized menu within the viewport', async () => {
+		const editor = await createEditor(simpleTable);
+		const origGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+		const spy = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function(this: HTMLElement) {
+			if (this.classList.contains('cm-tw-ctx')) {
+				return new DOMRect(100, 100, window.innerWidth + 50, window.innerHeight + 50);
+			}
+			return origGetBoundingClientRect.call(this);
+		});
+		try {
+			const menu = openContextMenu(editor, 1, 0)!;
+			expect(menu.style.maxHeight).toBe(`${window.innerHeight - 8}px`);
+			expect(menu.style.left).toBe('4px');
+			expect(menu.style.top).toBe('4px');
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
+	test('should stay open when scrolled internally and close when scrolled outside', async () => {
+		const editor = await createEditor(simpleTable);
+		const menu = openContextMenu(editor, 1, 0)!;
+
+		menu.dispatchEvent(new Event('scroll'));
+		expect(menu.isConnected).toBe(true);
+
+		editor.scrollDOM.dispatchEvent(new Event('scroll'));
+		expect(menu.isConnected).toBe(false);
+
+		const secondMenu = openContextMenu(editor, 1, 0)!;
+		window.dispatchEvent(new Event('scroll'));
+		expect(secondMenu.isConnected).toBe(false);
 	});
 });

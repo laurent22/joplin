@@ -161,7 +161,7 @@ class TableContextMenu {
 		// On touch devices, taking focus from the editor would hide the on-screen keyboard and let a long press select cell text.
 		let keepEditorFocus = isTouchDevice(this.view) && this.view.contentDOM.contains(doc.activeElement);
 		const focusElement = (element: HTMLElement) => {
-			// Focusing must not scroll, since scrolling closes the menu.
+			// Focusing must not scroll, since scrolling outside the menu closes it.
 			if (!keepEditorFocus) focus('tableContextMenu', element, { preventScroll: true });
 		};
 		// Tracked separately from DOM focus, which can stay in the editor on touch devices.
@@ -193,6 +193,8 @@ class TableContextMenu {
 			else if (event.key === 'End') setActiveEntry(entries[last]);
 			else if ((event.key === 'Enter' || event.key === ' ') && activeEntry) activate(activeEntry);
 			else if (event.key === 'Escape') this.dismiss();
+			// Not done in setActiveEntry, since hovering would then move the menu under the pointer.
+			if (menu.isConnected) activeEntry?.element.scrollIntoView({ block: 'nearest' });
 		};
 		menu.onkeydown = onMenuKeyDown;
 
@@ -210,7 +212,7 @@ class TableContextMenu {
 		const onOutsideInteraction = (event: Event) => {
 			// Android can blur and refocus the root editor between contextmenu and touchend.
 			if (keepEditorFocus && event.type === 'focusin' && event.target === this.view.contentDOM) return;
-			if (!menu.contains(event.target as Node)) this.dismiss();
+			if (!(event.target instanceof win.Node && menu.contains(event.target))) this.dismiss();
 		};
 
 		for (const [groupIndex, group] of groups.entries()) {
@@ -234,10 +236,16 @@ class TableContextMenu {
 			}
 		}
 
+		const margin = 4;
+		menu.style.maxHeight = `${Math.max(0, win.innerHeight - margin * 2)}px`;
 		container.appendChild(menu);
 		const menuRect = menu.getBoundingClientRect();
-		if (menuRect.right > win.innerWidth) menu.style.left = `${win.innerWidth - menuRect.width - 4}px`;
-		if (menuRect.bottom > win.innerHeight) menu.style.top = `${win.innerHeight - menuRect.height - 4}px`;
+		if (menuRect.right > win.innerWidth - margin) {
+			menu.style.left = `${Math.max(margin, win.innerWidth - menuRect.width - margin)}px`;
+		}
+		if (menuRect.bottom > win.innerHeight - margin) {
+			menu.style.top = `${Math.max(margin, win.innerHeight - menuRect.height - margin)}px`;
+		}
 		focusElement(menu);
 
 		win.addEventListener('keydown', onEditorKeyDown, true);
@@ -245,8 +253,8 @@ class TableContextMenu {
 		doc.addEventListener('focusin', onOutsideInteraction, true);
 		// Captured because the cell editor and "+" buttons stop mousedown propagation.
 		doc.addEventListener('mousedown', onOutsideInteraction, true);
-		// Capture catches scrolling in any parent, not just the window.
-		win.addEventListener('scroll', onDismiss, true);
+		// Capture catches scrolling in any parent, while ignoring internal menu scrolling.
+		win.addEventListener('scroll', onOutsideInteraction, true);
 		this.current = {
 			menu,
 			container,
@@ -255,7 +263,7 @@ class TableContextMenu {
 				win.removeEventListener('blur', onDismiss);
 				doc.removeEventListener('focusin', onOutsideInteraction, true);
 				doc.removeEventListener('mousedown', onOutsideInteraction, true);
-				win.removeEventListener('scroll', onDismiss, true);
+				win.removeEventListener('scroll', onOutsideInteraction, true);
 			},
 		};
 	}
@@ -299,6 +307,9 @@ const menuTheme = EditorView.theme({
 		zIndex: '100',
 		minWidth: '190px',
 		padding: '4px 0',
+		boxSizing: 'border-box',
+		overflowY: 'auto',
+		overscrollBehavior: 'contain',
 		outline: 'none',
 		fontSize: '13px',
 		'& .cm-tw-ctx-item': {
