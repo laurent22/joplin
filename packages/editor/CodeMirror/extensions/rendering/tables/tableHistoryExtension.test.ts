@@ -4,7 +4,7 @@ import { historyKeymap, isolateHistory, redo, undo } from '@codemirror/commands'
 import { getActiveCell } from './activeCellState';
 import { tableAddRow, tableDeleteColumn, tableDeleteRow } from '../../../editorCommands/tableCommands';
 import { focus } from '@joplin/lib/utils/focusHandler';
-import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextMenuItem, clickElement, closeCell, createEditor, nextFrame, openCellByClick, pressKey, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
+import { cellEditor, cellElement, cellTextElement, cleanupEditors, clickContextMenuItem, closeCell, createEditor, nextFrame, openCellByClick, pressKey, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 
 describe('tableHistoryExtension', () => {
 	afterEach(cleanupEditors);
@@ -36,7 +36,7 @@ describe('tableHistoryExtension', () => {
 		type(cellEditor(editor)!, 'q');
 		expect(editor.state.doc.line(4).text).toBe('|     | q   |');
 
-		clickElement(editor.dom.querySelector('.cm-tw-ac')!);
+		editor.dom.querySelector<HTMLButtonElement>('button[aria-label="Insert column right"]')!.click();
 		expect(getActiveCell(editor.state)).toMatchObject({ row: 0, column: 1 });
 		expect(editor.state.doc.line(1).text).toBe('| a   |     | b   |');
 
@@ -139,7 +139,10 @@ describe('tableHistoryExtension', () => {
 	test('should keep keyboard history working through the root after a hover edit without an active cell', async () => {
 		const source = 'before\n\n| a   | b   |\n| --- | --- |\n| x   | y   |';
 		const editor = await createEditor(source, { extensions: [keymap.of(historyKeymap)] });
-		clickElement(cellElement(editor, 1, 0).querySelector('.cm-tw-ar')!);
+		const button = cellElement(editor, 1, 0).querySelector<HTMLButtonElement>('button[aria-label="Insert row below"]')!;
+		button.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+		expect(editor.state.doc.toString()).toBe(source);
+		button.click();
 		pressKey(cellEditor(editor)!, 'z', { ctrlKey: true });
 		expect(editor.state.doc.toString()).toBe(source);
 		expect(editor.hasFocus).toBe(true);

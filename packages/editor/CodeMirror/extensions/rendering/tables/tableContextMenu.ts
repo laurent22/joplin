@@ -136,8 +136,12 @@ class TableContextMenu {
 		const menu = doc.createElement('div');
 		menu.classList.add(menuClass);
 		menu.setAttribute('role', 'menu');
+		menu.setAttribute('aria-label', this.view.state.phrase('Table actions'));
 		menu.oncontextmenu = (event) => event.preventDefault();
-		menu.onmousedown = (event) => event.preventDefault();
+		menu.onmousedown = (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+		};
 		menu.style.left = `${event.clientX}px`;
 		menu.style.top = `${event.clientY}px`;
 
@@ -207,9 +211,7 @@ class TableContextMenu {
 				const element = createItemElement(doc, item);
 				element.onmouseenter = () => setActive(index);
 				element.onmouseleave = () => setActive(-1);
-				element.onmousedown = (event) => {
-					if (event.button !== 0) return;
-					event.preventDefault();
+				element.onclick = (event) => {
 					event.stopPropagation();
 					activate(index);
 				};

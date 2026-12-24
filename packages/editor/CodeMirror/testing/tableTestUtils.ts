@@ -91,8 +91,8 @@ export const openContextMenu = (editor: EditorView, row: number, column: number)
 
 export const clickContextMenuItem = (editor: EditorView, row: number, column: number, label: string) => {
 	const menu = openContextMenu(editor, row, column)!;
-	const item = [...menu.querySelectorAll('.cm-tw-ctx-item')].find(el => el.textContent?.includes(label))!;
-	clickElement(item);
+	const item = [...menu.querySelectorAll<HTMLElement>('.cm-tw-ctx-item')].find(el => el.textContent?.includes(label))!;
+	item.click();
 };
 
 // CodeMirror's default parsing time limits are too short when the test runner is under load.

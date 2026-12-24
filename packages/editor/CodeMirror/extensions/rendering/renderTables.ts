@@ -138,10 +138,14 @@ class TableWidget extends WidgetType {
 			btn.classList.add(`cm-tw-${kind}`);
 			btn.textContent = '+';
 			btn.title = title;
+			btn.setAttribute('aria-label', title);
 			btn.tabIndex = -1;
 			btn.onmousedown = (e) => {
 				if (e.button !== 0) return;
 				e.preventDefault();
+				e.stopPropagation();
+			};
+			btn.onclick = (e) => {
 				e.stopPropagation();
 				onClick();
 			};

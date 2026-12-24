@@ -37,7 +37,7 @@ describe('tableContextMenu', () => {
 		nested.dispatch({ selection: { anchor: 1 } });
 
 		const menu = openContextMenu(editor, 1, 0)!;
-		expect(menu).not.toBeNull();
+		expect(menu.getAttribute('aria-label')).toBe('Table actions');
 		const items = [...menu.querySelectorAll<HTMLElement>('.cm-tw-ctx-item')];
 
 		pressKey(nested, 'ArrowDown');
@@ -79,7 +79,7 @@ describe('tableContextMenu', () => {
 		expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
 	});
 
-	test('right-clicking a menu item should not execute its action', async () => {
+	test('a menu item should wait for a click and ignore right-clicks', async () => {
 		const editor = await createEditor(simpleTable);
 		const before = editor.state.doc.toString();
 		const menu = openContextMenu(editor, 1, 0)!;
@@ -91,6 +91,7 @@ describe('tableContextMenu', () => {
 		target.dispatchEvent(contextMenu);
 
 		expect(contextMenu.defaultPrevented).toBe(true);
+		target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
 		expect(editor.state.doc.toString()).toBe(before);
 		expect(editor.dom.querySelector('.cm-tw-ctx')).not.toBeNull();
 	});
