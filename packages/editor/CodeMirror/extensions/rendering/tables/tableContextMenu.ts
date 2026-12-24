@@ -8,6 +8,7 @@ import { applyStructuralEdit } from './tableEditing';
 const menuClass = 'cm-tw-ctx';
 const highlightClass = 'cm-tw-hl';
 const activeItemClass = '-active';
+const navigationKeys = ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Escape'];
 
 type HighlightAxis = 'row' | 'column';
 
@@ -158,12 +159,12 @@ class TableContextMenu {
 
 		const entries: MenuEntry[] = [];
 		// On touch devices, taking focus from the editor would hide the on-screen keyboard and let a long press select cell text.
-		const keepEditorFocus = isTouchDevice(this.view);
+		let keepEditorFocus = isTouchDevice(this.view);
 		const focusElement = (element: HTMLElement) => {
 			// Focusing must not scroll, since scrolling closes the menu.
 			if (!keepEditorFocus) focus('tableContextMenu', element, { preventScroll: true });
 		};
-		// Tracked separately from DOM focus, which stays in the editor on touch devices.
+		// Tracked separately from DOM focus, which can stay in the editor on touch devices.
 		let activeEntry: MenuEntry | null = null;
 		const setActiveEntry = (entry: MenuEntry | null) => {
 			activeEntry?.element.classList.remove(activeItemClass);
@@ -181,7 +182,7 @@ class TableContextMenu {
 		};
 
 		// The menu is modal, so keys it doesn't use are ignored instead of reaching the editor.
-		menu.onkeydown = (event) => {
+		const onMenuKeyDown = (event: KeyboardEvent) => {
 			event.preventDefault();
 			event.stopPropagation();
 			const last = entries.length - 1;
@@ -192,6 +193,16 @@ class TableContextMenu {
 			else if (event.key === 'End') setActiveEntry(entries[last]);
 			else if ((event.key === 'Enter' || event.key === ' ') && activeEntry) activate(activeEntry);
 			else if (event.key === 'Escape') this.dismiss();
+		};
+		menu.onkeydown = onMenuKeyDown;
+
+		// Touch devices can have a hardware keyboard. The first key meant for the menu moves focus to it from the editor.
+		const onEditorKeyDown = (event: KeyboardEvent) => {
+			if (!keepEditorFocus || event.isComposing) return;
+			const activatesItem = activeEntry && ['Enter', ' '].includes(event.key);
+			if (!activatesItem && !navigationKeys.includes(event.key)) return;
+			keepEditorFocus = false;
+			onMenuKeyDown(event);
 		};
 
 		const onDismiss = () => this.dismiss();
@@ -227,6 +238,7 @@ class TableContextMenu {
 		if (menuRect.bottom > win.innerHeight) menu.style.top = `${win.innerHeight - menuRect.height - 4}px`;
 		focusElement(menu);
 
+		win.addEventListener('keydown', onEditorKeyDown, true);
 		win.addEventListener('blur', onDismiss);
 		doc.addEventListener('mousedown', onMouseDown, true);
 		// Capture catches scrolling in any parent, not just the window.
@@ -235,6 +247,7 @@ class TableContextMenu {
 			menu,
 			container,
 			removeListeners: () => {
+				win.removeEventListener('keydown', onEditorKeyDown, true);
 				win.removeEventListener('blur', onDismiss);
 				doc.removeEventListener('mousedown', onMouseDown, true);
 				win.removeEventListener('scroll', onDismiss, true);

@@ -10,6 +10,21 @@ const pressFocused = (key: string) => {
 	return event;
 };
 
+const withTouchDevice = (run: ()=> void) => {
+	const originalMatchMedia = window.matchMedia;
+	// Activating an item creates a new cell editor, which needs addListener.
+	window.matchMedia = query => ({
+		matches: query === '(pointer: coarse)',
+		addListener: () => {},
+		removeListener: () => {},
+	} as unknown as MediaQueryList);
+	try {
+		run();
+	} finally {
+		window.matchMedia = originalMatchMedia;
+	}
+};
+
 describe('tableContextMenu', () => {
 	afterEach(cleanupEditors);
 
@@ -91,9 +106,7 @@ describe('tableContextMenu', () => {
 	test('should highlight on hover while keeping focus in the cell editor on touch devices', async () => {
 		const editor = await createEditor(simpleTable);
 		const nested = openCellByClick(editor, 1, 0)!;
-		const originalMatchMedia = window.matchMedia;
-		window.matchMedia = jest.fn(() => ({ matches: true } as MediaQueryList));
-		try {
+		withTouchDevice(() => {
 			const menu = openContextMenu(editor, 1, 1)!;
 			// "Delete column"
 			const item = [...menu.querySelectorAll('.cm-tw-ctx-item')].pop()!;
@@ -102,9 +115,31 @@ describe('tableContextMenu', () => {
 			item.dispatchEvent(new MouseEvent('mouseleave'));
 			expect(editor.dom.querySelector('.cm-tw-hl')).toBeNull();
 			expect(nested.hasFocus).toBe(true);
-		} finally {
-			window.matchMedia = originalMatchMedia;
-		}
+		});
+	});
+
+	test.each([
+		{ label: 'activate an item reached with the arrow keys', hover: false, navigate: true, expectedLines: 4, expectedCell: '' },
+		{ label: 'activate a hovered item', hover: true, navigate: false, expectedLines: 4, expectedCell: '' },
+		{ label: 'reach the cell when no item is active', hover: false, navigate: false, expectedLines: 3, expectedCell: '\nx' },
+	])('pressing Enter on a touch device should $label', async ({ hover, navigate, expectedLines, expectedCell }) => {
+		const editor = await createEditor(simpleTable);
+		openCellByClick(editor, 1, 0)!.dispatch({ selection: { anchor: 0 } });
+		withTouchDevice(() => {
+			const menu = openContextMenu(editor, 1, 0)!;
+			// "Insert row above"
+			const firstItem = menu.querySelector('.cm-tw-ctx-item')!;
+			if (hover) firstItem.dispatchEvent(new MouseEvent('mouseenter'));
+			if (navigate) {
+				pressFocused('ArrowDown');
+				expect(document.activeElement).toBe(firstItem);
+			}
+			pressFocused('Enter');
+			expect(menu.isConnected).toBe(false);
+			expect(editor.state.doc.lines).toBe(expectedLines);
+			expect(cellEditor(editor)!.state.doc.toString()).toBe(expectedCell);
+			expect(cellEditor(editor)!.hasFocus).toBe(true);
+		});
 	});
 
 	test('closing should not take focus back from another element', async () => {
