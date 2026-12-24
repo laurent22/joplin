@@ -8957,7 +8957,7 @@ __metadata:
     nan: "npm:2.28.0"
     node-notifier: "npm:10.0.1"
     node-rsa: "npm:2.0.0"
-    onnxruntime-node: "npm:1.27.0"
+    onnxruntime-node: "npm:1.29.0"
     pdfjs-dist: "npm:3.11.174"
     pretty-bytes: "npm:5.6.0"
     re-resizable: "npm:6.11.2"
@@ -9184,7 +9184,7 @@ __metadata:
     "@types/react": "npm:19.1.10"
     "@types/react-redux": "npm:7.1.34"
     "@types/styled-components": "npm:5.1.32"
-    dompurify: "npm:3.4.15"
+    dompurify: "npm:3.4.16"
     jest: "npm:30.4.2"
     jest-environment-jsdom: "npm:30.4.1"
     orderedmap: "npm:2.1.1"
@@ -9330,7 +9330,7 @@ __metadata:
     node-notifier: "npm:10.0.1"
     node-persist: "npm:3.1.3"
     node-rsa: "npm:2.0.0"
-    onnxruntime-node: "npm:1.27.0"
+    onnxruntime-node: "npm:1.29.0"
     pdf-lib: "npm:1.17.1"
     pdfjs-dist: "npm:3.11.174"
     query-string: "npm:7.1.3"
@@ -9475,7 +9475,7 @@ __metadata:
     jest-environment-jsdom: "npm:30.4.1"
     json-stringify-safe: "npm:5.0.1"
     json5: "npm:2.2.3"
-    katex: "npm:0.18.7"
+    katex: "npm:0.18.9"
     markdown-it: "npm:13.0.2"
     markdown-it-abbr: "npm:1.0.4"
     markdown-it-anchor: "npm:5.3.0"
@@ -17270,17 +17270,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"adm-zip@npm:0.6.1":
+"adm-zip@npm:0.6.1, adm-zip@npm:^0.6.0":
   version: 0.6.1
   resolution: "adm-zip@npm:0.6.1"
   checksum: 10/072af04891b33a68aba6b6979d6eec56cbe8d5bca9a349c2e78f86cc64e872e75faf56341e20541c6ffd7bcfb931187157c24f141b97ad1f18ebd8bfacbcf437
-  languageName: node
-  linkType: hard
-
-"adm-zip@npm:^0.5.16":
-  version: 0.5.17
-  resolution: "adm-zip@npm:0.5.17"
-  checksum: 10/035ea96d04376c290bed3401b67d1a2a2654996450ec9056dccc0fb194cb6a956bf7ad388d2648b0e1775338a377805601deca4bcd689658dc1d39247a1e9bdd
   languageName: node
   linkType: hard
 
@@ -24561,15 +24554,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:3.4.15":
-  version: 3.4.15
-  resolution: "dompurify@npm:3.4.15"
+"dompurify@npm:3.4.16":
+  version: 3.4.16
+  resolution: "dompurify@npm:3.4.16"
   dependencies:
     "@types/trusted-types": "npm:^2.0.7"
   dependenciesMeta:
     "@types/trusted-types":
       optional: true
-  checksum: 10/159f592307578405c5217ba40ab467d4ac35f23eb20abc7f32b85698b8c1aff92f71b00c80779f891a8e463edafab05d9a4db53052d5c67005240ac4fff7fc72
+  checksum: 10/a571d0e2bede4f739666afd640398a86854abd27c71ce0724910249e2fd2ca7ddb8098a9ab579d3a5b39058419af694421f8fe859a81fd6d8acda16019a8ab9d
   languageName: node
   linkType: hard
 
@@ -33970,14 +33963,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:0.18.7":
-  version: 0.18.7
-  resolution: "katex@npm:0.18.7"
+"katex@npm:0.18.9":
+  version: 0.18.9
+  resolution: "katex@npm:0.18.9"
   dependencies:
     commander: "npm:^15.0.0"
   bin:
     katex: cli.js
-  checksum: 10/07d6f3ac1fd1f1b9db4186f2211ab31e10e54b9a5d23973786e99941a7b773934919f72be46e89603d002debbcd15d6bfb3244e1fe797893e39934a61df44bec
+  checksum: 10/b03a8deb34f0e6574153203aaffe3b6d2fb2c2ea29ac00140f548aa4eda2c776448633aaac804cd49b415826957bf157015dbd6827ad79b75de9d7e8035a0df2
   languageName: node
   linkType: hard
 
@@ -39605,21 +39598,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"onnxruntime-common@npm:1.27.0":
-  version: 1.27.0
-  resolution: "onnxruntime-common@npm:1.27.0"
-  checksum: 10/43ecc1a5b8e74e421d67241150ce1a438614fcb9e3b177cc51166e2642e05f1dab44d1b46916d3576e846248df4a7da002ec9de2f6434608bb73b41128947814
+"onnxruntime-common@npm:1.29.0":
+  version: 1.29.0
+  resolution: "onnxruntime-common@npm:1.29.0"
+  checksum: 10/5f878cb87b5c6de6084a64ea59885d55b054d3867cd8ba8bf4c88942ab851e8c7e2ceaeb5a58206432279ad5e43707d4e9859d80ccd97eff4d4c390365a5b741
   languageName: node
   linkType: hard
 
-"onnxruntime-node@npm:1.27.0":
-  version: 1.27.0
-  resolution: "onnxruntime-node@npm:1.27.0"
+"onnxruntime-node@npm:1.29.0":
+  version: 1.29.0
+  resolution: "onnxruntime-node@npm:1.29.0"
   dependencies:
-    adm-zip: "npm:^0.5.16"
+    adm-zip: "npm:^0.6.0"
     global-agent: "npm:^4.1.3"
-    onnxruntime-common: "npm:1.27.0"
-  checksum: 10/da253b69059adc25ec1daa1fe70833903e56ce3ceec8936779bb1e02bcaed39e9a3174b773500cfe0132d13fc89b1d99af7e2fe0867a785fc966997ca418af09
+    onnxruntime-common: "npm:1.29.0"
+  checksum: 10/13b5868a6cad2f76b9b18ba6227d39fd2072facaedf18e2f36de6649c693e2a604fdd405ba452d7b1f061846f0432ba7d694ba4c77ace828919878b95ed5cbd3
   conditions: (os=win32 | os=darwin | os=linux)
   languageName: node
   linkType: hard
