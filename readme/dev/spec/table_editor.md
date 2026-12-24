@@ -65,30 +65,16 @@ Only one cell can be open at a time, so multi-cursor editing isn't supported ins
 
 The extensions communicate using these effects and annotations on root editor transactions. When adding a new kind of table edit, check which ones it needs.
 
-| Name | Set by | Used by | Meaning |
-|---|---|---|---|
-| `openCellEffect` | Cell navigation, structural edits, `syncActiveCell`, undo/redo | Session, filters, `syncActiveCell` | Opens a cell. Its positions refer to the document after the transaction. |
-| `closeCellEffect` | Leaving a table, structural edits, `syncActiveCell`, undo/redo, cell editor | Session, filters, `syncActiveCell` | Closes the open cell. |
-| `cellRangeEffect` | Cell editor, layout filter (with `cellEditSpec`) | Session | The exact range of the cell after the edit. If there are several, the last one is used. |
-| `cellScopedEdit` | Cell editor, layout filter (with `cellEditSpec`), undo/redo | History, decorations | Outside the open cell, only padding, delimiters or the line after the table changed. The widget's DOM can be kept. |
-| `structuralTableEdit` | Structural edits, undo/redo | Session, filters, history, decorations, cell editor | The whole table was replaced. Positions from before the edit must not be mapped through it. |
-| `implicitCellOpen` | `syncActiveCell` | Cell editor | The cell was opened because the selection moved into it. It doesn't take focus from Find or from outside the editor. |
-| `cellSyncAnnotation` | Cell editor | Session, filters, `syncActiveCell`, IME handling, cell editor | The transaction copies a change between the root and cell editors, and must not be copied back. Also used on the cell editor's own transactions. |
-| `restoreCell` | History | History, `syncActiveCell` | The cell and selection to restore on undo and redo. |
-| `historySelection` | Undo/redo | Cell editor | The selection to apply once the cell has been reopened. |
+| Name | Meaning |
+|---|---|
+| `openCellEffect` | Opens a cell. Its positions refer to the document after the transaction. |
+| `closeCellEffect` | Closes the open cell. |
+| `cellRangeEffect` | The exact range of the cell after the edit. If there are several, the last one is used. |
+| `cellScopedEdit` | Outside the open cell, only padding, delimiters or the line after the table changed. The widget's DOM can be kept. |
+| `structuralTableEdit` | The whole table was replaced. Positions from before the edit must not be mapped through it. |
+| `implicitCellOpen` | The cell was opened because the selection moved into it. It doesn't take focus from Find or from outside the editor. |
+| `cellSyncAnnotation` | The transaction copies a change between the root and cell editors, and must not be copied back. Also used on the cell editor's own transactions. |
+| `restoreCell` | The cell and selection to restore on undo and redo. |
+| `historySelection` | The selection to apply once the cell has been reopened. |
 
-## Code
-
-In `packages/editor/CodeMirror`:
-
-- `extensions/rendering/renderTables.ts`: the table widget, and the list of extensions
-- `extensions/rendering/tables/activeCellState.ts`: the session, and most of the effects and annotations
-- `extensions/rendering/tables/tableSource.ts` and `tableIndex.ts`: find the tables in the document
-- `extensions/rendering/tables/cellEditor.ts`: mounts the cell editor and synchronises it with the root editor
-- `extensions/rendering/tables/cellText.ts`: converts between Markdown and the text shown in the cell editor
-- `extensions/rendering/tables/syncActiveCell.ts`: opens a cell when the selection moves into a table
-- `extensions/rendering/tables/tableTransactionFilters.ts`: escapes cell content and aligns the columns
-- `extensions/rendering/tables/tableHistoryExtension.ts`: restores the open cell on undo and redo
-- `extensions/rendering/tables/tableDecorationField.ts`: creates the widgets and decides when their DOM can be kept
-- `extensions/rendering/tables/tableSearchExtension.ts`: shows search matches inside tables
-- `utils/markdown/tableUtils.ts`: parses, edits and serialises tables, without depending on CodeMirror
+The code is in `packages/editor/CodeMirror/extensions/rendering/tables`, with the widget itself in `renderTables.ts` one level up.
