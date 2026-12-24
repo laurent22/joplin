@@ -9022,7 +9022,7 @@ __metadata:
     "@react-native-vector-icons/material-design-icons": "npm:13.1.4"
     "@react-native-vector-icons/material-icons": "npm:12.5.0"
     "@react-native/babel-preset": "npm:0.86.3"
-    "@react-native/jest-preset": "npm:0.86.3"
+    "@react-native/jest-preset": "npm:0.87.1"
     "@react-native/metro-config": "npm:0.86.3"
     "@react-native/typescript-config": "npm:0.87.1"
     "@sqlite.org/sqlite-wasm": "npm:3.46.0-build2"
@@ -12077,33 +12077,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/jest-preset@npm:0.86.3":
-  version: 0.86.3
-  resolution: "@react-native/jest-preset@npm:0.86.3"
+"@react-native/jest-preset@npm:0.87.1":
+  version: 0.87.1
+  resolution: "@react-native/jest-preset@npm:0.87.1"
   dependencies:
     "@jest/create-cache-key-function": "npm:^29.7.0"
-    "@react-native/js-polyfills": "npm:0.86.3"
+    "@react-native/js-polyfills": "npm:0.87.1"
     babel-jest: "npm:^29.7.0"
     jest-environment-node: "npm:^29.7.0"
     regenerator-runtime: "npm:^0.13.2"
   peerDependencies:
     react: ^19.2.3
-  checksum: 10/d39acb4188894891210b2e15e1e7092776d6b1a2f40a47414247277f6cfd051151077c0c82cdc69f1843fa652a8ba44517b105df8e13993c363c54fb3bb6ab50
-  languageName: node
-  linkType: hard
-
-"@react-native/jest-preset@patch:@react-native/jest-preset@npm%3A0.86.3#./.yarn/patches/@react-native-jest-preset-npm-0.86.3-a51ef574ba.patch::locator=root%40workspace%3A.":
-  version: 0.86.3
-  resolution: "@react-native/jest-preset@patch:@react-native/jest-preset@npm%3A0.86.3#./.yarn/patches/@react-native-jest-preset-npm-0.86.3-a51ef574ba.patch::version=0.86.3&hash=c031f7&locator=root%40workspace%3A."
-  dependencies:
-    "@jest/create-cache-key-function": "npm:^29.7.0"
-    "@react-native/js-polyfills": "npm:0.86.3"
-    babel-jest: "npm:^29.7.0"
-    jest-environment-node: "npm:^29.7.0"
-    regenerator-runtime: "npm:^0.13.2"
-  peerDependencies:
-    react: ^19.2.3
-  checksum: 10/2ce1eac30e482eb626d5017b0407477cc3830f2bbfe17fbe34be131bb0c0bbd100f39386282d11377f789062349057798ec17505321a9dfa7dbf55b7381a23bc
+  checksum: 10/8beb5659d70aa58be56b75f3ddf74d8e9f358ab9cf0e69eb0f8cdd91a34516470ef666268d148534a7a3c0a1b44df7446f66a6f4c4e378b51f6327037e57f6f9
   languageName: node
   linkType: hard
 
@@ -12118,6 +12103,13 @@ __metadata:
   version: 0.86.3
   resolution: "@react-native/js-polyfills@npm:0.86.3"
   checksum: 10/5e17bc2f5b638dd54800f749343ed5155d9a5e1076dc4a2d20a5e40079993d049d9e70681dcf62de215d7ad366ea7624a0999712b5a309763ccec86f4f25a749
+  languageName: node
+  linkType: hard
+
+"@react-native/js-polyfills@npm:0.87.1":
+  version: 0.87.1
+  resolution: "@react-native/js-polyfills@npm:0.87.1"
+  checksum: 10/18801f8ae70273723374011d275b751476c3280c7ed3738476acdf3834d9ce67ccac0effe5540d0f63122a7e0418bfc3e826f59d594422ef73a73725d516b603
   languageName: node
   linkType: hard
 
