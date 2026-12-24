@@ -1,13 +1,21 @@
+import { openSearchPanel, search } from '@codemirror/search';
 import { EditorView } from '@codemirror/view';
-import { focus } from '@joplin/lib/utils/focusHandler';
+import { blur, focus } from '@joplin/lib/utils/focusHandler';
 import { editorSettingsFacet, setEditorSettingsEffect } from '../../editorSettingsExtension';
 import { getActiveCell } from './activeCellState';
 import { cellEditor, cellElement, cleanupEditors, clickContextMenuItem, clickElement, createEditor, openCellByClick, openContextMenu, simpleTable, type } from '../../../testing/tableTestUtils';
 
-const pressFocused = (key: string) => {
-	const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+const pressFocused = (key: string, modifiers: KeyboardEventInit = {}) => {
+	const event = new KeyboardEvent('keydown', { ...modifiers, key, bubbles: true, cancelable: true });
 	document.activeElement!.dispatchEvent(event);
 	return event;
+};
+
+const openFind = (editor: EditorView) => {
+	// In jsdom, a second call is needed to focus the search input.
+	openSearchPanel(editor);
+	openSearchPanel(editor);
+	return editor.dom.querySelector<HTMLInputElement>('.cm-search input');
 };
 
 const withTouchDevice = (run: ()=> void) => {
@@ -122,7 +130,8 @@ describe('tableContextMenu', () => {
 		{ label: 'activate an item reached with the arrow keys', hover: false, navigate: true, expectedLines: 4, expectedCell: '' },
 		{ label: 'activate a hovered item', hover: true, navigate: false, expectedLines: 4, expectedCell: '' },
 		{ label: 'reach the cell when no item is active', hover: false, navigate: false, expectedLines: 3, expectedCell: '\nx' },
-	])('pressing Enter on a touch device should $label', async ({ hover, navigate, expectedLines, expectedCell }) => {
+		{ label: 'reach the cell with Shift held over a hovered item', hover: true, navigate: false, shiftKey: true, expectedLines: 3, expectedCell: '\nx' },
+	])('pressing Enter on a touch device should $label', async ({ hover, navigate, shiftKey, expectedLines, expectedCell }) => {
 		const editor = await createEditor(simpleTable);
 		openCellByClick(editor, 1, 0)!.dispatch({ selection: { anchor: 0 } });
 		withTouchDevice(() => {
@@ -134,11 +143,28 @@ describe('tableContextMenu', () => {
 				pressFocused('ArrowDown');
 				expect(document.activeElement).toBe(firstItem);
 			}
-			pressFocused('Enter');
+			pressFocused('Enter', { shiftKey });
 			expect(menu.isConnected).toBe(false);
 			expect(editor.state.doc.lines).toBe(expectedLines);
 			expect(cellEditor(editor)!.state.doc.toString()).toBe(expectedCell);
 			expect(cellEditor(editor)!.hasFocus).toBe(true);
+		});
+	});
+
+	test.each([
+		{ modifier: 'ctrlKey', key: 'Home' },
+		{ modifier: 'metaKey', key: 'End' },
+		{ modifier: 'altKey', key: 'ArrowDown' },
+		{ modifier: 'shiftKey', key: 'Home' },
+	])('on a touch device, $modifier with $key should leave focus in the cell', async ({ modifier, key }) => {
+		const editor = await createEditor(simpleTable);
+		const nested = openCellByClick(editor, 1, 0)!;
+		withTouchDevice(() => {
+			const menu = openContextMenu(editor, 1, 0)!;
+			pressFocused(key, { [modifier]: true });
+			expect(nested.hasFocus).toBe(true);
+			pressFocused('ArrowDown');
+			expect(document.activeElement).toBe(menu.querySelector('.cm-tw-ctx-item'));
 		});
 	});
 
@@ -148,10 +174,61 @@ describe('tableContextMenu', () => {
 		openContextMenu(editor, 1, 0);
 		const input = document.createElement('input');
 		document.body.appendChild(input);
-		focus('tableContextMenu.test', input);
-		window.dispatchEvent(new Event('blur'));
-		expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
-		expect(document.activeElement).toBe(input);
+		try {
+			focus('tableContextMenu.test', input);
+			expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
+			expect(document.activeElement).toBe(input);
+		} finally {
+			input.remove();
+		}
+	});
+
+	test('opening Find on a touch device should close the menu and not intercept its keys', async () => {
+		const editor = await createEditor(simpleTable, { extensions: [search()] });
+		openCellByClick(editor, 1, 0);
+		withTouchDevice(() => {
+			openContextMenu(editor, 1, 0);
+			const searchInput = openFind(editor);
+			expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
+			expect(document.activeElement).toBe(searchInput);
+			expect(pressFocused('Home').defaultPrevented).toBe(false);
+			expect(document.activeElement).toBe(searchInput);
+		});
+	});
+
+	test('on a touch device, opening the menu should only keep focus when it is in the editor', async () => {
+		const editor = await createEditor(simpleTable, { extensions: [search()] });
+		const searchInput = openFind(editor);
+		expect(document.activeElement).toBe(searchInput);
+		withTouchDevice(() => {
+			const menu = openContextMenu(editor, 1, 0)!;
+			expect(document.activeElement).toBe(menu);
+		});
+	});
+
+	test('a long press on an inactive cell should keep the menu open when Android refocuses the root editor', async () => {
+		const editor = await createEditor(`before\n\n${simpleTable}`);
+		focus('tableContextMenu.test', editor);
+		withTouchDevice(() => {
+			const menu = openContextMenu(editor, 1, 1)!;
+			blur('tableContextMenu.test', editor.contentDOM);
+			focus('tableContextMenu.test', editor);
+			expect(document.activeElement).toBe(editor.contentDOM);
+			expect(menu.isConnected).toBe(true);
+		});
+	});
+
+	test('on a touch device, keyboard navigation should still work when focus is in the root editor', async () => {
+		const editor = await createEditor(`before\n\n${simpleTable}`);
+		focus('tableContextMenu.test', editor);
+		withTouchDevice(() => {
+			const menu = openContextMenu(editor, 1, 0)!;
+			expect(document.activeElement).toBe(editor.contentDOM);
+			pressFocused('ArrowDown');
+			expect(document.activeElement).toBe(menu.querySelector('.cm-tw-ctx-item'));
+			pressFocused('Escape');
+			expect(editor.dom.querySelector('.cm-tw-ctx')).toBeNull();
+		});
 	});
 
 	test('a menu item should wait for a click and ignore right-clicks', async () => {

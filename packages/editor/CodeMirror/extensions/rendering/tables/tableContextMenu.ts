@@ -159,7 +159,7 @@ class TableContextMenu {
 
 		const entries: MenuEntry[] = [];
 		// On touch devices, taking focus from the editor would hide the on-screen keyboard and let a long press select cell text.
-		let keepEditorFocus = isTouchDevice(this.view);
+		let keepEditorFocus = isTouchDevice(this.view) && this.view.contentDOM.contains(doc.activeElement);
 		const focusElement = (element: HTMLElement) => {
 			// Focusing must not scroll, since scrolling closes the menu.
 			if (!keepEditorFocus) focus('tableContextMenu', element, { preventScroll: true });
@@ -199,6 +199,7 @@ class TableContextMenu {
 		// Touch devices can have a hardware keyboard. The first key meant for the menu moves focus to it from the editor.
 		const onEditorKeyDown = (event: KeyboardEvent) => {
 			if (!keepEditorFocus || event.isComposing) return;
+			if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
 			const activatesItem = activeEntry && ['Enter', ' '].includes(event.key);
 			if (!activatesItem && !navigationKeys.includes(event.key)) return;
 			keepEditorFocus = false;
@@ -206,8 +207,9 @@ class TableContextMenu {
 		};
 
 		const onDismiss = () => this.dismiss();
-		// Captured because the cell editor and "+" buttons stop mousedown propagation.
-		const onMouseDown = (event: MouseEvent) => {
+		const onOutsideInteraction = (event: Event) => {
+			// Android can blur and refocus the root editor between contextmenu and touchend.
+			if (keepEditorFocus && event.type === 'focusin' && event.target === this.view.contentDOM) return;
 			if (!menu.contains(event.target as Node)) this.dismiss();
 		};
 
@@ -240,7 +242,9 @@ class TableContextMenu {
 
 		win.addEventListener('keydown', onEditorKeyDown, true);
 		win.addEventListener('blur', onDismiss);
-		doc.addEventListener('mousedown', onMouseDown, true);
+		doc.addEventListener('focusin', onOutsideInteraction, true);
+		// Captured because the cell editor and "+" buttons stop mousedown propagation.
+		doc.addEventListener('mousedown', onOutsideInteraction, true);
 		// Capture catches scrolling in any parent, not just the window.
 		win.addEventListener('scroll', onDismiss, true);
 		this.current = {
@@ -249,7 +253,8 @@ class TableContextMenu {
 			removeListeners: () => {
 				win.removeEventListener('keydown', onEditorKeyDown, true);
 				win.removeEventListener('blur', onDismiss);
-				doc.removeEventListener('mousedown', onMouseDown, true);
+				doc.removeEventListener('focusin', onOutsideInteraction, true);
+				doc.removeEventListener('mousedown', onOutsideInteraction, true);
 				win.removeEventListener('scroll', onDismiss, true);
 			},
 		};
