@@ -157,6 +157,9 @@ class CellEditorPlugin {
 		const editor = this.mounted?.editor;
 		const cellFocused = !!editor && editor.root.activeElement === editor.contentDOM;
 		if (after && (settingsChanged || isHistory) && cellFocused) this.focusOnMount = true;
+		// CodeMirror only returns focus on close when its own panel has it, which is never the case for native Find.
+		const searchClosed = searchPanelOpen(update.startState) && !searchPanelOpen(update.state);
+		if (after && searchClosed && update.state.facet(editorSettingsFacet)?.useExternalSearch) this.focusOnMount = true;
 		const echo = update.transactions.length > 0 && update.transactions.every(tr => tr.annotation(cellSyncAnnotation));
 		const sameCell = before && after && before.opening === after.opening && !this.focusOnMount;
 		if (echo && sameCell && this.mounted) return;

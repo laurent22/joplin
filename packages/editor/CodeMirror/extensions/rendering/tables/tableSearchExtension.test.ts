@@ -103,7 +103,7 @@ describe('tableSearchExtension', () => {
 		expect(cellEditor(editor)!.hasFocus).toBe(true);
 	}));
 
-	test('should leave focus with external Find until the user clicks a cell', async () => {
+	test('should leave focus with external Find until it closes or the user clicks a cell', async () => {
 		const settings = { ...createEditorSettings(1), useExternalSearch: true };
 		const editor = await createEditor('| A | B |\n|---|---|\n| apple | pineapple |', {
 			settings,
@@ -121,6 +121,13 @@ describe('tableSearchExtension', () => {
 		expect(cellEditor(editor)!.state.doc.toString()).toBe('apple');
 		expect(cellEditor(editor)!.hasFocus).toBe(false);
 
+		closeSearchPanel(editor);
+		expect(cellEditor(editor)!.hasFocus).toBe(true);
+		expect(selected(cellEditor(editor)!)).toBe('apple');
+
+		blur('tableSearchExtension.test', cellEditor(editor)!.contentDOM);
+		openSearchPanel(editor);
+		expect(cellEditor(editor)!.hasFocus).toBe(false);
 		clickElement(cellElement(editor, 1, 1));
 		expect(searchPanelOpen(editor.state)).toBe(true);
 		expect(cellEditor(editor)!.hasFocus).toBe(true);

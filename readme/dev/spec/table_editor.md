@@ -51,7 +51,7 @@ Highlighting is best-effort. Rendered tables and the nested cell editor have dif
 - In the open cell, the current match is selected and the others are tinted.
 - Matches that extend beyond one cell's content are not highlighted. Navigating to one outlines its first cell.
 
-Closing Find clears the highlights and cell outlines.
+Closing Find clears the highlights and cell outlines. If a cell is open, it receives the focus.
 
 ### Navigation
 
