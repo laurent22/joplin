@@ -12,6 +12,8 @@ The note's Markdown is the only source of truth. The widget is a rendering of it
 
 Only top-level tables are rendered. Tables nested in a list or blockquote stay as Markdown, since rewriting them would lose their prefixes.
 
+A new table is rendered once the cursor leaves its delimiter row. The row is valid Markdown from its first dash, so rendering it sooner would send the remaining keystrokes to a cell. Lines being composed with an IME also stay as Markdown, since replacing the text under a composition can crash CodeMirror. `pendingLineField` tracks the line being edited.
+
 ## Editing a cell
 
 1. The cell editor forwards the change to the root editor. Line breaks become `<br>` and pipes are escaped.

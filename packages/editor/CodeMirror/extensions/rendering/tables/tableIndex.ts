@@ -2,7 +2,7 @@ import { syntaxTree } from '@codemirror/language';
 import { EditorState, StateField, Transaction } from '@codemirror/state';
 import { TableSource, TextRange } from '../../../utils/markdown/tableUtils';
 import { getActiveCell } from './activeCellState';
-import { composingLineEnd, findTableRange, getTableRange, readTableSource, tableTreeReady } from './tableSource';
+import { pendingLineField, findTableRange, getTableRange, readTableSource, tableTreeReady } from './tableSource';
 
 type ReadTable = (range: TextRange)=> TableSource | null;
 
@@ -41,8 +41,8 @@ export const tableIndexField = StateField.define<readonly TableSource[]>({
 	update(previous, tr) {
 		const treeChanged = syntaxTree(tr.state) !== syntaxTree(tr.startState);
 		// The field is missing from the start state when table editing has just been enabled.
-		const compositionChanged = tr.startState.field(composingLineEnd, false) !== tr.state.field(composingLineEnd);
-		if (!tr.docChanged && !treeChanged && !compositionChanged && !releasesTable(tr)) return previous;
+		const pendingLineChanged = tr.startState.field(pendingLineField, false) !== tr.state.field(pendingLineField);
+		if (!tr.docChanged && !treeChanged && !pendingLineChanged && !releasesTable(tr)) return previous;
 
 		const unchanged = new Map<number, TableSource>();
 		for (const table of previous) {
@@ -57,7 +57,7 @@ export const tableIndexField = StateField.define<readonly TableSource[]>({
 		const same = tables.length === previous.length && tables.every((table, i) => table === previous[i]);
 		return same ? previous : tables;
 	},
-	provide: () => composingLineEnd,
+	provide: () => pendingLineField,
 });
 
 // Shared so that callers can compare the result by identity.

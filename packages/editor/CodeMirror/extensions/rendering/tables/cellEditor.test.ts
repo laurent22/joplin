@@ -1,6 +1,6 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
-import { cursorDocStart, undo } from '@codemirror/commands';
+import { cursorDocStart, deleteCharBackward, undo } from '@codemirror/commands';
 import { openSearchPanel, search, searchPanelOpen } from '@codemirror/search';
 import { getActiveCell } from './activeCellState';
 import { toggleBolded } from '../../../editorCommands/markdownCommands';
@@ -90,6 +90,36 @@ describe('cellEditor', () => {
 		editor.dispatch({ selection: { anchor: editor.state.doc.length } });
 		expect(editor.dom.querySelectorAll('.cm-tw tr')).toHaveLength(3);
 		expect(cellEditor(editor)).toBeNull();
+	});
+
+	test.each([
+		['typing', 'input.type'],
+		['composing', 'input.type.compose'],
+	])('should not render a new table when %s its delimiter row, until the cursor leaves the line', async (_name, userEvent) => {
+		const header = '| a | b |\n';
+		const editor = await createEditor(header, { expectedTags: [] });
+		editor.dispatch({ selection: { anchor: header.length } });
+		for (const char of '| --- | --- |') {
+			editor.dispatch({ ...editor.state.replaceSelection(char), userEvent });
+			expect(editor.dom.querySelector('.cm-tw')).toBeNull();
+		}
+		deleteCharBackward(editor);
+		expect(editor.dom.querySelector('.cm-tw')).toBeNull();
+		editor.dispatch({ ...editor.state.replaceSelection('|'), userEvent });
+		expect(editor.state.doc.toString()).toBe(`${header}| --- | --- |`);
+
+		editor.dispatch({ ...editor.state.replaceSelection('\n'), userEvent: 'input' });
+		expect(editor.dom.querySelectorAll('.cm-tw tr')).toHaveLength(1);
+		expect(cellEditor(editor)).toBeNull();
+	});
+
+	test('should not render a new table when composing its header, until the cursor leaves the line', async () => {
+		const editor = await createEditor('\n| --- | --- |\n\nAfter', { expectedTags: [] });
+		editor.dispatch({ ...editor.state.replaceSelection('| あ | い |'), userEvent: 'input.type.compose' });
+		expect(editor.dom.querySelector('.cm-tw')).toBeNull();
+
+		editor.dispatch({ selection: { anchor: editor.state.doc.length } });
+		expect(editor.dom.querySelectorAll('.cm-tw tr')).toHaveLength(1);
 	});
 
 	test('should extend the table when a leading pipe follows indentation', async () => {

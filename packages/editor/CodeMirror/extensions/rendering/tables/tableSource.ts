@@ -6,16 +6,25 @@ import { resolveTableSource, TextRange } from '../../../utils/markdown/tableUtil
 // Marks root transactions forwarded from the cell editor, so they are not echoed back.
 export const cellSyncAnnotation = Annotation.define<boolean>();
 
-// Replacing the line under an IME removes its DOM. CodeMirror doesn't send a final
-// composition transaction, so defer the row until the next edit or the cursor leaves.
-export const composingLineEnd = StateField.define<number | null>({
+interface PendingLine {
+	to: number;
+	composing: boolean;
+}
+
+// Replacing the line under an IME removes its DOM, which can corrupt CodeMirror's view. CodeMirror doesn't
+// send a final composition transaction, so the line stays pending until the next edit or the cursor leaves.
+export const pendingLineField = StateField.define<PendingLine | null>({
 	create: () => null,
 	update(previous, tr) {
-		if (tr.isUserEvent('input.type.compose') && !tr.annotation(cellSyncAnnotation)) {
-			return tr.newDoc.lineAt(tr.newSelection.main.head).to;
+		if (tr.annotation(cellSyncAnnotation)) return tr.docChanged ? null : previous;
+		const lineEnd = tr.newDoc.lineAt(tr.newSelection.main.head).to;
+		if (tr.isUserEvent('input.type')) {
+			return { to: lineEnd, composing: tr.isUserEvent('input.type.compose') };
 		}
-		if (tr.docChanged || previous === null) return null;
-		return tr.newDoc.lineAt(tr.newSelection.main.head).to === previous ? previous : null;
+		if (!previous) return null;
+		const previousEnd = tr.newDoc.lineAt(tr.changes.mapPos(previous.to, -1)).to;
+		if (previousEnd !== lineEnd) return null;
+		return tr.docChanged ? { to: lineEnd, composing: false } : previous;
 	},
 });
 
@@ -42,10 +51,14 @@ export const getTableRange = (state: EditorState, node: SyntaxNode) => {
 	const delimiter = node.getChild('TableDelimiter');
 	if (!delimiter) return null;
 	const { doc } = state;
-	const deferredRowEnd = state.field(composingLineEnd, false);
+	const pending = state.field(pendingLineField, false);
+	// A delimiter row is valid from its first dash, so wait for the cursor to leave before replacing it.
+	if (pending?.to === delimiter.to) return null;
+	const composingEnd = pending?.composing ? pending.to : null;
+	if (composingEnd === doc.lineAt(node.from).to) return null;
 	let to = delimiter.to;
 	for (let row = delimiter.nextSibling; row; row = row.nextSibling) {
-		if (row.name !== 'TableRow' || row.to === deferredRowEnd || !row.getChild('TableDelimiter')) break;
+		if (row.name !== 'TableRow' || row.to === composingEnd || !row.getChild('TableDelimiter')) break;
 		to = row.to;
 	}
 
