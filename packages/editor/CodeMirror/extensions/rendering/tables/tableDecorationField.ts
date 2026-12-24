@@ -2,7 +2,7 @@ import { Decoration, DecorationSet, EditorView, WidgetType } from '@codemirror/v
 import { ChangeDesc, EditorState, MapMode, StateField, Transaction } from '@codemirror/state';
 import { editorSettingsFacet } from '../../editorSettingsExtension';
 import { TableSource } from '../../../utils/markdown/tableUtils';
-import { getActiveCell, isCellScopedEdit, structuralTableEdit } from './activeCellState';
+import { getActiveCell, isCellScopedEdit, rangeInCell, structuralTableEdit } from './activeCellState';
 import { getTables } from './tableIndex';
 
 type CreateTableWidget = (source: TableSource, state: EditorState, previous: WidgetType | undefined, reuseActiveDOM: boolean)=> WidgetType;
@@ -54,10 +54,9 @@ const canReuseActiveDOM = (tr: Transaction) => {
 	if (isCellScopedEdit(tr)) return true;
 
 	let safe = true;
-	tr.changes.iterChangedRanges((fromA, toA) => {
-		const inCell = fromA >= before.from && toA <= before.to;
-		const outsideTable = toA < before.tableFrom || fromA > before.tableTo;
-		if (!inCell && !outsideTable) safe = false;
+	tr.changes.iterChangedRanges((from, to) => {
+		const outsideTable = to < before.tableFrom || from > before.tableTo;
+		if (!rangeInCell({ from, to }, before) && !outsideTable) safe = false;
 	});
 	return safe;
 };

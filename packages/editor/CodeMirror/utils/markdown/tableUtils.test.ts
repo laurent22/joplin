@@ -112,10 +112,6 @@ describe('tableUtils', () => {
 		expect(generateTable(0, 2)).toBe('|     |     |\n| --- | --- |');
 	});
 
-	test.each([[1.5, 2], [2, 2.5], [0, 0], [-1, 2]])('generateTable should reject %p rows and %p columns', (rows, columns) => {
-		expect(() => generateTable(rows, columns)).toThrow(RangeError);
-	});
-
 	test('cellAtPosition should use absolute positions and the actual width of each row', () => {
 		const source = resolveTableSource('| long header | b |\n|---|---|\n| x |', 10)!;
 		const separator = source.from + source.rows[0].cells[0].gapTo;

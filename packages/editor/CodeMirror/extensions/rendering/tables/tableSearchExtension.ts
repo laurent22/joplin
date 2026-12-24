@@ -165,8 +165,6 @@ class MatchHighlights {
 	public destroy() {
 		this.clear();
 		this.outlined?.classList.remove(currentMatchClass);
-		this.outlined = null;
-		this.lastCell = null;
 	}
 }
 

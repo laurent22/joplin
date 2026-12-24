@@ -383,20 +383,16 @@ const emptyRow = (colCount: number) => {
 	return { cells: new Array(colCount).fill(null).map(() => ({ content: '' })) };
 };
 
-// Insert a new empty row after the given index.
-// Use afterIndex = -1 to insert at the beginning of the body.
-const addRow = (table: Table, afterIndex: number) => {
+// Row indices are 0-based body indices.
+const addRow = (table: Table, insertAt: number) => {
 	const colCount = table.header.cells.length;
 	const newBody = [...table.body];
-	newBody.splice(afterIndex + 1, 0, emptyRow(colCount));
+	newBody.splice(insertAt, 0, emptyRow(colCount));
 
 	return { ...table, body: newBody };
 };
 
-// Insert a new empty column after the given index.
-// Use afterIndex = -1 to insert at the beginning.
-const addColumn = (table: Table, afterIndex: number) => {
-	const insertAt = afterIndex + 1;
+const addColumn = (table: Table, insertAt: number) => {
 	const emptyCell = () => ({ content: '' });
 
 	const newHeader: TableRow = {
@@ -424,9 +420,6 @@ const deleteRow = (table: Table, rowIndex: number) => {
 };
 
 const deleteColumn = (table: Table, colIndex: number) => {
-	const colCount = table.header.cells.length;
-	if (colIndex < 0 || colIndex >= colCount) return null;
-
 	const newHeader: TableRow = {
 		cells: table.header.cells.filter((_, i) => i !== colIndex),
 	};
@@ -486,12 +479,12 @@ export const editTable = (source: TableSource, { row, column }: CellLocation, ac
 	case 'insertRowBelow': {
 		const nextRow = action === 'insertRowAbove' ? row : row + 1;
 		if (nextRow === 0) return null;
-		return { text: serializeTable(addRow(table, nextRow - 2)), opensCell: true, target: { row: nextRow, column } };
+		return { text: serializeTable(addRow(table, nextRow - 1)), opensCell: true, target: { row: nextRow, column } };
 	}
 	case 'insertColumnLeft':
 	case 'insertColumnRight': {
 		const nextColumn = action === 'insertColumnLeft' ? column : column + 1;
-		return { text: serializeTable(addColumn(table, nextColumn - 1)), opensCell: true, target: { row, column: nextColumn } };
+		return { text: serializeTable(addColumn(table, nextColumn)), opensCell: true, target: { row, column: nextColumn } };
 	}
 	case 'moveRowUp':
 	case 'moveRowDown': {
@@ -520,21 +513,10 @@ export const editTable = (source: TableSource, { row, column }: CellLocation, ac
 	}
 };
 
-// ---------------------------------------------------------------------------
-// Table generation
-// ---------------------------------------------------------------------------
-
-// Generate a new empty Markdown table with the specified dimensions.
 export const generateTable = (rows: number, columns: number) => {
-	if (!Number.isInteger(columns) || columns <= 0) throw new RangeError('columns must be a positive integer');
-	if (!Number.isInteger(rows) || rows < 0) throw new RangeError('rows must be a non-negative integer');
-
 	const header = emptyRow(columns);
 	const alignments = new Array(columns).fill(ColumnAlignment.None);
-	const body: TableRow[] = [];
-	for (let i = 0; i < rows; i++) {
-		body.push(emptyRow(columns));
-	}
+	const body = new Array(rows).fill(null).map(() => emptyRow(columns));
 
 	return serializeTable({ header, alignments, body });
 };
