@@ -1,7 +1,7 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { cursorDocStart, undo } from '@codemirror/commands';
-import { closeSearchPanel, openSearchPanel, search } from '@codemirror/search';
+import { closeSearchPanel, openSearchPanel, search, searchPanelOpen } from '@codemirror/search';
 import { getActiveCell } from './activeCellState';
 import { toggleBolded } from '../../../editorCommands/markdownCommands';
 import { tableAddRow } from '../../../editorCommands/tableCommands';
@@ -550,15 +550,27 @@ describe('cellEditor', () => {
 		expect(editor.hasFocus).toBe(true);
 	});
 
-	test('opening the search panel should close the active cell, and closing the panel should reopen and focus it', async () => {
+	test('closing Find should return focus to the same cell editor', async () => {
 		const editor = await createEditor(simpleTable, { extensions: [search()] });
 		openCellByClick(editor, 1, 0);
+		const nested = cellEditor(editor);
 		openSearchPanel(editor);
 		focus('cellEditor.test', editor.dom.querySelector('.cm-search input'));
-		expect(cellEditor(editor)).toBeNull();
-
+		expect(cellEditor(editor)).toBe(nested);
 		closeSearchPanel(editor);
+		expect(cellEditor(editor)).toBe(nested);
 		expect(cellEditor(editor)?.hasFocus).toBe(true);
+	});
+
+	test('pressing Escape in a cell should close Find and keep the cell focused', async () => {
+		const editor = await createEditor(simpleTable, { extensions: [search()] });
+		openSearchPanel(editor);
+		openCellByClick(editor, 1, 0);
+		const nested = cellEditor(editor)!;
+		pressKey(nested, 'Escape');
+		expect(searchPanelOpen(editor.state)).toBe(false);
+		expect(cellEditor(editor)).toBe(nested);
+		expect(nested.hasFocus).toBe(true);
 	});
 
 	test('a command that focuses the root and then edits it should leave the cursor where the command put it', async () => {

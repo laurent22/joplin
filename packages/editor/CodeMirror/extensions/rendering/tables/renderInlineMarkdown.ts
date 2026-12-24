@@ -48,6 +48,47 @@ const wrappers = new Map<string, string>([
 // text node counts characters, while a caret in an element counts child nodes.
 const sourceRanges = new WeakMap<Node, TextRange>();
 
+// The innermost rendered element, such as a link, whose source contains the match. Defaults to `parent`.
+const elementContaining = (parent: HTMLElement, match: TextRange) => {
+	let element = parent;
+	for (;;) {
+		const child = [...element.children].find((child): child is HTMLElement => {
+			const source = sourceRanges.get(child);
+			return !!source && source.from <= match.from && source.to >= match.to && !!child.textContent;
+		});
+		if (!child) return element;
+		element = child;
+	}
+};
+
+// Both matches and rendered text nodes are in source order. Hidden markup has no text node.
+export const renderedMatchRanges = (parent: HTMLElement, matches: TextRange[]) => {
+	const doc = parent.ownerDocument;
+	const walker = doc.createTreeWalker(parent, NodeFilter.SHOW_TEXT);
+	const ranges: Range[] = [];
+	let node = walker.nextNode();
+	const hiddenIn = new Set<HTMLElement>();
+	for (const match of matches) {
+		const before = ranges.length;
+		while (node) {
+			const source = sourceRanges.get(node);
+			if (source && source.to > match.from) {
+				// Escaped characters retain their leading backslash in the source range only.
+				const start = source.to - node.nodeValue!.length;
+				if (start >= match.to) break;
+				const range = doc.createRange();
+				range.setStart(node, Math.max(0, match.from - start));
+				range.setEnd(node, Math.min(source.to, match.to) - start);
+				ranges.push(range);
+				if (source.to > match.to) break;
+			}
+			node = walker.nextNode();
+		}
+		if (before === ranges.length) hiddenIn.add(elementContaining(parent, match));
+	}
+	return { ranges, hiddenIn };
+};
+
 export const cellOffsetAtPoint = (cell: HTMLElement, x: number, y: number) => {
 	const doc = cell.ownerDocument;
 	const caret = doc.caretPositionFromPoint?.(x, y);

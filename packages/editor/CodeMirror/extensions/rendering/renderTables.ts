@@ -367,7 +367,6 @@ const renderTables = (context: RenderedContentContext) => {
 		tableTheme,
 		activeCellField,
 		tableIndexField,
-		tableSearchExtension(),
 		tableTransactionFilters,
 		tableHistoryExtension,
 		decorations,
@@ -377,6 +376,7 @@ const renderTables = (context: RenderedContentContext) => {
 		tableContextFacet.of(context),
 		referenceLinkStateField,
 		cellEditorPlugin,
+		tableSearchExtension,
 		selectionHighlight,
 		EditorView.domEventHandlers({
 			mousedown: (event, view) => exitAtDocumentEdge(view, event),

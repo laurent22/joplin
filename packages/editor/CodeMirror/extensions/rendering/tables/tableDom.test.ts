@@ -1,5 +1,4 @@
 import { redo, undo } from '@codemirror/commands';
-import { closeSearchPanel, openSearchPanel } from '@codemirror/search';
 import { cellEditor, cleanupEditors, createEditor, nextFrame, openCellByClick, simpleTable, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
 import { applyStructuralEdit } from './tableEditing';
 
@@ -44,39 +43,21 @@ describe('tableDom', () => {
 		expect(scrollOffsets()).toEqual([40, 90]);
 	});
 
-	test('should preserve each table\'s horizontal scroll and height while the search panel shows source', async () => {
-		const { editor, tables, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}\n\n${simpleTable}`, [40, 90]);
-		for (const table of tables()) Object.defineProperty(table, 'offsetHeight', { value: 500, configurable: true });
-
-		openSearchPanel(editor);
-		expect(tables()).toHaveLength(0);
-		withoutParseTimeout(() => editor.dispatch({ changes: { from: 0, insert: 'Edited ' } }));
-		closeSearchPanel(editor);
-		expect(scrollOffsets()).toEqual([40, 90]);
-		expect(editor.contentHeight).toBeGreaterThanOrEqual(1000);
-	});
-
 	test.each([
-		{ edit: 'inserting a paragraph at the table start', searching: true, changes: { from: 7, insert: 'New paragraph\n\n' } },
-		{ edit: 'inserting a paragraph at the table start', searching: false, changes: { from: 7, insert: 'New paragraph\n\n' } },
-		{ edit: 'deleting the preceding newline', searching: true, changes: { from: 6, to: 7 } },
-		{ edit: 'deleting the preceding newline', searching: false, changes: { from: 6, to: 7 } },
-	])('should preserve table state after $edit (searching: $searching)', async ({ searching, changes }) => {
+		{ edit: 'inserting a paragraph at the table start', changes: { from: 7, insert: 'New paragraph\n\n' } },
+		{ edit: 'deleting the preceding newline', changes: { from: 6, to: 7 } },
+	])('should preserve table state after $edit', async ({ changes }) => {
 		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${simpleTable}\n\n${simpleTable}`, [40, 90]);
 
-		if (searching) openSearchPanel(editor);
 		withoutParseTimeout(() => editor.dispatch({ changes }));
-		if (searching) closeSearchPanel(editor);
 		expect(scrollOffsets()).toEqual([40, 90]);
 	});
 
-	test.each([true, false])('should not transfer state between tables when replacing both (searching: %s)', async searching => {
+	test('should not transfer state between tables when replacing both', async () => {
 		const bothTables = `${simpleTable}\n\n${simpleTable}`;
 		const { editor, scrollOffsets } = await createScrolledTables(`Intro\n\n${bothTables}`, [40, 90]);
 
-		if (searching) openSearchPanel(editor);
 		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, to: 7 + bothTables.length, insert: bothTables } }));
-		if (searching) closeSearchPanel(editor);
 		expect(scrollOffsets()).toEqual([40, 0]);
 	});
 

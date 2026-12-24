@@ -1,4 +1,3 @@
-import { searchPanelOpen } from '@codemirror/search';
 import { Annotation, ChangeSet, EditorState, MapMode, StateEffect, StateField, Transaction } from '@codemirror/state';
 import { CellLocation, TableSource, TextRange } from '../../../utils/markdown/tableUtils';
 import { setNoteIdEffect } from '../../selectedNoteIdExtension';
@@ -25,16 +24,40 @@ const sessionCell = (table: TableSource, { row, column }: CellLocation) => {
 	return line.cells[column] ?? { gapFrom: end, gapTo: end, contentFrom: end, contentTo: end };
 };
 
-export const createCellSession = (table: TableSource, target: CellLocation) => {
+const cellContentRange = (table: TableSource, target: CellLocation) => {
 	const cell = sessionCell(table, target);
-	if (!cell) return null;
+	return cell && { from: table.from + cell.contentFrom, to: table.from + cell.contentTo };
+};
+
+// Search matches arrive in source order, so each row and cell only needs to be passed once.
+export const createCellCursor = (table: TableSource) => {
+	let row = 0;
+	let column = 0;
+	return (range: TextRange) => {
+		const offset = range.from - table.from;
+		while (row < table.rows.length && offset > table.rows[row].lineTo) {
+			row++;
+			column = 0;
+		}
+		const line = table.rows[row];
+		// The delimiter row has no rendered cells.
+		if (!line || offset < line.lineFrom) return null;
+		while (column < line.cells.length && offset > line.cells[column].gapTo) column++;
+		if (column === line.cells.length) return null;
+		const content = cellContentRange(table, { row, column });
+		return content && rangeInCell(range, content) ? { row, column, ...content } : null;
+	};
+};
+
+export const createCellSession = (table: TableSource, target: CellLocation) => {
+	const range = cellContentRange(table, target);
+	if (!range) return null;
 	return {
 		tableFrom: table.from,
 		tableTo: table.to,
 		row: target.row,
 		column: target.column,
-		from: table.from + cell.contentFrom,
-		to: table.from + cell.contentTo,
+		...range,
 		opening: {},
 	};
 };
@@ -74,8 +97,8 @@ const isSessionValid = (state: EditorState, session: ActiveCellSession) => {
 	return isLayout(table.text.slice(cell.gapFrom, from)) && isLayout(table.text.slice(to, cell.gapTo));
 };
 
-export const rangeInCell = (range: TextRange, session: ActiveCellSession) => {
-	return range.from >= session.from && range.to <= session.to;
+export const rangeInCell = (range: TextRange, cell: TextRange) => {
+	return range.from >= cell.from && range.to <= cell.to;
 };
 
 export const changesInCell = (changes: ChangeSet, session: ActiveCellSession) => {
@@ -126,7 +149,6 @@ export const mapSession = (session: ActiveCellSession, tr: Transaction) => {
 export const activeCellField = StateField.define<ActiveCellSession | null>({
 	create: () => null,
 	update(session, tr) {
-		if (searchPanelOpen(tr.state)) return null;
 		let explicit: ActiveCellSession | null | undefined;
 		for (const effect of tr.effects) {
 			if (effect.is(openCellEffect)) explicit = effect.value;

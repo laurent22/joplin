@@ -32,6 +32,11 @@ export const cellElementAt = (container: Element, { row, column }: CellLocation)
 	return container.querySelector('table')?.rows[row]?.cells[column] ?? null;
 };
 
+export const findTableCell = (view: EditorView, tableFrom: number, location: CellLocation) => {
+	const container = findTableContainer(view, tableFrom);
+	return container && cellElementAt(container, location);
+};
+
 // Shared by successive widgets for the same table to carry height and horizontal scroll
 // across rebuilds, including history and direct document edits. CodeMirror asks for the
 // replacement's height and builds its DOM before removing the old widget.

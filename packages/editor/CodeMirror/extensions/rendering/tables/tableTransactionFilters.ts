@@ -6,6 +6,8 @@ import { cellEditSpec, changesInCell, closeCellEffect, getActiveCell, mapSession
 import { cellEncodingChanges } from './cellText';
 
 const resolveCellEdit = (tr: Transaction) => {
+	// Find and Replace edits the Markdown source directly, without normalizing the table.
+	if (tr.isUserEvent('input.replace')) return null;
 	if (!tr.docChanged || tr.annotation(structuralTableEdit) || tr.effects.some(e => e.is(openCellEffect) || e.is(closeCellEffect))) return null;
 	const session = getActiveCell(tr.startState);
 	if (!session || !changesInCell(tr.changes, session)) return null;

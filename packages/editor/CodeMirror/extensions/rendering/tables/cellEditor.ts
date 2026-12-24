@@ -1,6 +1,6 @@
 import { EditorSelection, EditorState, Prec, SelectionRange, Transaction, TransactionSpec } from '@codemirror/state';
-import { findNext, openSearchPanel, searchKeymap } from '@codemirror/search';
-import { Command, EditorView, KeyBinding, keymap, ViewPlugin, ViewUpdate } from '@codemirror/view';
+import { closeSearchPanel, findNext, getSearchQuery, openSearchPanel, search, searchKeymap, searchPanelOpen, setSearchQuery } from '@codemirror/search';
+import { Command, EditorView, KeyBinding, keymap, panels, ViewPlugin, ViewUpdate } from '@codemirror/view';
 import { closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
 import { emacsStyleKeymap, historyKeymap, insertNewline, redo, standardKeymap, undo } from '@codemirror/commands';
 import { highlightingFor, syntaxHighlighting } from '@codemirror/language';
@@ -22,7 +22,7 @@ import { historySelection } from './tableHistoryExtension';
 import { cellText, cellTextFilter } from './cellText';
 import inlineRenderingExtensions from '../inlineRenderingExtensions';
 import renderInlineMarkdown from './renderInlineMarkdown';
-import { cellElementAt, cellTextClass, findTableContainer, getContainerFrom, tableContainerClass, tableSourceForContainer } from './tableDom';
+import { cellTextClass, findTableCell, getContainerFrom, tableContainerClass, tableSourceForContainer } from './tableDom';
 import { followLinkAt, isLinkClick } from './tableLinks';
 
 export const activeCellClass = 'cm-tw-active';
@@ -46,6 +46,10 @@ const cellEditorTheme = EditorView.theme({
 	// Let revealed link destinations wrap without widening the column.
 	'& .tok-url': { overflowWrap: 'anywhere' },
 });
+
+// Reuse CodeMirror's highlighter for the cell's local text. Search navigation
+// and replacement still operate on the root document.
+const cellSearch = search({ createPanel: view => ({ dom: view.dom.ownerDocument.createElement('div') }) });
 
 // Registered on the root editor: its theme (content padding, max width) and drawSelection's
 // caret and selection hiding also match the nested editor, so these must outrank them.
@@ -107,6 +111,10 @@ class CellEditorPlugin {
 		};
 	}
 
+	public get mountedCell() {
+		return this.mounted?.cell;
+	}
+
 	public coordsInWidget(container: HTMLElement, pos: number, side: number) {
 		const session = getActiveCell(this.view.state);
 		const mounted = session && this.mountedCellFor(session);
@@ -121,9 +129,7 @@ class CellEditorPlugin {
 	public update(update: ViewUpdate) {
 		const before = getActiveCell(update.startState);
 		const after = getActiveCell(update.state);
-		// With Find open no cell is active, but history still needs to place the root cursor.
-		const restoresSelection = update.transactions.some(tr => tr.effects.some(effect => effect.is(historySelection)));
-		if (!before && !after && !restoresSelection) return;
+		if (!before && !after) return;
 		// CodeMirror's drop handler can focus the cell before moving the selection outside it.
 		if (!after && update.selectionSet && this.mounted?.editor.hasFocus) this.restoreRootFocus = true;
 		for (const tr of update.transactions) {
@@ -135,18 +141,22 @@ class CellEditorPlugin {
 				this.focusOnMount = false;
 			} else if (session.opening !== getActiveCell(tr.startState)?.opening || tr.annotation(structuralTableEdit)) {
 				const active = this.view.dom.ownerDocument.activeElement;
-				const background = (history || !!tr.annotation(implicitCellOpen)) && this.hasExternalFocus(active);
-				this.focusOnMount = !background;
+				const implicit = !!tr.annotation(implicitCellOpen);
+				// Native Find has no focused DOM input, so `hasExternalFocus` can't detect it.
+				const externalSearch = implicit && searchPanelOpen(tr.state) && !!tr.state.facet(editorSettingsFacet)?.useExternalSearch;
+				const background = (history || implicit) && this.hasExternalFocus(active);
+				this.focusOnMount = !background && !externalSearch;
 			}
 			const selection = tr.effects.find(effect => effect.is(historySelection));
 			if (selection) this.restoredSelection = selection.value;
 		}
-		// A settings change rebuilds the table DOM after this update, which would drop focus from the cell.
+		// Settings changes, undo and redo can rebuild the table DOM after this update, which would drop focus from the cell.
 		const settingsChanged = update.startState.facet(editorSettingsFacet) !== update.state.facet(editorSettingsFacet);
+		const isHistory = update.transactions.some(tr => tr.isUserEvent('undo') || tr.isUserEvent('redo'));
 		// Unlike `hasFocus`, this also holds while the window is in the background (e.g. when the system theme changes).
 		const editor = this.mounted?.editor;
 		const cellFocused = !!editor && editor.root.activeElement === editor.contentDOM;
-		if (after && settingsChanged && cellFocused) this.focusOnMount = true;
+		if (after && (settingsChanged || isHistory) && cellFocused) this.focusOnMount = true;
 		const echo = update.transactions.length > 0 && update.transactions.every(tr => tr.annotation(cellSyncAnnotation));
 		const sameCell = before && after && before.opening === after.opening && !this.focusOnMount;
 		if (echo && sameCell && this.mounted) return;
@@ -204,8 +214,7 @@ class CellEditorPlugin {
 
 		this.unmount();
 		// CodeMirror always draws the block holding the selection, which stays inside the active table.
-		const container = findTableContainer(this.view, session.tableFrom);
-		const cell = container && cellElementAt(container, session);
+		const cell = findTableCell(this.view, session.tableFrom, session);
 		if (!cell) {
 			this.view.dispatch({ effects: closeCellEffect.of(null) });
 			return null;
@@ -240,6 +249,7 @@ class CellEditorPlugin {
 			parent: host,
 		});
 		this.mounted = { row: session.row, column: session.column, cell, host, editor };
+		this.syncSearch(editor);
 		return this.mounted;
 	}
 
@@ -264,7 +274,18 @@ class CellEditorPlugin {
 	}
 
 	private hasExternalFocus(active: Element | null) {
-		return !!active && active !== this.view.dom.ownerDocument.body && !this.view.dom.contains(active);
+		return !!active && active !== this.view.dom.ownerDocument.body && (!this.view.dom.contains(active) || !!active.closest('.cm-search'));
+	}
+
+	private syncSearch(editor: EditorView) {
+		const open = searchPanelOpen(this.view.state);
+		if (open !== searchPanelOpen(editor.state)) (open ? openSearchPanel : closeSearchPanel)(editor);
+		if (open) {
+			const query = getSearchQuery(this.view.state);
+			if (!getSearchQuery(editor.state).eq(query)) {
+				editor.dispatch({ effects: setSearchQuery.of(query), annotations: cellSyncAnnotation.of(true) });
+			}
+		}
 	}
 
 	// Copies root-side edits (formatting commands, undo, redo) into the cell editor. Only the span that
@@ -281,6 +302,7 @@ class CellEditorPlugin {
 			spec.selection = local;
 		}
 		if (spec.changes || spec.selection) editor.dispatch(spec);
+		this.syncSearch(editor);
 	}
 
 	private onCellUpdate({ view, transactions }: ViewUpdate) {
@@ -376,6 +398,7 @@ class CellEditorPlugin {
 			] : [],
 			// The root's highlight styles are already mounted. Defining new ones per cell would leak their CSS rules.
 			syntaxHighlighting({ style: tags => highlightingFor(root.state, tags) }),
+			EditorView.darkTheme.of(root.state.facet(EditorView.darkTheme)),
 			EditorView.lineWrapping,
 			EditorView.contentAttributes.of({
 				autocapitalize: 'sentences',
@@ -385,6 +408,9 @@ class CellEditorPlugin {
 			cellTextFilter,
 			Prec.lowest(EditorView.updateListener.of(update => this.onCellUpdate(update))),
 			cellEditorTheme,
+			cellSearch,
+			// Keep the dummy search panel out of the cell DOM so it adds no scroll margin.
+			panels({ bottomContainer: root.dom.ownerDocument.createElement('div') }),
 			...editingExtensions,
 			Prec.high(keymap.of([
 				{ key: 'Tab', run: handleTab(1), shift: handleTab(-1) },
@@ -394,6 +420,8 @@ class CellEditorPlugin {
 				{ key: 'ArrowUp', run: nested => moveCellVertically(root, nested, -1) },
 				{ key: 'ArrowDown', run: nested => moveCellVertically(root, nested, 1) },
 				{ key: 'Mod-f', run: this.rootCommand(openSearchPanel) },
+				// Not a rootCommand: with Find closed, CodeMirror must still handle Escape so that Escape, Tab leaves the editor.
+				{ key: 'Escape', run: () => closeSearchPanel(root) },
 				...this.forwardToRoot(searchKeymap, [findNext]),
 				...this.forwardToRoot(historyKeymap, [undo, redo]),
 			])),
@@ -405,7 +433,11 @@ class CellEditorPlugin {
 					return this.followLinkAtPoint(nested, event);
 				},
 				focus: (_event, nestedView) => {
-					this.forwardSelection(nestedView.state.selection.main);
+					const session = getActiveCell(root.state);
+					const local = session && this.localSelection(session, cellText(root.state, session).toLocal);
+					// A search can match part of a <br> tag, which maps to a cursor here. Forwarding it would lose the match.
+					// Find's "All" button selects several ranges, but only the one in this cell can be edited.
+					if (root.state.selection.ranges.length !== 1 || !local?.eq(nestedView.state.selection)) this.forwardSelection(nestedView.state.selection.main);
 					return false;
 				},
 			}),

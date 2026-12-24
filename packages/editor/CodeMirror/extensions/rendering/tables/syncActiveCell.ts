@@ -4,8 +4,7 @@ import { setNoteIdEffect } from '../../selectedNoteIdExtension';
 import { cellAtPosition } from '../../../utils/markdown/tableUtils';
 import { closeCellEffect, createCellSession, getActiveCell, implicitCellOpen, openCellEffect, rangeInCell } from './activeCellState';
 import { restoresCell } from './tableHistoryExtension';
-import { tableContaining } from './tableIndex';
-import { getRenderedTables } from './tableDecorationField';
+import { tableContaining, getTables } from './tableIndex';
 import { cellSyncAnnotation } from './tableSource';
 
 const isExplicitCellChange = (tr: Transaction) => tr.effects.some(effect =>
@@ -19,7 +18,7 @@ const syncActiveCell = EditorState.transactionExtender.of(tr => {
 	if (tr.newSelection.ranges.length !== 1) return null;
 
 	const sel = tr.newSelection.main;
-	const table = tableContaining(getRenderedTables(tr.state), sel);
+	const table = tableContaining(getTables(tr.state), sel);
 	if (!table) return null;
 
 	// Opening a cell at the widget edge can interrupt a long press before contextmenu.
@@ -34,7 +33,7 @@ const syncActiveCell = EditorState.transactionExtender.of(tr => {
 	// Only activate when the selection/doc moved or the table newly became rendered,
 	// so an unrelated effect does not reopen a closed cell.
 	if (!tr.selection && !tr.docChanged) {
-		const before = tableContaining(getRenderedTables(tr.startState), sel);
+		const before = tableContaining(getTables(tr.startState), sel);
 		if (before && !tr.startState.readOnly) return null;
 	}
 

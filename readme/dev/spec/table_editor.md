@@ -32,7 +32,7 @@ The session determines which cell should be open. The cell editor plugin waits u
 - If the cell has changed or its widget has been rebuilt, the plugin removes the previous editor and mounts a new one in the target cell.
 - If the target cell can't be found, the plugin closes the session.
 
-When a selection change or undo/redo opens a cell, the cell editor leaves focus with any external control that already has it.
+When a selection change or undo/redo opens a cell, the cell editor leaves focus with Find or any control outside the editor that already has it.
 
 ## Undo and redo
 
@@ -40,7 +40,26 @@ CodeMirror doesn't run transaction filters on undo and redo. Instead, each table
 
 ## Search
 
-When the search panel is open, all tables are shown as Markdown so every match is visible. When the panel is closed, the matching cell is opened instead, or the first matching cell is outlined if the match spans cells or cannot be edited.
+Tables stay rendered during search. CodeMirror handles searching, navigation and replacement in the Markdown source. The table editor provides visual feedback for matches within rendered cells and opens the matching cell when possible.
+
+Highlighting is best-effort. Rendered tables and the nested cell editor have different text representations from the Markdown source, so searches that depend on surrounding context may produce different highlights.
+
+### Highlighting
+
+- Visible text is highlighted with the CSS Custom Highlight API, without changing the cell's DOM.
+- A match with no visible text, such as a link destination or formatting syntax, tints the innermost rendered element that contains it. If there is no such element, or the API is unavailable, the whole cell is tinted.
+- In the open cell, the current match is selected and the others are tinted.
+- Matches that extend beyond one cell's content are not highlighted. Navigating to one outlines its first cell.
+
+Closing Find clears the highlights and cell outlines.
+
+### Navigation
+
+Going to a match opens its cell and selects the matching text, while Find keeps the focus. Shortcuts such as F3 also work when Find is closed, and move the focus to the cell.
+
+If the table is read-only or the match spans several cells, no cell is opened. The root editor keeps the selection and, while Find is open, the first matching cell is outlined.
+
+Only one cell can be open at a time, so multi-cursor editing isn't supported inside tables. If a cell is open after using Find's "All" button, closing Find keeps only the selection in that cell.
 
 ## Effects and annotations
 
@@ -53,7 +72,7 @@ The extensions communicate using these effects and annotations on root editor tr
 | `cellRangeEffect` | Cell editor, layout filter (with `cellEditSpec`) | Session | The exact range of the cell after the edit. If there are several, the last one is used. |
 | `cellScopedEdit` | Cell editor, layout filter (with `cellEditSpec`), undo/redo | History, decorations | Outside the open cell, only padding, delimiters or the line after the table changed. The widget's DOM can be kept. |
 | `structuralTableEdit` | Structural edits, undo/redo | Session, filters, history, decorations, cell editor | The whole table was replaced. Positions from before the edit must not be mapped through it. |
-| `implicitCellOpen` | `syncActiveCell` | Cell editor | The cell was opened because the selection moved into it. It doesn't take focus from outside the editor. |
+| `implicitCellOpen` | `syncActiveCell` | Cell editor | The cell was opened because the selection moved into it. It doesn't take focus from Find or from outside the editor. |
 | `cellSyncAnnotation` | Cell editor | Session, filters, `syncActiveCell`, IME handling, cell editor | The transaction copies a change between the root and cell editors, and must not be copied back. Also used on the cell editor's own transactions. |
 | `restoreCell` | History | History, `syncActiveCell` | The cell and selection to restore on undo and redo. |
 | `historySelection` | Undo/redo | Cell editor | The selection to apply once the cell has been reopened. |

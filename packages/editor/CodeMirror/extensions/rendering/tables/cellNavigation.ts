@@ -2,8 +2,7 @@ import { EditorView } from '@codemirror/view';
 import { adjacentCell } from '../../../utils/markdown/tableUtils';
 import { getActiveCell } from './activeCellState';
 import { exitTable, openCell, openCellOrAppendRow } from './tableEditing';
-import { getActiveTable, tableAtBoundary } from './tableIndex';
-import { getRenderedTables } from './tableDecorationField';
+import { getActiveTable, tableAtBoundary, getTables } from './tableIndex';
 import { findTableContainer } from './tableDom';
 
 export const handleCellEnter = (view: EditorView) => {
@@ -61,7 +60,7 @@ export const enterTable = (view: EditorView, direction: TableEntryDirection) => 
 	const sel = view.state.selection.main;
 	if (!sel.empty) return false;
 
-	const tables = getRenderedTables(view.state);
+	const tables = getTables(view.state);
 
 	const line = view.state.doc.lineAt(sel.head);
 	const enteringForward = direction === 'right' || direction === 'down';
@@ -88,7 +87,7 @@ export const enterTable = (view: EditorView, direction: TableEntryDirection) => 
 // Adds a line when pressing beyond a table at the document edge. Otherwise the caret can be drawn between cells.
 export const exitAtDocumentEdge = (view: EditorView, event: MouseEvent) => {
 	if (event.button !== 0 || event.target !== view.contentDOM || view.state.readOnly) return false;
-	const tables = getRenderedTables(view.state);
+	const tables = getTables(view.state);
 
 	const tryExit = (side: 'before' | 'after') => {
 		const before = side === 'before';
