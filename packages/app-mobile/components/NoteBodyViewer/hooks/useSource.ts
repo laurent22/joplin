@@ -31,6 +31,7 @@ const useSource = (rendererSource: PageSetupSources, themeId: number) => {
 				padding-left: ${Number(paddingLeft)}px;
 				padding-right: ${Number(paddingRight)}px;
 			}
+
 		`;
 
 		return `

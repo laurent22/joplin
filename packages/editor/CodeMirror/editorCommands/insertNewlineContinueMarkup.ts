@@ -83,6 +83,13 @@ function getContext(node: SyntaxNode, doc: Text) {
 	return context;
 }
 
+function contextColumn(context: Context, doc: Text) {
+	// A context can start on an earlier line. Its offset belongs to that line,
+	// whose tabs may have a different width than tabs on the current line.
+	const line = doc.lineAt(context.item?.from ?? context.node.from);
+	return countColumn(line.text, 4, context.from);
+}
+
 function itemNumber(item: SyntaxNode, doc: Text) {
 	return /^(\s*)(\d+)(?=[.)])/.exec(doc.sliceString(item.from, item.from + 10))!;
 }
@@ -151,7 +158,7 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
 			} else { // Move this line down
 				let insert = '';
 				for (let i = 0, e = context.length - 2; i <= e; i++) {
-					insert += context[i].blank(i < e ? countColumn(line.text, 4, context[i + 1].from) - insert.length : null, i < e);
+					insert += context[i].blank(i < e ? contextColumn(context[i + 1], doc) - insert.length : null, i < e);
 				}
 				insert = normalizeIndent(insert, state);
 				return {
@@ -179,7 +186,7 @@ const insertNewlineContinueMarkup: StateCommand = ({ state, dispatch }) => {
 		if (!continued || /^[\s\d.)\-+*>]*/.exec(line.text)![0].length >= inner.to) {
 			for (let i = 0, e = context.length - 1; i <= e; i++) {
 				insert += i === e && !continued ? context[i].marker(doc, 1)
-					: context[i].blank(i < e ? countColumn(line.text, 4, context[i + 1].from) - insert.length : null);
+					: context[i].blank(i < e ? contextColumn(context[i + 1], doc) - insert.length : null);
 			}
 		}
 		const isTaskItem = !!inner.item && !continued && inner.type.includes('[');
