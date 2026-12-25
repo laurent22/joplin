@@ -7,6 +7,8 @@ import { parse } from '../../utils/frontMatter';
 import { FolderIcon, FolderIconType } from '../database/types';
 import * as yaml from 'js-yaml';
 import Logger from '@joplin/utils/Logger';
+import BaseItem from '../../models/BaseItem';
+import { ImportExportResult } from './types';
 
 
 const logger = Logger.create('InteropService_Importer_Md_frontmatter');
@@ -51,6 +53,13 @@ const parseRawYamlToFolderIcon = (raw: any): FolderIcon | null => {
 };
 
 export default class InteropService_Importer_Md_frontmatter extends InteropService_Importer_Md {
+	private warnings_: string[] = [];
+
+	public async exec(result: ImportExportResult) {
+		await super.exec(result);
+		result.warnings.push(...this.warnings_);
+		return result;
+	}
 
 	public async importDirectory(dirPath: string, parentFolderId: string) {
 		// super.importDirectory() imports files and recursively processes
@@ -88,15 +97,24 @@ export default class InteropService_Importer_Md_frontmatter extends InteropServi
 		try {
 			const note = await super.importFile(filePath, parentFolderId);
 			const { metadata, tags } = parse(note.body);
+			const { id: frontMatterId, ...otherMetadata } = metadata;
 
 			const updatedNote = {
 				...note,
-				...metadata,
+				...otherMetadata,
 				title: metadata.title ? metadata.title : note.title,
 			};
 
-			const noteItem = await Note.save(updatedNote, { isNew: false, autoTimestamp: false });
+			const idIsFree = !!frontMatterId && !(await BaseItem.loadItemById(frontMatterId));
 
+			let noteItem;
+			if (idIsFree) {
+				noteItem = await Note.save({ ...updatedNote, id: frontMatterId }, { isNew: true, autoTimestamp: false });
+				await Note.delete(note.id, { toTrash: false, trackDeleted: false, sourceDescription: 'Front matter import' });
+			} else {
+				noteItem = await Note.save(updatedNote, { isNew: false, autoTimestamp: false });
+				if (frontMatterId) this.warnings_.push(`${filePath}: the ID is already in use, so a new one was assigned.`);
+			}
 			const resolvedPath = shim.fsDriver().resolve(filePath);
 			this.importedNotes[resolvedPath] = noteItem;
 

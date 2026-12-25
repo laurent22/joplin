@@ -6,6 +6,8 @@ import { ImportModuleOutputFormat, ImportOptions } from './types';
 import InteropService from './InteropService';
 import Folder from '../../models/Folder';
 import { NoteEntity } from '../database/types';
+import Setting from '../../models/Setting';
+import shim from '../../shim';
 const moment = require('moment');
 
 // Suppress warning:
@@ -230,4 +232,28 @@ describe('InteropService_Importer_Md_frontmatter', () => {
 
 		expect(note.title).toBe('filename-title');
 	});
+
+	it('should not overwrite an existing note with the same ID', async () => {
+		const existing = await Note.save({ title: 'old', body: 'IMPORTANT' });
+		const path = `${Setting.value('tempDir')}/a.md`;
+		await shim.fsDriver().writeFile(path, `---\nid: ${existing.id}\ntitle: new\n---\n\nbody`, 'utf8');
+
+		await importNote(path);
+
+		expect((await Note.load(existing.id)).body).toBe('IMPORTANT');
+		expect((await Note.all()).length).toBe(2);
+	});
+
+	it('should use the front matter ID if it is free', async () => {
+		const id = '0123456789abcdef0123456789abcdef';
+		const path = `${Setting.value('tempDir')}/b.md`;
+		await shim.fsDriver().writeFile(path, `---\nid: ${id}\ntitle: new\n---\n\nbody`, 'utf8');
+
+		await importNote(path);
+
+		expect((await Note.load(id)).title).toBe('new');
+		expect((await Note.all()).length).toBe(1);
+	});
+
 });
+
