@@ -4,6 +4,8 @@ import { describe, it, beforeEach } from '@jest/globals';
 import { act, fireEvent, render, screen, userEvent, waitFor, within } from '../../../utils/testing/testingLibrary';
 
 import NoteScreen from './Note';
+import MarkdownEditor from '../../NoteEditor/MarkdownEditor';
+import { setBeforeWebViewLoadForTesting } from '../../ExtendedWebView/index.jest.js';
 import { deferred, createNoteTestHelpers } from './testUtils';
 import { setupDatabaseAndSynchronizer, switchClient, simulateReadOnlyShareEnv, supportDir, synchronizerStart, resourceFetcher, runWithFakeTimers, encryptionService, mockMobilePlatform } from '@joplin/lib/testing/test-utils';
 import NoteLockKey from '@joplin/lib/services/noteLock/NoteLockKey';
@@ -44,7 +46,9 @@ import JoplinViewsEditors from '@joplin/lib/services/plugins/api/JoplinViewsEdit
 import WebviewController from '@joplin/lib/services/plugins/WebviewController';
 import getShownPluginEditorView from '@joplin/lib/services/plugins/utils/getShownPluginEditorView';
 import { defaultWindowId } from '@joplin/lib/reducer';
+import NotePositionService from '@joplin/lib/services/NotePositionService';
 import { ALL_NOTES_FILTER_ID } from '@joplin/lib/reserved-ids';
+import { ExportedWebViewGlobals } from '../../../contentScripts/markdownEditorBundle/types';
 
 jest.mock('@joplin/lib/hooks/plugins/useVisiblePluginEditorViewIds', () => jest.fn((): string[] => []));
 jest.mock('expo-print', () => ({ printAsync: jest.fn(), printToFileAsync: jest.fn() }));
@@ -178,6 +182,7 @@ const registerEditorPlugin = async () => {
 
 describe('screens/Note/Note', () => {
 	beforeEach(async () => {
+		setBeforeWebViewLoadForTesting(null);
 		await setupDatabaseAndSynchronizer(1);
 		await setupDatabaseAndSynchronizer(0);
 		await switchClient(0);
@@ -191,6 +196,79 @@ describe('screens/Note/Note', () => {
 		await Folder.save({ title: 'test', parent_id: '' });
 		mockUseVisiblePluginEditorViewIds.mockReturnValue([]);
 		jest.useRealTimers();
+	});
+
+	it('restores the visible wrapped row in the Markdown WebView when reopening a note', async () => {
+		Setting.setValue('editor.mobile.defaultEditState', 'last');
+		store.dispatch({ type: 'NOTE_VISIBLE_PANES_SET', panes: ['editor'] });
+		const noteId = await openNewNote({ title: 'Long note', body: 'word '.repeat(200) });
+		NotePositionService.instance().updateScrollPosition(noteId, defaultWindowId, 0.2);
+		const firstScreen = render(<WrappedNoteScreen />);
+		const editor = await getMarkdownEditorControl();
+		const view = editor.editor;
+		const posAtCoords = jest.spyOn(view, 'posAtCoords').mockReturnValue(120);
+		jest.spyOn(view.scrollDOM, 'getBoundingClientRect').mockReturnValue({ top: 30 } as DOMRect);
+		await act(async () => {
+			view.scrollDOM.dispatchEvent(new view.scrollDOM.ownerDocument.defaultView.Event('scroll'));
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBe(120));
+		expect(posAtCoords).toHaveBeenCalledWith({ x: 1, y: 31 });
+
+		const pagePosition = 400;
+		posAtCoords.mockReturnValue(pagePosition);
+		await act(async () => {
+			view.scrollDOM.ownerDocument.dispatchEvent(new view.scrollDOM.ownerDocument.defaultView.Event('scroll'));
+		});
+		await waitFor(() => expect(NotePositionService.instance().getMarkdownScrollPosition(noteId, defaultWindowId)).toBe(pagePosition));
+		expect(posAtCoords).toHaveBeenLastCalledWith({ x: 1, y: 1 });
+		expect(view.state.doc.lines).toBe(1);
+		expect(NotePositionService.instance().getScrollPercent(noteId, defaultWindowId)).toBe(0.2);
+		firstScreen.unmount();
+
+		await openExistingNote(noteId);
+		NotePositionService.instance().updateCursorPosition(noteId, defaultWindowId, { markdown: 25 });
+		const rowWidth = 40;
+		const rowHeight = 20;
+		const viewportHeight = 100;
+		let scrollTopBeforeRestore: number|undefined;
+		// JSDOM has no wrapped-text layout, so supply row geometry before the initial restore.
+		setBeforeWebViewLoadForTesting((webViewWindow, testID) => {
+			if (testID !== 'MarkdownEditor') return;
+			const markdownWindow = webViewWindow as unknown as { markdownEditorBundle: ExportedWebViewGlobals };
+			const bundle = markdownWindow.markdownEditorBundle;
+			const createMainEditor = bundle.createMainEditor;
+			markdownWindow.markdownEditorBundle = { ...bundle, createMainEditor: options => {
+				const control = createMainEditor(options);
+				const editorView = (control as CodeMirrorControl).editor;
+				const scroller = editorView.scrollDOM;
+				Object.defineProperties(scroller, {
+					clientHeight: { configurable: true, value: viewportHeight },
+					offsetHeight: { configurable: true, value: viewportHeight },
+					clientWidth: { configurable: true, value: 400 },
+					offsetWidth: { configurable: true, value: 400 },
+					scrollHeight: { configurable: true, value: Math.ceil(editorView.state.doc.length / rowWidth) * rowHeight },
+					scrollWidth: { configurable: true, value: 400 },
+				});
+				scroller.getBoundingClientRect = () => ({ left: 0, right: 400, top: 0, bottom: viewportHeight, width: 400, height: viewportHeight }) as DOMRect;
+				const docView = (editorView as unknown as { docView: { coordsAt: (position: number)=> DOMRect|null } }).docView;
+				docView.coordsAt = position => {
+					const top = Math.floor(position / rowWidth) * rowHeight - scroller.scrollTop;
+					return { left: 0, right: 100, top, bottom: top + rowHeight } as DOMRect;
+				};
+				scrollTopBeforeRestore = scroller.scrollTop;
+				return control;
+			} };
+		});
+		const reopened = render(<WrappedNoteScreen />);
+		const reopenedEditor = await getMarkdownEditorControl();
+		expect(reopenedEditor.editor.state.selection.main.anchor).toBe(25);
+		expect(reopened.UNSAFE_getByType(MarkdownEditor).props.initialMarkdownScroll).toBe(pagePosition);
+		expect(scrollTopBeforeRestore).toBe(0);
+		expect(reopenedEditor.editor.scrollDOM.clientHeight).toBe(viewportHeight);
+		expect(reopenedEditor.editor.scrollDOM.scrollHeight).toBeGreaterThanOrEqual(viewportHeight * 4);
+		await waitFor(() => expect(reopenedEditor.editor.scrollDOM.scrollTop).toBe(pagePosition / rowWidth * rowHeight));
+		reopened.unmount();
+		setBeforeWebViewLoadForTesting(null);
 	});
 
 	it('should show the currently selected note', async () => {
