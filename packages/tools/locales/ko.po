@@ -39,9 +39,8 @@ msgid "— now viewing: %s —"
 msgstr "— 현재 보는 중: %s —"
 
 #: packages/app-cli/app/command-sync.ts:303
-#, fuzzy
 msgid "...and %d more"
-msgstr "더 읽기"
+msgstr "...외 %d개 더"
 
 #: packages/lib/services/KeymapService.ts:350
 #: packages/lib/services/KeymapService.ts:356
@@ -104,7 +103,7 @@ msgstr "(위지윅: %s)"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:461
 msgid "(You can show it again from Settings → AI)"
-msgstr ""
+msgstr "(설정 → AI에서 다시 표시할 수 있습니다)"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1072
 #: packages/lib/shim-init-node.ts:255
@@ -159,19 +158,19 @@ msgstr[0] "카드 %d개"
 msgid "%d change to a notebook shared without encryption wasn't uploaded."
 msgid_plural ""
 "%d changes to notebooks shared without encryption weren't uploaded."
-msgstr[0] ""
+msgstr[0] "암호화 없이 공유된 노트북의 변경 사항 %d개를 업로드하지 않았습니다."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:369
 msgid "%d change wasn't uploaded because it may be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they may be sent without encryption."
-msgstr[0] ""
+msgstr[0] "암호화 없이 전송될 수 있어 변경 사항 %d개를 업로드하지 않았습니다."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:376
 msgid "%d change wasn't uploaded because it would be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they would be sent without encryption."
-msgstr[0] ""
+msgstr[0] "암호화 없이 전송되기 때문에 변경 사항 %d개를 업로드하지 않았습니다."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:514
 msgid "%d connection"
@@ -219,24 +218,23 @@ msgid ""
 msgid_plural ""
 "%d locked items are still waiting to be decrypted and were not migrated yet."
 msgstr[0] ""
+"잠긴 항목 %d개가 아직 복호화를 기다리고 있어 마이그레이션되지 않았습니다."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:215
 msgid "%d locked item was skipped because it is locked with another key."
 msgid_plural ""
 "%d locked items were skipped because they are locked with another key."
-msgstr[0] ""
+msgstr[0] "잠긴 항목 %d개가 다른 키로 잠겨 있어 건너뛰었습니다."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:201
-#, fuzzy
 msgid "%d locked note could not be migrated."
 msgid_plural "%d locked notes could not be migrated."
-msgstr[0] "다음 노트를 복제할 수 없습니다: %s"
+msgstr[0] "잠긴 노트 %d개를 마이그레이션할 수 없습니다."
 
 #: packages/lib/services/interop/InteropService.ts:467
-#, fuzzy
 msgid "%d locked note could not be unlocked and was not exported."
 msgid_plural "%d locked notes could not be unlocked and were not exported."
-msgstr[0] "잠긴 노트는 외부 편집기에서 열 수 없습니다"
+msgstr[0] "잠긴 노트 %d개를 잠금 해제할 수 없어 내보내지 않았습니다."
 
 #: packages/lib/utils/joplinCloud/index.ts:269
 #: packages/lib/utils/joplinCloud/index.ts:270
@@ -260,15 +258,14 @@ msgid_plural "%d minutes"
 msgstr[0] "%d분"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:100
-#, fuzzy
 msgid "%d note could not be locked."
 msgid_plural "%d notes could not be locked."
-msgstr[0] "다음 노트를 이동할 수 없습니다: %s"
+msgstr[0] "노트 %d개를 잠글 수 없습니다."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:202
 msgid "%d note history version of a locked note could not be migrated."
 msgid_plural "%d note history versions of locked notes could not be migrated."
-msgstr[0] ""
+msgstr[0] "잠긴 노트의 노트 기록 버전 %d개를 마이그레이션할 수 없습니다."
 
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:98
 msgid "%d note in notebook"
@@ -304,7 +301,7 @@ msgstr "%s - 복사본"
 
 #: packages/app-mobile/commands/util/showResource.ts:46
 msgid "%s - Preview"
-msgstr ""
+msgstr "%s - 미리 보기"
 
 #: packages/lib/services/commands/ToolbarButtonUtils.ts:65
 msgid "%s (%s)"
@@ -315,9 +312,8 @@ msgid "%s (%s) could not be uploaded: %s"
 msgstr "%s (%s)을(를) 업로드할 수 없습니다: %s"
 
 #: packages/lib/services/ReportService.ts:207
-#, fuzzy
 msgid "%s (%s) is waiting to be uploaded without encryption: %s"
-msgstr "%s (%s)을(를) 업로드할 수 없습니다: %s"
+msgstr "%s(%s)이(가) 암호화 없이 업로드되기를 기다리고 있습니다: %s"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:268
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:247
@@ -382,6 +378,8 @@ msgid_plural ""
 "These plugins have been turned off because of known security issues: %s. You "
 "can turn them back on in the plugin settings."
 msgstr[0] ""
+"%s 플러그인이 알려진 보안 문제로 인해 꺼졌습니다. 플러그인 설정에서 다시 켤 "
+"수 있습니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:852
 msgid "%s input / %s output tokens used."
@@ -420,6 +418,8 @@ msgid ""
 "%s was shared with you without end-to-end encryption, so your changes to it "
 "can only be uploaded unencrypted."
 msgstr ""
+"%s은(는) 종단 간 암호화 없이 공유되었으므로 변경 사항은 암호화되지 않은 "
+"상태로만 업로드할 수 있습니다."
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:104
 msgid ""
@@ -429,6 +429,7 @@ msgid_plural ""
 "These plugins will be turned off when Joplin restarts, because of known "
 "security issues: %s."
 msgstr[0] ""
+"%s 플러그인은 알려진 보안 문제로 인해 Joplin을 다시 시작하면 꺼집니다."
 
 #: packages/lib/services/ReportService.ts:344
 #: packages/lib/services/ReportService.ts:345
@@ -520,6 +521,8 @@ msgid ""
 "A note lock key is required to update these notes, but hasn't been set up "
 "yet on your profile. Would you like to set one up now?"
 msgstr ""
+"이 노트를 업데이트하려면 노트 잠금 키가 필요하지만, 프로필에 아직 설정되어 "
+"있지 않습니다. 지금 설정하시겠습니까?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1646
 msgid ""
@@ -840,11 +843,11 @@ msgstr "태그 목록 조회 허용"
 #: packages/app-desktop/gui/WarningBanner.tsx:240
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
 msgid "Allow on this device"
-msgstr ""
+msgstr "이 장치에서 허용"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:324
 msgid "Allow publishing with end-to-end encryption on?"
-msgstr ""
+msgstr "종단 간 암호화를 켠 상태에서 게시를 허용하시겠습니까?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:966
 msgid "Allow reading images"
@@ -869,7 +872,7 @@ msgstr "노트 의미 기반 검색 허용"
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:301
 msgid ""
 "Allow this on this device? You can turn it off in Settings > Synchronisation."
-msgstr ""
+msgstr "이 장치에서 허용하시겠습니까? 설정 > 동기화에서 끌 수 있습니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1021
 msgid "Allow trashing notes"
@@ -877,13 +880,12 @@ msgstr "노트를 휴지통으로 이동 허용"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1691
 msgid "Allow unencrypted uploads when end-to-end encryption is on"
-msgstr ""
+msgstr "종단 간 암호화 사용 시 암호화되지 않은 업로드 허용"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:304
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:310
-#, fuzzy
 msgid "Allow unencrypted uploads?"
-msgstr "암호화된 노트 잠금 해제"
+msgstr "암호화되지 않은 업로드를 허용하시겠습니까?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1010
 msgid "Allow updating notes"
@@ -960,9 +962,8 @@ msgid "Android API level: %d"
 msgstr "Android API 레벨: %d"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.ts:42
-#, fuzzy
 msgid "Another print or PDF export is already in progress."
-msgstr "이미 동기화가 진행 중입니다."
+msgstr "다른 인쇄 또는 PDF 내보내기가 이미 진행 중입니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:742
 msgid "Anthropic"
@@ -1001,7 +1002,7 @@ msgstr "적용"
 #: packages/app-desktop/gui/WarningBanner.tsx:190
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:234
 msgid "Applying note lock changes. Please wait…"
-msgstr ""
+msgstr "노트 잠금 변경 사항을 적용하는 중입니다. 잠시 기다려 주세요…"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:365
 msgid ""
@@ -1018,40 +1019,34 @@ msgid ""
 msgstr "이 노트의 모든 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:88
-#, fuzzy
 msgid ""
 "Are you sure you want to lock all notes in this notebook and its nested "
 "notebooks?"
-msgstr "이 노트의 모든 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+msgstr "이 노트북과 하위 노트북의 모든 노트를 잠그시겠습니까?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:91
-#, fuzzy
 msgid "Are you sure you want to lock the selected notes?"
-msgstr "인증 토큰을 갱신하시겠습니까?"
+msgstr "선택한 노트를 잠그시겠습니까?"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:49
 #: packages/app-mobile/components/screens/Note/Note.tsx:1023
-#, fuzzy
 msgid "Are you sure you want to lock this note?"
-msgstr "인증 토큰을 갱신하시겠습니까?"
+msgstr "이 노트를 잠그시겠습니까?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:89
-#, fuzzy
 msgid ""
 "Are you sure you want to remove lock from all notes in this notebook and its "
 "nested notebooks?"
-msgstr "이 노트의 모든 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+msgstr "이 노트북과 하위 노트북의 모든 노트에서 잠금을 해제하시겠습니까?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:91
-#, fuzzy
 msgid "Are you sure you want to remove lock from the selected notes?"
-msgstr "인증 토큰을 갱신하시겠습니까?"
+msgstr "선택한 노트에서 잠금을 해제하시겠습니까?"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:27
 #: packages/app-mobile/components/screens/Note/Note.tsx:1023
-#, fuzzy
 msgid "Are you sure you want to remove lock from this note?"
-msgstr "인증 토큰을 갱신하시겠습니까?"
+msgstr "이 노트에서 잠금을 해제하시겠습니까?"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:45
 msgid "Are you sure you want to renew the authorisation token?"
@@ -1145,9 +1140,8 @@ msgid "Attachment download behaviour"
 msgstr "첨부 파일 다운로드 방식"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:184
-#, fuzzy
 msgid "Attachment of a published note"
-msgstr "링크된 노트도 게시"
+msgstr "게시된 노트의 첨부 파일"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:367
 msgid "Attachment: %s. Size: %s"
@@ -1208,7 +1202,6 @@ msgid "Auto"
 msgstr "자동"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2440
-#, fuzzy
 msgid "Auto relock when switching notes"
 msgstr "노트 전환 시 자동 잠금"
 
@@ -1238,7 +1231,7 @@ msgstr "일정 일수가 지나면 휴지통의 노트 자동 삭제"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2428
 msgid "Automatically merge non-conflicting note changes"
-msgstr ""
+msgstr "충돌하지 않는 노트 변경 사항 자동 병합"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1080
 msgid "Automatically switch theme to match system theme"
@@ -1289,9 +1282,8 @@ msgstr "코드 블록"
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:112
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:118
-#, fuzzy
 msgid "Blockquote"
-msgstr "코드 블록"
+msgstr "인용구"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:96
 msgid ""
@@ -1299,6 +1291,8 @@ msgid ""
 "device(s). If present, this content will be kept by default, and can be "
 "edited directly."
 msgstr ""
+"파란색 구역 - 다른 장치에 동기화된 버전의 내용입니다. 이 내용이 있으면 "
+"기본적으로 유지되며, 직접 편집할 수 있습니다."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:72
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:80
@@ -1490,9 +1484,8 @@ msgstr "\"%s\"을(를) 찾을 수 없습니다."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1352
 #: packages/app-mobile/components/screens/Note/Note.tsx:1357
-#, fuzzy
 msgid "Cannot find the note to share."
-msgstr "노트를 \"%s\" 노트북으로 이동할 수 없습니다"
+msgstr "공유할 노트를 찾을 수 없습니다."
 
 #: packages/app-cli/app/command-mkbook.ts:28
 msgid "Cannot find: \"%s\""
@@ -1557,6 +1550,8 @@ msgid ""
 "Cannot verify public key fingerprint: Recipient has not enabled end-to-end "
 "encryption."
 msgstr ""
+"공개 키 지문을 확인할 수 없습니다: 받는 사람이 종단 간 암호화를 활성화하지 "
+"않았습니다."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:340
 msgid "Case sensitive"
@@ -1606,6 +1601,10 @@ msgid ""
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
 msgstr ""
+"게시된 노트와 종단 간 암호화 없이 공유된 노트북의 변경 사항은 이 장치에만 "
+"남으므로 다른 사람에게 보이지 않습니다. 같은 노트의 이후 변경 사항도 이 "
+"장치에 남습니다. 업로드하려면 설정 > 동기화에서 \"종단 간 암호화가 켜져 있을 "
+"때 암호화되지 않은 업로드 허용\"을 활성화하세요."
 
 #: packages/app-desktop/gui/NoteContentPropertiesDialog.tsx:114
 msgid "Characters"
@@ -1617,9 +1616,8 @@ msgstr "공백 제외 문자 수"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:552
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:553
-#, fuzzy
 msgid "Chat history"
-msgstr "노트 기록"
+msgstr "채팅 기록"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:511
 msgid "Chat message"
@@ -1634,9 +1632,8 @@ msgid "Check"
 msgstr "확인"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:94
-#, fuzzy
 msgid "Check connection security"
-msgstr "동기화 구성 확인"
+msgstr "연결 보안 확인"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:387
 msgid "Check elements to display in the toolbar"
@@ -1658,7 +1655,7 @@ msgstr "동기화 구성 확인"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:118
 msgid "Check the fingerprint before sharing."
-msgstr ""
+msgstr "공유하기 전에 지문을 확인하세요."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:107
 msgid "Checkbox"
@@ -1677,9 +1674,8 @@ msgid "Checked"
 msgstr "선택됨"
 
 #: packages/lib/services/e2ee/utils.ts:413
-#, fuzzy
 msgid "Checking..."
-msgstr "녹음 중..."
+msgstr "확인 중..."
 
 #: packages/lib/components/shared/config/config-shared.ts:108
 #: packages/lib/components/shared/config/config-shared.ts:161
@@ -1832,9 +1828,8 @@ msgid "Collaborate on notebooks with others"
 msgstr "다른 사람과 노트북 공동 작업"
 
 #: packages/app-mobile/components/SideMenuContent/SideMenuItem.tsx:46
-#, fuzzy
 msgid "Collapse %s"
-msgstr "접힘"
+msgstr "%s 접기"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderListWrapper.tsx:30
 msgid "Collapse all notebooks"
@@ -1911,11 +1906,8 @@ msgid "Completed decryption."
 msgstr "복호화가 완료되었습니다."
 
 #: packages/app-desktop/InteropServiceHelper.ts:37
-#, fuzzy
 msgid "Completed with warnings:"
-msgstr ""
-"경고와 함께 완료됨:\n"
-"%s"
+msgstr "경고와 함께 완료됨:"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/TaskButton.tsx:93
 msgid ""
@@ -1974,9 +1966,8 @@ msgid "Confirmation"
 msgstr "확인"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:111
-#, fuzzy
 msgid "Conflict note title"
-msgstr "노트북 제목 입력"
+msgstr "충돌 노트 제목"
 
 #: packages/lib/services/ReportService.ts:388
 msgid "Conflicted: %d"
@@ -1991,9 +1982,8 @@ msgid "Conflicts (attachments)"
 msgstr "충돌(첨부 파일)"
 
 #: packages/lib/models/settings/builtInMetadata.ts:47
-#, fuzzy
 msgid "Connect to %s"
-msgstr "노트로 변환"
+msgstr "%s에 연결"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:314
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:472
@@ -2005,6 +1995,8 @@ msgid ""
 "Connected successfully, but the model used its entire output budget on "
 "reasoning and returned no text."
 msgstr ""
+"연결에 성공했지만, 모델이 출력 예산 전체를 추론에 사용하여 텍스트를 반환하지 "
+"않았습니다."
 
 #: packages/lib/utils/joplinCloud/index.ts:377
 msgid "Consolidated billing"
@@ -2039,14 +2031,12 @@ msgid "Control character"
 msgstr "제어 문자"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:86
-#, fuzzy
 msgid "Conversation title"
-msgstr "변환하기"
+msgstr "대화 제목"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:71
-#, fuzzy
 msgid "Conversations"
-msgstr "확인"
+msgstr "대화"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:1027
 msgid "Convert it"
@@ -2073,9 +2063,8 @@ msgid "Converting speech to text..."
 msgstr "음성을 텍스트로 변환 중..."
 
 #: packages/app-desktop/gui/CopyableCode.tsx:15
-#, fuzzy
 msgid "Copied to clipboard"
-msgstr "클립보드에 복사"
+msgstr "클립보드에 복사됨"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:378
 msgid "Copies a Markdown link to this attachment"
@@ -2180,7 +2169,7 @@ msgstr "노트를 Markdown으로 변환할 수 없습니다: %s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:417
 msgid "Could not delete conversation."
-msgstr ""
+msgstr "대화를 삭제할 수 없습니다."
 
 #: packages/app-desktop/InteropServiceHelper.ts:315
 msgid "Could not export notes: %s"
@@ -2191,9 +2180,8 @@ msgid "Could not install plugin: %s"
 msgstr "플러그인을 설치할 수 없습니다: %s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:431
-#, fuzzy
 msgid "Could not rename conversation."
-msgstr "확인을 요청하지 않습니다."
+msgstr "대화 이름을 바꿀 수 없습니다."
 
 #: packages/lib/services/share/invitationRespond.ts:22
 msgid ""
@@ -2212,24 +2200,12 @@ msgid "Could not switch profile: %s"
 msgstr "프로필을 전환할 수 없습니다: %s"
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:11
-#, fuzzy
 msgid "Could not unlock. Please try again."
-msgstr ""
-"애플리케이션을 인증할 수 없습니다:\n"
-"\n"
-"%s\n"
-"\n"
-"다시 시도해 주세요."
+msgstr "잠금을 해제할 수 없습니다. 다시 시도하세요."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1001
-#, fuzzy
 msgid "Could not update the note lock. Please try again."
-msgstr ""
-"애플리케이션을 인증할 수 없습니다:\n"
-"\n"
-"%s\n"
-"\n"
-"다시 시도해 주세요."
+msgstr "노트 잠금을 업데이트할 수 없습니다. 다시 시도하세요."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:257
 msgid "Could not upgrade master key: %s"
@@ -2386,9 +2362,8 @@ msgid "Current password"
 msgstr "현재 비밀번호"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:45
-#, fuzzy
 msgid "Current version"
-msgstr "현재 버전이 최신입니다."
+msgstr "현재 버전"
 
 #: packages/app-desktop/checkForUpdates.ts:97
 msgid "Current version is up-to-date."
@@ -2430,7 +2405,7 @@ msgstr "다크"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:97
 msgid "Darker highlights show the words that differ."
-msgstr ""
+msgstr "더 진하게 강조 표시된 부분이 서로 다른 단어입니다."
 
 #: packages/server/src/services/MustacheService.ts:117
 msgid "Dashboard"
@@ -2667,7 +2642,6 @@ msgstr "자세히"
 #: packages/app-desktop/gui/WarningBanner.tsx:181
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:167
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:138
-#, fuzzy
 msgid "Details"
 msgstr "자세히"
 
@@ -2862,9 +2836,8 @@ msgstr "이 메시지를 다시 표시하지 않음"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:242
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
-#, fuzzy
 msgid "Don't upload"
-msgstr "다운로드"
+msgstr "업로드 안 함"
 
 #: packages/lib/models/Setting.ts:1416
 msgid "Donate, website"
@@ -3181,9 +3154,8 @@ msgid "Enable AI features"
 msgstr "AI 기능 사용"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:153
-#, fuzzy
 msgid "Enable anyway"
-msgstr "Linkify 사용"
+msgstr "그래도 활성화"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1583
 msgid "Enable audio player"
@@ -3194,9 +3166,8 @@ msgid "Enable biometrics authentication?"
 msgstr "생체 인증을 사용하시겠습니까?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2503
-#, fuzzy
 msgid "Enable conflict resolution UI"
-msgstr "암호화 사용"
+msgstr "충돌 해결 UI 사용"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1591
 msgid "Enable deflist syntax"
@@ -3210,12 +3181,11 @@ msgstr "암호화 사용"
 
 #: packages/app-cli/app/command-e2ee.ts:192
 msgid "Enable encryption (\"%s\") to create a key pair."
-msgstr ""
+msgstr "키 쌍을 만들려면 암호화(\"%s\")를 활성화하세요."
 
 #: packages/app-cli/app/command-share.ts:82
-#, fuzzy
 msgid "Enable encryption first, using \"%s\"."
-msgstr "암호화 사용"
+msgstr "먼저 \"%s\"을(를) 사용해 암호화를 활성화하세요."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1596
 msgid "Enable external embeds (e.g. YouTube Videos)"
@@ -3303,9 +3273,8 @@ msgid "Enable the Markdown toolbar"
 msgstr "Markdown 도구 모음 사용"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:150
-#, fuzzy
 msgid "Enable this plugin anyway?"
-msgstr "플러그인 활성화 또는 비활성화"
+msgstr "그래도 이 플러그인을 활성화하시겠습니까?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1575
 msgid "Enable typographer support"
@@ -3379,13 +3348,15 @@ msgstr "암호화 구성"
 #: packages/app-desktop/gui/WarningBanner.tsx:225
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:218
 msgid "Encryption has been disabled on the sync target."
-msgstr ""
+msgstr "동기화 대상에서 암호화가 비활성화되었습니다."
 
 #: packages/app-cli/app/command-sync.ts:252
 msgid ""
 "Encryption has been disabled remotely: Run either \"%s\" (to disable "
 "encryption) or \"%s\" (to keep encryption enabled)"
 msgstr ""
+"원격에서 암호화가 비활성화되었습니다: \"%s\"(암호화 비활성화) 또는 "
+"\"%s\"(암호화 유지) 중 하나를 실행하세요"
 
 #: packages/app-cli/app/command-e2ee.ts:148
 #: packages/app-mobile/components/screens/encryption-config.tsx:450
@@ -3398,9 +3369,8 @@ msgid "Encryption keys"
 msgstr "암호화 키"
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:205
-#, fuzzy
 msgid "Encryption needs to be reconfigured."
-msgstr "암호화 구성"
+msgstr "암호화를 다시 구성해야 합니다."
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:207
 msgid ""
@@ -3427,9 +3397,8 @@ msgid "Enter code here"
 msgstr "여기에 코드 입력"
 
 #: packages/app-mobile/components/screens/folder.tsx:235
-#, fuzzy
 msgid "Enter emoji"
-msgstr "코드 입력"
+msgstr "이모지 입력"
 
 #: packages/app-cli/app/command-e2ee.ts:104
 #: packages/app-cli/app/command-e2ee.ts:42
@@ -3458,21 +3427,16 @@ msgid "Enter the code:"
 msgstr "코드 입력:"
 
 #: packages/lib/services/noteLock/noteLockPrompts.ts:61
-#, fuzzy
 msgid "Enter the note lock password the backup was created with"
-msgstr ""
-"이 세션에서 암호화된 노트를 잠금 해제하려면 노트 잠금 비밀번호를 입력하세요."
+msgstr "백업을 만들 때 사용한 노트 잠금 비밀번호를 입력하세요"
 
 #: packages/lib/services/noteLock/noteLockPrompts.ts:35
-#, fuzzy
 msgid "Enter your current note lock password"
-msgstr "노트 잠금 비밀번호 변경"
+msgstr "현재 노트 잠금 비밀번호를 입력하세요"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:72
-#, fuzzy
 msgid "Enter your password to unlock your notes for this session."
-msgstr ""
-"이 세션에서 암호화된 노트를 잠금 해제하려면 노트 잠금 비밀번호를 입력하세요."
+msgstr "이 세션 동안 노트 잠금을 해제하려면 비밀번호를 입력하세요."
 
 #: packages/app-mobile/components/NoteItem.tsx:188
 msgid "Entering selection mode"
@@ -3592,27 +3556,24 @@ msgid "Export deletion log"
 msgstr "삭제 로그 내보내기"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
-#, fuzzy
 msgid "Export failed."
-msgstr "프로필 내보내기"
+msgstr "내보내기에 실패했습니다."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
 msgid "Export partially completed: %d of %d notes failed."
-msgstr ""
+msgstr "내보내기가 일부만 완료되었습니다: 노트 %d개가 실패했습니다(전체 %d개)."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:16
 msgid "Export profile"
 msgstr "프로필 내보내기"
 
 #: packages/app-desktop/InteropServiceHelper.ts:247
-#, fuzzy
 msgid "Export unprotected"
-msgstr "프로필 내보내기"
+msgstr "보호 없이 내보내기"
 
 #: packages/app-desktop/InteropServiceHelper.ts:247
-#, fuzzy
 msgid "Export without locked notes"
-msgstr "잠긴 노트를 변환할 수 없습니다: \"%s\""
+msgstr "잠긴 노트 제외하고 내보내기"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/NoteExportButton.test.tsx:42
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/NoteExportButton.tsx:70
@@ -3694,33 +3655,28 @@ msgid "Failed to create accessible document: %s"
 msgstr "접근성 있는 문서를 만들지 못했습니다: %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:66
-#, fuzzy
 msgid "Failed to fetch public key: %s"
-msgstr "접근성 있는 문서를 만들지 못했습니다: %s"
+msgstr "공개 키를 가져오지 못했습니다: %s"
 
 #: packages/app-cli/app/command-e2ee.ts:197
-#, fuzzy
 msgid "Failed to get public key fingerprint: %s"
-msgstr "접근성 있는 문서를 만들지 못했습니다: %s"
+msgstr "공개 키 지문을 가져오지 못했습니다: %s"
 
 #: packages/app-mobile/commands/util/showResource.ts:39
 msgid "Failed to open preview window"
-msgstr ""
+msgstr "미리 보기 창을 열지 못했습니다"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:41
-#, fuzzy
 msgid "Failed to reset key pair: %s"
-msgstr "접근성 있는 문서를 만들지 못했습니다: %s"
+msgstr "키 쌍을 재설정하지 못했습니다: %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:82
-#, fuzzy
 msgid "Failed to save confirmation: %s"
-msgstr "섹션 [%s](으)로 필터링됨"
+msgstr "확인 내용을 저장하지 못했습니다: %s"
 
 #: packages/app-mobile/components/screens/ConfigScreen/SettingComponent.tsx:179
-#, fuzzy
 msgid "Failed: %s"
-msgstr "생성일: %s"
+msgstr "실패: %s"
 
 #: packages/app-cli/app/main.js:107
 msgid "Fatal error:"
@@ -3770,25 +3726,24 @@ msgstr "찾기: "
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:26
 msgid "Fingerprint confirmed"
-msgstr ""
+msgstr "지문 확인됨"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:106
 msgid "Fingerprint confirmed:"
-msgstr ""
+msgstr "확인된 지문:"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:124
-#, fuzzy
 msgid "Fingerprints match"
-msgstr "현재 일치 항목"
+msgstr "지문 일치"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:29
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish"
-msgstr ""
+msgstr "완료"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish resolving this conflict?"
-msgstr ""
+msgstr "이 충돌 해결을 마치시겠습니까?"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:228
 msgid "Finishes recording"
@@ -3843,12 +3798,15 @@ msgid ""
 "For \"share add\": Expected recipient public key fingerprint (default: "
 "accept any public key)"
 msgstr ""
+"\"share add\"용: 받는 사람의 예상 공개 키 지문(기본값: 모든 공개 키 허용)"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:96
 msgid ""
 "For added security, check that this public key fingerprint matches what's "
 "shown in the recipient's app (in settings > encryption):"
 msgstr ""
+"보안을 강화하려면 이 공개 키 지문이 받는 사람의 앱(설정 > 암호화)에 표시된 "
+"지문과 일치하는지 확인하세요:"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:200
 msgid ""
@@ -3856,6 +3814,9 @@ msgid ""
 "method. Enter your password to upgrade it. Your notes will keep locking and "
 "unlocking as usual."
 msgstr ""
+"보안을 높이기 위해 노트 잠금 보호를 더 새로운 방식으로 업그레이드할 수 "
+"있습니다. 업그레이드하려면 비밀번호를 입력하세요. 노트는 평소처럼 잠기고 "
+"잠금 해제됩니다."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:38
 msgid "For debugging purpose only: export your profile to an external SD card."
@@ -3867,7 +3828,7 @@ msgstr "예: \"%s\""
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:245
 msgid "For full security, review the key before sharing."
-msgstr ""
+msgstr "완전한 보안을 위해 공유하기 전에 키를 검토하세요."
 
 #: packages/app-cli/app/command-help.ts:36
 msgid "For information on how to customise the shortcuts please visit %s"
@@ -3918,7 +3879,7 @@ msgstr "이름"
 
 #: packages/app-cli/app/command-e2ee.ts:186
 msgid "Full public key: %s"
-msgstr ""
+msgstr "전체 공개 키: %s"
 
 #: packages/lib/models/Setting.ts:1356
 #: packages/server/src/services/MustacheService.ts:114
@@ -4072,7 +4033,7 @@ msgstr "비밀번호 숨기기"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:458
 msgid "Hide the AI Chat button"
-msgstr ""
+msgstr "AI 채팅 버튼 숨기기"
 
 #: packages/app-mobile/components/NoteEditor/WarningBanner.tsx:46
 msgid "Hides warning"
@@ -4094,12 +4055,11 @@ msgstr "가로줄"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:87
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:89
 msgid "How conflict resolution works"
-msgstr ""
+msgstr "충돌 해결 방식"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1453
-#, fuzzy
 msgid "HTML"
-msgstr "HTML 파일"
+msgstr "HTML"
 
 #: packages/lib/services/interop/InteropService.ts:207
 msgid "HTML Directory"
@@ -4149,6 +4109,8 @@ msgid ""
 "If any files are reported missing, download all relevant attachments to this "
 "device and try again."
 msgstr ""
+"누락된 파일이 있다고 표시되면 관련 첨부 파일을 모두 이 기기에 다운로드한 뒤 "
+"다시 시도하세요."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1192
 msgid ""
@@ -4163,6 +4125,8 @@ msgid ""
 "If the fingerprint doesn't match what's shown in the recipient's settings, "
 "do not add them as a share recipient."
 msgstr ""
+"지문이 받는 사람의 설정에 표시된 것과 일치하지 않으면 공유 받는 사람으로 "
+"추가하지 마세요."
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:99
 msgid ""
@@ -4170,11 +4134,13 @@ msgid ""
 "The box on the right is the title that will be saved - edit it, or click the "
 "arrow to use the one on the left"
 msgstr ""
+"제목이 변경된 경우 두 버전의 제목이 나란히 표시됩니다. 오른쪽 상자가 저장될 "
+"제목입니다. 직접 편집하거나 화살표를 클릭해 왼쪽 제목을 사용하세요"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:455
 msgid ""
 "If you do not want to use the AI features, you may hide the toolbar button:"
-msgstr ""
+msgstr "AI 기능을 사용하지 않으려면 도구 모음 버튼을 숨길 수 있습니다:"
 
 #: packages/lib/services/joplinCloudUtils.ts:40
 msgid ""
@@ -4288,12 +4254,11 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In a notebook shared without encryption"
-msgstr ""
+msgstr "암호화 없이 공유된 노트북에 있음"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:197
-#, fuzzy
 msgid "In a shared notebook"
-msgstr "공유 노트북 관리"
+msgstr "공유된 노트북에 있음"
 
 #: packages/app-cli/app/command-help.ts:77
 msgid ""
@@ -4307,7 +4272,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In notebook %s, shared without encryption"
-msgstr ""
+msgstr "암호화 없이 공유된 노트북 %s에 있음"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:565
 msgid ""
@@ -4385,9 +4350,8 @@ msgid "In progress"
 msgstr "진행 중"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:185
-#, fuzzy
 msgid "In published notebook %s"
-msgstr "노트북 게시 취소"
+msgstr "게시된 노트북 %s에 있음"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:930
 msgid "In: %s"
@@ -4411,7 +4375,7 @@ msgstr "미완료 할 일"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:56
 msgid "Incorrect public key."
-msgstr ""
+msgstr "공개 키가 올바르지 않습니다."
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:138
 msgid "Increase indent level"
@@ -4545,9 +4509,8 @@ msgid "Invalid format. E.g.: 48.8581372, 2.2926735"
 msgstr "형식이 올바르지 않습니다. 예: 48.8581372, 2.2926735"
 
 #: packages/app-cli/app/command-e2ee.ts:156
-#, fuzzy
 msgid "Invalid master password"
-msgstr "비밀번호가 올바르지 않습니다"
+msgstr "마스터 비밀번호가 올바르지 않습니다"
 
 #: packages/lib/models/Setting.ts:817
 msgid "Invalid option value: \"%s\". Possible values are: %s."
@@ -4573,9 +4536,8 @@ msgid "Invalid plugin manifest: %s"
 msgstr "올바르지 않은 플러그인 매니페스트: %s"
 
 #: packages/app-cli/app/command-e2ee.ts:163
-#, fuzzy
 msgid "Invalid public-private key pair"
-msgstr "공개-개인 키 쌍:"
+msgstr "공개-개인 키 쌍이 올바르지 않습니다"
 
 #: packages/app-mobile/utils/getVersionInfoText.ts:24
 msgid "iOS version: %s"
@@ -4587,7 +4549,6 @@ msgid "Italic"
 msgstr "기울임꼴"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:100
-#, fuzzy
 msgid "Item"
 msgstr "항목"
 
@@ -4757,6 +4718,10 @@ msgid ""
 "\n"
 "We recommend uninstalling them."
 msgstr ""
+"다음 플러그인이 보안상의 이유로 Joplin 팀에 의해 비활성화되어 Joplin을 다시 "
+"시작했습니다: %s\n"
+"\n"
+"해당 플러그인을 제거하는 것이 좋습니다."
 
 #: packages/lib/utils/joplinCloud/index.ts:314
 msgid "Joplin Web App"
@@ -4785,22 +4750,20 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both"
-msgstr ""
+msgstr "둘 다 유지"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:28
-#, fuzzy
 msgid "Keep both versions"
-msgstr "이 버전 건너뛰기"
+msgstr "두 버전 모두 유지"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both versions as separate notes?"
-msgstr ""
+msgstr "두 버전을 별도의 노트로 모두 유지하시겠습니까?"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:226
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:221
-#, fuzzy
 msgid "Keep encryption enabled"
-msgstr "활성화 상태 유지"
+msgstr "암호화 사용 상태 유지"
 
 #: packages/lib/components/shared/NoteEditor/WarningBanner/useEditorTypeMigrationBanner.ts:33
 msgid "Keep it enabled"
@@ -4816,12 +4779,11 @@ msgstr "휴지통의 노트 보관 기간"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:30
 msgid "Key changed. Click to re-verify"
-msgstr ""
+msgstr "키가 변경되었습니다. 다시 확인하려면 클릭하세요"
 
 #: packages/app-cli/app/command-e2ee.ts:179
-#, fuzzy
 msgid "Key pair is not valid."
-msgstr "단축키 \"%s\"이(가) 올바르지 않습니다."
+msgstr "키 쌍이 올바르지 않습니다."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:199
 msgid "Key upgrade"
@@ -5007,9 +4969,8 @@ msgstr "불러오는 중…"
 #: packages/lib/services/noteList/defaultLeftToRightListRenderer.ts:211
 #: packages/lib/services/noteList/defaultListRenderer.ts:232
 #: packages/lib/services/noteList/defaultMultiColumnsRenderer.ts:188
-#, fuzzy
 msgid "Local only"
-msgstr "위치"
+msgstr "로컬 전용"
 
 #: packages/app-desktop/gui/NotePropertiesDialog.tsx:80
 msgid "Location"
@@ -5017,9 +4978,8 @@ msgstr "위치"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:279
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:234
-#, fuzzy
 msgid "Lock all notes"
-msgstr "잠긴 노트"
+msgstr "모든 노트 잠그기"
 
 #: packages/app-cli/app/command-sync.ts:155
 msgid ""
@@ -5031,24 +4991,21 @@ msgstr ""
 "\"%s\"에 있는 잠금 파일을 삭제하고 작업을 다시 시작할 수 있습니다."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNotes.ts:8
-#, fuzzy
 msgid "Lock these notes"
-msgstr "잠긴 노트"
+msgstr "이 노트들 잠그기"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:13
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
 #: packages/app-mobile/components/screens/Note/Note.tsx:1772
-#, fuzzy
 msgid "Lock this note"
-msgstr "잠긴 노트"
+msgstr "이 노트 잠그기"
 
 #: packages/app-mobile/components/NoteItem.tsx:250
 #: packages/lib/services/noteList/defaultLeftToRightListRenderer.ts:209
 #: packages/lib/services/noteList/defaultListRenderer.ts:230
 #: packages/lib/services/noteList/defaultMultiColumnsRenderer.ts:186
-#, fuzzy
 msgid "Locked"
-msgstr "잠긴 노트"
+msgstr "잠김"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:99
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:144
@@ -5063,6 +5020,10 @@ msgid ""
 "restarting Joplin. To protect your privacy, locking a note also permanently "
 "deletes its note history."
 msgstr ""
+"잠긴 노트는 기기에서 암호화되고 노트 잠금 비밀번호로 보호되는 노트입니다. 이 "
+"비밀번호로 잠금을 해제해야만 읽을 수 있으며, 노트를 다시 잠그거나 Joplin을 "
+"다시 시작하면 비밀번호를 다시 입력해야 합니다. 개인 정보 보호를 위해 노트를 "
+"잠그면 해당 노트의 노트 기록도 영구적으로 삭제됩니다."
 
 #: packages/app-desktop/commands/startExternalEditing.ts:25
 msgid "Locked notes cannot be opened in an external editor"
@@ -5070,13 +5031,12 @@ msgstr "잠긴 노트는 외부 편집기에서 열 수 없습니다"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:34
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
-#, fuzzy
 msgid ""
 "Locking a note requires the note lock password, which has not been set up "
 "yet. Set it up now?"
 msgstr ""
-"노트를 암호화하려면 노트 잠금 비밀번호가 필요하지만 아직 설정되지 않았습니"
-"다. 지금 설정하시겠습니까?"
+"노트를 잠그려면 노트 잠금 비밀번호가 필요하지만 아직 설정되지 않았습니다. "
+"지금 설정하시겠습니까?"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:569
 #: packages/app-mobile/components/screens/LogScreen.tsx:214
@@ -5121,7 +5081,7 @@ msgstr "후원하기"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:325
 msgid "Manage"
-msgstr ""
+msgstr "관리"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:490
 msgid "Manage capabilities"
@@ -5175,13 +5135,12 @@ msgstr ""
 
 #. `generate-ppk`
 #: packages/app-cli/app/command-e2ee.ts:23
-#, fuzzy
 msgid ""
 "Manages E2EE configuration. Commands are `enable`, `re-enable`, `disable`, "
 "`decrypt`, `status`, `public-key`, `decrypt-file`, and `target-status`."
 msgstr ""
-"E2EE 구성을 관리합니다. 명령은 `enable`, `disable`, `decrypt`, `status`, "
-"`decrypt-file`, `target-status`입니다."
+"E2EE 구성을 관리합니다. 명령은 `enable`, `re-enable`, `disable`, `decrypt`, "
+"`status`, `public-key`, `decrypt-file`, `target-status`입니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:512
 msgid "Manual"
@@ -5294,18 +5253,16 @@ msgstr "보통"
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:88
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:123
 msgid "Migrate"
-msgstr ""
+msgstr "마이그레이션"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:68
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:92
-#, fuzzy
 msgid "Migrate locked notes"
-msgstr "선택한 노트 복제"
+msgstr "잠긴 노트 마이그레이션"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:210
-#, fuzzy
 msgid "Migrate your locked notes"
-msgstr "잠긴 노트를 변환할 수 없습니다: \"%s\""
+msgstr "잠긴 노트 마이그레이션하기"
 
 #: packages/app-desktop/gui/KeymapConfig/utils/getLabel.ts:24
 msgid "Minimise"
@@ -5324,9 +5281,8 @@ msgid "Missing Master Keys"
 msgstr "누락된 마스터 키"
 
 #: packages/app-cli/app/command-e2ee.ts:154
-#, fuzzy
 msgid "Missing master password"
-msgstr "마스터 비밀번호 관리"
+msgstr "마스터 비밀번호 없음"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:120
 msgid "Missing permission to record audio."
@@ -5478,9 +5434,8 @@ msgid "New attachment"
 msgstr "새 첨부 파일"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:532
-#, fuzzy
 msgid "New chat"
-msgstr "새 사진"
+msgstr "새 채팅"
 
 #: packages/app-mobile/setupQuickActions.ts:34
 msgid "New drawing"
@@ -5565,9 +5520,8 @@ msgid "New version: %s"
 msgstr "새 버전: %s"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/newWhiteboard.ts:16
-#, fuzzy
 msgid "New whiteboard"
-msgstr "화이트보드 만들기"
+msgstr "새 화이트보드"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:16
 msgid "next"
@@ -5578,9 +5532,8 @@ msgid "Next"
 msgstr "다음"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:24
-#, fuzzy
 msgid "Next change"
-msgstr "변경 사항 저장"
+msgstr "다음 변경 사항"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:280
 msgid "Next match"
@@ -5658,9 +5611,8 @@ msgstr ""
 "황은 설정 → AI에서 확인하세요."
 
 #: packages/app-mobile/utils/pickImageFile.ts:46
-#, fuzzy
 msgid "No image was selected"
-msgstr "선택된 탭 없음"
+msgstr "선택된 이미지가 없습니다"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:511
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:525
@@ -5692,16 +5644,16 @@ msgid ""
 "No public key. Please ask \"%s\" to enable encryption in settings > "
 "encryption."
 msgstr ""
+"공개 키가 없습니다. \"%s\"에게 설정 > 암호화에서 암호화를 사용하도록 "
+"요청하세요."
 
 #: packages/app-cli/app/command-e2ee.ts:158
-#, fuzzy
 msgid "No public-private key pair"
-msgstr "공개-개인 키 쌍:"
+msgstr "공개-개인 키 쌍 없음"
 
 #: packages/app-cli/app/command-e2ee.ts:189
-#, fuzzy
 msgid "No public-private key pair."
-msgstr "공개-개인 키 쌍:"
+msgstr "공개-개인 키 쌍이 없습니다."
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:315
 msgid "No resources!"
@@ -5894,7 +5846,7 @@ msgstr "노트 잠금"
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:61
 msgid ""
 "Note lock changes were cancelled because the note lock feature was disabled."
-msgstr ""
+msgstr "노트 잠금 기능이 비활성화되어 노트 잠금 변경이 취소되었습니다."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:82
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:74
@@ -5906,20 +5858,17 @@ msgstr "노트 잠금 비밀번호"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:78
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:108
-#, fuzzy
 msgid "Note lock password on the sync target"
-msgstr "노트 잠금 비밀번호, 자동 잠금"
+msgstr "동기화 대상의 노트 잠금 비밀번호"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:73
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:95
-#, fuzzy
 msgid "Note lock password on this device"
-msgstr "노트 잠금 비밀번호, 자동 잠금"
+msgstr "이 기기의 노트 잠금 비밀번호"
 
 #: packages/lib/models/Setting.ts:1407
-#, fuzzy
 msgid "Note lock password, auto relock"
-msgstr "노트 잠금 비밀번호, 자동 잠금"
+msgstr "노트 잠금 비밀번호, 자동 다시 잠금"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteLockConfig.tsx:189
 msgid "Note lock password:"
@@ -5976,6 +5925,8 @@ msgid ""
 "Notebook not found with ID \"%s\". Please check that the notebook still "
 "exists locally."
 msgstr ""
+"ID가 \"%s\"인 노트북을 찾을 수 없습니다. 노트북이 로컬에 아직 있는지 "
+"확인하세요."
 
 #: packages/app-desktop/gui/NoteListHeader/utils/getColumnTitle.ts:6
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:96
@@ -6012,11 +5963,12 @@ msgid "Notes can only be created within a notebook."
 msgstr "노트는 노트북 안에서만 만들 수 있습니다."
 
 #: packages/lib/services/noteLock/setNoteLockState.ts:33
-#, fuzzy
 msgid ""
 "Notes cannot be locked or unlocked while a note lock key migration is "
 "required."
-msgstr "세션이 잠겨 있는 동안에는 잠긴 노트의 태그를 변경할 수 없습니다"
+msgstr ""
+"노트 잠금 키 마이그레이션이 필요한 동안에는 노트를 잠그거나 잠금 해제할 수 "
+"없습니다."
 
 #: packages/app-desktop/gui/PopupNotification/PopupNotificationList.tsx:32
 msgid "Notifications"
@@ -6120,15 +6072,16 @@ msgstr "마스터 키 중 하나가 더 이상 사용되지 않는 암호화 방
 
 #: packages/app-desktop/gui/WarningBanner.tsx:324
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:234
-#, fuzzy
 msgid "One or more encryption keys are stored in an unknown format."
-msgstr "하나 이상의 마스터 키에 비밀번호가 필요합니다."
+msgstr "하나 이상의 암호화 키가 알 수 없는 형식으로 저장되어 있습니다."
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:162
 msgid ""
 "One or more encryption keys are stored in an unknown format. Press for more "
 "info."
 msgstr ""
+"하나 이상의 암호화 키가 알 수 없는 형식으로 저장되어 있습니다. 자세한 정보를 "
+"보려면 누르세요."
 
 #: packages/app-cli/app/gui/NoteWidget.ts:56
 msgid ""
@@ -6224,9 +6177,8 @@ msgid "Open Source"
 msgstr "오픈 소스"
 
 #: packages/app-desktop/commands/openSyncWizard.ts:6
-#, fuzzy
 msgid "Open sync wizard"
-msgstr "동기화 마법사 열기..."
+msgstr "동기화 마법사 열기"
 
 #: packages/lib/models/settings/builtInMetadata.ts:151
 msgid "Open Sync Wizard..."
@@ -6373,7 +6325,7 @@ msgstr "경로:"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1455
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:15
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:39
@@ -6416,9 +6368,8 @@ msgid "Photo %d"
 msgstr "사진 %d"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1452
-#, fuzzy
 msgid "Plain text"
-msgstr "링크 텍스트"
+msgstr "일반 텍스트"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:467
 msgid ""
@@ -6456,13 +6407,12 @@ msgstr ""
 "된 모든 데이터에 접근할 수 없게 됩니다."
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:56
-#, fuzzy
 msgid ""
 "Please make sure you remember your password. It cannot be recovered if lost, "
 "and any locked notes will become inaccessible."
 msgstr ""
-"비밀번호를 반드시 기억하세요. 분실하면 복구할 수 없으며, 이 비밀번호로 암호화"
-"된 모든 데이터에 접근할 수 없게 됩니다."
+"비밀번호를 반드시 기억하세요. 분실하면 복구할 수 없으며, 잠긴 노트에 모두 "
+"접근할 수 없게 됩니다."
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:55
 msgid ""
@@ -6472,6 +6422,10 @@ msgid ""
 "as the information required to access your locked notes is updated when you "
 "set up sync."
 msgstr ""
+"비밀번호를 반드시 기억하세요. 분실하면 복구할 수 없으며, 잠긴 노트에 모두 "
+"접근할 수 없게 됩니다. 다른 기기에서 이미 노트 잠금 비밀번호를 설정했다면 "
+"다시 설정할 필요가 없습니다. 동기화를 설정하면 잠긴 노트에 접근하는 데 "
+"필요한 정보가 업데이트됩니다."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:499
 msgid ""
@@ -6542,16 +6496,16 @@ msgstr ""
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:178
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:69
 msgid "Please wait until the current export has finished."
-msgstr ""
+msgstr "현재 내보내기가 끝날 때까지 기다리세요."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:70
 msgid "Please wait until the current import has finished."
-msgstr ""
+msgstr "현재 가져오기가 끝날 때까지 기다리세요."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:77
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:176
 msgid "Please wait until the current note lock change has finished."
-msgstr ""
+msgstr "현재 노트 잠금 변경이 끝날 때까지 기다리세요."
 
 #: packages/server/src/utils/saml.ts:102
 msgid "Please wait while we load your organisation sign-in page..."
@@ -6660,7 +6614,7 @@ msgstr ""
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "Press to dismiss."
-msgstr ""
+msgstr "닫으려면 누르세요."
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:155
 msgid "Press to set the decryption password."
@@ -6671,9 +6625,8 @@ msgid "previous"
 msgstr "이전"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:21
-#, fuzzy
 msgid "Previous change"
-msgstr "이전 일치 항목"
+msgstr "이전 변경 사항"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:290
 msgid "Previous match"
@@ -6777,21 +6730,21 @@ msgstr "프록시 URL"
 #: packages/app-cli/app/command-share.ts:93
 msgid "Public key fingerprint mismatch. Was %s but expected %s."
 msgstr ""
+"공개 키 지문이 일치하지 않습니다. 현재 값은 %s이지만 예상 값은 %s입니다."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:35
 #: packages/app-mobile/components/screens/encryption-config.tsx:532
 msgid "Public key fingerprint:"
-msgstr ""
+msgstr "공개 키 지문:"
 
 #: packages/app-cli/app/command-e2ee.ts:183
 msgid "Public key fingerprint: %s"
-msgstr ""
+msgstr "공개 키 지문: %s"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:41
 #: packages/app-mobile/components/screens/encryption-config.tsx:542
-#, fuzzy
 msgid "Public-private key pair"
-msgstr "공개-개인 키 쌍:"
+msgstr "공개-개인 키 쌍"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:446
 msgid "Public-private key pair:"
@@ -6802,7 +6755,7 @@ msgstr "공개-개인 키 쌍:"
 msgid ""
 "Public-private key pairs are used when sending and receiving share "
 "invitations."
-msgstr ""
+msgstr "공개-개인 키 쌍은 공유 초대를 보내고 받을 때 사용됩니다."
 
 #: packages/app-mobile/components/screens/ShareNoteDialog.tsx:222
 msgid "Publish Note"
@@ -6853,38 +6806,42 @@ msgstr "게시된 URL: %s"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:188
 msgid "Published attachment, not linked from a published note"
-msgstr ""
+msgstr "게시된 노트에서 링크되지 않은 게시된 첨부 파일"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:183
-#, fuzzy
 msgid "Published note"
-msgstr "노트 게시"
+msgstr "게시된 노트"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:325
 msgid ""
 "Published notes and their attachments are uploaded without encryption, so "
 "that they can be viewed on the web."
 msgstr ""
+"게시된 노트와 첨부 파일은 웹에서 볼 수 있도록 암호화 없이 업로드됩니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1692
 msgid ""
 "Published notes and their attachments are uploaded without encryption. Also "
 "needed to edit notebooks shared by users who don't use encryption."
 msgstr ""
+"게시된 노트와 첨부 파일은 암호화 없이 업로드됩니다. 암호화를 사용하지 않는 "
+"사용자가 공유한 노트북을 편집할 때도 필요합니다."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:311
 msgid ""
 "Published notes, and notebooks shared with you without end-to-end "
 "encryption, can only be uploaded unencrypted."
 msgstr ""
+"게시된 노트와 종단 간 암호화 없이 나와 공유된 노트북은 암호화되지 않은 "
+"상태로만 업로드할 수 있습니다."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:186
 msgid "Published, in a notebook that hasn't been decrypted yet"
-msgstr ""
+msgstr "게시됨, 아직 복호화되지 않은 노트북에 있음"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:187
 msgid "Published, in a notebook that hasn't been downloaded yet"
-msgstr ""
+msgstr "게시됨, 아직 다운로드되지 않은 노트북에 있음"
 
 #: packages/app-cli/app/command-publish.ts:28
 msgid "Publishes a note to Joplin Server or Joplin Cloud"
@@ -6898,6 +6855,8 @@ msgid_plural ""
 "Publishing is turned off while end-to-end encryption is on: %d changes "
 "weren't uploaded."
 msgstr[0] ""
+"종단 간 암호화가 켜져 있는 동안에는 게시가 꺼집니다: 변경 사항 %d개가 "
+"업로드되지 않았습니다."
 
 #: packages/app-mobile/components/CameraView/ScannedBarcodes.tsx:79
 msgid "QR Code"
@@ -6921,6 +6880,7 @@ msgstr "모델 다시 다운로드"
 #: packages/app-cli/app/command-e2ee.ts:98
 msgid "Re-enabled E2EE. Sync to apply changes."
 msgstr ""
+"E2EE를 다시 사용하도록 설정했습니다. 변경 사항을 적용하려면 동기화하세요."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:561
 msgid "Re-encrypt data"
@@ -6932,6 +6892,8 @@ msgid ""
 "Re-encrypting your locked notes with the synced key. Migration is in "
 "progress..."
 msgstr ""
+"동기화된 키로 잠긴 노트를 다시 암호화하는 중입니다. 마이그레이션이 진행 "
+"중입니다..."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:573
 msgid "Re-encryption"
@@ -6946,9 +6908,8 @@ msgid "Re-upload local data to sync target"
 msgstr "로컬 데이터를 동기화 대상에 다시 업로드"
 
 #: packages/lib/services/ai/tools/global/readNotes.ts:15
-#, fuzzy
 msgid "Read %d notes"
-msgstr "노트 읽기"
+msgstr "노트 %d개 읽음"
 
 #: packages/lib/services/ai/tools/global/listTags.ts:7
 msgid "Read all tags"
@@ -7054,9 +7015,8 @@ msgstr "새로 고침"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:30
 #: packages/app-mobile/components/screens/encryption-config.tsx:525
-#, fuzzy
 msgid "Regenerate key pair"
-msgstr "공개-개인 키 쌍:"
+msgstr "키 쌍 다시 생성"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:325
 msgid "Regular expression"
@@ -7075,13 +7035,12 @@ msgstr "공유 거절 중..."
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:26
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:254
 msgid "Reload"
-msgstr ""
+msgstr "다시 불러오기"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/relockAllNotes.ts:8
 #: packages/app-mobile/components/screens/Note/Note.tsx:1795
-#, fuzzy
 msgid "Relock all notes"
-msgstr "모든 노트"
+msgstr "모든 노트 다시 잠그기"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:159
 msgid "Remove"
@@ -7102,20 +7061,17 @@ msgstr "공유에서 %s 제거"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:280
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:234
-#, fuzzy
 msgid "Remove lock from all notes"
-msgstr "모든 노트에서 태그 \"%s\"을(를) 제거하시겠습니까?"
+msgstr "모든 노트에서 잠금 제거"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:9
 #: packages/app-mobile/components/screens/Note/Note.tsx:1781
-#, fuzzy
 msgid "Remove note lock"
-msgstr "노트 잠금 설정"
+msgstr "노트 잠금 제거"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLockFromNotes.ts:8
-#, fuzzy
 msgid "Remove note lock from these notes"
-msgstr "모든 노트에서 태그 \"%s\"을(를) 제거하시겠습니까?"
+msgstr "이 노트들에서 노트 잠금 제거"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:164
 msgid "Remove tag \"%s\" from all notes?"
@@ -7232,13 +7188,12 @@ msgid "Reports"
 msgstr "보고서"
 
 #: packages/lib/models/settings/builtInMetadata.ts:716
-#, fuzzy
 msgid ""
 "Required to use cloud-hosted AI models, including Joplin Cloud AI. When "
 "disabled, only providers on your own device or private network can be used."
 msgstr ""
-"Joplin Cloud AI를 포함한 클라우드 호스팅 AI 모델을 사용하려면 필요합니다. 비"
-"활성화하면 기기 내 제공자만 사용할 수 있습니다."
+"Joplin Cloud AI를 포함한 클라우드 호스팅 AI 모델을 사용하려면 필요합니다. "
+"비활성화하면 내 기기나 사설 네트워크에 있는 제공자만 사용할 수 있습니다."
 
 #: packages/lib/components/shared/config/config-shared.ts:411
 msgid "Reset AI token usage counters?"
@@ -7267,14 +7222,12 @@ msgid "Resize large images:"
 msgstr "큰 이미지 크기 조정:"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:71
-#, fuzzy
 msgid "Resolve Conflicts"
-msgstr "충돌"
+msgstr "충돌 해결"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:124
-#, fuzzy
 msgid "Resolved note title"
-msgstr "새 노트북 제목"
+msgstr "해결된 노트 제목"
 
 #: packages/app-desktop/commands/createAccessibleDocument.ts:21
 msgid "Resource not found"
@@ -7377,11 +7330,11 @@ msgstr "정렬 순서를 반대로 합니다."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
 msgid "Review key"
-msgstr ""
+msgstr "키 검토"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:77
 msgid "Review the highlighted changes below"
-msgstr ""
+msgstr "아래에 강조 표시된 변경 사항을 검토하세요"
 
 #: packages/app-mobile/components/screens/NoteRevisionViewer.tsx:255
 msgid "Revision:"
@@ -7446,11 +7399,11 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:28
 msgid "Same key as last share"
-msgstr ""
+msgstr "지난 공유와 같은 키"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:110
 msgid "Same key as last share:"
-msgstr ""
+msgstr "지난 공유와 같은 키:"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:122
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:200
@@ -7521,9 +7474,8 @@ msgstr "검색"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:62
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:63
-#, fuzzy
 msgid "Search conversations"
-msgstr "검색 결과"
+msgstr "대화 검색"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/plugins/SearchPlugins.tsx:118
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/SearchPlugins.tsx:157
@@ -7592,14 +7544,12 @@ msgid "Searches for the given <pattern> in all the notes."
 msgstr "모든 노트에서 지정한 <pattern>을 검색합니다."
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginBox/PluginChips.tsx:81
-#, fuzzy
 msgid "Security issue"
-msgstr "문제 보고"
+msgstr "보안 문제"
 
 #: packages/app-cli/app/command-sync.ts:305
-#, fuzzy
 msgid "See %s for more information."
-msgstr "추가 정보"
+msgstr "자세한 내용은 %s을(를) 참조하세요."
 
 #: packages/app-desktop/gui/UpdateNotification/UpdateNotification.tsx:39
 msgid "See changelog"
@@ -7632,9 +7582,8 @@ msgid "Select file..."
 msgstr "파일 선택..."
 
 #: packages/app-mobile/components/screens/folder.tsx:241
-#, fuzzy
 msgid "Select image..."
-msgstr "파일 선택..."
+msgstr "이미지 선택..."
 
 #: packages/app-mobile/components/screens/DocumentScanner/NotePreview.tsx:188
 msgid "Select notebook"
@@ -7763,9 +7712,8 @@ msgid "Share a notebook with others"
 msgstr "다른 사람과 노트북 공유"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
-#, fuzzy
 msgid "Share anyway"
-msgstr "그래도 가져오기"
+msgstr "그래도 공유"
 
 #: packages/app-mobile/components/screens/ShareManager/AcceptedShareItem.tsx:82
 #: packages/app-mobile/components/screens/ShareManager/IncomingShareItem.tsx:33
@@ -7810,7 +7758,7 @@ msgstr "CLI 모드에서는 단축키를 사용할 수 없습니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2504
 msgid "Show a view to review and merge the two versions of a conflicted note."
-msgstr ""
+msgstr "충돌한 노트의 두 버전을 검토하고 병합하는 화면을 표시합니다."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:220
 msgid "Show advanced"
@@ -7870,7 +7818,7 @@ msgstr "정렬 순서 버튼 표시"
 
 #: packages/lib/models/settings/builtInMetadata.ts:803
 msgid "Show the AI Chat button in the note toolbar"
-msgstr ""
+msgstr "노트 도구 모음에 AI 채팅 버튼 표시"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1622
 msgid "Show tray icon"
@@ -7915,7 +7863,7 @@ msgstr "Joplin Cloud 가입"
 
 #: packages/server/src/routes/index/applications.ts:35
 msgid "Signed in as:"
-msgstr ""
+msgstr "로그인 계정:"
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:115
 msgid "Size"
@@ -7934,7 +7882,7 @@ msgstr "크기(작은 순)"
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:190
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:124
 msgid "Skip"
-msgstr ""
+msgstr "건너뛰기"
 
 #: packages/app-desktop/checkForUpdates.ts:116
 msgid "Skip this version"
@@ -7976,12 +7924,12 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:305
 msgid "Some changes may be uploaded without end-to-end encryption."
-msgstr ""
+msgstr "일부 변경 사항이 종단 간 암호화 없이 업로드될 수 있습니다."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1381
 msgid ""
 "Some content may be missing from the note. Do you still want to share it?"
-msgstr ""
+msgstr "노트의 일부 내용이 누락되었을 수 있습니다. 그래도 공유하시겠습니까?"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:247
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:181
@@ -8006,6 +7954,8 @@ msgid ""
 "Some notebooks were shared with you without end-to-end encryption, so your "
 "changes to them can only be uploaded unencrypted."
 msgstr ""
+"일부 노트북이 종단 간 암호화 없이 공유되어, 해당 노트북의 변경 사항은 "
+"암호화되지 않은 상태로만 업로드할 수 있습니다."
 
 #: packages/app-desktop/InteropServiceHelper.ts:246
 msgid ""
@@ -8013,6 +7963,9 @@ msgid ""
 "Would you like to export these notes unprotected, or export without these "
 "notes?"
 msgstr ""
+"일부 노트가 잠겨 있으며, 이 내보내기 형식을 사용하려면 잠금을 해제해야 "
+"합니다. 이 노트를 보호되지 않은 상태로 내보내시겠습니까, 아니면 이 노트를 "
+"제외하고 내보내시겠습니까?"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:372
 msgid "Something went wrong."
@@ -8160,9 +8113,8 @@ msgid "Status: Started on port %d"
 msgstr "상태: %d 포트에서 시작됨"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:177
-#, fuzzy
 msgid "Status: Unsupported key format"
-msgstr "상태: %d 포트에서 시작됨"
+msgstr "상태: 지원되지 않는 키 형식"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:142
 msgid "Step 1: Enable the clipper service"
@@ -8384,6 +8336,8 @@ msgid ""
 "Synchronisation is stopped because the sync target uses a different note "
 "lock key to the one on your device."
 msgstr ""
+"동기화 대상이 이 장치와 다른 노트 잠금 키를 사용하고 있어 동기화가 "
+"중지되었습니다."
 
 #: packages/app-desktop/gui/MenuBar.tsx:487
 #: packages/app-desktop/gui/Root.tsx:171
@@ -8403,30 +8357,40 @@ msgid ""
 "Synchronisation was stopped because a note lock key migration is required. "
 "Enable the note lock feature to migrate your locked notes."
 msgstr ""
+"노트 잠금 키 마이그레이션이 필요하여 동기화가 중지되었습니다. 잠긴 노트를 "
+"마이그레이션하려면 노트 잠금 기능을 활성화하세요."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:802
 msgid ""
 "Synchronisation was stopped because the note lock key changed on this device "
 "during the sync. Please synchronise again."
 msgstr ""
+"동기화 중에 이 장치의 노트 잠금 키가 변경되어 동기화가 중지되었습니다. 다시 "
+"동기화하세요."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:807
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target "
 "changed during the sync. Please synchronise again."
 msgstr ""
+"동기화 중에 동기화 대상의 노트 잠금 키가 변경되어 동기화가 중지되었습니다. "
+"다시 동기화하세요."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:817
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target has "
 "no sync migration ID."
 msgstr ""
+"동기화 대상의 노트 잠금 키에 동기화 마이그레이션 ID가 없어 동기화가 "
+"중지되었습니다."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:816
 msgid ""
 "Synchronisation was stopped because the note lock key on this device has no "
 "sync migration ID. Please reset the note lock password."
 msgstr ""
+"이 장치의 노트 잠금 키에 동기화 마이그레이션 ID가 없어 동기화가 "
+"중지되었습니다. 노트 잠금 비밀번호를 재설정하세요."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:790
 msgid ""
@@ -8434,6 +8398,9 @@ msgid ""
 "lock key to the one on your device. Your locked notes must be migrated to "
 "the synced key before synchronisation can continue."
 msgstr ""
+"동기화 대상이 이 장치와 다른 노트 잠금 키를 사용하고 있어 동기화가 "
+"중지되었습니다. 동기화를 계속하려면 잠긴 노트를 동기화된 키로 "
+"마이그레이션해야 합니다."
 
 #: packages/app-desktop/gui/Sidebar/Sidebar.tsx:33
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:408
@@ -8501,7 +8468,6 @@ msgid "Tabloid"
 msgstr "Tabloid"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:99
-#, fuzzy
 msgid "Tag"
 msgstr "태그"
 
@@ -8611,6 +8577,8 @@ msgid ""
 "The conflict could not be resolved. The note may have been deleted or "
 "changed elsewhere."
 msgstr ""
+"충돌을 해결할 수 없습니다. 노트가 다른 곳에서 삭제되었거나 변경되었을 수 "
+"있습니다."
 
 #: packages/server/src/middleware/notificationHandler.ts:43
 msgid "The default admin password has not been changed! [Change it now](%s)"
@@ -8698,6 +8666,7 @@ msgstr "Joplin 팀이 이 플러그인을 검토했으며, 보안 및 성능 기
 msgid ""
 "The key pair format is not supported on this device. Click to regenerate it."
 msgstr ""
+"이 장치에서는 지원되지 않는 키 쌍 형식입니다. 클릭하여 다시 생성하세요."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:540
 msgid ""
@@ -8754,6 +8723,8 @@ msgid ""
 "The master password cannot decrypt the private key. The key pair may have "
 "been replaced."
 msgstr ""
+"마스터 비밀번호로 개인 키를 복호화할 수 없습니다. 키 쌍이 교체되었을 수 "
+"있습니다."
 
 #: packages/lib/services/ai/availability.ts:84
 msgid "The MCP server is disabled. Enable it in Settings → MCP."
@@ -8762,7 +8733,7 @@ msgstr "MCP 서버가 비활성화되어 있습니다. 설정 → MCP에서 활�
 #: packages/app-desktop/gui/WarningBanner.tsx:203
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "The migration of your locked notes has completed."
-msgstr ""
+msgstr "잠긴 노트의 마이그레이션이 완료되었습니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:791
 msgid ""
@@ -8781,11 +8752,8 @@ msgid "The note \"%s\" has been successfully restored to the notebook \"%s\"."
 msgstr "노트 \"%s\"이(가) 노트북 \"%s\"에 성공적으로 복원되었습니다."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:323
-#, fuzzy
 msgid "The note changed while finishing. Please try again."
-msgstr ""
-"요청이 실행되는 동안 노트가 변경되어 편집 내용이 적용되지 않았습니다. 다시 시"
-"도하세요."
+msgstr "완료하는 동안 노트가 변경되었습니다. 다시 시도하세요."
 
 #: packages/lib/services/ai/noteChat.ts:348
 msgid ""
@@ -8796,7 +8764,6 @@ msgstr ""
 "도하세요."
 
 #: packages/lib/commands/convertNoteToMarkdown.ts:82
-#, fuzzy
 msgid ""
 "The note has been converted to Markdown and an HTML copy has been moved to "
 "the trash"
@@ -8804,41 +8771,43 @@ msgid_plural ""
 "The notes have been converted to Markdown and HTML copies have been moved to "
 "the trash"
 msgstr[0] ""
-"노트가 Markdown으로 변환되었으며 원본 노트는 휴지통으로 이동되었습니다"
+"노트가 Markdown으로 변환되었으며 HTML 사본은 휴지통으로 이동되었습니다"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:28
-#, fuzzy
 msgid "The note lock cannot be changed while a migration is in progress."
-msgstr "명령줄에서는 노트 잠금 상태를 변경할 수 없습니다"
+msgstr "마이그레이션이 진행 중일 때는 노트 잠금을 변경할 수 없습니다."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:27
 msgid ""
 "The note lock cannot be changed while your locked notes need to be migrated "
 "to the synced key."
 msgstr ""
+"잠긴 노트를 동기화된 키로 마이그레이션해야 하는 동안에는 노트 잠금을 변경할 "
+"수 없습니다."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:101
-#, fuzzy
 msgid "The note lock could not be removed from %d note."
 msgid_plural "The note lock could not be removed from %d notes."
-msgstr[0] "다음 노트를 이동할 수 없습니다: %s"
+msgstr[0] "노트 %d개의 노트 잠금을 해제할 수 없습니다."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:127
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:97
 msgid ""
 "The note lock key migration was cancelled because the note lock feature was "
 "turned off."
-msgstr ""
+msgstr "노트 잠금 기능이 꺼져 노트 잠금 키 마이그레이션이 취소되었습니다."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:67
 msgid "The note lock key on the sync target changed. Please try again."
-msgstr ""
+msgstr "동기화 대상의 노트 잠금 키가 변경되었습니다. 다시 시도하세요."
 
 #: packages/lib/services/noteLock/NoteLockSession.ts:55
 msgid ""
 "The note lock password cannot be reset while a note lock key migration is in "
 "progress."
 msgstr ""
+"노트 잠금 키 마이그레이션이 진행 중일 때는 노트 잠금 비밀번호를 재설정할 수 "
+"없습니다."
 
 #: packages/app-cli/app/command-set.ts:40
 msgid "The note lock state cannot be changed from the command line"
@@ -8850,12 +8819,16 @@ msgid ""
 "The note this conflict belongs to is in the trash. Restore it to finish "
 "resolving the conflict."
 msgstr ""
+"이 충돌이 속한 노트가 휴지통에 있습니다. 충돌 해결을 마치려면 노트를 "
+"복원하세요."
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:60
 msgid ""
 "The note title \"%s\" was truncated to \"%s\" in the exported file name. "
 "Note ID: %s"
 msgstr ""
+"내보낸 파일 이름에서 노트 제목 \"%s\"이(가) \"%s\"(으)로 잘렸습니다. 노트 "
+"ID: %s"
 
 #: packages/app-desktop/gui/TrashNotification/TrashNotification.tsx:45
 msgid "The note was successfully moved to the trash."
@@ -8871,15 +8844,16 @@ msgid "The notebook could not be saved: %s"
 msgstr "노트북을 저장할 수 없습니다: %s"
 
 #: packages/app-mobile/components/screens/folder.tsx:117
-#, fuzzy
 msgid "The notebook icon could not be set: %s"
-msgstr "노트북을 저장할 수 없습니다: %s"
+msgstr "노트북 아이콘을 설정할 수 없습니다: %s"
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:59
 msgid ""
 "The notebook title \"%s\" was truncated to \"%s\" in the exported folder "
 "name. Notebook ID: %s"
 msgstr ""
+"내보낸 폴더 이름에서 노트북 제목 \"%s\"이(가) \"%s\"(으)로 잘렸습니다. "
+"노트북 ID: %s"
 
 #: packages/app-cli/app/command-import.ts:81
 #: packages/app-desktop/gui/ImportScreen.tsx:117
@@ -8917,6 +8891,7 @@ msgid ""
 "The public key fingerprint matches the last share invitation sent to \"%s\" "
 "from this device."
 msgstr ""
+"공개 키 지문이 이 장치에서 \"%s\"에게 마지막으로 보낸 공유 초대와 일치합니다."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:354
 msgid ""
@@ -8929,19 +8904,20 @@ msgstr ""
 "오류 내용: \"%s\""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:328
-#, fuzzy
 msgid "The resolved note could not be read. Please try again."
-msgstr "이 노트를 저장하는 중입니다. 잠시 후 다시 시도하세요."
+msgstr "해결된 노트를 읽을 수 없습니다. 다시 시도하세요."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:354
 msgid ""
 "The resolved note was saved, but conflict cleanup did not complete. Check "
 "whether the conflict copy remains before trying again."
 msgstr ""
+"해결된 노트는 저장되었지만 충돌 정리가 완료되지 않았습니다. 다시 시도하기 "
+"전에 충돌 사본이 남아 있는지 확인하세요."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:242
 msgid "The share key for \"%s\" has changed."
-msgstr ""
+msgstr "\"%s\"의 공유 키가 변경되었습니다."
 
 #: packages/lib/models/settings/settingValidations.ts:35
 msgid ""
@@ -8978,6 +8954,8 @@ msgid ""
 "The sync target uses a different note lock key to the one on your device. "
 "Press to migrate your locked notes."
 msgstr ""
+"동기화 대상이 이 장치와 다른 노트 잠금 키를 사용하고 있습니다. 눌러서 잠긴 "
+"노트를 마이그레이션하세요."
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:70
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:94
@@ -8987,6 +8965,9 @@ msgid ""
 "synchronisation can continue. Locked notes cannot be read while they are "
 "being migrated."
 msgstr ""
+"동기화 대상이 이 장치와 다른 노트 잠금 키를 사용하고 있습니다. 동기화를 "
+"계속하려면 잠긴 노트를 동기화된 키로 다시 암호화해야 합니다. 마이그레이션 "
+"중에는 잠긴 노트를 읽을 수 없습니다."
 
 #: packages/app-desktop/gui/WarningBanner.tsx:185
 msgid "The synchronisation password is missing."
@@ -9085,6 +9066,10 @@ msgid ""
 "people won't see them. To upload them, enable \"Allow unencrypted uploads "
 "when end-to-end encryption is on\" in Settings > Synchronisation."
 msgstr ""
+"이 변경 사항과 같은 노트에 대한 이후 변경 사항은 종단 간 암호화 없이 "
+"업로드해야 할 수 있으므로 이 장치에 남아 있습니다. 다른 사람에게는 표시되지 "
+"않습니다. 업로드하려면 설정 > 동기화에서 \"종단 간 암호화 사용 시 암호화되지 "
+"않은 업로드 허용\"을 활성화하세요."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:344
 msgid ""
@@ -9093,6 +9078,10 @@ msgid ""
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
 msgstr ""
+"이 변경 사항과 같은 노트에 대한 이후 변경 사항은 이 장치에 남아 있습니다. "
+"공유 노트북의 다른 사람에게는 표시되지 않습니다. 업로드하려면 설정 > "
+"동기화에서 \"종단 간 암호화 사용 시 암호화되지 않은 업로드 허용\"을 "
+"활성화하세요."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:346
 msgid ""
@@ -9100,6 +9089,9 @@ msgid ""
 "device. To upload them, enable \"Allow unencrypted uploads when end-to-end "
 "encryption is on\" in Settings > Synchronisation."
 msgstr ""
+"이 변경 사항과 같은 노트에 대한 이후 변경 사항은 이 장치에 남아 있습니다. "
+"업로드하려면 설정 > 동기화에서 \"종단 간 암호화 사용 시 암호화되지 않은 "
+"업로드 허용\"을 활성화하세요."
 
 #: packages/lib/services/ReportService.ts:261
 msgid ""
@@ -9121,13 +9113,12 @@ msgstr ""
 "을 찾으려면 제목이나 ID(위의 괄호 안에 표시됨)로 검색하세요."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:235
-#, fuzzy
 msgid ""
 "These keys were most likely created by a newer version of Joplin. Please "
 "check that Joplin has been updated to the latest version."
 msgstr ""
-"지원되지 않는 공개 키 형식입니다. Joplin이 최신 버전으로 업데이트되었는지 확"
-"인한 후 다시 시도하세요."
+"이 키는 최신 버전의 Joplin에서 생성되었을 가능성이 높습니다. Joplin이 최신 "
+"버전으로 업데이트되었는지 확인하세요."
 
 #: packages/lib/models/Setting.ts:1384
 msgid ""
@@ -9177,38 +9168,46 @@ msgid ""
 "now to use your current key, or they'll remain inaccessible and cannot be "
 "updated later. Would you like to update them?"
 msgstr ""
+"이 백업에는 다른 키로 잠긴 노트가 포함되어 있습니다. 지금 현재 키를 "
+"사용하도록 업데이트해야 하며, 그렇지 않으면 계속 접근할 수 없고 나중에 "
+"업데이트할 수도 없습니다. 업데이트하시겠습니까?"
 
 #: packages/lib/services/interop/InteropService.ts:384
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:163
 msgid "This cannot be done while a migration is in progress."
-msgstr ""
+msgstr "마이그레이션이 진행 중일 때는 이 작업을 할 수 없습니다."
 
 #: packages/app-cli/app/command-e2ee.ts:88
 msgid ""
 "This command can only be used to resolve E2EE enabled state conflicts. To "
 "enable encryption for the first time, use \"e2ee enable\"."
 msgstr ""
+"이 명령은 E2EE 활성화 상태 충돌을 해결하는 데만 사용할 수 있습니다. 처음으로 "
+"암호화를 활성화하려면 \"e2ee enable\"을 사용하세요."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:309
 msgid ""
 "This conflict could not be loaded, so it cannot be saved. Reload the note "
 "and try again."
 msgstr ""
+"이 충돌을 불러올 수 없어 저장할 수 없습니다. 노트를 다시 불러온 후 다시 "
+"시도하세요."
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:18
 msgid ""
 "This conflict could not be loaded, so your version is not shown. Reload the "
 "note to try again."
 msgstr ""
+"이 충돌을 불러올 수 없어 내 버전이 표시되지 않습니다. 다시 시도하려면 노트를 "
+"다시 불러오세요."
 
 #: packages/app-desktop/commands/startExternalEditing.ts:26
-#, fuzzy
 msgid "This conflict note cannot be opened in an external editor."
-msgstr "잠긴 노트는 외부 편집기에서 열 수 없습니다"
+msgstr "이 충돌 노트는 외부 편집기에서 열 수 없습니다."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:115
 msgid "This device remembers a different key for \"%s\"."
-msgstr ""
+msgstr "이 장치는 \"%s\"에 대해 다른 키를 기억하고 있습니다."
 
 #: packages/app-mobile/components/NoteEditor/ImageEditor/ImageEditor.tsx:45
 msgid "This drawing may have unsaved changes."
@@ -9254,6 +9253,9 @@ msgid ""
 "This is expected if the recipient recently updated Joplin or regenerated the "
 "key pair. Otherwise, someone else may be trying to receive the invitation."
 msgstr ""
+"받는 사람이 최근에 Joplin을 업데이트했거나 키 쌍을 다시 생성했다면 "
+"정상입니다. 그렇지 않다면 다른 사람이 초대를 받으려고 시도하고 있을 수 "
+"있습니다."
 
 #: packages/server/src/middleware/notificationHandler.ts:92
 msgid "This Joplin Server Business instance is only licensed for %d user."
@@ -9264,21 +9266,23 @@ msgstr[0] ""
 "었습니다."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:114
-#, fuzzy
 msgid "This key has changed:"
-msgstr "이 노트가 수정되었습니다:"
+msgstr "이 키가 변경되었습니다:"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:228
 msgid ""
 "This linked item cannot be displayed because the note is locked and could "
 "not be unlocked"
 msgstr ""
+"노트가 잠겨 있고 잠금을 해제할 수 없어 이 링크된 항목을 표시할 수 없습니다"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:227
 msgid ""
 "This linked item cannot be displayed because the note is locked. Unlock the "
 "session to view it"
 msgstr ""
+"노트가 잠겨 있어 이 링크된 항목을 표시할 수 없습니다. 보려면 세션 잠금을 "
+"해제하세요"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:257
 msgid "This linked item has been deleted."
@@ -9289,25 +9293,31 @@ msgstr "이 링크된 항목은 삭제되었습니다."
 #: packages/lib/services/noteLock/NoteLockSession.ts:35
 msgid ""
 "This note cannot be read while a note lock key migration is in progress."
-msgstr ""
+msgstr "노트 잠금 키 마이그레이션이 진행 중일 때는 이 노트를 읽을 수 없습니다."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:367
 msgid ""
 "This note cannot be updated, so the conflict was left as it is. It may be "
 "read-only, locked or encrypted."
 msgstr ""
+"이 노트를 업데이트할 수 없어 충돌을 그대로 두었습니다. 노트가 읽기 "
+"전용이거나 잠겨 있거나 암호화되어 있을 수 있습니다."
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:20
 msgid ""
 "This note changed elsewhere while you were resolving it. Reload to see the "
 "latest changes."
 msgstr ""
+"충돌을 해결하는 동안 이 노트가 다른 곳에서 변경되었습니다. 최신 변경 사항을 "
+"보려면 다시 불러오세요."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:253
 msgid ""
 "This note changed while you were resolving it. Reload to see the latest "
 "changes."
 msgstr ""
+"충돌을 해결하는 동안 이 노트가 변경되었습니다. 최신 변경 사항을 보려면 다시 "
+"불러오세요."
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:274
 msgid "This note could not be deleted: %s"
@@ -9323,6 +9333,8 @@ msgstr[0] "다음 노트를 복제할 수 없습니다: %s"
 msgid ""
 "This note could not be kept. It may have been deleted or changed elsewhere."
 msgstr ""
+"이 노트를 유지할 수 없습니다. 다른 곳에서 삭제되었거나 변경되었을 수 "
+"있습니다."
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:627
 msgid "This note could not be moved: %s"
@@ -9331,13 +9343,12 @@ msgstr[0] "다음 노트를 이동할 수 없습니다: %s"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:65
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:103
-#, fuzzy
 msgid ""
 "This note could not be unlocked. If it was locked prior to a password reset, "
 "the content is no longer recoverable."
 msgstr ""
-"이 노트를 복호화할 수 없습니다. 비밀번호 재설정 전에 암호화된 노트라면 내용"
-"을 더 이상 복구할 수 없습니다."
+"이 노트의 잠금을 해제할 수 없습니다. 비밀번호 재설정 전에 잠긴 노트라면 "
+"내용을 더 이상 복구할 수 없습니다."
 
 #: packages/lib/models/Note.ts:158
 msgid "This note does not have geolocation information."
@@ -9377,13 +9388,12 @@ msgstr "이 노트는 HTML 형식입니다. 더 쉽게 편집하려면 Markdown�
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:79
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:120
-#, fuzzy
 msgid ""
 "This note is locked. Enter your password to unlock your notes for this "
 "session."
 msgstr ""
-"이 노트는 암호화되어 있습니다. 이 세션에서 암호화된 노트를 잠금 해제하려면 노"
-"트 잠금 비밀번호를 입력하세요."
+"이 노트는 잠겨 있습니다. 이 세션에서 노트 잠금을 해제하려면 비밀번호를 "
+"입력하세요."
 
 #: packages/app-desktop/gui/NoteEditor/WarningBanner/WarningBanner.tsx:61
 #: packages/app-desktop/gui/NoteListItem/NoteListItem.tsx:70
@@ -9394,11 +9404,13 @@ msgid ""
 "This note is read-only because it is locked and contained within a share. To "
 "enable editing, it must be moved outside of the share."
 msgstr ""
+"이 노트는 잠겨 있고 공유 안에 포함되어 있어 읽기 전용입니다. 편집하려면 공유 "
+"밖으로 이동해야 합니다."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:103
 #: packages/app-mobile/components/screens/Note/Note.tsx:2308
 msgid "This note may not be readable because it is contained within a share."
-msgstr ""
+msgstr "이 노트는 공유 안에 포함되어 있어 읽지 못할 수 있습니다."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/importFrom.ts:127
 msgid ""
@@ -9450,13 +9462,13 @@ msgstr "휴지통의 이 하위 폴더에는 노트가 없습니다."
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:151
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:159
 msgid "This version has a known security issue."
-msgstr ""
+msgstr "이 버전에는 알려진 보안 문제가 있습니다."
 
 #: packages/lib/services/plugins/PluginService.ts:611
 msgid ""
 "This version of the plugin has been disabled by the Joplin team for security "
 "reasons."
-msgstr ""
+msgstr "이 버전의 플러그인은 보안상의 이유로 Joplin 팀이 비활성화했습니다."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardEditor.tsx:181
 msgid "This whiteboard could not be loaded"
@@ -9568,6 +9580,8 @@ msgstr "명령줄 모드를 종료하려면 ESC 키를 누르세요"
 msgid ""
 "To keep both versions of the full note, click \"Keep both versions\" instead."
 msgstr ""
+"노트 전체의 두 버전을 모두 유지하려면 대신 \"두 버전 모두 유지\"를 "
+"클릭하세요."
 
 #: packages/app-desktop/gui/NoteList/utils/canManuallySortNotes.ts:10
 msgid ""
@@ -9601,6 +9615,8 @@ msgid ""
 "To upload them, run \"%s\". Only do this if you use published notes or "
 "unencrypted shared notebooks."
 msgstr ""
+"업로드하려면 \"%s\"을(를) 실행하세요. 게시된 노트나 암호화되지 않은 공유 "
+"노트북을 사용하는 경우에만 이 작업을 하세요."
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:618
 msgid ""
@@ -9792,9 +9808,8 @@ msgstr "노트 데이터를 공유할 수 없습니다. 이유: %s"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:233
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:230
-#, fuzzy
 msgid "Unable to sync: Invalid public-private key pair."
-msgstr "공개-개인 키 쌍:"
+msgstr "동기화할 수 없음: 공개-개인 키 쌍이 올바르지 않습니다."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:16
 msgid "Unavailable on this platform"
@@ -9844,9 +9859,8 @@ msgstr ""
 "하세요"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:215
-#, fuzzy
 msgid "Unknown key format"
-msgstr "알 수 없는 플랫폼"
+msgstr "알 수 없는 키 형식"
 
 #: packages/app-mobile/utils/getVersionInfoText.ts:28
 msgid "Unknown platform"
@@ -9857,6 +9871,8 @@ msgid ""
 "Unknown public key format. The key may have been created by a newer version "
 "of Joplin. Update Joplin or regenerate the key pair."
 msgstr ""
+"알 수 없는 공개 키 형식입니다. 최신 버전의 Joplin에서 생성된 키일 수 "
+"있습니다. Joplin을 업데이트하거나 키 쌍을 다시 생성하세요."
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:42
 msgid "Unknown size"
@@ -9869,9 +9885,8 @@ msgid "Unlock"
 msgstr "잠금 해제"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:70
-#, fuzzy
 msgid "Unlock notes"
-msgstr "암호화된 노트 잠금 해제"
+msgstr "노트 잠금 해제"
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:108
 msgid "Unordered list"
@@ -9927,9 +9942,8 @@ msgid "Unsupported image type: %s"
 msgstr "지원되지 않는 이미지 유형: %s"
 
 #: packages/lib/services/e2ee/utils.ts:418
-#, fuzzy
 msgid "Unsupported key format"
-msgstr "지원되지 않는 링크 또는 메시지: %s"
+msgstr "지원되지 않는 키 형식"
 
 #: packages/app-desktop/gui/NoteRevisionViewer.tsx:198
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/openItem.ts:55
@@ -9945,9 +9959,8 @@ msgstr ""
 "오류: %s"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.ts:69
-#, fuzzy
 msgid "Unsupported print target: %s"
-msgstr "지원되지 않는 이미지 유형: %s"
+msgstr "지원되지 않는 인쇄 대상: %s"
 
 #: packages/lib/services/e2ee/ppk/ppk.ts:75
 msgid ""
@@ -10062,7 +10075,7 @@ msgstr "100 GB로 업그레이드"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:319
 msgid "Upload changes to notebooks shared without encryption?"
-msgstr ""
+msgstr "암호화 없이 공유된 노트북의 변경 사항을 업로드하시겠습니까?"
 
 #: packages/app-mobile/components/CameraView/CameraView.web.tsx:45
 msgid "Upload photo"
@@ -10093,9 +10106,8 @@ msgstr ""
 "TODO_CHECKED(할 일), TITLE"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:44
-#, fuzzy
 msgid "Use my version"
-msgstr "새 버전: %s"
+msgstr "내 버전 사용"
 
 #: packages/app-mobile/components/screens/Notes/Notes.tsx:113
 msgid "Use own sort order"
@@ -10125,7 +10137,7 @@ msgstr "기존 Markdown 편집기 사용"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:119
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:120
 msgid "Use this title"
-msgstr ""
+msgstr "이 제목 사용"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:571
 msgid ""
@@ -10194,7 +10206,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:24
 msgid "Verify public key"
-msgstr ""
+msgstr "공개 키 확인"
 
 #: packages/app-mobile/components/biometrics/biometricAuthenticate.ts:9
 msgid "Verify your identity"
@@ -10243,7 +10255,7 @@ msgstr "보는 중"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:102
 msgid "Viewing a public key fingerprint requires a recent version of Joplin."
-msgstr ""
+msgstr "공개 키 지문을 보려면 최신 버전의 Joplin이 필요합니다."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2015
 msgid "Vim"
@@ -10288,9 +10300,8 @@ msgid "Warning:"
 msgstr "경고:"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:424
-#, fuzzy
 msgid "Warning: "
-msgstr "경고:"
+msgstr "경고: "
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:319
 msgid "Warning: not all resources shown for performance reasons (limit: %s)."
@@ -10304,6 +10315,10 @@ msgid ""
 "if the correct password is used. Are you sure you want to continue without "
 "migrating the remaining notes?"
 msgstr ""
+"경고: 현재 노트 잠금 키로 잠겨 있는 노트는 영구적으로 읽을 수 없게 됩니다. "
+"계속하기 전에 먼저 이 장치의 모든 노트를 JEX 백업으로 내보내는 것이 "
+"좋습니다. 이 백업은 나중에 올바른 비밀번호로 다시 가져올 수 있습니다. 남은 "
+"노트를 마이그레이션하지 않고 계속하시겠습니까?"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/EnablePluginSupportPage.tsx:116
 msgid "We have a system for reporting and removing problematic plugins."
@@ -10421,6 +10436,8 @@ msgid ""
 "yellow sections which have not been accepted will be discarded upon "
 "completion. Click \"Finish\" to complete resolution."
 msgstr ""
+"구역이 남아 있으면 파란색 구역만 유지되고, 수락하지 않은 나머지 노란색 "
+"구역은 완료 시 삭제됩니다. 해결을 마치려면 \"완료\"를 클릭하세요."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2429
 msgid ""
@@ -10428,10 +10445,13 @@ msgid ""
 "are usually merged automatically. In rare cases, automatic merging may "
 "result in duplicated content or formatting changes"
 msgstr ""
+"같은 노트를 두 장치에서 편집하면 서로 다른 줄의 변경 사항은 보통 자동으로 "
+"병합됩니다. 드물게 자동 병합으로 인해 내용이 중복되거나 서식이 바뀔 수 "
+"있습니다"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:198
 msgid "Will be uploaded on the next sync"
-msgstr ""
+msgstr "다음 동기화 때 업로드됩니다"
 
 #: packages/app-desktop/ElectronAppWrapper.ts:320
 msgid "Window unresponsive."
@@ -10455,6 +10475,8 @@ msgid ""
 "Yellow section - content from your version on this device. Click \"Use my "
 "version\" to keep it."
 msgstr ""
+"노란색 구역 - 이 장치에 있는 내 버전의 내용입니다. 유지하려면 \"내 버전 "
+"사용\"을 클릭하세요."
 
 #: packages/lib/models/settings/builtInMetadata.ts:97
 msgid "yes"
@@ -10522,7 +10544,7 @@ msgstr ""
 msgid ""
 "You confirmed on this device that this fingerprint matches what's shown in "
 "%s's app."
-msgstr ""
+msgstr "이 장치에서 이 지문이 %s의 앱에 표시된 지문과 일치함을 확인했습니다."
 
 #: packages/app-mobile/components/NoteList.tsx:98
 msgid "You currently have no notebooks."
@@ -10569,6 +10591,8 @@ msgid ""
 "You're reviewing changes between your copy of this note and the latest "
 "synced version. Some changes may have been merged automatically."
 msgstr ""
+"이 노트의 내 사본과 최근 동기화된 버전 사이의 변경 사항을 검토하고 있습니다. "
+"일부 변경 사항은 자동으로 병합되었을 수 있습니다."
 
 #: packages/app-desktop/gui/JoplinCloudConfigScreen.tsx:55
 #: packages/app-mobile/components/screens/ConfigScreen/JoplinCloudConfig.tsx:70
@@ -10609,12 +10633,17 @@ msgid ""
 "\"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > "
 "Synchronisation."
 msgstr ""
+"노트가 종단 간 암호화로 보호되고 있습니다. 노트를 게시하려면 설정 > "
+"동기화에서 \"종단 간 암호화 사용 시 암호화되지 않은 업로드 허용\"을 "
+"활성화하세요."
 
 #: packages/app-cli/app/command-publish.ts:48
 msgid ""
 "Your notes are protected by end-to-end encryption. To publish notes, run "
 "\"%s\"."
 msgstr ""
+"노트가 종단 간 암호화로 보호되고 있습니다. 노트를 게시하려면 \"%s\"을(를) "
+"실행하세요."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:465
 msgid "Your password is needed to decrypt some of your data."
