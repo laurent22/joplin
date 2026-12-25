@@ -4767,6 +4767,14 @@
       "created_at": "2026-12-17T10:31:40Z",
       "repoId": 79162682,
       "pullRequestNo": 17385
+    },
+    {
+      "name": "baejungsim591",
+      "id": 319909504,
+      "comment_id": 8052125753,
+      "created_at": "2026-12-25T01:26:54Z",
+      "repoId": 79162682,
+      "pullRequestNo": 17447
     }
   ]
 }
