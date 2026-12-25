@@ -41,8 +41,8 @@ function dateToTimestamp(s: string, defaultValue: number = null): number {
 }
 
 function extractRecognitionObjId(recognitionXml: string) {
-	// The ID becomes the resource ID and is used to build file paths, so only
-	// accept an MD5 hash. Otherwise the ID is derived from the resource data.
+	// Only accept an MD5 hash as the Evernote identifier used to match
+	// <en-media> references and deduplicate resources within an import.
 	const r = recognitionXml.match(/objID="([0-9a-f]{32})"/i);
 	return r && r.length >= 2 ? r[1].toLowerCase() : null;
 }
@@ -98,9 +98,15 @@ function removeUndefinedProperties<T>(note: T): T {
 	return output as T;
 }
 
+export interface EnexImportState {
+	enexHashToResourceId: Map<string, string>;
+	savedResourceIds: Set<string>;
+}
+
 interface ExtractedResource {
 	hasData?: boolean;
 	id?: string;
+	enexHash?: string;
 	size?: number;
 	dataFilePath?: string;
 	dataEncoding?: string;
@@ -137,17 +143,30 @@ interface SavedNote {
 // At this point we have the resource as it's been parsed from the XML, but
 // additional processing needs to be done to get the final resource file, its
 // size, MD5, etc.
-async function processNoteResource(resource: ExtractedResource) {
-	const handleNoDataResource = async (resource: ExtractedResource, setId: boolean) => {
-		if (setId) resource.id = md5(Date.now() + Math.random());
+async function processNoteResource(resource: ExtractedResource, enexHashToResourceId: Map<string, string>) {
+	const assignResourceId = (resource: ExtractedResource) => {
+		if (resource.enexHash) {
+			let resourceId = enexHashToResourceId.get(resource.enexHash);
+			if (!resourceId) {
+				resourceId = uuid.create();
+				enexHashToResourceId.set(resource.enexHash, resourceId);
+			}
+			resource.id = resourceId;
+		} else {
+			resource.id = uuid.create();
+		}
+	};
+
+	const handleNoDataResource = async (resource: ExtractedResource) => {
+		assignResourceId(resource);
 		resource.size = 0;
-		resource.dataFilePath = `${Setting.value('tempDir')}/${resource.id}.empty`;
+		resource.dataFilePath = `${Setting.value('tempDir')}/${uuid.create()}.empty`;
 		await shim.fsDriver().writeFile(resource.dataFilePath, '');
 	};
 
 	if (!resource.hasData) {
 		// Some resources have no data, go figure, so we need a special case for this.
-		await handleNoDataResource(resource, true);
+		await handleNoDataResource(resource);
 	} else {
 		// If encoding is not specified, it defaults to base64.
 		// Source: enex.dtd: <!ATTLIST data encoding (base64) "base64">
@@ -164,35 +183,39 @@ async function processNoteResource(resource: ExtractedResource) {
 		const stats = await shim.fsDriver().stat(resource.dataFilePath);
 		resource.size = stats.size;
 
-		if (!resource.id) {
-			// If no resource ID is present, the resource ID is actually the MD5
-			// of the data. This ID will match the "hash" attribute of the
-			// corresponding <en-media> tag. resourceId = md5(decodedData);
-			resource.id = await shim.fsDriver().md5File(resource.dataFilePath);
+		if (!resource.enexHash && resource.size) {
+			// If no recognition objID is present, compute the MD5 of the data
+			// so it can match the "hash" attribute of the corresponding
+			// <en-media> tag and deduplicate within this import.
+			resource.enexHash = (await shim.fsDriver().md5File(resource.dataFilePath)).toLowerCase();
 		}
 
-		if (!resource.id || !resource.size) {
+		if (!resource.size) {
 			// Don't throw an error because it happens semi-frequently,
 			// especially on notes that comes from the Evernote Web Clipper and
 			// we can't do anything about it. Previously we would throw the
 			// error "This resource was not added because it has no ID or no
 			// content".
-			await handleNoDataResource(resource, !resource.id);
+			if (resource.dataFilePath) await shim.fsDriver().remove(resource.dataFilePath);
+			await handleNoDataResource(resource);
+		} else {
+			assignResourceId(resource);
 		}
 	}
 
 	return resource;
 }
 
-async function saveNoteResources(note: ExtractedNote) {
+async function saveNoteResources(note: ExtractedNote, savedResourceIds: Set<string>) {
 	let resourcesCreated = 0;
 	for (let i = 0; i < note.resources.length; i++) {
 		const resource = note.resources[i];
 
-		const toSave: ResourceEntity & Partial<Pick<ExtractedResource, 'dataFilePath' | 'dataEncoding' | 'hasData'>> = { ...resource };
+		const toSave: ResourceEntity & Partial<Pick<ExtractedResource, 'dataFilePath' | 'dataEncoding' | 'hasData' | 'enexHash'>> = { ...resource };
 		delete toSave.dataFilePath;
 		delete toSave.dataEncoding;
 		delete toSave.hasData;
+		delete toSave.enexHash;
 		toSave.file_extension = resource.filename ? safeFileExtension(fileExtension(resource.filename)) : '';
 
 		// ENEX resource filenames can contain slashes, which may confuse other
@@ -200,14 +223,18 @@ async function saveNoteResources(note: ExtractedNote) {
 		// Fixes https://github.com/laurent22/joplin/issues/8823
 		toSave.filename = toSave.filename ? friendlySafeFilename(toSave.filename, 255, true) : '';
 
-		// The same resource sometimes appear twice in the same enex (exact same ID and file).
-		// In that case, just skip it - it means two different notes might be linked to the
-		// same resource.
-		const existingResource = await Resource.load(toSave.id);
-		if (existingResource) continue;
+		// The same resource sometimes appears multiple times within a single
+		// import (same Evernote hash). Skip saving it again so all notes from
+		// this import link to the single newly created resource, without ever
+		// reusing or overwriting pre-existing resources in the profile.
+		if (savedResourceIds.has(toSave.id)) {
+			if (resource.dataFilePath) await shim.fsDriver().remove(resource.dataFilePath);
+			continue;
+		}
 
 		await shim.fsDriver().move(resource.dataFilePath, Resource.fullPath(toSave));
 		await Resource.save(toSave, { isNew: true });
+		savedResourceIds.add(toSave.id);
 		resourcesCreated++;
 	}
 	return resourcesCreated;
@@ -244,7 +271,7 @@ export interface ImportOptions {
 	batchSize?: number;
 }
 
-async function saveNoteToStorage(note: ExtractedNote) {
+async function saveNoteToStorage(note: ExtractedNote, importState: EnexImportState) {
 	note = Note.filter(note) as ExtractedNote;
 
 	const result = {
@@ -252,7 +279,7 @@ async function saveNoteToStorage(note: ExtractedNote) {
 		notesTagged: 0,
 	};
 
-	const resourcesCreated = await saveNoteResources(note);
+	const resourcesCreated = await saveNoteResources(note, importState.savedResourceIds);
 	result.resourcesCreated += resourcesCreated;
 
 	const notesTagged = await saveNoteTags(note);
@@ -396,7 +423,7 @@ interface ParseNotesResult {
 	noteTitlesToIds: Map<string, string[]>;
 }
 
-const parseNotes = async (parentFolderId: string, filePath: string, importOptions: ImportOptions = null): Promise<ParseNotesResult> => {
+const parseNotes = async (parentFolderId: string, filePath: string, importOptions: ImportOptions, importState: EnexImportState): Promise<ParseNotesResult> => {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- sax event handlers receive heterogeneous payloads (Node, Tag, string, Error); wrapped here so any throw is funnelled to onError
 	function handleSaxStreamEvent(fn: (...args: any[])=> void) {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See above
@@ -495,7 +522,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 						let resource = note.resources[i];
 
 						try {
-							resource = await processNoteResource(resource);
+							resource = await processNoteResource(resource, importState.enexHashToResourceId);
 						} catch (error) {
 							importOptions.onError(createErrorWithNoteTitle(null, error));
 							continue;
@@ -536,7 +563,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					// that case
 					if (!note.updated_time) note.updated_time = note.created_time;
 
-					const result = await saveNoteToStorage(note);
+					const result = await saveNoteToStorage(note, importState);
 
 					createdNoteIds.push(note.id);
 					if (!noteTitlesToIds.has(note.title)) noteTitlesToIds.set(note.title, []);
@@ -699,7 +726,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 				}
 				note = null;
 			} else if (n === 'recognition' && noteResource) {
-				noteResource.id = noteResourceRecognition.objID;
+				noteResource.enexHash = noteResourceRecognition.objID;
 				noteResourceRecognition = null;
 			} else if (n === 'resource-attributes') {
 				noteResource.filename = noteResourceAttributes['file-name'];
@@ -740,7 +767,7 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 				}
 
 				note.resources.push({
-					id: noteResource.id,
+					enexHash: noteResource.enexHash,
 					dataFilePath: noteResource.dataFilePath,
 					dataEncoding: noteResource.dataEncoding,
 					mime: mimeType,
@@ -774,13 +801,19 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 	});
 };
 
-export default async function importEnex(parentFolderId: string, filePath: string, importOptions: ImportOptions = null) {
+export default async function importEnex(parentFolderId: string, filePath: string, importOptions: ImportOptions = null, importState?: EnexImportState) {
 	if (!importOptions) importOptions = {};
 	if (!('onProgress' in importOptions)) importOptions.onProgress = function() {};
 	if (!('onError' in importOptions)) importOptions.onError = function() {};
 	if (!('batchSize' in importOptions)) importOptions.batchSize = 10;
+	if (!importState) {
+		importState = {
+			enexHashToResourceId: new Map(),
+			savedResourceIds: new Set(),
+		};
+	}
 
-	const result = await parseNotes(parentFolderId, filePath, importOptions);
+	const result = await parseNotes(parentFolderId, filePath, importOptions, importState);
 
 	const noteIterator = (async function*() {
 		for (const note of result.savedNotes) {

@@ -61,17 +61,19 @@ interface Section {
 	parent: Section | null;
 }
 
+type EnexResource = ResourceEntity & { enexHash?: string };
+
 interface EnexXmlToHtmlResult {
 	content: Section;
-	resources: ResourceEntity[];
+	resources: EnexResource[];
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream-to-stream output is untyped
-const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexXmlToHtmlResult> => {
+const enexXmlToHtml_ = (stream: any, resources: EnexResource[]): Promise<EnexXmlToHtmlResult> => {
 	const remainingResources = resources.slice();
 
 	const removeRemainingResource = (id: string) => {
-		for (let i = 0; i < remainingResources.length; i++) {
+		for (let i = remainingResources.length - 1; i >= 0; i--) {
 			const r = remainingResources[i];
 			if (r.id === id) {
 				remainingResources.splice(i, 1);
@@ -112,7 +114,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 				let resource = null;
 				for (let i = 0; i < resources.length; i++) {
 					const r = resources[i];
-					if (r.id === hash) {
+					if ((r.enexHash ?? r.id) === hash) {
 						resource = r;
 						removeRemainingResource(r.id);
 						break;
@@ -124,7 +126,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 					let found = false;
 					for (let i = 0; i < remainingResources.length; i++) {
 						const r = remainingResources[i];
-						if (!r.id) {
+						if (!r.id && !r.enexHash) {
 							resource = { ...r };
 							resource.id = hash;
 							remainingResources.splice(i, 1);
@@ -176,7 +178,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 };
 
 // eslint-disable-next-line import/prefer-default-export -- file is named after its functional area, default-export of `enexXmlToHtml` would diverge from the file name
-export const enexXmlToHtml = async (xmlString: string, resources: ResourceEntity[]): Promise<string> => {
+export const enexXmlToHtml = async (xmlString: string, resources: EnexResource[]): Promise<string> => {
 	const stream = stringToStream(xmlString);
 	const result = await enexXmlToHtml_(stream, resources);
 

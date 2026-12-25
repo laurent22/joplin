@@ -102,4 +102,35 @@ describe('InteropService_Importer_EnexToMd', () => {
 		expect(resources.length).toBe(1);
 		expect(resources[0].id).toMatch(/^[0-9a-f]{32}$/);
 	});
+
+	it('should deduplicate shared resources across ENEX files in a directory import', async () => {
+		const hash = '44444444444444444444444444444444';
+		const dirPath = await createTempDir();
+		const makeEnex = (title: string) => `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>${title}</title>
+		<content><![CDATA[<en-note><en-media hash="${hash}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${hash}"/>]]></recognition>
+		</resource>
+	</note>
+</en-export>`;
+
+		await shim.fsDriver().writeFile(`${dirPath}/first.enex`, makeEnex('First'), 'utf8');
+		await shim.fsDriver().writeFile(`${dirPath}/second.enex`, makeEnex('Second'), 'utf8');
+
+		await importFolder(dirPath);
+
+		const resources = await Resource.all();
+		const notes = await Note.all({ order: [{ by: 'title', dir: 'ASC' }] });
+		expect(resources.length).toBe(1);
+		expect(resources[0].id).toMatch(/^[0-9a-f]{32}$/);
+		expect(resources[0].id).not.toBe(hash);
+		expect(notes.length).toBe(2);
+		expect(notes[0].body).toContain(`:/${resources[0].id}`);
+		expect(notes[1].body).toContain(`:/${resources[0].id}`);
+	});
 });

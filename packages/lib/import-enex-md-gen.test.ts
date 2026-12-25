@@ -77,12 +77,16 @@ describe('import-enex-md-gen', () => {
 	it('should import ENEX metadata', async () => {
 		await importEnexFile('sample-enex.xml');
 
+		const resource: ResourceEntity = (await Resource.all())[0];
+		expect(resource.id).toMatch(/^[0-9a-f]{32}$/);
+		expect(resource.id).not.toBe('3d0f4d01abc02cf8c4dc1c796df8c4b2');
+
 		const note: NoteEntity = (await Note.all())[0];
 		expect(note.title).toBe('Test Note for Export');
 		expect(note.body).toBe([
 			'    Hello, World.',
 			'',
-			'![snapshot-DAE9FC15-88E3-46CF-B744-DA9B1B56EB57.jpg](:/3d0f4d01abc02cf8c4dc1c796df8c4b2)',
+			`![snapshot-DAE9FC15-88E3-46CF-B744-DA9B1B56EB57.jpg](:/${resource.id})`,
 		].join('\n'));
 		expect(note.created_time).toBe(1375217524000);
 		expect(note.updated_time).toBe(1376560800000);
@@ -94,8 +98,6 @@ describe('import-enex-md-gen', () => {
 		const tag: TagEntity = (await Tag.tagsByNoteId(note.id))[0];
 		expect(tag.title).toBe('fake-tag');
 
-		const resource: ResourceEntity = (await Resource.all())[0];
-		expect(resource.id).toBe('3d0f4d01abc02cf8c4dc1c796df8c4b2');
 		const s = await stat(Resource.fullPath(resource));
 		expect(s.size).toBe(277);
 	});
@@ -278,8 +280,178 @@ describe('import-enex-md-gen', () => {
 		const resource: ResourceEntity = (await Resource.all())[0];
 		const note: NoteEntity = (await Note.all())[0];
 		const resourceIndex = note.body.indexOf(`:/${resource.id}`);
-		expect(resource.id).toBe(hash.toLowerCase());
+		expect(resource.id).toMatch(/^[0-9a-f]{32}$/);
+		expect(resource.id).not.toBe(hash.toLowerCase());
 		expect(resourceIndex).toBeGreaterThan(note.body.indexOf('before'));
 		expect(resourceIndex).toBeLessThan(note.body.indexOf('after'));
+	});
+
+	test.each(['md', 'html'])('should generate a new ID for resources matched by content MD5 (%s)', async (outputFormat) => {
+		// MD5 of "hello"
+		const contentMd5 = '5d41402abc4b2a76b9719d911017c592';
+		const filePath = `${await createTempDir()}/md5.enex`;
+		await shim.fsDriver().writeFile(filePath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>n</title>
+		<content><![CDATA[<en-note><div>before</div><en-media hash="${contentMd5}" type="text/plain"/><div>after</div></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importEnex('', filePath, { outputFormat });
+
+		const resources: ResourceEntity[] = await Resource.all();
+		const note: NoteEntity = (await Note.all())[0];
+		expect(resources.length).toBe(1);
+		expect(resources[0].id).toMatch(/^[0-9a-f]{32}$/);
+		expect(resources[0].id).not.toBe(contentMd5);
+		expect(note.body).toContain(`:/${resources[0].id}`);
+		expect(note.body).not.toContain(`:/${contentMd5}`);
+	});
+
+	it('should deduplicate identical resources within a single ENEX import', async () => {
+		const hash = '11111111111111111111111111111111';
+		const filePath = `${await createTempDir()}/dup.enex`;
+		await shim.fsDriver().writeFile(filePath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>Note A</title>
+		<content><![CDATA[<en-note><en-media hash="${hash}" type="text/plain"/><en-media hash="${hash}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${hash}"/>]]></recognition>
+		</resource>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${hash}"/>]]></recognition>
+		</resource>
+	</note>
+	<note>
+		<title>Note B</title>
+		<content><![CDATA[<en-note><en-media hash="${hash}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${hash}"/>]]></recognition>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importEnex('', filePath);
+
+		const resources: ResourceEntity[] = await Resource.all();
+		const notes: NoteEntity[] = await Note.all({ order: [{ by: 'title', dir: 'ASC' }] });
+		expect(resources.length).toBe(1);
+		expect(resources[0].id).not.toBe(hash);
+		expect(notes.length).toBe(2);
+		expect(notes[0].body).toContain(`:/${resources[0].id}`);
+		expect(notes[1].body).toContain(`:/${resources[0].id}`);
+	});
+
+	it('should create distinct resources when importing the same ENEX file twice', async () => {
+		const hash = '22222222222222222222222222222222';
+		const filePath = `${await createTempDir()}/twice.enex`;
+		await shim.fsDriver().writeFile(filePath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>Repeated</title>
+		<content><![CDATA[<en-note><en-media hash="${hash}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${hash}"/>]]></recognition>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importEnex('', filePath);
+		await importEnex('', filePath);
+
+		const resources: ResourceEntity[] = await Resource.all();
+		const notes: NoteEntity[] = await Note.all();
+		expect(resources.length).toBe(2);
+		expect(notes.length).toBe(2);
+		expect(resources[0].id).not.toBe(resources[1].id);
+		expect(resources[0].id).not.toBe(hash);
+		expect(resources[1].id).not.toBe(hash);
+
+		const linkedIds = notes.map(n => {
+			const match = n.body.match(/:\/([0-9a-f]{32})/);
+			return match ? match[1] : null;
+		}).sort();
+		expect(linkedIds).toEqual(resources.map(r => r.id).sort());
+	});
+
+	it('should never reuse or overwrite an existing profile resource matching the Evernote hash', async () => {
+		const objId = '33333333333333333333333333333333';
+		const contentMd5 = '5d41402abc4b2a76b9719d911017c592'; // MD5 of "hello"
+
+		for (const existingId of [objId, contentMd5]) {
+			const existingResource: ResourceEntity = {
+				id: existingId,
+				title: `Existing ${existingId}`,
+				mime: 'text/plain',
+				file_extension: 'txt',
+				size: 16,
+			};
+			await shim.fsDriver().writeFile(Resource.fullPath(existingResource), 'original content', 'utf8');
+			await Resource.save(existingResource, { isNew: true });
+		}
+
+		const filePath = `${await createTempDir()}/existing.enex`;
+		await shim.fsDriver().writeFile(filePath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>With ObjID</title>
+		<content><![CDATA[<en-note><en-media hash="${objId}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aW1wb3J0ZWQtMQ==</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${objId}"/>]]></recognition>
+		</resource>
+	</note>
+	<note>
+		<title>With MD5</title>
+		<content><![CDATA[<en-note><en-media hash="${contentMd5}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importEnex('', filePath);
+
+		const resources: ResourceEntity[] = await Resource.all();
+		expect(resources.length).toBe(4);
+
+		// Existing resources remain intact.
+		const existingObj = await Resource.load(objId);
+		expect(existingObj.title).toBe(`Existing ${objId}`);
+		expect(await readFile(Resource.fullPath(existingObj), 'utf8')).toBe('original content');
+
+		const existingMd5 = await Resource.load(contentMd5);
+		expect(existingMd5.title).toBe(`Existing ${contentMd5}`);
+		expect(await readFile(Resource.fullPath(existingMd5), 'utf8')).toBe('original content');
+
+		// Imported notes point to the new resources with imported content.
+		const notes: NoteEntity[] = await Note.all({ order: [{ by: 'title', dir: 'ASC' }] });
+		const noteMd5 = notes.find(n => n.title === 'With MD5');
+		const noteObj = notes.find(n => n.title === 'With ObjID');
+
+		const objMatch = noteObj.body.match(/:\/([0-9a-f]{32})/);
+		const md5Match = noteMd5.body.match(/:\/([0-9a-f]{32})/);
+		expect(objMatch).toBeTruthy();
+		expect(md5Match).toBeTruthy();
+		expect(objMatch[1]).not.toBe(objId);
+		expect(md5Match[1]).not.toBe(contentMd5);
+		expect(await readFile(Resource.fullPath(await Resource.load(objMatch[1])), 'utf8')).toBe('imported-1');
+		expect(await readFile(Resource.fullPath(await Resource.load(md5Match[1])), 'utf8')).toBe('hello');
 	});
 });

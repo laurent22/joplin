@@ -69,9 +69,11 @@ interface ExtractedTask {
 	groupId: string;
 }
 
+type EnexResource = ResourceEntity & { enexHash?: string };
+
 interface EnexXmlToMdArrayResult {
 	content: Section;
-	resources: ResourceEntity[];
+	resources: EnexResource[];
 }
 
 function processMdArrayNewLines(md: string[]): string {
@@ -595,11 +597,11 @@ function isHighlight(context: SaxContext, _nodeName: string, attributes: { style
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream is a node Readable; sax-stream consumes it and reuses the underlying handle
-function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: ExtractedTask[]): Promise<EnexXmlToMdArrayResult> {
+function enexXmlToMdArray(stream: any, resources: EnexResource[], tasks: ExtractedTask[]): Promise<EnexXmlToMdArrayResult> {
 	const remainingResources = resources.slice();
 
 	const removeRemainingResource = (id: string) => {
-		for (let i = 0; i < remainingResources.length; i++) {
+		for (let i = remainingResources.length - 1; i >= 0; i--) {
 			const r = remainingResources[i];
 			if (r.id === id) {
 				remainingResources.splice(i, 1);
@@ -902,7 +904,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 				let resource = null;
 				for (let i = 0; i < resources.length; i++) {
 					const r = resources[i];
-					if (r.id === hash) {
+					if ((r.enexHash ?? r.id) === hash) {
 						resource = r;
 						removeRemainingResource(r.id);
 						break;
@@ -951,7 +953,7 @@ function enexXmlToMdArray(stream: any, resources: ResourceEntity[], tasks: Extra
 					let found = false;
 					for (let i = 0; i < remainingResources.length; i++) {
 						const r = remainingResources[i];
-						if (!r.id) {
+						if (!r.id && !r.enexHash) {
 							resource = { ...r };
 							resource.id = hash;
 							remainingResources.splice(i, 1);
@@ -1465,15 +1467,18 @@ function renderLines(lines: any[]) {
 	return mdLines;
 }
 
-async function enexXmlToMd(xmlString: string, resources: ResourceEntity[], tasks: ExtractedTask[]) {
+async function enexXmlToMd(xmlString: string, resources: EnexResource[], tasks: ExtractedTask[]) {
 	const stream = stringToStream(xmlString);
 	const result = await enexXmlToMdArray(stream, resources, tasks);
 
 	let mdLines = renderLines(result.content.lines);
 
 	let firstAttachment = true;
+	const seenAttachmentIds = new Set<string>();
 	for (let i = 0; i < result.resources.length; i++) {
 		const r = result.resources[i];
+		if (r.id && seenAttachmentIds.has(r.id)) continue;
+		if (r.id) seenAttachmentIds.add(r.id);
 		if (firstAttachment) mdLines.push(NEWLINE);
 		mdLines.push(NEWLINE);
 		mdLines = addResourceTag(mdLines, `:/${r.id}`, r.mime, {

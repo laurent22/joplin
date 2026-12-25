@@ -1,5 +1,5 @@
 import { ImportExportResult, ImportOptions } from './types';
-import importEnex, { restoreEnexNoteLinks } from '../../import-enex';
+import importEnex, { EnexImportState, restoreEnexNoteLinks } from '../../import-enex';
 import InteropService_Importer_Base from './InteropService_Importer_Base';
 import Folder from '../../models/Folder';
 import { FolderEntity } from '../database/types';
@@ -8,13 +8,13 @@ import shim from '../../shim';
 import { filename } from '../../path-utils';
 import Note from '../../models/Note';
 
-const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions) => {
+const doImportEnex = async (destFolder: FolderEntity, sourcePath: string, options: ImportOptions, importState?: EnexImportState) => {
 	if (!destFolder) {
 		const folderTitle = await Folder.findUniqueItemTitle(filename(sourcePath));
 		destFolder = await Folder.save({ title: folderTitle });
 	}
 
-	return await importEnex(destFolder.id, sourcePath, options);
+	return await importEnex(destFolder.id, sourcePath, options, importState);
 };
 
 const restoreCrossFolderLinks = async (noteIds: string[], importedFolderIds: string[], importOptions: ImportOptions) => {
@@ -43,6 +43,10 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 	if (await shim.fsDriver().isDirectory(sourcePath)) {
 		const notesWithUnresolvedLinks = [];
 		const importedFolderIds = new Set<string>();
+		const importState: EnexImportState = {
+			enexHashToResourceId: new Map(),
+			savedResourceIds: new Set(),
+		};
 
 		const stats = await shim.fsDriver().readDirStats(sourcePath);
 		for (const stat of stats) {
@@ -50,7 +54,7 @@ export const enexImporterExec = async (result: ImportExportResult, destinationFo
 			if (!fileExtensions.includes(fileExtension(fullPath).toLowerCase())) continue;
 
 			try {
-				const importResult = await doImportEnex(null, fullPath, options);
+				const importResult = await doImportEnex(null, fullPath, options, importState);
 				notesWithUnresolvedLinks.push(...importResult.noteIdsWithUnresolvedLinks);
 				importedFolderIds.add(importResult.parentFolderId);
 			} catch (error) {
