@@ -9038,7 +9038,7 @@ __metadata:
     babel-jest: "npm:30.4.1"
     babel-loader: "npm:9.1.3"
     babel-plugin-module-resolver: "npm:4.1.0"
-    babel-plugin-react-native-web: "npm:0.21.2"
+    babel-plugin-react-native-web: "npm:0.21.3"
     buffer: "npm:6.0.3"
     color: "npm:3.2.1"
     constants-browserify: "npm:1.0.0"
@@ -18781,7 +18781,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"babel-plugin-react-native-web@npm:0.21.2, babel-plugin-react-native-web@npm:~0.21.0":
+"babel-plugin-react-native-web@npm:0.21.3":
+  version: 0.21.3
+  resolution: "babel-plugin-react-native-web@npm:0.21.3"
+  checksum: 10/a093ab7271982ea711ef411485e8faf746b5f250bbc0e5a32c749e638f9fdef3f4153a505aecd463243ee22dd240c9d9b4d559dbb62b77cbd8209a2a85ffa991
+  languageName: node
+  linkType: hard
+
+"babel-plugin-react-native-web@npm:~0.21.0":
   version: 0.21.2
   resolution: "babel-plugin-react-native-web@npm:0.21.2"
   checksum: 10/511fe25e4fc76ac68e6edd3177676251c65e96b3e516805c21d4106bf998439dba5a96f80981a3dda39d2c09b95dc9dd62852fc465b433b2831657f8fd376eaf
