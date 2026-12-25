@@ -583,6 +583,9 @@ export default class ElectronAppWrapper {
 		});
 
 		ipcMain.on('apply-update-now', () => {
+			// quitAndInstall() closes the windows before emitting before-quit, so without this the close
+			// handler would hide the main window (macOS, or tray icon) and the app would never quit.
+			this.willQuitApp_ = true;
 			this.updaterService_.updateApp();
 		});
 
