@@ -250,7 +250,10 @@ const createTheme = (theme: EditorTheme, plainText = false): Extension[] => {
 	const highlightingStyle = HighlightStyle.define([
 		{
 			tag: tags.strong,
-			fontWeight: 'bold',
+			// `bolder` rather than `bold` so that bold text within headings (already
+			// bold) renders heavier than the rest of the heading, as in the note
+			// viewer. See https://github.com/laurent22/joplin/issues/17440
+			fontWeight: 'bolder',
 		},
 		{
 			tag: tags.emphasis,

@@ -74,6 +74,71 @@ describe('createEditor', () => {
 		editor.remove();
 	});
 
+	test.each([
+		Setting.THEME_LIGHT,
+		Setting.THEME_DARK,
+	])('should distinguish bold text within headings from the rest of the heading text (theme %i)', async themeId => {
+		// Regression test for https://github.com/laurent22/joplin/issues/17440
+		const initialText = '# Heading with **bold** text\n\nA paragraph with **bold** text.';
+		const editorSettings = createEditorSettings(themeId);
+
+		await loadLanguages();
+		const editor = createEditor(document.body, {
+			initialText,
+			initialNoteId: '',
+			settings: editorSettings,
+			onEvent: _event => {},
+			onLogMessage: _message => {},
+			onLocalize: input => input,
+			onPasteFile: null,
+			resolveImageSrc: src => Promise.resolve(src),
+		});
+
+		// Force the generation of the syntax tree now.
+		forceParsing(editor.editor);
+
+		const headingLine = document.body.querySelector('.cm-headerLine')!;
+		const findBoldSpan = (container: Element) => {
+			return Array.from(container.querySelectorAll('.tok-strong')).find(span => {
+				return span.textContent.includes('bold');
+			});
+		};
+
+		const headingBold = findBoldSpan(headingLine)!;
+		expect(headingBold).toBeDefined();
+
+		// Headings are bold, so bold text within them must use a relative weight
+		// that resolves heavier than the heading text itself (700 -> 900).
+		expect(getComputedStyle(headingLine).fontWeight).toBe('bold');
+		expect(getComputedStyle(headingBold).fontWeight).toBe('bolder');
+
+		const paragraphLine = Array.from(document.body.querySelectorAll('.cm-line')).find(line => {
+			return line.textContent.startsWith('A paragraph');
+		})!;
+		const paragraphBold = findBoldSpan(paragraphLine)!;
+		expect(paragraphBold).toBeDefined();
+
+		// Check the generated rule directly: getComputedStyle throws in jsdom for
+		// non-heading spans, since their first class is the generated (non-ASCII)
+		// theme class, which the selector engine can't handle while evaluating
+		// the editor's :has() rule. Outside headings `bolder` resolves to the
+		// same weight as `bold`, so regular bold text is unaffected.
+		const boldRules: CSSStyleRule[] = [];
+		for (const sheet of Array.from(document.styleSheets)) {
+			for (const rule of Array.from(sheet.cssRules)) {
+				if ('selectorText' in rule) boldRules.push(rule as CSSStyleRule);
+			}
+		}
+		const strongRule = boldRules.find(rule => {
+			const className = rule.selectorText.replace(/^\./, '');
+			return paragraphBold.classList.contains(className) && rule.cssText.includes('font-weight');
+		});
+		expect(strongRule?.cssText).toContain('font-weight: bolder');
+
+		// Cleanup
+		editor.remove();
+	});
+
 	it('should support loading plugins', async () => {
 		const initialText = '# Test\nThis is a test.';
 		const editorSettings = createEditorSettings(Setting.THEME_LIGHT);
