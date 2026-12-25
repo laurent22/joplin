@@ -25,6 +25,7 @@ export interface ModalElementProps {
 	// If provided, acts similar to the React Native modal's "onRequestClose", must be provided
 	// but can be `null` to prevent the default close behavior.
 	onClose: OnClose|null;
+	onBackdropPress?: ()=> void;
 	onShow?: OnShow;
 	// iOS only: Called once the modal has finished its dismissal transition
 	onDismissed?: ()=> void;
@@ -163,6 +164,7 @@ const ModalElement: React.FC<ModalElementProps> = ({
 	modalBackgroundStyle: extraModalBackgroundStyles,
 	dismissButtonStyle,
 	onClose,
+	onBackdropPress,
 	onDismissed,
 	wrapContent,
 	useNativeModal = true,
@@ -183,7 +185,7 @@ const ModalElement: React.FC<ModalElementProps> = ({
 
 	const containerRef = useRef<View|null>(null);
 	containerRef.current = containerComponent;
-	const { onShouldBackgroundCaptureTouch, onBackgroundTouchFinished } = useBackgroundTouchListeners(onClose, containerRef);
+	const { onShouldBackgroundCaptureTouch, onBackgroundTouchFinished } = useBackgroundTouchListeners(onBackdropPress ?? onClose, containerRef);
 
 	const onDismiss = useCallback(() => {
 		onClose?.();

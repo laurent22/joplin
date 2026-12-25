@@ -43,6 +43,24 @@ describe('noteLockPrompts', () => {
 		expect(prompts.promptPassword).not.toHaveBeenCalled();
 	});
 
+	it.each([0, 1, undefined])('should ask before importing unchanged when note lock is disabled (answer %s)', async response => {
+		const key = await NoteLockKey.instance().create('local');
+		Setting.setValue('featureFlag.noteLock', false);
+		shim.showMessageBox = jest.fn(async () => response);
+		const prompts = makePrompts([]);
+
+		if (response === 0) {
+			expect(await promptForImportedNoteLockKey(key, prompts)).toBeNull();
+		} else {
+			await expect(promptForImportedNoteLockKey(key, prompts)).rejects.toMatchObject({ code: ErrorCode.Cancelled });
+		}
+		expect(shim.showMessageBox).toHaveBeenCalledWith(expect.stringContaining('Enable the note lock feature before importing'), {
+			buttons: ['Yes', 'No'],
+			cancelId: 1,
+		});
+		expect(prompts.promptPassword).not.toHaveBeenCalled();
+	});
+
 	it('should unlock the session, then decrypt the key of a backup from another profile', async () => {
 		const backupKey = await otherBackupKey();
 		await NoteLockKey.instance().create('local');
