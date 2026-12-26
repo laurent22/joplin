@@ -46,6 +46,7 @@ const moveTableCursor = (view: EditorView, direction: 1 | -1) => {
 	const { source, cell } = ctx;
 
 	// Leave selections that extend beyond one cell for indentation.
+	if (!topLevel && !nestedTableSourceAt(view.state, selection.main.anchor)) return false;
 	const anchorCell = cellAtPosition(source, selection.main.anchor, 'ignore');
 	if (anchorCell?.row !== cell.row || anchorCell.column !== cell.column) return false;
 

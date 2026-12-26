@@ -88,6 +88,13 @@ describe('tableCommands', () => {
 			expect(tablePreviousCell(editor)).toBe(false);
 			expect(editor.state.selection.main.head).toBe(anchor);
 		}
+		const cellEnd = doc.indexOf('1') + 1;
+		for (const selection of [EditorSelection.single(line.from, cellEnd), EditorSelection.single(cellEnd, line.from)]) {
+			editor.dispatch({ selection });
+			expect(tableNextCell(editor)).toBe(false);
+			expect(tablePreviousCell(editor)).toBe(false);
+			expect(editor.state.selection.eq(selection)).toBe(true);
+		}
 		editor.dispatch({ selection: { anchor: firstPipe } });
 		expect(tableNextCell(editor)).toBe(true);
 		expect(editor.state.selection.main.head).toBe(doc.indexOf('2'));
