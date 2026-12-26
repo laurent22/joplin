@@ -5,6 +5,7 @@ import shim from '../../shim';
 import { MasterKeyEntity } from '../e2ee/types';
 import NoteLockKey, { DecryptedNoteLockKey } from './NoteLockKey';
 import NoteLockSession from './NoteLockSession';
+import isNoteLockEnabled from './isNoteLockEnabled';
 
 // Shared by desktop and mobile, which each supply their own password prompt and settings navigation.
 export interface NoteLockPrompts {
@@ -46,6 +47,15 @@ export const unlockNoteLockSession = async (prompts: NoteLockPrompts) => {
 // Returns the backup's key decrypted, to re-encrypt its locked notes for this profile, or null to import them unchanged.
 // Throws a cancelled error when the user cancels any step, so the whole import stops.
 export const promptForImportedNoteLockKey = async (backupKey: MasterKeyEntity, prompts: NoteLockPrompts): Promise<DecryptedNoteLockKey|null> => {
+	if (!isNoteLockEnabled()) {
+		const answer = await shim.showMessageBox(_('This backup contains locked notes, but the note lock feature is turned off. If the notes require migration to a different note lock key, continuing now will import them unchanged and leave them permanently unreadable. Enable the note lock feature before importing to migrate them. Continue importing as is?'), {
+			buttons: [_('Yes'), _('No')],
+			cancelId: 1,
+		});
+		if (answer !== 0) throw cancelled();
+		return null;
+	}
+
 	// Already under the profile's key, so the notes need no update.
 	if (backupKey.id === NoteLockKey.instance().load()?.id) return null;
 

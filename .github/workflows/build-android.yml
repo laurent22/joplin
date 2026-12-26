@@ -32,8 +32,8 @@ jobs:
 
       - uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
-          java-version: '20'
+          distribution: 'zulu'
+          java-version: '17'
 
       - uses: actions/checkout@v6
 

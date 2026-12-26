@@ -223,6 +223,18 @@ export default function(theme: RendererTheme, options: Options = null) {
 		li {
 			margin-bottom: .4em;
 		}
+		/* Keep a checklist label in its own wrapping area, including on desktop. */
+		li.md-checkbox > .checkbox-wrapper {
+			display: flex;
+			align-items: baseline;
+		}
+		li.md-checkbox > .checkbox-wrapper > input {
+			flex-shrink: 0;
+		}
+		li.md-checkbox > .checkbox-wrapper > label {
+			flex: 1;
+			min-width: 0;
+		}
 		li p {
 			margin-top: 0.2em;
 			margin-bottom: 0;

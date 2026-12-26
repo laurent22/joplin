@@ -47,15 +47,15 @@ export default class InteropService_Importer_Raw extends InteropService_Importer
 		// A backup with locked notes carries their encrypted key (see the raw exporter).
 		let importNoteLockKey: DecryptedNoteLockKey = null;
 		let undecryptableNotes = 0;
-		if (isNoteLockEnabled() && await shim.fsDriver().exists(`${this.sourcePath_}/${noteLockKeyFileName}`)) {
+		if (await shim.fsDriver().exists(`${this.sourcePath_}/${noteLockKeyFileName}`)) {
 			const keyFile: MasterKeyEntity = JSON.parse(await shim.fsDriver().readFile(`${this.sourcePath_}/${noteLockKeyFileName}`));
 			const profileKeyId = NoteLockKey.instance().load()?.id;
 			if (keyFile?.id && this.options_.onNoteLockKey) {
 				importNoteLockKey = await this.options_.onNoteLockKey(keyFile);
-			} else if (keyFile?.id && !profileKeyId) {
+			} else if (isNoteLockEnabled() && keyFile?.id && !profileKeyId) {
 				// Without a handler, as for the CLI, nothing can update the notes.
 				result.warnings.push('The locked notes in this backup cannot be read, because no note lock key has been set up on this profile');
-			} else if (keyFile?.id && keyFile.id !== profileKeyId) {
+			} else if (isNoteLockEnabled() && keyFile?.id && keyFile.id !== profileKeyId) {
 				result.warnings.push('The locked notes in this backup have not been migrated to the current note lock key and will be unreadable');
 			}
 		}

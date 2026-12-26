@@ -166,6 +166,7 @@
 		"nitrogen",
 		"react-native-nitro-modules",
 		"xcodeproj",
+		"@react-native/jest-preset",
 
 		// We currently don't have automated tests that verify that the
 		// sidemenus work correctly in the mobile app. Because an update to

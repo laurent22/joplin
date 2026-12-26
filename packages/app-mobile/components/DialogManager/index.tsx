@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createContext, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, ViewStyle } from 'react-native';
+import { Keyboard, StyleSheet, useWindowDimensions, ViewStyle } from 'react-native';
 import { Portal } from 'react-native-paper';
 import Modal from '../Modal';
 import shim from '@joplin/lib/shim';
@@ -98,6 +98,14 @@ const DialogManager: React.FC<Props> = props => {
 		}
 	}
 
+	const activeDialog = dialogModels[dialogModels.length - 1];
+	const onBackdropPress = () => {
+		if (activeDialog?.type === DialogType.TextInput && Keyboard.isVisible()) {
+			Keyboard.dismiss();
+		} else {
+			activeDialog?.onDismiss?.();
+		}
+	};
 	// Web: Use a <Modal> wrapper for better keyboard focus handling.
 	return <>
 		<DialogContext.Provider value={dialogControl}>
@@ -106,10 +114,11 @@ const DialogManager: React.FC<Props> = props => {
 		<Portal>
 			<Modal
 				visible={!!dialogComponents.length}
-				scrollOverflow={true}
+				scrollOverflow={{ keyboardShouldPersistTaps: 'handled' }}
 				containerStyle={styles.modalContainer}
 				backgroundColor={theme.backgroundColorTransparent2}
-				onClose={dialogModels[dialogComponents.length - 1]?.onDismiss}
+				onClose={activeDialog?.onDismiss}
+				onBackdropPress={onBackdropPress}
 			>
 				{dialogComponents}
 			</Modal>
