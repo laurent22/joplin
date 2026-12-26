@@ -1,5 +1,8 @@
-import { EditorState } from '@codemirror/state';
 import { SyntaxNodeRef } from '@lezer/common';
+
+export interface HtmlSource {
+	sliceDoc(from: number, to: number): string;
+}
 
 export interface HtmlNodeInfo {
 	node: SyntaxNodeRef;
@@ -19,7 +22,7 @@ const getHtmlNodeAttr = (node: SyntaxNodeRef, attrName: string, getText: OnGetNo
 	if (node.from === node.to) return null; // Empty
 	const content = node.node.resolveInner(node.from + 1);
 
-	// Search for the "id" attribute
+	// Search for the requested attribute
 	const attributes = content.getChildren('Attribute');
 	for (const attribute of attributes) {
 		const nameNode = attribute.getChild('AttributeName');
@@ -38,10 +41,10 @@ const getHtmlNodeAttr = (node: SyntaxNodeRef, attrName: string, getText: OnGetNo
 
 // Utility function to access CodeMirror HTML node information, based on
 // the corresponding Markdown node.
-const htmlNodeInfo = (node: SyntaxNodeRef, state: EditorState, offset = 0): HtmlNodeInfo|null => {
+const htmlNodeInfo = (node: SyntaxNodeRef, source: HtmlSource, offset = 0): HtmlNodeInfo|null => {
 	// Already an HTML node?
 	if (node.name === 'OpenTag' || node.name === 'CloseTag' || node.name === 'SelfClosingTag') {
-		const getNodeText = (childNode: SyntaxNodeRef) => state.sliceDoc(childNode.from + offset, childNode.to + offset);
+		const getNodeText = (childNode: SyntaxNodeRef) => source.sliceDoc(childNode.from + offset, childNode.to + offset);
 		const selfClosing = node.name === 'SelfClosingTag';
 
 		return {
@@ -77,7 +80,7 @@ const htmlNodeInfo = (node: SyntaxNodeRef, state: EditorState, offset = 0): Html
 		if (overlay) {
 			overlay.toTree().iterate({
 				enter: (subNode) => {
-					resolved ??= htmlNodeInfo(subNode, state, globalOffset);
+					resolved ??= htmlNodeInfo(subNode, source, globalOffset);
 					return !resolved;
 				},
 			});

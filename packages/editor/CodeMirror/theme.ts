@@ -11,6 +11,9 @@ import { Extension } from '@codemirror/state';
 import { inlineMathTag, mathTag } from './extensions/markdownMathExtension';
 import { EditorTheme } from '../types';
 
+// The light value is CodeMirror's default focused selection colour, which the root editor keeps.
+export const focusedSelectionColors = { light: '#d7d4f0', dark: '#6b6b6b' };
+
 // For an example on how to customize the theme, see:
 //
 // https://github.com/codemirror/theme-one-dark/blob/main/src/one-dark.ts
@@ -67,7 +70,7 @@ const createTheme = (theme: EditorTheme, plainText = false): Extension[] => {
 		baseContentStyle.caretColor = 'white';
 		baseCursorStyle.borderLeftColor = 'white';
 
-		baseSelectionStyle.backgroundColor = '#6b6b6b';
+		baseSelectionStyle.backgroundColor = focusedSelectionColors.dark;
 		blurredSelectionStyle.backgroundColor = '#444';
 	}
 
