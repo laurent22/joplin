@@ -1082,7 +1082,9 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 		if (!editor) return () => {};
 
 		if (resourcesStatus(props.resourceInfos) !== 'ready') {
+			editor.getBody().removeAttribute('data-joplin-render-complete');
 			editor.setContent('');
+			lastNoteIdRef.current = null;
 			return () => {};
 		}
 
@@ -1098,6 +1100,7 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 			if (differentNoteId) noteChangeTimeRef.current = Date.now();
 
 			if (differentNoteId || differentContent || !resourcesEqual) {
+				editor.getBody().removeAttribute('data-joplin-render-complete');
 				const result = await props.markupToHtml(
 					props.contentMarkupLanguage,
 					props.content,
@@ -1174,6 +1177,7 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 				};
 				props_onMessage.current({ channel: 'noteRenderComplete' });
 			}
+			editor.getBody().setAttribute('data-joplin-render-complete', 'true');
 
 			const allAssetsOptions: NoteStyleOptions = {
 				contentMaxWidthTarget: '.mce-content-body',

@@ -5,6 +5,7 @@ const { useEffect, useState } = shim.react();
 
 interface AsyncEffectEvent {
 	cancelled: boolean;
+	cancellationPromise: Promise<void>;
 }
 
 export type EffectFunction = (event: AsyncEffectEvent)=> void|Promise<void>;
@@ -20,10 +21,13 @@ export default (
 ) => {
 	const [queue] = useState(() => new AsyncActionQueue(interval));
 	useEffect(() => {
-		const event: AsyncEffectEvent = { cancelled: false };
+		let resolveCancellation = () => {};
+		const cancellationPromise = new Promise<void>(resolve => { resolveCancellation = resolve; });
+		const event: AsyncEffectEvent = { cancelled: false, cancellationPromise };
 		queue.push(() => effect(event));
 		return () => {
 			event.cancelled = true;
+			resolveCancellation();
 		};
 		// eslint-disable-next-line @seiyab/react-hooks/exhaustive-deps -- This is a custom hook
 	}, dependencies);

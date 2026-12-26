@@ -33,17 +33,17 @@ interface SaveNoteEvent {
 
 export type OnSaveNoteCallback = (updatedNote: SaveNoteEvent)=> void;
 
-const makeNoteUpdateAction = (pluginService: PluginService, event: UpdateEvent, shownEditorViewIds: string[]) => {
+const makeNoteUpdateAction = (pluginService: PluginService, event: UpdateEvent, shownEditorViewIds: string[], onSkipped: ()=> void) => {
 	return async () => {
+		let skipped = false;
 		for (const viewId of shownEditorViewIds) {
 			const controller = pluginService.viewControllerByViewId(viewId) as WebviewController;
-			if (controller) {
-				controller.emitUpdate({
-					noteId: event.noteId,
-					newBody: event.newBody,
-				});
-			}
+			if (!controller?.emitUpdate({
+				noteId: event.noteId,
+				newBody: event.newBody,
+			})) skipped = true;
 		}
+		if (skipped) onSkipped();
 	};
 };
 
@@ -60,7 +60,7 @@ export default class {
 	) {
 	}
 
-	public emitUpdate(event: UpdateEvent, shownEditorViewIds: string[]) {
+	public emitUpdate(event: UpdateEvent, shownEditorViewIds: string[], force = false) {
 		if (shownEditorViewIds.length === 0) return;
 
 		const isEventDifferentFrom = (other: UpdateEvent|null) => {
@@ -77,12 +77,17 @@ export default class {
 		// the editor):
 		const isDifferentFromSave = isEventDifferentFrom(this.lastNoteState_);
 
-		if (isDifferentFromSave || differentEditorViewsShown) {
+		if (force || isDifferentFromSave || differentEditorViewsShown) {
 			logger.info('emitUpdate:', shownEditorViewIds);
-			this.viewUpdateAsyncQueue_.push(makeNoteUpdateAction(this.pluginService_, event, shownEditorViewIds));
-
-			this.lastNoteState_ = { ...event };
+			const queuedNoteState = { ...event };
+			this.lastNoteState_ = queuedNoteState;
 			this.lastShownEditorViewIds_ = shownEditorViewIdsString;
+			this.viewUpdateAsyncQueue_.push(makeNoteUpdateAction(this.pluginService_, event, shownEditorViewIds, () => {
+				// A newer update or save can replace this record while the action is queued.
+				if (this.lastNoteState_ !== queuedNoteState) return;
+				this.lastNoteState_ = null;
+				this.lastShownEditorViewIds_ = '';
+			}));
 		}
 	}
 

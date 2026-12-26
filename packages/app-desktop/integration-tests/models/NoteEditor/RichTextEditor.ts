@@ -17,7 +17,8 @@ export default class RichTextEditor implements BaseEditor {
 
 	public async waitFor() {
 		await this.container.waitFor();
-		await this.content.locator('body').waitFor();
+		// The iframe body can appear before TinyMCE finishes loading the note content.
+		await this.content.locator('body[data-joplin-render-complete="true"]').waitFor();
 	}
 
 	public async focusContent() {
