@@ -525,7 +525,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 			void this.handleShareData();
 		}
 
-		BackButtonService.initialize(this.backButtonHandler_);
+		BackButtonService.initialize(this.backButtonHandler_, () => this.isLocked());
 
 		AlarmService.setInAppNotificationHandler(async (alarmId: string) => {
 			const alarm = await Alarm.load(alarmId);
