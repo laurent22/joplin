@@ -20,7 +20,7 @@ import SyncTargetJoplinServer from '@joplin/lib/SyncTargetJoplinServer';
 import SyncTargetJoplinCloud from '@joplin/lib/SyncTargetJoplinCloud';
 import SyncTargetOneDrive from '@joplin/lib/SyncTargetOneDrive';
 import { Keyboard, BackHandler, Animated, StatusBar, Platform, Dimensions } from 'react-native';
-import { AppState as RNAppState, EmitterSubscription, View, Text, Linking, NativeEventSubscription, Appearance, ActivityIndicator } from 'react-native';
+import { AppState as RNAppState, AppStateStatus, EmitterSubscription, View, Text, Linking, NativeEventSubscription, Appearance, ActivityIndicator } from 'react-native';
 import getResponsiveValue from './components/getResponsiveValue';
 import NetInfo, { NetInfoSubscription } from '@react-native-community/netinfo';
 const DropdownAlert = require('react-native-dropdownalert').default;
@@ -96,6 +96,7 @@ import { Theme, ThemeAppearance } from '@joplin/lib/themes/type';
 import ProfileSwitcher from './components/ProfileSwitcher/ProfileSwitcher';
 import ProfileEditor from './components/ProfileSwitcher/ProfileEditor';
 import sensorInfo, { SensorInfo } from './components/biometrics/sensorInfo';
+import shouldRelock from './components/biometrics/shouldRelock';
 import { setDispatch } from './services/profiles';
 import { ReactNode } from 'react';
 import autodetectTheme, { onSystemColorSchemeChange } from './utils/autodetectTheme';
@@ -305,6 +306,7 @@ interface AppComponentProps {
 	dispatch: Dispatch;
 	themeId: number;
 	biometricsDone: boolean;
+	biometricsEnabled: boolean;
 	routeName: string;
 	selectedFolderId: string;
 	appState: string;
@@ -321,6 +323,9 @@ interface AppComponentState {
 	sideMenuWidth: number;
 	sensorInfo: SensorInfo;
 	sideMenuContentOpacity: Animated.Value;
+	// Once the app has been unlocked, the lock screen is displayed over the main content so that
+	// its state (open note, navigation, etc.) is preserved when the app is locked again.
+	relocked: boolean;
 }
 
 class AppComponent extends React.Component<AppComponentProps, AppComponentState> {
@@ -332,13 +337,14 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 	private keyboardHideListener_: EmitterSubscription|null = null;
 	private dropdownAlert_: (data?: DropdownAlertData)=> Promise<DropdownAlertData> = (_data?: DropdownAlertData) => new Promise<DropdownAlertData>(res => res);
 	private callbackUrl: string|null = null;
+	private backgroundedTime_: number|null = null;
 
 	private lastSyncStarted_ = false;
 	private quickActionShortcutListener_: EmitterSubscription|undefined;
 	private unsubscribeScreenWidthChangeHandler_: EmitterSubscription|undefined;
 	private unsubscribeNetInfoHandler_: NetInfoSubscription|undefined;
 	private unsubscribeNewShareListener_: UnsubscribeShareListener|undefined;
-	private onAppStateChange_: ()=> void;
+	private onAppStateChange_: (state: AppStateStatus)=> void;
 	private backButtonHandler_: BackButtonHandler;
 	private handleNewShare_: ()=> void;
 	private handleOpenURL_: (event: { url: string })=> void;
@@ -350,6 +356,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 			sideMenuContentOpacity: new Animated.Value(0),
 			sideMenuWidth: this.getSideMenuWidth(),
 			sensorInfo: null,
+			relocked: false,
 		};
 
 		this.lastSyncStarted_ = defaultState.syncStarted;
@@ -358,8 +365,9 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 			return this.backButtonHandler();
 		};
 
-		this.onAppStateChange_ = () => {
+		this.onAppStateChange_ = (state: AppStateStatus) => {
 			PoorManIntervals.update();
+			this.relockOnAppStateChange(state);
 		};
 
 		this.handleOpenURL_ = (event: { url: string }) => {
@@ -606,7 +614,38 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		}
 	}
 
+	private isLocked() {
+		return biometricsEnabled(this.state.sensorInfo) && !this.props.biometricsDone;
+	}
+
+	private relockOnAppStateChange(state: AppStateStatus) {
+		// Only the "background" state is considered, because on iOS the app becomes "inactive"
+		// while the Face ID prompt is displayed. The time is also not recorded while the app is
+		// locked, as on some Android devices the biometrics prompt sends the app to the background.
+		if (state === 'background') {
+			if (this.props.biometricsDone) this.backgroundedTime_ = Date.now();
+		} else if (state === 'active') {
+			const relock = this.props.biometricsEnabled && shouldRelock(this.backgroundedTime_, Date.now(), Setting.value('security.biometricsLockTimeout'));
+			this.backgroundedTime_ = null;
+			if (!relock) return;
+
+			logger.info('Locking the app after it has been in the background');
+			Keyboard.dismiss();
+			// sensorInfo is only loaded on startup, so it needs to be updated if biometrics have been enabled since then
+			this.setState(prevState => ({ relocked: true, sensorInfo: { ...prevState.sensorInfo, enabled: true } }));
+			this.props.dispatch({
+				type: 'BIOMETRICS_DONE_SET',
+				value: false,
+			});
+		}
+	}
+
 	private async backButtonHandler() {
+		if (this.isLocked()) {
+			BackHandler.exitApp();
+			return false;
+		}
+
 		// Plugin dialogs use Paper's Modal, whose later hardwareBackPress listener runs first
 		// (React Native dispatches newest-first), so an open dialog consumes Back before this branch.
 		if (this.props.showPanelsDialog) {
@@ -800,6 +839,8 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		const statusBarStyle = theme.appearance === ThemeAppearance.Light ? 'dark-content' : 'light-content';
 
 		const shouldShowMainContent = !biometricsEnabled(this.state.sensorInfo) || this.props.biometricsDone;
+		const isLocked = this.isLocked();
+		const mountMainContent = shouldShowMainContent || this.state.relocked;
 
 		logger.info('root.biometrics: biometricsDone', this.props.biometricsDone);
 		logger.info('root.biometrics: biometricsEnabled', biometricsEnabled(this.state.sensorInfo));
@@ -807,7 +848,11 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		logger.info('root.biometrics: this.state.sensorInfo', this.state.sensorInfo);
 
 		const mainContent = (
-			<View style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
+			<View
+				style={{ flex: 1, backgroundColor: theme.backgroundColor }}
+				importantForAccessibility={isLocked ? 'no-hide-descendants' : 'auto'}
+				accessibilityElementsHidden={isLocked}
+			>
 				<View style={{ flexGrow: 1, flexShrink: 1, flexBasis: '100%' }}>
 					<SafeAreaView style={{ flex: 1 }} titleBarUnderlayColor={theme.backgroundColor}>
 						<SideMenu
@@ -822,7 +867,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 							disableOpenGesture={disableSideMenuOpenGesture}
 						>
 							<View style={{ flex: 1, backgroundColor: theme.backgroundColor }}>
-								{ shouldShowMainContent && <AppNav screens={appNavInit} dispatch={this.props.dispatch} /> }
+								{ mountMainContent && <AppNav screens={appNavInit} dispatch={this.props.dispatch} /> }
 							</View>
 							<SyncWizard/>
 						</SideMenu>
@@ -885,13 +930,14 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 							<StatusBar barStyle={statusBarStyle} />
 							<SafeAreaProvider>
 								<FocusControl.MainAppContent style={{ flex: 1 }}>
-									{shouldShowMainContent ? mainContent : (
+									{mountMainContent ? mainContent : null}
+									{isLocked ? (
 										<BiometricPopup
 											dispatch={this.props.dispatch}
 											themeId={this.props.themeId}
 											sensorInfo={this.state.sensorInfo}
 										/>
-									)}
+									) : null}
 								</FocusControl.MainAppContent>
 							</SafeAreaProvider>
 						</DialogManager>

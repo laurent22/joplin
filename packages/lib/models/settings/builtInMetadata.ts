@@ -2399,6 +2399,26 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			appTypes: [AppType.Mobile],
 		},
 
+		'security.biometricsLockTimeout': {
+			value: 300,
+			type: SettingItemType.Int,
+			isEnum: true,
+			label: () => _('Lock the app when it has been in the background for'),
+			options: () => {
+				return {
+					0: _('Immediately'),
+					60: _n('%d minute', '%d minutes', 1, 1),
+					300: _n('%d minute', '%d minutes', 5, 5),
+					900: _n('%d minute', '%d minutes', 15, 15),
+					3600: _n('%d hour', '%d hours', 1, 1),
+					[-1]: _('Only when the app starts'),
+				};
+			},
+			show: (settings) => shim.mobilePlatform() !== 'web' && !!settings['security.biometricsEnabled'],
+			public: true,
+			appTypes: [AppType.Mobile],
+		},
+
 		'security.biometricsSupportedSensors': {
 			value: '',
 			type: SettingItemType.String,
