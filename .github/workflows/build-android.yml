@@ -51,6 +51,14 @@ jobs:
         env:
           SKIP_ONENOTE_CONVERTER_BUILD: 1
 
+      # Resolving plugins separately lets us retry network flakes (e.g. the Gradle
+      # Plugin Portal timing out) without re-running a full build on real failures.
+      - name: Resolve Gradle plugins
+        run: |
+          source "${GITHUB_WORKSPACE}/.github/scripts/retry.sh"
+          cd packages/app-mobile/android
+          retry ./gradlew help
+
       - name: Assemble Android Release
         run: |
           cd packages/app-mobile/android
