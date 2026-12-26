@@ -15,6 +15,7 @@ import isNoteLockEnabled from './isNoteLockEnabled';
 import NoteLockKey, { DecryptedNoteLockKey } from './NoteLockKey';
 import NoteLockSession from './NoteLockSession';
 import NoteLockService from './NoteLockService';
+import Synchronizer from '../../Synchronizer';
 
 const logger = Logger.create('NoteLockKeyMigration');
 
@@ -49,24 +50,23 @@ export interface NoteLockKeyMigrationResult {
 	failedRevisions: number;
 }
 
-// Re-encrypts the notes locked with the local key to the parked target key; notes already under it are left
-// alone, so a retry only touches the rest. The local key stays until finish, so an interrupted run loses nothing.
-// onStarted runs once both passwords are accepted.
-export const migrateLockedNotes = async (localPassword: string, targetPassword: string, onStarted: ()=> void = null) => {
-	if (!isNoteLockEnabled()) throw new Error('Note lock is not enabled');
-	const conflict = noteLockKeyConflict();
-	if (!conflict) throw new Error('No note lock key conflict to migrate');
+// Re-encrypts the notes locked with the local key to the target key; notes already done are left alone, so a retry only
+// touches the rest. A re-encryption uses the same key on both sides and only rewrites what an older encryption method left.
+// Checked here, after the passwords, so nothing can start in between the checks and the run.
+const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: DecryptedNoteLockKey, reencrypt: boolean, onStarted: ()=> void, bulkChangeRunning: boolean, backupExportRunning: boolean) => {
+	if (NoteLockSession.instance().isMigrating()) throw new Error(_('This cannot be done while a migration is in progress.'));
+	// A note locked by the bulk change after the migration passed it would stay under the old key or method.
+	if (bulkChangeRunning) throw new Error(_('Please wait until the current note lock change has finished.'));
+	// The backup would hold notes under the new key without the key file for it.
+	if (backupExportRunning || backupExportsRunning) throw new Error(_('Please wait until the current export has finished.'));
 	const encryptionService = EncryptionService.instance();
-	const localKey = await NoteLockKey.instance().decrypt(localPassword);
-	const targetKey: DecryptedNoteLockKey = {
-		id: conflict.noteLockKey.id,
-		plainText: await encryptionService.decryptMasterKeyContent(conflict.noteLockKey, targetPassword),
+	const isDone = (header: Record<string, string | number>) => {
+		return header.masterKeyId === targetKey.id && (!reencrypt || header.encryptionMethod === encryptionService.defaultEncryptionMethod());
 	};
 	const result: NoteLockKeyMigrationResult = { migrated: 0, skipped: 0, failed: 0, awaitingDecryption: 0, failedRevisions: 0 };
-	// A sync may have replaced the parked key while the passwords were checked. From here the sync leaves it alone.
-	if (noteLockKeyConflict()?.noteLockKey.id !== targetKey.id) throw new Error(_('The note lock key on the sync target changed. Please try again.'));
-	// Checked again in the same tick as the start, since a backup can start while the passwords are checked.
-	if (backupExportsRunning) throw new Error(_('Please wait until the current export has finished.'));
+	// A sync download could change a locked note between its load and save below, and the save would overwrite it. Checked
+	// in the same step as setMigrating, so a sync cannot start in between: once migrating, the sync refuses to start.
+	if (Synchronizer.inProgress()) throw new Error(_('Please wait until the current synchronisation has finished.'));
 	if (backupImportsRunning) throw new Error(_('Please wait until the current import has finished.'));
 	NoteLockSession.instance().setMigrating(true);
 	try {
@@ -79,22 +79,23 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 					continue;
 				}
 				const header = await encryptionService.decodeHeaderString(body, true);
-				if (header.masterKeyId === targetKey.id) continue;
+				if (isDone(header)) continue;
 				if (header.masterKeyId !== localKey.id) {
 					result.skipped++;
 					continue;
 				}
 				const note = await Note.load(noteId, { useNoteLock: true, noteLockKey: localKey });
-				await markParkedKeyUsed();
+				// A re-encryption keeps the key, so it leaves the parked key unused.
+				if (!reencrypt) await markParkedKeyUsed();
 				// The note keeps its own "updated" date; updated_time still moves so the re-encrypted note syncs.
-				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false });
+				await Note.save({ ...note, updated_time: time.unixMs() }, { useNoteLock: true, noteLockKey: targetKey, autoTimestamp: false, resetBeforeNoteJson: true });
 				result.migrated++;
 			} catch (error) {
 				logger.warn(`Could not migrate note ${noteId}:`, error);
 				result.failed++;
 			}
 			// With the feature turned off the note was not re-encrypted, whether Note.save refused it or saved it ungated.
-			if (!isNoteLockEnabled()) throw new Error(_('The note lock key migration was cancelled because the note lock feature was turned off.'));
+			if (!isNoteLockEnabled()) throw new Error(_('The migration of your locked notes was cancelled because the note lock feature was turned off.'));
 		}
 		// A locked revision holds the whole note rather than a diff, so its body is re-encrypted on its own. Revisions under
 		// another key cannot be read here, so they are left as they are.
@@ -108,15 +109,15 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 					continue;
 				}
 				const body = Revision.applyTextPatch('', revision.body_diff);
-				const { masterKeyId } = await encryptionService.decodeHeaderString(body, true);
-				if (masterKeyId === targetKey.id) continue;
-				if (masterKeyId !== localKey.id) {
+				const header = await encryptionService.decodeHeaderString(body, true);
+				if (isDone(header)) continue;
+				if (header.masterKeyId !== localKey.id) {
 					result.skipped++;
 					continue;
 				}
 				const plainBody = await NoteLockService.withDecryptedKey(scoped => scoped.decryptString(body), localKey);
 				const targetBody = await NoteLockService.withDecryptedKey(scoped => scoped.encryptString(plainBody), targetKey);
-				await markParkedKeyUsed();
+				if (!reencrypt) await markParkedKeyUsed();
 				// One millisecond later, so it is uploaded and other devices download it, while new history snapshots are still
 				// spaced from it as before.
 				await Revision.save({ id: revision.id, body_diff: Revision.createTextPatch('', targetBody), updated_time: revision.updated_time + 1 }, { autoTimestamp: false });
@@ -124,12 +125,37 @@ export const migrateLockedNotes = async (localPassword: string, targetPassword: 
 				logger.warn(`Could not migrate revision ${revisionId}:`, error);
 				result.failedRevisions++;
 			}
-			if (!isNoteLockEnabled()) throw new Error(_('The note lock key migration was cancelled because the note lock feature was turned off.'));
+			if (!isNoteLockEnabled()) throw new Error(_('The migration of your locked notes was cancelled because the note lock feature was turned off.'));
 		}
 	} finally {
 		NoteLockSession.instance().setMigrating(false);
 	}
 	return result;
+};
+
+// The local key stays until finish, so an interrupted run loses nothing. onStarted runs once both passwords are accepted.
+export const migrateLockedNotes = async (localPassword: string, targetPassword: string, onStarted: ()=> void = null, bulkChangeRunning = false, backupExportRunning = false) => {
+	if (!isNoteLockEnabled()) throw new Error('Note lock is not enabled');
+	const conflict = noteLockKeyConflict();
+	if (!conflict) throw new Error('No note lock key conflict to migrate');
+	const localKey = await NoteLockKey.instance().decrypt(localPassword);
+	const targetKey: DecryptedNoteLockKey = {
+		id: conflict.noteLockKey.id,
+		plainText: await EncryptionService.instance().decryptMasterKeyContent(conflict.noteLockKey, targetPassword),
+	};
+	// A sync may have replaced the parked key while the passwords were checked. From here the sync leaves it alone.
+	if (noteLockKeyConflict()?.noteLockKey.id !== targetKey.id) throw new Error(_('The note lock key on the sync target changed. Please try again.'));
+	return runMigration(localKey, targetKey, false, onStarted, bulkChangeRunning, backupExportRunning);
+};
+
+// Moves the locked notes and their history to the current default encryption method, keeping the key.
+export const reencryptLockedNotes = async (password: string, onStarted: ()=> void = null, bulkChangeRunning = false, backupExportRunning = false) => {
+	if (!isNoteLockEnabled()) throw new Error('Note lock is not enabled');
+	const key = await NoteLockKey.instance().decrypt(password);
+	// The key migration replaces the key these notes would be re-encrypted with. Checked after the password, since a sync can
+	// park a key meanwhile.
+	if (noteLockKeyConflict()) throw new Error(_('This cannot be done while a migration is in progress.'));
+	return runMigration(key, key, true, onStarted, bulkChangeRunning, backupExportRunning);
 };
 
 // Locked notes stay closed while a run goes, so after a run with no failures no note is left under the local key, apart
@@ -169,20 +195,21 @@ export const withBackupImportRunning = async <T>(format: string, run: ()=> Promi
 	}
 };
 
-// Runs in the background once both passwords are accepted, so the app stays usable, and reports its progress for the
-// banners. A run with failures keeps the target key parked for a retry or a skip.
-export const startNoteLockKeyMigration = async (localPassword: string, targetPassword: string, dispatch: Dispatch, onStarted: ()=> void, bulkChangeRunning: boolean, backupExportRunning = false) => {
-	// A note locked by the bulk change after the migration passed it would stay under the local key.
-	if (bulkChangeRunning) throw new Error(_('Please wait until the current note lock change has finished.'));
-	// The backup would hold notes under the new key without the key file for it.
-	if (backupExportRunning) throw new Error(_('Please wait until the current export has finished.'));
+// A run rewrites locked notes, so a sync download meanwhile could be overwritten by it. The run checks the other way round.
+export const checkNoteLockMigrationNotRunning = () => {
+	if (NoteLockSession.instance().isMigrating()) throw new Error(_('Synchronisation is disabled until the migration of your locked notes is finished.'));
+};
+
+// Runs in the background once the passwords are accepted, so the app stays usable, and reports its progress for the
+// banners. A key migration with failures keeps the target key parked for a retry or a skip.
+const startInBackground = async (run: (onStarted: ()=> void)=> Promise<NoteLockKeyMigrationResult>, dispatch: Dispatch, onStarted: ()=> void, reencrypt: boolean) => {
 	let started = false;
 	let result: NoteLockKeyMigrationResult;
 	try {
-		result = await migrateLockedNotes(localPassword, targetPassword, () => {
+		result = await run(() => {
 			started = true;
 			onStarted();
-			dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: true, failed: 0, skipped: 0, awaitingDecryption: 0, failedRevisions: 0 } });
+			dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: true, failed: 0, skipped: 0, awaitingDecryption: 0, failedRevisions: 0, reencrypt } });
 		});
 	} catch (error) {
 		// Before the start the dialog is still open to show the error, after it the dialog is gone.
@@ -191,8 +218,17 @@ export const startNoteLockKeyMigration = async (localPassword: string, targetPas
 		await shim.showErrorDialog(error.message);
 		return;
 	}
-	if (!result.failed && !result.awaitingDecryption && !result.failedRevisions) finishNoteLockKeyMigration();
-	dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: false, failed: result.failed, skipped: result.skipped, awaitingDecryption: result.awaitingDecryption, failedRevisions: result.failedRevisions } });
+	// A re-encryption keeps the key, so notes it did not reach stay readable and nothing is left to finish.
+	if (!reencrypt && !result.failed && !result.awaitingDecryption && !result.failedRevisions) finishNoteLockKeyMigration();
+	dispatch({ type: 'NOTE_LOCK_MIGRATION_STATUS_SET', value: { running: false, failed: result.failed, skipped: result.skipped, awaitingDecryption: result.awaitingDecryption, failedRevisions: result.failedRevisions, reencrypt } });
+};
+
+export const startNoteLockKeyMigration = (localPassword: string, targetPassword: string, dispatch: Dispatch, onStarted: ()=> void, bulkChangeRunning: boolean, backupExportRunning = false) => {
+	return startInBackground(started => migrateLockedNotes(localPassword, targetPassword, started, bulkChangeRunning, backupExportRunning), dispatch, onStarted, false);
+};
+
+export const startNoteLockReencrypt = (password: string, dispatch: Dispatch, onStarted: ()=> void, bulkChangeRunning: boolean, backupExportRunning = false) => {
+	return startInBackground(started => reencryptLockedNotes(password, started, bulkChangeRunning, backupExportRunning), dispatch, onStarted, true);
 };
 
 // The notes a run left under the local key, so the banner offers a retry or a skip.

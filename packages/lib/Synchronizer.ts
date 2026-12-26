@@ -27,7 +27,7 @@ import TaskQueue from './TaskQueue';
 import ItemUploader from './services/synchronizer/ItemUploader';
 import { FileApi, isLocalServer, PaginatedList, RemoteItem, enableEnhancedBasicDeltaAlgorithm } from './file-api';
 import JoplinDatabase from './JoplinDatabase';
-import { parkedNoteLockKeyInUse } from './services/noteLock/NoteLockKeyMigration';
+import { checkNoteLockMigrationNotRunning, parkedNoteLockKeyInUse } from './services/noteLock/NoteLockKeyMigration';
 import NoteLockSession from './services/noteLock/NoteLockSession';
 import { checkIfCanSync, fetchSyncInfo, checkSyncTargetIsValid, getActiveMasterKey, localSyncInfo, mergeSyncInfos, saveLocalSyncInfo, setMasterKeyHasBeenUsed, SyncInfo, syncInfoEquals, uploadSyncInfo, checkNoteLockKeyConflict, checkNoteLockKeyMigrationId, checkNoteLockKeyUnchanged, checkRemoteNoteLockKeyUnchanged, noteLockKeyConflict } from './services/synchronizer/syncInfoUtils';
 import { getMasterPassword, setupAndDisableEncryption, setupAndEnableEncryption } from './services/e2ee/utils';
@@ -93,6 +93,8 @@ export default class Synchronizer {
 
 	public static verboseMode = true;
 	public static partialSyncSteps = ['update_remote', 'delete_remote'];
+	// Across all synchronizers, since one keeps running after its sync target is replaced.
+	private static inProgressCount_ = 0;
 
 	private db_: JoplinDatabase;
 	private api_: FileApi;
@@ -138,6 +140,10 @@ export default class Synchronizer {
 
 	public state() {
 		return this.state_;
+	}
+
+	public static inProgress() {
+		return Synchronizer.inProgressCount_ > 0;
 	}
 
 	public db() {
@@ -446,6 +452,7 @@ export default class Synchronizer {
 		}
 
 		this.state_ = 'in_progress';
+		Synchronizer.inProgressCount_++;
 
 		this.onProgress_ = options.onProgress ? options.onProgress : function() {};
 		this.progressReport_ = { errors: [] };
@@ -549,6 +556,7 @@ export default class Synchronizer {
 				// locked notes meeting a different key, for example after switching the sync target) stops its sync. Revisit if it
 				// gains these.
 				checkNoteLockKeyMigrationId(localSyncInfo(), remoteInfo);
+				checkNoteLockMigrationNotRunning();
 
 				let syncTargetIsNew = false;
 
@@ -1596,6 +1604,7 @@ export default class Synchronizer {
 		this.dispatch({ type: 'SYNC_COMPLETED', isFullSync: this.isFullSync(syncSteps) });
 
 		this.state_ = 'idle';
+		Synchronizer.inProgressCount_--;
 
 		if (errorToThrow) throw errorToThrow;
 		let hasOutgoingChanges = false;
