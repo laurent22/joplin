@@ -3,7 +3,7 @@ import { copyFile, pathExists, readdir, readFile, writeFile } from 'fs-extra';
 import { dirname } from 'path';
 import { execCommand } from './tool-utils';
 import md5File = require('md5-file');
-import sharp = require('sharp');
+import sharp from 'sharp';
 
 interface Source {
 	id: number;
