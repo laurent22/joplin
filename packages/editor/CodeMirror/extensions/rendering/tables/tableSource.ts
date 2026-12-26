@@ -45,6 +45,17 @@ const tableNodeAt = (state: EditorState, pos: number) => {
 
 // Lezer and markdown-it absorb following lines without pipes as rows; deliberately require at
 // least one pipe so plain text typed below a table stays outside the widget.
+const tableRowsEnd = (delimiter: SyntaxNode, composingEnd: number | null) => {
+	let to = delimiter.to;
+	for (let row = delimiter.nextSibling; row; row = row.nextSibling) {
+		// Blockquote markers appear between the rows of a quoted table.
+		if (row.name === 'QuoteMark') continue;
+		if (row.name !== 'TableRow' || row.to === composingEnd || !row.getChild('TableDelimiter')) break;
+		to = row.to;
+	}
+	return to;
+};
+
 export const getTableRange = (state: EditorState, node: SyntaxNode) => {
 	// Rewriting a nested table would lose its list or blockquote prefixes.
 	if (node.parent?.name !== 'Document') return null;
@@ -56,12 +67,7 @@ export const getTableRange = (state: EditorState, node: SyntaxNode) => {
 	if (pending?.to === delimiter.to) return null;
 	const composingEnd = pending?.composing ? pending.to : null;
 	if (composingEnd === doc.lineAt(node.from).to) return null;
-	let to = delimiter.to;
-	for (let row = delimiter.nextSibling; row; row = row.nextSibling) {
-		if (row.name !== 'TableRow' || row.to === composingEnd || !row.getChild('TableDelimiter')) break;
-		to = row.to;
-	}
-
+	const to = tableRowsEnd(delimiter, composingEnd);
 	if (doc.lineAt(to).to !== to) return null;
 	return { from: doc.lineAt(node.from).from, to };
 };
@@ -71,6 +77,26 @@ export const findTableRange = (state: EditorState, pos: number) => {
 	const node = tableNodeAt(state, pos);
 	const range = node && getTableRange(state, node);
 	return range && pos >= range.from && pos <= range.to ? range : null;
+};
+
+// For cursor navigation only: `text` doesn't match the document, so it must not be used to rewrite the table.
+export const nestedTableSourceAt = (state: EditorState, pos: number) => {
+	const node = tableNodeAt(state, pos);
+	const delimiter = node?.getChild('TableDelimiter');
+	if (!delimiter || node.parent?.name === 'Document') return null;
+	const row = node.childBefore(state.doc.lineAt(pos).to);
+	if (row?.name === 'TableRow' && pos < row.from) return null;
+	const to = tableRowsEnd(delimiter, null);
+	// Replace blockquote markers with spaces so that cell offsets still match the document.
+	let maskedText = '';
+	let from = node.from;
+	for (const mark of node.getChildren('QuoteMark')) {
+		if (mark.from >= to) break;
+		maskedText += state.doc.sliceString(from, mark.from) + ' '.repeat(mark.to - mark.from);
+		from = mark.to;
+	}
+	maskedText += state.doc.sliceString(from, to);
+	return resolveTableSource(maskedText, node.from);
 };
 
 export const tableTreeReady = (state: EditorState, pos: number) => {
