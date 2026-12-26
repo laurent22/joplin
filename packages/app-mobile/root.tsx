@@ -149,6 +149,11 @@ const biometricsEnabled = (sensorInfo: SensorInfo): boolean => {
 	return !!sensorInfo && sensorInfo.enabled;
 };
 
+// Kept outside AppComponent because on Android a new activity can remount it while the JS context
+// and Redux state are preserved, for example after leaving the app with the Back button.
+let lastSensorInfo: SensorInfo = null;
+let backgroundedTime: number|null = null;
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Redux middleware; store/next/action types would need to come from a typed action union — see storeDispatch above
 const generalMiddleware = (store: any) => (next: any) => async (action: any) => {
 	logReducerAction(action);
@@ -337,7 +342,6 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 	private keyboardHideListener_: EmitterSubscription|null = null;
 	private dropdownAlert_: (data?: DropdownAlertData)=> Promise<DropdownAlertData> = (_data?: DropdownAlertData) => new Promise<DropdownAlertData>(res => res);
 	private callbackUrl: string|null = null;
-	private backgroundedTime_: number|null = null;
 
 	private lastSyncStarted_ = false;
 	private quickActionShortcutListener_: EmitterSubscription|undefined;
@@ -355,7 +359,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		this.state = {
 			sideMenuContentOpacity: new Animated.Value(0),
 			sideMenuWidth: this.getSideMenuWidth(),
-			sensorInfo: null,
+			sensorInfo: lastSensorInfo,
 			relocked: false,
 		};
 
@@ -479,6 +483,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 			}
 
 			const loadedSensorInfo = await sensorInfo();
+			lastSensorInfo = loadedSensorInfo;
 			this.setState({ sensorInfo: loadedSensorInfo });
 
 			// If biometrics is disabled we set biometricsDone to `true`. We do
@@ -512,9 +517,11 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		}
 
 		this.urlOpenListener_ = Linking.addEventListener('url', this.handleOpenURL_);
+		// On remount, the "active" app state event may have been sent before the listener below is added
+		const relocked = RNAppState.currentState === 'active' && this.relockIfNeeded();
 		// A new activity can remount this component with biometrics already done.
 		// Its native share event may have arrived before the ShareExtension listener was attached.
-		if (this.props.biometricsDone) {
+		if (this.props.biometricsDone && !relocked) {
 			void this.handleShareData();
 		}
 
@@ -623,21 +630,27 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		// while the Face ID prompt is displayed. The time is also not recorded while the app is
 		// locked, as on some Android devices the biometrics prompt sends the app to the background.
 		if (state === 'background') {
-			if (this.props.biometricsDone) this.backgroundedTime_ = Date.now();
+			if (this.props.biometricsDone) backgroundedTime = Date.now();
 		} else if (state === 'active') {
-			const relock = this.props.biometricsEnabled && shouldRelock(this.backgroundedTime_, Date.now(), Setting.value('security.biometricsLockTimeout'));
-			this.backgroundedTime_ = null;
-			if (!relock) return;
-
-			logger.info('Locking the app after it has been in the background');
-			Keyboard.dismiss();
-			// sensorInfo is only loaded on startup, so it needs to be updated if biometrics have been enabled since then
-			this.setState(prevState => ({ relocked: true, sensorInfo: { ...prevState.sensorInfo, enabled: true } }));
-			this.props.dispatch({
-				type: 'BIOMETRICS_DONE_SET',
-				value: false,
-			});
+			this.relockIfNeeded();
 		}
+	}
+
+	private relockIfNeeded() {
+		const relock = this.props.biometricsEnabled && shouldRelock(backgroundedTime, Date.now(), Setting.value('security.biometricsLockTimeout'));
+		backgroundedTime = null;
+		if (!relock) return false;
+
+		logger.info('Locking the app after it has been in the background');
+		Keyboard.dismiss();
+		// sensorInfo is only loaded on startup, so it needs to be updated if biometrics have been enabled since then
+		lastSensorInfo = { ...lastSensorInfo, enabled: true };
+		this.setState({ relocked: true, sensorInfo: lastSensorInfo });
+		this.props.dispatch({
+			type: 'BIOMETRICS_DONE_SET',
+			value: false,
+		});
+		return true;
 	}
 
 	private async backButtonHandler() {
