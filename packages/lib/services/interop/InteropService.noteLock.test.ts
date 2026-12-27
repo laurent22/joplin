@@ -13,6 +13,8 @@ import shim from '../../shim';
 import * as fs from 'fs-extra';
 import BaseModel from '../../BaseModel';
 import { withBackupExportRunning } from '../noteLock/NoteLockKeyMigration';
+import { promptForImportedNoteLockKey } from '../noteLock/noteLockPrompts';
+import { ErrorCode } from '../../errors';
 
 const setUpUnlockedSession = async (password = '123456') => {
 	await NoteLockKey.instance().create(password);
@@ -304,6 +306,49 @@ describe('InteropService.noteLock', () => {
 		await InteropService.instance().export({ path: exportDir(), format: ExportModuleOutputFormat.Raw });
 
 		expect(JSON.parse(await fs.readFile(`${exportDir()}/${noteLockKeyFileName}`, 'utf-8')).id).toBe(NoteLockKey.instance().load().id);
+	});
+
+	test.each([
+		[ExportModuleOutputFormat.Raw, 0],
+		[ExportModuleOutputFormat.Raw, 1],
+		[ExportModuleOutputFormat.Jex, 0],
+		[ExportModuleOutputFormat.Jex, 1],
+	])('should require confirmation before importing a %s backup with note lock disabled (answer %s)', async (format, answer) => {
+		await setUpUnlockedSession();
+		const folder = await Folder.save({ title: 'folder' });
+		const note = await Note.save({ title: 'note', body: 'secret', parent_id: folder.id });
+		const locked = await lockNote(note.id);
+		const path = format === ExportModuleOutputFormat.Raw ? exportDir() : `${exportDir()}/backup.jex`;
+		await InteropService.instance().export({ path, format });
+
+		Setting.setValue('featureFlag.noteLock', false);
+		const showMessageBox = jest.spyOn(shim, 'showMessageBox').mockResolvedValue(answer);
+		try {
+			const importBackup = () => InteropService.instance().import({
+				path,
+				format,
+				onNoteLockKey: backupKey => promptForImportedNoteLockKey(backupKey, {
+					promptPassword: async () => null,
+					goToNoteLockSetup: () => {},
+				}),
+			});
+			if (answer === 0) {
+				const result = await importBackup();
+				const imported = (await Note.all()).find(n => n.id !== note.id);
+				expect(imported.is_locked).toBe(1);
+				expect(imported.body).toBe(locked.body);
+				expect(result.warnings).toEqual([]);
+			} else {
+				await expect(importBackup()).rejects.toMatchObject({ code: ErrorCode.Cancelled });
+				expect((await Note.all()).map(n => n.id)).toEqual([note.id]);
+			}
+			expect(showMessageBox).toHaveBeenCalledWith(expect.stringContaining('Enable the note lock feature before importing'), {
+				buttons: ['Yes', 'No'],
+				cancelId: 1,
+			});
+		} finally {
+			showMessageBox.mockRestore();
+		}
 	});
 
 	it('should not write the key file when the locked notes use another key', async () => {

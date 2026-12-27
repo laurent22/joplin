@@ -3,18 +3,34 @@
 		"\"%s\" mangler for den påkrævede \"%s\" egenskab."
 	],
 	"%d card": [
+		"%d kort",
+		"%d kort"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		"",
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
+	"%d connection": [
+		"%d forbindelse",
+		"%d forbindelser"
 	],
 	"%d day": [
 		"%d dag",
 		"%d dage"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"%d redigering(er) er blevet anvendt, %d kunne ikke placeres automatisk."
 	],
 	"%d edit(s) applied.": [
-		""
+		"%d redigering(er) anvendt."
 	],
 	"%d GB": [
 		"%d GB"
@@ -26,6 +42,14 @@
 		"%d time",
 		"%d timer"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -35,6 +59,14 @@
 	"%d minute": [
 		"%d minut",
 		"%d minutter"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"%d note i notesbog",
+		"%d noter i notesbog"
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d note der matcher dette mønster. Slet den?",
@@ -48,13 +80,16 @@
 		"%d foto(s) taget"
 	],
 	"%d sections found": [
-		""
+		"%d sektioner fundet"
 	],
 	"%s": [
 		"%s"
 	],
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
 		"%s (%s) kunne ikke uploades: %s"
@@ -65,11 +100,17 @@
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
 	"%s (pre-release)": [
 		"%s (pre-release)"
 	],
 	"%s - Copy": [
 		"%s - Kopier"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -84,7 +125,7 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s føjet til værktøjslinjen"
 	],
 	"%s cannot be greater than %s": [
 		"%s kan ikke være større end %s"
@@ -95,20 +136,37 @@
 	"%s from %s": [
 		"%s fra %s"
 	],
-	"%s input / %s output tokens used.": [
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
 		""
+	],
+	"%s input / %s output tokens used.": [
+		"%s input / %s output tokens brugt."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"%s er ikke optimeret til at synkronisere mange små filer, så din første synkronisering vil være langsom."
 	],
+	"%s moved down": [
+		"%s flyttet nedad"
+	],
 	"%s moved up": [
-		""
+		"%s rykket op"
 	],
 	"%s must be a valid whole number": [
 		"%s skal være et gyldigt heltal"
 	],
+	"%s removed from toolbar": [
+		"%s fjernet fra værktøjslinje"
+	],
 	"%s tab opened": [
 		"%s fane åbnet"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -153,11 +211,14 @@
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(Annulleret)"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(tom — dobbeltklik for at redigere)"
 	],
 	"(empty)": [
-		""
+		"(tom)"
 	],
 	"(In plugin: %s)": [
 		"(I udvidelse: %s)"
@@ -165,20 +226,35 @@
 	"(level %d)": [
 		"(niveau %d)"
 	],
+	"(no message)": [
+		"(ingen besked)"
+	],
+	"(no title)": [
+		"(ingen titel)"
+	],
 	"(None)": [
 		"(Ingen)"
 	],
 	"(Read-only)": [
 		"(Skrivebeskyttet)"
 	],
+	"(untitled)": [
+		"(uden titel)"
+	],
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
 	],
 	"(You may disable this prompt in the options)": [
 		"(Du kan deaktivere denne prompt i indstillingerne)"
 	],
 	"+ Group": [
-		""
+		"+ gruppe"
+	],
+	"+ Text": [
+		"+ Text"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- Kamera: For at kunne tage et billede og vedhæfte det til en note."
@@ -189,8 +265,12 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- Lager: For at tillade vedhæftning af filer til noter og for at tillade synkronisering af filsystem."
 	],
+	"1 day": [
+		"1 dag",
+		"%d dage"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"14 dages gratis prøveperiode. Du kan opsige abonnementet når som helst i løbet af prøveperioden, og der opkræves ikke noget."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
 		"<tag-command> (etiket-kommando) kan enten være \"add\" (tilføj), \"remove\" (slet) eller \"list\" (liste) for at tilføje eller fjerne [tag] fra [note], eller for at liste de noter der bruger [tag]. Kommandoen `tag-list` kan bruges til at vise alle etiketter (brug -l for at vise den lange udgave)."
@@ -210,8 +290,11 @@
 	"A new update (%s) is available": [
 		"En ny opdatering (%s) er tilgængelig"
 	],
-	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"En systemomfattende tastaturgenvej, der skifter mellem Joplin-vinduet. Fungerer også, selv når Joplin ikke har fokus. Eksempel: Command eller Control+Shift+J. Lad feltet være tomt for at deaktivere funktionen."
 	],
 	"A3": [
 		"A3"
@@ -259,13 +342,13 @@
 		"Adgang nægtet: Indtast venligst din adgangskode og/eller dit brugernavn igen"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"Du kan få adgang til dine noter fra enhver webbrowser på %s."
 	],
 	"Accessible": [
-		""
+		"Tilgængelig"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"Tilgængelighedstilstand gemmer yderligere oplysninger, hvilket gør det muligt at oprette tilgængelige PDF-filer. Det øger databasens størrelse med ca. 10–20 KB pr. side."
 	],
 	"Account": [
 		"Konto"
@@ -288,8 +371,11 @@
 	"Actual Size": [
 		"Faktisk størrelse"
 	],
+	"Add a group": [
+		"Tilføj en gruppe"
+	],
 	"Add a text card": [
-		""
+		"Tilføj et tekstkort"
 	],
 	"Add body": [
 		"Tilføj brødtekst"
@@ -301,7 +387,7 @@
 		"Tilføj ny"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Tilføj note til whiteboard..."
 	],
 	"Add or remove tags:": [
 		"Tilføj eller fjern etiketter:"
@@ -325,11 +411,15 @@
 		"Tilføj til note"
 	],
 	"Added %d word": [
-		"",
-		""
+		"Tilføjede %d ord",
+		"Tilføjede %d ord"
 	],
 	"Added new: %s": [
 		"Tilføjet ny: %s"
+	],
+	"Added tag: %s": [
+		"Tilføjet etiket: %s",
+		"Tilføjet etiketter: %s"
 	],
 	"Adds tag": [
 		"Tilføjer etikette"
@@ -350,19 +440,22 @@
 		"Avancerede værktøjer"
 	],
 	"AI": [
-		""
+		"AI"
 	],
 	"AI Chat": [
-		""
+		"AI Chat"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"AI-funktionerne er deaktiveret. Du kan aktivere dem under Indstillinger → AI."
+	],
+	"AI is disabled": [
+		"AI er deaktiveret"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"AI kører i tilstand med nedsat kvalitet — den månedlige kvote er overskredet. Kreditterne genopfyldes løbende hver 30. dag, eller du kan"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"Din månedlige AI-kvote er overskredet — svarene genereres nu ved hjælp af en model med reduceret kvalitet. Kreditterne genopfyldes løbende hver 30. dag. Køb flere på %s."
 	],
 	"all": [
 		"alle"
@@ -376,35 +469,71 @@
 	"All notes": [
 		"Alle noter"
 	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		"Alle noter, der er knyttet til denne etiket, bevares, men etiketten fjernes fra alle noter."
+	],
 	"All potential ports are in use - please report the issue at %s": [
 		"Alle mulige porte er i brug - rapportér venligst problemet på %s"
 	],
 	"All shared folders:": [
 		"Alle delte mapper:"
 	],
+	"Allow creating notebooks": [
+		"Tillad oprettelse af notesbøger"
+	],
+	"Allow creating notes": [
+		"Tillad oprettelse af noter"
+	],
 	"Allow editing tags on notes": [
-		""
+		"Tillad redigering af etiketter i noter"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"Tillad redigering af den aktuelle note (kun i chatpanelet)"
+	],
+	"Allow listing notebooks": [
+		"Tillad visning af notesbøger"
 	],
 	"Allow listing tags": [
+		"Tillad listeetiketter"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"Tillad læsning af billeder"
+	],
+	"Allow reading notes": [
+		"Tillad læsning af noter"
 	],
 	"Allow remote AI providers": [
-		""
+		"Tillad eksterne AI-udbydere"
+	],
+	"Allow searching notes": [
+		"Tillad søgning i noter"
 	],
 	"Allow semantic search of notes": [
+		"Tillad semantisk søgning i noter"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"Tillad sletning af noter"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Tillad opdatering af noter"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
 		"Gør det muligt at fejlsøge mobil-plugins. Se %s for detaljer."
 	],
 	"Already have an account? Log in": [
-		""
+		"Har du allerede en konto? Log ind"
 	],
 	"Also displays unset and hidden config variables.": [
 		"Viser også tomme eller skjulte konfigurations variabler."
@@ -446,13 +575,13 @@
 		"Android API-niveau: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
 		"Enhver e-mail, der sendes til denne adresse, bliver konverteret til en note og føjet til din samling. Noten gemmes i indbakkens notesbog"
 	],
 	"API key": [
-		""
+		"API-nøgle"
 	],
 	"Appearance": [
 		"Udseende"
@@ -460,8 +589,14 @@
 	"Application": [
 		"Program"
 	],
+	"Applications": [
+		"Applikationer"
+	],
 	"Apply": [
 		"Anvend"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Er du sikker på, at du vil gendanne værktøjslinjens standardlayout?\nDette kan ikke gøres om."
@@ -481,14 +616,17 @@
 	"Aritim Dark": [
 		"Aritim Mørk"
 	],
+	"Arrow at source": [
+		"Pil til kilde"
+	],
 	"Arrow at target": [
-		""
+		"Pil mod målet"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"Spørg om denne note, eller anmod om en ændring…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"Spørg om denne note, eller anmod om ændringer. Markér først teksten i redigeringsprogrammet for at begrænse anmodningen til det markerede område."
 	],
 	"Associated tags:": [
 		"Tilknyttede etiketter:"
@@ -523,6 +661,9 @@
 	"Attachment download behaviour": [
 		"Download af vedhæftninger"
 	],
+	"Attachment: %s. Size: %s": [
+		"Vedhæftning: %s. Størrelse: %s"
+	],
 	"Attachments": [
 		"Vedhæftninger"
 	],
@@ -530,13 +671,16 @@
 		"Vedhæftninger kunne ikke downloades"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"Bemærk: Når du har nulstillet din adgangskode, vil det ikke længere være muligt at dekryptere data, der er krypteret med din nuværende adgangskode. Alle krypterede delte notesbøger vil desuden blive fjernet fra delingslisten, så bed notesbogens ejer om at dele den med dig igen."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"Bemærk: Hvis du ændre denne placering skal du sikre dig, at du kopierer alt dit indhold til den før du synkroniserer, ellers vil alle filer blive slettet! Læs FAQ'en for flere detaljer: %s"
 	],
 	"Authentication was not completed (did not receive an authentication token).": [
 		"Godkendelse blev ikke fuldført (modtog ikke autorisationstoken)."
+	],
+	"Authorisation required": [
+		"Godkendelse påkrævet"
 	],
 	"Authorisation token:": [
 		"Autoriseringstoken:"
@@ -546,9 +690,6 @@
 	],
 	"Auto": [
 		"Auto"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"Føj automatisk deaktiverede konti til sletning"
@@ -568,17 +709,23 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"Slet automatisk noter i papirkurven efter et antal dage"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"Skifter automatisk tema så det matcher systemets tema"
+	],
+	"Available": [
+		"Tilgængelig"
 	],
 	"Back": [
 		"Tilbage"
 	],
 	"Back to %s": [
-		""
+		"Tilbage til %s"
 	],
 	"Base URL": [
-		""
+		"Basis-URL"
 	],
 	"Basic": [
 		"Grundlæggende"
@@ -586,11 +733,17 @@
 	"Beta": [
 		"Beta"
 	],
+	"Bidirectional": [
+		"Tovejs"
+	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"Faktureres årligt (henholdsvis %s pr. bruger pr. år)."
 	],
 	"Block code": [
 		"Blokkode"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Fed"
@@ -608,7 +761,7 @@
 		"Punktliste"
 	],
 	"buy more credits": [
-		""
+		"køb flere kreditter"
 	],
 	"by %s": [
 		"af %s"
@@ -646,11 +799,17 @@
 	"Cannot access %s": [
 		"Kan ikke tilgå %s"
 	],
+	"Cannot change a locked note": [
+		"Det er ikke muligt at ændre en låst note"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"Det er ikke muligt at ændre en låst note, mens sessionen er låst"
 	],
 	"Cannot change encrypted item": [
 		"Kan ikke ændre krypteret emne"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Kan ikke konvertere låst note: \"%s\""
 	],
 	"Cannot convert read-only item: \"%s\"": [
 		"Kan ikke konvertere skrivebeskyttet element: \"%s\""
@@ -691,14 +850,20 @@
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
 		"Kan ikke gemme %s \"%s\" da den vil overskride den tilladte størrelse (%s) for denne konto"
 	],
+	"Cannot share": [
+		"Kan ikke dele"
+	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Kan ikke dele krypteret notebook med modtager %s, fordi de ikke har aktiveret end-to-end-kryptering. De kan gøre det i Indstillinger > Kryptering."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"Bogstavstørrelse har betydning"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"Visse Markdown-formateringer vises nu som standard i editoren. For eksempel vil **fed** blive vist som egentlig fed tekst. Du kan ændre denne indstilling under afsnittet \"Editor\" i Indstillinger."
 	],
 	"Change application layout": [
 		"Skift applikationslayout"
@@ -706,11 +871,20 @@
 	"Change language": [
 		"Skift sprog"
 	],
+	"Change master password": [
+		"Skift hovedadgangskode"
+	],
+	"Change note lock password": [
+		"Skift adgangskode for notelås"
+	],
 	"Change ratio": [
 		"Skift forhold"
 	],
 	"Change shortcut for \"%s\"": [
 		"Skift genvej for \"%s\""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Tegn"
@@ -718,8 +892,11 @@
 	"Characters excluding spaces": [
 		"Tegn eksklusiv mellemrum"
 	],
+	"Chat message": [
+		"Chatbesked"
+	],
 	"Chat provider": [
-		""
+		"Chat-udbyder"
 	],
 	"Check": [
 		"Afkryds"
@@ -727,20 +904,32 @@
 	"Check elements to display in the toolbar": [
 		"Markér elementer, der skal vises i værktøjslinjen"
 	],
+	"Check for updates": [
+		"Tjek om der er opdateringer"
+	],
 	"Check for updates...": [
 		"Tjek om der er opdateringer.."
 	],
 	"Check synchronisation configuration": [
 		"Tjek synkroniseringskonfiguration"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Afkrydsningsfelt"
+	],
+	"Checkbox completion": [
+		"Udfyldelse af afkrydsningsfelter"
 	],
 	"Checkbox list": [
 		"Afkrydsningsliste"
 	],
 	"Checked": [
 		"Afkrydset"
+	],
+	"Checking...": [
+		"Kontrollere..."
 	],
 	"Checking... Please wait.": [
 		"Tjekker...  Vent venligst."
@@ -764,7 +953,7 @@
 		"Ryd søgning"
 	],
 	"Clears the console output.": [
-		""
+		"Rydder outputtet fra konsollen."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
 		"Klik på \"%s\" for at gendanne noten. Den vil blive kopieret til notesbogen \"%s\". Den nuværende version af noten vil ikke blive erstattet eller ændret."
@@ -773,7 +962,7 @@
 		"Klik på \"start\" for at vedhæfte et nyt stemmememo til noten."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"Klik på øjeikonet i værktøjslinjen for at skifte til Markdown-editoren og rette JSON-koden manuelt."
 	],
 	"Click to add tags...": [
 		"Klik for at tilføje etiketter..."
@@ -899,7 +1088,7 @@
 		"Bekræft"
 	],
 	"Confirm credentials": [
-		""
+		"Bekræft legitimationsoplysningerne"
 	],
 	"Confirm password cannot be empty": [
 		"Bekræftelsen af adgangskode må ikke være tom"
@@ -919,11 +1108,11 @@
 	"Conflicts (attachments)": [
 		"Konflikter (vedhæftninger)"
 	],
-	"Connect to Joplin Cloud": [
-		"Forbind til Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Opret forbindelse med din organisations konto"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Konsolideret fakturering"
@@ -941,6 +1130,9 @@
 	"Continue": [
 		"Fortsæt"
 	],
+	"Continue?": [
+		"Fortsæt?"
+	],
 	"Control character": [
 		"Kontroltegn"
 	],
@@ -948,7 +1140,7 @@
 		"Konverter den"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"Omdan dette kort til en Joplin-note"
 	],
 	"Convert to Markdown": [
 		"Konverter til Markdown"
@@ -961,6 +1153,9 @@
 	],
 	"Converting speech to text...": [
 		"Konverterer stemme til tekst..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"Kopierer et Markdown-link til denne vedhæftning"
 	],
 	"Copy": [
 		"Kopier"
@@ -1011,6 +1206,9 @@
 	"Could not convert notes to Markdown: %s": [
 		"Kunne ikke konvertere noter til Markdown: %s"
 	],
+	"Could not delete conversation.": [
+		""
+	],
 	"Could not export notes: %s": [
 		"Kunne ikke eksportere noterne: %s"
 	],
@@ -1042,7 +1240,7 @@
 		"Opret en notesbog"
 	],
 	"Create accessible document": [
-		""
+		"Opret et tilgængeligt dokument"
 	],
 	"Create new notebook": [
 		"Opretter ny notesbog"
@@ -1059,6 +1257,9 @@
 	"Create user": [
 		"Opret bruger"
 	],
+	"Create whiteboard": [
+		"Opret whiteboard"
+	],
 	"Created": [
 		"Oprettet"
 	],
@@ -1070,6 +1271,12 @@
 	],
 	"Created locally": [
 		"Oprettet lokalt"
+	],
+	"Created note: %s": [
+		"Oprettede note: %s"
+	],
+	"Created notebook: %s": [
+		"Notebog oprettet: %s"
 	],
 	"Created remote items: %d.": [
 		"Oprettede fjern-emner: %d."
@@ -1149,6 +1356,9 @@
 	"Dark": [
 		"Mørkt"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		"Kontrolpanel"
 	],
@@ -1180,13 +1390,16 @@
 		"Standardtitel til brug for dokumenter, der er oprettet af scanneren."
 	],
 	"Default view / edit state": [
-		""
+		"Standardvisning / redigeringstilstand"
 	],
 	"Default: %s": [
 		"Standard: %s"
 	],
 	"Delete": [
 		"Slet"
+	],
+	"Delete attachment": [
+		"Slet vedhæftning"
 	],
 	"Delete attachment \"%s\"?": [
 		"Slet venhæftning \"%s\"?"
@@ -1230,6 +1443,9 @@
 	"Delete selected notes": [
 		"Slet valgte noter"
 	],
+	"Delete tag \"%s\"?": [
+		"Slet etiket \"%s\"?"
+	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
 		"Slet indbakke notesbogen?\n\nHvis du sletter indbakke-notesbogen, kan e-mails, der for nylig er blevet sendt til den, gå tabt."
 	],
@@ -1244,6 +1460,9 @@
 	],
 	"Deleted local items: %d.": [
 		"Slettede lokale emner: %d."
+	],
+	"Deleted note": [
+		"Slettet note"
 	],
 	"Deleted remote items: %d.": [
 		"Slettede fjern-emner: %d."
@@ -1262,6 +1481,9 @@
 	],
 	"Deletes the notes without asking for confirmation.": [
 		"Sletter noterne uden at bede om bekræftelse."
+	],
+	"Deletes this attachment": [
+		"Sletter denne vedhæftning"
 	],
 	"Deletion log": [
 		"Sletningslog"
@@ -1290,8 +1512,14 @@
 	"Disable": [
 		"Deaktiver"
 	],
+	"Disable %s": [
+		"Deaktiver %s"
+	],
 	"Disable encryption": [
 		"Deaktiver kryptering"
+	],
+	"Disable it": [
+		"Deaktiver den"
 	],
 	"Disable safe mode and restart": [
 		"Deaktiver fejlsikret tilstand og genstart"
@@ -1369,7 +1597,10 @@
 		"Tillad ikke modtageren af delingen at skrive til den delte notesbog. Gælder kun for underkommandoen `tilføj`."
 	],
 	"Don't have an account yet?": [
-		""
+		"Har du endnu ikke en konto?"
+	],
+	"Don't show again": [
+		"Vis ikke igen"
 	],
 	"Don't show this message again": [
 		"Vis ikke denne besked igen"
@@ -1381,7 +1612,7 @@
 		"Færdig"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"Dobbelttryk for at åbne denne vedhæftede fil. Tryk og hold nede for at udvide eller skjule detaljerne."
 	],
 	"Download": [
 		"Download"
@@ -1390,10 +1621,10 @@
 		"Download og installer den relevante udvidelse til din browser:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"Download den fra GitHub Releases"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Download den fra Joplin Android-arkivet"
 	],
 	"Download it now": [
 		"Download det nu"
@@ -1416,11 +1647,14 @@
 	"Downloading resources...": [
 		"Downloader ressource..."
 	],
+	"Downloading…": [
+		"Downloader…"
+	],
 	"Dracula": [
 		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"Træk for at flytte gruppe"
 	],
 	"Draw picture": [
 		"Tegn billede"
@@ -1470,6 +1704,9 @@
 	"Edit link": [
 		"Rediger link"
 	],
+	"Edit mode": [
+		"Redigeringstilstand"
+	],
 	"Edit note.": [
 		"Rediger note."
 	],
@@ -1484,6 +1721,9 @@
 	],
 	"Edit tag": [
 		"Rediger etiket"
+	],
+	"Editing": [
+		"Redigering"
 	],
 	"Editor": [
 		"Editor"
@@ -1531,7 +1771,7 @@
 		"E-mails"
 	],
 	"Embedding index": [
-		""
+		"Indlejringsindeks"
 	],
 	"emphasised text": [
 		"fremhævet tekst"
@@ -1541,6 +1781,9 @@
 	],
 	"Enable": [
 		"Aktivér"
+	],
+	"Enable %s": [
+		"Aktivér %s"
 	],
 	"Enable ++insert++ syntax": [
 		"Aktivér ++insert++ syntaks"
@@ -1557,6 +1800,9 @@
 	"Enable ABC musical notation support": [
 		"Aktivér understøttelse af ABC-noder"
 	],
+	"Enable AI features": [
+		"Aktivér AI-funktioner"
+	],
 	"Enable audio player": [
 		"Aktivér lydafspiller"
 	],
@@ -1569,8 +1815,11 @@
 	"Enable encryption": [
 		"Aktivér kryptering"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"Aktivér eksterne indlejringer (f.eks. YouTube-videoer)"
 	],
 	"Enable file:// URLs for images and videos": [
 		"Aktivér file:// URLs for billeder og videoer"
@@ -1595,6 +1844,9 @@
 	],
 	"Enable math expressions": [
 		"Slå matematiske udtryk til"
+	],
+	"Enable MCP server": [
+		"Aktivér MCP-server"
 	],
 	"Enable Mermaid diagrams support": [
 		"Slå understøttelse af Mermaid diagrammer til"
@@ -1651,7 +1903,7 @@
 		"Aktiverer erstatning af Markdown-mønstre i Rich Text Editor. Når det er aktiveret, vil det f.eks. skabe fed tekst at skrive **bold**."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"Aktiverer standardredigeringsfunktionerne for noter, når et AI-chatpanel er åbent. Når funktionen er deaktiveret, kan chatpanelet stadig læse den åbne note. Gælder ikke for MCP."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
 		"Slås kryptering fra vil *alle* dine noter og vedhæftninger blive re-synkroniseret og sendt ukrypteret til synk-modtageren."
@@ -1662,14 +1914,14 @@
 	"Encrypted items cannot be modified": [
 		"Krypteret emner kan ikke rettes"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Kryptering"
 	],
 	"Encryption Config": [
 		"Krypteringsindstillinger"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Kryptering er: %s"
@@ -1678,7 +1930,7 @@
 		"Krypteringsnøgler"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"Krypteringen blev oprettet tidligere, men alle nøgler er blevet deaktiveret. For at fortsætte skal du bruge desktop-appen til at aktivere en nøgle."
 	],
 	"Encryption:": [
 		"Kryptering:"
@@ -1695,6 +1947,9 @@
 	"Enter master password:": [
 		"Indtast hovedadgangskode:"
 	],
+	"Enter new password": [
+		"Indtast ny adgangskode"
+	],
 	"Enter notebook title": [
 		"Indtast notesbogstitel"
 	],
@@ -1706,9 +1961,6 @@
 	],
 	"Enter the code:": [
 		"Indtast koden:"
-	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
 	],
 	"Entering selection mode": [
 		"Går i valgtilstand"
@@ -1729,7 +1981,7 @@
 		"Fejl. Sørg for at URL, brugernavn, adgangskode, osv. er korrekte og at synkroniseringsmålet er tilgængeligt. Den rapporterede fejl var:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"Fejl. Testen af AI-udbyderen mislykkedes:"
 	],
 	"Error: %s": [
 		"Fejl: %s"
@@ -1782,6 +2034,9 @@
 	"Export deletion log": [
 		"Eksporter sletningslog"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Eksporter profil"
 	],
@@ -1807,7 +2062,7 @@
 		"Eksporterer kun valgt notesbog."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Gør Joplin-noter tilgængelige for eksterne AI-applikationer (Claude Desktop, Cursor osv.) via Model Context Protocol. Kræver, at Web Clipper-tjenesten kører. Tilsluttede AI-værktøjer kan læse indholdet af dine noter; al tekst, de henter, kan blive sendt til den eksterne LLM-udbyder, som disse værktøjer bruger."
 	],
 	"Fail-safe": [
 		"Fejlsikring"
@@ -1822,6 +2077,9 @@
 		"Kunne ikke oprette forbindelse til din konto. Prøv venligst igen."
 	],
 	"Failed to create accessible document: %s": [
+		"Det lykkedes ikke at oprette tilgængeligt dokument: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1846,13 +2104,25 @@
 		"Filtrér"
 	],
 	"Filtered by section [%s]": [
-		""
+		"Filtreret efter sektion [%s]"
 	],
 	"Find": [
 		"Find"
 	],
 	"Find: ": [
 		"Find: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Afslutter optagelse"
@@ -1867,7 +2137,7 @@
 		"Fikser søgeindeks..."
 	],
 	"Flip": [
-		""
+		"Vend"
 	],
 	"Focus": [
 		"Fokuser"
@@ -1884,11 +2154,23 @@
 	"Follow link": [
 		"Følg link"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Kun til fejlsøgning: Eksporter din profil til et eksternt SD-kort."
 	],
 	"For example \"%s\"": [
 		"For eksempel \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"For info om tilpasning af links, besøg %s"
@@ -1901,6 +2183,9 @@
 	],
 	"Force path style": [
 		"Gennemtving sti-stil"
+	],
+	"Forgot password?": [
+		"Glemt adgangskode?"
 	],
 	"Forward": [
 		"Videresend"
@@ -1917,6 +2202,9 @@
 	"Full name": [
 		"Fuldt navn"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"Generelt"
 	],
@@ -1926,6 +2214,9 @@
 	"Generating link...": [
 		"Opretter link...",
 		"Opretter links..."
+	],
+	"Geolocation, image resize": [
+		"Geolokalisering, ændring af billedstørrelse"
 	],
 	"Get a quote": [
 		"Få et tilbud"
@@ -1940,7 +2231,7 @@
 		"Henter eller tilføjer konfigurationsværdi. Hvis [value] er tilføjet, vises værdien af [name]. Hvis hverken [name] eller [value] er tilføjet, vises aktuel konfiguration."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Global genvej til at vise/skjule Joplin"
 	],
 	"Glossary:": [
 		"Ordliste:"
@@ -1952,7 +2243,7 @@
 		"Gå tilbage"
 	],
 	"Go to end of note": [
-		""
+		"Gå til slutningen af noten"
 	],
 	"Go to Joplin Cloud profile": [
 		"Gå til Joplin Cloud-profil"
@@ -1964,7 +2255,7 @@
 		"Gå til kilde-URL"
 	],
 	"Go to start of note": [
-		""
+		"Gå til begyndelsen af noten"
 	],
 	"Goto Anything...": [
 		"Gå til tilfældig..."
@@ -1973,7 +2264,7 @@
 		"Giv tilladelse"
 	],
 	"Group": [
-		""
+		"Gruppe"
 	],
 	"Have you authorised the application login in the above URL?": [
 		"Har du godkendt login til applikationen i ovenstående URL?"
@@ -2014,6 +2305,9 @@
 	"Hide password": [
 		"Skjul adgangskode"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Skjuler advarsel"
 	],
@@ -2025,6 +2319,9 @@
 	],
 	"Horizontal Rule": [
 		"Vandret linje"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML Indeks"
@@ -2050,7 +2347,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Hvis en billedvedhæftning står på sin egen linje og efterfølges af en tom linje, vil den blive gengivet lige under Markdown-kilden."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Hvis aktiveret, vises der en meddelelse om at konvertere noten til Markdown, når man åbner en HTML-note."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2072,13 +2381,22 @@
 		"Importer"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"Importer en note fra en tekstfil (%s). Noten importeres til notesbogen '%s'."
 	],
 	"Import and Export": [
 		"Import og eksport"
 	],
+	"Import anyway": [
+		"Importer alligevel"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"Importen mislykkedes. Sørg for, at der er valgt en %s-fil.\nDetaljer: %s"
+	],
 	"Import from JEX": [
 		"Importér fra JEX"
+	],
+	"Import from text file": [
+		"Importér fra tekstfil"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
 		"Importér noter fra en JEX-fil (Joplin Export)."
@@ -2088,6 +2406,9 @@
 	],
 	"Import...": [
 		"Importer..."
+	],
+	"Imported Notes": [
+		"Importerede noter"
 	],
 	"Imported successfully!": [
 		"Importeret!"
@@ -2107,14 +2428,32 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"I \"Manuel\" tilstand downloades vedhæftninger, når du klikker på dem. I \"Auto\" tilstand downloades de, når du åbner noten. I \"Altid\" tilstand downloades alle dine noter ligegyldigt om du åbner noten eller ej."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"I enhver kommando kan en note eller notesbog refereres med titel eller ID, eller ved at bruge links `$n` eller `$b` for valgte noter eller notesbøger. `$c` kan bruges som reference til aktuel/valgt emne."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"For at gøre dette skal hele dit datasæt krypteres og synkroniseres, så det er bedst at lade det køre hen over natten.\n\nFølg disse instruktioner for at starte:\n\n1. Synkroniser alle dine enheder.\n2. Klik \"%s\".\n3. Lad det køre færdig. Mens synkroniseringen kører, bør du undgå at ændre nogen noter på dine andre enheder for at undgå konflikter.\n4. Når synk er færdig på denne enhed, synk'er du alle dine andre enheder og lader det køre helt færdig.\n\nVigtigt: Du behøver kun at gøre dette EN gang på en enhed."
 	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"For at synkronisere skal du opgradere dit program til version %s"
+	],
 	"In order to synchronise, please upgrade your application to version %s+": [
 		"For at synkronisere skal du opgradere din applikation til version %s+"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"For at synkronisere skal du opgradere dit program til version %s. Joplin kunne ikke kontrollere oplysningerne om opdateringer."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"For at synkronisere skal du opgradere din applikation til version %s: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"For at synkronisere skal du opgradere din applikation til version %s: %s eller opdatere den via din pakkehåndtering"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"For at bruge filsystemsynkronisering skal du give tilladelse til at skrive til eksternt lager."
@@ -2140,6 +2479,9 @@
 	"Incomplete to-do": [
 		"Ufuldførte gøremål"
 	],
+	"Incorrect public key.": [
+		""
+	],
 	"Increase indent level": [
 		"Øg indrykningsniveau"
 	],
@@ -2150,13 +2492,19 @@
 		"Indryk mere"
 	],
 	"Index notes for AI search": [
-		""
+		"Indeksnoter til AI-søgning"
+	],
+	"Indexed notes:": [
+		"Indekserede noter:"
 	],
 	"Indexer:": [
-		""
+		"Indekser:"
+	],
+	"Indexing is disabled": [
+		"Indeksering er deaktiveret"
 	],
 	"Indexing…": [
-		""
+		"Indekserer…"
 	],
 	"Info": [
 		"Info"
@@ -2170,17 +2518,23 @@
 	"Insert": [
 		"Indsæt"
 	],
+	"Insert column left": [
+		"Indsæt kolonne til venstre"
+	],
 	"Insert column right": [
-		""
+		"Indsæt kolonne til højre"
 	],
 	"Insert Hyperlink": [
 		"Indsæt hyperlink"
 	],
 	"Insert row above": [
-		""
+		"Indsæt række ovenfor"
 	],
 	"Insert row below": [
-		""
+		"Indsæt række nedenfor"
+	],
+	"Insert table": [
+		"Indsæt tabel"
 	],
 	"Insert time": [
 		"Indsæt tid"
@@ -2222,7 +2576,10 @@
 		"Ugyldig adgangskode"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"Ugyldig adgangskode. Prøv igen. Hvis du har glemt din adgangskode, skal du nulstille den."
+	],
+	"Invalid plugin manifest: %s": [
+		"Ugyldigt plugin-manifest: %s"
 	],
 	"iOS version: %s": [
 		"iOS-version: %s"
@@ -2233,8 +2590,11 @@
 	"Item \"%s\" could not be downloaded: %s": [
 		"Emnet \"%s\" kunne ikke downloades: %s"
 	],
+	"Item upload has been disabled.": [
+		"Upload af elementer er blevet deaktiveret."
+	],
 	"Item upload will be disabled in %s.": [
-		""
+		"Upload af elemeter vil blive deaktiveret i %s."
 	],
 	"Items": [
 		"Emner"
@@ -2257,8 +2617,11 @@
 	"Joplin Cloud": [
 		"Joplin Cloud"
 	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
+	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud AI kræver synkronisering med Joplin Cloud. Vælg en anden udbyder, eller genopret synkroniseringen med Joplin Cloud."
 	],
 	"Joplin Cloud Login": [
 		"Joplin Cloud Login"
@@ -2288,7 +2651,7 @@
 		"Joplin Mobil"
 	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin skal have din tilladelse for at få adgang til din %s-konto og synkronisere data med den."
 	],
 	"Joplin Server": [
 		"Joplin server"
@@ -2317,6 +2680,12 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin understøtter muligheden for at gemme den placering, hvor noter gemmes eller oprettes. Vil du aktivere denne funktion? Dette kan ændres når som helst i indstillingerne."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Joplin Web App"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Web-Clipper gør at du kan gemme hjemmesider og screenshots fra din browser i Joplin."
 	],
@@ -2326,11 +2695,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Joplin's egen synkroniseringstjeneste. Giver også adgang til særlige Joplin-funktioner såsom publicering af noter og samarbejde med andre om notesbøger."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Hold den aktiveret"
+	],
 	"Keep note history for": [
 		"Behold note-historie i"
 	],
 	"Keep notes in the trash for": [
 		"Behold noter i papirkurven i"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Nøgleopgradering"
 	],
 	"Keyboard Mode": [
 		"Tastaturtilstand"
@@ -2367,6 +2751,9 @@
 	],
 	"Last error: %s": [
 		"Sidste fejl: %s"
+	],
+	"Last used": [
+		"Senest brugt"
 	],
 	"Later": [
 		"Senere"
@@ -2424,8 +2811,14 @@
 	"Link text": [
 		"Link-tekst"
 	],
+	"Link to note": [
+		"Link til note"
+	],
 	"Link to note...": [
 		"Link til note..."
+	],
+	"Linked item": [
+		"Linket element"
 	],
 	"Links": [
 		"Links"
@@ -2439,17 +2832,23 @@
 	"Loading...": [
 		"Indlæser..."
 	],
+	"Loading…": [
+		"Indlæser…"
+	],
 	"Location": [
 		"Placering"
 	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Låsefil er allerede i brug. Hvis du ved at ingen synkronisering er i gang kan du slette låsefilen \"%s\" og genoptage synkroniseringen."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Låst note"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"Låste noter kan ikke åbnes i et eksternt redigeringsprogram"
 	],
 	"Log": [
 		"Log"
@@ -2478,6 +2877,12 @@
 	"Make a donation": [
 		"Giv en donation"
 	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Administrer funktionaliteter"
+	],
 	"Manage master password": [
 		"Administrer hovedadgangskode"
 	],
@@ -2487,6 +2892,9 @@
 	"Manage multiple users": [
 		"Administrer flere brugere"
 	],
+	"Manage password": [
+		"Administrer adgangskode"
+	],
 	"Manage profiles": [
 		"Administrer profiler"
 	],
@@ -2494,7 +2902,7 @@
 		"Administrer delte notesbøger"
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"Du kan administrere denne servers licens fra [admin dashboard](%s)."
 	],
 	"Manage toolbar options": [
 		"Administrer indstillinger for værktøjslinjen"
@@ -2504,9 +2912,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Administrer dine profiler. Du kan omdøbe eller slette profiler. Den aktive profil kan ikke slettes."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Administrer E2EE-konfiguration. Kommandoer er `enable`(aktiver), `disable`(sluk), `decrypt`(dekrypter), `status`, `decrypt-file`(dekrypter fil) og `target-status` (modtager-status)."
 	],
 	"Manual": [
 		"Manuel"
@@ -2522,6 +2927,9 @@
 	],
 	"Markdown editor: Highlight active line": [
 		"Markdown-editor: Fremhæv aktiv linje"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Markdown-editor: Interaktiv redigering af tabeller"
 	],
 	"Markdown editor: Render images": [
 		"Markdown-editor: Gengiv billeder"
@@ -2543,6 +2951,9 @@
 	],
 	"Master password": [
 		"Hovedadgangskode"
+	],
+	"Master password status:": [
+		"Hovedadgangskode-status:"
 	],
 	"Master password:": [
 		"Hovedadgangskode:"
@@ -2566,13 +2977,16 @@
 		"Maks samlet størrelse"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP kræver tjenesten Web Clipper. Aktiver den under Indstillinger → Web Clipper."
 	],
 	"Media player, math, diagrams, table of contents": [
 		"Medieafspiller, matematik, diagrammer, indholdsfortegnelse"
 	],
 	"Medium": [
 		"Medium"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Minimér"
@@ -2599,10 +3013,10 @@
 		"Mobildata - auto-synk deaktiveret"
 	],
 	"Model": [
-		""
+		"Model"
 	],
 	"Model:": [
-		""
+		"Model:"
 	],
 	"More info": [
 		"Mere information"
@@ -2623,6 +3037,18 @@
 	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
 		"Flyt %d notesbøger til papirkurven?\n\nAlle noter og undernotesbøger i disse notesbøger vil også blive flyttet til papirkurven."
 	],
+	"Move %s down": [
+		"Flyt %s ned"
+	],
+	"Move %s up": [
+		"Flyt %s op"
+	],
+	"Move column left": [
+		"Flyt kolonne til venstre"
+	],
+	"Move column right": [
+		"Flyt kolonne til højre"
+	],
 	"Move down": [
 		"Flyt ned"
 	],
@@ -2634,6 +3060,12 @@
 	],
 	"Move right": [
 		"Flyt til højre"
+	],
+	"Move row down": [
+		"Flyt række ned"
+	],
+	"Move row up": [
+		"Flyt række op"
 	],
 	"Move to notebook": [
 		"Flyt til notesbog"
@@ -2665,6 +3097,9 @@
 	"New drawing": [
 		"Ny tegning"
 	],
+	"New group": [
+		"Ny gruppe"
+	],
 	"New invitations": [
 		"Nye versioner"
 	],
@@ -2686,6 +3121,9 @@
 	"New notebook title": [
 		"Ny notesbogstitel"
 	],
+	"New password": [
+		"Ny adgangskode"
+	],
 	"New photo": [
 		"Nyt foto"
 	],
@@ -2696,7 +3134,7 @@
 		"Ny under-notesbog"
 	],
 	"New text card": [
-		""
+		"Nyt tekstkort"
 	],
 	"New to-do": [
 		"Ny opgave"
@@ -2735,16 +3173,25 @@
 		"Ingen aktiv notesbog."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"Der er endnu ikke registreret nogen brug af AI."
 	],
 	"No arrow": [
-		""
+		"Ingen pil"
+	],
+	"No attachments match your search.": [
+		"Ingen vedhæftninger matcher din søgeforespørgsel."
+	],
+	"No attachments!": [
+		"Ingen vedhæftninger!"
 	],
 	"No colour": [
-		""
+		"Ingen farve"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"Der er ikke installeret nogen indlejringsmodel. Den downloades automatisk ved første brug — se status under Indstillinger → AI."
+	],
+	"No matching results": [
+		"Ingen matchende resultater"
 	],
 	"No new invitations": [
 		"Ingen nye invitationer"
@@ -2760,6 +3207,9 @@
 	],
 	"No plugins are installed.": [
 		"Der er ikke installeret nogen plugins."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
 	],
 	"No resources!": [
 		"Ingen ressourcer!"
@@ -2792,7 +3242,7 @@
 		"Der er ikke angivet nogen URL til SAML-godkendelse."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"Der er ingen gyldig notesbog tilgængelig. Opret eller vælg en notesbog, og prøv igen."
 	],
 	"None": [
 		"Ingen"
@@ -2801,7 +3251,7 @@
 		"Nord"
 	],
 	"Normal": [
-		""
+		"Normal"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
 		"Ikke godkendt med %s. Angiv venligst eventuelle manglende legitimationsoplysninger."
@@ -2817,6 +3267,18 @@
 	],
 	"Not now": [
 		"Ikke nu"
+	],
+	"Not published": [
+		"Ikke offentliggjort"
+	],
+	"Not set": [
+		"Ikke indstillet"
+	],
+	"Not started": [
+		"Ikke startet"
+	],
+	"Not Used": [
+		"Ikke brugt"
 	],
 	"note": [
 		"note"
@@ -2855,7 +3317,7 @@
 		"Notehistorik slettet."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"Bemærk, at indeksering er slået fra under Indstillinger → AI."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"Noten er ikke en opgave: \"%s\""
@@ -2869,8 +3331,17 @@
 	"Note list style": [
 		"Notatliste-stil"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"Notelås"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"Notelås-adgangskode"
+	],
+	"Note lock password:": [
+		"Notelås-adgangskode:"
 	],
 	"Note not published: %s": [
 		"Note ikke offentliggjort: %s"
@@ -2902,6 +3373,9 @@
 	"Notebook list growth factor": [
 		"Notesbogsliste-vækstfaktor"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Notesbog: %s"
 	],
@@ -2930,22 +3404,28 @@
 		"Nummeret liste"
 	],
 	"Obsidian Vault": [
-		""
+		"Obsidian-boks"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"OCR-behandlingen er sat i kø. Vent, indtil den er færdig, og prøv derefter igen."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"OCR-behandlingen er ikke afsluttet. Vent, indtil OCR-behandlingen er færdig, før du opretter et tilgængeligt dokument."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"OCR skal køre for at generere et tilgængeligt dokument. Det kan tage et øjeblik. Vil du fortsætte?"
 	],
 	"OCR: Clear cache and re-download language data files": [
 		"OCR: Ryd cache og download sprogdatafiler igen"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Aktivér optisk tegngenkendelse"
 	],
 	"OCR: Language data URL or path": [
 		"OCR: URL eller sti til sprogdata"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: PDF-behandlingsmodus"
 	],
 	"OCR: Search in extracted content": [
 		"OCR: Søg i udtrukket indhold"
@@ -2965,6 +3445,9 @@
 	"One of your master keys use an obsolete encryption method.": [
 		"En af dine hovednøgler bruger en forældet krypteringsmetode."
 	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Et eller flere emner er krypteret og du skal evt. angive en hovedadgangskode. For at gøre dette skal du indtaste `e2ee decrypt`. Har du allerede indtastet adgangskoden, bliver emnerne i øjeblikket dekrypteret i bagrunden og vil snart være klar."
 	],
@@ -2981,7 +3464,7 @@
 		"OneNote-notesbog"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"Gør kun dette, hvis du har glemt din nuværende adgangskode. Der oprettes en ny adgangskode, og alle noter, der er låst med den gamle, bliver permanent ulæselige."
 	],
 	"Only one note can be printed at a time.": [
 		"Kun én note kan printes ad gangen."
@@ -2991,6 +3474,9 @@
 	],
 	"Open %s": [
 		"Åbn %s"
+	],
+	"Open a note to start chatting.": [
+		"Åbn en note for at begynde at chatte."
 	],
 	"Open in external editor": [
 		"Åbn i ekstern editor"
@@ -3031,6 +3517,9 @@
 	"Open...": [
 		"Åbn..."
 	],
+	"OpenAI-compatible": [
+		"OpenAI-kompatibel"
+	],
 	"Opening section %s": [
 		"Åbner sektion %s"
 	],
@@ -3061,6 +3550,9 @@
 	"Other applications...": [
 		"Andre applikationer..."
 	],
+	"Other sync options": [
+		"Andre synkroniseringsmuligheder"
+	],
 	"Output format: %s": [
 		"Output-format: %s"
 	],
@@ -3082,8 +3574,14 @@
 	"Password cannot be empty": [
 		"Adgangskode må ikke være tom"
 	],
+	"Password setup": [
+		"Adgangskode-indstilling"
+	],
 	"Password:": [
 		"Adgangskode:"
+	],
+	"Passwords do not match": [
+		"Adgangskoder stemmer ikke overens"
 	],
 	"Passwords do not match!": [
 		"Adgangskoder stemmer ikke overens!"
@@ -3091,11 +3589,17 @@
 	"Paste": [
 		"Indsæt"
 	],
+	"Paste as Markdown": [
+		"Indsæt som Markdown"
+	],
 	"Paste as text": [
 		"Indsæt som tekst"
 	],
 	"Path:": [
 		"Sti:"
+	],
+	"PDF": [
+		""
 	],
 	"PDF File": [
 		"PDF-fil"
@@ -3129,12 +3633,15 @@
 		"Bekræft venligst at du ønsker at genkryptere hele din database."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"Deaktiver brugere fra [admin dashboard](%s) for at bringe denne server under grænsen."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
 		"Indtast din adgangskode i hovednøglelisten nedenfor før opgradering af nøglen."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Sørg for at huske din adgangskode. Den kan ikke gendannes, hvis du mister den, og alle data, der er krypteret med den, vil blive utilgængelige."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
@@ -3165,13 +3672,22 @@
 		"Angiv hvilken notesbog, noterne skal importeres til."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"Opdater venligst licensnøglen fra [admin dashboard](%s)."
 	],
 	"Please upgrade Joplin to version %s or later to use this plugin.": [
 		"Opgrader Joplin til version %s eller nyere for at bruge dette plugin."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Vent venligst på at alle vedhæftninger downloades og dekrypteres. Du kan også skifte til %s for at redigere noten."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Vent venligst, mens vi indlæser din organisations login-side..."
@@ -3242,6 +3758,9 @@
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Tryk på genvejen og tryk så på ENTER. Eller, tryk MELLEMRUMSTASTEN for at rydde genvejen."
 	],
+	"Press to dismiss.": [
+		""
+	],
 	"Press to set the decryption password.": [
 		"Klik for at gemme dekrypterings-adgangskodeord."
 	],
@@ -3270,7 +3789,7 @@
 		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
 		"Behandl mislykkede betalingsabonnementer"
@@ -3305,6 +3824,9 @@
 	"Profiles": [
 		"Profiler"
 	],
+	"Promote to note": [
+		"Forfrem til note"
+	],
 	"Properties": [
 		"Egenskaber"
 	],
@@ -3317,8 +3839,20 @@
 	"Proxy URL": [
 		"Proxy-URL"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Offentligt-privat nøglepar:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Publicer note"
@@ -3329,6 +3863,15 @@
 	"Publish note...": [
 		"Publicer note..."
 	],
+	"Publish notebook": [
+		"Offentliggør notesbog"
+	],
+	"Publish Notebook": [
+		"Offentliggør notesbog"
+	],
+	"Publish notebook...": [
+		"Offentliggør notesbog..."
+	],
 	"Publish Notes": [
 		"Publicer noter"
 	],
@@ -3338,11 +3881,36 @@
 	"Publish/unpublish": [
 		"Publicer/afpublicer"
 	],
+	"Published": [
+		"Offentliggjort"
+	],
 	"Published at URL: %s": [
 		"Offentliggjort på URL: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Offentliggør en note til Joplin Server eller Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"QR-kode"
@@ -3351,13 +3919,19 @@
 		"Afslut"
 	],
 	"Quit anyway": [
-		""
+		"Afslut alligevel"
 	],
 	"Re-download model": [
 		"Download model igen"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Genkryptér data"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Genkryptering"
@@ -3369,13 +3943,25 @@
 		"Upload lokal data igen til synkroniseringsmål"
 	],
 	"Read all tags": [
-		""
+		"Læs alle etiketter"
+	],
+	"Read image: %s": [
+		"Læs billede: %s"
 	],
 	"Read more": [
 		"Læs mere"
 	],
 	"Read more about it": [
 		"Læs mere om det"
+	],
+	"Read note": [
+		"Læs note"
+	],
+	"Read note: %s": [
+		"Læs note: %s"
+	],
+	"Read notebooks": [
+		"Læs notesbøger"
 	],
 	"Read time: %s min": [
 		"Læsetid: %s min"
@@ -3384,7 +3970,7 @@
 		"Det er kun muligt at læse kommandoer fra standardinput i CLI-tilstand."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"For at kunne læse denne note skal man indtaste adgangskoden til notelåsen, som endnu ikke er blevet indstillet på denne enhed."
 	],
 	"Recipient has accepted the invitation": [
 		"Modtageren har accepteret invitationen"
@@ -3434,6 +4020,9 @@
 	"Rejecting share...": [
 		"Afviser deling..."
 	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"Fjern"
 	],
@@ -3452,8 +4041,16 @@
 	"Remove this search from the sidebar?": [
 		"Slet denne søgning fra sidebjælken?"
 	],
+	"Removed %d word": [
+		"Fjernede %d ord",
+		"Fjernede %d ord"
+	],
 	"Removed %s from share.": [
 		"Fjern %s fra deling."
+	],
+	"Removed tag: %s": [
+		"Fjernet etiket: %s",
+		"Fjernede etiketter: %s"
 	],
 	"Rename": [
 		"Omdøb"
@@ -3472,6 +4069,9 @@
 	],
 	"Renew token": [
 		"Forny token"
+	],
+	"Repeat password": [
+		"Gentag adgangskode"
 	],
 	"replace": [
 		"erstat"
@@ -3497,6 +4097,9 @@
 	"replaced match on line $": [
 		"erstattet match på linje $"
 	],
+	"Replaced selection": [
+		"Erstattede sektion"
+	],
 	"Report an issue": [
 		"Rapportér et problem"
 	],
@@ -3512,14 +4115,8 @@
 	"Reports": [
 		"Rapporter"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
-		""
-	],
 	"Reset AI token usage counters?": [
-		""
+		"Nulstil tællerne for brug af AI-tokens?"
 	],
 	"Reset application layout": [
 		"Nulstil applikationslayout"
@@ -3527,8 +4124,17 @@
 	"Reset master password": [
 		"Nulstil hovedadgangskode"
 	],
+	"Reset password": [
+		"Nulstil adgangskode"
+	],
+	"Reset token usage": [
+		"Nulstil token-forbrug"
+	],
 	"Resize large images:": [
 		"Ændr størrelsen på store billeder:"
+	],
+	"Resource not found": [
+		"Ressource ikke fundet"
 	],
 	"Resources: %d.": [
 		"Ressourcer: %d."
@@ -3575,11 +4181,23 @@
 	"Reveal file in folder": [
 		"Vis fil i mappe"
 	],
+	"Reveal in notebook": [
+		"Vis i notesbog"
+	],
+	"Reverse notebook sort order": [
+		"Vend sorteringsrækkefølgen af notesbøer"
+	],
 	"Reverse sort order": [
 		"Omvendt sorteringsorden"
 	],
 	"Reverses the sorting order.": [
 		"Modsat sortering."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
 	],
 	"Revision:": [
 		"Revision:"
@@ -3594,7 +4212,7 @@
 		"Rich Text-editor. Tryk på Escape og derefter Tab for at forlade fokus."
 	],
 	"Run OCR": [
-		""
+		"Kør OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"Afvikler kommandoerne i tekstfilen. Der skal være én kommando pr. linje."
@@ -3619,6 +4237,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Fejlsikret tilstand er aktiv i øjeblikket. Notegengivelse og alle plugins er midlertidigt deaktiveret."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Gem"
@@ -3671,8 +4295,14 @@
 	"Search in current note": [
 		"Søg i denne note"
 	],
+	"Search notes, notebooks...": [
+		"Søg noter, notesbøger..."
+	],
 	"Search results": [
 		"Søgeresultater"
+	],
+	"Search settings...": [
+		"Søgeindstillinger..."
 	],
 	"Search shown": [
 		"Søg viste"
@@ -3685,6 +4315,9 @@
 	],
 	"Search:": [
 		"Søg:"
+	],
+	"Searched for: %s": [
+		"Søgte efter: %s"
 	],
 	"Searches for the given <pattern> in all the notes.": [
 		"Søger efter <pattern> mønster i alle noter."
@@ -3735,10 +4368,10 @@
 		"Selv-hostet"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"Selvhostede instanser af Joplin-webappen kan ikke synkroniseres med Joplin Cloud. Åbn den officielle webapp?"
 	],
 	"Send": [
-		""
+		"Send"
 	],
 	"Send bug report": [
 		"Send fejlrapport"
@@ -3752,6 +4385,9 @@
 	"Server is running on port %d": [
 		"Serveren kører på port %d"
 	],
+	"Set": [
+		"Indstil"
+	],
 	"Set alarm": [
 		"Indstil alarm"
 	],
@@ -3763,6 +4399,9 @@
 	],
 	"Set the password": [
 		"Indstil adgangskoden"
+	],
+	"Set up note lock": [
+		"Indstil notelås"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"Sætter ejerskab <name> af valgt <note> til aktuel [value]. Mulige ejerskab er:\n\n%s"
@@ -3806,6 +4445,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Links er ikke til rådighed i CLI-tilstand."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Vis avancerede"
 	],
@@ -3815,8 +4457,11 @@
 	"Show all": [
 		"Vis alt"
 	],
+	"Show all results": [
+		"Vis alle resultater"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Vis diagram over afkrydsningsfelternes udfyldelsesstatus i notelisten"
 	],
 	"Show completed to-dos": [
 		"Vis færdige opgaver"
@@ -3828,7 +4473,7 @@
 		"Vis deaktiverede nøgler"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"Vis Joplin-ikonet for notelinks"
 	],
 	"Show monospace fonts only.": [
 		"Vis kun monospace-skrifttyper."
@@ -3845,6 +4490,9 @@
 	"Show sort order buttons": [
 		"Vis knapper til sorteringsrækkefølge"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Vis ikon på bundbjælke"
 	],
@@ -3852,7 +4500,7 @@
 		"Vis/skjul sidebjælken"
 	],
 	"Showing all matching settings": [
-		""
+		"Viser alle matchende indstillinger"
 	],
 	"Shows notes for tag": [
 		"Vis noter for etiketter"
@@ -3872,10 +4520,19 @@
 	"Sign up to Joplin Cloud": [
 		"Tilmeld dig Joplin Cloud"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Størrelse"
 	],
+	"Size (largest first)": [
+		"Størrelse (største først)"
+	],
 	"Size (smallest first)": [
+		"Størrelse (mindste først)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3902,6 +4559,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Nogle vedhæftede filer skal downloades. Indstil download-tilstanden for vedhæftede filer til \"altid\", og prøv igen."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Nogle emner kan ikke dekrypteres."
 	],
@@ -3914,14 +4577,26 @@
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Nogle elementer kunne ikke synkroniseres. Prøv at synkronisere dem først."
 	],
-	"Something went wrong.": [
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
 		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"Der skete en fejl."
 	],
 	"Sort \"%s\" in ascending order": [
 		"Sorter \"%s\" i stigende rækkefølge"
 	],
 	"Sort \"%s\" in descending order": [
 		"Sorter \"%s\" i faldende rækkefølge"
+	],
+	"Sort by size": [
+		"Sorter efter størrelse"
+	],
+	"Sort by title": [
+		"Sorter efter titel"
 	],
 	"Sort notebooks by": [
 		"Sorter notesbøger efter"
@@ -3964,6 +4639,9 @@
 	],
 	"Start application minimised in the tray icon": [
 		"Start programmet minimeret i systembakkeikonet"
+	],
+	"Start free trial": [
+		"Start gratis prøveperiode"
 	],
 	"Start recording": [
 		"Start optagelse"
@@ -4010,8 +4688,14 @@
 	"Stop": [
 		"Stop"
 	],
+	"Stop editing": [
+		"Stop redigering"
+	],
 	"Stop external editing": [
 		"Stop ekstern redigering"
+	],
+	"Stop generating": [
+		"Stop med at generere"
 	],
 	"Storage space": [
 		"Lagerplads"
@@ -4035,7 +4719,7 @@
 		"Succes! Synkroniseringsindstillinger lader til at være korrekte."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"Det lykkedes! AI-udbyderen svarede:"
 	],
 	"Suggestions": [
 		"Forslag"
@@ -4050,7 +4734,7 @@
 		"Ombyt linje opad"
 	],
 	"Swap source and target": [
-		""
+		"Byt kilde og mål"
 	],
 	"Switch between note and to-do type": [
 		"Skift mellem note- og opgave type"
@@ -4082,11 +4766,17 @@
 	"Switch to to-do type": [
 		"Skift til opgave"
 	],
+	"Switched notes: %s": [
+		"Skiftede noter: %s"
+	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"Skifter til [notebook] - alle fremtidige handlinger sker i denne notesbog."
 	],
 	"Sync as many devices as you want": [
 		"Synkroniser så mange enheder, du vil"
+	],
+	"Sync report": [
+		"Synkroniseringsrapport"
 	],
 	"Sync Status": [
 		"Synkroniseringsstatus"
@@ -4100,6 +4790,9 @@
 	"Sync Target Upgrade": [
 		"Synk-mål opgadering"
 	],
+	"Sync target: %s": [
+		"Synkroniseringsmål: %s"
+	],
 	"Sync to provided target (defaults to sync.target config value)": [
 		"Synk til valgt mål (standard er sync.target config.value)"
 	],
@@ -4110,7 +4803,7 @@
 		"Synk dine noter"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Synkroniser dine noter med Joplin Cloud, så du kan få adgang til dem på alle dine enheder. Der findes også andre synkroniseringsmuligheder."
 	],
 	"Sync, encryption, proxy": [
 		"Synkronisering, kryptering, proxy"
@@ -4118,11 +4811,17 @@
 	"Synchronisation": [
 		"Synkronisering"
 	],
+	"Synchronisation error": [
+		"Synkroniseringsfejl"
+	],
 	"Synchronisation interval": [
 		"Synkroniseringsinterval"
 	],
 	"Synchronisation is already in progress.": [
 		"Synkronisering er allerede i gang."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"Synkroniseringsstatus"
@@ -4133,17 +4832,38 @@
 	"Synchronisation target: %s (%s)": [
 		"Synkroniseringsmål: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"Synkroniser"
 	],
 	"Synchronise only over WiFi connection": [
 		"Synkroniser kun over WiFi-forbindelse"
 	],
+	"Synchronise with Joplin Cloud": [
+		"Synkroniser med Joplin Cloud"
+	],
 	"Synchronises with remote storage.": [
 		"Synkroniserer med fjernlager."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"Synkroniserer de resterende ændringer, vent venligst..."
 	],
 	"Synchronising...": [
 		"Synkroniserer..."
@@ -4160,6 +4880,18 @@
 	"Table": [
 		"Tabel"
 	],
+	"Table: Add column": [
+		"Tabel: Tilføj kolonne"
+	],
+	"Table: Add row": [
+		"Tabel: Tilføj række"
+	],
+	"Table: Delete column": [
+		"Tabel: Slet kolonne"
+	],
+	"Table: Delete row": [
+		"Tabel: Slet række"
+	],
 	"Tabloid": [
 		"US Tabloid"
 	],
@@ -4173,7 +4905,7 @@
 		"Etiketter"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"Etiketter kan ikke ændres for låste noter, mens sessionen er låst"
 	],
 	"Take photo": [
 		"Tag et foto"
@@ -4190,6 +4922,9 @@
 	"Teams": [
 		"Teams"
 	],
+	"Test AI configuration": [
+		"Test AI-konfiguration"
+	],
 	"Text document": [
 		"Tekstdokument"
 	],
@@ -4200,7 +4935,7 @@
 		"Den aktive profil kan ikke slettes. Skift til en anden profil, og prøv igen."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"API-nøglen mangler. Indtast den under Indstillinger → AI."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
 		"Appen lukker nu. Genstart den for at fuldføre processen."
@@ -4223,6 +4958,12 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"Kommando \"%s\" er kun til rådighed i GUI tilstand"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"Standardadgangskoden til administratoren er ikke blevet ændret! [Ændr det nu](%s)"
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Standard-administratoradgangskoden er svag og er ikke blevet ændret! [Ændr det nu](%s)"
 	],
@@ -4231,6 +4972,9 @@
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
 		"Standard-krypteringsmetoden er blevet ændret, du bør genkryptere dine data."
+	],
+	"The default profile has been reset.": [
+		"Standardprofilen er blevet nulstillet."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
 		"Editorkommandoen (kan inkludere argumenter) der bruges til at åbne noter. Hvis der ikke er angivet nogen, vil den prøve at autodetektere standardeditoren."
@@ -4254,6 +4998,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Joplin-teamet har kontrolleret dette plugin, og det opfylder vores standarder for sikkerhed og ydeevne."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Nøglerne til disse ID'er er brugt til at kryptere nogle af dine emner, men applikationen har i øjeblikket ikke adgang til dem. De vil sandsynligvis blive hentet i forbindelse med synkronisering."
 	],
@@ -4261,13 +5008,13 @@
 		"Den gamle Markdown-editor ser ud til at være gået ned på grund af en inkompatibilitet med et plugin. Vi anbefaler at bruge den nye editor."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"Det lykkedes ikke at opdatere licensen til denne server."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"Licensnøglen til denne Joplin Server Business-instans er udløbet og skal fornyes."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"Licensnøglen til denne Joplin Server Business-instans er udløbet eller ugyldig. Overførsel af elementer er deaktiveret, indtil licensen fornyes."
 	],
 	"The master key has been upgraded successfully!": [
 		"Hovednøglen er succesfuldt opgraderet!"
@@ -4275,26 +5022,46 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Hovednøglerne til disse ID'er er brugt til at kryptere nogle af dine emner, men app'en har pt. ikke adgang til dem. Det er sandsynligt at de vil blive hentet via synkronisering."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"MCP-serveren er deaktiveret. Aktiver den under Indstillinger → MCP."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"Den modelidentifikator, der skal bruges, f.eks. gpt-4o-mini eller claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"Modelnavnet mangler. Indstil det under Indstillinger → AI."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Noten \"%s\" er blevet gendannet til notesbogen \"%s\"."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"Noten blev ændret, mens anmodningen var i gang; ændringerne blev ikke gemt. Prøv igen."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"Noten er blevet konverteret til Markdown, og den oprindelige note er blevet flyttet til papirkurven",
-		"Noterne er blevet konverteret til Markdown, og de oprindelige noter er blevet flyttet til papirkurven"
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"Status for notelås kan ikke ændres fra kommandolinjen"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4307,23 +5074,35 @@
 	"The notebook could not be saved: %s": [
 		"Notesbogen kan ikke gemmes: %s"
 	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
 	"The notes have been imported: %s": [
 		"Noterne er importeret: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"Det OpenAI-kompatible API-endpoint. For eksempel https://api.openai.com/v1 eller http://localhost:11434/v1 for Ollama."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"Den OpenAI-kompatible udbyder skal have en basis-URL. Indstil den under Indstillinger → AI."
 	],
 	"The possible commands are:": [
 		"Mulige kommandoer er:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"Udbyderen returnerede et tomt svar. Kontroller, at basis-URL’en slutter med /v1, og at der er indlæst en model."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Modtageren kunne ikke fjernes fra listen. Prøv venligst igen.\n\nFejlen var: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Synkroniseringsmålet kan ikke ændres af følgende grund: %s\n\nHvis problemet ikke kan løses, kan det være nødvendigt at rydde dine data først ved at følge disse instruktioner:\n\n%s"
@@ -4333,6 +5112,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Synk-mål skal opgraderes! Tryk på denne banner for at fortsætte."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Adgangskoden til synkronisering mangler."
@@ -4364,6 +5149,9 @@
 	"Theme": [
 		"Tema"
 	],
+	"Themes, notebook sort order": [
+		"Temaer, sorteringsrækkefølge for notesbøger"
+	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"Der er ingen noter. Opret note ved at klikke på (+) knappen."
 	],
@@ -4381,6 +5169,15 @@
 	],
 	"There was an error downloading this attachment:": [
 		"Der opstod en fejl ved download af denne vedhæftning:"
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Disse elementer kunne ikke synkroniseres, men er blevet markeret som \"ignoreret\". De får ikke synkroniseringsadvarslen til at dukke op, men er stadig ikke synkroniseret. Klik på \"Prøv igen\" for at fjerne markeringen."
@@ -4403,14 +5200,38 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Denne autoriseringstoken er kun nødvendig for at tillade tredjepartsprogrammer at tilgå Joplin."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Denne tegning kan have ændringer, der ikke er gemt."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
 		"Denne funktion er som standard deaktiveret, og du skal aktivere den manuelt ved at slå indstillingen 'Aktiver håndskreven transskription' til."
 	],
+	"This feature is only available for PDF files.": [
+		"Denne funktion er kun tilgængelig for PDF-filer."
+	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
 		"Denne funktion er kun tilgængelig på Joplin Cloud og Joplin Server."
+	],
+	"This file could not be opened: %s": [
+		"Denne note kunne ikke åbnes: %s"
 	],
 	"This image type is not supported by the recognition system.": [
 		"Denne billedtype understøttes ikke af genkendelsessystemet."
@@ -4418,11 +5239,32 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Dette er et avanceret værktøj til at vise de vedhæftninger, som er knyttet til dine noter. Vær forsigtig med at slette dem, da de ikke kan gendannes bagefter."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
-		"",
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"Denne Joplin Server Business-instans er kun licenseret til %d bruger.",
+		"Denne Joplin Server Business-instans er kun licenseret til %d bruger."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Dette linkede element er blevet slettet."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4432,6 +5274,9 @@
 	"This note could not be duplicated: %s": [
 		"Denne note kunne ikke duplikeres: %s",
 		"Disse noter kunne ikke duplikeres: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"Denne note kunne ikke flyttes: %s",
@@ -4450,37 +5295,49 @@
 		"Denne note har ingen historie"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"Denne note gemmes i øjeblikket. Prøv igen om et øjeblik."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"Denne note er krypteret og kan ikke bruges sammen med AI Chat."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Denne note er i HTML-format. Konverter den til Markdown for at gøre det lettere at redigere den."
 	],
-	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
 		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"Denne notesbog indeholder Windows-specifikke filer. For at opnå bedst mulig kompatibilitet bør du overveje at importere notesbogen fra Windows."
 	],
 	"This plugin doesn't support %s.": [
 		"Dette plugin understøtter ikke %s."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"Denne udbyder sender data fra din enhed. Aktivér \"Tillad eksterne AI-udbydere\" under Indstillinger → AI."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
 		"Denne Rich Text editor har en række begrænsninger, og det anbefales at være opmærksom på disse, før den bruges."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"Denne sektion åbnes i et separat vindue og er sorteret efter sektionstitel."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
 		"Denne tjeneste tillader browser udvidelsen at kommunikere med Joplin. Når du slår den til kan det være, at din firewall beder om tilladelse til at lytte på en bestemt port."
 	],
 	"This subfolder of the trash has no notes.": [
 		"Denne undermappe i papirkurven har ingen noter."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Dette whiteboard kunne ikke indlæses"
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Dette tillader Joplin at køre i baggrunden. Det er anbefalet at slå dette til for at holde dine noter synkroniserede og dermed undgå konflikter."
@@ -4503,8 +5360,14 @@
 	"Title": [
 		"Titel"
 	],
+	"Title (A-Z)": [
+		"Titel (A-Z)"
+	],
+	"Title (Z-A)": [
+		"Titel (Z-A)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"For at få adgang til dine gendannelseskoder skal du indtaste en godkendelseskode eller din adgangskode."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
 		"For at give Joplin tilladelse til at synkronisere med Dropbox, skal du følge nedenstående trin:"
@@ -4533,6 +5396,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"For at forlade kommandolinje tilstand, tryk Esc"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"For at sortere noterne manuelt skal sorteringsrækkefølgen ændres til \"%s\" i menuen \"%s\" > \"%s\""
 	],
@@ -4545,6 +5411,12 @@
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"For at prøve at dekryptere dem igen. Kør `e2ee decrypt --retry-failed-items`"
 	],
+	"To switch the profile, the app is going to restart.": [
+		"For at skifte profil vil appen genstarte."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"For at virke korrekt skal app'en bruge følgende tilladelser. Slå dem til i din telefons indstillinger, i Apps > Joplin > Tilladelser"
 	],
@@ -4556,6 +5428,9 @@
 	],
 	"to-do: %s": [
 		"opgave: %s"
+	],
+	"Toggle AI Chat": [
+		"Vis/skjul AI-chat"
 	],
 	"Toggle all notebooks": [
 		"Skift mellem alle notesbøger"
@@ -4606,10 +5481,13 @@
 		"Slå felt for sorteringsrækkefølge til eller fra"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"Slå whiteboard / Markdown visning til og fra"
 	],
 	"Token has been copied to the clipboard!": [
 		"Din token er blevet kopieret til udklipsholderen!"
+	],
+	"Tool not found: %s": [
+		"Værktøj ikke fundet: %s"
 	],
 	"Toolbar": [
 		"Værktøjslinje"
@@ -4618,7 +5496,7 @@
 		"Værktøjer"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"Værktøjer og tjenester, der skal gøres tilgængelige for AI. AI-agenter kan bruge disse værktøjer enten via chatpanelet i noterne eller via Joplins MCP-server (hvis denne er aktiveret)."
 	],
 	"Total Size": [
 		"Samlet størrelse"
@@ -4651,10 +5529,10 @@
 		"Tast: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"Typografi, stavekontrol, layout"
 	],
 	"Unable to access the recording file.": [
-		""
+		"Det er ikke muligt at få adgang til optagelsesfilen."
 	],
 	"Unable to edit resource of type %s": [
 		"Kan ikke redigere ressource af typen %s"
@@ -4666,7 +5544,7 @@
 		"Kan ikke dele notedata. Årsag: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"Ikke tilgængelig på denne platform"
 	],
 	"Unchecked": [
 		"Ikke markeret"
@@ -4695,8 +5573,14 @@
 	"Unknown platform": [
 		"Ukendt platform"
 	],
-	"Unlock": [
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"Ukendt størrelse"
+	],
+	"Unlock": [
+		"Lås op"
 	],
 	"Unordered list": [
 		"Usorteret liste"
@@ -4710,6 +5594,12 @@
 	"Unpublish note": [
 		"Afpublicer note"
 	],
+	"Unpublish notebook": [
+		"Afpublicer notesbog"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Fjerner offentliggørelse af en note fra Joplin Server eller Joplin Cloud"
+	],
 	"Unshare": [
 		"Del ikke længere"
 	],
@@ -4718,6 +5608,9 @@
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"Del ikke længere denne notesbog? Modtagerne vil ikke længere have adgang til dens indhold."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Filtypenavn understøttes ikke. Forventede: %s"
 	],
 	"Unsupported image type: %s": [
 		"Ikke-understøttet billedtype: %s"
@@ -4729,13 +5622,10 @@
 		"Ikke-understøttet link eller besked: %s\nFejl: %s"
 	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"Formatet for den offentlige nøgle understøttes ikke. Kontroller, at Joplin er opdateret til den nyeste version, og prøv igen."
 	],
 	"Untitled": [
 		"Uden titel"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Opdater"
@@ -4744,7 +5634,10 @@
 		"Opdatering tilgængelig"
 	],
 	"Update it from Google Play": [
-		""
+		"Opdater den fra Google Play"
+	],
+	"Update it from the App Store": [
+		"Opdater den fra App Store"
 	],
 	"Update later": [
 		"Opdater senere"
@@ -4758,11 +5651,17 @@
 	"Updated": [
 		"Opdateret"
 	],
+	"Updated %s block": [
+		"Opdateret %s blok"
+	],
 	"updated date": [
 		"opdateringsdato"
 	],
 	"Updated local items: %d.": [
 		"Opdaterede lokale emner: %d."
+	],
+	"Updated note": [
+		"Opdateret note"
 	],
 	"Updated remote items: %d.": [
 		"Opdaterede fjern-emner: %d."
@@ -4782,10 +5681,16 @@
 	"Upgrade": [
 		"Opgradér"
 	],
+	"Upgrade key": [
+		"Opgradér nøgle"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"Opgrader synkmålet til den seneste version."
 	],
 	"Upgrade to 100 GB": [
+		"Opgrader til 100 GB"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
 	],
 	"Upload photo": [
@@ -4803,6 +5708,9 @@
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"Brug langt liste format. Formatet er ID,NOTE_TÆLLER (for notesbøger), DATO, MARKEREDE_OPGAVER (for opgaver), TITEL"
 	],
+	"Use own sort order": [
+		"Brug egen sorteringsrækkefølge"
+	],
 	"Use spell checker": [
 		"Brug stavekontrol"
 	],
@@ -4815,6 +5723,9 @@
 	"Use the legacy Markdown editor": [
 		"Brug den gamle Markdown-editor"
 	],
+	"Use this title": [
+		""
+	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Brug denne funktion til at genopbygge søgeindekset, hvis der er problemer med søgning. Det kan tage lang tid afhængig af antallet af noter."
 	],
@@ -4822,7 +5733,7 @@
 		"Brug dine biometriske data til at sikre adgangen til din applikation. Du kan altid konfigurere det senere i Indstillinger."
 	],
 	"Used": [
-		""
+		"Brugt"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
 		"Bruges til det meste tekst i markdown-editoren. Hvis ikke fundet, bruges en proportional (variabel bredde) font."
@@ -4840,9 +5751,12 @@
 		"Gyldig"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"Vektorsøgning er ikke tilgængelig på denne platform"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"Vektorsøgning er ikke tilgængelig på denne platform (udvidelsen \"sqlite-vec\" er ikke indlæst)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
@@ -4850,6 +5764,9 @@
 	],
 	"View": [
 		"Vis"
+	],
+	"View mode": [
+		"Visningstilstand"
 	],
 	"View OCR text": [
 		"Vis OCR-tekst"
@@ -4868,6 +5785,12 @@
 	],
 	"Viewer font size": [
 		"Skriftstørrelse i fremviseren"
+	],
+	"Viewing": [
+		"Visning"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4893,8 +5816,14 @@
 	"Warning": [
 		"Advarsel"
 	],
+	"Warning:": [
+		"Advarsel:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Advarsel: Ikke alle ressourcer kan vises af ydelsesmæssige årsager (Begrænsning: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Vi har et system til at rapportere og fjerne problematiske plugins."
@@ -4942,16 +5871,25 @@
 		"Ved oprettelse af ny opgave:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Når denne funktion er aktiveret, kan plugins og indbyggede funktioner bruge AI-modeller til at generere eller analysere tekst."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
 		"Når denne funktion er aktiveret, anmodes der om, at billederne i noten transskriberes med en transskriptionstjeneste på serveren, der leverer højere kvalitet. Kræver synkronisering med en kopi af desktop-appen."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Når denne funktion er aktiveret, vises tabeller som en interaktiv widget i redigeringsværktøjet. Deaktiver denne funktion, hvis du foretrækker at redigere tabeller som ren Markdown."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"Når det er aktiveret, vil applikationen scanne dine vedhæftede filer og udtrække teksten fra dem. Dette giver dig mulighed for at søge efter tekst i disse vedhæftede filer."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"Vinduet reagerer ikke."
@@ -4964,6 +5902,9 @@
 	],
 	"Y": [
 		"J"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"ja"
@@ -4986,6 +5927,12 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Du kører Intel-versionen af Joplin på en Apple Silicon-processor. Download Apple Silicon-versionen for at få en bedre ydelse."
 	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Du kan synkronisere dine noter ved hjælp af Joplin Cloud, som også giver adgang til Joplin-specifikke funktioner, såsom at offentliggøre noter eller samarbejde med andre om notesbøger."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Du har ingen notesbøger."
 	],
@@ -4993,7 +5940,7 @@
 		"Du har ikke installeret nogen udvidelser."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"Du har ugemte ændringer til etiketter. Vil du kassere dem?"
 	],
 	"You may also type `status` for more information.": [
 		"Du kan også indtaste `status` for mere information."
@@ -5002,10 +5949,13 @@
 		"Du kan bruge værktøjet nedenfor til at genkryptere dine data for eksempel hvis du ved at nogle af dine noter er krypteret med en forældet krypteringsmetode."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"Du skiftede noter, mens anmodningen var i gang; ændringerne blev ikke gemt. Prøv igen."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Du kunne ikke oprette forbindelse til Joplin Cloud. Tjek dine legitimationsoplysninger og prøv igen. Fejl:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
 	],
 	"Your account doesn't have access to this feature": [
 		"Din konto har ikke adgang til denne funktion"
@@ -5020,9 +5970,15 @@
 		"Dine Joplin Cloud-legitimationsoplysninger er ugyldige, log venligst ind."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"Din hovedadgangskode bruges til at beskytte følsomme oplysninger. Den bruges især til at kryptere dine noter, når ende-til-ende-kryptering (E2EE) er aktiveret, eller til at dele og kryptere noter med en person, der har E2EE aktiveret."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"Din note vil blive sendt til den valgte AI-udbyder (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
@@ -5041,6 +5997,6 @@
 		"Zoom ud"
 	],
 	"— now viewing: %s —": [
-		""
+		"— viser nu: %s —"
 	]
 }

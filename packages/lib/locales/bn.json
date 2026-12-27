@@ -1,0 +1,6237 @@
+{
+	"\"%s\" is missing the required \"%s\" property.": [
+		"\"%s\"-এ প্রয়োজনীয় \"%s\" প্রপার্টিটি নেই।"
+	],
+	"%d card": [
+		"%dটি কার্ড",
+		"%dটি কার্ড"
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
+	"%d connection": [
+		"%dটি সংযোগ",
+		"%dটি সংযোগ"
+	],
+	"%d day": [
+		"%d দিন",
+		"%d দিন"
+	],
+	"%d edit(s) applied, %d could not be placed automatically.": [
+		"%dটি পরিবর্তন প্রয়োগ করা হয়েছে, %dটি স্বয়ংক্রিয়ভাবে বসানো যায়নি।"
+	],
+	"%d edit(s) applied.": [
+		"%dটি পরিবর্তন প্রয়োগ করা হয়েছে।"
+	],
+	"%d GB": [
+		"%d GB"
+	],
+	"%d GB storage space": [
+		"%d GB স্টোরেজ"
+	],
+	"%d hour": [
+		"%d ঘণ্টা",
+		"%d ঘণ্টা"
+	],
+	"%d locked note could not be migrated.": [
+		"%dটি লক করা নোট নতুন পদ্ধতিতে স্থানান্তর করা যায়নি।",
+		"%dটি লক করা নোট নতুন পদ্ধতিতে স্থানান্তর করা যায়নি।"
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"%dটি লক করা নোট আনলক করা যায়নি এবং এক্সপোর্ট করা হয়নি।",
+		"%dটি লক করা নোট আনলক করা যায়নি এবং এক্সপোর্ট করা হয়নি।"
+	],
+	"%d MB": [
+		"%d MB"
+	],
+	"%d MB per note or attachment": [
+		"প্রতিটি নোট বা অ্যাটাচমেন্টের জন্য %d MB"
+	],
+	"%d minute": [
+		"%d মিনিট",
+		"%d মিনিট"
+	],
+	"%d note could not be locked.": [
+		"%dটি নোট লক করা যায়নি।",
+		"%dটি নোট লক করা যায়নি।"
+	],
+	"%d note in notebook": [
+		"নোটবুকে %dটি নোট",
+		"নোটবুকে %dটি নোট"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"এই প্যাটার্নের সাথে %dটি নোট মিলেছে। এটি মুছে ফেলবেন?",
+		"এই প্যাটার্নের সাথে %dটি নোট মিলেছে। এগুলো মুছে ফেলবেন?"
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"%dটি নোট স্থায়ীভাবে মুছে ফেলা হবে। চালিয়ে যাবেন?",
+		"%dটি নোট স্থায়ীভাবে মুছে ফেলা হবে। চালিয়ে যাবেন?"
+	],
+	"%d photo(s) taken": [
+		"%dটি ছবি তোলা হয়েছে"
+	],
+	"%d sections found": [
+		"%dটি বিভাগ পাওয়া গেছে"
+	],
+	"%s": [
+		"%s"
+	],
+	"%s %s (%s, %s)": [
+		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
+	],
+	"%s (%s) could not be uploaded: %s": [
+		"%s (%s) আপলোড করা যায়নি: %s"
+	],
+	"%s (%s) is waiting to be uploaded without encryption: %s": [
+		"%s (%s) এনক্রিপশন ছাড়া আপলোডের অপেক্ষায় আছে: %s"
+	],
+	"%s (%s) would like to share a notebook with you.": [
+		"%s (%s) আপনার সাথে একটি নোটবুক শেয়ার করতে চান।"
+	],
+	"%s (%s): %s": [
+		"%s (%s): %s"
+	],
+	"%s (Beta)": [
+		"%s (বিটা)"
+	],
+	"%s (pre-release)": [
+		"%s (প্রি-রিলিজ)"
+	],
+	"%s - Copy": [
+		"%s - কপি"
+	],
+	"%s - Preview": [
+		"%s - প্রিভিউ"
+	],
+	"%s / %s": [
+		"%s / %s"
+	],
+	"%s / %s / %s": [
+		"%s / %s / %s"
+	],
+	"%s = %s": [
+		"%s = %s"
+	],
+	"%s = %s (%s)": [
+		"%s = %s (%s)"
+	],
+	"%s added to toolbar": [
+		"টুলবারে %s যোগ করা হয়েছে"
+	],
+	"%s cannot be greater than %s": [
+		"%s, %s-এর চেয়ে বড় হতে পারবে না"
+	],
+	"%s cannot be less than %s": [
+		"%s, %s-এর চেয়ে ছোট হতে পারবে না"
+	],
+	"%s from %s": [
+		"%s (প্রেরক: %s)"
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		""
+	],
+	"%s input / %s output tokens used.": [
+		"%s ইনপুট / %s আউটপুট টোকেন ব্যবহার হয়েছে।"
+	],
+	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
+		"অনেকগুলো ছোট ফাইল সিঙ্ক করার জন্য %s অপ্টিমাইজ করা নয়, তাই আপনার প্রথম সিঙ্ক ধীরগতির হবে।"
+	],
+	"%s moved down": [
+		"%s নিচে সরানো হয়েছে"
+	],
+	"%s moved up": [
+		"%s উপরে সরানো হয়েছে"
+	],
+	"%s must be a valid whole number": [
+		"%s অবশ্যই একটি সঠিক পূর্ণসংখ্যা হতে হবে"
+	],
+	"%s removed from toolbar": [
+		"টুলবার থেকে %s সরানো হয়েছে"
+	],
+	"%s tab opened": [
+		"%s ট্যাব খোলা হয়েছে"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
+	],
+	"%s: %d": [
+		"%s: %d"
+	],
+	"%s: %d note": [
+		"%s: %dটি নোট",
+		"%s: %dটি নোট"
+	],
+	"%s: %d/%d": [
+		"%s: %d/%d"
+	],
+	"%s: %s": [
+		"%s: %s"
+	],
+	"%s: Missing password.": [
+		"%s: পাসওয়ার্ড নেই।"
+	],
+	"&Edit": [
+		"সম্পাদনা(&E)"
+	],
+	"&File": [
+		"ফাইল(&F)"
+	],
+	"&Go": [
+		"যান(&G)"
+	],
+	"&Help": [
+		"সাহায্য(&H)"
+	],
+	"&Note": [
+		"নোট(&N)"
+	],
+	"&Tools": [
+		"টুলস(&T)"
+	],
+	"&View": [
+		"প্রদর্শন(&V)"
+	],
+	"&Window": [
+		"উইন্ডো(&W)"
+	],
+	"(%s)": [
+		"(%s)"
+	],
+	"(Cancelled)": [
+		"(বাতিল করা হয়েছে)"
+	],
+	"(empty — double-click to edit)": [
+		"(খালি — সম্পাদনা করতে ডাবল-ক্লিক করুন)"
+	],
+	"(empty)": [
+		"(খালি)"
+	],
+	"(In plugin: %s)": [
+		"(প্লাগইন: %s)"
+	],
+	"(level %d)": [
+		"(স্তর %d)"
+	],
+	"(no message)": [
+		"(কোনো বার্তা নেই)"
+	],
+	"(no title)": [
+		"(শিরোনাম নেই)"
+	],
+	"(None)": [
+		"(কোনোটিই নয়)"
+	],
+	"(Read-only)": [
+		"(শুধুমাত্র-পাঠযোগ্য)"
+	],
+	"(untitled)": [
+		"(শিরোনামহীন)"
+	],
+	"(wysiwyg: %s)": [
+		"(রিচ টেক্সট এডিটরেও: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		"(সেটিংস → AI থেকে আবার এটি দেখাতে পারবেন)"
+	],
+	"(You may disable this prompt in the options)": [
+		"(চাইলে অপশন থেকে এই বার্তাটি বন্ধ করে দিতে পারেন)"
+	],
+	"+ Group": [
+		"+ গ্রুপ"
+	],
+	"+ Text": [
+		"+ টেক্সট"
+	],
+	"- Camera: to allow taking a picture and attaching it to a note.": [
+		"- ক্যামেরা: ছবি তুলে নোটে সংযুক্ত করার জন্য।"
+	],
+	"- Location: to allow attaching geo-location information to a note.": [
+		"- লোকেশন: নোটে ভৌগোলিক অবস্থানের তথ্য সংযুক্ত করার জন্য।"
+	],
+	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
+		"- স্টোরেজ: নোটে ফাইল সংযুক্ত করা এবং ফাইল সিস্টেম সিঙ্ক চালু করার জন্য।"
+	],
+	"...and %d more": [
+		"...এবং আরও %dটি"
+	],
+	"1 day": [
+		"%d দিন",
+		"%d দিন"
+	],
+	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
+		"14 দিনের ফ্রি ট্রায়াল। ট্রায়াল চলাকালীন যেকোনো সময় বাতিল করলে আপনার কাছ থেকে কোনো টাকা কাটা হবে না।"
+	],
+	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
+		"<tag-command> হতে পারে \"add\", \"remove\", \"list\" অথবা \"notetags\" — [note]-এ [tag] যোগ করতে বা সরাতে, [tag]-এর সাথে যুক্ত নোটগুলোর তালিকা দেখতে, অথবা [note]-এর সাথে যুক্ত ট্যাগগুলোর তালিকা দেখতে। সব ট্যাগের তালিকা দেখতে `tag list` কমান্ডটি ব্যবহার করা যায় (বিস্তারিত তালিকার জন্য -l ব্যবহার করুন)।"
+	],
+	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
+		"<todo-command> হতে পারে \"toggle\" অথবা \"clear\"। নির্দিষ্ট টু-ডু-কে সম্পন্ন ও অসম্পন্ন অবস্থার মধ্যে বদলাতে \"toggle\" ব্যবহার করুন (লক্ষ্যটি সাধারণ নোট হলে সেটি টু-ডু-তে রূপান্তরিত হবে)। টু-ডু-কে আবার সাধারণ নোটে ফিরিয়ে নিতে \"clear\" ব্যবহার করুন।"
+	],
+	"[None]": [
+		"[কোনোটিই নয়]"
+	],
+	"A brief description of the image:": [
+		"ছবিটির একটি সংক্ষিপ্ত বিবরণ:"
+	],
+	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		"কমা দিয়ে আলাদা করা শব্দের তালিকা। কম প্রচলিত শব্দের বানান ভয়েস টাইপিং যাতে সঠিকভাবে লিখতে পারে, সেজন্য এটি ব্যবহার করা যেতে পারে।"
+	],
+	"A new update (%s) is available": [
+		"একটি নতুন আপডেট (%s) পাওয়া যাচ্ছে"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		"এই নোটগুলো আপডেট করতে একটি নোট লক কী প্রয়োজন, কিন্তু আপনার প্রোফাইলে এখনও তা সেটআপ করা হয়নি। আপনি কি এখনই একটি সেটআপ করতে চান?"
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"পুরো সিস্টেমে কাজ করে এমন একটি কীবোর্ড শর্টকাট, যা Joplin উইন্ডো দেখায় বা লুকায়। Joplin ফোকাসে না থাকলেও এটি কাজ করে। উদাহরণ: CommandOrControl+Shift+J। বন্ধ রাখতে খালি রাখুন।"
+	],
+	"A3": [
+		"A3"
+	],
+	"A4": [
+		"A4"
+	],
+	"A5": [
+		"A5"
+	],
+	"ABC musical notation: Options": [
+		"ABC মিউজিক নোটেশন: অপশন"
+	],
+	"About": [
+		"সম্পর্কে"
+	],
+	"About Joplin": [
+		"Joplin সম্পর্কে"
+	],
+	"accelerator": [
+		"accelerator"
+	],
+	"Accelerator \"%s\" is not valid.": [
+		"শর্টকাট \"%s\" সঠিক নয়।"
+	],
+	"Accelerator \"%s\" is used for \"%s\" and \"%s\" commands. This may lead to unexpected behaviour.": [
+		"শর্টকাট \"%s\" একই সাথে \"%s\" এবং \"%s\" কমান্ডের জন্য ব্যবহার করা হচ্ছে। এতে অপ্রত্যাশিত আচরণ দেখা দিতে পারে।"
+	],
+	"Accept": [
+		"গ্রহণ করুন"
+	],
+	"Accepted invitations": [
+		"গ্রহণ করা আমন্ত্রণ"
+	],
+	"Accepted: Notebook %s from %s": [
+		"গৃহীত: নোটবুক %s (প্রেরক: %s)"
+	],
+	"Accepting share...": [
+		"শেয়ার গ্রহণ করা হচ্ছে..."
+	],
+	"Access denied: Please check your username and password": [
+		"অ্যাক্সেস প্রত্যাখ্যাত: অনুগ্রহ করে আপনার ইউজারনেম ও পাসওয়ার্ড পরীক্ষা করুন"
+	],
+	"Access denied: Please re-enter your password and/or username": [
+		"অ্যাক্সেস প্রত্যাখ্যাত: অনুগ্রহ করে আবার আপনার পাসওয়ার্ড এবং/অথবা ইউজারনেম দিন"
+	],
+	"Access your notes from any web browser at %s.": [
+		"%s-এ গিয়ে যেকোনো ওয়েব ব্রাউজার থেকে আপনার নোটগুলো দেখুন।"
+	],
+	"Accessible": [
+		"অভিগম্য"
+	],
+	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
+		"অভিগম্য মোড অতিরিক্ত তথ্য সংরক্ষণ করে, যাতে অভিগম্য PDF তৈরি করা যায়। এতে প্রতি পৃষ্ঠায় ডেটাবেসের আকার প্রায় 10-20 KB বাড়ে।"
+	],
+	"Account": [
+		"অ্যাকাউন্ট"
+	],
+	"Account information": [
+		"অ্যাকাউন্টের তথ্য"
+	],
+	"Account type": [
+		"অ্যাকাউন্টের ধরন"
+	],
+	"Action": [
+		"অ্যাকশন"
+	],
+	"Actions": [
+		"অ্যাকশন"
+	],
+	"Active": [
+		"সক্রিয়"
+	],
+	"Actual Size": [
+		"আসল আকার"
+	],
+	"Add a group": [
+		"একটি গ্রুপ যোগ করুন"
+	],
+	"Add a text card": [
+		"একটি টেক্সট কার্ড যোগ করুন"
+	],
+	"Add body": [
+		"নোট লিখুন"
+	],
+	"Add column": [
+		"কলাম যোগ করুন"
+	],
+	"Add new": [
+		"নতুন যোগ করুন"
+	],
+	"Add note to whiteboard...": [
+		"হোয়াইটবোর্ডে নোট যোগ করুন..."
+	],
+	"Add or remove tags:": [
+		"ট্যাগ যোগ করুন বা সরান:"
+	],
+	"Add recipient:": [
+		"প্রাপক যোগ করুন:"
+	],
+	"Add row": [
+		"সারি যোগ করুন"
+	],
+	"Add tags:": [
+		"ট্যাগ যোগ করুন:"
+	],
+	"Add title": [
+		"শিরোনাম লিখুন"
+	],
+	"Add to dictionary": [
+		"অভিধানে যোগ করুন"
+	],
+	"Add to note": [
+		"নোটে যোগ করুন"
+	],
+	"Added %d word": [
+		"%dটি শব্দ যোগ করা হয়েছে",
+		"%dটি শব্দ যোগ করা হয়েছে"
+	],
+	"Added new: %s": [
+		"নতুন যোগ করা হয়েছে: %s"
+	],
+	"Added tag: %s": [
+		"ট্যাগ যোগ করা হয়েছে: %s",
+		"ট্যাগ যোগ করা হয়েছে: %s"
+	],
+	"Adds tag": [
+		"ট্যাগ যোগ করে"
+	],
+	"Admin": [
+		"অ্যাডমিন"
+	],
+	"Admin dashboard": [
+		"অ্যাডমিন ড্যাশবোর্ড"
+	],
+	"Advanced options": [
+		"উন্নত অপশন"
+	],
+	"Advanced settings": [
+		"উন্নত সেটিংস"
+	],
+	"Advanced tools": [
+		"উন্নত টুলস"
+	],
+	"AI": [
+		"AI"
+	],
+	"AI Chat": [
+		"AI চ্যাট"
+	],
+	"AI features are disabled. Enable them in Settings → AI.": [
+		"AI ফিচারগুলো বন্ধ আছে। সেটিংস → AI থেকে এগুলো চালু করুন।"
+	],
+	"AI is disabled": [
+		"AI বন্ধ আছে"
+	],
+	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
+		"AI কম মানের মোডে চলছে — মাসিক সীমা পেরিয়ে গেছে। প্রতি 30 দিনের চক্রে ক্রেডিট আবার পূর্ণ হয়, অথবা আপনি"
+	],
+	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
+		"AI ব্যবহার আপনার মাসিক সীমা পেরিয়ে গেছে — উত্তরগুলো এখন কম মানের মডেল দিয়ে তৈরি হচ্ছে। প্রতি 30 দিনের চক্রে ক্রেডিট আবার পূর্ণ হয়। আরও কিনতে %s-এ যান।"
+	],
+	"all": [
+		"সব"
+	],
+	"All data, including notes, notebooks and tags will be permanently deleted.": [
+		"নোট, নোটবুক ও ট্যাগসহ সব ডেটা স্থায়ীভাবে মুছে ফেলা হবে।"
+	],
+	"All item sync failures have been marked as \"ignored\".": [
+		"সিঙ্ক ব্যর্থ হওয়া সব আইটেমকে \"উপেক্ষিত\" হিসেবে চিহ্নিত করা হয়েছে।"
+	],
+	"All notes": [
+		"সব নোট"
+	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		"এই ট্যাগের সাথে যুক্ত সব নোট থেকে যাবে, তবে সব নোট থেকে ট্যাগটি সরিয়ে ফেলা হবে।"
+	],
+	"All potential ports are in use - please report the issue at %s": [
+		"সম্ভাব্য সব পোর্ট ব্যবহৃত হচ্ছে - অনুগ্রহ করে %s-এ সমস্যাটি জানান"
+	],
+	"All shared folders:": [
+		"সব শেয়ার করা ফোল্ডার:"
+	],
+	"Allow creating notebooks": [
+		"নোটবুক তৈরি করার অনুমতি দিন"
+	],
+	"Allow creating notes": [
+		"নোট তৈরি করার অনুমতি দিন"
+	],
+	"Allow editing tags on notes": [
+		"নোটের ট্যাগ সম্পাদনার অনুমতি দিন"
+	],
+	"Allow editing the current note (chat panel only)": [
+		"বর্তমান নোট সম্পাদনার অনুমতি দিন (শুধু চ্যাট প্যানেলে)"
+	],
+	"Allow listing notebooks": [
+		"নোটবুকের তালিকা দেখার অনুমতি দিন"
+	],
+	"Allow listing tags": [
+		"ট্যাগের তালিকা দেখার অনুমতি দিন"
+	],
+	"Allow on this device": [
+		"এই ডিভাইসে অনুমতি দিন"
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		"এন্ড-টু-এন্ড এনক্রিপশন চালু থাকা অবস্থায় প্রকাশের অনুমতি দেবেন?"
+	],
+	"Allow reading images": [
+		"ছবি পড়ার অনুমতি দিন"
+	],
+	"Allow reading notes": [
+		"নোট পড়ার অনুমতি দিন"
+	],
+	"Allow remote AI providers": [
+		"রিমোট AI প্রোভাইডার ব্যবহারের অনুমতি দিন"
+	],
+	"Allow searching notes": [
+		"নোট খোঁজার অনুমতি দিন"
+	],
+	"Allow semantic search of notes": [
+		"নোটে সিমান্টিক সার্চের অনুমতি দিন"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow trashing notes": [
+		"নোট ট্র্যাশে সরানোর অনুমতি দিন"
+	],
+	"Allow updating notes": [
+		"নোট আপডেট করার অনুমতি দিন"
+	],
+	"Allows debugging mobile plugins. See %s for details.": [
+		"মোবাইল প্লাগইন ডিবাগ করার সুযোগ দেয়। বিস্তারিত জানতে %s দেখুন।"
+	],
+	"Already have an account? Log in": [
+		"আগে থেকেই অ্যাকাউন্ট আছে? লগ ইন করুন"
+	],
+	"Also displays unset and hidden config variables.": [
+		"সেট না করা এবং লুকানো কনফিগ ভেরিয়েবলগুলোও দেখায়।"
+	],
+	"Also publish linked notes": [
+		"লিংক করা নোটগুলোও প্রকাশ করুন"
+	],
+	"Alternative instance ID: %s": [
+		"বিকল্প ইনস্ট্যান্স ID: %s"
+	],
+	"Always": [
+		"সবসময়"
+	],
+	"Always ask": [
+		"সবসময় জিজ্ঞাসা করুন"
+	],
+	"Always open %s files without asking.": [
+		"জিজ্ঞাসা না করেই সবসময় %s ফাইল খুলুন।"
+	],
+	"Always resize": [
+		"সবসময় আকার পরিবর্তন করুন"
+	],
+	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
+		"\"%s\" নামে একাধিক নোটবুক মেলে। অনুগ্রহ করে এর বদলে নোটবুক id ব্যবহার করুন - সংক্ষিপ্ত নোটবুক id দেখতে \"ti\" চাপুন অথবা বর্তমানে নির্বাচিত নোটবুকের জন্য $b ব্যবহার করুন"
+	],
+	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
+		"\"%s\" নামে একাধিক নোটবুক মেলে। অনুগ্রহ করে এর বদলে সংক্ষিপ্ত নোটবুক id ব্যবহার করুন - সংক্ষিপ্ত নোটবুক id দেখতে \"ti\" চাপুন"
+	],
+	"An autosaved drawing was found. Attach a copy of it to the note?": [
+		"স্বয়ংক্রিয়ভাবে সংরক্ষিত একটি ড্রয়িং পাওয়া গেছে। এর একটি কপি নোটে সংযুক্ত করবেন?"
+	],
+	"An error occurred: %s": [
+		"একটি ত্রুটি হয়েছে: %s"
+	],
+	"An update is available, do you want to download it now?": [
+		"একটি আপডেট পাওয়া যাচ্ছে, আপনি কি এখনই এটি ডাউনলোড করতে চান?"
+	],
+	"Android API level: %d": [
+		"Android API লেভেল: %d"
+	],
+	"Anthropic": [
+		"Anthropic"
+	],
+	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
+		"এই ঠিকানায় পাঠানো যেকোনো ইমেইল একটি নোটে রূপান্তরিত হয়ে আপনার সংগ্রহে যোগ হবে। নোটটি Inbox নোটবুকে সংরক্ষিত হবে"
+	],
+	"API key": [
+		"API কী"
+	],
+	"Appearance": [
+		"অবয়ব"
+	],
+	"Application": [
+		"অ্যাপ্লিকেশন"
+	],
+	"Applications": [
+		"অ্যাপ্লিকেশন"
+	],
+	"Apply": [
+		"প্রয়োগ করুন"
+	],
+	"Applying note lock changes. Please wait…": [
+		"নোট লকের পরিবর্তন প্রয়োগ করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন…"
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		"আপনি কি নিশ্চিত যে টুলবারের ডিফল্ট লেআউট ফিরিয়ে আনতে চান?\nএটি পূর্বাবস্থায় ফেরানো যাবে না।"
+	],
+	"Are you sure you want to delete all history for this note? This cannot be undone.": [
+		"আপনি কি নিশ্চিত যে এই নোটের সব ইতিহাস মুছে ফেলতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।"
+	],
+	"Are you sure you want to lock all notes in this notebook and its nested notebooks?": [
+		"আপনি কি নিশ্চিত যে এই নোটবুক ও এর ভেতরের সব নোটবুকের সব নোট লক করতে চান?"
+	],
+	"Are you sure you want to lock the selected notes?": [
+		"আপনি কি নিশ্চিত যে নির্বাচিত নোটগুলো লক করতে চান?"
+	],
+	"Are you sure you want to remove lock from all notes in this notebook and its nested notebooks?": [
+		"আপনি কি নিশ্চিত যে এই নোটবুক ও এর ভেতরের সব নোটবুকের সব নোট থেকে লক সরাতে চান?"
+	],
+	"Are you sure you want to remove lock from the selected notes?": [
+		"আপনি কি নিশ্চিত যে নির্বাচিত নোটগুলো থেকে লক সরাতে চান?"
+	],
+	"Are you sure you want to renew the authorisation token?": [
+		"আপনি কি নিশ্চিত যে অথরাইজেশন টোকেনটি নবায়ন করতে চান?"
+	],
+	"Are you sure you want to return to the default layout? The current layout configuration will be lost.": [
+		"আপনি কি নিশ্চিত যে ডিফল্ট লেআউটে ফিরে যেতে চান? বর্তমান লেআউট কনফিগারেশন হারিয়ে যাবে।"
+	],
+	"Arguments:": [
+		"আর্গুমেন্ট:"
+	],
+	"Aritim Dark": [
+		"Aritim Dark"
+	],
+	"Arrow at source": [
+		"শুরুর প্রান্তে তীর"
+	],
+	"Arrow at target": [
+		"শেষ প্রান্তে তীর"
+	],
+	"Ask about this note, or request a change…": [
+		"এই নোট সম্পর্কে জিজ্ঞাসা করুন, বা কোনো পরিবর্তনের অনুরোধ করুন…"
+	],
+	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
+		"এই নোট সম্পর্কে জিজ্ঞাসা করুন, বা পরিবর্তনের অনুরোধ করুন। অনুরোধটি শুধু নির্দিষ্ট অংশে সীমাবদ্ধ রাখতে আগে এডিটরে সেই লেখাটি নির্বাচন করুন।"
+	],
+	"Associated tags:": [
+		"যুক্ত ট্যাগ:"
+	],
+	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
+		"বর্তমানে Joplin Web একবারে শুধু একটি ট্যাবে খোলা যায়। অনুগ্রহ করে Joplin-এর অন্য ট্যাবটি বন্ধ করুন।"
+	],
+	"Attach": [
+		"সংযুক্ত করুন"
+	],
+	"Attach file": [
+		"ফাইল সংযুক্ত করুন"
+	],
+	"Attach photo": [
+		"ছবি সংযুক্ত করুন"
+	],
+	"Attach...": [
+		"সংযুক্ত করুন..."
+	],
+	"Attaches the given file to the note.": [
+		"নির্দিষ্ট ফাইলটি নোটে সংযুক্ত করে।"
+	],
+	"attachment": [
+		"অ্যাটাচমেন্ট"
+	],
+	"Attachment": [
+		"অ্যাটাচমেন্ট"
+	],
+	"Attachment conflict: \"%s\"": [
+		"অ্যাটাচমেন্ট কনফ্লিক্ট: \"%s\""
+	],
+	"Attachment download behaviour": [
+		"অ্যাটাচমেন্ট ডাউনলোডের ধরন"
+	],
+	"Attachment of a published note": [
+		"প্রকাশিত নোটের অ্যাটাচমেন্ট"
+	],
+	"Attachment: %s. Size: %s": [
+		"অ্যাটাচমেন্ট: %s। আকার: %s"
+	],
+	"Attachments": [
+		"অ্যাটাচমেন্ট"
+	],
+	"Attachments that could not be downloaded": [
+		"যে অ্যাটাচমেন্টগুলো ডাউনলোড করা যায়নি"
+	],
+	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
+		"মনোযোগ দিন: পাসওয়ার্ড রিসেট করার পর আপনার বর্তমান পাসওয়ার্ড দিয়ে এনক্রিপ্ট করা কোনো ডেটা আর ডিক্রিপ্ট করা যাবে না। এনক্রিপ্ট করা সব শেয়ার করা নোটবুকের শেয়ারও বাতিল হয়ে যাবে, তাই নোটবুকের মালিককে আবার আপনার সাথে শেয়ার করতে বলুন।"
+	],
+	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
+		"মনোযোগ দিন: এই লোকেশন পরিবর্তন করলে সিঙ্ক করার আগে অবশ্যই আপনার সব কনটেন্ট সেখানে কপি করে নিন, নইলে সব ফাইল মুছে যাবে! বিস্তারিত জানতে FAQ দেখুন: %s"
+	],
+	"Authentication was not completed (did not receive an authentication token).": [
+		"অথেনটিকেশন সম্পন্ন হয়নি (অথেনটিকেশন টোকেন পাওয়া যায়নি)।"
+	],
+	"Authorisation required": [
+		"অনুমোদন প্রয়োজন"
+	],
+	"Authorisation token:": [
+		"অথরাইজেশন টোকেন:"
+	],
+	"Authorise": [
+		"অনুমোদন দিন"
+	],
+	"Auto": [
+		"স্বয়ংক্রিয়"
+	],
+	"Auto relock when switching notes": [
+		"অন্য নোটে গেলে স্বয়ংক্রিয়ভাবে আবার লক করুন"
+	],
+	"Auto-add disabled accounts for deletion": [
+		"নিষ্ক্রিয় অ্যাকাউন্টগুলো স্বয়ংক্রিয়ভাবে মুছে ফেলার তালিকায় যোগ করুন"
+	],
+	"Auto-format Markdown in the Rich Text Editor": [
+		"রিচ টেক্সট এডিটরে Markdown স্বয়ংক্রিয়ভাবে ফরম্যাট করুন"
+	],
+	"Auto-pair braces, parentheses, quotations, etc.": [
+		"ব্রেস, বন্ধনী, উদ্ধৃতিচিহ্ন ইত্যাদি স্বয়ংক্রিয়ভাবে জোড়ায় বসান"
+	],
+	"Autocomplete Markdown and HTML": [
+		"Markdown ও HTML স্বয়ংক্রিয়ভাবে সম্পূর্ণ করুন"
+	],
+	"Automatically check for updates": [
+		"স্বয়ংক্রিয়ভাবে আপডেট চেক করুন"
+	],
+	"Automatically delete notes in the trash after a number of days": [
+		"নির্দিষ্ট কিছু দিন পর ট্র্যাশের নোটগুলো স্বয়ংক্রিয়ভাবে মুছে ফেলুন"
+	],
+	"Automatically merge non-conflicting note changes": [
+		"কনফ্লিক্টহীন নোট পরিবর্তনগুলো স্বয়ংক্রিয়ভাবে একত্র করুন"
+	],
+	"Automatically switch theme to match system theme": [
+		"সিস্টেম থিমের সাথে মিল রেখে স্বয়ংক্রিয়ভাবে থিম পরিবর্তন করুন"
+	],
+	"Available": [
+		"উপলব্ধ"
+	],
+	"Back": [
+		"পিছনে যান"
+	],
+	"Back to %s": [
+		"%s-এ ফিরে যান"
+	],
+	"Base URL": [
+		"বেস URL"
+	],
+	"Basic": [
+		"Basic"
+	],
+	"Beta": [
+		"বিটা"
+	],
+	"Bidirectional": [
+		"দুই দিকেই তীর"
+	],
+	"Billed annually (%s per user per year respectively).": [
+		"বার্ষিক বিল করা হয় (যথাক্রমে প্রতি ব্যবহারকারী প্রতি বছর %s)।"
+	],
+	"Block code": [
+		"কোড ব্লক"
+	],
+	"Blockquote": [
+		"উদ্ধৃতি"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
+	],
+	"Bold": [
+		"বোল্ড"
+	],
+	"Browse all plugins": [
+		"সব প্লাগইন দেখুন"
+	],
+	"Browse...": [
+		"ব্রাউজ করুন..."
+	],
+	"Built-in": [
+		"বিল্ট-ইন"
+	],
+	"Bulleted List": [
+		"বুলেট তালিকা"
+	],
+	"buy more credits": [
+		"আরও ক্রেডিট কিনতে পারেন"
+	],
+	"by %s": [
+		"নির্মাতা: %s"
+	],
+	"by word": [
+		"পুরো শব্দ"
+	],
+	"Camera": [
+		"ক্যামেরা"
+	],
+	"Can Share": [
+		"শেয়ার করতে পারবে"
+	],
+	"Can view": [
+		"দেখতে পারবে"
+	],
+	"Can view and edit": [
+		"দেখতে ও সম্পাদনা করতে পারবে"
+	],
+	"Cancel": [
+		"বাতিল করুন"
+	],
+	"Cancelling background synchronisation... Please wait.": [
+		"ব্যাকগ্রাউন্ড সিঙ্ক বাতিল করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন।"
+	],
+	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
+		"বাতিল করলে রেকর্ডিংটি মুছে যাবে। এটি পূর্বাবস্থায় ফেরানো যাবে না। আপনি কি নিশ্চিত যে এগিয়ে যেতে চান?"
+	],
+	"Cancelling...": [
+		"বাতিল করা হচ্ছে..."
+	],
+	"Cancelling... Please wait.": [
+		"বাতিল করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন।"
+	],
+	"Cannot access %s": [
+		"%s অ্যাক্সেস করা যাচ্ছে না"
+	],
+	"Cannot change a locked note": [
+		"লক করা নোট পরিবর্তন করা যাবে না"
+	],
+	"Cannot change a locked note while the session is locked": [
+		"সেশন লক থাকা অবস্থায় লক করা নোট পরিবর্তন করা যাবে না"
+	],
+	"Cannot change encrypted item": [
+		"এনক্রিপ্ট করা আইটেম পরিবর্তন করা যাবে না"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"লক করা নোট রূপান্তর করা যাবে না: \"%s\""
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"শুধুমাত্র-পাঠযোগ্য আইটেম রূপান্তর করা যাবে না: \"%s\""
+	],
+	"Cannot copy note to \"%s\" notebook": [
+		"\"%s\" নোটবুকে নোট কপি করা যাবে না"
+	],
+	"Cannot create a new note: %s": [
+		"নতুন নোট তৈরি করা যাচ্ছে না: %s"
+	],
+	"Cannot find \"%s\".": [
+		"\"%s\" খুঁজে পাওয়া যায়নি।"
+	],
+	"Cannot find the note to share.": [
+		"শেয়ার করার নোটটি খুঁজে পাওয়া যায়নি।"
+	],
+	"Cannot find: \"%s\"": [
+		"খুঁজে পাওয়া যায়নি: \"%s\""
+	],
+	"Cannot initialise synchroniser.": [
+		"সিঙ্ক চালু করা যাচ্ছে না।"
+	],
+	"Cannot load \"%s\" module for format \"%s\" and output \"%s\"": [
+		"\"%s\" মডিউল লোড করা যাচ্ছে না (ফরম্যাট: \"%s\", আউটপুট: \"%s\")"
+	],
+	"Cannot load \"%s\" module for format \"%s\" and target \"%s\"": [
+		"\"%s\" মডিউল লোড করা যাচ্ছে না (ফরম্যাট: \"%s\", টার্গেট: \"%s\")"
+	],
+	"Cannot move note to \"%s\" notebook": [
+		"\"%s\" নোটবুকে নোট সরানো যাবে না"
+	],
+	"Cannot move notebook to this location": [
+		"নোটবুকটি এই জায়গায় সরানো যাবে না"
+	],
+	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
+		"টোকেন রিফ্রেশ করা যাচ্ছে না: অথেনটিকেশন ডেটা নেই। আবার সিঙ্ক শুরু করলে সমস্যাটি ঠিক হতে পারে।"
+	],
+	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
+		"%s \"%s\" সংরক্ষণ করা যাচ্ছে না, কারণ এটি অনুমোদিত সীমার (%s) চেয়ে বড়"
+	],
+	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
+		"%s \"%s\" সংরক্ষণ করা যাচ্ছে না, কারণ এতে এই অ্যাকাউন্টের মোট অনুমোদিত আকার (%s) ছাড়িয়ে যাবে"
+	],
+	"Cannot share": [
+		"শেয়ার করা যাচ্ছে না"
+	],
+	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
+		"প্রাপক %s এন্ড-টু-এন্ড এনক্রিপশন চালু করেননি, তাই তার সাথে এনক্রিপ্ট করা নোটবুক শেয়ার করা যাচ্ছে না। তিনি কনফিগারেশন > এনক্রিপশন স্ক্রিন থেকে এটি চালু করতে পারেন।"
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		"পাবলিক কী ফিঙ্গারপ্রিন্ট যাচাই করা যাচ্ছে না: প্রাপক এন্ড-টু-এন্ড এনক্রিপশন চালু করেননি।"
+	],
+	"Case sensitive": [
+		"বড়/ছোট হাতের অক্ষর মেলান"
+	],
+	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
+		"কিছু Markdown ফরম্যাটিং এখন ডিফল্টভাবে এডিটরেই দেখানো হয়। যেমন, **bold** আসল বোল্ড লেখা হিসেবে দেখাবে। সেটিংসের \"এডিটর\" বিভাগে গিয়ে আপনি এই আচরণ পরিবর্তন করতে পারেন।"
+	],
+	"Change application layout": [
+		"অ্যাপ্লিকেশনের লেআউট পরিবর্তন করুন"
+	],
+	"Change language": [
+		"ভাষা পরিবর্তন করুন"
+	],
+	"Change master password": [
+		"মাস্টার পাসওয়ার্ড পরিবর্তন করুন"
+	],
+	"Change note lock password": [
+		"নোট লকের পাসওয়ার্ড পরিবর্তন করুন"
+	],
+	"Change ratio": [
+		"অনুপাত পরিবর্তন করুন"
+	],
+	"Change shortcut for \"%s\"": [
+		"\"%s\"-এর শর্টকাট পরিবর্তন করুন"
+	],
+	"Characters": [
+		"অক্ষর"
+	],
+	"Characters excluding spaces": [
+		"স্পেস বাদে অক্ষর"
+	],
+	"Chat history": [
+		"চ্যাটের ইতিহাস"
+	],
+	"Chat message": [
+		"চ্যাট বার্তা"
+	],
+	"Chat provider": [
+		"চ্যাট প্রোভাইডার"
+	],
+	"Check": [
+		"টিক চিহ্ন"
+	],
+	"Check connection security": [
+		"সংযোগের নিরাপত্তা যাচাই করুন"
+	],
+	"Check elements to display in the toolbar": [
+		"টুলবারে যেগুলো দেখাতে চান সেগুলোতে টিক দিন"
+	],
+	"Check for updates": [
+		"আপডেট চেক করুন"
+	],
+	"Check for updates...": [
+		"আপডেট চেক করুন..."
+	],
+	"Check synchronisation configuration": [
+		"সিঙ্ক কনফিগারেশন যাচাই করুন"
+	],
+	"Check the fingerprint before sharing.": [
+		"শেয়ার করার আগে ফিঙ্গারপ্রিন্ট যাচাই করুন।"
+	],
+	"Checkbox": [
+		"চেকবক্স"
+	],
+	"Checkbox completion": [
+		"চেকবক্সের অগ্রগতি"
+	],
+	"Checkbox list": [
+		"চেকবক্স তালিকা"
+	],
+	"Checked": [
+		"টিক দেওয়া"
+	],
+	"Checking...": [
+		"যাচাই করা হচ্ছে..."
+	],
+	"Checking... Please wait.": [
+		"যাচাই করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন।"
+	],
+	"Chinese/Japanese/Korean characters": [
+		"চীনা/জাপানি/কোরিয়ান অক্ষর"
+	],
+	"Choose an option": [
+		"একটি অপশন বেছে নিন"
+	],
+	"Chrome Web Store": [
+		"Chrome Web Store"
+	],
+	"Clear": [
+		"মুছুন"
+	],
+	"Clear alarm": [
+		"অ্যালার্ম মুছুন"
+	],
+	"Clear search": [
+		"সার্চ মুছুন"
+	],
+	"Clears the console output.": [
+		"কনসোলের আউটপুট মুছে ফেলে।"
+	],
+	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
+		"নোটটি পুনরুদ্ধার করতে \"%s\"-এ ক্লিক করুন। এটি \"%s\" নামের নোটবুকে কপি করা হবে। নোটের বর্তমান সংস্করণ প্রতিস্থাপিত বা পরিবর্তিত হবে না।"
+	],
+	"Click \"start\" to attach a new voice memo to the note.": [
+		"নোটে নতুন ভয়েস মেমো সংযুক্ত করতে \"রেকর্ডিং শুরু করুন\"-এ ক্লিক করুন।"
+	],
+	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
+		"Markdown এডিটরে যেতে টুলবারের চোখের আইকনে ক্লিক করুন এবং নিজে JSON ঠিক করুন।"
+	],
+	"Click to add tags...": [
+		"ট্যাগ যোগ করতে ক্লিক করুন..."
+	],
+	"Client ID: %s": [
+		"ক্লায়েন্ট ID: %s"
+	],
+	"close": [
+		"বন্ধ করুন"
+	],
+	"Close": [
+		"বন্ধ করুন"
+	],
+	"Close dialog": [
+		"ডায়ালগ বন্ধ করুন"
+	],
+	"Close dropdown": [
+		"ড্রপডাউন বন্ধ করুন"
+	],
+	"Close side menu": [
+		"সাইড মেনু বন্ধ করুন"
+	],
+	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
+		"অ্যাপ্লিকেশনটি বন্ধ করুন, তারপর \"%s\"-এ থাকা আপনার প্রোফাইল মুছে ফেলুন এবং আবার অ্যাপ্লিকেশনটি চালু করুন। তবে তার আগে অবশ্যই সব নোট JEX হিসেবে এক্সপোর্ট করে একটি ব্যাকআপ তৈরি করে নিন।"
+	],
+	"Close Window": [
+		"উইন্ডো বন্ধ করুন"
+	],
+	"Closing session...": [
+		"সেশন বন্ধ করা হচ্ছে..."
+	],
+	"Cmd-click to open": [
+		"খুলতে Cmd-ক্লিক করুন"
+	],
+	"Cmd-click to open: %s": [
+		"খুলতে Cmd-ক্লিক করুন: %s"
+	],
+	"Code": [
+		"কোড"
+	],
+	"Code Block": [
+		"কোড ব্লক"
+	],
+	"Code View": [
+		"কোড ভিউ"
+	],
+	"Collaborate on a notebook with others": [
+		"অন্যদের সাথে মিলে একটি নোটবুকে কাজ করুন"
+	],
+	"Collaborate on notebooks with others": [
+		"অন্যদের সাথে মিলে নোটবুকে কাজ করুন"
+	],
+	"Collapse %s": [
+		"%s সংকুচিত করুন"
+	],
+	"Collapse all notebooks": [
+		"সব নোটবুক সংকুচিত করুন"
+	],
+	"Collapse title": [
+		"শিরোনাম সংকুচিত করুন"
+	],
+	"Collapsed": [
+		"সংকুচিত"
+	],
+	"Coming alarms": [
+		"আসন্ন অ্যালার্ম"
+	],
+	"Comma-separated list of paths to directories to load the certificates from, or path to individual cert files. For example: /my/cert_dir, /other/custom.pem. Note that if you make changes to the TLS settings, you must save your changes before clicking on \"Check synchronisation configuration\".": [
+		"যেসব ডিরেক্টরি থেকে সার্টিফিকেট লোড হবে সেগুলোর পাথ, অথবা আলাদা সার্টিফিকেট ফাইলের পাথ — কমা দিয়ে আলাদা করে লিখুন। যেমন: /my/cert_dir, /other/custom.pem। মনে রাখবেন, TLS সেটিংসে কোনো পরিবর্তন করলে \"সিঙ্ক কনফিগারেশন যাচাই করুন\"-এ ক্লিক করার আগে অবশ্যই পরিবর্তনগুলো সংরক্ষণ করতে হবে।"
+	],
+	"command": [
+		"command"
+	],
+	"Command": [
+		"কমান্ড"
+	],
+	"COMMAND": [
+		"কমান্ড"
+	],
+	"Command palette": [
+		"কমান্ড প্যালেট"
+	],
+	"Command palette...": [
+		"কমান্ড প্যালেট..."
+	],
+	"Commands: `add`, `remove`, `list`, `delete`, `accept`, `leave`, and `reject`.": [
+		"কমান্ড: `add`, `remove`, `list`, `delete`, `accept`, `leave` এবং `reject`।"
+	],
+	"Compact": [
+		"কমপ্যাক্ট"
+	],
+	"Complete": [
+		"সম্পন্ন"
+	],
+	"Complete to-do": [
+		"টু-ডু সম্পন্ন করুন"
+	],
+	"Completed": [
+		"সম্পন্ন হয়েছে"
+	],
+	"Completed decryption.": [
+		"ডিক্রিপশন সম্পন্ন হয়েছে।"
+	],
+	"Completed with warnings:": [
+		"সতর্কতাসহ সম্পন্ন হয়েছে:"
+	],
+	"Completed with warnings:\n%s": [
+		"সতর্কতাসহ সম্পন্ন হয়েছে:\n%s"
+	],
+	"Completed: %s (%s)": [
+		"সম্পন্ন: %s (%s)"
+	],
+	"completion date": [
+		"সম্পন্নের তারিখ"
+	],
+	"Compress old changes": [
+		"পুরোনো পরিবর্তনগুলো কম্প্রেস করুন"
+	],
+	"Configuration": [
+		"কনফিগারেশন"
+	],
+	"Configured keyboard shortcuts:": [
+		"কনফিগার করা কীবোর্ড শর্টকাট:"
+	],
+	"Configures the size of scrollbars used in the app.": [
+		"অ্যাপে ব্যবহৃত স্ক্রলবারের আকার ঠিক করে।"
+	],
+	"Confirm": [
+		"নিশ্চিত করুন"
+	],
+	"Confirm credentials": [
+		"লগইন তথ্য নিশ্চিত করুন"
+	],
+	"Confirm password cannot be empty": [
+		"নিশ্চিতকরণ পাসওয়ার্ড খালি রাখা যাবে না"
+	],
+	"Confirm password:": [
+		"পাসওয়ার্ড নিশ্চিত করুন:"
+	],
+	"Confirmation": [
+		"নিশ্চিতকরণ"
+	],
+	"Conflicted: %d": [
+		"কনফ্লিক্ট: %d"
+	],
+	"Conflicts": [
+		"কনফ্লিক্ট"
+	],
+	"Conflicts (attachments)": [
+		"কনফ্লিক্ট (অ্যাটাচমেন্ট)"
+	],
+	"Connect to %s": [
+		"%s-এর সাথে সংযোগ করুন"
+	],
+	"Connect using your organisation account": [
+		"আপনার প্রতিষ্ঠানের অ্যাকাউন্ট দিয়ে সংযোগ করুন"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		"সংযোগ সফল হয়েছে, কিন্তু মডেলটি তার পুরো আউটপুট সীমা যুক্তি বিশ্লেষণে (reasoning) খরচ করেছে এবং কোনো লেখা দেয়নি।"
+	],
+	"Consolidated billing": [
+		"একত্রিত বিলিং"
+	],
+	"Contains %d note": [
+		"%dটি নোট আছে",
+		"%dটি নোট আছে"
+	],
+	"Content provided by %s": [
+		"কনটেন্টের উৎস: %s"
+	],
+	"Content provided by: %s": [
+		"কনটেন্টের উৎস: %s"
+	],
+	"Continue": [
+		"চালিয়ে যান"
+	],
+	"Continue?": [
+		"চালিয়ে যাবেন?"
+	],
+	"Control character": [
+		"কন্ট্রোল অক্ষর"
+	],
+	"Conversation title": [
+		"কথোপকথনের শিরোনাম"
+	],
+	"Conversations": [
+		"কথোপকথন"
+	],
+	"Convert it": [
+		"রূপান্তর করুন"
+	],
+	"Convert this card into a Joplin note": [
+		"এই কার্ডটিকে একটি Joplin নোটে রূপান্তর করুন"
+	],
+	"Convert to Markdown": [
+		"Markdown-এ রূপান্তর করুন"
+	],
+	"Convert to note": [
+		"নোটে রূপান্তর করুন"
+	],
+	"Convert to todo": [
+		"টু-ডু-তে রূপান্তর করুন"
+	],
+	"Converting speech to text...": [
+		"কথাকে লেখায় রূপান্তর করা হচ্ছে..."
+	],
+	"Copied to clipboard": [
+		"ক্লিপবোর্ডে কপি করা হয়েছে"
+	],
+	"Copies a Markdown link to this attachment": [
+		"এই অ্যাটাচমেন্টের একটি Markdown লিংক কপি করে"
+	],
+	"Copy": [
+		"কপি করুন"
+	],
+	"Copy dev mode command to clipboard": [
+		"ডেভ মোড কমান্ড ক্লিপবোর্ডে কপি করুন"
+	],
+	"Copy external link": [
+		"এক্সটার্নাল লিংক কপি করুন"
+	],
+	"Copy image": [
+		"ছবি কপি করুন"
+	],
+	"Copy Link Address": [
+		"লিংকের ঠিকানা কপি করুন"
+	],
+	"Copy link to website": [
+		"ওয়েবসাইটের লিংক কপি করুন"
+	],
+	"Copy Markdown link": [
+		"Markdown লিংক কপি করুন"
+	],
+	"Copy path to clipboard": [
+		"পাথ ক্লিপবোর্ডে কপি করুন"
+	],
+	"Copy Shareable Link": [
+		"শেয়ারযোগ্য লিংক কপি করুন",
+		"শেয়ারযোগ্য লিংকগুলো কপি করুন"
+	],
+	"Copy to clipboard": [
+		"ক্লিপবোর্ডে কপি করুন"
+	],
+	"Copy token": [
+		"টোকেন কপি করুন"
+	],
+	"Copy version info": [
+		"সংস্করণের তথ্য কপি করুন"
+	],
+	"Could not authorise application:\n\n%s\n\nPlease try again.": [
+		"অ্যাপ্লিকেশনটিকে অনুমোদন দেওয়া যায়নি:\n\n%s\n\nঅনুগ্রহ করে আবার চেষ্টা করুন।"
+	],
+	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
+		"Joplin Server-এ সংযোগ করা যায়নি। অনুগ্রহ করে কনফিগ স্ক্রিনে সিঙ্কের অপশনগুলো পরীক্ষা করুন। সম্পূর্ণ ত্রুটি:\n\n%s"
+	],
+	"Could not connect to plugin repository.": [
+		"প্লাগইন রিপোজিটরিতে সংযোগ করা যায়নি।"
+	],
+	"Could not convert notes to Markdown: %s": [
+		"নোটগুলো Markdown-এ রূপান্তর করা যায়নি: %s"
+	],
+	"Could not delete conversation.": [
+		"কথোপকথনটি মুছে ফেলা যায়নি।"
+	],
+	"Could not export notes: %s": [
+		"নোট এক্সপোর্ট করা যায়নি: %s"
+	],
+	"Could not install plugin: %s": [
+		"প্লাগইন ইনস্টল করা যায়নি: %s"
+	],
+	"Could not rename conversation.": [
+		"কথোপকথনের নাম পরিবর্তন করা যায়নি।"
+	],
+	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
+		"আমন্ত্রণে সাড়া দেওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা নোটবুকের মালিক এখনও এটি শেয়ার করছেন কি না তা জেনে নিন।\n\nত্রুটি: \"%s\""
+	],
+	"Could not switch profile: %s": [
+		"প্রোফাইল পরিবর্তন করা যায়নি: %s"
+	],
+	"Could not unlock. Please try again.": [
+		"আনলক করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+	],
+	"Could not update the note lock. Please try again.": [
+		"নোট লক আপডেট করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+	],
+	"Could not upgrade master key: %s": [
+		"মাস্টার কী আপগ্রেড করা যায়নি: %s"
+	],
+	"Could not verify the share status of this notebook - aborting. Please try again when you are connected to the internet.": [
+		"এই নোটবুকের শেয়ারের অবস্থা যাচাই করা যায়নি - বাতিল করা হচ্ছে। ইন্টারনেটে সংযুক্ত থাকা অবস্থায় আবার চেষ্টা করুন।"
+	],
+	"Could not verify your identity: %s": [
+		"আপনার পরিচয় যাচাই করা যায়নি: %s"
+	],
+	"Create": [
+		"তৈরি করুন"
+	],
+	"Create a new notebook under a parent notebook.": [
+		"একটি প্যারেন্ট নোটবুকের ভেতরে নতুন নোটবুক তৈরি করুন।"
+	],
+	"Create a notebook": [
+		"একটি নোটবুক তৈরি করুন"
+	],
+	"Create accessible document": [
+		"অভিগম্য ডকুমেন্ট তৈরি করুন"
+	],
+	"Create new notebook": [
+		"নতুন নোটবুক তৈরি করুন"
+	],
+	"Create new profile...": [
+		"নতুন প্রোফাইল তৈরি করুন..."
+	],
+	"Create note": [
+		"নোট তৈরি করুন"
+	],
+	"Create notebook": [
+		"নোটবুক তৈরি করুন"
+	],
+	"Create user": [
+		"ব্যবহারকারী তৈরি করুন"
+	],
+	"Create whiteboard": [
+		"হোয়াইটবোর্ড তৈরি করুন"
+	],
+	"Created": [
+		"তৈরি হয়েছে"
+	],
+	"created date": [
+		"তৈরির তারিখ"
+	],
+	"Created local items: %d.": [
+		"তৈরি করা লোকাল আইটেম: %d।"
+	],
+	"Created locally": [
+		"লোকালভাবে তৈরি"
+	],
+	"Created note: %s": [
+		"নোট তৈরি করা হয়েছে: %s"
+	],
+	"Created notebook: %s": [
+		"নোটবুক তৈরি করা হয়েছে: %s"
+	],
+	"Created remote items: %d.": [
+		"তৈরি করা রিমোট আইটেম: %d।"
+	],
+	"Created: ": [
+		"তৈরি: "
+	],
+	"Created: %d.": [
+		"তৈরি: %d।"
+	],
+	"Created: %s": [
+		"তৈরি: %s"
+	],
+	"Creates a new note with an attachment of type %s": [
+		"%s ধরনের অ্যাটাচমেন্টসহ একটি নতুন নোট তৈরি করে"
+	],
+	"Creates a new note.": [
+		"একটি নতুন নোট তৈরি করে।"
+	],
+	"Creates a new notebook.": [
+		"একটি নতুন নোটবুক তৈরি করে।"
+	],
+	"Creates a new to-do.": [
+		"একটি নতুন টু-ডু তৈরি করে।"
+	],
+	"Creating new note...": [
+		"নতুন নোট তৈরি করা হচ্ছে..."
+	],
+	"Creating new to-do...": [
+		"নতুন টু-ডু তৈরি করা হচ্ছে..."
+	],
+	"Creating note \"%s\"...": [
+		"\"%s\" নোট তৈরি করা হচ্ছে..."
+	],
+	"Creating note.": [
+		"নোট তৈরি করা হচ্ছে।"
+	],
+	"Creating report...": [
+		"রিপোর্ট তৈরি করা হচ্ছে..."
+	],
+	"Ctrl-click to open": [
+		"খুলতে Ctrl-ক্লিক করুন"
+	],
+	"Ctrl-click to open: %s": [
+		"খুলতে Ctrl-ক্লিক করুন: %s"
+	],
+	"current match": [
+		"বর্তমান মিল"
+	],
+	"Current password": [
+		"বর্তমান পাসওয়ার্ড"
+	],
+	"Current version is up-to-date.": [
+		"বর্তমান সংস্করণটিই সর্বশেষ।"
+	],
+	"custom order": [
+		"কাস্টম ক্রম"
+	],
+	"Custom order": [
+		"কাস্টম ক্রম"
+	],
+	"Custom stylesheet for Joplin-wide app styles": [
+		"পুরো Joplin অ্যাপের জন্য কাস্টম স্টাইলশিট"
+	],
+	"Custom stylesheet for rendered Markdown": [
+		"রেন্ডার করা Markdown-এর জন্য কাস্টম স্টাইলশিট"
+	],
+	"Custom TLS certificates": [
+		"কাস্টম TLS সার্টিফিকেট"
+	],
+	"Customise the note publishing banner": [
+		"নোট প্রকাশের ব্যানার কাস্টমাইজ করুন"
+	],
+	"Cut": [
+		"কাট করুন"
+	],
+	"Dark": [
+		"ডার্ক"
+	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
+	"Dashboard": [
+		"ড্যাশবোর্ড"
+	],
+	"Date": [
+		"তারিখ"
+	],
+	"Date format": [
+		"তারিখের ফরম্যাট"
+	],
+	"days": [
+		"দিন"
+	],
+	"Decrease indent level": [
+		"ইনডেন্ট কমান"
+	],
+	"Decrypted items: %d": [
+		"ডিক্রিপ্ট করা আইটেম: %d"
+	],
+	"Decrypted items: %s / %s": [
+		"ডিক্রিপ্ট করা আইটেম: %s / %s"
+	],
+	"Decrypting items: %d/%d": [
+		"আইটেম ডিক্রিপ্ট করা হচ্ছে: %d/%d"
+	],
+	"Default": [
+		"ডিফল্ট"
+	],
+	"Default title to use for documents created by the scanner.": [
+		"স্ক্যানার দিয়ে তৈরি ডকুমেন্টের ডিফল্ট শিরোনাম।"
+	],
+	"Default view / edit state": [
+		"ডিফল্ট দেখা / সম্পাদনা মোড"
+	],
+	"Default: %s": [
+		"ডিফল্ট: %s"
+	],
+	"Delete": [
+		"মুছে ফেলুন"
+	],
+	"Delete attachment": [
+		"অ্যাটাচমেন্ট মুছে ফেলুন"
+	],
+	"Delete attachment \"%s\"?": [
+		"\"%s\" অ্যাটাচমেন্টটি মুছে ফেলবেন?"
+	],
+	"Delete column": [
+		"কলাম মুছে ফেলুন"
+	],
+	"Delete expired sessions": [
+		"মেয়াদোত্তীর্ণ সেশন মুছে ফেলুন"
+	],
+	"Delete expired tokens": [
+		"মেয়াদোত্তীর্ণ টোকেন মুছে ফেলুন"
+	],
+	"Delete history": [
+		"ইতিহাস মুছে ফেলুন"
+	],
+	"Delete line": [
+		"লাইন মুছে ফেলুন"
+	],
+	"Delete local data and re-download from sync target": [
+		"লোকাল ডেটা মুছে সিঙ্ক টার্গেট থেকে আবার ডাউনলোড করুন"
+	],
+	"Delete note": [
+		"নোট মুছে ফেলুন"
+	],
+	"Delete notebook": [
+		"নোটবুক মুছে ফেলুন"
+	],
+	"Delete plugin \"%s\"?": [
+		"\"%s\" প্লাগইনটি মুছে ফেলবেন?"
+	],
+	"Delete profile \"%s\"": [
+		"\"%s\" প্রোফাইল মুছে ফেলুন"
+	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"\"%s\" প্রোফাইলটি মুছে ফেলবেন?\n\nনোট, নোটবুক ও ট্যাগসহ সব ডেটা স্থায়ীভাবে মুছে ফেলা হবে।"
+	],
+	"Delete row": [
+		"সারি মুছে ফেলুন"
+	],
+	"Delete selected notes": [
+		"নির্বাচিত নোটগুলো মুছে ফেলুন"
+	],
+	"Delete tag \"%s\"?": [
+		"\"%s\" ট্যাগটি মুছে ফেলবেন?"
+	],
+	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
+		"Inbox নোটবুকটি মুছে ফেলবেন?\n\nInbox নোটবুক মুছে ফেললে সম্প্রতি এতে পাঠানো ইমেইলগুলো হারিয়ে যেতে পারে।"
+	],
+	"Delete this invitation? The recipient will no longer have access to this shared notebook.": [
+		"এই আমন্ত্রণটি মুছে ফেলবেন? প্রাপক আর এই শেয়ার করা নোটবুকটি অ্যাক্সেস করতে পারবেন না।"
+	],
+	"Delete this profile?": [
+		"এই প্রোফাইলটি মুছে ফেলবেন?"
+	],
+	"Deleted": [
+		"মুছে ফেলা হয়েছে"
+	],
+	"Deleted local items: %d.": [
+		"মুছে ফেলা লোকাল আইটেম: %d।"
+	],
+	"Deleted note": [
+		"নোট মুছে ফেলা হয়েছে"
+	],
+	"Deleted remote items: %d.": [
+		"মুছে ফেলা রিমোট আইটেম: %d।"
+	],
+	"Deletes notes permanently, skipping the trash.": [
+		"ট্র্যাশে না পাঠিয়ে নোটগুলো স্থায়ীভাবে মুছে ফেলে।"
+	],
+	"Deletes the given notebook.": [
+		"নির্দিষ্ট নোটবুকটি মুছে ফেলে।"
+	],
+	"Deletes the notebook without asking for confirmation.": [
+		"নিশ্চিতকরণ না চেয়েই নোটবুকটি মুছে ফেলে।"
+	],
+	"Deletes the notes matching <note-pattern>.": [
+		"<note-pattern>-এর সাথে মেলে এমন নোটগুলো মুছে ফেলে।"
+	],
+	"Deletes the notes without asking for confirmation.": [
+		"নিশ্চিতকরণ না চেয়েই নোটগুলো মুছে ফেলে।"
+	],
+	"Deletes this attachment": [
+		"এই অ্যাটাচমেন্টটি মুছে ফেলে"
+	],
+	"Deletion log": [
+		"মুছে ফেলার লগ"
+	],
+	"Deselect": [
+		"নির্বাচন বাতিল করুন"
+	],
+	"Destination format: %s": [
+		"গন্তব্য ফরম্যাট: %s"
+	],
+	"Detailed": [
+		"বিস্তারিত"
+	],
+	"Dev": [
+		"ডেভ"
+	],
+	"Device: %s": [
+		"ডিভাইস: %s"
+	],
+	"Directory": [
+		"ডিরেক্টরি"
+	],
+	"Directory to synchronise with (absolute path)": [
+		"যে ডিরেক্টরির সাথে সিঙ্ক করা হবে (সম্পূর্ণ পাথ)"
+	],
+	"Disable": [
+		"বন্ধ করুন"
+	],
+	"Disable %s": [
+		"%s বন্ধ করুন"
+	],
+	"Disable encryption": [
+		"এনক্রিপশন বন্ধ করুন"
+	],
+	"Disable it": [
+		"এটি বন্ধ করুন"
+	],
+	"Disable safe mode and restart": [
+		"সেফ মোড বন্ধ করে রিস্টার্ট করুন"
+	],
+	"Disable synchronisation": [
+		"সিঙ্ক বন্ধ করুন"
+	],
+	"Disable Web Clipper Service": [
+		"Web Clipper সার্ভিস বন্ধ করুন"
+	],
+	"Disabled": [
+		"বন্ধ"
+	],
+	"Disabled keys": [
+		"বন্ধ করা কী"
+	],
+	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
+		"এনক্রিপশন বন্ধ করলে আপনার *সব* নোট ও অ্যাটাচমেন্ট আবার সিঙ্ক হবে এবং এনক্রিপশন ছাড়াই সিঙ্ক টার্গেটে পাঠানো হবে। আপনি কি চালিয়ে যেতে চান?"
+	],
+	"Discard": [
+		"বাদ দিন"
+	],
+	"Discard changes": [
+		"পরিবর্তনগুলো বাদ দিন"
+	],
+	"Dismiss": [
+		"সরিয়ে দিন"
+	],
+	"Displays a geolocation URL for the note.": [
+		"নোটের ভৌগোলিক অবস্থানের URL দেখায়।"
+	],
+	"Displays only the first top <num> notes.": [
+		"শুধু প্রথম <num>টি নোট দেখায়।"
+	],
+	"Displays only the items of the specific type(s). Can be `n` for notes, `t` for to-dos, or `nt` for notes and to-dos (eg. `-tt` would display only the to-dos, while `-tnt` would display notes and to-dos.": [
+		"শুধু নির্দিষ্ট ধরনের আইটেম দেখায়। নোটের জন্য `n`, টু-ডু-র জন্য `t`, অথবা নোট ও টু-ডু উভয়ের জন্য `nt` হতে পারে (যেমন `-tt` শুধু টু-ডু দেখাবে, আর `-tnt` নোট ও টু-ডু দুটোই দেখাবে।"
+	],
+	"Displays summary about the notes and notebooks.": [
+		"নোট ও নোটবুকের সারসংক্ষেপ দেখায়।"
+	],
+	"Displays the complete information about note.": [
+		"নোটের সম্পূর্ণ তথ্য দেখায়।"
+	],
+	"Displays the configured keyboard shortcuts.": [
+		"কনফিগার করা কীবোর্ড শর্টকাটগুলো দেখায়।"
+	],
+	"Displays the given note.": [
+		"নির্দিষ্ট নোটটি দেখায়।"
+	],
+	"Displays the notes in the current notebook. Use `ls /` to display the list of notebooks.": [
+		"বর্তমান নোটবুকের নোটগুলো দেখায়। নোটবুকের তালিকা দেখতে `ls /` ব্যবহার করুন।"
+	],
+	"Displays usage information.": [
+		"ব্যবহারের তথ্য দেখায়।"
+	],
+	"Displays version information": [
+		"সংস্করণের তথ্য দেখায়"
+	],
+	"Do it now": [
+		"এখনই করুন"
+	],
+	"Do not ask for confirmation.": [
+		"নিশ্চিতকরণ চাওয়া হবে না।"
+	],
+	"Do not ask for user confirmation.": [
+		"ব্যবহারকারীর কাছে নিশ্চিতকরণ চাওয়া হবে না।"
+	],
+	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
+		"পাসওয়ার্ডটি হারাবেন না, কারণ নিরাপত্তার স্বার্থে ডেটা ডিক্রিপ্ট করার এটিই হবে *একমাত্র* উপায়! এনক্রিপশন চালু করতে নিচে আপনার পাসওয়ার্ড দিন।"
+	],
+	"Document scanner: Title template": [
+		"ডকুমেন্ট স্ক্যানার: শিরোনামের টেমপ্লেট"
+	],
+	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
+		"শেয়ারের প্রাপককে শেয়ার করা নোটবুকে লেখার অনুমতি দেয় না। শুধু `add` সাবকমান্ডের ক্ষেত্রে প্রযোজ্য।"
+	],
+	"Don't have an account yet?": [
+		"এখনও অ্যাকাউন্ট নেই?"
+	],
+	"Don't show again": [
+		"আর দেখাবেন না"
+	],
+	"Don't show this message again": [
+		"এই বার্তাটি আর দেখাবেন না"
+	],
+	"Don't upload": [
+		"আপলোড করবেন না"
+	],
+	"Donate, website": [
+		"অনুদান, ওয়েবসাইট"
+	],
+	"Done": [
+		"সম্পন্ন"
+	],
+	"Double tap to open this attachment. Long press to expand or collapse details.": [
+		"এই অ্যাটাচমেন্টটি খুলতে ডাবল ট্যাপ করুন। বিস্তারিত দেখাতে বা লুকাতে লং প্রেস করুন।"
+	],
+	"Download": [
+		"ডাউনলোড করুন"
+	],
+	"Download and install the relevant extension for your browser:": [
+		"আপনার ব্রাউজারের জন্য উপযুক্ত এক্সটেনশনটি ডাউনলোড ও ইনস্টল করুন:"
+	],
+	"Download it from GitHub Releases": [
+		"GitHub Releases থেকে ডাউনলোড করুন"
+	],
+	"Download it from the Joplin Android repository": [
+		"Joplin Android রিপোজিটরি থেকে ডাউনলোড করুন"
+	],
+	"Download it now": [
+		"এখনই ডাউনলোড করুন"
+	],
+	"Downloaded": [
+		"ডাউনলোড হয়েছে"
+	],
+	"Downloaded and decrypted": [
+		"ডাউনলোড ও ডিক্রিপ্ট করা হয়েছে"
+	],
+	"Downloaded and encrypted": [
+		"ডাউনলোড হয়েছে (এনক্রিপ্ট করা অবস্থায়)"
+	],
+	"Downloading": [
+		"ডাউনলোড হচ্ছে"
+	],
+	"Downloading %s language files...": [
+		"%s ভাষার ফাইল ডাউনলোড করা হচ্ছে..."
+	],
+	"Downloading resources...": [
+		"রিসোর্স ডাউনলোড করা হচ্ছে..."
+	],
+	"Downloading…": [
+		"ডাউনলোড হচ্ছে…"
+	],
+	"Dracula": [
+		"Dracula"
+	],
+	"Drag to move group": [
+		"গ্রুপ সরাতে টেনে নিন"
+	],
+	"Draw picture": [
+		"ছবি আঁকুন"
+	],
+	"Drawing": [
+		"ড্রয়িং"
+	],
+	"Drop notes or files here": [
+		"নোট বা ফাইল এখানে ছেড়ে দিন"
+	],
+	"Dropbox": [
+		"Dropbox"
+	],
+	"Dropbox Login": [
+		"Dropbox লগইন"
+	],
+	"Due": [
+		"শেষ সময়"
+	],
+	"due date": [
+		"শেষ তারিখ"
+	],
+	"Duplicate": [
+		"ডুপ্লিকেট করুন"
+	],
+	"Duplicate line": [
+		"লাইন ডুপ্লিকেট করুন"
+	],
+	"Duplicate selected notes": [
+		"নির্বাচিত নোটগুলো ডুপ্লিকেট করুন"
+	],
+	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
+		"<note>-এর সাথে মেলে এমন নোটগুলো [notebook]-এ ডুপ্লিকেট করে। কোনো নোটবুক উল্লেখ না করলে নোটটি বর্তমান নোটবুকেই ডুপ্লিকেট করা হয়।"
+	],
+	"Duration: %s": [
+		"সময়কাল: %s"
+	],
+	"Edit": [
+		"সম্পাদনা করুন"
+	],
+	"Edit as Markdown": [
+		"Markdown হিসেবে সম্পাদনা করুন"
+	],
+	"Edit as Rich Text": [
+		"রিচ টেক্সট হিসেবে সম্পাদনা করুন"
+	],
+	"Edit link": [
+		"লিংক সম্পাদনা করুন"
+	],
+	"Edit mode": [
+		"সম্পাদনা মোড"
+	],
+	"Edit note.": [
+		"নোট সম্পাদনা করুন।"
+	],
+	"Edit notebook": [
+		"নোটবুক সম্পাদনা করুন"
+	],
+	"Edit profile": [
+		"প্রোফাইল সম্পাদনা করুন"
+	],
+	"Edit profile configuration...": [
+		"প্রোফাইল কনফিগারেশন সম্পাদনা করুন..."
+	],
+	"Edit tag": [
+		"ট্যাগ সম্পাদনা করুন"
+	],
+	"Editing": [
+		"সম্পাদনা"
+	],
+	"Editor": [
+		"এডিটর"
+	],
+	"Editor actions": [
+		"এডিটরের অ্যাকশন"
+	],
+	"Editor font": [
+		"এডিটরের ফন্ট"
+	],
+	"Editor font family": [
+		"এডিটরের ফন্ট ফ্যামিলি"
+	],
+	"Editor font size": [
+		"এডিটরের ফন্টের আকার"
+	],
+	"Editor maximum width": [
+		"এডিটরের সর্বোচ্চ প্রস্থ"
+	],
+	"Editor monospace font family": [
+		"এডিটরের মনোস্পেস ফন্ট ফ্যামিলি"
+	],
+	"Editor: %s": [
+		"এডিটর: %s"
+	],
+	"Either \"text\" or \"json\"": [
+		"\"text\" অথবা \"json\""
+	],
+	"Emacs": [
+		"Emacs"
+	],
+	"Email": [
+		"ইমেইল"
+	],
+	"Email to note": [
+		"Email to Note"
+	],
+	"Email to Note": [
+		"Email to Note"
+	],
+	"Email To Note, login information": [
+		"Email to Note, লগইন তথ্য"
+	],
+	"Emails": [
+		"ইমেইল"
+	],
+	"Embedding index": [
+		"এমবেডিং ইনডেক্স"
+	],
+	"emphasised text": [
+		"ইটালিক লেখা"
+	],
+	"Empty trash": [
+		"ট্র্যাশ খালি করুন"
+	],
+	"Enable": [
+		"চালু করুন"
+	],
+	"Enable %s": [
+		"%s চালু করুন"
+	],
+	"Enable ++insert++ syntax": [
+		"++insert++ সিনট্যাক্স চালু করুন"
+	],
+	"Enable ==mark== syntax": [
+		"==mark== সিনট্যাক্স চালু করুন"
+	],
+	"Enable ^sup^ syntax": [
+		"^sup^ সিনট্যাক্স চালু করুন"
+	],
+	"Enable abbreviation syntax": [
+		"সংক্ষেপণ (abbreviation) সিনট্যাক্স চালু করুন"
+	],
+	"Enable ABC musical notation support": [
+		"ABC মিউজিক নোটেশন সাপোর্ট চালু করুন"
+	],
+	"Enable AI features": [
+		"AI ফিচার চালু করুন"
+	],
+	"Enable audio player": [
+		"অডিও প্লেয়ার চালু করুন"
+	],
+	"Enable biometrics authentication?": [
+		"বায়োমেট্রিক অথেনটিকেশন চালু করবেন?"
+	],
+	"Enable deflist syntax": [
+		"deflist সিনট্যাক্স চালু করুন"
+	],
+	"Enable encryption": [
+		"এনক্রিপশন চালু করুন"
+	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		"কী পেয়ার তৈরি করতে এনক্রিপশন চালু করুন (\"%s\")।"
+	],
+	"Enable encryption first, using \"%s\".": [
+		"প্রথমে \"%s\" দিয়ে এনক্রিপশন চালু করুন।"
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"এক্সটার্নাল এমবেড চালু করুন (যেমন YouTube ভিডিও)"
+	],
+	"Enable file:// URLs for images and videos": [
+		"ছবি ও ভিডিওর জন্য file:// URL চালু করুন"
+	],
+	"Enable footnotes": [
+		"ফুটনোট চালু করুন"
+	],
+	"Enable Fountain syntax support": [
+		"Fountain সিনট্যাক্স সাপোর্ট চালু করুন"
+	],
+	"Enable handwritten transcription": [
+		"হাতের লেখা থেকে টেক্সট রূপান্তর চালু করুন"
+	],
+	"Enable HTML-to-Markdown conversion banner": [
+		"HTML থেকে Markdown রূপান্তরের ব্যানার চালু করুন"
+	],
+	"Enable Linkify": [
+		"Linkify চালু করুন"
+	],
+	"Enable markdown emoji": [
+		"Markdown ইমোজি চালু করুন"
+	],
+	"Enable math expressions": [
+		"গাণিতিক এক্সপ্রেশন চালু করুন"
+	],
+	"Enable MCP server": [
+		"MCP সার্ভার চালু করুন"
+	],
+	"Enable Mermaid diagrams support": [
+		"Mermaid ডায়াগ্রাম সাপোর্ট চালু করুন"
+	],
+	"Enable multimarkdown table extension": [
+		"multimarkdown টেবিল এক্সটেনশন চালু করুন"
+	],
+	"Enable note history": [
+		"নোটের ইতিহাস চালু করুন"
+	],
+	"Enable or disable plugins": [
+		"প্লাগইন চালু বা বন্ধ করুন"
+	],
+	"Enable PDF viewer": [
+		"PDF ভিউয়ার চালু করুন"
+	],
+	"Enable plugin support": [
+		"প্লাগইন সাপোর্ট চালু করুন"
+	],
+	"Enable soft breaks": [
+		"সফট ব্রেক চালু করুন"
+	],
+	"Enable spell checking in Markdown editor": [
+		"Markdown এডিটরে বানান যাচাই চালু করুন"
+	],
+	"Enable spellcheck in the text editor": [
+		"টেক্সট এডিটরে বানান যাচাই চালু করুন"
+	],
+	"Enable table of contents extension": [
+		"সূচিপত্র এক্সটেনশন চালু করুন"
+	],
+	"Enable the Markdown toolbar": [
+		"Markdown টুলবার চালু করুন"
+	],
+	"Enable typographer support": [
+		"টাইপোগ্রাফার সাপোর্ট চালু করুন"
+	],
+	"Enable video player": [
+		"ভিডিও প্লেয়ার চালু করুন"
+	],
+	"Enable Web Clipper Service": [
+		"Web Clipper সার্ভিস চালু করুন"
+	],
+	"Enable ~sub~ syntax": [
+		"~sub~ সিনট্যাক্স চালু করুন"
+	],
+	"Enabled": [
+		"চালু"
+	],
+	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
+		"Markdown তালিকা স্বয়ংক্রিয়ভাবে চালিয়ে যাওয়া, HTML ট্যাগ স্বয়ংক্রিয়ভাবে বন্ধ করা এবং অন্যান্য মার্কআপ অটোকমপ্লিশন চালু করে।"
+	],
+	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
+		"রিচ টেক্সট এডিটরে Markdown প্যাটার্ন প্রতিস্থাপন চালু করে। যেমন, এটি চালু থাকলে **bold** লিখলে বোল্ড লেখা তৈরি হয়।"
+	],
+	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
+		"AI চ্যাট প্যানেল খোলা থাকা নোটের জন্য ডিফল্ট সম্পাদনা কাজগুলো চালু করে। বন্ধ থাকলেও চ্যাট প্যানেল খোলা নোটটি পড়তে পারবে। MCP-র ক্ষেত্রে প্রযোজ্য নয়।"
+	],
+	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
+		"এনক্রিপশন চালু করলে আপনার *সব* নোট ও অ্যাটাচমেন্ট আবার সিঙ্ক হবে এবং এনক্রিপ্ট করে সিঙ্ক টার্গেটে পাঠানো হবে।"
+	],
+	"Encrypted": [
+		"এনক্রিপ্ট করা"
+	],
+	"Encrypted items cannot be modified": [
+		"এনক্রিপ্ট করা আইটেম পরিবর্তন করা যাবে না"
+	],
+	"Encryption": [
+		"এনক্রিপশন"
+	],
+	"Encryption Config": [
+		"এনক্রিপশন কনফিগারেশন"
+	],
+	"Encryption has been disabled on the sync target.": [
+		"সিঙ্ক টার্গেটে এনক্রিপশন বন্ধ করা হয়েছে।"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		"রিমোটে এনক্রিপশন বন্ধ করা হয়েছে: \"%s\" (এনক্রিপশন বন্ধ করতে) অথবা \"%s\" (এনক্রিপশন চালু রাখতে) চালান"
+	],
+	"Encryption is: %s": [
+		"এনক্রিপশন: %s"
+	],
+	"Encryption keys": [
+		"এনক্রিপশন কী"
+	],
+	"Encryption needs to be reconfigured.": [
+		"এনক্রিপশন আবার কনফিগার করতে হবে।"
+	],
+	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
+		"আগে এনক্রিপশন সেটআপ করা হয়েছিল, কিন্তু সব কী বন্ধ করা আছে। চালিয়ে যেতে ডেস্কটপ অ্যাপ থেকে একটি কী চালু করুন।"
+	],
+	"Encryption:": [
+		"এনক্রিপশন:"
+	],
+	"End-to-end encryption": [
+		"এন্ড-টু-এন্ড এনক্রিপশন"
+	],
+	"Ends voice typing": [
+		"ভয়েস টাইপিং শেষ করে"
+	],
+	"Enter code here": [
+		"এখানে কোড লিখুন"
+	],
+	"Enter master password:": [
+		"মাস্টার পাসওয়ার্ড দিন:"
+	],
+	"Enter new password": [
+		"নতুন পাসওয়ার্ড দিন"
+	],
+	"Enter notebook title": [
+		"নোটবুকের শিরোনাম লিখুন"
+	],
+	"Enter password": [
+		"পাসওয়ার্ড দিন"
+	],
+	"Enter the code": [
+		"কোডটি লিখুন"
+	],
+	"Enter the code:": [
+		"কোডটি লিখুন:"
+	],
+	"Enter the note lock password the backup was created with": [
+		"যে নোট লক পাসওয়ার্ড দিয়ে ব্যাকআপটি তৈরি করা হয়েছিল, সেটি দিন"
+	],
+	"Enter your current note lock password": [
+		"আপনার বর্তমান নোট লকের পাসওয়ার্ড দিন"
+	],
+	"Enter your password to unlock your notes for this session.": [
+		"এই সেশনে আপনার নোটগুলো আনলক করতে পাসওয়ার্ড দিন।"
+	],
+	"Entering selection mode": [
+		"নির্বাচন মোড চালু হচ্ছে"
+	],
+	"Enum": [
+		"Enum"
+	],
+	"Error": [
+		"ত্রুটি"
+	],
+	"Error opening note in editor: %s": [
+		"এডিটরে নোট খুলতে ত্রুটি: %s"
+	],
+	"Error starting camera: %s": [
+		"ক্যামেরা চালু করতে ত্রুটি: %s"
+	],
+	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
+		"ত্রুটি। অনুগ্রহ করে দেখুন URL, ইউজারনেম, পাসওয়ার্ড ইত্যাদি সঠিক আছে কি না এবং সিঙ্ক টার্গেট অ্যাক্সেসযোগ্য কি না। প্রাপ্ত ত্রুটি:"
+	],
+	"Error. The AI provider test failed:": [
+		"ত্রুটি। AI প্রোভাইডার পরীক্ষা ব্যর্থ হয়েছে:"
+	],
+	"Error: %s": [
+		"ত্রুটি: %s"
+	],
+	"Errors only": [
+		"শুধু ত্রুটি"
+	],
+	"Evernote Export File (as HTML)": [
+		"Evernote এক্সপোর্ট ফাইল (HTML হিসেবে)"
+	],
+	"Evernote Export File (as Markdown)": [
+		"Evernote এক্সপোর্ট ফাইল (Markdown হিসেবে)"
+	],
+	"Evernote Export Files (Directory, as HTML)": [
+		"Evernote এক্সপোর্ট ফাইল (ডিরেক্টরি, HTML হিসেবে)"
+	],
+	"Evernote Export Files (Directory, as Markdown)": [
+		"Evernote এক্সপোর্ট ফাইল (ডিরেক্টরি, Markdown হিসেবে)"
+	],
+	"Exits the application.": [
+		"অ্যাপ্লিকেশন থেকে বের হয়।"
+	],
+	"Expand %s": [
+		"%s প্রসারিত করুন"
+	],
+	"Expand all notebooks": [
+		"সব নোটবুক প্রসারিত করুন"
+	],
+	"Expand title": [
+		"শিরোনাম প্রসারিত করুন"
+	],
+	"Expanded": [
+		"প্রসারিত"
+	],
+	"Export": [
+		"এক্সপোর্ট"
+	],
+	"Export all": [
+		"সব এক্সপোর্ট করুন"
+	],
+	"Export all notes as JEX": [
+		"সব নোট JEX হিসেবে এক্সপোর্ট করুন"
+	],
+	"Export debug report": [
+		"ডিবাগ রিপোর্ট এক্সপোর্ট করুন"
+	],
+	"Export Debug Report": [
+		"ডিবাগ রিপোর্ট এক্সপোর্ট করুন"
+	],
+	"Export deletion log": [
+		"মুছে ফেলার লগ এক্সপোর্ট করুন"
+	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
+	"Export profile": [
+		"প্রোফাইল এক্সপোর্ট করুন"
+	],
+	"Export unprotected": [
+		"সুরক্ষা ছাড়াই এক্সপোর্ট করুন"
+	],
+	"Export without locked notes": [
+		"লক করা নোট বাদ দিয়ে এক্সপোর্ট করুন"
+	],
+	"Exported successfully!": [
+		"সফলভাবে এক্সপোর্ট হয়েছে!"
+	],
+	"Exporting profile...": [
+		"প্রোফাইল এক্সপোর্ট করা হচ্ছে..."
+	],
+	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
+		"\"%s\"-এ \"%s\" ফরম্যাটে এক্সপোর্ট করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন..."
+	],
+	"Exporting...": [
+		"এক্সপোর্ট করা হচ্ছে..."
+	],
+	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
+		"নির্দিষ্ট পাথে Joplin-এর ডেটা এক্সপোর্ট করে। ডিফল্টভাবে নোটবুক, নোট, ট্যাগ ও রিসোর্সসহ সম্পূর্ণ ডেটাবেস এক্সপোর্ট করা হয়।"
+	],
+	"Exports only the given note.": [
+		"শুধু নির্দিষ্ট নোটটি এক্সপোর্ট করে।"
+	],
+	"Exports only the given notebook.": [
+		"শুধু নির্দিষ্ট নোটবুকটি এক্সপোর্ট করে।"
+	],
+	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
+		"Model Context Protocol-এর মাধ্যমে বাইরের AI অ্যাপ্লিকেশনগুলোকে (Claude Desktop, Cursor ইত্যাদি) Joplin নোট ব্যবহারের সুযোগ দেয়। এর জন্য Web Clipper সার্ভিস চালু থাকতে হবে। সংযুক্ত AI টুলগুলো আপনার নোটের কনটেন্ট পড়তে পারে; তারা যে লেখা নেয় তা ওই টুলগুলোর ব্যবহৃত বাইরের LLM প্রোভাইডারের কাছে পাঠানো হতে পারে।"
+	],
+	"Fail-safe": [
+		"ফেইল-সেফ"
+	],
+	"Fail-safe: Do not wipe out local data when sync target is empty (often the result of a misconfiguration or bug)": [
+		"ফেইল-সেফ: সিঙ্ক টার্গেট খালি থাকলে লোকাল ডেটা মুছে ফেলবেন না (এটি প্রায়ই ভুল কনফিগারেশন বা বাগের কারণে হয়)"
+	],
+	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
+		"ফেইল-সেফ: সিঙ্ক টার্গেট খালি বা ক্ষতিগ্রস্ত হওয়ায় ডেটা হারানো ঠেকাতে সিঙ্ক থামানো হয়েছে। এই আচরণ বদলাতে সিঙ্ক সেটিংসে ফেইল-সেফ বন্ধ করুন।"
+	],
+	"Failed to connect to your account. Please try again.": [
+		"আপনার অ্যাকাউন্টে সংযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+	],
+	"Failed to create accessible document: %s": [
+		"অভিগম্য ডকুমেন্ট তৈরি করা যায়নি: %s"
+	],
+	"Failed to fetch public key: %s": [
+		"পাবলিক কী আনা যায়নি: %s"
+	],
+	"Failed to get public key fingerprint: %s": [
+		"পাবলিক কী ফিঙ্গারপ্রিন্ট পাওয়া যায়নি: %s"
+	],
+	"Failed to open preview window": [
+		"প্রিভিউ উইন্ডো খোলা যায়নি"
+	],
+	"Failed to reset key pair: %s": [
+		"কী পেয়ার রিসেট করা যায়নি: %s"
+	],
+	"Failed to save confirmation: %s": [
+		"নিশ্চিতকরণ সংরক্ষণ করা যায়নি: %s"
+	],
+	"Failed: %s": [
+		"ব্যর্থ: %s"
+	],
+	"Fatal error:": [
+		"গুরুতর ত্রুটি:"
+	],
+	"Feature flags": [
+		"ফিচার ফ্ল্যাগ"
+	],
+	"Fetched items: %d/%d.": [
+		"আনা আইটেম: %d/%d।"
+	],
+	"Fetching resources: %d/%d": [
+		"রিসোর্স আনা হচ্ছে: %d/%d"
+	],
+	"File": [
+		"ফাইল"
+	],
+	"File system": [
+		"ফাইল সিস্টেম"
+	],
+	"Filter": [
+		"ফিল্টার"
+	],
+	"Filtered by section [%s]": [
+		"[%s] বিভাগ অনুযায়ী ফিল্টার করা"
+	],
+	"Find": [
+		"খুঁজুন"
+	],
+	"Find: ": [
+		"খুঁজুন: "
+	],
+	"Fingerprint confirmed": [
+		"ফিঙ্গারপ্রিন্ট নিশ্চিত করা হয়েছে"
+	],
+	"Fingerprint confirmed:": [
+		"ফিঙ্গারপ্রিন্ট নিশ্চিত করা হয়েছে:"
+	],
+	"Fingerprints match": [
+		"ফিঙ্গারপ্রিন্ট মিলেছে"
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
+	],
+	"Finishes recording": [
+		"রেকর্ডিং শেষ করে"
+	],
+	"Firefox Extension": [
+		"Firefox এক্সটেনশন"
+	],
+	"Fix search index": [
+		"সার্চ ইনডেক্স ঠিক করুন"
+	],
+	"Fixing search index...": [
+		"সার্চ ইনডেক্স ঠিক করা হচ্ছে..."
+	],
+	"Flip": [
+		"উল্টে দিন"
+	],
+	"Focus": [
+		"ফোকাস"
+	],
+	"Focus body": [
+		"লেখায় ফোকাস"
+	],
+	"Focus title": [
+		"শিরোনামে ফোকাস"
+	],
+	"Folder \"%s\" is shared with:": [
+		"\"%s\" ফোল্ডারটি যাদের সাথে শেয়ার করা হয়েছে:"
+	],
+	"Follow link": [
+		"লিংকে যান"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		"\"share add\"-এর জন্য: প্রাপকের প্রত্যাশিত পাবলিক কী ফিঙ্গারপ্রিন্ট (ডিফল্ট: যেকোনো পাবলিক কী গ্রহণ করা হয়)"
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		"বাড়তি নিরাপত্তার জন্য, যাচাই করুন যে এই পাবলিক কী ফিঙ্গারপ্রিন্টটি প্রাপকের অ্যাপে (সেটিংস > এনক্রিপশন-এ) দেখানো ফিঙ্গারপ্রিন্টের সাথে মেলে:"
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		"আরও ভালো নিরাপত্তার জন্য, আপনার নোট লকের সুরক্ষা একটি নতুন পদ্ধতিতে আপগ্রেড করা যায়। এটি আপগ্রেড করতে আপনার পাসওয়ার্ড দিন। আপনার নোটগুলো আগের মতোই লক ও আনলক হতে থাকবে।"
+	],
+	"For debugging purpose only: export your profile to an external SD card.": [
+		"শুধু ডিবাগিংয়ের জন্য: আপনার প্রোফাইল বাইরের SD কার্ডে এক্সপোর্ট করুন।"
+	],
+	"For example \"%s\"": [
+		"যেমন \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		"পূর্ণ নিরাপত্তার জন্য, শেয়ার করার আগে কী-টি যাচাই করুন।"
+	],
+	"For information on how to customise the shortcuts please visit %s": [
+		"শর্টকাট কাস্টমাইজ করার পদ্ধতি জানতে %s দেখুন"
+	],
+	"For more information about End-To-End Encryption (E2EE) and advice on how to enable it please check the documentation:": [
+		"এন্ড-টু-এন্ড এনক্রিপশন (E2EE) সম্পর্কে আরও তথ্য এবং এটি চালু করার পরামর্শের জন্য ডকুমেন্টেশন দেখুন:"
+	],
+	"For the list of keyboard shortcuts and config options, type `help keymap`": [
+		"কীবোর্ড শর্টকাট ও কনফিগ অপশনের তালিকা দেখতে `help keymap` লিখুন"
+	],
+	"Force path style": [
+		"পাথ স্টাইল বাধ্যতামূলক করুন"
+	],
+	"Forgot password?": [
+		"পাসওয়ার্ড ভুলে গেছেন?"
+	],
+	"Forward": [
+		"সামনে যান"
+	],
+	"Found: %d.": [
+		"পাওয়া গেছে: %d।"
+	],
+	"FTS enabled: %d": [
+		"FTS চালু: %d"
+	],
+	"Full changelog": [
+		"সম্পূর্ণ চেঞ্জলগ"
+	],
+	"Full name": [
+		"পুরো নাম"
+	],
+	"Full public key: %s": [
+		"সম্পূর্ণ পাবলিক কী: %s"
+	],
+	"General": [
+		"সাধারণ"
+	],
+	"Generated": [
+		"তৈরি হয়েছে"
+	],
+	"Generating link...": [
+		"লিংক তৈরি করা হচ্ছে...",
+		"লিংকগুলো তৈরি করা হচ্ছে..."
+	],
+	"Geolocation, image resize": [
+		"ভৌগোলিক অবস্থান, ছবির আকার পরিবর্তন"
+	],
+	"Get a quote": [
+		"কোটেশন নিন"
+	],
+	"Get it now:": [
+		"এখনই নিন:"
+	],
+	"Get pre-releases when checking for updates": [
+		"আপডেট চেক করার সময় প্রি-রিলিজ সংস্করণও নিন"
+	],
+	"Gets or sets a config value. If [value] is not provided, it will show the value of [name]. If neither [name] nor [value] is provided, it will list the current configuration.": [
+		"একটি কনফিগ মান দেখায় বা সেট করে। [value] না দিলে [name]-এর মান দেখাবে। [name] বা [value] কোনোটিই না দিলে বর্তমান কনফিগারেশনের তালিকা দেখাবে।"
+	],
+	"Global shortcut to show/hide Joplin": [
+		"Joplin দেখানো/লুকানোর গ্লোবাল শর্টকাট"
+	],
+	"Glossary:": [
+		"শব্দতালিকা:"
+	],
+	"go": [
+		"যান"
+	],
+	"Go back": [
+		"ফিরে যান"
+	],
+	"Go to end of note": [
+		"নোটের শেষে যান"
+	],
+	"Go to Joplin Cloud profile": [
+		"Joplin Cloud প্রোফাইলে যান"
+	],
+	"Go to line": [
+		"লাইনে যান"
+	],
+	"Go to source URL": [
+		"সোর্স URL-এ যান"
+	],
+	"Go to start of note": [
+		"নোটের শুরুতে যান"
+	],
+	"Goto Anything...": [
+		"যেকোনো জায়গায় যান..."
+	],
+	"Grant authorisation": [
+		"অনুমোদন দিন"
+	],
+	"Group": [
+		"গ্রুপ"
+	],
+	"Have you authorised the application login in the above URL?": [
+		"উপরের URL-এ অ্যাপ্লিকেশন লগইনের অনুমোদন দিয়েছেন কি?"
+	],
+	"Header %d": [
+		"হেডিং %d"
+	],
+	"Heading": [
+		"হেডিং"
+	],
+	"Help": [
+		"সাহায্য"
+	],
+	"Here's what we do to make plugins safer:": [
+		"প্লাগইন আরও নিরাপদ করতে আমরা যা করি:"
+	],
+	"Hermes enabled: %d": [
+		"Hermes চালু: %d"
+	],
+	"Hide %s": [
+		"%s লুকান"
+	],
+	"Hide advanced": [
+		"উন্নত অপশন লুকান"
+	],
+	"Hide disabled": [
+		"নিষ্ক্রিয়গুলো লুকান"
+	],
+	"Hide disabled keys": [
+		"বন্ধ করা কী লুকান"
+	],
+	"Hide Joplin": [
+		"Joplin লুকান"
+	],
+	"Hide keyboard": [
+		"কীবোর্ড লুকান"
+	],
+	"Hide password": [
+		"পাসওয়ার্ড লুকান"
+	],
+	"Hide the AI Chat button": [
+		"AI চ্যাট বোতাম লুকান"
+	],
+	"Hides warning": [
+		"সতর্কবার্তা লুকায়"
+	],
+	"Highlight": [
+		"হাইলাইট"
+	],
+	"Home": [
+		"হোম"
+	],
+	"Horizontal Rule": [
+		"অনুভূমিক রেখা"
+	],
+	"How conflict resolution works": [
+		""
+	],
+	"HTML": [
+		"HTML"
+	],
+	"HTML Directory": [
+		"HTML ডিরেক্টরি"
+	],
+	"HTML document": [
+		"HTML ডকুমেন্ট"
+	],
+	"HTML File": [
+		"HTML ফাইল"
+	],
+	"Hyperlink": [
+		"হাইপারলিংক"
+	],
+	"Icon": [
+		"আইকন"
+	],
+	"ID": [
+		"ID"
+	],
+	"Idle": [
+		"চলছে না"
+	],
+	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
+		"কোনো ছবির অ্যাটাচমেন্ট যদি নিজস্ব লাইনে থাকে এবং তার পরে একটি ফাঁকা লাইন থাকে, তবে সেটি তার Markdown সোর্সের ঠিক নিচে দেখানো হবে।"
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		"কোনো ফাইল অনুপস্থিত বলে জানানো হলে, সংশ্লিষ্ট সব অ্যাটাচমেন্ট এই ডিভাইসে ডাউনলোড করে আবার চেষ্টা করুন।"
+	],
+	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"চালু থাকলে, HTML নোট খোলার সময় নোটটিকে Markdown-এ রূপান্তরের প্রস্তাব দেখানো হবে।"
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		"ফিঙ্গারপ্রিন্টটি প্রাপকের সেটিংসে দেখানো ফিঙ্গারপ্রিন্টের সাথে না মিললে, তাকে শেয়ারের প্রাপক হিসেবে যোগ করবেন না।"
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
+		"আপনি যদি AI ফিচার ব্যবহার করতে না চান, তবে টুলবারের বোতামটি লুকিয়ে রাখতে পারেন:"
+	],
+	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
+		"আপনি যদি ইতিমধ্যে অনুমোদন দিয়ে থাকেন, তবে অ্যাপ্লিকেশনটি Joplin Cloud-এর সাথে সিঙ্ক হওয়া পর্যন্ত অপেক্ষা করুন।"
+	],
+	"Ignore": [
+		"উপেক্ষা করুন"
+	],
+	"Ignore TLS certificate errors": [
+		"TLS সার্টিফিকেটের ত্রুটি উপেক্ষা করুন"
+	],
+	"Ignored items that cannot be synchronised": [
+		"সিঙ্ক করা যায় না এমন উপেক্ষিত আইটেম"
+	],
+	"Images": [
+		"ছবি"
+	],
+	"Import": [
+		"ইমপোর্ট"
+	],
+	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
+		"টেক্সট ফাইল (%s) থেকে একটি নোট ইমপোর্ট করুন। নোটটি '%s' নোটবুকে ইমপোর্ট করা হবে।"
+	],
+	"Import and Export": [
+		"ইমপোর্ট ও এক্সপোর্ট"
+	],
+	"Import anyway": [
+		"তবুও ইমপোর্ট করুন"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"ইমপোর্ট ব্যর্থ হয়েছে। নিশ্চিত করুন যে একটি %s ফাইল নির্বাচন করা হয়েছে।\nবিস্তারিত: %s"
+	],
+	"Import from JEX": [
+		"JEX থেকে ইমপোর্ট করুন"
+	],
+	"Import from text file": [
+		"টেক্সট ফাইল থেকে ইমপোর্ট করুন"
+	],
+	"Import notes from a JEX (Joplin Export) file.": [
+		"একটি JEX (Joplin Export) ফাইল থেকে নোট ইমপোর্ট করুন।"
+	],
+	"Import or export your data": [
+		"আপনার ডেটা ইমপোর্ট বা এক্সপোর্ট করুন"
+	],
+	"Import...": [
+		"ইমপোর্ট করুন..."
+	],
+	"Imported Notes": [
+		"ইমপোর্ট করা নোট"
+	],
+	"Imported successfully!": [
+		"সফলভাবে ইমপোর্ট হয়েছে!"
+	],
+	"Importing from \"%s\" as \"%s\" format. Please wait...": [
+		"\"%s\" থেকে \"%s\" ফরম্যাটে ইমপোর্ট করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন..."
+	],
+	"Importing notes...": [
+		"নোট ইমপোর্ট করা হচ্ছে..."
+	],
+	"Importing...": [
+		"ইমপোর্ট করা হচ্ছে..."
+	],
+	"Imports data into Joplin.": [
+		"Joplin-এ ডেটা ইমপোর্ট করে।"
+	],
+	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
+		"\"ম্যানুয়াল\" মোডে অ্যাটাচমেন্টগুলো শুধু ক্লিক করলেই ডাউনলোড হয়। \"স্বয়ংক্রিয়\" মোডে নোট খুললে ডাউনলোড হয়। \"সবসময়\" মোডে নোট খোলা হোক বা না হোক, সব অ্যাটাচমেন্ট ডাউনলোড হয়।"
+	],
+	"In a notebook shared without encryption": [
+		"এনক্রিপশন ছাড়া শেয়ার করা একটি নোটবুকে"
+	],
+	"In a shared notebook": [
+		"একটি শেয়ার করা নোটবুকে"
+	],
+	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
+		"যেকোনো কমান্ডে নোট বা নোটবুককে শিরোনাম বা ID দিয়ে, অথবা বর্তমানে নির্বাচিত নোট বা নোটবুকের জন্য যথাক্রমে `$n` বা `$b` শর্টকাট দিয়ে উল্লেখ করা যায়। বর্তমানে নির্বাচিত আইটেম বোঝাতে `$c` ব্যবহার করা যায়।"
+	],
+	"In notebook %s, shared without encryption": [
+		"এনক্রিপশন ছাড়া শেয়ার করা %s নোটবুকে"
+	],
+	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
+		"এটি করতে আপনার পুরো ডেটা এনক্রিপ্ট ও সিঙ্ক করতে হবে, তাই রাতভর চালিয়ে রাখাই ভালো।\n\nশুরু করতে নিচের নির্দেশনাগুলো অনুসরণ করুন:\n\n1. আপনার সব ডিভাইস সিঙ্ক করুন।\n2. \"%s\"-এ ক্লিক করুন।\n3. পুরোপুরি শেষ হওয়া পর্যন্ত চলতে দিন। চলার সময় কনফ্লিক্ট এড়াতে অন্য ডিভাইসে কোনো নোট পরিবর্তন করবেন না।\n4. এই ডিভাইসে সিঙ্ক শেষ হলে, অন্য সব ডিভাইস সিঙ্ক করুন এবং পুরোপুরি শেষ হতে দিন।\n\nগুরুত্বপূর্ণ: এটি শুধু একটি ডিভাইসে একবারই চালাতে হবে।"
+	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"সিঙ্ক করতে অনুগ্রহ করে আপনার অ্যাপ্লিকেশনটি %s সংস্করণে আপগ্রেড করুন"
+	],
+	"In order to synchronise, please upgrade your application to version %s+": [
+		"সিঙ্ক করতে অনুগ্রহ করে আপনার অ্যাপ্লিকেশনটি %s+ সংস্করণে আপগ্রেড করুন"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"সিঙ্ক করতে অনুগ্রহ করে আপনার অ্যাপ্লিকেশনটি %s সংস্করণে আপগ্রেড করুন। Joplin আপডেটের তথ্য চেক করতে পারেনি।"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"সিঙ্ক করতে অনুগ্রহ করে আপনার অ্যাপ্লিকেশনটি %s সংস্করণে আপগ্রেড করুন: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"সিঙ্ক করতে অনুগ্রহ করে আপনার অ্যাপ্লিকেশনটি %s সংস্করণে আপগ্রেড করুন: %s অথবা আপনার প্যাকেজ ম্যানেজার দিয়ে আপডেট করুন"
+	],
+	"In order to use file system synchronisation your permission to write to external storage is required.": [
+		"ফাইল সিস্টেম সিঙ্ক ব্যবহার করতে এক্সটার্নাল স্টোরেজে লেখার অনুমতি প্রয়োজন।"
+	],
+	"In order to use the web clipper, you need to do the following:": [
+		"Web Clipper ব্যবহার করতে আপনাকে নিচের কাজগুলো করতে হবে:"
+	],
+	"In progress": [
+		"চলছে"
+	],
+	"In published notebook %s": [
+		"প্রকাশিত %s নোটবুকে"
+	],
+	"In: %s": [
+		"নোটবুক: %s"
+	],
+	"Incoming shares:": [
+		"প্রাপ্ত শেয়ার:"
+	],
+	"Incompatible": [
+		"অসামঞ্জস্যপূর্ণ"
+	],
+	"Incomplete": [
+		"অসম্পন্ন"
+	],
+	"Incomplete to-do": [
+		"অসম্পন্ন টু-ডু"
+	],
+	"Incorrect public key.": [
+		"পাবলিক কী সঠিক নয়।"
+	],
+	"Increase indent level": [
+		"ইনডেন্ট বাড়ান"
+	],
+	"Indent less": [
+		"ইনডেন্ট কমান"
+	],
+	"Indent more": [
+		"ইনডেন্ট বাড়ান"
+	],
+	"Index notes for AI search": [
+		"AI সার্চের জন্য নোট ইনডেক্স করুন"
+	],
+	"Indexed notes:": [
+		"ইনডেক্স করা নোট:"
+	],
+	"Indexer:": [
+		"ইনডেক্সার:"
+	],
+	"Indexing is disabled": [
+		"ইনডেক্সিং বন্ধ আছে"
+	],
+	"Indexing…": [
+		"ইনডেক্স করা হচ্ছে…"
+	],
+	"Info": [
+		"তথ্য"
+	],
+	"Information": [
+		"তথ্য"
+	],
+	"Inline Code": [
+		"ইনলাইন কোড"
+	],
+	"Insert": [
+		"সন্নিবেশ"
+	],
+	"Insert column left": [
+		"বাঁয়ে কলাম যোগ করুন"
+	],
+	"Insert column right": [
+		"ডানে কলাম যোগ করুন"
+	],
+	"Insert Hyperlink": [
+		"হাইপারলিংক যোগ করুন"
+	],
+	"Insert row above": [
+		"উপরে সারি যোগ করুন"
+	],
+	"Insert row below": [
+		"নিচে সারি যোগ করুন"
+	],
+	"Insert table": [
+		"টেবিল যোগ করুন"
+	],
+	"Insert time": [
+		"সময় যোগ করুন"
+	],
+	"Install": [
+		"ইনস্টল করুন"
+	],
+	"Install from file": [
+		"ফাইল থেকে ইনস্টল করুন"
+	],
+	"Installed": [
+		"ইনস্টল করা"
+	],
+	"Installed (%d):": [
+		"ইনস্টল করা (%d):"
+	],
+	"Installing...": [
+		"ইনস্টল করা হচ্ছে..."
+	],
+	"Invalid": [
+		"সঠিক নয়"
+	],
+	"Invalid %s: %s.": [
+		"%s সঠিক নয়: %s।"
+	],
+	"Invalid answer: %s": [
+		"উত্তরটি সঠিক নয়: %s"
+	],
+	"Invalid command: \"%s\"": [
+		"কমান্ডটি সঠিক নয়: \"%s\""
+	],
+	"Invalid format. E.g.: 48.8581372, 2.2926735": [
+		"ফরম্যাট সঠিক নয়। যেমন: 48.8581372, 2.2926735"
+	],
+	"Invalid master password": [
+		"মাস্টার পাসওয়ার্ড সঠিক নয়"
+	],
+	"Invalid option value: \"%s\". Possible values are: %s.": [
+		"অপশনের মান সঠিক নয়: \"%s\"। সম্ভাব্য মানগুলো হলো: %s।"
+	],
+	"Invalid password": [
+		"পাসওয়ার্ড সঠিক নয়"
+	],
+	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
+		"পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন। পাসওয়ার্ড ভুলে গেলে আপনাকে এটি রিসেট করতে হবে।"
+	],
+	"Invalid plugin manifest: %s": [
+		"প্লাগইন ম্যানিফেস্ট সঠিক নয়: %s"
+	],
+	"Invalid public-private key pair": [
+		"পাবলিক-প্রাইভেট কী পেয়ার সঠিক নয়"
+	],
+	"iOS version: %s": [
+		"iOS সংস্করণ: %s"
+	],
+	"Italic": [
+		"ইটালিক"
+	],
+	"Item": [
+		"আইটেম"
+	],
+	"Item \"%s\" could not be downloaded: %s": [
+		"\"%s\" আইটেমটি ডাউনলোড করা যায়নি: %s"
+	],
+	"Item upload has been disabled.": [
+		"আইটেম আপলোড বন্ধ করে দেওয়া হয়েছে।"
+	],
+	"Item upload will be disabled in %s.": [
+		"%s পরে আইটেম আপলোড বন্ধ হয়ে যাবে।"
+	],
+	"Items": [
+		"আইটেম"
+	],
+	"Items that cannot be decrypted": [
+		"যেসব আইটেম ডিক্রিপ্ট করা যায় না"
+	],
+	"Items that cannot be synchronised": [
+		"যেসব আইটেম সিঙ্ক করা যায় না"
+	],
+	"Items with error: %s": [
+		"ত্রুটিযুক্ত আইটেম: %s"
+	],
+	"Join us on %s": [
+		"%s-এ আমাদের সাথে যোগ দিন"
+	],
+	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
+		"Joplin বিভিন্ন প্রোভাইডারের মাধ্যমে আপনার নোট সিঙ্ক করতে পারে। নিচের তালিকা থেকে একটি বেছে নিন।"
+	],
+	"Joplin Cloud": [
+		"Joplin Cloud"
+	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (বিটা)"
+	],
+	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
+		"Joplin Cloud AI-এর জন্য Joplin Cloud সিঙ্ক প্রয়োজন। অন্য একটি প্রোভাইডার বেছে নিন অথবা Joplin Cloud সিঙ্ক আবার চালু করুন।"
+	],
+	"Joplin Cloud Login": [
+		"Joplin Cloud লগইন"
+	],
+	"Joplin Desktop": [
+		"Joplin Desktop"
+	],
+	"Joplin doesn't recognise the %s extension. Opening this file could be dangerous. What would you like to do?": [
+		"Joplin %s এক্সটেনশনটি চিনতে পারছে না। এই ফাইলটি খোলা বিপজ্জনক হতে পারে। আপনি কী করতে চান?"
+	],
+	"Joplin Export Directory": [
+		"Joplin এক্সপোর্ট ডিরেক্টরি"
+	],
+	"Joplin Export File": [
+		"Joplin এক্সপোর্ট ফাইল"
+	],
+	"Joplin failed to decrypt these items multiple times, possibly because they are corrupted or too large. These items will remain on the device but Joplin will no longer attempt to decrypt them.": [
+		"Joplin এই আইটেমগুলো বেশ কয়েকবার ডিক্রিপ্ট করতে ব্যর্থ হয়েছে, সম্ভবত এগুলো ক্ষতিগ্রস্ত বা খুব বড়। আইটেমগুলো ডিভাইসে থেকে যাবে, তবে Joplin আর এগুলো ডিক্রিপ্ট করার চেষ্টা করবে না।"
+	],
+	"Joplin Forum": [
+		"Joplin ফোরাম"
+	],
+	"Joplin is already running.": [
+		"Joplin ইতিমধ্যে চলছে।"
+	],
+	"Joplin Mobile": [
+		"Joplin Mobile"
+	],
+	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
+		"আপনার %s অ্যাকাউন্ট অ্যাক্সেস করতে এবং এর সাথে ডেটা সিঙ্ক করতে Joplin-এর আপনার অনুমতি প্রয়োজন।"
+	],
+	"Joplin Server": [
+		"Joplin Server"
+	],
+	"Joplin Server (SAML)": [
+		"Joplin Server (SAML)"
+	],
+	"Joplin Server Business": [
+		"Joplin Server Business"
+	],
+	"Joplin Server email": [
+		"Joplin Server ইমেইল"
+	],
+	"Joplin Server Login": [
+		"Joplin Server লগইন"
+	],
+	"Joplin Server password": [
+		"Joplin Server পাসওয়ার্ড"
+	],
+	"Joplin Server URL": [
+		"Joplin Server URL"
+	],
+	"Joplin SSO Authentication": [
+		"Joplin SSO অথেনটিকেশন"
+	],
+	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
+		"নোট যেখানে সংরক্ষণ বা তৈরি করা হয়, Joplin সেই লোকেশন সংরক্ষণ করতে পারে। আপনি কি এটি চালু করতে চান? সেটিংস থেকে যেকোনো সময় এটি পরিবর্তন করা যাবে।"
+	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		"নিরাপত্তার কারণে Joplin টিম নিচের প্লাগইনগুলো বন্ধ করে দিয়েছে, তাই Joplin রিস্টার্ট করা হয়েছে: %s\n\nআমরা এগুলো আনইনস্টল করার পরামর্শ দিচ্ছি।"
+	],
+	"Joplin Web App": [
+		"Joplin Web App"
+	],
+	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
+		"Joplin Web Clipper দিয়ে আপনার ব্রাউজার থেকে ওয়েব পেজ ও স্ক্রিনশট Joplin-এ সংরক্ষণ করা যায়।"
+	],
+	"Joplin website": [
+		"Joplin ওয়েবসাইট"
+	],
+	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Joplin-এর নিজস্ব সিঙ্ক সার্ভিস। এর মাধ্যমে নোট প্রকাশ করা বা অন্যদের সাথে মিলে নোটবুকে কাজ করার মতো Joplin-এর বিশেষ ফিচারগুলোও ব্যবহার করা যায়।"
+	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep encryption enabled": [
+		"এনক্রিপশন চালু রাখুন"
+	],
+	"Keep it enabled": [
+		"চালু রাখুন"
+	],
+	"Keep note history for": [
+		"নোটের ইতিহাস রাখার সময়কাল"
+	],
+	"Keep notes in the trash for": [
+		"ট্র্যাশে নোট রাখার সময়কাল"
+	],
+	"Key changed. Click to re-verify": [
+		"কী পরিবর্তিত হয়েছে। আবার যাচাই করতে ক্লিক করুন"
+	],
+	"Key pair is not valid.": [
+		"কী পেয়ারটি সঠিক নয়।"
+	],
+	"Key upgrade": [
+		"কী আপগ্রেড"
+	],
+	"Keyboard Mode": [
+		"কীবোর্ড মোড"
+	],
+	"Keyboard Shortcut": [
+		"কীবোর্ড শর্টকাট"
+	],
+	"Keyboard Shortcuts": [
+		"কীবোর্ড শর্টকাট"
+	],
+	"Keychain Supported: %s": [
+		"Keychain সাপোর্ট: %s"
+	],
+	"KEYS": [
+		"কী"
+	],
+	"Keys that need upgrading": [
+		"যেসব কী আপগ্রেড করা প্রয়োজন"
+	],
+	"Label": [
+		"লেবেল"
+	],
+	"Landscape": [
+		"ল্যান্ডস্কেপ"
+	],
+	"Language": [
+		"ভাষা"
+	],
+	"Language, date format": [
+		"ভাষা, তারিখের ফরম্যাট"
+	],
+	"Large": [
+		"বড়"
+	],
+	"Last error: %s": [
+		"সর্বশেষ ত্রুটি: %s"
+	],
+	"Last used": [
+		"সর্বশেষ ব্যবহৃত"
+	],
+	"Later": [
+		"পরে"
+	],
+	"Latitude": [
+		"অক্ষাংশ"
+	],
+	"Layout": [
+		"লেআউট"
+	],
+	"Layout button sequence": [
+		"লেআউট বোতামের ক্রম"
+	],
+	"Learn more": [
+		"আরও জানুন"
+	],
+	"Leave it blank to download the language files from the default website": [
+		"ডিফল্ট ওয়েবসাইট থেকে ভাষার ফাইল ডাউনলোড করতে এটি ফাঁকা রাখুন"
+	],
+	"Leave notebook": [
+		"নোটবুক ছেড়ে দিন"
+	],
+	"Leave notebook...": [
+		"নোটবুক ছেড়ে দিন..."
+	],
+	"Legal": [
+		"Legal"
+	],
+	"Letter": [
+		"Letter"
+	],
+	"Light": [
+		"লাইট"
+	],
+	"Like any software you install, plugins can potentially cause security issues or data loss.": [
+		"যেকোনো সফটওয়্যারের মতোই, প্লাগইনও নিরাপত্তা সমস্যা বা ডেটা হারানোর কারণ হতে পারে।"
+	],
+	"Lines": [
+		"লাইন"
+	],
+	"Link": [
+		"লিংক"
+	],
+	"Link created!": [
+		"লিংক তৈরি হয়েছে!",
+		"লিংকগুলো তৈরি হয়েছে!"
+	],
+	"Link description": [
+		"লিংকের বিবরণ"
+	],
+	"Link has been copied to clipboard!": [
+		"লিংক ক্লিপবোর্ডে কপি করা হয়েছে!",
+		"লিংকগুলো ক্লিপবোর্ডে কপি করা হয়েছে!"
+	],
+	"Link text": [
+		"লিংকের টেক্সট"
+	],
+	"Link to note": [
+		"নোটের লিংক"
+	],
+	"Link to note...": [
+		"নোটের লিংক যোগ করুন..."
+	],
+	"Linked item": [
+		"লিংক করা আইটেম"
+	],
+	"Links": [
+		"লিংক"
+	],
+	"List item": [
+		"তালিকার আইটেম"
+	],
+	"Loaded": [
+		"লোড হয়েছে"
+	],
+	"Loading...": [
+		"লোড হচ্ছে..."
+	],
+	"Loading…": [
+		"লোড হচ্ছে…"
+	],
+	"Local only": [
+		"শুধু লোকাল"
+	],
+	"Location": [
+		"লোকেশন"
+	],
+	"Lock all notes": [
+		"সব নোট লক করুন"
+	],
+	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
+		"লক ফাইলটি ইতিমধ্যে ব্যবহৃত হচ্ছে। আপনি যদি নিশ্চিত থাকেন যে কোনো সিঙ্ক চলছে না, তবে \"%s\"-এ থাকা লক ফাইলটি মুছে ফেলে কাজটি আবার শুরু করতে পারেন।"
+	],
+	"Lock these notes": [
+		"এই নোটগুলো লক করুন"
+	],
+	"Lock this note": [
+		"এই নোটটি লক করুন"
+	],
+	"Locked": [
+		"লক করা"
+	],
+	"Locked note": [
+		"লক করা নোট"
+	],
+	"Locked notes cannot be opened in an external editor": [
+		"লক করা নোট এক্সটার্নাল এডিটরে খোলা যায় না"
+	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
+		"নোট লক করতে নোট লকের পাসওয়ার্ড প্রয়োজন, যা এখনও সেটআপ করা হয়নি। এখনই সেটআপ করবেন?"
+	],
+	"Log": [
+		"লগ"
+	],
+	"Log in with your web browser": [
+		"আপনার ওয়েব ব্রাউজার দিয়ে লগ ইন করুন"
+	],
+	"Login to Joplin Cloud.": [
+		"Joplin Cloud-এ লগ ইন করুন।"
+	],
+	"Login with Dropbox": [
+		"Dropbox দিয়ে লগ ইন করুন"
+	],
+	"Login with OneDrive": [
+		"OneDrive দিয়ে লগ ইন করুন"
+	],
+	"Logout": [
+		"লগ আউট"
+	],
+	"Logs, profiles, sync status": [
+		"লগ, প্রোফাইল, সিঙ্কের অবস্থা"
+	],
+	"Longitude": [
+		"দ্রাঘিমাংশ"
+	],
+	"Make a donation": [
+		"অনুদান দিন"
+	],
+	"Manage": [
+		"পরিচালনা করুন"
+	],
+	"Manage capabilities": [
+		"AI-এর অনুমতি পরিচালনা করুন"
+	],
+	"Manage master password": [
+		"মাস্টার পাসওয়ার্ড পরিচালনা করুন"
+	],
+	"Manage master password...": [
+		"মাস্টার পাসওয়ার্ড পরিচালনা করুন..."
+	],
+	"Manage multiple users": [
+		"একাধিক ব্যবহারকারী পরিচালনা করুন"
+	],
+	"Manage password": [
+		"পাসওয়ার্ড পরিচালনা করুন"
+	],
+	"Manage profiles": [
+		"প্রোফাইল পরিচালনা করুন"
+	],
+	"Manage shared notebooks": [
+		"শেয়ার করা নোটবুক পরিচালনা করুন"
+	],
+	"Manage this server's license from the [admin dashboard](%s).": [
+		"[অ্যাডমিন ড্যাশবোর্ড](%s) থেকে এই সার্ভারের লাইসেন্স পরিচালনা করুন।"
+	],
+	"Manage toolbar options": [
+		"টুলবারের অপশন পরিচালনা করুন"
+	],
+	"Manage your plugins": [
+		"আপনার প্লাগইন পরিচালনা করুন"
+	],
+	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
+		"আপনার প্রোফাইলগুলো পরিচালনা করুন। প্রোফাইলের নাম পরিবর্তন বা মুছে ফেলতে পারবেন। সক্রিয় প্রোফাইল মুছে ফেলা যায় না।"
+	],
+	"Manages E2EE configuration. Commands are `enable`, `re-enable`, `disable`, `decrypt`, `status`, `public-key`, `decrypt-file`, and `target-status`.": [
+		"E2EE কনফিগারেশন পরিচালনা করে। কমান্ডগুলো হলো `enable`, `re-enable`, `disable`, `decrypt`, `status`, `public-key`, `decrypt-file` এবং `target-status`।"
+	],
+	"Manual": [
+		"ম্যানুয়াল"
+	],
+	"Markdown": [
+		"Markdown"
+	],
+	"Markdown + Front Matter": [
+		"Markdown + Front Matter"
+	],
+	"Markdown editor": [
+		"Markdown এডিটর"
+	],
+	"Markdown editor: Highlight active line": [
+		"Markdown এডিটর: সক্রিয় লাইন হাইলাইট করুন"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Markdown এডিটর: ইন্টারঅ্যাক্টিভ টেবিল সম্পাদনা"
+	],
+	"Markdown editor: Render images": [
+		"Markdown এডিটর: ছবি দেখান"
+	],
+	"Markdown editor: Render markup in editor": [
+		"Markdown এডিটর: এডিটরে মার্কআপ রেন্ডার করুন"
+	],
+	"Marks a to-do as done.": [
+		"একটি টু-ডু সম্পন্ন হিসেবে চিহ্নিত করে।"
+	],
+	"Marks a to-do as non-completed.": [
+		"একটি টু-ডু অসম্পন্ন হিসেবে চিহ্নিত করে।"
+	],
+	"Markup": [
+		"মার্কআপ"
+	],
+	"Master Key %s": [
+		"মাস্টার কী %s"
+	],
+	"Master password": [
+		"মাস্টার পাসওয়ার্ড"
+	],
+	"Master password status:": [
+		"মাস্টার পাসওয়ার্ডের অবস্থা:"
+	],
+	"Master password:": [
+		"মাস্টার পাসওয়ার্ড:"
+	],
+	"match case": [
+		"বড়/ছোট হাতের অক্ষর মেলান"
+	],
+	"Math": [
+		"গণিত"
+	],
+	"Max concurrent connections": [
+		"একসাথে সর্বোচ্চ সংযোগ"
+	],
+	"Max Item Size": [
+		"আইটেমের সর্বোচ্চ আকার"
+	],
+	"Max note or attachment size": [
+		"নোট বা অ্যাটাচমেন্টের সর্বোচ্চ আকার"
+	],
+	"Max Total Size": [
+		"মোট সর্বোচ্চ আকার"
+	],
+	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
+		"MCP-র জন্য Web Clipper সার্ভিস প্রয়োজন। সেটিংস → Web Clipper থেকে এটি চালু করুন।"
+	],
+	"Media player, math, diagrams, table of contents": [
+		"মিডিয়া প্লেয়ার, গণিত, ডায়াগ্রাম, সূচিপত্র"
+	],
+	"Medium": [
+		"মাঝারি"
+	],
+	"Migrate": [
+		"স্থানান্তর করুন"
+	],
+	"Migrate locked notes": [
+		"লক করা নোট স্থানান্তর করুন"
+	],
+	"Migrate your locked notes": [
+		"আপনার লক করা নোটগুলো স্থানান্তর করুন"
+	],
+	"Minimise": [
+		"মিনিমাইজ করুন"
+	],
+	"Missing camera permission": [
+		"ক্যামেরার অনুমতি নেই"
+	],
+	"Missing keys": [
+		"অনুপস্থিত কী"
+	],
+	"Missing Master Keys": [
+		"অনুপস্থিত মাস্টার কী"
+	],
+	"Missing master password": [
+		"মাস্টার পাসওয়ার্ড দেওয়া হয়নি"
+	],
+	"Missing permission to record audio.": [
+		"অডিও রেকর্ড করার অনুমতি নেই।"
+	],
+	"Missing required argument: %s": [
+		"প্রয়োজনীয় আর্গুমেন্ট নেই: %s"
+	],
+	"Missing required flag value: %s": [
+		"প্রয়োজনীয় ফ্ল্যাগের মান নেই: %s"
+	],
+	"Mobile data - auto-sync disabled": [
+		"মোবাইল ডেটা - অটো-সিঙ্ক বন্ধ"
+	],
+	"Model": [
+		"মডেল"
+	],
+	"Model:": [
+		"মডেল:"
+	],
+	"More info": [
+		"আরও তথ্য"
+	],
+	"More information": [
+		"আরও তথ্য"
+	],
+	"More than one item match \"%s\". Please narrow down your query.": [
+		"\"%s\"-এর সাথে একাধিক আইটেম মেলে। অনুগ্রহ করে আপনার সার্চ আরও নির্দিষ্ট করুন।"
+	],
+	"Most plugins have source code available for review on the plugin website.": [
+		"বেশিরভাগ প্লাগইনের সোর্স কোড প্লাগইন ওয়েবসাইটে পর্যালোচনার জন্য পাওয়া যায়।"
+	],
+	"Move %d note to notebook \"%s\"?": [
+		"%dটি নোট \"%s\" নোটবুকে সরাবেন?",
+		"%dটি নোট \"%s\" নোটবুকে সরাবেন?"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"%dটি নোটবুক ট্র্যাশে সরাবেন?\n\nএই নোটবুকগুলোর ভেতরের সব নোট ও সাব-নোটবুকও ট্র্যাশে সরানো হবে।"
+	],
+	"Move %s down": [
+		"%s নিচে সরান"
+	],
+	"Move %s up": [
+		"%s উপরে সরান"
+	],
+	"Move column left": [
+		"কলাম বাঁয়ে সরান"
+	],
+	"Move column right": [
+		"কলাম ডানে সরান"
+	],
+	"Move down": [
+		"নিচে সরান"
+	],
+	"Move left": [
+		"বাঁয়ে সরান"
+	],
+	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
+		"\"%s\" নোটবুকটি ট্র্যাশে সরাবেন?\n\nএই নোটবুকের ভেতরের সব নোট ও সাব-নোটবুকও ট্র্যাশে সরানো হবে।"
+	],
+	"Move right": [
+		"ডানে সরান"
+	],
+	"Move row down": [
+		"সারি নিচে সরান"
+	],
+	"Move row up": [
+		"সারি উপরে সরান"
+	],
+	"Move to notebook": [
+		"নোটবুকে সরান"
+	],
+	"Move to notebook...": [
+		"নোটবুকে সরান..."
+	],
+	"Move to notebook:": [
+		"নোটবুকে সরান:"
+	],
+	"Move up": [
+		"উপরে সরান"
+	],
+	"Moves the given <item> to [notebook]": [
+		"নির্দিষ্ট <item>-কে [notebook]-এ সরায়"
+	],
+	"n": [
+		"n"
+	],
+	"N": [
+		"N"
+	],
+	"Never resize": [
+		"কখনো আকার পরিবর্তন করবেন না"
+	],
+	"New attachment": [
+		"নতুন অ্যাটাচমেন্ট"
+	],
+	"New chat": [
+		"নতুন চ্যাট"
+	],
+	"New drawing": [
+		"নতুন ড্রয়িং"
+	],
+	"New group": [
+		"নতুন গ্রুপ"
+	],
+	"New invitations": [
+		"নতুন আমন্ত্রণ"
+	],
+	"New model available\nA new voice typing model is available. Do you want to download it?": [
+		"নতুন মডেল পাওয়া যাচ্ছে\nভয়েস টাইপিংয়ের একটি নতুন মডেল পাওয়া যাচ্ছে। আপনি কি এটি ডাউনলোড করতে চান?"
+	],
+	"New note": [
+		"নতুন নোট"
+	],
+	"New notebook": [
+		"নতুন নোটবুক"
+	],
+	"New Notebook": [
+		"নতুন নোটবুক"
+	],
+	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
+		"\"%s\" নামে নতুন নোটবুক তৈরি হবে এবং \"%s\" ফাইলটি এতে ইমপোর্ট করা হবে"
+	],
+	"New notebook title": [
+		"নতুন নোটবুকের শিরোনাম"
+	],
+	"New password": [
+		"নতুন পাসওয়ার্ড"
+	],
+	"New photo": [
+		"নতুন ছবি"
+	],
+	"New profile": [
+		"নতুন প্রোফাইল"
+	],
+	"New sub-notebook": [
+		"নতুন সাব-নোটবুক"
+	],
+	"New text card": [
+		"নতুন টেক্সট কার্ড"
+	],
+	"New to-do": [
+		"নতুন টু-ডু"
+	],
+	"New version: %s": [
+		"নতুন সংস্করণ: %s"
+	],
+	"New whiteboard": [
+		"নতুন হোয়াইটবোর্ড"
+	],
+	"next": [
+		"পরবর্তী"
+	],
+	"Next": [
+		"পরবর্তী"
+	],
+	"Next match": [
+		"পরবর্তী মিল"
+	],
+	"Nextcloud": [
+		"Nextcloud"
+	],
+	"Nextcloud password": [
+		"Nextcloud পাসওয়ার্ড"
+	],
+	"Nextcloud username": [
+		"Nextcloud ইউজারনেম"
+	],
+	"Nextcloud WebDAV URL": [
+		"Nextcloud WebDAV URL"
+	],
+	"no": [
+		"না"
+	],
+	"No": [
+		"না"
+	],
+	"No active notebook.": [
+		"কোনো সক্রিয় নোটবুক নেই।"
+	],
+	"No AI usage recorded yet.": [
+		"এখনও কোনো AI ব্যবহার রেকর্ড করা হয়নি।"
+	],
+	"No arrow": [
+		"তীর নেই"
+	],
+	"No attachments match your search.": [
+		"আপনার সার্চের সাথে কোনো অ্যাটাচমেন্ট মেলেনি।"
+	],
+	"No attachments!": [
+		"কোনো অ্যাটাচমেন্ট নেই!"
+	],
+	"No colour": [
+		"কোনো রং নেই"
+	],
+	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
+		"কোনো এমবেডিং মডেল ইনস্টল করা নেই। প্রথমবার ব্যবহারের সময় এটি স্বয়ংক্রিয়ভাবে ডাউনলোড হয় — অগ্রগতি দেখতে সেটিংস → AI দেখুন।"
+	],
+	"No matching results": [
+		"মিলে যাওয়া কোনো ফলাফল নেই"
+	],
+	"No new invitations": [
+		"কোনো নতুন আমন্ত্রণ নেই"
+	],
+	"No notebook has been specified.": [
+		"কোনো নোটবুক উল্লেখ করা হয়নি।"
+	],
+	"No notebook selected.": [
+		"কোনো নোটবুক নির্বাচন করা হয়নি।"
+	],
+	"No notes in here. Create one by clicking on \"New note\".": [
+		"এখানে কোনো নোট নেই। \"নতুন নোট\"-এ ক্লিক করে একটি তৈরি করুন।"
+	],
+	"No plugins are installed.": [
+		"কোনো প্লাগইন ইনস্টল করা নেই।"
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		"কোনো পাবলিক কী নেই। অনুগ্রহ করে \"%s\"-কে সেটিংস > এনক্রিপশন থেকে এনক্রিপশন চালু করতে বলুন।"
+	],
+	"No public-private key pair": [
+		"কোনো পাবলিক-প্রাইভেট কী পেয়ার নেই"
+	],
+	"No public-private key pair.": [
+		"কোনো পাবলিক-প্রাইভেট কী পেয়ার নেই।"
+	],
+	"No resources!": [
+		"কোনো রিসোর্স নেই!"
+	],
+	"No results": [
+		"কোনো ফলাফল নেই"
+	],
+	"No revision selected": [
+		"কোনো রিভিশন নির্বাচন করা হয়নি"
+	],
+	"No such command: %s": [
+		"এমন কোনো কমান্ড নেই: %s"
+	],
+	"No suggestions": [
+		"কোনো পরামর্শ নেই"
+	],
+	"No tab selected": [
+		"কোনো ট্যাব নির্বাচন করা হয়নি"
+	],
+	"No tags": [
+		"কোনো ট্যাগ নেই"
+	],
+	"No text editor is defined. Please set it using `config editor <editor-path>`": [
+		"কোনো টেক্সট এডিটর নির্ধারণ করা নেই। অনুগ্রহ করে `config editor <editor-path>` দিয়ে এটি সেট করুন"
+	],
+	"No updates available": [
+		"কোনো আপডেট নেই"
+	],
+	"No URL for SAML authentication set.": [
+		"SAML অথেনটিকেশনের জন্য কোনো URL সেট করা নেই।"
+	],
+	"No valid notebook is available. Please create or select a notebook and try again.": [
+		"কোনো বৈধ নোটবুক নেই। অনুগ্রহ করে একটি নোটবুক তৈরি বা নির্বাচন করে আবার চেষ্টা করুন।"
+	],
+	"None": [
+		"কোনোটিই নয়"
+	],
+	"Nord": [
+		"Nord"
+	],
+	"Normal": [
+		"সাধারণ"
+	],
+	"Not authenticated with %s. Please provide any missing credentials.": [
+		"%s-এ অথেনটিকেশন হয়নি। অনুগ্রহ করে প্রয়োজনীয় লগইন তথ্য দিন।"
+	],
+	"Not checked": [
+		"টিক দেওয়া নেই"
+	],
+	"Not downloaded": [
+		"ডাউনলোড হয়নি"
+	],
+	"Not generated": [
+		"তৈরি হয়নি"
+	],
+	"Not now": [
+		"এখন নয়"
+	],
+	"Not published": [
+		"প্রকাশিত নয়"
+	],
+	"Not set": [
+		"সেট করা নেই"
+	],
+	"Not started": [
+		"শুরু হয়নি"
+	],
+	"Not Used": [
+		"ব্যবহৃত হয়নি"
+	],
+	"note": [
+		"নোট"
+	],
+	"Note": [
+		"নোট"
+	],
+	"Note area growth factor": [
+		"নোট এলাকার বৃদ্ধির অনুপাত"
+	],
+	"Note attachments": [
+		"নোটের অ্যাটাচমেন্ট"
+	],
+	"Note attachments...": [
+		"নোটের অ্যাটাচমেন্ট..."
+	],
+	"Note body": [
+		"নোটের লেখা"
+	],
+	"Note does not exist: \"%s\". Create it?": [
+		"নোটটি নেই: \"%s\"। এটি তৈরি করবেন?"
+	],
+	"Note editor": [
+		"নোট এডিটর"
+	],
+	"Note has been saved.": [
+		"নোট সংরক্ষণ করা হয়েছে।"
+	],
+	"Note history": [
+		"নোটের ইতিহাস"
+	],
+	"Note History": [
+		"নোটের ইতিহাস"
+	],
+	"Note history has been deleted.": [
+		"নোটের ইতিহাস মুছে ফেলা হয়েছে।"
+	],
+	"Note indexing is turned off in Settings → AI.": [
+		"সেটিংস → AI-তে নোট ইনডেক্সিং বন্ধ করা আছে।"
+	],
+	"Note is not a to-do: \"%s\"": [
+		"নোটটি টু-ডু নয়: \"%s\""
+	],
+	"Note list": [
+		"নোটের তালিকা"
+	],
+	"Note list growth factor": [
+		"নোট তালিকার বৃদ্ধির অনুপাত"
+	],
+	"Note list style": [
+		"নোট তালিকার স্টাইল"
+	],
+	"Note lock": [
+		"নোট লক"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
+		"নোট লক ফিচারটি বন্ধ করায় নোট লকের পরিবর্তনগুলো বাতিল করা হয়েছে।"
+	],
+	"Note lock password": [
+		"নোট লকের পাসওয়ার্ড"
+	],
+	"Note lock password on the sync target": [
+		"সিঙ্ক টার্গেটে থাকা নোট লকের পাসওয়ার্ড"
+	],
+	"Note lock password on this device": [
+		"এই ডিভাইসের নোট লকের পাসওয়ার্ড"
+	],
+	"Note lock password, auto relock": [
+		"নোট লকের পাসওয়ার্ড, স্বয়ংক্রিয়ভাবে আবার লক"
+	],
+	"Note lock password:": [
+		"নোট লকের পাসওয়ার্ড:"
+	],
+	"Note not published: %s": [
+		"নোট প্রকাশিত হয়নি: %s"
+	],
+	"Note preview": [
+		"নোটের প্রিভিউ"
+	],
+	"Note properties": [
+		"নোটের বৈশিষ্ট্য"
+	],
+	"Note title": [
+		"নোটের শিরোনাম"
+	],
+	"Note viewer": [
+		"নোট ভিউয়ার"
+	],
+	"Note&book": [
+		"নোটবুক(&B)"
+	],
+	"Note: Does not work in all desktop environments.": [
+		"দ্রষ্টব্য: সব ডেস্কটপ পরিবেশে এটি কাজ করে না।"
+	],
+	"Note: When a note is shared, it will no longer be encrypted on the server.": [
+		"দ্রষ্টব্য: কোনো নোট শেয়ার করা হলে সেটি আর সার্ভারে এনক্রিপ্ট করা থাকবে না।"
+	],
+	"Notebook": [
+		"নোটবুক"
+	],
+	"Notebook list growth factor": [
+		"নোটবুক তালিকার বৃদ্ধির অনুপাত"
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		"\"%s\" ID-র নোটবুক পাওয়া যায়নি। নোটবুকটি এখনও লোকালি আছে কি না, অনুগ্রহ করে দেখুন।"
+	],
+	"Notebook: %s": [
+		"নোটবুক: %s"
+	],
+	"Notebook: %s (%s)": [
+		"নোটবুক: %s (%s)"
+	],
+	"Notebooks": [
+		"নোটবুক"
+	],
+	"Notebooks cannot be named \"%s\", which is a reserved title.": [
+		"নোটবুকের নাম \"%s\" রাখা যাবে না, কারণ এই নামটি অ্যাপের নিজস্ব ব্যবহারের জন্য সংরক্ষিত।"
+	],
+	"Notes": [
+		"নোট"
+	],
+	"Notes and settings are stored in: %s": [
+		"নোট ও সেটিংস এখানে সংরক্ষিত আছে: %s"
+	],
+	"Notes can only be created within a notebook.": [
+		"নোট শুধু কোনো নোটবুকের ভেতরেই তৈরি করা যায়।"
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		"নোট লক কী স্থানান্তর প্রয়োজন থাকা অবস্থায় নোট লক বা আনলক করা যাবে না।"
+	],
+	"Notifications": [
+		"নোটিফিকেশন"
+	],
+	"Numbered List": [
+		"নম্বরযুক্ত তালিকা"
+	],
+	"Obsidian Vault": [
+		"Obsidian ভল্ট"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"OCR সারিতে রাখা হয়েছে। এটি শেষ হওয়া পর্যন্ত অপেক্ষা করে আবার চেষ্টা করুন।"
+	],
+	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
+		"OCR এখনও শেষ হয়নি। অভিগম্য ডকুমেন্ট তৈরির আগে OCR শেষ হওয়া পর্যন্ত অপেক্ষা করুন।"
+	],
+	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
+		"অভিগম্য ডকুমেন্ট তৈরি করতে OCR চালাতে হবে। এতে কিছুটা সময় লাগতে পারে। আপনি কি চালিয়ে যেতে চান?"
+	],
+	"OCR: Clear cache and re-download language data files": [
+		"OCR: ক্যাশ মুছে ভাষার ডেটা ফাইল আবার ডাউনলোড করুন"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: অপটিক্যাল ক্যারেক্টার রিকগনিশন চালু করুন"
+	],
+	"OCR: Language data URL or path": [
+		"OCR: ভাষার ডেটার URL বা পাথ"
+	],
+	"OCR: PDF processing mode": [
+		"OCR: PDF প্রসেসিং মোড"
+	],
+	"OCR: Search in extracted content": [
+		"OCR: বের করা কনটেন্টে সার্চ করুন"
+	],
+	"OK": [
+		"ঠিক আছে"
+	],
+	"OLED Dark": [
+		"OLED ডার্ক"
+	],
+	"On %s: %s": [
+		"%s-এ: %s"
+	],
+	"on line": [
+		"লাইনে"
+	],
+	"One of your master keys use an obsolete encryption method.": [
+		"আপনার একটি মাস্টার কী পুরোনো এনক্রিপশন পদ্ধতি ব্যবহার করছে।"
+	],
+	"One or more encryption keys are stored in an unknown format.": [
+		"এক বা একাধিক এনক্রিপশন কী অজানা ফরম্যাটে সংরক্ষিত আছে।"
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		"এক বা একাধিক এনক্রিপশন কী অজানা ফরম্যাটে সংরক্ষিত আছে। আরও তথ্যের জন্য চাপুন।"
+	],
+	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
+		"এক বা একাধিক আইটেম বর্তমানে এনক্রিপ্ট করা আছে এবং আপনাকে হয়তো মাস্টার পাসওয়ার্ড দিতে হবে। এটি করতে `e2ee decrypt` লিখুন। আপনি যদি ইতিমধ্যে পাসওয়ার্ড দিয়ে থাকেন, তবে এনক্রিপ্ট করা আইটেমগুলো ব্যাকগ্রাউন্ডে ডিক্রিপ্ট হচ্ছে এবং শীঘ্রই পাওয়া যাবে।"
+	],
+	"One or more master keys need a password.": [
+		"এক বা একাধিক মাস্টার কী-র জন্য পাসওয়ার্ড প্রয়োজন।"
+	],
+	"OneDrive": [
+		"OneDrive"
+	],
+	"OneDrive Login": [
+		"OneDrive লগইন"
+	],
+	"OneNote Notebook": [
+		"OneNote নোটবুক"
+	],
+	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
+		"শুধু বর্তমান পাসওয়ার্ড ভুলে গেলেই এটি করুন। একটি নতুন পাসওয়ার্ড তৈরি হবে, এবং পুরোনো পাসওয়ার্ড দিয়ে লক করা সব নোট চিরতরে পড়ার অযোগ্য হয়ে যাবে।"
+	],
+	"Only one note can be printed at a time.": [
+		"একবারে শুধু একটি নোট প্রিন্ট করা যায়।"
+	],
+	"Open": [
+		"খুলুন"
+	],
+	"Open %s": [
+		"%s খুলুন"
+	],
+	"Open a note to start chatting.": [
+		"চ্যাট শুরু করতে একটি নোট খুলুন।"
+	],
+	"Open in external editor": [
+		"এক্সটার্নাল এডিটরে খুলুন"
+	],
+	"Open in new window": [
+		"নতুন উইন্ডোতে খুলুন"
+	],
+	"Open it": [
+		"এটি খুলুন"
+	],
+	"Open log": [
+		"লগ খুলুন"
+	],
+	"Open PDF viewer": [
+		"PDF ভিউয়ার খুলুন"
+	],
+	"Open primary app instance...": [
+		"প্রধান অ্যাপ ইনস্ট্যান্স খুলুন..."
+	],
+	"Open profile directory": [
+		"প্রোফাইল ডিরেক্টরি খুলুন"
+	],
+	"Open secondary app instance...": [
+		"দ্বিতীয় অ্যাপ ইনস্ট্যান্স খুলুন..."
+	],
+	"Open settings": [
+		"সেটিংস খুলুন"
+	],
+	"Open Source": [
+		"ওপেন সোর্স"
+	],
+	"Open sync wizard": [
+		"সিঙ্ক উইজার্ড খুলুন"
+	],
+	"Open Sync Wizard...": [
+		"সিঙ্ক উইজার্ড খুলুন..."
+	],
+	"Open-source licences": [
+		"ওপেন সোর্স লাইসেন্স"
+	],
+	"Open...": [
+		"খুলুন..."
+	],
+	"OpenAI-compatible": [
+		"OpenAI-সামঞ্জস্যপূর্ণ"
+	],
+	"Opening section %s": [
+		"%s বিভাগ খোলা হচ্ছে"
+	],
+	"Opens dropdown": [
+		"ড্রপডাউন খোলে"
+	],
+	"Opens note": [
+		"নোট খোলে"
+	],
+	"Opens notebook": [
+		"নোটবুক খোলে"
+	],
+	"Operation cancelled": [
+		"কাজটি বাতিল করা হয়েছে"
+	],
+	"Options": [
+		"অপশন"
+	],
+	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
+		"ABC কোড রেন্ডার করার সময় যে অপশনগুলো ব্যবহার করা হবে। এটি অবশ্যই একটি JSON5 অবজেক্ট হতে হবে। অপশনের সম্পূর্ণ তালিকা এখানে পাওয়া যাবে: %s"
+	],
+	"Ordered list": [
+		"নম্বরযুক্ত তালিকা"
+	],
+	"Other": [
+		"অন্যান্য"
+	],
+	"Other applications...": [
+		"অন্যান্য অ্যাপ্লিকেশন..."
+	],
+	"Other sync options": [
+		"সিঙ্কের অন্যান্য অপশন"
+	],
+	"Output format: %s": [
+		"আউটপুট ফরম্যাট: %s"
+	],
+	"Page orientation for PDF export": [
+		"PDF এক্সপোর্টের পৃষ্ঠার দিক"
+	],
+	"Page size for PDF export": [
+		"PDF এক্সপোর্টের পৃষ্ঠার আকার"
+	],
+	"Panel \"%s\" is visible": [
+		"\"%s\" প্যানেল দেখা যাচ্ছে"
+	],
+	"Panel %s is hidden": [
+		"%s প্যানেল লুকানো আছে"
+	],
+	"Password": [
+		"পাসওয়ার্ড"
+	],
+	"Password cannot be empty": [
+		"পাসওয়ার্ড খালি রাখা যাবে না"
+	],
+	"Password setup": [
+		"পাসওয়ার্ড সেটআপ"
+	],
+	"Password:": [
+		"পাসওয়ার্ড:"
+	],
+	"Passwords do not match": [
+		"পাসওয়ার্ড মেলেনি"
+	],
+	"Passwords do not match!": [
+		"পাসওয়ার্ড মেলেনি!"
+	],
+	"Paste": [
+		"পেস্ট করুন"
+	],
+	"Paste as Markdown": [
+		"Markdown হিসেবে পেস্ট করুন"
+	],
+	"Paste as text": [
+		"টেক্সট হিসেবে পেস্ট করুন"
+	],
+	"Path:": [
+		"পাথ:"
+	],
+	"PDF": [
+		"PDF"
+	],
+	"PDF File": [
+		"PDF ফাইল"
+	],
+	"Per user. Minimum of 2 users.": [
+		"প্রতি ব্যবহারকারী। কমপক্ষে 2 জন ব্যবহারকারী।"
+	],
+	"Permanently delete note": [
+		"নোট স্থায়ীভাবে মুছে ফেলুন"
+	],
+	"Permanently delete note \"%s\"?": [
+		"\"%s\" নোটটি স্থায়ীভাবে মুছে ফেলবেন?"
+	],
+	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
+		"\"%s\" নোটবুকটি স্থায়ীভাবে মুছে ফেলবেন?\n\nএই নোটবুকের ভেতরের সব নোট ও সাব-নোটবুক স্থায়ীভাবে মুছে ফেলা হবে।"
+	],
+	"Permanently delete this note?": [
+		"এই নোটটি স্থায়ীভাবে মুছে ফেলবেন?",
+		"এই %dটি নোট স্থায়ীভাবে মুছে ফেলবেন?"
+	],
+	"Permanently deletes the notebook, skipping the trash.": [
+		"ট্র্যাশে না পাঠিয়ে নোটবুকটি স্থায়ীভাবে মুছে ফেলে।"
+	],
+	"Photo %d": [
+		"ছবি %d"
+	],
+	"Plain text": [
+		"সাধারণ টেক্সট"
+	],
+	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
+		"এগিয়ে যেতে \"%s\"-এ ক্লিক করুন, অথবা নিচের \"%s\" তালিকায় পাসওয়ার্ডগুলো সেট করুন।"
+	],
+	"Please confirm that you would like to re-encrypt your complete database.": [
+		"অনুগ্রহ করে নিশ্চিত করুন যে আপনি আপনার সম্পূর্ণ ডেটাবেস আবার এনক্রিপ্ট করতে চান।"
+	],
+	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
+		"এই সার্ভারকে সীমার মধ্যে আনতে অনুগ্রহ করে [অ্যাডমিন ড্যাশবোর্ড](%s) থেকে কিছু ব্যবহারকারীকে নিষ্ক্রিয় করুন।"
+	],
+	"Please enter your password in the master key list below before upgrading the key.": [
+		"কী আপগ্রেড করার আগে অনুগ্রহ করে নিচের মাস্টার কী তালিকায় আপনার পাসওয়ার্ড দিন।"
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"অনুগ্রহ করে নিশ্চিত হোন যে আপনার পাসওয়ার্ডটি মনে থাকবে। হারিয়ে গেলে এটি আর উদ্ধার করা যাবে না, এবং এটি দিয়ে এনক্রিপ্ট করা সব ডেটা অ্যাক্সেসের বাইরে চলে যাবে।"
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		"অনুগ্রহ করে নিশ্চিত হোন যে আপনার পাসওয়ার্ডটি মনে থাকবে। হারিয়ে গেলে এটি আর উদ্ধার করা যাবে না, এবং সব লক করা নোট অ্যাক্সেসের বাইরে চলে যাবে।"
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		"অনুগ্রহ করে নিশ্চিত হোন যে আপনার পাসওয়ার্ডটি মনে থাকবে। হারিয়ে গেলে এটি আর উদ্ধার করা যাবে না, এবং সব লক করা নোট অ্যাক্সেসের বাইরে চলে যাবে। আপনি যদি ইতিমধ্যে অন্য কোনো ডিভাইসে নোট লকের পাসওয়ার্ড সেটআপ করে থাকেন, তবে আবার সেট করার দরকার নেই, কারণ সিঙ্ক সেটআপ করলে আপনার লক করা নোট অ্যাক্সেসের প্রয়োজনীয় তথ্য আপডেট হয়ে যায়।"
+	],
+	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
+		"মনে রাখবেন, নোটবুকটি বড় হলে প্রাপকের ডিভাইসে সব নোট দেখা যেতে কয়েক মিনিট সময় লাগতে পারে।"
+	],
+	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
+		"অ্যাপ্লিকেশনটির অথেনটিকেশনের জন্য আপনার ব্রাউজারে নিচের URL-টি খুলুন। অ্যাপ্লিকেশনটি \"Apps/Joplin\"-এ একটি ডিরেক্টরি তৈরি করবে এবং শুধু এই ডিরেক্টরির ফাইলই পড়বে ও লিখবে। এই ডিরেক্টরির বাইরের কোনো ফাইল বা অন্য কোনো ব্যক্তিগত ডেটায় এর কোনো অ্যাক্সেস থাকবে না। কোনো তৃতীয় পক্ষের সাথে কোনো ডেটা শেয়ার করা হবে না।"
+	],
+	"Please provide the recipient email": [
+		"অনুগ্রহ করে প্রাপকের ইমেইল দিন"
+	],
+	"Please record your voice...": [
+		"অনুগ্রহ করে কথা বলুন..."
+	],
+	"Please select a notebook first.": [
+		"অনুগ্রহ করে আগে একটি নোটবুক নির্বাচন করুন।"
+	],
+	"Please select the note or notebook to be deleted first.": [
+		"অনুগ্রহ করে আগে যে নোট বা নোটবুক মুছবেন তা নির্বাচন করুন।"
+	],
+	"Please select where the sync status should be exported to": [
+		"সিঙ্কের অবস্থা কোথায় এক্সপোর্ট করা হবে তা নির্বাচন করুন"
+	],
+	"Please specify import format for %s": [
+		"অনুগ্রহ করে %s-এর জন্য ইমপোর্ট ফরম্যাট উল্লেখ করুন"
+	],
+	"Please specify the notebook where the notes should be imported to.": [
+		"নোটগুলো কোন নোটবুকে ইমপোর্ট করা হবে তা উল্লেখ করুন।"
+	],
+	"Please update the license key from the [admin dashboard](%s).": [
+		"অনুগ্রহ করে [অ্যাডমিন ড্যাশবোর্ড](%s) থেকে লাইসেন্স কী আপডেট করুন।"
+	],
+	"Please upgrade Joplin to version %s or later to use this plugin.": [
+		"এই প্লাগইনটি ব্যবহার করতে অনুগ্রহ করে Joplin-কে %s বা তার পরের সংস্করণে আপগ্রেড করুন।"
+	],
+	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
+		"সব অ্যাটাচমেন্ট ডাউনলোড ও ডিক্রিপ্ট হওয়া পর্যন্ত অপেক্ষা করুন। চাইলে নোটটি সম্পাদনা করতে %s-এ যেতে পারেন।"
+	],
+	"Please wait until the current note lock change has finished.": [
+		"বর্তমান নোট লক পরিবর্তনটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন।"
+	],
+	"Please wait while we load your organisation sign-in page...": [
+		"আপনার প্রতিষ্ঠানের সাইন-ইন পেজ লোড হওয়া পর্যন্ত অপেক্ষা করুন..."
+	],
+	"Please wait...": [
+		"অনুগ্রহ করে অপেক্ষা করুন..."
+	],
+	"Plugin message": [
+		"প্লাগইনের বার্তা"
+	],
+	"Plugin panels": [
+		"প্লাগইন প্যানেল"
+	],
+	"Plugin repository failed to load": [
+		"প্লাগইন রিপোজিটরি লোড হয়নি"
+	],
+	"Plugin search": [
+		"প্লাগইন সার্চ"
+	],
+	"Plugin security": [
+		"প্লাগইনের নিরাপত্তা"
+	],
+	"Plugin tools": [
+		"প্লাগইন টুলস"
+	],
+	"Plugin WebView debugging": [
+		"প্লাগইন WebView ডিবাগিং"
+	],
+	"Plugins": [
+		"প্লাগইন"
+	],
+	"Plugins extend Joplin with features that are not present by default. Plugins can extend Joplin's editor, viewer, and more.": [
+		"প্লাগইন Joplin-এ এমন সব ফিচার যোগ করে যা ডিফল্টভাবে থাকে না। প্লাগইন Joplin-এর এডিটর, ভিউয়ারসহ আরও অনেক কিছুতে নতুন সুবিধা যোগ করতে পারে।"
+	],
+	"Portrait": [
+		"পোর্ট্রেট"
+	],
+	"Possible keys/values:": [
+		"সম্ভাব্য কী/মান:"
+	],
+	"Possible values: %s.": [
+		"সম্ভাব্য মান: %s।"
+	],
+	"Prefer JSON output.": [
+		"সম্ভব হলে JSON ফরম্যাটে আউটপুট দেখায়।"
+	],
+	"Preferences": [
+		"পছন্দসমূহ"
+	],
+	"Preferences...": [
+		"পছন্দসমূহ..."
+	],
+	"Preferred dark theme": [
+		"পছন্দের ডার্ক থিম"
+	],
+	"Preferred light theme": [
+		"পছন্দের লাইট থিম"
+	],
+	"Preserve colours when pasting text in Rich Text Editor": [
+		"রিচ টেক্সট এডিটরে টেক্সট পেস্ট করার সময় রং বজায় রাখুন"
+	],
+	"Press Ctrl+D or type \"exit\" to exit the application": [
+		"অ্যাপ্লিকেশন থেকে বের হতে Ctrl+D চাপুন অথবা \"exit\" লিখুন"
+	],
+	"Press the shortcut": [
+		"শর্টকাটটি চাপুন"
+	],
+	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
+		"শর্টকাটটি চাপুন, তারপর ENTER চাপুন। অথবা শর্টকাট মুছে ফেলতে BACKSPACE চাপুন।"
+	],
+	"Press to dismiss.": [
+		"সরাতে চাপুন।"
+	],
+	"Press to set the decryption password.": [
+		"ডিক্রিপশন পাসওয়ার্ড সেট করতে চাপুন।"
+	],
+	"previous": [
+		"আগের"
+	],
+	"Previous match": [
+		"আগের মিল"
+	],
+	"Previous versions": [
+		"আগের সংস্করণ"
+	],
+	"Previous versions of this note": [
+		"এই নোটের আগের সংস্করণগুলো"
+	],
+	"Print": [
+		"প্রিন্ট করুন"
+	],
+	"Priority support": [
+		"অগ্রাধিকার সাপোর্ট"
+	],
+	"Privacy Policy": [
+		"গোপনীয়তা নীতি"
+	],
+	"Pro": [
+		"Pro"
+	],
+	"Pro 100 GB": [
+		"Pro 100 GB"
+	],
+	"Process failed payment subscriptions": [
+		"ব্যর্থ পেমেন্টের সাবস্ক্রিপশন প্রসেস করুন"
+	],
+	"Process oversized accounts": [
+		"সীমার বেশি আকারের অ্যাকাউন্ট প্রসেস করুন"
+	],
+	"Process user deletions": [
+		"ব্যবহারকারী মুছে ফেলার কাজ প্রসেস করুন"
+	],
+	"Processing": [
+		"প্রসেস করা হচ্ছে"
+	],
+	"Processing photo...": [
+		"ছবি প্রসেস করা হচ্ছে..."
+	],
+	"Profile": [
+		"প্রোফাইল"
+	],
+	"Profile name": [
+		"প্রোফাইলের নাম"
+	],
+	"Profile name cannot be empty": [
+		"প্রোফাইলের নাম খালি রাখা যাবে না"
+	],
+	"Profile name:": [
+		"প্রোফাইলের নাম:"
+	],
+	"Profile Version: %s": [
+		"প্রোফাইল সংস্করণ: %s"
+	],
+	"Profiles": [
+		"প্রোফাইল"
+	],
+	"Promote to note": [
+		"নোটে পরিণত করুন"
+	],
+	"Properties": [
+		"বৈশিষ্ট্য"
+	],
+	"Proxy enabled": [
+		"প্রক্সি চালু"
+	],
+	"Proxy timeout (seconds)": [
+		"প্রক্সি টাইমআউট (সেকেন্ড)"
+	],
+	"Proxy URL": [
+		"প্রক্সি URL"
+	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		"পাবলিক কী ফিঙ্গারপ্রিন্ট মেলেনি। পাওয়া গেছে %s, কিন্তু প্রত্যাশিত ছিল %s।"
+	],
+	"Public key fingerprint:": [
+		"পাবলিক কী ফিঙ্গারপ্রিন্ট:"
+	],
+	"Public key fingerprint: %s": [
+		"পাবলিক কী ফিঙ্গারপ্রিন্ট: %s"
+	],
+	"Public-private key pair": [
+		"পাবলিক-প্রাইভেট কী পেয়ার"
+	],
+	"Public-private key pair:": [
+		"পাবলিক-প্রাইভেট কী পেয়ার:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		"শেয়ারের আমন্ত্রণ পাঠানো ও গ্রহণ করার সময় পাবলিক-প্রাইভেট কী পেয়ার ব্যবহার করা হয়।"
+	],
+	"Publish Note": [
+		"নোট প্রকাশ করুন"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		"\"%s\" নোটটি (\"%s\" নোটবুকে থাকা) প্রকাশ করবেন?"
+	],
+	"Publish note...": [
+		"নোট প্রকাশ করুন..."
+	],
+	"Publish notebook": [
+		"নোটবুক প্রকাশ করুন"
+	],
+	"Publish Notebook": [
+		"নোটবুক প্রকাশ করুন"
+	],
+	"Publish notebook...": [
+		"নোটবুক প্রকাশ করুন..."
+	],
+	"Publish Notes": [
+		"নোট প্রকাশ করুন"
+	],
+	"Publish notes to the internet": [
+		"ইন্টারনেটে নোট প্রকাশ করুন"
+	],
+	"Publish/unpublish": [
+		"প্রকাশ/প্রকাশ বাতিল করুন"
+	],
+	"Published": [
+		"প্রকাশিত"
+	],
+	"Published at URL: %s": [
+		"এই URL-এ প্রকাশিত হয়েছে: %s"
+	],
+	"Published attachment, not linked from a published note": [
+		"প্রকাশিত অ্যাটাচমেন্ট, যা কোনো প্রকাশিত নোট থেকে লিংক করা নয়"
+	],
+	"Published note": [
+		"প্রকাশিত নোট"
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		"প্রকাশিত নোট ও এগুলোর অ্যাটাচমেন্ট এনক্রিপশন ছাড়াই আপলোড হয়। যারা এনক্রিপশন ব্যবহার করেন না, তাদের শেয়ার করা নোটবুক সম্পাদনা করতেও এটি প্রয়োজন।"
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		"প্রকাশিত, এমন একটি নোটবুকে যা এখনও ডিক্রিপ্ট করা হয়নি"
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		"প্রকাশিত, এমন একটি নোটবুকে যা এখনও ডাউনলোড করা হয়নি"
+	],
+	"Publishes a note to Joplin Server or Joplin Cloud": [
+		"Joplin Server বা Joplin Cloud-এ একটি নোট প্রকাশ করে"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"এন্ড-টু-এন্ড এনক্রিপশন চালু থাকায় প্রকাশ বন্ধ আছে: %dটি পরিবর্তন আপলোড করা হয়নি।",
+		"এন্ড-টু-এন্ড এনক্রিপশন চালু থাকায় প্রকাশ বন্ধ আছে: %dটি পরিবর্তন আপলোড করা হয়নি।"
+	],
+	"QR Code": [
+		"QR কোড"
+	],
+	"Quit": [
+		"প্রস্থান করুন"
+	],
+	"Quit anyway": [
+		"তবুও প্রস্থান করুন"
+	],
+	"Re-download model": [
+		"মডেল আবার ডাউনলোড করুন"
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		"E2EE আবার চালু করা হয়েছে। পরিবর্তনগুলো প্রয়োগ করতে সিঙ্ক করুন।"
+	],
+	"Re-encrypt data": [
+		"ডেটা আবার এনক্রিপ্ট করুন"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		"সিঙ্ক করা কী দিয়ে আপনার লক করা নোটগুলো আবার এনক্রিপ্ট করা হচ্ছে। স্থানান্তর চলছে..."
+	],
+	"Re-encryption": [
+		"পুনরায় এনক্রিপশন"
+	],
+	"Re-enter password": [
+		"আবার পাসওয়ার্ড দিন"
+	],
+	"Re-upload local data to sync target": [
+		"লোকাল ডেটা সিঙ্ক টার্গেটে আবার আপলোড করুন"
+	],
+	"Read %d notes": [
+		"%dটি নোট পড়া হয়েছে"
+	],
+	"Read all tags": [
+		"সব ট্যাগ পড়া হয়েছে"
+	],
+	"Read image: %s": [
+		"ছবি পড়া হয়েছে: %s"
+	],
+	"Read more": [
+		"আরও পড়ুন"
+	],
+	"Read more about it": [
+		"এ সম্পর্কে আরও পড়ুন"
+	],
+	"Read note": [
+		"নোট পড়া হয়েছে"
+	],
+	"Read note: %s": [
+		"নোট পড়া হয়েছে: %s"
+	],
+	"Read notebooks": [
+		"নোটবুক পড়া হয়েছে"
+	],
+	"Read time: %s min": [
+		"পড়ার সময়: %s মিনিট"
+	],
+	"Reading commands from standard input is only available in CLI mode.": [
+		"স্ট্যান্ডার্ড ইনপুট থেকে কমান্ড পড়া শুধু CLI মোডে পাওয়া যায়।"
+	],
+	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
+		"এই নোটটি পড়তে নোট লকের পাসওয়ার্ড প্রয়োজন, যা এই ডিভাইসে এখনও সেটআপ করা হয়নি।"
+	],
+	"Recipient has accepted the invitation": [
+		"প্রাপক আমন্ত্রণটি গ্রহণ করেছেন"
+	],
+	"Recipient has not yet accepted the invitation": [
+		"প্রাপক এখনও আমন্ত্রণটি গ্রহণ করেননি"
+	],
+	"Recipient has rejected the invitation": [
+		"প্রাপক আমন্ত্রণটি প্রত্যাখ্যান করেছেন"
+	],
+	"Recipients:": [
+		"প্রাপক:"
+	],
+	"Recognise text:": [
+		"লেখা শনাক্ত করুন:"
+	],
+	"Recognize handwritten image": [
+		"ছবিতে হাতের লেখা শনাক্ত করুন"
+	],
+	"Recommended": [
+		"প্রস্তাবিত"
+	],
+	"Recommended plugins": [
+		"প্রস্তাবিত প্লাগইন"
+	],
+	"Record audio": [
+		"অডিও রেকর্ড করুন"
+	],
+	"Recording": [
+		"রেকর্ডিং"
+	],
+	"Recording...": [
+		"রেকর্ড করা হচ্ছে..."
+	],
+	"Redo": [
+		"আবার করুন"
+	],
+	"Refresh": [
+		"রিফ্রেশ করুন"
+	],
+	"Regenerate key pair": [
+		"কী পেয়ার আবার তৈরি করুন"
+	],
+	"Regular expression": [
+		"রেগুলার এক্সপ্রেশন"
+	],
+	"Reject": [
+		"প্রত্যাখ্যান করুন"
+	],
+	"Rejecting share...": [
+		"শেয়ার প্রত্যাখ্যান করা হচ্ছে..."
+	],
+	"Reload": [
+		""
+	],
+	"Relock all notes": [
+		"সব নোট আবার লক করুন"
+	],
+	"Remove": [
+		"সরান"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"সব নোট থেকে %dটি ট্যাগ সরাবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।"
+	],
+	"Remove %s": [
+		"%s সরান"
+	],
+	"Remove %s from share": [
+		"শেয়ার থেকে %s-কে সরান"
+	],
+	"Remove lock from all notes": [
+		"সব নোট থেকে লক সরান"
+	],
+	"Remove note lock": [
+		"নোট লক সরান"
+	],
+	"Remove note lock from these notes": [
+		"এই নোটগুলো থেকে নোট লক সরান"
+	],
+	"Remove tag \"%s\" from all notes?": [
+		"সব নোট থেকে \"%s\" ট্যাগটি সরাবেন?"
+	],
+	"Remove this search from the sidebar?": [
+		"সাইডবার থেকে এই সার্চটি সরাবেন?"
+	],
+	"Removed %d word": [
+		"%dটি শব্দ সরানো হয়েছে",
+		"%dটি শব্দ সরানো হয়েছে"
+	],
+	"Removed %s from share.": [
+		"শেয়ার থেকে %s-কে সরানো হয়েছে।"
+	],
+	"Removed tag: %s": [
+		"ট্যাগ সরানো হয়েছে: %s",
+		"ট্যাগ সরানো হয়েছে: %s"
+	],
+	"Rename": [
+		"নাম পরিবর্তন করুন"
+	],
+	"Rename notebook:": [
+		"নোটবুকের নাম পরিবর্তন করুন:"
+	],
+	"Rename tag:": [
+		"ট্যাগের নাম পরিবর্তন করুন:"
+	],
+	"Renames the given <item> (note or notebook) to <name>.": [
+		"নির্দিষ্ট <item>-এর (নোট বা নোটবুক) নাম পরিবর্তন করে <name> রাখে।"
+	],
+	"Renders markup on all lines that don't include the cursor.": [
+		"যেসব লাইনে কার্সর নেই, সেগুলোর মার্কআপ রেন্ডার করে।"
+	],
+	"Renew token": [
+		"টোকেন নবায়ন করুন"
+	],
+	"Repeat password": [
+		"আবার পাসওয়ার্ড দিন"
+	],
+	"replace": [
+		"প্রতিস্থাপন"
+	],
+	"Replace": [
+		"প্রতিস্থাপন করুন"
+	],
+	"replace all": [
+		"সব প্রতিস্থাপন"
+	],
+	"Replace all": [
+		"সব প্রতিস্থাপন করুন"
+	],
+	"Replace with...": [
+		"যা দিয়ে প্রতিস্থাপন করবেন..."
+	],
+	"Replace: ": [
+		"প্রতিস্থাপন: "
+	],
+	"replaced $ matches": [
+		"$টি মিল প্রতিস্থাপন করা হয়েছে"
+	],
+	"replaced match on line $": [
+		"$ নম্বর লাইনের মিল প্রতিস্থাপন করা হয়েছে"
+	],
+	"Replaced selection": [
+		"নির্বাচিত অংশ প্রতিস্থাপন করা হয়েছে"
+	],
+	"Report an issue": [
+		"সমস্যা জানান"
+	],
+	"Report any issues concerning the plugin.": [
+		"প্লাগইন সংক্রান্ত যেকোনো সমস্যা জানান।"
+	],
+	"Report fraudulent plugin": [
+		"প্রতারণামূলক প্লাগইন রিপোর্ট করুন"
+	],
+	"Report system": [
+		"রিপোর্ট সিস্টেম"
+	],
+	"Reports": [
+		"রিপোর্ট"
+	],
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
+		"Joplin Cloud AI-সহ ক্লাউডে চলা AI মডেল ব্যবহারের জন্য প্রয়োজন। বন্ধ থাকলে শুধু আপনার নিজের ডিভাইস বা প্রাইভেট নেটওয়ার্কে চলা প্রোভাইডার ব্যবহার করা যাবে।"
+	],
+	"Reset AI token usage counters?": [
+		"AI টোকেন ব্যবহারের কাউন্টার রিসেট করবেন?"
+	],
+	"Reset application layout": [
+		"অ্যাপ্লিকেশনের লেআউট রিসেট করুন"
+	],
+	"Reset master password": [
+		"মাস্টার পাসওয়ার্ড রিসেট করুন"
+	],
+	"Reset password": [
+		"পাসওয়ার্ড রিসেট করুন"
+	],
+	"Reset token usage": [
+		"টোকেন ব্যবহার রিসেট করুন"
+	],
+	"Resize large images:": [
+		"বড় ছবির আকার পরিবর্তন:"
+	],
+	"Resource not found": [
+		"রিসোর্স পাওয়া যায়নি"
+	],
+	"Resources: %d.": [
+		"রিসোর্স: %d।"
+	],
+	"Restart and upgrade": [
+		"রিস্টার্ট করে আপগ্রেড করুন"
+	],
+	"Restart in safe mode": [
+		"সেফ মোডে রিস্টার্ট করুন"
+	],
+	"Restart now": [
+		"এখনই রিস্টার্ট করুন"
+	],
+	"Restore": [
+		"পুনরুদ্ধার করুন"
+	],
+	"Restore defaults": [
+		"ডিফল্টে ফিরিয়ে নিন"
+	],
+	"Restore note": [
+		"নোট পুনরুদ্ধার করুন"
+	],
+	"Restore notebook": [
+		"নোটবুক পুনরুদ্ধার করুন"
+	],
+	"Restore the items matching <pattern> from the trash.": [
+		"<pattern>-এর সাথে মেলে এমন আইটেমগুলো ট্র্যাশ থেকে পুনরুদ্ধার করুন।"
+	],
+	"Restored items": [
+		"পুনরুদ্ধার করা আইটেম"
+	],
+	"Restored Notes": [
+		"পুনরুদ্ধার করা নোট"
+	],
+	"Results (%d):": [
+		"ফলাফল (%d):"
+	],
+	"Retry": [
+		"আবার চেষ্টা করুন"
+	],
+	"Retry All": [
+		"সবগুলো আবার চেষ্টা করুন"
+	],
+	"Reveal file in folder": [
+		"ফোল্ডারে ফাইলটি দেখান"
+	],
+	"Reveal in notebook": [
+		"নোটবুকে দেখান"
+	],
+	"Reverse notebook sort order": [
+		"নোটবুক সাজানোর ক্রম উল্টে দিন"
+	],
+	"Reverse sort order": [
+		"সাজানোর ক্রম উল্টে দিন"
+	],
+	"Reverses the sorting order.": [
+		"সাজানোর ক্রম উল্টে দেয়।"
+	],
+	"Review key": [
+		"কী যাচাই করুন"
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		"রিভিশন:"
+	],
+	"Revision: %s (%s)": [
+		"রিভিশন: %s (%s)"
+	],
+	"Rich Text": [
+		"রিচ টেক্সট"
+	],
+	"Rich Text editor. Press Escape then Tab to escape focus.": [
+		"রিচ টেক্সট এডিটর। ফোকাস থেকে বের হতে Escape চাপুন, তারপর Tab চাপুন।"
+	],
+	"Run OCR": [
+		"OCR চালান"
+	],
+	"Runs the commands contained in the text file. There should be one command per line.": [
+		"টেক্সট ফাইলে থাকা কমান্ডগুলো চালায়। প্রতি লাইনে একটি করে কমান্ড থাকতে হবে।"
+	],
+	"S3": [
+		"S3"
+	],
+	"S3 access key": [
+		"S3 অ্যাক্সেস কী"
+	],
+	"S3 bucket": [
+		"S3 বাকেট"
+	],
+	"S3 region": [
+		"S3 রিজিয়ন"
+	],
+	"S3 secret key": [
+		"S3 সিক্রেট কী"
+	],
+	"S3 URL": [
+		"S3 URL"
+	],
+	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
+		"বর্তমানে সেফ মোড চালু আছে। নোট রেন্ডারিং ও সব প্লাগইন সাময়িকভাবে বন্ধ রয়েছে।"
+	],
+	"Same key as last share": [
+		"আগের শেয়ারের মতোই একই কী"
+	],
+	"Same key as last share:": [
+		"আগের শেয়ারের মতোই একই কী:"
+	],
+	"Save": [
+		"সংরক্ষণ করুন"
+	],
+	"Save alarm": [
+		"অ্যালার্ম সংরক্ষণ করুন"
+	],
+	"Save as %s": [
+		"%s হিসেবে সংরক্ষণ করুন"
+	],
+	"Save as...": [
+		"ফাইল হিসেবে সংরক্ষণ করুন..."
+	],
+	"Save changes": [
+		"পরিবর্তনগুলো সংরক্ষণ করুন"
+	],
+	"Save changes?": [
+		"পরিবর্তনগুলো সংরক্ষণ করবেন?"
+	],
+	"Save geo-location with notes": [
+		"নোটের সাথে ভৌগোলিক অবস্থান সংরক্ষণ করুন"
+	],
+	"Save geolocation?": [
+		"ভৌগোলিক অবস্থান সংরক্ষণ করবেন?"
+	],
+	"Scan notebook": [
+		"নোটবুক স্ক্যান করুন"
+	],
+	"Scanned code": [
+		"স্ক্যান করা কোড"
+	],
+	"Scrollbar size": [
+		"স্ক্রলবারের আকার"
+	],
+	"Search": [
+		"সার্চ"
+	],
+	"Search conversations": [
+		"কথোপকথন খুঁজুন"
+	],
+	"Search for plugins...": [
+		"প্লাগইন খুঁজুন..."
+	],
+	"Search for...": [
+		"খুঁজুন..."
+	],
+	"Search hidden": [
+		"সার্চ লুকানো হয়েছে"
+	],
+	"Search in all the notes": [
+		"সব নোটে খুঁজুন"
+	],
+	"Search in current note": [
+		"বর্তমান নোটে খুঁজুন"
+	],
+	"Search notes, notebooks...": [
+		"নোট, নোটবুক খুঁজুন..."
+	],
+	"Search results": [
+		"সার্চের ফলাফল"
+	],
+	"Search settings...": [
+		"সেটিংস খুঁজুন..."
+	],
+	"Search shown": [
+		"সার্চ দেখানো হচ্ছে"
+	],
+	"Search tags": [
+		"ট্যাগ খুঁজুন"
+	],
+	"Search...": [
+		"খুঁজুন..."
+	],
+	"Search:": [
+		"সার্চ:"
+	],
+	"Searched for: %s": [
+		"খোঁজা হয়েছে: %s"
+	],
+	"Searches for the given <pattern> in all the notes.": [
+		"সব নোটে নির্দিষ্ট <pattern> খোঁজে।"
+	],
+	"See %s for more information.": [
+		"আরও তথ্যের জন্য %s দেখুন।"
+	],
+	"See changelog": [
+		"চেঞ্জলগ দেখুন"
+	],
+	"See the pre-release page for more details: %s": [
+		"বিস্তারিত জানতে প্রি-রিলিজ পেজ দেখুন: %s"
+	],
+	"Select": [
+		"নির্বাচন করুন"
+	],
+	"Select a revision...": [
+		"একটি রিভিশন নির্বাচন করুন..."
+	],
+	"Select all": [
+		"সব নির্বাচন করুন"
+	],
+	"Select emoji...": [
+		"ইমোজি নির্বাচন করুন..."
+	],
+	"Select file...": [
+		"ফাইল নির্বাচন করুন..."
+	],
+	"Select notebook": [
+		"নোটবুক নির্বাচন করুন"
+	],
+	"Select one of the other supported sync targets.": [
+		"সাপোর্টেড অন্য কোনো সিঙ্ক টার্গেট নির্বাচন করুন।"
+	],
+	"Select parent notebook": [
+		"প্যারেন্ট নোটবুক নির্বাচন করুন"
+	],
+	"Select the type of file to be imported:": [
+		"যে ধরনের ফাইল ইমপোর্ট করবেন তা নির্বাচন করুন:"
+	],
+	"Selected: %s": [
+		"নির্বাচিত: %s"
+	],
+	"Selection deleted": [
+		"নির্বাচিত অংশ মুছে ফেলা হয়েছে"
+	],
+	"Selects a notebook": [
+		"একটি নোটবুক নির্বাচন করে"
+	],
+	"Self-hosted": [
+		"সেলফ-হোস্টেড"
+	],
+	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
+		"Joplin ওয়েব অ্যাপের সেলফ-হোস্টেড ইনস্ট্যান্স Joplin Cloud-এর সাথে সিঙ্ক করতে পারে না। অফিসিয়াল ওয়েব অ্যাপ খুলবেন?"
+	],
+	"Send": [
+		"পাঠান"
+	],
+	"Send bug report": [
+		"বাগ রিপোর্ট পাঠান"
+	],
+	"Server is already running on port %d": [
+		"সার্ভার ইতিমধ্যে %d পোর্টে চলছে"
+	],
+	"Server is not running.": [
+		"সার্ভার চলছে না।"
+	],
+	"Server is running on port %d": [
+		"সার্ভার %d পোর্টে চলছে"
+	],
+	"Set": [
+		"সেট করুন"
+	],
+	"Set alarm": [
+		"অ্যালার্ম সেট করুন"
+	],
+	"Set alarm:": [
+		"অ্যালার্ম সেট করুন:"
+	],
+	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
+		"পুরো ফাঁকা জায়গা জুড়ে রাখতে এটি 0 সেট করুন। প্রস্তাবিত প্রস্থ 600।"
+	],
+	"Set the password": [
+		"পাসওয়ার্ড সেট করুন"
+	],
+	"Set up note lock": [
+		"নোট লক সেটআপ করুন"
+	],
+	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
+		"নির্দিষ্ট <note>-এর <name> প্রপার্টিটি নির্দিষ্ট [value]-তে সেট করে। সম্ভাব্য প্রপার্টিগুলো হলো:\n\n%s"
+	],
+	"Settings": [
+		"সেটিংস"
+	],
+	"Share": [
+		"শেয়ার করুন"
+	],
+	"Share a copy of all notes in a file format that can be imported by Joplin on a computer.": [
+		"সব নোটের একটি কপি এমন ফাইল ফরম্যাটে শেয়ার করুন, যা কম্পিউটারে Joplin দিয়ে ইমপোর্ট করা যায়।"
+	],
+	"Share a notebook with others": [
+		"অন্যদের সাথে একটি নোটবুক শেয়ার করুন"
+	],
+	"Share anyway": [
+		"তবুও শেয়ার করুন"
+	],
+	"Share from %s (%s)": [
+		"%s (%s)-এর কাছ থেকে শেয়ার"
+	],
+	"Share Notebook": [
+		"নোটবুক শেয়ার করুন"
+	],
+	"Share notebook...": [
+		"নোটবুক শেয়ার করুন..."
+	],
+	"Share permissions": [
+		"শেয়ারের অনুমতি"
+	],
+	"Shared": [
+		"শেয়ার করা"
+	],
+	"Shares": [
+		"শেয়ার"
+	],
+	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
+		"নির্দিষ্ট [notebook]-টি [user]-এর সাথে শেয়ার করে বা শেয়ার বাতিল করে। Joplin Cloud বা Joplin Server প্রয়োজন।"
+	],
+	"Sharing notebook...": [
+		"নোটবুক শেয়ার করা হচ্ছে..."
+	],
+	"Shortcuts are not available in CLI mode.": [
+		"CLI মোডে শর্টকাট পাওয়া যায় না।"
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
+	"Show advanced": [
+		"উন্নত অপশন দেখান"
+	],
+	"Show Advanced Settings": [
+		"উন্নত সেটিংস দেখান"
+	],
+	"Show all": [
+		"সব দেখান"
+	],
+	"Show all results": [
+		"সব ফলাফল দেখান"
+	],
+	"Show checkbox completion chart in note list": [
+		"নোট তালিকায় চেকবক্সের অগ্রগতির চার্ট দেখান"
+	],
+	"Show completed to-dos": [
+		"সম্পন্ন টু-ডু দেখান"
+	],
+	"Show disabled": [
+		"নিষ্ক্রিয়গুলো দেখান"
+	],
+	"Show disabled keys": [
+		"বন্ধ করা কী দেখান"
+	],
+	"Show Joplin icon for note links": [
+		"নোটের লিংকের জন্য Joplin আইকন দেখান"
+	],
+	"Show monospace fonts only.": [
+		"শুধু মনোস্পেস ফন্ট দেখান।"
+	],
+	"Show note counts": [
+		"নোটের সংখ্যা দেখান"
+	],
+	"Show notebook options": [
+		"নোটবুকের অপশন দেখান"
+	],
+	"Show password": [
+		"পাসওয়ার্ড দেখান"
+	],
+	"Show sort order buttons": [
+		"সাজানোর ক্রমের বোতাম দেখান"
+	],
+	"Show the AI Chat button in the note toolbar": [
+		"নোটের টুলবারে AI চ্যাট বোতাম দেখান"
+	],
+	"Show tray icon": [
+		"ট্রে আইকন দেখান"
+	],
+	"Show/hide the sidebar": [
+		"সাইডবার দেখান/লুকান"
+	],
+	"Showing all matching settings": [
+		"মিলে যাওয়া সব সেটিংস দেখানো হচ্ছে"
+	],
+	"Shows notes for tag": [
+		"ট্যাগের নোটগুলো দেখায়"
+	],
+	"Shrink large images before adding them to notes.": [
+		"নোটে যোগ করার আগে বড় ছবিগুলো ছোট করুন।"
+	],
+	"Side menu closed": [
+		"সাইড মেনু বন্ধ হয়েছে"
+	],
+	"Side menu opened": [
+		"সাইড মেনু খোলা হয়েছে"
+	],
+	"Sidebar": [
+		"সাইডবার"
+	],
+	"Sign up to Joplin Cloud": [
+		"Joplin Cloud-এ সাইন আপ করুন"
+	],
+	"Signed in as:": [
+		"সাইন ইন করা আছে:"
+	],
+	"Size": [
+		"আকার"
+	],
+	"Size (largest first)": [
+		"আকার (বড় থেকে ছোট)"
+	],
+	"Size (smallest first)": [
+		"আকার (ছোট থেকে বড়)"
+	],
+	"Skip": [
+		"বাদ দিন"
+	],
+	"Skip this version": [
+		"এই সংস্করণটি বাদ দিন"
+	],
+	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
+		"বাদ দেওয়া আইটেম: %d (এগুলো আবার ডিক্রিপ্ট করার চেষ্টা করতে --retry-failed-items ব্যবহার করুন)"
+	],
+	"Skipped: %d.": [
+		"বাদ দেওয়া হয়েছে: %d।"
+	],
+	"Small": [
+		"ছোট"
+	],
+	"Solarised Dark": [
+		"Solarised ডার্ক"
+	],
+	"Solarised Light": [
+		"Solarised লাইট"
+	],
+	"Some attachments could not be downloaded. Please try to download them again.": [
+		"কিছু অ্যাটাচমেন্ট ডাউনলোড করা যায়নি। অনুগ্রহ করে আবার ডাউনলোড করার চেষ্টা করুন।"
+	],
+	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
+		"কিছু অ্যাটাচমেন্ট ডাউনলোড করা প্রয়োজন। অ্যাটাচমেন্ট ডাউনলোডের মোড \"সবসময়\" সেট করে আবার চেষ্টা করুন।"
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		"নোটের কিছু কনটেন্ট হয়তো অনুপস্থিত। তবুও কি আপনি এটি শেয়ার করতে চান?"
+	],
+	"Some items cannot be decrypted.": [
+		"কিছু আইটেম ডিক্রিপ্ট করা যাচ্ছে না।"
+	],
+	"Some items cannot be synchronised.": [
+		"কিছু আইটেম সিঙ্ক করা যাচ্ছে না।"
+	],
+	"Some items cannot be synchronised. Press for more info.": [
+		"কিছু আইটেম সিঙ্ক করা যাচ্ছে না। আরও তথ্যের জন্য চাপুন।"
+	],
+	"Some items could not be synchronised. Please try to synchronise them first.": [
+		"কিছু আইটেম সিঙ্ক করা যায়নি। অনুগ্রহ করে আগে সেগুলো সিঙ্ক করার চেষ্টা করুন।"
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		"কিছু নোট লক করা আছে, আর এই এক্সপোর্ট ফরম্যাটে সেগুলো আনলক করা প্রয়োজন। আপনি কি এই নোটগুলো সুরক্ষা ছাড়াই এক্সপোর্ট করতে চান, নাকি এগুলো বাদ দিয়ে এক্সপোর্ট করতে চান?"
+	],
+	"Something went wrong.": [
+		"কিছু একটা ভুল হয়েছে।"
+	],
+	"Sort \"%s\" in ascending order": [
+		"\"%s\" ঊর্ধ্বক্রমে সাজান"
+	],
+	"Sort \"%s\" in descending order": [
+		"\"%s\" অধঃক্রমে সাজান"
+	],
+	"Sort by size": [
+		"আকার অনুযায়ী সাজান"
+	],
+	"Sort by title": [
+		"শিরোনাম অনুযায়ী সাজান"
+	],
+	"Sort notebooks by": [
+		"নোটবুক সাজানোর ভিত্তি"
+	],
+	"Sort notes by": [
+		"নোট সাজানোর ভিত্তি"
+	],
+	"Sort selected lines": [
+		"নির্বাচিত লাইনগুলো সাজান"
+	],
+	"Sorts the item by <field> (eg. title, updated_time, created_time).": [
+		"আইটেমটিকে <field> অনুযায়ী সাজায় (যেমন title, updated_time, created_time)।"
+	],
+	"Source": [
+		"সোর্স"
+	],
+	"Source code available": [
+		"সোর্স কোড উন্মুক্ত"
+	],
+	"Source format: %s": [
+		"সোর্স ফরম্যাট: %s"
+	],
+	"Source: ": [
+		"সোর্স: "
+	],
+	"SPACE": [
+		"স্পেস"
+	],
+	"Spacer": [
+		"ফাঁকা স্থান"
+	],
+	"Specify the port that should be used by the API server. If not set, a default will be used.": [
+		"API সার্ভার কোন পোর্ট ব্যবহার করবে তা উল্লেখ করুন। সেট না করলে একটি ডিফল্ট পোর্ট ব্যবহার করা হবে।"
+	],
+	"Spell checker": [
+		"বানান যাচাইকারী"
+	],
+	"Split View": [
+		"স্প্লিট ভিউ"
+	],
+	"Start application minimised in the tray icon": [
+		"অ্যাপ্লিকেশনটি ট্রে আইকনে মিনিমাইজ অবস্থায় চালু করুন"
+	],
+	"Start free trial": [
+		"ফ্রি ট্রায়াল শুরু করুন"
+	],
+	"Start recording": [
+		"রেকর্ডিং শুরু করুন"
+	],
+	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
+		"API সার্ভার চালু, বন্ধ বা চেক করুন। কোন পোর্টে চলবে তা নির্ধারণ করতে api.port কনফিগ ভেরিয়েবল সেট করুন। কমান্ডগুলো হলো (%s)।"
+	],
+	"Starting decryption... Please wait as it may take several minutes depending on how much there is to decrypt.": [
+		"ডিক্রিপশন শুরু হচ্ছে... কতটা ডিক্রিপ্ট করতে হবে তার ওপর নির্ভর করে কয়েক মিনিট সময় লাগতে পারে, তাই অনুগ্রহ করে অপেক্ষা করুন।"
+	],
+	"Starting synchronisation...": [
+		"সিঙ্ক শুরু হচ্ছে..."
+	],
+	"Starting to edit note. Close the editor to get back to the prompt.": [
+		"নোট সম্পাদনা শুরু হচ্ছে। প্রম্পটে ফিরে যেতে এডিটরটি বন্ধ করুন।"
+	],
+	"Statistics": [
+		"পরিসংখ্যান"
+	],
+	"Statistics...": [
+		"পরিসংখ্যান..."
+	],
+	"Status": [
+		"অবস্থা"
+	],
+	"Status: %s": [
+		"অবস্থা: %s"
+	],
+	"Status: Started on port %d": [
+		"অবস্থা: %d পোর্টে চালু হয়েছে"
+	],
+	"Status: Unsupported key format": [
+		"অবস্থা: কী-এর ফরম্যাট সাপোর্ট করা হয় না"
+	],
+	"Step 1: Enable the clipper service": [
+		"ধাপ 1: Web Clipper সার্ভিস চালু করুন"
+	],
+	"Step 1: Open this URL in your browser to authorise the application:": [
+		"ধাপ 1: অ্যাপ্লিকেশনটিকে অনুমোদন দিতে আপনার ব্রাউজারে এই URL-টি খুলুন:"
+	],
+	"Step 2: Enter the code provided by Dropbox:": [
+		"ধাপ 2: Dropbox-এর দেওয়া কোডটি লিখুন:"
+	],
+	"Step 2: Install the extension": [
+		"ধাপ 2: এক্সটেনশনটি ইনস্টল করুন"
+	],
+	"Stop": [
+		"থামান"
+	],
+	"Stop editing": [
+		"সম্পাদনা বন্ধ করুন"
+	],
+	"Stop external editing": [
+		"এক্সটার্নাল সম্পাদনা বন্ধ করুন"
+	],
+	"Stop generating": [
+		"উত্তর তৈরি করা থামান"
+	],
+	"Storage space": [
+		"স্টোরেজ"
+	],
+	"Strikethrough": [
+		"স্ট্রাইকথ্রু"
+	],
+	"strong text": [
+		"বোল্ড লেখা"
+	],
+	"Submit": [
+		"জমা দিন"
+	],
+	"Subscript": [
+		"সাবস্ক্রিপ্ট"
+	],
+	"Success": [
+		"সফল"
+	],
+	"Success! Synchronisation configuration appears to be correct.": [
+		"সফল! সিঙ্ক কনফিগারেশন সঠিক বলে মনে হচ্ছে।"
+	],
+	"Success! The AI provider responded:": [
+		"সফল! AI প্রোভাইডারের উত্তর:"
+	],
+	"Suggestions": [
+		"পরামর্শ"
+	],
+	"Superscript": [
+		"সুপারস্ক্রিপ্ট"
+	],
+	"Swap line down": [
+		"লাইন নিচে সরান"
+	],
+	"Swap line up": [
+		"লাইন উপরে সরান"
+	],
+	"Swap source and target": [
+		"শুরু ও শেষ অদলবদল করুন"
+	],
+	"Switch between note and to-do type": [
+		"নোট ও টু-ডু ধরনের মধ্যে পরিবর্তন করুন"
+	],
+	"Switch profile": [
+		"প্রোফাইল পরিবর্তন করুন"
+	],
+	"Switch to back-facing camera": [
+		"পিছনের ক্যামেরায় যান"
+	],
+	"Switch to front-facing camera": [
+		"সামনের ক্যামেরায় যান"
+	],
+	"Switch to note type": [
+		"নোট ধরনে পরিবর্তন করুন"
+	],
+	"Switch to profile %d": [
+		"প্রোফাইল %d-এ যান"
+	],
+	"Switch to the %s Editor": [
+		"%s এডিটরে যান"
+	],
+	"Switch to the legacy editor": [
+		"পুরোনো এডিটরে যান"
+	],
+	"Switch to the new editor": [
+		"নতুন এডিটরে যান"
+	],
+	"Switch to to-do type": [
+		"টু-ডু ধরনে পরিবর্তন করুন"
+	],
+	"Switched notes: %s": [
+		"অন্য নোটে যাওয়া হয়েছে: %s"
+	],
+	"Switches to [notebook] - all further operations will happen within this notebook.": [
+		"[notebook]-এ যায় - পরবর্তী সব কাজ এই নোটবুকের ভেতরেই হবে।"
+	],
+	"Sync as many devices as you want": [
+		"যত খুশি ডিভাইস সিঙ্ক করুন"
+	],
+	"Sync report": [
+		"সিঙ্ক রিপোর্ট"
+	],
+	"Sync Status": [
+		"সিঙ্কের অবস্থা"
+	],
+	"Sync status (synced items / total items)": [
+		"সিঙ্কের অবস্থা (সিঙ্ক হওয়া আইটেম / মোট আইটেম)"
+	],
+	"Sync target must be upgraded! Run `%s` to proceed.": [
+		"সিঙ্ক টার্গেট আপগ্রেড করতে হবে! এগিয়ে যেতে `%s` চালান।"
+	],
+	"Sync Target Upgrade": [
+		"সিঙ্ক টার্গেট আপগ্রেড"
+	],
+	"Sync target: %s": [
+		"সিঙ্ক টার্গেট: %s"
+	],
+	"Sync to provided target (defaults to sync.target config value)": [
+		"নির্দিষ্ট টার্গেটে সিঙ্ক করে (ডিফল্ট হলো sync.target কনফিগের মান)"
+	],
+	"Sync Version: %s": [
+		"সিঙ্ক সংস্করণ: %s"
+	],
+	"Sync your notes": [
+		"আপনার নোট সিঙ্ক করুন"
+	],
+	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
+		"সব ডিভাইসে আপনার নোট পেতে Joplin Cloud-এর সাথে সিঙ্ক করুন। সিঙ্কের অন্যান্য অপশনও আছে।"
+	],
+	"Sync, encryption, proxy": [
+		"সিঙ্ক, এনক্রিপশন, প্রক্সি"
+	],
+	"Synchronisation": [
+		"সিঙ্ক"
+	],
+	"Synchronisation error": [
+		"সিঙ্ক ত্রুটি"
+	],
+	"Synchronisation interval": [
+		"সিঙ্কের সময়-ব্যবধান"
+	],
+	"Synchronisation is already in progress.": [
+		"সিঙ্ক ইতিমধ্যে চলছে।"
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ সিঙ্ক টার্গেট আপনার ডিভাইসের থেকে ভিন্ন একটি নোট লক কী ব্যবহার করছে।"
+	],
+	"Synchronisation Status": [
+		"সিঙ্কের অবস্থা"
+	],
+	"Synchronisation target": [
+		"সিঙ্ক টার্গেট"
+	],
+	"Synchronisation target: %s (%s)": [
+		"সিঙ্ক টার্গেট: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ নোট লক কী স্থানান্তর প্রয়োজন। আপনার লক করা নোটগুলো স্থানান্তর করতে নোট লক ফিচারটি চালু করুন।"
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ সিঙ্ক চলার সময় এই ডিভাইসের নোট লক কী পরিবর্তিত হয়েছে। অনুগ্রহ করে আবার সিঙ্ক করুন।"
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ সিঙ্ক চলার সময় সিঙ্ক টার্গেটের নোট লক কী পরিবর্তিত হয়েছে। অনুগ্রহ করে আবার সিঙ্ক করুন।"
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ সিঙ্ক টার্গেটের নোট লক কী-তে কোনো সিঙ্ক মাইগ্রেশন ID নেই।"
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ এই ডিভাইসের নোট লক কী-তে কোনো সিঙ্ক মাইগ্রেশন ID নেই। অনুগ্রহ করে নোট লকের পাসওয়ার্ড রিসেট করুন।"
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		"সিঙ্ক থামানো হয়েছে, কারণ সিঙ্ক টার্গেট আপনার ডিভাইসের থেকে ভিন্ন একটি নোট লক কী ব্যবহার করছে। সিঙ্ক চালিয়ে যাওয়ার আগে আপনার লক করা নোটগুলো সিঙ্ক করা কী-তে স্থানান্তর করতে হবে।"
+	],
+	"Synchronise": [
+		"সিঙ্ক করুন"
+	],
+	"Synchronise only over WiFi connection": [
+		"শুধু WiFi সংযোগে সিঙ্ক করুন"
+	],
+	"Synchronise with Joplin Cloud": [
+		"Joplin Cloud-এর সাথে সিঙ্ক করুন"
+	],
+	"Synchronises with remote storage.": [
+		"রিমোট স্টোরেজের সাথে সিঙ্ক করে।"
+	],
+	"Synchronising remaining changes, please wait...": [
+		"বাকি পরিবর্তনগুলো সিঙ্ক করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন..."
+	],
+	"Synchronising...": [
+		"সিঙ্ক হচ্ছে..."
+	],
+	"Synchronizing...": [
+		"সিঙ্ক হচ্ছে..."
+	],
+	"Tab indents": [
+		"Tab চাপলে ইনডেন্ট হয়"
+	],
+	"Tab moves focus": [
+		"Tab চাপলে ফোকাস সরে"
+	],
+	"Table": [
+		"টেবিল"
+	],
+	"Table: Add column": [
+		"টেবিল: কলাম যোগ করুন"
+	],
+	"Table: Add row": [
+		"টেবিল: সারি যোগ করুন"
+	],
+	"Table: Delete column": [
+		"টেবিল: কলাম মুছে ফেলুন"
+	],
+	"Table: Delete row": [
+		"টেবিল: সারি মুছে ফেলুন"
+	],
+	"Tabloid": [
+		"Tabloid"
+	],
+	"Tag": [
+		"ট্যাগ"
+	],
+	"Tag: %s": [
+		"ট্যাগ: %s"
+	],
+	"Tagged: %d.": [
+		"ট্যাগ করা হয়েছে: %d।"
+	],
+	"Tags": [
+		"ট্যাগ"
+	],
+	"Tags cannot be changed for locked notes while the session is locked": [
+		"সেশন লক থাকা অবস্থায় লক করা নোটের ট্যাগ পরিবর্তন করা যায় না"
+	],
+	"Take photo": [
+		"ছবি তুলুন"
+	],
+	"Task \"%s\" failed with error: %s": [
+		"\"%s\" কাজটি ত্রুটির কারণে ব্যর্থ হয়েছে: %s"
+	],
+	"Task list": [
+		"চেকবক্স তালিকা"
+	],
+	"Tasks": [
+		"কাজ"
+	],
+	"Teams": [
+		"Teams"
+	],
+	"Test AI configuration": [
+		"AI কনফিগারেশন পরীক্ষা করুন"
+	],
+	"Text document": [
+		"টেক্সট ডকুমেন্ট"
+	],
+	"Text editor command": [
+		"টেক্সট এডিটরের কমান্ড"
+	],
+	"The active profile cannot be deleted. Switch to a different profile and try again.": [
+		"সক্রিয় প্রোফাইল মুছে ফেলা যায় না। অন্য একটি প্রোফাইলে গিয়ে আবার চেষ্টা করুন।"
+	],
+	"The API key is missing. Set it in Settings → AI.": [
+		"API কী দেওয়া হয়নি। সেটিংস → AI-তে এটি সেট করুন।"
+	],
+	"The app is now going to close. Please relaunch it to complete the process.": [
+		"অ্যাপটি এখন বন্ধ হয়ে যাবে। প্রক্রিয়াটি সম্পূর্ণ করতে অনুগ্রহ করে আবার চালু করুন।"
+	],
+	"The application has been authorised - you may now close this browser tab.": [
+		"অ্যাপ্লিকেশনটিকে অনুমোদন দেওয়া হয়েছে - আপনি এখন এই ব্রাউজার ট্যাবটি বন্ধ করতে পারেন।"
+	],
+	"The application has been authorised!": [
+		"অ্যাপ্লিকেশনটিকে অনুমোদন দেওয়া হয়েছে!"
+	],
+	"The application has been successfully authorised.": [
+		"অ্যাপ্লিকেশনটিকে সফলভাবে অনুমোদন দেওয়া হয়েছে।"
+	],
+	"The application must be restarted for these changes to take effect.": [
+		"এই পরিবর্তনগুলো কার্যকর করতে অ্যাপ্লিকেশনটি রিস্টার্ট করতে হবে।"
+	],
+	"The attachments will no longer be watched when you switch to a different note.": [
+		"অন্য নোটে গেলে অ্যাটাচমেন্টগুলোর পরিবর্তন আর নজরে রাখা হবে না।"
+	],
+	"The command \"%s\" is only available in GUI mode": [
+		"\"%s\" কমান্ডটি শুধু GUI মোডে পাওয়া যায়"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"ডিফল্ট অ্যাডমিন পাসওয়ার্ড পরিবর্তন করা হয়নি! [এখনই পরিবর্তন করুন](%s)"
+	],
+	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
+		"ডিফল্ট অ্যাডমিন পাসওয়ার্ডটি অনিরাপদ এবং এটি পরিবর্তন করা হয়নি! [এখনই পরিবর্তন করুন](%s)"
+	],
+	"The default encryption method has been changed to a more secure one and it is recommended that you apply it to your data.": [
+		"ডিফল্ট এনক্রিপশন পদ্ধতি আরও নিরাপদ একটি পদ্ধতিতে পরিবর্তন করা হয়েছে, এবং এটি আপনার ডেটায় প্রয়োগ করার পরামর্শ দেওয়া হচ্ছে।"
+	],
+	"The default encryption method has been changed, you should re-encrypt your data.": [
+		"ডিফল্ট এনক্রিপশন পদ্ধতি পরিবর্তন করা হয়েছে, আপনার ডেটা আবার এনক্রিপ্ট করা উচিত।"
+	],
+	"The default profile has been reset.": [
+		"ডিফল্ট প্রোফাইল রিসেট করা হয়েছে।"
+	],
+	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
+		"নোট খোলার জন্য যে এডিটর কমান্ড (আর্গুমেন্টসহ হতে পারে) ব্যবহার করা হবে। কিছু না দিলে ডিফল্ট এডিটর স্বয়ংক্রিয়ভাবে শনাক্ত করার চেষ্টা করা হবে।"
+	],
+	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
+		"অন্যান্য আইটেমের তুলনায় কোনো আইটেম তার কন্টেইনারের ফাঁকা জায়গায় কতটা বাড়বে বা ছোট হবে, তা এই অনুপাত ঠিক করে। যেমন, অনুপাত 2 এমন একটি আইটেম অনুপাত 1 এমন আইটেমের দ্বিগুণ জায়গা নেবে। পরিবর্তন দেখতে অ্যাপ রিস্টার্ট করুন।"
+	],
+	"The following attachment matches your search query:": [
+		"নিচের অ্যাটাচমেন্টটি আপনার সার্চের সাথে মেলে:",
+		"নিচের অ্যাটাচমেন্টগুলো আপনার সার্চের সাথে মেলে:"
+	],
+	"The following attachments are being watched for changes:": [
+		"নিচের অ্যাটাচমেন্টগুলোর পরিবর্তন নজরে রাখা হচ্ছে:"
+	],
+	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
+		"নিচের কী-গুলো পুরোনো এনক্রিপশন অ্যালগরিদম ব্যবহার করে, তাই এগুলো আপগ্রেড করার পরামর্শ দেওয়া হচ্ছে। আপগ্রেড করা কী দিয়েও আগের মতোই আপনার ডেটা ডিক্রিপ্ট ও এনক্রিপ্ট করা যাবে।"
+	],
+	"The following plugins may not support the current markdown editor:": [
+		"নিচের প্লাগইনগুলো বর্তমান Markdown এডিটর সাপোর্ট নাও করতে পারে:"
+	],
+	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
+		"Joplin টিম এই প্লাগইনটি যাচাই করেছে এবং এটি নিরাপত্তা ও পারফরম্যান্সের ক্ষেত্রে আমাদের মান পূরণ করে।"
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		"এই ডিভাইসে কী পেয়ারের ফরম্যাটটি সাপোর্ট করা হয় না। এটি আবার তৈরি করতে ক্লিক করুন।"
+	],
+	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		"এই ID-গুলোর কী দিয়ে আপনার কিছু আইটেম এনক্রিপ্ট করা হয়েছে, কিন্তু অ্যাপ্লিকেশনটির কাছে বর্তমানে এগুলোর অ্যাক্সেস নেই। সম্ভবত সিঙ্কের মাধ্যমে এগুলো একসময় ডাউনলোড হয়ে যাবে।"
+	],
+	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
+		"একটি প্লাগইনের সাথে অসামঞ্জস্যের কারণে পুরোনো Markdown এডিটরটি ক্র্যাশ করেছে বলে মনে হচ্ছে। আমরা নতুন এডিটর ব্যবহারের পরামর্শ দিচ্ছি।"
+	],
+	"The license for this server failed to refresh.": [
+		"এই সার্ভারের লাইসেন্স রিফ্রেশ করা যায়নি।"
+	],
+	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
+		"এই Joplin Server Business ইনস্ট্যান্সের লাইসেন্স কী-র মেয়াদ শেষ হয়ে গেছে এবং এটি নবায়ন করতে হবে।"
+	],
+	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
+		"এই Joplin Server Business ইনস্ট্যান্সের লাইসেন্স কী-র মেয়াদ শেষ হয়ে গেছে বা এটি সঠিক নয়। লাইসেন্স নবায়ন না করা পর্যন্ত আইটেম আপলোড বন্ধ থাকবে।"
+	],
+	"The master key has been upgraded successfully!": [
+		"মাস্টার কী সফলভাবে আপগ্রেড করা হয়েছে!"
+	],
+	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		"এই ID-গুলোর মাস্টার কী দিয়ে আপনার কিছু আইটেম এনক্রিপ্ট করা হয়েছে, কিন্তু অ্যাপ্লিকেশনটির কাছে বর্তমানে এগুলোর অ্যাক্সেস নেই। সম্ভবত সিঙ্কের মাধ্যমে এগুলো একসময় ডাউনলোড হয়ে যাবে।"
+	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		"মাস্টার পাসওয়ার্ড দিয়ে প্রাইভেট কী ডিক্রিপ্ট করা যাচ্ছে না। কী পেয়ারটি হয়তো পরিবর্তন করা হয়েছে।"
+	],
+	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"MCP সার্ভার বন্ধ আছে। সেটিংস → MCP থেকে এটি চালু করুন।"
+	],
+	"The migration of your locked notes has completed.": [
+		"আপনার লক করা নোটগুলোর স্থানান্তর সম্পন্ন হয়েছে।"
+	],
+	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
+		"যে মডেল আইডেন্টিফায়ার ব্যবহার করা হবে, যেমন gpt-4o-mini বা claude-3-5-sonnet-latest।"
+	],
+	"The model name is missing. Set it in Settings → AI.": [
+		"মডেলের নাম দেওয়া হয়নি। সেটিংস → AI-তে এটি সেট করুন।"
+	],
+	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
+		"\"%s\" নোটটি সফলভাবে \"%s\" নোটবুকে পুনরুদ্ধার করা হয়েছে।"
+	],
+	"The note changed while the request was running; edits were not applied. Try again.": [
+		"অনুরোধ চলার সময় নোটটি পরিবর্তিত হয়েছে; পরিবর্তনগুলো প্রয়োগ করা হয়নি। আবার চেষ্টা করুন।"
+	],
+	"The note has been converted to Markdown and an HTML copy has been moved to the trash": [
+		"নোটটি Markdown-এ রূপান্তর করা হয়েছে এবং একটি HTML কপি ট্র্যাশে সরানো হয়েছে",
+		"নোটগুলো Markdown-এ রূপান্তর করা হয়েছে এবং HTML কপিগুলো ট্র্যাশে সরানো হয়েছে"
+	],
+	"The note lock cannot be changed while a migration is in progress.": [
+		"স্থানান্তর চলার সময় নোট লক পরিবর্তন করা যাবে না।"
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		"আপনার লক করা নোটগুলো সিঙ্ক করা কী-তে স্থানান্তর করা প্রয়োজন থাকা অবস্থায় নোট লক পরিবর্তন করা যাবে না।"
+	],
+	"The note lock could not be removed from %d note.": [
+		"%dটি নোট থেকে নোট লক সরানো যায়নি।",
+		"%dটি নোট থেকে নোট লক সরানো যায়নি।"
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		"নোট লক ফিচারটি বন্ধ করায় নোট লক কী স্থানান্তর বাতিল করা হয়েছে।"
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		"সিঙ্ক টার্গেটের নোট লক কী পরিবর্তিত হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		"নোট লক কী স্থানান্তর চলার সময় নোট লকের পাসওয়ার্ড রিসেট করা যাবে না।"
+	],
+	"The note lock state cannot be changed from the command line": [
+		"কমান্ড লাইন থেকে নোট লকের অবস্থা পরিবর্তন করা যায় না"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
+		"এক্সপোর্ট করা ফাইলের নামে \"%s\" নোট শিরোনামটি ছোট করে \"%s\" করা হয়েছে। নোট ID: %s"
+	],
+	"The note was successfully moved to the trash.": [
+		"নোটটি সফলভাবে ট্র্যাশে সরানো হয়েছে।",
+		"নোটগুলো সফলভাবে ট্র্যাশে সরানো হয়েছে।"
+	],
+	"The notebook and its content was successfully moved to the trash.": [
+		"নোটবুক ও এর কনটেন্ট সফলভাবে ট্র্যাশে সরানো হয়েছে।"
+	],
+	"The notebook could not be saved: %s": [
+		"নোটবুকটি সংরক্ষণ করা যায়নি: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		"এক্সপোর্ট করা ফোল্ডারের নামে \"%s\" নোটবুক শিরোনামটি ছোট করে \"%s\" করা হয়েছে। নোটবুক ID: %s"
+	],
+	"The notes have been imported: %s": [
+		"নোটগুলো ইমপোর্ট করা হয়েছে: %s"
+	],
+	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
+		"OpenAI-সামঞ্জস্যপূর্ণ API এন্ডপয়েন্ট। যেমন, https://api.openai.com/v1, অথবা Ollama-র জন্য http://localhost:11434/v1।"
+	],
+	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
+		"OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডারের জন্য একটি বেস URL প্রয়োজন। সেটিংস → AI-তে এটি সেট করুন।"
+	],
+	"The possible commands are:": [
+		"সম্ভাব্য কমান্ডগুলো হলো:"
+	],
+	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"প্রোভাইডার একটি খালি উত্তর দিয়েছে। বেস URL-এর শেষে /v1 আছে কি না এবং একটি মডেল লোড করা আছে কি না, তা পরীক্ষা করুন।"
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		"এই পাবলিক কী ফিঙ্গারপ্রিন্টটি এই ডিভাইস থেকে \"%s\"-কে পাঠানো সর্বশেষ শেয়ার আমন্ত্রণের সাথে মেলে।"
+	],
+	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
+		"প্রাপককে তালিকা থেকে সরানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।\n\nত্রুটি: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		"\"%s\"-এর শেয়ার কী পরিবর্তিত হয়েছে।"
+	],
+	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
+		"নিচের কারণে সিঙ্ক টার্গেট পরিবর্তন করা যাচ্ছে না: %s\n\nসমস্যাটি সমাধান করা না গেলে, আপনাকে হয়তো আগে নিচের নির্দেশনা অনুসরণ করে আপনার ডেটা মুছে ফেলতে হবে:\n\n%s"
+	],
+	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
+		"Joplin সিঙ্ক করার আগে সিঙ্ক টার্গেট আপগ্রেড করতে হবে। কাজটি শেষ হতে কয়েক মিনিট লাগতে পারে এবং অ্যাপটি রিস্টার্ট করতে হবে। এগিয়ে যেতে লিংকে ক্লিক করুন।"
+	],
+	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		"সিঙ্ক টার্গেট আপগ্রেড করতে হবে। এগিয়ে যেতে এই ব্যানারে চাপুন।"
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		"সিঙ্ক টার্গেট আপনার ডিভাইসের থেকে ভিন্ন একটি নোট লক কী ব্যবহার করছে। আপনার লক করা নোটগুলো স্থানান্তর করতে চাপুন।"
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		"সিঙ্ক টার্গেট আপনার ডিভাইসের থেকে ভিন্ন একটি নোট লক কী ব্যবহার করছে। সিঙ্ক চালিয়ে যাওয়ার আগে আপনার লক করা নোটগুলো সিঙ্ক করা কী দিয়ে আবার এনক্রিপ্ট করতে হবে। স্থানান্তর চলার সময় লক করা নোটগুলো পড়া যাবে না।"
+	],
+	"The synchronisation password is missing.": [
+		"সিঙ্কের পাসওয়ার্ড দেওয়া হয়নি।"
+	],
+	"The tag \"%s\" already exists. Please choose a different name.": [
+		"\"%s\" ট্যাগটি ইতিমধ্যে আছে। অনুগ্রহ করে অন্য একটি নাম বেছে নিন।"
+	],
+	"The target to synchronise to. Each sync target may have additional parameters which are named as `sync.NUM.NAME` (all documented below).": [
+		"যে টার্গেটের সাথে সিঙ্ক করা হবে। প্রতিটি সিঙ্ক টার্গেটের অতিরিক্ত প্যারামিটার থাকতে পারে, যেগুলোর নাম `sync.NUM.NAME` (সবগুলো নিচে বর্ণনা করা আছে)।"
+	],
+	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
+		"ওয়েব ক্লায়েন্ট এনক্রিপ্ট করা শেয়ার করা নোটবুক গ্রহণ করা সাপোর্ট করে না। শেয়ারটি গ্রহণ করার আগে অনুগ্রহ করে ডেস্কটপ বা মোবাইল অ্যাপে যান।\n\nত্রুটি: \"%s\""
+	],
+	"The Web Clipper needs your authorisation to access your data.": [
+		"আপনার ডেটা অ্যাক্সেস করতে Web Clipper-এর আপনার অনুমোদন প্রয়োজন।"
+	],
+	"The web clipper service cannot be enabled in this instance of Joplin.": [
+		"Joplin-এর এই ইনস্ট্যান্সে Web Clipper সার্ভিস চালু করা যায় না।"
+	],
+	"The web clipper service is enabled and set to auto-start.": [
+		"Web Clipper সার্ভিস চালু আছে এবং স্বয়ংক্রিয়ভাবে শুরু হওয়ার জন্য সেট করা আছে।"
+	],
+	"The web clipper service is not enabled.": [
+		"Web Clipper সার্ভিস চালু নেই।"
+	],
+	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
+		"%s-এর WebDAV বাস্তবায়ন Joplin-এর সাথে সামঞ্জস্যপূর্ণ নয়, তাই এটি আর সাপোর্ট করা হয় না। অনুগ্রহ করে অন্য কোনো সিঙ্ক পদ্ধতি ব্যবহার করুন।"
+	],
+	"Theme": [
+		"থিম"
+	],
+	"Themes, notebook sort order": [
+		"থিম, নোটবুক সাজানোর ক্রম"
+	],
+	"There are currently no notes. Create one by clicking on the (+) button.": [
+		"এখন কোনো নোট নেই। (+) বোতামে ক্লিক করে একটি তৈরি করুন।"
+	],
+	"There are no notes in the trash folder.": [
+		"ট্র্যাশ ফোল্ডারে কোনো নোট নেই।"
+	],
+	"There are unsaved changes.": [
+		"সংরক্ষণ না করা পরিবর্তন আছে।"
+	],
+	"There is no data to export.": [
+		"এক্সপোর্ট করার মতো কোনো ডেটা নেই।"
+	],
+	"There was a [conflict](%s) on the attachment below.\n\n%s": [
+		"নিচের অ্যাটাচমেন্টে একটি [কনফ্লিক্ট](%s) হয়েছে।\n\n%s"
+	],
+	"There was an error downloading this attachment:": [
+		"এই অ্যাটাচমেন্টটি ডাউনলোড করতে ত্রুটি হয়েছে:"
+	],
+	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
+		"এই আইটেমগুলো সিঙ্ক হতে ব্যর্থ হয়েছে, তবে এগুলোকে \"উপেক্ষিত\" হিসেবে চিহ্নিত করা হয়েছে। এগুলোর কারণে সিঙ্কের সতর্কবার্তা দেখাবে না, তবে এগুলো এখনও সিঙ্ক হয়নি। আবার বিবেচনায় আনতে \"আবার চেষ্টা করুন\"-এ ক্লিক করুন।"
+	],
+	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
+		"এই আইটেমগুলো ডিভাইসে থেকে যাবে, কিন্তু সিঙ্ক টার্গেটে আপলোড হবে না। এগুলো খুঁজে পেতে শিরোনাম বা ID (যা উপরে বন্ধনীর ভেতরে দেখানো আছে) দিয়ে সার্চ করুন।"
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		"এই কী-গুলো সম্ভবত Joplin-এর নতুন কোনো সংস্করণে তৈরি করা হয়েছে। অনুগ্রহ করে দেখুন Joplin সর্বশেষ সংস্করণে আপডেট করা আছে কি না।"
+	],
+	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
+		"এই প্লাগইনগুলো Markdown রেন্ডারারে অতিরিক্ত ফিচার যোগ করে। মনে রাখবেন, এই ফিচারগুলো কাজের হলেও এগুলো স্ট্যান্ডার্ড Markdown নয়, তাই বেশিরভাগই শুধু Joplin-এ কাজ করবে। এছাড়া এগুলোর কয়েকটি রিচ টেক্সট এডিটরের সাথে *অসামঞ্জস্যপূর্ণ*। এই প্লাগইনগুলোর কোনোটি ব্যবহার করা নোট সেই এডিটরে খুললে প্লাগইনের ফরম্যাটিং হারিয়ে যাবে। কোন প্লাগইনগুলো রিচ টেক্সট এডিটরের সাথে সামঞ্জস্যপূর্ণ আর কোনগুলো নয়, তা নিচে দেখানো আছে।"
+	],
+	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
+		"এর মাধ্যমে অন্য কোনো ব্যবহারকারী আপনার সাথে একটি নোটবুক শেয়ার করতে পারবেন, এবং তারপর আপনারা দুজনেই মিলে এতে কাজ করতে পারবেন। তবে আপনার কাছে \"%s\" ফিচারটি না থাকলে আপনি নিজে অন্য কারো সাথে নোটবুক শেয়ার করতে পারবেন না।"
+	],
+	"This attachment does not have OCR data (Status: %s)": [
+		"এই অ্যাটাচমেন্টের কোনো OCR ডেটা নেই (অবস্থা: %s)"
+	],
+	"This attachment is not downloaded or not decrypted yet": [
+		"এই অ্যাটাচমেন্টটি এখনও ডাউনলোড বা ডিক্রিপ্ট করা হয়নি"
+	],
+	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
+		"এই অথরাইজেশন টোকেনটি শুধু তৃতীয় পক্ষের অ্যাপ্লিকেশনকে Joplin অ্যাক্সেসের অনুমতি দিতে প্রয়োজন।"
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		"এই ব্যাকআপে ভিন্ন একটি কী দিয়ে লক করা নোট আছে। আপনার বর্তমান কী ব্যবহারের জন্য এগুলো এখনই আপডেট করতে হবে, নইলে এগুলো অ্যাক্সেসের বাইরে থেকে যাবে এবং পরে আর আপডেট করা যাবে না। আপনি কি এগুলো আপডেট করতে চান?"
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		"এই কমান্ডটি শুধু E2EE চালু থাকার অবস্থা নিয়ে কনফ্লিক্ট সমাধান করতে ব্যবহার করা যায়। প্রথমবার এনক্রিপশন চালু করতে \"e2ee enable\" ব্যবহার করুন।"
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		"এই ডিভাইসে \"%s\"-এর জন্য ভিন্ন একটি কী মনে রাখা আছে।"
+	],
+	"This drawing may have unsaved changes.": [
+		"এই ড্রয়িংয়ে সংরক্ষণ না করা পরিবর্তন থাকতে পারে।"
+	],
+	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
+		"এই ফিচারটি ডিফল্টভাবে বন্ধ থাকে, আপনাকে 'হাতের লেখা থেকে টেক্সট রূপান্তর চালু করুন' অপশনটি চালু করে নিজে এটি চালু করতে হবে।"
+	],
+	"This feature is only available for PDF files.": [
+		"এই ফিচারটি শুধু PDF ফাইলের জন্য পাওয়া যায়।"
+	],
+	"This feature is only available on Joplin Cloud and Joplin Server.": [
+		"এই ফিচারটি শুধু Joplin Cloud ও Joplin Server-এ পাওয়া যায়।"
+	],
+	"This file could not be opened: %s": [
+		"এই ফাইলটি খোলা যায়নি: %s"
+	],
+	"This image type is not supported by the recognition system.": [
+		"এই ধরনের ছবি শনাক্তকরণ সিস্টেম সাপোর্ট করে না।"
+	],
+	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
+		"এটি একটি উন্নত টুল, যা আপনার নোটের সাথে লিংক করা অ্যাটাচমেন্টগুলো দেখায়। এগুলোর কোনোটি মুছে ফেলার সময় সাবধান থাকুন, কারণ পরে আর পুনরুদ্ধার করা যাবে না।"
+	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		"প্রাপক সম্প্রতি Joplin আপডেট করে থাকলে বা কী পেয়ার আবার তৈরি করে থাকলে এমন হতেই পারে। তা না হলে, হয়তো অন্য কেউ আমন্ত্রণটি গ্রহণ করার চেষ্টা করছে।"
+	],
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"এই Joplin Server Business ইনস্ট্যান্সের লাইসেন্স শুধু %d জন ব্যবহারকারীর জন্য।",
+		"এই Joplin Server Business ইনস্ট্যান্সের লাইসেন্স শুধু %d জন ব্যবহারকারীর জন্য।"
+	],
+	"This key has changed:": [
+		"এই কী-টি পরিবর্তিত হয়েছে:"
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		"নোটটি লক করা এবং আনলক করা যায়নি, তাই এই লিংক করা আইটেমটি দেখানো যাচ্ছে না"
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		"নোটটি লক করা, তাই এই লিংক করা আইটেমটি দেখানো যাচ্ছে না। এটি দেখতে সেশন আনলক করুন"
+	],
+	"This linked item has been deleted.": [
+		"এই লিংক করা আইটেমটি মুছে ফেলা হয়েছে।"
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		"নোট লক কী স্থানান্তর চলার সময় এই নোটটি পড়া যাবে না।"
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note could not be deleted: %s": [
+		"এই নোটটি মুছে ফেলা যায়নি: %s",
+		"এই নোটগুলো মুছে ফেলা যায়নি: %s"
+	],
+	"This note could not be duplicated: %s": [
+		"এই নোটটি ডুপ্লিকেট করা যায়নি: %s",
+		"এই নোটগুলো ডুপ্লিকেট করা যায়নি: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
+	"This note could not be moved: %s": [
+		"এই নোটটি সরানো যায়নি: %s",
+		"এই নোটগুলো সরানো যায়নি: %s"
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		"এই নোটটি আনলক করা যায়নি। পাসওয়ার্ড রিসেটের আগে এটি লক করা হয়ে থাকলে এর কনটেন্ট আর উদ্ধার করা যাবে না।"
+	],
+	"This note does not have geolocation information.": [
+		"এই নোটে ভৌগোলিক অবস্থানের কোনো তথ্য নেই।"
+	],
+	"This note has been modified:": [
+		"এই নোটটি পরিবর্তন করা হয়েছে:"
+	],
+	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
+		"এই নোটে কোনো কনটেন্ট নেই। এডিটর পরিবর্তন করে নোটটি সম্পাদনা করতে \"%s\"-এ ক্লিক করুন।"
+	],
+	"This note has no history": [
+		"এই নোটের কোনো ইতিহাস নেই"
+	],
+	"This note is currently being saved. Please try again in a moment.": [
+		"এই নোটটি এখন সংরক্ষণ করা হচ্ছে। একটু পরে আবার চেষ্টা করুন।"
+	],
+	"This note is encrypted and cannot be used with AI Chat.": [
+		"এই নোটটি এনক্রিপ্ট করা, তাই AI চ্যাটে ব্যবহার করা যাবে না।"
+	],
+	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+		"এই নোটটি HTML ফরম্যাটে আছে। সহজে সম্পাদনা করতে এটিকে Markdown-এ রূপান্তর করুন।"
+	],
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		"এই নোটটি লক করা। এই সেশনে আপনার নোটগুলো আনলক করতে পাসওয়ার্ড দিন।"
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		"এই নোটটি শুধুমাত্র-পাঠযোগ্য, কারণ এটি লক করা এবং একটি শেয়ারের ভেতরে আছে। সম্পাদনা চালু করতে এটিকে শেয়ারের বাইরে সরাতে হবে।"
+	],
+	"This note may not be readable because it is contained within a share.": [
+		"এই নোটটি একটি শেয়ারের ভেতরে আছে, তাই এটি হয়তো পড়া যাবে না।"
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"এই নোটবুকে Windows-নির্দিষ্ট ফাইল আছে। সর্বোচ্চ সামঞ্জস্যের জন্য নোটবুকটি Windows থেকে ইমপোর্ট করার কথা বিবেচনা করুন।"
+	],
+	"This plugin doesn't support %s.": [
+		"এই প্লাগইনটি %s সাপোর্ট করে না।"
+	],
+	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
+		"এই প্রোভাইডার আপনার ডিভাইসের বাইরে ডেটা পাঠায়। সেটিংস → AI-তে \"রিমোট AI প্রোভাইডার ব্যবহারের অনুমতি দিন\" চালু করুন।"
+	],
+	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
+		"এই রিচ টেক্সট এডিটরের বেশ কিছু সীমাবদ্ধতা আছে, তাই ব্যবহারের আগে সেগুলো সম্পর্কে জেনে নেওয়ার পরামর্শ দেওয়া হচ্ছে।"
+	],
+	"This section opens in its own screen and is matched by section title.": [
+		"এই বিভাগটি নিজস্ব স্ক্রিনে খোলে, এবং সার্চে শুধু বিভাগের শিরোনাম দিয়ে মেলানো হয়।"
+	],
+	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
+		"এই সার্ভিসের মাধ্যমে ব্রাউজার এক্সটেনশন Joplin-এর সাথে যোগাযোগ করতে পারে। এটি চালু করার সময় আপনার ফায়ারওয়াল হয়তো Joplin-কে একটি নির্দিষ্ট পোর্টে শোনার অনুমতি চাইবে।"
+	],
+	"This subfolder of the trash has no notes.": [
+		"ট্র্যাশের এই সাবফোল্ডারে কোনো নোট নেই।"
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		"নিরাপত্তার কারণে Joplin টিম প্লাগইনটির এই সংস্করণটি বন্ধ করে দিয়েছে।"
+	],
+	"This whiteboard could not be loaded": [
+		"এই হোয়াইটবোর্ডটি লোড করা যায়নি"
+	],
+	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
+		"এর ফলে Joplin ব্যাকগ্রাউন্ডে চলতে পারবে। এই সেটিংটি চালু রাখার পরামর্শ দেওয়া হচ্ছে, যাতে আপনার নোটগুলো সবসময় সিঙ্ক হতে থাকে এবং কনফ্লিক্টের সংখ্যা কমে।"
+	],
+	"This will open a new screen. Save your current changes?": [
+		"এতে একটি নতুন স্ক্রিন খুলবে। আপনার বর্তমান পরিবর্তনগুলো সংরক্ষণ করবেন?"
+	],
+	"This will permanently delete all items in the trash. Continue?": [
+		"এতে ট্র্যাশের সব আইটেম স্থায়ীভাবে মুছে ফেলা হবে। চালিয়ে যাবেন?"
+	],
+	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
+		"এতে নোটবুকটি আপনার সংগ্রহ থেকে সরিয়ে ফেলা হবে এবং আপনি আর এর কনটেন্ট অ্যাক্সেস করতে পারবেন না। আপনি কি চালিয়ে যেতে চান?"
+	],
+	"Time format": [
+		"সময়ের ফরম্যাট"
+	],
+	"title": [
+		"শিরোনাম"
+	],
+	"Title": [
+		"শিরোনাম"
+	],
+	"Title (A-Z)": [
+		"শিরোনাম (A-Z)"
+	],
+	"Title (Z-A)": [
+		"শিরোনাম (Z-A)"
+	],
+	"To access your recovery codes please enter an authentication code or your password.": [
+		"আপনার রিকভারি কোড দেখতে একটি অথেনটিকেশন কোড বা আপনার পাসওয়ার্ড দিন।"
+	],
+	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
+		"Joplin-কে Dropbox-এর সাথে সিঙ্ক করার অনুমতি দিতে নিচের ধাপগুলো অনুসরণ করুন:"
+	],
+	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
+		"Joplin-কে Joplin Cloud-এর সাথে সিঙ্ক করার অনুমতি দিতে এই URL দিয়ে লগ ইন করুন:"
+	],
+	"To allow Joplin to synchronise with your account, please follow these steps:": [
+		"Joplin-কে আপনার অ্যাকাউন্টের সাথে সিঙ্ক করার অনুমতি দিতে এই ধাপগুলো অনুসরণ করুন:"
+	],
+	"To continue, please enter your master password below.": [
+		"চালিয়ে যেতে নিচে আপনার মাস্টার পাসওয়ার্ড দিন।"
+	],
+	"To create a new tag, type the name and press enter.": [
+		"নতুন ট্যাগ তৈরি করতে নামটি লিখে enter চাপুন।"
+	],
+	"To delete a tag, untag the associated notes.": [
+		"কোনো ট্যাগ মুছতে, সংশ্লিষ্ট নোটগুলো থেকে ট্যাগটি সরিয়ে দিন।"
+	],
+	"To delete: %d": [
+		"মুছে ফেলার অপেক্ষায়: %d"
+	],
+	"To enter command line mode, press \":\"": [
+		"কমান্ড লাইন মোডে যেতে \":\" চাপুন"
+	],
+	"To exit command line mode, press ESCAPE": [
+		"কমান্ড লাইন মোড থেকে বের হতে ESCAPE চাপুন"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
+	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
+		"নোটগুলো নিজে সাজাতে সাজানোর ক্রম \"%s\"-এ পরিবর্তন করতে হবে, \"%s\" > \"%s\" মেনু থেকে"
+	],
+	"To maximise/minimise the console, press \"tc\".": [
+		"কনসোল বড়/ছোট করতে \"tc\" চাপুন।"
+	],
+	"To move from one pane to another, press Tab or Shift+Tab.": [
+		"এক প্যান থেকে অন্য প্যানে যেতে Tab বা Shift+Tab চাপুন।"
+	],
+	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
+		"এই আইটেমগুলো আবার ডিক্রিপ্ট করার চেষ্টা করতে `e2ee decrypt --retry-failed-items` চালান"
+	],
+	"To switch the profile, the app is going to restart.": [
+		"প্রোফাইল পরিবর্তন করতে অ্যাপটি রিস্টার্ট হবে।"
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		"এগুলো আপলোড করতে \"%s\" চালান। শুধু তখনই এটি করুন, যদি আপনি প্রকাশিত নোট বা এনক্রিপশনহীন শেয়ার করা নোটবুক ব্যবহার করেন।"
+	],
+	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
+		"সঠিকভাবে কাজ করতে অ্যাপটির নিচের অনুমতিগুলো প্রয়োজন। অনুগ্রহ করে আপনার ফোনের সেটিংসে Apps > Joplin > Permissions-এ গিয়ে এগুলো চালু করুন"
+	],
+	"to-do": [
+		"টু-ডু"
+	],
+	"To-do": [
+		"টু-ডু"
+	],
+	"to-do: %s": [
+		"টু-ডু: %s"
+	],
+	"Toggle AI Chat": [
+		"AI চ্যাট দেখান/লুকান"
+	],
+	"Toggle all notebooks": [
+		"সব নোটবুক প্রসারিত/সংকুচিত করুন"
+	],
+	"Toggle comment": [
+		"কমেন্ট যোগ/সরান"
+	],
+	"Toggle development tools": [
+		"ডেভেলপমেন্ট টুলস দেখান/লুকান"
+	],
+	"Toggle editor layout": [
+		"এডিটরের লেআউট পরিবর্তন করুন"
+	],
+	"Toggle editor plugin": [
+		"এডিটর প্লাগইন চালু/বন্ধ করুন"
+	],
+	"Toggle editor tab key navigation": [
+		"এডিটরে Tab কী দিয়ে নেভিগেশন চালু/বন্ধ করুন"
+	],
+	"Toggle editors": [
+		"এডিটর পরিবর্তন করুন"
+	],
+	"Toggle external editing": [
+		"এক্সটার্নাল সম্পাদনা চালু/বন্ধ করুন"
+	],
+	"Toggle menu bar": [
+		"মেনু বার দেখান/লুকান"
+	],
+	"Toggle note history, keep notes for": [
+		"নোটের ইতিহাস চালু/বন্ধ, নোট রাখার সময়কাল"
+	],
+	"Toggle note list": [
+		"নোটের তালিকা দেখান/লুকান"
+	],
+	"Toggle own sort order": [
+		"নোটবুকের নিজস্ব সাজানোর ক্রম চালু/বন্ধ করুন"
+	],
+	"Toggle plugin editor": [
+		"প্লাগইন এডিটর চালু/বন্ধ করুন"
+	],
+	"Toggle safe mode": [
+		"সেফ মোড চালু/বন্ধ করুন"
+	],
+	"Toggle sidebar": [
+		"সাইডবার দেখান/লুকান"
+	],
+	"Toggle sort order field": [
+		"সাজানোর ক্রমের ফিল্ড পরিবর্তন করুন"
+	],
+	"Toggle whiteboard / Markdown view": [
+		"হোয়াইটবোর্ড / Markdown ভিউ পরিবর্তন করুন"
+	],
+	"Token has been copied to the clipboard!": [
+		"টোকেন ক্লিপবোর্ডে কপি করা হয়েছে!"
+	],
+	"Tool not found: %s": [
+		"টুল পাওয়া যায়নি: %s"
+	],
+	"Toolbar": [
+		"টুলবার"
+	],
+	"Tools": [
+		"টুলস"
+	],
+	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
+		"AI-এর জন্য উন্মুক্ত টুল ও সার্ভিস। AI এজেন্টরা নোট চ্যাট প্যানেল বা Joplin-এর MCP সার্ভারের (চালু থাকলে) মাধ্যমে এই টুলগুলো ব্যবহার করতে পারে।"
+	],
+	"Total Size": [
+		"মোট আকার"
+	],
+	"Total: %d/%d": [
+		"মোট: %d/%d"
+	],
+	"Trash": [
+		"ট্র্যাশ"
+	],
+	"Try again": [
+		"আবার চেষ্টা করুন"
+	],
+	"TYPE": [
+		"ধরন"
+	],
+	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
+		"কোনো কমান্ড সম্পর্কে আরও তথ্যের জন্য `help [command]` লিখুন; অথবা ব্যবহারের সম্পূর্ণ তথ্যের জন্য `help all` লিখুন।"
+	],
+	"Type `joplin help` for usage information.": [
+		"ব্যবহারের তথ্যের জন্য `joplin help` লিখুন।"
+	],
+	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
+		"কোনো নোটে যেতে তার শিরোনাম বা কনটেন্টের কিছু অংশ লিখুন। অথবা # লিখে তারপর ট্যাগের নাম, বা @ লিখে তারপর নোটবুকের নাম লিখুন। অথবা কমান্ড খুঁজতে : লিখুন।"
+	],
+	"Type a note title to search for it.": [
+		"কোনো নোট খুঁজতে তার শিরোনাম লিখুন।"
+	],
+	"Type: %s.": [
+		"ধরন: %s।"
+	],
+	"Typography, spellcheck, layout": [
+		"টাইপোগ্রাফি, বানান যাচাই, লেআউট"
+	],
+	"Unable to access the recording file.": [
+		"রেকর্ডিং ফাইলটি অ্যাক্সেস করা যাচ্ছে না।"
+	],
+	"Unable to edit resource of type %s": [
+		"%s ধরনের রিসোর্স সম্পাদনা করা যাচ্ছে না"
+	],
+	"Unable to share log data. Reason: %s": [
+		"লগের ডেটা শেয়ার করা যাচ্ছে না। কারণ: %s"
+	],
+	"Unable to share note data. Reason: %s": [
+		"নোটের ডেটা শেয়ার করা যাচ্ছে না। কারণ: %s"
+	],
+	"Unable to sync: Invalid public-private key pair.": [
+		"সিঙ্ক করা যাচ্ছে না: পাবলিক-প্রাইভেট কী পেয়ার সঠিক নয়।"
+	],
+	"Unavailable on this platform": [
+		"এই প্ল্যাটফর্মে পাওয়া যায় না"
+	],
+	"Unchecked": [
+		"টিক দেওয়া নেই"
+	],
+	"Uncompleted to-dos on top": [
+		"অসম্পন্ন টু-ডু উপরে দেখান"
+	],
+	"Undo": [
+		"আগের অবস্থায় ফিরুন"
+	],
+	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
+		"অ্যাপ্লিকেশনটি আনইনস্টল করে আবার ইনস্টল করুন। তবে তার আগে অবশ্যই ডেস্কটপ অ্যাপ্লিকেশন থেকে সব নোট JEX হিসেবে এক্সপোর্ট করে একটি ব্যাকআপ তৈরি করে নিন।"
+	],
+	"Unknown": [
+		"অজানা"
+	],
+	"Unknown file type": [
+		"অজানা ফাইলের ধরন"
+	],
+	"Unknown flag: %s": [
+		"অজানা ফ্ল্যাগ: %s"
+	],
+	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
+		"অজানা ধরনের আইটেম ডাউনলোড হয়েছে - অনুগ্রহ করে Joplin-কে সর্বশেষ সংস্করণে আপগ্রেড করুন"
+	],
+	"Unknown key format": [
+		"অজানা কী ফরম্যাট"
+	],
+	"Unknown platform": [
+		"অজানা প্ল্যাটফর্ম"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		"পাবলিক কী-এর ফরম্যাট অজানা। কী-টি হয়তো Joplin-এর নতুন কোনো সংস্করণে তৈরি করা হয়েছে। Joplin আপডেট করুন অথবা কী পেয়ার আবার তৈরি করুন।"
+	],
+	"Unknown size": [
+		"অজানা আকার"
+	],
+	"Unlock": [
+		"আনলক করুন"
+	],
+	"Unlock notes": [
+		"নোট আনলক করুন"
+	],
+	"Unordered list": [
+		"বুলেট তালিকা"
+	],
+	"Unpublish": [
+		"প্রকাশ বাতিল করুন"
+	],
+	"Unpublish \"%s\"": [
+		"\"%s\"-এর প্রকাশ বাতিল করুন"
+	],
+	"Unpublish note": [
+		"নোটের প্রকাশ বাতিল করুন"
+	],
+	"Unpublish notebook": [
+		"নোটবুকের প্রকাশ বাতিল করুন"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Joplin Server বা Joplin Cloud থেকে একটি নোটের প্রকাশ বাতিল করে"
+	],
+	"Unshare": [
+		"শেয়ার বাতিল করুন"
+	],
+	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
+		"\"%s\" নোটবুকের শেয়ার বাতিল করবেন? এতে অন্য ব্যবহারকারীরা নোটবুকটির অ্যাক্সেস হারাতে পারেন।"
+	],
+	"Unshare this notebook? The recipients will no longer have access to its content.": [
+		"এই নোটবুকের শেয়ার বাতিল করবেন? প্রাপকরা আর এর কনটেন্ট অ্যাক্সেস করতে পারবেন না।"
+	],
+	"Unsupported file extension. Expected: %s": [
+		"এই ফাইল এক্সটেনশন সাপোর্ট করা হয় না। প্রত্যাশিত: %s"
+	],
+	"Unsupported image type: %s": [
+		"এই ধরনের ছবি সাপোর্ট করা হয় না: %s"
+	],
+	"Unsupported key format": [
+		"কী-এর ফরম্যাট সাপোর্ট করা হয় না"
+	],
+	"Unsupported link or message: %s": [
+		"সাপোর্ট করা হয় না এমন লিংক বা বার্তা: %s"
+	],
+	"Unsupported link or message: %s.\nError: %s": [
+		"সাপোর্ট করা হয় না এমন লিংক বা বার্তা: %s।\nত্রুটি: %s"
+	],
+	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
+		"এই পাবলিক কী ফরম্যাট সাপোর্ট করা হয় না। অনুগ্রহ করে নিশ্চিত হোন যে Joplin সর্বশেষ সংস্করণে আপডেট করা আছে, তারপর আবার চেষ্টা করুন।"
+	],
+	"Untitled": [
+		"শিরোনামহীন"
+	],
+	"Update": [
+		"আপডেট করুন"
+	],
+	"Update available": [
+		"আপডেট পাওয়া যাচ্ছে"
+	],
+	"Update it from Google Play": [
+		"Google Play থেকে আপডেট করুন"
+	],
+	"Update it from the App Store": [
+		"App Store থেকে আপডেট করুন"
+	],
+	"Update later": [
+		"পরে আপডেট করুন"
+	],
+	"Update profile": [
+		"প্রোফাইল আপডেট করুন"
+	],
+	"Update total sizes": [
+		"মোট আকার আপডেট করুন"
+	],
+	"Updated": [
+		"আপডেট হয়েছে"
+	],
+	"Updated %s block": [
+		"%s ব্লক আপডেট করা হয়েছে"
+	],
+	"updated date": [
+		"আপডেটের তারিখ"
+	],
+	"Updated local items: %d.": [
+		"আপডেট করা লোকাল আইটেম: %d।"
+	],
+	"Updated note": [
+		"নোট আপডেট করা হয়েছে"
+	],
+	"Updated remote items: %d.": [
+		"আপডেট করা রিমোট আইটেম: %d।"
+	],
+	"Updated: ": [
+		"আপডেট: "
+	],
+	"Updated: %d.": [
+		"আপডেট: %d।"
+	],
+	"Updated: %s": [
+		"আপডেট: %s"
+	],
+	"Updating...": [
+		"আপডেট করা হচ্ছে..."
+	],
+	"Upgrade": [
+		"আপগ্রেড"
+	],
+	"Upgrade key": [
+		"কী আপগ্রেড করুন"
+	],
+	"Upgrade the sync target to the latest version.": [
+		"সিঙ্ক টার্গেটকে সর্বশেষ সংস্করণে আপগ্রেড করে।"
+	],
+	"Upgrade to 100 GB": [
+		"100 GB-তে আপগ্রেড করুন"
+	],
+	"Upload photo": [
+		"ছবি আপলোড করুন"
+	],
+	"URL": [
+		"URL"
+	],
+	"Usage: %s": [
+		"ব্যবহার: %s"
+	],
+	"Use biometrics to secure access to the app": [
+		"অ্যাপের অ্যাক্সেস সুরক্ষিত রাখতে বায়োমেট্রিক ব্যবহার করুন"
+	],
+	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
+		"বিস্তারিত তালিকার ফরম্যাট ব্যবহার করে। ফরম্যাটটি হলো ID, NOTE_COUNT (নোটবুকের জন্য), DATE, TODO_CHECKED (টু-ডু-র জন্য), TITLE"
+	],
+	"Use own sort order": [
+		"নোটবুকের নিজস্ব সাজানোর ক্রম ব্যবহার করুন"
+	],
+	"Use spell checker": [
+		"বানান যাচাইকারী ব্যবহার করুন"
+	],
+	"Use the arrows and page up/down to scroll the lists and text areas (including this console).": [
+		"তালিকা ও লেখার জায়গা (এই কনসোলসহ) স্ক্রল করতে তীর চিহ্ন এবং page up/down ব্যবহার করুন।"
+	],
+	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
+		"লেআউটের আইটেমগুলো সরাতে তীর চিহ্ন ব্যবহার করুন। বের হতে \"Escape\" চাপুন।"
+	],
+	"Use the legacy Markdown editor": [
+		"পুরোনো Markdown এডিটর ব্যবহার করুন"
+	],
+	"Use this title": [
+		""
+	],
+	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
+		"সার্চে কোনো সমস্যা হলে সার্চ ইনডেক্স নতুন করে তৈরি করতে এটি ব্যবহার করুন। নোটের সংখ্যার ওপর নির্ভর করে এতে অনেক সময় লাগতে পারে।"
+	],
+	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
+		"আপনার অ্যাপ্লিকেশনের অ্যাক্সেস সুরক্ষিত রাখতে বায়োমেট্রিক ব্যবহার করুন। পরে যেকোনো সময় সেটিংস থেকে এটি সেটআপ করতে পারবেন।"
+	],
+	"Used": [
+		"ব্যবহৃত"
+	],
+	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
+		"Markdown এডিটরের বেশিরভাগ লেখার জন্য ব্যবহৃত হয়। না পাওয়া গেলে একটি সাধারণ প্রোপোরশনাল (পরিবর্তনশীল প্রস্থের) ফন্ট ব্যবহার করা হয়।"
+	],
+	"Used where a fixed width font is needed to lay out text legibly (e.g. tables, checkboxes, code). If not found, a generic monospace (fixed width) font is used.": [
+		"যেখানে লেখা সুস্পষ্টভাবে সাজাতে নির্দিষ্ট প্রস্থের ফন্ট দরকার (যেমন টেবিল, চেকবক্স, কোড), সেখানে ব্যবহৃত হয়। না পাওয়া গেলে একটি সাধারণ মনোস্পেস (নির্দিষ্ট প্রস্থের) ফন্ট ব্যবহার করা হয়।"
+	],
+	"User deletions": [
+		"ব্যবহারকারী মুছে ফেলার তালিকা"
+	],
+	"Users": [
+		"ব্যবহারকারী"
+	],
+	"Valid": [
+		"সঠিক"
+	],
+	"Vector search is not available on this platform": [
+		"এই প্ল্যাটফর্মে ভেক্টর সার্চ পাওয়া যায় না"
+	],
+	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"এই প্ল্যাটফর্মে ভেক্টর সার্চ পাওয়া যায় না (sqlite-vec এক্সটেনশন লোড হয়নি)।"
+	],
+	"Verify public key": [
+		"পাবলিক কী যাচাই করুন"
+	],
+	"Verify your identity": [
+		"আপনার পরিচয় যাচাই করুন"
+	],
+	"View": [
+		"প্রদর্শন"
+	],
+	"View mode": [
+		"দেখার মোড"
+	],
+	"View OCR text": [
+		"OCR টেক্সট দেখুন"
+	],
+	"View on map": [
+		"ম্যাপে দেখুন"
+	],
+	"View them now": [
+		"এখনই দেখুন"
+	],
+	"Viewer": [
+		"ভিউয়ার"
+	],
+	"Viewer and Rich Text Editor font family": [
+		"ভিউয়ার ও রিচ টেক্সট এডিটরের ফন্ট ফ্যামিলি"
+	],
+	"Viewer font size": [
+		"ভিউয়ারের ফন্টের আকার"
+	],
+	"Viewing": [
+		"দেখা"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		"পাবলিক কী ফিঙ্গারপ্রিন্ট দেখতে Joplin-এর সাম্প্রতিক সংস্করণ প্রয়োজন।"
+	],
+	"Vim": [
+		"Vim"
+	],
+	"Voice recorder": [
+		"ভয়েস রেকর্ডার"
+	],
+	"Voice typing language files (URL)": [
+		"ভয়েস টাইপিংয়ের ভাষার ফাইল (URL)"
+	],
+	"Voice typing...": [
+		"ভয়েস টাইপিং চলছে..."
+	],
+	"Voice typing: Glossary": [
+		"ভয়েস টাইপিং: শব্দতালিকা"
+	],
+	"Waiting for authorisation...": [
+		"অনুমোদনের জন্য অপেক্ষা করা হচ্ছে..."
+	],
+	"Waiting: Notebook %s from %s": [
+		"অপেক্ষমাণ: নোটবুক %s (প্রেরক: %s)"
+	],
+	"Warning": [
+		"সতর্কতা"
+	],
+	"Warning:": [
+		"সতর্কতা:"
+	],
+	"Warning: ": [
+		"সতর্কতা: "
+	],
+	"Warning: not all resources shown for performance reasons (limit: %s).": [
+		"সতর্কতা: পারফরম্যান্সের কারণে সব রিসোর্স দেখানো হয়নি (সীমা: %s)।"
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		"সতর্কতা: বর্তমান নোট লক কী দিয়ে এখনও লক করা নোটগুলো চিরতরে পড়ার অযোগ্য হয়ে যাবে। চালিয়ে যাওয়ার আগে এই ডিভাইসের সব নোট একটি JEX ব্যাকআপ হিসেবে এক্সপোর্ট করে রাখার পরামর্শ দেওয়া হচ্ছে, যা সঠিক পাসওয়ার্ড দিয়ে পরে আবার ইমপোর্ট করা যাবে। আপনি কি নিশ্চিত যে বাকি নোটগুলো স্থানান্তর না করেই চালিয়ে যেতে চান?"
+	],
+	"We have a system for reporting and removing problematic plugins.": [
+		"সমস্যাযুক্ত প্লাগইন রিপোর্ট ও সরিয়ে ফেলার জন্য আমাদের একটি ব্যবস্থা আছে।"
+	],
+	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
+		"বিশ্বস্ত Joplin কমিউনিটি সদস্যদের তৈরি প্লাগইনগুলোকে আমরা \"প্রস্তাবিত\" হিসেবে চিহ্নিত করি।"
+	],
+	"Web Clipper": [
+		"Web Clipper"
+	],
+	"WebDAV": [
+		"WebDAV"
+	],
+	"WebDAV password": [
+		"WebDAV পাসওয়ার্ড"
+	],
+	"WebDAV URL": [
+		"WebDAV URL"
+	],
+	"WebDAV username": [
+		"WebDAV ইউজারনেম"
+	],
+	"Website and documentation": [
+		"ওয়েবসাইট ও ডকুমেন্টেশন"
+	],
+	"WebView package: %s": [
+		"WebView প্যাকেজ: %s"
+	],
+	"WebView version: %s": [
+		"WebView সংস্করণ: %s"
+	],
+	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
+		"Joplin-এ স্বাগতম!\n\nকীবোর্ড শর্টকাটের তালিকা দেখতে `:help shortcuts` লিখুন, অথবা ব্যবহারের তথ্যের জন্য শুধু `:help` লিখুন।\n\nযেমন, নোটবুক তৈরি করতে `mb` চাপুন; নোট তৈরি করতে `mn` চাপুন।"
+	],
+	"Welcome!": [
+		"স্বাগতম!"
+	],
+	"What are plugins?": [
+		"প্লাগইন কী?"
+	],
+	"When creating a new note:": [
+		"নতুন নোট তৈরি করার সময়:"
+	],
+	"When creating a new to-do:": [
+		"নতুন টু-ডু তৈরি করার সময়:"
+	],
+	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
+		"চালু থাকলে, প্লাগইন ও বিল্ট-ইন ফিচারগুলো লেখা তৈরি বা বিশ্লেষণের জন্য AI মডেল ব্যবহার করতে পারে।"
+	],
+	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
+		"চালু থাকলে, নোটের ছবিগুলো সার্ভারে চলা উন্নত মানের একটি ট্রান্সক্রিপশন সার্ভিস দিয়ে লেখায় রূপান্তরের অনুরোধ পাঠানো হয়। এর জন্য ডেস্কটপ অ্যাপের একটি কপির সাথে সিঙ্ক প্রয়োজন।"
+	],
+	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
+		"চালু থাকলে, টেবিলগুলো এডিটরে একটি ইন্টারঅ্যাক্টিভ উইজেট হিসেবে দেখানো হয়। টেবিলগুলো সরাসরি Markdown হিসেবে সম্পাদনা করতে চাইলে এটি বন্ধ করুন।"
+	],
+	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
+		"চালু থাকলে, অ্যাপ্লিকেশনটি আপনার অ্যাটাচমেন্টগুলো স্ক্যান করে সেগুলো থেকে লেখা বের করবে। এর ফলে এই অ্যাটাচমেন্টগুলোর লেখায় সার্চ করতে পারবেন।"
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		"একই নোট দুটি ডিভাইসে সম্পাদনা করা হলে, আলাদা আলাদা লাইনের পরিবর্তনগুলো সাধারণত স্বয়ংক্রিয়ভাবে একত্র হয়ে যায়। কখনো কখনো স্বয়ংক্রিয়ভাবে একত্র করার ফলে কনটেন্ট দুবার চলে আসতে পারে বা ফরম্যাটিং বদলে যেতে পারে"
+	],
+	"Will be uploaded on the next sync": [
+		"পরবর্তী সিঙ্কে আপলোড করা হবে"
+	],
+	"Window unresponsive.": [
+		"উইন্ডো সাড়া দিচ্ছে না।"
+	],
+	"Words": [
+		"শব্দ"
+	],
+	"y": [
+		"y"
+	],
+	"Y": [
+		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
+	],
+	"yes": [
+		"হ্যাঁ"
+	],
+	"Yes": [
+		"হ্যাঁ"
+	],
+	"You are about to attach a large image (%dx%d pixels). Would you like to resize it down to %d pixels before attaching it?": [
+		"আপনি একটি বড় ছবি (%dx%d পিক্সেল) সংযুক্ত করতে যাচ্ছেন। সংযুক্ত করার আগে এটিকে %d পিক্সেলে ছোট করবেন?"
+	],
+	"You are logged in into Joplin Cloud, you can leave this screen now.": [
+		"আপনি Joplin Cloud-এ লগ ইন করেছেন, এখন এই স্ক্রিন থেকে বের হতে পারেন।"
+	],
+	"You are now logged into your account.": [
+		"আপনি এখন আপনার অ্যাকাউন্টে লগ ইন করেছেন।"
+	],
+	"You are now using the latest version of the Markdown editor.": [
+		"আপনি এখন Markdown এডিটরের সর্বশেষ সংস্করণ ব্যবহার করছেন।"
+	],
+	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
+		"আপনি Apple Silicon প্রসেসরে Joplin-এর Intel সংস্করণ চালাচ্ছেন। ভালো পারফরম্যান্সের জন্য Apple Silicon সংস্করণটি ডাউনলোড করুন।"
+	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"আপনি Joplin Cloud দিয়ে আপনার নোট সিঙ্ক করতে পারেন, যার মাধ্যমে নোট প্রকাশ করা বা অন্যদের সাথে মিলে নোটবুকে কাজ করার মতো Joplin-এর বিশেষ ফিচারগুলোও ব্যবহার করা যায়।"
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		"আপনি এই ডিভাইসে নিশ্চিত করেছেন যে এই ফিঙ্গারপ্রিন্টটি %s-এর অ্যাপে দেখানো ফিঙ্গারপ্রিন্টের সাথে মেলে।"
+	],
+	"You currently have no notebooks.": [
+		"এখন আপনার কোনো নোটবুক নেই।"
+	],
+	"You do not have any installed plugin.": [
+		"আপনার কোনো প্লাগইন ইনস্টল করা নেই।"
+	],
+	"You have unsaved tag changes. Discard them?": [
+		"ট্যাগের কিছু পরিবর্তন সংরক্ষণ করা হয়নি। সেগুলো বাদ দেবেন?"
+	],
+	"You may also type `status` for more information.": [
+		"আরও তথ্যের জন্য `status`-ও লিখতে পারেন।"
+	],
+	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
+		"আপনার ডেটা আবার এনক্রিপ্ট করতে নিচের টুলটি ব্যবহার করতে পারেন, যেমন যদি জানেন যে আপনার কিছু নোট পুরোনো এনক্রিপশন পদ্ধতিতে এনক্রিপ্ট করা।"
+	],
+	"You switched notes while the request was running; edits were not applied. Try again.": [
+		"অনুরোধ চলার সময় আপনি অন্য নোটে চলে গেছেন; পরিবর্তনগুলো প্রয়োগ করা হয়নি। আবার চেষ্টা করুন।"
+	],
+	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
+		"Joplin Cloud-এ সংযোগ করা যায়নি। অনুগ্রহ করে আপনার লগইন তথ্য পরীক্ষা করে আবার চেষ্টা করুন। ত্রুটি:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
+	"Your account doesn't have access to this feature": [
+		"আপনার অ্যাকাউন্টে এই ফিচারের অ্যাক্সেস নেই"
+	],
+	"Your choice: ": [
+		"আপনার পছন্দ: "
+	],
+	"Your data is going to be re-encrypted and synced again.": [
+		"আপনার ডেটা আবার এনক্রিপ্ট করে আবার সিঙ্ক করা হবে।"
+	],
+	"Your Joplin Cloud credentials are invalid, please login.": [
+		"আপনার Joplin Cloud লগইন তথ্য সঠিক নয়, অনুগ্রহ করে লগ ইন করুন।"
+	],
+	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
+		"আপনার মাস্টার পাসওয়ার্ড সংবেদনশীল তথ্য সুরক্ষিত রাখতে ব্যবহার করা হয়। বিশেষ করে, এন্ড-টু-এন্ড এনক্রিপশন (E2EE) চালু থাকলে আপনার নোট এনক্রিপ্ট করতে, অথবা E2EE চালু আছে এমন কারো সাথে নোট শেয়ার ও এনক্রিপ্ট করতে এটি ব্যবহৃত হয়।"
+	],
+	"Your note will be sent to the configured AI provider (%s).": [
+		"আপনার নোটটি কনফিগার করা AI প্রোভাইডারের (%s) কাছে পাঠানো হবে।"
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
+		"আপনার নোটগুলো এন্ড-টু-এন্ড এনক্রিপশন দিয়ে সুরক্ষিত। নোট প্রকাশ করতে \"%s\" চালান।"
+	],
+	"Your password is needed to decrypt some of your data.": [
+		"আপনার কিছু ডেটা ডিক্রিপ্ট করতে আপনার পাসওয়ার্ড প্রয়োজন।"
+	],
+	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
+		"আপনার কিছু ডেটা ডিক্রিপ্ট করতে আপনার পাসওয়ার্ড প্রয়োজন। এটি সেট করতে `:e2ee decrypt` লিখুন।"
+	],
+	"Your version: %s": [
+		"আপনার সংস্করণ: %s"
+	],
+	"Zoom In": [
+		"জুম ইন"
+	],
+	"Zoom Out": [
+		"জুম আউট"
+	],
+	"— now viewing: %s —": [
+		"— এখন দেখছেন: %s —"
+	]
+}

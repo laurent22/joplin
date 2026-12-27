@@ -1,9 +1,12 @@
 import Note from '../../models/Note';
-import { setupDatabaseAndSynchronizer, supportDir, switchClient } from '../../testing/test-utils';
+import { createTempDir, setupDatabaseAndSynchronizer, supportDir, switchClient } from '../../testing/test-utils';
 import { ImportModuleOutputFormat, ImportOptions } from './types';
 import InteropService from './InteropService';
 import Folder from '../../models/Folder';
 import { isRecoverableError } from '../../import-enex';
+import Setting from '../../models/Setting';
+import Resource from '../../models/Resource';
+import shim from '../../shim';
 
 const importFolder = async (path: string, onError: ImportOptions['onError'] = null) => {
 	const importOptions: ImportOptions = {
@@ -72,5 +75,31 @@ describe('InteropService_Importer_EnexToMd', () => {
 		// Reported, but flagged so it's not presented as a failed import.
 		expect(errors.length).toBe(2);
 		expect(errors.every(isRecoverableError)).toBe(true);
+	});
+
+	it('should not use an invalid recognition objID as a resource ID', async () => {
+		const outsidePath = `${Setting.value('tempDir')}/../outside_temp_dir.empty`;
+		await shim.fsDriver().remove(outsidePath);
+
+		const enexPath = `${await createTempDir()}/test.enex`;
+		await shim.fsDriver().writeFile(enexPath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>n</title>
+		<content><![CDATA[<en-note>test</en-note>]]></content>
+		<resource>
+			<data encoding="base64">====</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="../outside_temp_dir"/>]]></recognition>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importFolder(enexPath, () => {});
+
+		expect(await shim.fsDriver().exists(outsidePath)).toBe(false);
+		const resources = await Resource.all();
+		expect(resources.length).toBe(1);
+		expect(resources[0].id).toMatch(/^[0-9a-f]{32}$/);
 	});
 });

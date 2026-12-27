@@ -1,0 +1,6074 @@
+{
+	"\"%s\" is missing the required \"%s\" property.": [
+		"Mae'r briodwedd ofynnol \"%s\" ar goll o \"%s\"."
+	],
+	"%d card": [
+		"%d cerdyn",
+		"%d gerdyn",
+		"%d cerdyn",
+		"%d cerdyn"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%d connection": [
+		"%d cysylltiad",
+		"%d gysylltiad",
+		"%d cysylltiad",
+		"%d cysylltiad"
+	],
+	"%d day": [
+		"%d diwrnod",
+		"%d ddiwrnod",
+		"%d diwrnod",
+		"%d diwrnod"
+	],
+	"%d edit(s) applied, %d could not be placed automatically.": [
+		"Golygiadau wedi'u rhoi ar waith: %d. Methwyd gosod %d yn awtomatig."
+	],
+	"%d edit(s) applied.": [
+		"Golygiadau wedi'u rhoi ar waith: %d."
+	],
+	"%d GB": [
+		"%d GB"
+	],
+	"%d GB storage space": [
+		"%d GB o le storio"
+	],
+	"%d hour": [
+		"%d awr",
+		"%d awr",
+		"%d awr",
+		"%d awr"
+	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%d MB": [
+		"%d MB"
+	],
+	"%d MB per note or attachment": [
+		"%d MB fesul nodyn neu atodiad"
+	],
+	"%d minute": [
+		"%d munud",
+		"%d funud",
+		"%d munud",
+		"%d munud"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"%d nodyn yn y llyfr nodiadau",
+		"%d nodyn yn y llyfr nodiadau",
+		"%d nodyn yn y llyfr nodiadau",
+		"%d nodyn yn y llyfr nodiadau"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"Mae %d nodyn yn cyfateb i'r patrwm hwn. Ei ddileu?",
+		"Mae %d nodyn yn cyfateb i'r patrwm hwn. Eu dileu?",
+		"Mae %d nodyn yn cyfateb i'r patrwm hwn. Eu dileu?",
+		"Mae %d nodyn yn cyfateb i'r patrwm hwn. Eu dileu?"
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"Bydd %d nodyn yn cael ei ddileu'n barhaol. Parhau?",
+		"Bydd %d nodyn yn cael eu dileu'n barhaol. Parhau?",
+		"Bydd %d nodyn yn cael eu dileu'n barhaol. Parhau?",
+		"Bydd %d nodyn yn cael eu dileu'n barhaol. Parhau?"
+	],
+	"%d photo(s) taken": [
+		"Ffotograffau wedi'u tynnu: %d"
+	],
+	"%d sections found": [
+		"Adrannau wedi'u canfod: %d"
+	],
+	"%s": [
+		"%s"
+	],
+	"%s %s (%s, %s)": [
+		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
+	],
+	"%s (%s) could not be uploaded: %s": [
+		"Methwyd llwytho %s (%s) i fyny: %s"
+	],
+	"%s (%s) would like to share a notebook with you.": [
+		"Hoffai %s (%s) rannu llyfr nodiadau gyda chi."
+	],
+	"%s (%s): %s": [
+		"%s (%s): %s"
+	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
+	"%s (pre-release)": [
+		"%s (cyn-ryddhad)"
+	],
+	"%s - Copy": [
+		"%s - Copi"
+	],
+	"%s - Preview": [
+		""
+	],
+	"%s / %s": [
+		"%s / %s"
+	],
+	"%s / %s / %s": [
+		"%s / %s / %s"
+	],
+	"%s = %s": [
+		"%s = %s"
+	],
+	"%s = %s (%s)": [
+		"%s = %s (%s)"
+	],
+	"%s added to toolbar": [
+		"Ychwanegwyd %s at y bar offer"
+	],
+	"%s cannot be greater than %s": [
+		"Ni all %s fod yn fwy na %s"
+	],
+	"%s cannot be less than %s": [
+		"Ni all %s fod yn llai na %s"
+	],
+	"%s from %s": [
+		"%s o %s"
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%s input / %s output tokens used.": [
+		"Tocynnau a ddefnyddiwyd: %s mewnbwn / %s allbwn."
+	],
+	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
+		"Nid yw %s wedi'i optimeiddio ar gyfer cysoni llawer o ffeiliau bach, felly bydd eich cysoni cyntaf yn araf."
+	],
+	"%s moved down": [
+		"Symudwyd %s i lawr"
+	],
+	"%s moved up": [
+		"Symudwyd %s i fyny"
+	],
+	"%s must be a valid whole number": [
+		"Rhaid i %s fod yn rhif cyfan dilys"
+	],
+	"%s removed from toolbar": [
+		"Tynnwyd %s o'r bar offer"
+	],
+	"%s tab opened": [
+		"Agorwyd tab %s"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"%s: %d": [
+		"%s: %d"
+	],
+	"%s: %d note": [
+		"%s: %d nodyn",
+		"%s: %d nodyn",
+		"%s: %d nodyn",
+		"%s: %d nodyn"
+	],
+	"%s: %d/%d": [
+		"%s: %d/%d"
+	],
+	"%s: %s": [
+		"%s: %s"
+	],
+	"%s: Missing password.": [
+		"%s: Cyfrinair ar goll."
+	],
+	"&Edit": [
+		"&Golygu"
+	],
+	"&File": [
+		"&Ffeil"
+	],
+	"&Go": [
+		"&Mynd"
+	],
+	"&Help": [
+		"&Cymorth"
+	],
+	"&Note": [
+		"&Nodyn"
+	],
+	"&Tools": [
+		"&Offer"
+	],
+	"&View": [
+		"G&weld"
+	],
+	"&Window": [
+		"Ff&enestr"
+	],
+	"(%s)": [
+		"(%s)"
+	],
+	"(Cancelled)": [
+		"(Wedi'i ddiddymu)"
+	],
+	"(empty — double-click to edit)": [
+		"(gwag — cliciwch ddwywaith i olygu)"
+	],
+	"(empty)": [
+		"(gwag)"
+	],
+	"(In plugin: %s)": [
+		"(Mewn ategyn: %s)"
+	],
+	"(level %d)": [
+		"(lefel %d)"
+	],
+	"(no message)": [
+		"(dim neges)"
+	],
+	"(no title)": [
+		"(dim teitl)"
+	],
+	"(None)": [
+		"(Dim)"
+	],
+	"(Read-only)": [
+		"(Darllen yn unig)"
+	],
+	"(untitled)": [
+		"(heb deitl)"
+	],
+	"(wysiwyg: %s)": [
+		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
+	"(You may disable this prompt in the options)": [
+		"(Gallwch analluogi'r neges hon yn y dewisiadau)"
+	],
+	"+ Group": [
+		"+ Grŵp"
+	],
+	"+ Text": [
+		"+ Testun"
+	],
+	"- Camera: to allow taking a picture and attaching it to a note.": [
+		"- Camera: i ganiatáu tynnu llun a'i atodi i nodyn."
+	],
+	"- Location: to allow attaching geo-location information to a note.": [
+		"- Lleoliad: i ganiatáu atodi gwybodaeth geoleoliad i nodyn."
+	],
+	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
+		"- Storio: i ganiatáu atodi ffeiliau i nodiadau ac i alluogi cysoni â'r system ffeiliau."
+	],
+	"1 day": [
+		"%d diwrnod",
+		"%d ddiwrnod",
+		"%d diwrnod",
+		"%d diwrnod"
+	],
+	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
+		"Treial 14 diwrnod am ddim. Diddymwch unrhyw bryd yn ystod y treial ac ni chodir tâl arnoch."
+	],
+	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
+		"Gall <tag-command> fod yn \"add\", \"remove\", \"list\", neu \"notetags\" i neilltuo [tag] i [note] neu ei dynnu, i restru nodiadau sy'n gysylltiedig â [tag], neu i restru tagiau sy'n gysylltiedig â [note]. Gellir defnyddio'r gorchymyn `tag list` i restru pob tag (defnyddiwch -l ar gyfer yr opsiwn hir)."
+	],
+	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
+		"Gall <todo-command> fod naill ai'n \"toggle\" neu'n \"clear\". Defnyddiwch \"toggle\" i doglo'r dasg a roddwyd rhwng cyflwr wedi'i chwblhau a heb ei chwblhau (Os yw'r targed yn nodyn arferol, caiff ei drosi'n dasg). Defnyddiwch \"clear\" i drosi'r dasg yn ôl yn nodyn arferol."
+	],
+	"[None]": [
+		"[Dim]"
+	],
+	"A brief description of the image:": [
+		"Disgrifiad byr o'r ddelwedd:"
+	],
+	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		"Rhestr o eiriau wedi'u gwahanu gan gomas. Gellir ei defnyddio ar gyfer geiriau anghyffredin, i helpu teipio â llais i'w sillafu'n gywir."
+	],
+	"A new update (%s) is available": [
+		"Mae diweddariad newydd (%s) ar gael"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"Llwybr byr bysellfwrdd ar draws y system sy'n toglo ffenestr Joplin. Mae'n gweithio hyd yn oed pan nad yw Joplin mewn ffocws. Enghraifft: CommandOrControl+Shift+J. Gadewch yn wag i'w analluogi."
+	],
+	"A3": [
+		"A3"
+	],
+	"A4": [
+		"A4"
+	],
+	"A5": [
+		"A5"
+	],
+	"ABC musical notation: Options": [
+		"Nodiant cerddorol ABC: Dewisiadau"
+	],
+	"About": [
+		"Ynghylch"
+	],
+	"About Joplin": [
+		"Ynghylch Joplin"
+	],
+	"accelerator": [
+		"llwybr byr"
+	],
+	"Accelerator \"%s\" is not valid.": [
+		"Nid yw'r llwybr byr \"%s\" yn ddilys."
+	],
+	"Accelerator \"%s\" is used for \"%s\" and \"%s\" commands. This may lead to unexpected behaviour.": [
+		"Mae'r llwybr byr \"%s\" yn cael ei ddefnyddio ar gyfer y gorchmynion \"%s\" a \"%s\". Gall hyn arwain at ymddygiad annisgwyl."
+	],
+	"Accept": [
+		"Derbyn"
+	],
+	"Accepted invitations": [
+		"Gwahoddiadau a dderbyniwyd"
+	],
+	"Accepted: Notebook %s from %s": [
+		"Derbyniwyd: llyfr nodiadau %s gan %s"
+	],
+	"Accepting share...": [
+		"Wrthi'n derbyn y rhannu..."
+	],
+	"Access denied: Please check your username and password": [
+		"Mynediad wedi'i wrthod: Gwiriwch eich enw defnyddiwr a'ch cyfrinair"
+	],
+	"Access denied: Please re-enter your password and/or username": [
+		"Mynediad wedi'i wrthod: Rhowch eich cyfrinair a/neu eich enw defnyddiwr eto"
+	],
+	"Access your notes from any web browser at %s.": [
+		"Cewch weld eich nodiadau o unrhyw borwr gwe yn %s."
+	],
+	"Accessible": [
+		"Hygyrch"
+	],
+	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
+		"Mae'r modd hygyrch yn cadw gwybodaeth ychwanegol, sy'n galluogi creu PDFau hygyrch. Mae'n cynyddu maint y gronfa ddata tua 10-20 KB y dudalen."
+	],
+	"Account": [
+		"Cyfrif"
+	],
+	"Account information": [
+		"Gwybodaeth y cyfrif"
+	],
+	"Account type": [
+		"Math o gyfrif"
+	],
+	"Action": [
+		"Gweithred"
+	],
+	"Actions": [
+		"Gweithredoedd"
+	],
+	"Active": [
+		"Gweithredol"
+	],
+	"Actual Size": [
+		"Maint gwirioneddol"
+	],
+	"Add a group": [
+		"Ychwanegu grŵp"
+	],
+	"Add a text card": [
+		"Ychwanegu cerdyn testun"
+	],
+	"Add body": [
+		"Ychwanegu cynnwys"
+	],
+	"Add column": [
+		"Ychwanegu colofn"
+	],
+	"Add new": [
+		"Ychwanegu newydd"
+	],
+	"Add note to whiteboard...": [
+		"Ychwanegu nodyn at y bwrdd gwyn..."
+	],
+	"Add or remove tags:": [
+		"Ychwanegu neu dynnu tagiau:"
+	],
+	"Add recipient:": [
+		"Ychwanegu derbynnydd:"
+	],
+	"Add row": [
+		"Ychwanegu rhes"
+	],
+	"Add tags:": [
+		"Ychwanegu tagiau:"
+	],
+	"Add title": [
+		"Ychwanegu teitl"
+	],
+	"Add to dictionary": [
+		"Ychwanegu at y geiriadur"
+	],
+	"Add to note": [
+		"Ychwanegu at y nodyn"
+	],
+	"Added %d word": [
+		"Ychwanegwyd %d gair",
+		"Ychwanegwyd %d air",
+		"Ychwanegwyd %d gair",
+		"Ychwanegwyd %d gair"
+	],
+	"Added new: %s": [
+		"Ychwanegwyd newydd: %s"
+	],
+	"Added tag: %s": [
+		"Ychwanegwyd tag: %s",
+		"Ychwanegwyd tagiau: %s",
+		"Ychwanegwyd tagiau: %s",
+		"Ychwanegwyd tagiau: %s"
+	],
+	"Adds tag": [
+		"Yn ychwanegu tag"
+	],
+	"Admin": [
+		"Gweinyddwr"
+	],
+	"Admin dashboard": [
+		"Dangosfwrdd gweinyddu"
+	],
+	"Advanced options": [
+		"Opsiynau uwch"
+	],
+	"Advanced settings": [
+		"Gosodiadau uwch"
+	],
+	"Advanced tools": [
+		"Offer uwch"
+	],
+	"AI": [
+		"AI"
+	],
+	"AI Chat": [
+		"Sgwrs AI"
+	],
+	"AI features are disabled. Enable them in Settings → AI.": [
+		"Mae nodweddion AI wedi'u hanalluogi. Galluogwch nhw yn Gosodiadau → AI."
+	],
+	"AI is disabled": [
+		"Mae AI wedi'i analluogi"
+	],
+	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
+		"Mae AI yn rhedeg mewn modd ansawdd is — mae'r lwfans misol wedi'i ragori. Mae credydau'n cael eu hailgyflenwi dros gyfnod treigl o 30 diwrnod, neu gallwch"
+	],
+	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
+		"Mae defnydd AI wedi mynd y tu hwnt i'ch lwfans misol — mae ymatebion yn defnyddio model ansawdd is. Mae credydau'n cael eu hailgyflenwi dros gyfnod treigl o 30 diwrnod. Prynwch ragor yn %s."
+	],
+	"all": [
+		"pob un"
+	],
+	"All data, including notes, notebooks and tags will be permanently deleted.": [
+		"Bydd yr holl ddata, gan gynnwys nodiadau, llyfrau nodiadau a thagiau, yn cael ei ddileu'n barhaol."
+	],
+	"All item sync failures have been marked as \"ignored\".": [
+		"Mae pob methiant cysoni eitem wedi'i farcio fel \"wedi'i anwybyddu\"."
+	],
+	"All notes": [
+		"Pob nodyn"
+	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		"Bydd pob nodyn sy'n gysylltiedig â'r tag hwn yn aros, ond bydd y tag yn cael ei dynnu o bob nodyn."
+	],
+	"All potential ports are in use - please report the issue at %s": [
+		"Mae pob porth posibl yn cael ei ddefnyddio - adroddwch am y broblem yn %s"
+	],
+	"All shared folders:": [
+		"Pob ffolder a rannwyd:"
+	],
+	"Allow creating notebooks": [
+		"Caniatáu creu llyfrau nodiadau"
+	],
+	"Allow creating notes": [
+		"Caniatáu creu nodiadau"
+	],
+	"Allow editing tags on notes": [
+		"Caniatáu golygu tagiau ar nodiadau"
+	],
+	"Allow editing the current note (chat panel only)": [
+		"Caniatáu golygu'r nodyn cyfredol (panel sgwrsio yn unig)"
+	],
+	"Allow listing notebooks": [
+		"Caniatáu rhestru llyfrau nodiadau"
+	],
+	"Allow listing tags": [
+		"Caniatáu rhestru tagiau"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
+	"Allow reading images": [
+		"Caniatáu darllen delweddau"
+	],
+	"Allow reading notes": [
+		"Caniatáu darllen nodiadau"
+	],
+	"Allow remote AI providers": [
+		"Caniatáu darparwyr AI pell"
+	],
+	"Allow searching notes": [
+		"Caniatáu chwilio nodiadau"
+	],
+	"Allow semantic search of notes": [
+		"Caniatáu chwilio semantig ar nodiadau"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow trashing notes": [
+		"Caniatáu symud nodiadau i'r sbwriel"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Caniatáu diweddaru nodiadau"
+	],
+	"Allows debugging mobile plugins. See %s for details.": [
+		"Yn caniatáu dadfygio ategion symudol. Gweler %s am fanylion."
+	],
+	"Already have an account? Log in": [
+		"Oes gennych gyfrif yn barod? Mewngofnodwch"
+	],
+	"Also displays unset and hidden config variables.": [
+		"Yn dangos newidynnau ffurfweddu heb eu gosod a rhai cudd hefyd."
+	],
+	"Also publish linked notes": [
+		"Cyhoeddi nodiadau cysylltiedig hefyd"
+	],
+	"Alternative instance ID: %s": [
+		"ID enghraifft amgen: %s"
+	],
+	"Always": [
+		"Bob amser"
+	],
+	"Always ask": [
+		"Gofyn bob tro"
+	],
+	"Always open %s files without asking.": [
+		"Agor ffeiliau %s bob tro heb ofyn."
+	],
+	"Always resize": [
+		"Newid maint bob tro"
+	],
+	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
+		"Llyfr nodiadau amwys \"%s\". Defnyddiwch ID y llyfr nodiadau yn lle hynny - pwyswch \"ti\" i weld yr ID byr neu defnyddiwch $b ar gyfer y llyfr nodiadau a ddewiswyd"
+	],
+	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
+		"Llyfr nodiadau amwys \"%s\". Defnyddiwch ID byr y llyfr nodiadau yn lle hynny - pwyswch \"ti\" i weld yr ID byr"
+	],
+	"An autosaved drawing was found. Attach a copy of it to the note?": [
+		"Daethpwyd o hyd i lun a gadwyd yn awtomatig. Atodi copi ohono i'r nodyn?"
+	],
+	"An error occurred: %s": [
+		"Digwyddodd gwall: %s"
+	],
+	"An update is available, do you want to download it now?": [
+		"Mae diweddariad ar gael. Ydych chi am ei lwytho i lawr nawr?"
+	],
+	"Android API level: %d": [
+		"Lefel API Android: %d"
+	],
+	"Anthropic": [
+		"Anthropic"
+	],
+	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
+		"Bydd unrhyw e-bost a anfonir i'r cyfeiriad hwn yn cael ei drosi'n nodyn a'i ychwanegu at eich casgliad. Bydd y nodyn yn cael ei gadw yn y llyfr nodiadau Mewnflwch"
+	],
+	"API key": [
+		"Allwedd API"
+	],
+	"Appearance": [
+		"Golwg"
+	],
+	"Application": [
+		"Rhaglen"
+	],
+	"Applications": [
+		"Rhaglenni"
+	],
+	"Apply": [
+		"Rhoi ar waith"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		"Ydych chi'n siŵr eich bod am adfer cynllun diofyn y bar offer?\nNi ellir dadwneud hyn."
+	],
+	"Are you sure you want to delete all history for this note? This cannot be undone.": [
+		"Ydych chi'n siŵr eich bod am ddileu holl hanes y nodyn hwn? Ni ellir dadwneud hyn."
+	],
+	"Are you sure you want to renew the authorisation token?": [
+		"Ydych chi'n siŵr eich bod am adnewyddu'r tocyn awdurdodi?"
+	],
+	"Are you sure you want to return to the default layout? The current layout configuration will be lost.": [
+		"Ydych chi'n siŵr eich bod am ddychwelyd i'r cynllun diofyn? Bydd ffurfweddiad y cynllun cyfredol yn cael ei golli."
+	],
+	"Arguments:": [
+		"Dadleuon:"
+	],
+	"Aritim Dark": [
+		"Aritim Dark"
+	],
+	"Arrow at source": [
+		"Saeth wrth y tarddiad"
+	],
+	"Arrow at target": [
+		"Saeth wrth y targed"
+	],
+	"Ask about this note, or request a change…": [
+		"Gofynnwch am y nodyn hwn, neu gofynnwch am newid…"
+	],
+	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
+		"Gofynnwch am y nodyn hwn, neu gofynnwch am newidiadau. Dewiswch destun yn y golygydd yn gyntaf i gyfyngu'r cais i'r detholiad hwnnw."
+	],
+	"Associated tags:": [
+		"Tagiau cysylltiedig:"
+	],
+	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
+		"Ar hyn o bryd, dim ond mewn un tab ar y tro y gellir agor Joplin Web. Caewch yr enghraifft arall o Joplin."
+	],
+	"Attach": [
+		"Atodi"
+	],
+	"Attach file": [
+		"Atodi ffeil"
+	],
+	"Attach photo": [
+		"Atodi ffoto"
+	],
+	"Attach...": [
+		"Atodi..."
+	],
+	"Attaches the given file to the note.": [
+		"Yn atodi'r ffeil a roddwyd i'r nodyn."
+	],
+	"attachment": [
+		"atodiad"
+	],
+	"Attachment": [
+		"Atodiad"
+	],
+	"Attachment conflict: \"%s\"": [
+		"Gwrthdaro atodiad: \"%s\""
+	],
+	"Attachment download behaviour": [
+		"Ymddygiad llwytho atodiadau i lawr"
+	],
+	"Attachment: %s. Size: %s": [
+		"Atodiad: %s. Maint: %s"
+	],
+	"Attachments": [
+		"Atodiadau"
+	],
+	"Attachments that could not be downloaded": [
+		"Atodiadau na ellid eu llwytho i lawr"
+	],
+	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
+		"Sylw: Ar ôl ailosod eich cyfrinair, ni fydd modd dadgryptio unrhyw ddata a amgryptiwyd â'ch cyfrinair cyfredol. Bydd pob llyfr nodiadau a rannwyd sydd wedi'i amgryptio hefyd yn cael ei ddad-rannu, felly gofynnwch i berchennog y llyfr nodiadau ei rannu gyda chi eto."
+	],
+	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
+		"Sylw: Os byddwch yn newid y lleoliad hwn, gwnewch yn siŵr eich bod yn copïo eich holl gynnwys iddo cyn cysoni, neu bydd pob ffeil yn cael ei thynnu! Gweler y Cwestiynau Cyffredin am ragor o fanylion: %s"
+	],
+	"Authentication was not completed (did not receive an authentication token).": [
+		"Ni chwblhawyd y dilysu (ni dderbyniwyd tocyn dilysu)."
+	],
+	"Authorisation required": [
+		"Angen awdurdodiad"
+	],
+	"Authorisation token:": [
+		"Tocyn awdurdodi:"
+	],
+	"Authorise": [
+		"Awdurdodi"
+	],
+	"Auto": [
+		"Awtomatig"
+	],
+	"Auto-add disabled accounts for deletion": [
+		"Ychwanegu cyfrifon wedi'u hanalluogi i'w dileu yn awtomatig"
+	],
+	"Auto-format Markdown in the Rich Text Editor": [
+		"Fformatio Markdown yn awtomatig yn y Golygydd Testun Cyfoethog"
+	],
+	"Auto-pair braces, parentheses, quotations, etc.": [
+		"Paru cromfachau, dyfynodau ac ati yn awtomatig."
+	],
+	"Autocomplete Markdown and HTML": [
+		"Cwblhau Markdown a HTML yn awtomatig"
+	],
+	"Automatically check for updates": [
+		"Gwirio am ddiweddariadau yn awtomatig"
+	],
+	"Automatically delete notes in the trash after a number of days": [
+		"Dileu nodiadau yn y sbwriel yn awtomatig ar ôl nifer o ddyddiau"
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
+	"Automatically switch theme to match system theme": [
+		"Newid y thema'n awtomatig i gyd-fynd â thema'r system"
+	],
+	"Available": [
+		"Ar gael"
+	],
+	"Back": [
+		"Yn ôl"
+	],
+	"Back to %s": [
+		"Yn ôl i %s"
+	],
+	"Base URL": [
+		"URL sylfaenol"
+	],
+	"Basic": [
+		"Sylfaenol"
+	],
+	"Beta": [
+		"Beta"
+	],
+	"Bidirectional": [
+		"Dwyffordd"
+	],
+	"Billed annually (%s per user per year respectively).": [
+		"Bilio'n flynyddol (%s fesul defnyddiwr y flwyddyn yn y drefn honno)."
+	],
+	"Block code": [
+		"Bloc cod"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
+	],
+	"Bold": [
+		"Trwm"
+	],
+	"Browse all plugins": [
+		"Pori pob ategyn"
+	],
+	"Browse...": [
+		"Pori..."
+	],
+	"Built-in": [
+		"Mewnol"
+	],
+	"Bulleted List": [
+		"Rhestr bwledi"
+	],
+	"buy more credits": [
+		"prynu rhagor o gredydau"
+	],
+	"by %s": [
+		"gan %s"
+	],
+	"by word": [
+		"fesul gair"
+	],
+	"Camera": [
+		"Camera"
+	],
+	"Can Share": [
+		"Yn gallu rhannu"
+	],
+	"Can view": [
+		"Yn gallu gweld"
+	],
+	"Can view and edit": [
+		"Yn gallu gweld a golygu"
+	],
+	"Cancel": [
+		"Diddymu"
+	],
+	"Cancelling background synchronisation... Please wait.": [
+		"Wrthi'n diddymu cysoni yn y cefndir... Arhoswch."
+	],
+	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
+		"Bydd diddymu'n taflu'r recordiad. Ni ellir dadwneud hyn. Ydych chi'n siŵr eich bod am barhau?"
+	],
+	"Cancelling...": [
+		"Wrthi'n diddymu..."
+	],
+	"Cancelling... Please wait.": [
+		"Wrthi'n diddymu... Arhoswch."
+	],
+	"Cannot access %s": [
+		"Methu cyrchu %s"
+	],
+	"Cannot change a locked note": [
+		"Methu newid nodyn wedi'i gloi"
+	],
+	"Cannot change a locked note while the session is locked": [
+		"Methu newid nodyn wedi'i gloi tra bo'r sesiwn wedi'i chloi"
+	],
+	"Cannot change encrypted item": [
+		"Methu newid eitem wedi'i hamgryptio"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Methu trosi nodyn wedi'i gloi: \"%s\""
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"Methu trosi eitem darllen yn unig: \"%s\""
+	],
+	"Cannot copy note to \"%s\" notebook": [
+		"Methu copïo nodyn i'r llyfr nodiadau \"%s\""
+	],
+	"Cannot create a new note: %s": [
+		"Methu creu nodyn newydd: %s"
+	],
+	"Cannot find \"%s\".": [
+		"Methu canfod \"%s\"."
+	],
+	"Cannot find: \"%s\"": [
+		"Methu canfod: \"%s\""
+	],
+	"Cannot initialise synchroniser.": [
+		"Methu cychwyn y cysonydd."
+	],
+	"Cannot load \"%s\" module for format \"%s\" and output \"%s\"": [
+		"Methu llwytho'r modiwl \"%s\" ar gyfer y fformat \"%s\" a'r allbwn \"%s\""
+	],
+	"Cannot load \"%s\" module for format \"%s\" and target \"%s\"": [
+		"Methu llwytho'r modiwl \"%s\" ar gyfer y fformat \"%s\" a'r targed \"%s\""
+	],
+	"Cannot move note to \"%s\" notebook": [
+		"Methu symud nodyn i'r llyfr nodiadau \"%s\""
+	],
+	"Cannot move notebook to this location": [
+		"Methu symud y llyfr nodiadau i'r lleoliad hwn"
+	],
+	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
+		"Methu adnewyddu'r tocyn: mae'r data dilysu ar goll. Gallai dechrau'r cysoni eto ddatrys y broblem."
+	],
+	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
+		"Methu cadw %s \"%s\" am ei fod yn fwy na'r terfyn a ganiateir (%s)"
+	],
+	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
+		"Methu cadw %s \"%s\" oherwydd y byddai'n mynd dros gyfanswm y maint a ganiateir (%s) ar gyfer y cyfrif hwn"
+	],
+	"Cannot share": [
+		"Methu rhannu"
+	],
+	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
+		"Methu rhannu llyfr nodiadau wedi'i amgryptio gyda'r derbynnydd %s am nad ydynt wedi galluogi amgryptio pen-i-ben. Gallant wneud hynny o'r sgrin Ffurfweddiad > Amgryptio."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
+	"Case sensitive": [
+		"Sensitif i briflythrennau"
+	],
+	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
+		"Mae rhywfaint o fformatio Markdown bellach yn cael ei rendro yn y golygydd yn ddiofyn. Er enghraifft, bydd **trwm** yn ymddangos fel testun trwm go iawn. Gallwch newid yr ymddygiad hwn yn yr adran \"Golygydd\" yn y Gosodiadau."
+	],
+	"Change application layout": [
+		"Newid cynllun y rhaglen"
+	],
+	"Change language": [
+		"Newid iaith"
+	],
+	"Change master password": [
+		"Newid y prif gyfrinair"
+	],
+	"Change note lock password": [
+		"Newid cyfrinair clo nodiadau"
+	],
+	"Change ratio": [
+		"Newid cymhareb"
+	],
+	"Change shortcut for \"%s\"": [
+		"Newid llwybr byr \"%s\""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Characters": [
+		"Nodau"
+	],
+	"Characters excluding spaces": [
+		"Nodau heb gynnwys bylchau"
+	],
+	"Chat message": [
+		"Neges sgwrs"
+	],
+	"Chat provider": [
+		"Darparwr sgwrs"
+	],
+	"Check": [
+		"Gwirio"
+	],
+	"Check elements to display in the toolbar": [
+		"Ticiwch yr elfennau i'w dangos yn y bar offer"
+	],
+	"Check for updates": [
+		"Gwirio am ddiweddariadau"
+	],
+	"Check for updates...": [
+		"Gwirio am ddiweddariadau..."
+	],
+	"Check synchronisation configuration": [
+		"Gwirio ffurfweddiad cysoni"
+	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
+	"Checkbox": [
+		"Blwch ticio"
+	],
+	"Checkbox completion": [
+		"Cwblhau blychau ticio"
+	],
+	"Checkbox list": [
+		"Rhestr blychau ticio"
+	],
+	"Checked": [
+		"Wedi'i dicio"
+	],
+	"Checking... Please wait.": [
+		"Wrthi'n gwirio... Arhoswch."
+	],
+	"Chinese/Japanese/Korean characters": [
+		"Nodau Tsieinëeg/Japaneeg/Coreeg"
+	],
+	"Choose an option": [
+		"Dewiswch opsiwn"
+	],
+	"Chrome Web Store": [
+		"Chrome Web Store"
+	],
+	"Clear": [
+		"Clirio"
+	],
+	"Clear alarm": [
+		"Clirio'r larwm"
+	],
+	"Clear search": [
+		"Clirio'r chwilio"
+	],
+	"Clears the console output.": [
+		"Yn clirio allbwn y consol."
+	],
+	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
+		"Cliciwch \"%s\" i adfer y nodyn. Bydd yn cael ei gopïo i'r llyfr nodiadau o'r enw \"%s\". Ni fydd fersiwn gyfredol y nodyn yn cael ei hamnewid na'i haddasu."
+	],
+	"Click \"start\" to attach a new voice memo to the note.": [
+		"Cliciwch \"start\" i atodi nodyn llais newydd i'r nodyn."
+	],
+	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
+		"Cliciwch yr eicon llygad yn y bar offer i newid i'r golygydd Markdown a thrwsio'r JSON â llaw."
+	],
+	"Click to add tags...": [
+		"Cliciwch i ychwanegu tagiau..."
+	],
+	"Client ID: %s": [
+		"ID cleient: %s"
+	],
+	"close": [
+		"cau"
+	],
+	"Close": [
+		"Cau"
+	],
+	"Close dialog": [
+		"Cau'r deialog"
+	],
+	"Close dropdown": [
+		"Cau'r gwymplen"
+	],
+	"Close side menu": [
+		"Cau'r ddewislen ochr"
+	],
+	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
+		"Caewch y rhaglen, yna dilëwch eich proffil yn \"%s\", a chychwyn y rhaglen eto. Gwnewch yn siŵr eich bod yn creu copi wrth gefn yn gyntaf drwy allforio eich holl nodiadau fel JEX."
+	],
+	"Close Window": [
+		"Cau'r ffenestr"
+	],
+	"Closing session...": [
+		"Wrthi'n cau'r sesiwn..."
+	],
+	"Cmd-click to open": [
+		"Cmd-clic i agor"
+	],
+	"Cmd-click to open: %s": [
+		"Cmd-clic i agor: %s"
+	],
+	"Code": [
+		"Cod"
+	],
+	"Code Block": [
+		"Bloc cod"
+	],
+	"Code View": [
+		"Golwg cod"
+	],
+	"Collaborate on a notebook with others": [
+		"Cydweithio ar lyfr nodiadau gydag eraill"
+	],
+	"Collaborate on notebooks with others": [
+		"Cydweithio ar lyfrau nodiadau gydag eraill"
+	],
+	"Collapse all notebooks": [
+		"Cwympo pob llyfr nodiadau"
+	],
+	"Collapse title": [
+		"Cwympo'r teitl"
+	],
+	"Collapsed": [
+		"Wedi cwympo"
+	],
+	"Coming alarms": [
+		"Larymau i ddod"
+	],
+	"Comma-separated list of paths to directories to load the certificates from, or path to individual cert files. For example: /my/cert_dir, /other/custom.pem. Note that if you make changes to the TLS settings, you must save your changes before clicking on \"Check synchronisation configuration\".": [
+		"Rhestr wedi'i gwahanu gan gomas o lwybrau i gyfeiriaduron i lwytho'r tystysgrifau ohonynt, neu lwybr i ffeiliau tystysgrif unigol. Er enghraifft: /my/cert_dir, /other/custom.pem. Sylwer, os byddwch yn gwneud newidiadau i'r gosodiadau TLS, rhaid i chi gadw eich newidiadau cyn clicio \"Gwirio ffurfweddiad cysoni\"."
+	],
+	"command": [
+		"gorchymyn"
+	],
+	"Command": [
+		"Gorchymyn"
+	],
+	"COMMAND": [
+		"GORCHYMYN"
+	],
+	"Command palette": [
+		"Palet gorchmynion"
+	],
+	"Command palette...": [
+		"Palet gorchmynion..."
+	],
+	"Commands: `add`, `remove`, `list`, `delete`, `accept`, `leave`, and `reject`.": [
+		"Gorchmynion: `add`, `remove`, `list`, `delete`, `accept`, `leave` a `reject`."
+	],
+	"Compact": [
+		"Cryno"
+	],
+	"Complete": [
+		"Cwblhau"
+	],
+	"Complete to-do": [
+		"Cwblhau tasg"
+	],
+	"Completed": [
+		"Wedi'i gwblhau"
+	],
+	"Completed decryption.": [
+		"Dadgryptio wedi'i gwblhau."
+	],
+	"Completed with warnings:\n%s": [
+		"Wedi'i gwblhau gyda rhybuddion:\n%s"
+	],
+	"Completed: %s (%s)": [
+		"Wedi'i gwblhau: %s (%s)"
+	],
+	"completion date": [
+		"dyddiad cwblhau"
+	],
+	"Compress old changes": [
+		"Cywasgu hen newidiadau"
+	],
+	"Configuration": [
+		"Ffurfweddiad"
+	],
+	"Configured keyboard shortcuts:": [
+		"Llwybrau byr bysellfwrdd wedi'u ffurfweddu:"
+	],
+	"Configures the size of scrollbars used in the app.": [
+		"Yn ffurfweddu maint y bariau sgrolio a ddefnyddir yn yr ap."
+	],
+	"Confirm": [
+		"Cadarnhau"
+	],
+	"Confirm credentials": [
+		"Cadarnhau manylion mewngofnodi"
+	],
+	"Confirm password cannot be empty": [
+		"Ni all y cyfrinair cadarnhau fod yn wag"
+	],
+	"Confirm password:": [
+		"Cadarnhau'r cyfrinair:"
+	],
+	"Confirmation": [
+		"Cadarnhad"
+	],
+	"Conflicted: %d": [
+		"Gwrthdaro: %d"
+	],
+	"Conflicts": [
+		"Gwrthdaro"
+	],
+	"Conflicts (attachments)": [
+		"Gwrthdaro (atodiadau)"
+	],
+	"Connect using your organisation account": [
+		"Cysylltu gan ddefnyddio cyfrif eich sefydliad"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
+	],
+	"Consolidated billing": [
+		"Bilio cyfunol"
+	],
+	"Contains %d note": [
+		"Yn cynnwys %d nodyn",
+		"Yn cynnwys %d nodyn",
+		"Yn cynnwys %d nodyn",
+		"Yn cynnwys %d nodyn"
+	],
+	"Content provided by %s": [
+		"Cynnwys wedi'i ddarparu gan %s"
+	],
+	"Content provided by: %s": [
+		"Cynnwys wedi'i ddarparu gan: %s"
+	],
+	"Continue": [
+		"Parhau"
+	],
+	"Continue?": [
+		"Parhau?"
+	],
+	"Control character": [
+		"Nod rheoli"
+	],
+	"Convert it": [
+		"Ei drosi"
+	],
+	"Convert this card into a Joplin note": [
+		"Trosi'r cerdyn hwn yn nodyn Joplin"
+	],
+	"Convert to Markdown": [
+		"Trosi i Markdown"
+	],
+	"Convert to note": [
+		"Trosi'n nodyn"
+	],
+	"Convert to todo": [
+		"Trosi'n dasg"
+	],
+	"Converting speech to text...": [
+		"Wrthi'n trosi lleferydd yn destun..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"Yn copïo dolen Markdown i'r atodiad hwn"
+	],
+	"Copy": [
+		"Copïo"
+	],
+	"Copy dev mode command to clipboard": [
+		"Copïo gorchymyn y modd datblygu i'r clipfwrdd"
+	],
+	"Copy external link": [
+		"Copïo dolen allanol"
+	],
+	"Copy image": [
+		"Copïo delwedd"
+	],
+	"Copy Link Address": [
+		"Copïo Cyfeiriad y Ddolen"
+	],
+	"Copy link to website": [
+		"Copïo dolen i'r wefan"
+	],
+	"Copy Markdown link": [
+		"Copïo dolen Markdown"
+	],
+	"Copy path to clipboard": [
+		"Copïo'r llwybr i'r clipfwrdd"
+	],
+	"Copy Shareable Link": [
+		"Copïo Dolen i'w Rhannu",
+		"Copïo Dolenni i'w Rhannu",
+		"Copïo Dolenni i'w Rhannu",
+		"Copïo Dolenni i'w Rhannu"
+	],
+	"Copy to clipboard": [
+		"Copïo i'r clipfwrdd"
+	],
+	"Copy token": [
+		"Copïo tocyn"
+	],
+	"Copy version info": [
+		"Copïo gwybodaeth y fersiwn"
+	],
+	"Could not authorise application:\n\n%s\n\nPlease try again.": [
+		"Methwyd awdurdodi'r rhaglen:\n\n%s\n\nRhowch gynnig arall arni."
+	],
+	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
+		"Methwyd cysylltu â Joplin Server. Gwiriwch yr opsiynau Cysoni yn y sgrin ffurfweddu. Y gwall llawn oedd:\n\n%s"
+	],
+	"Could not connect to plugin repository.": [
+		"Methu cysylltu â'r storfa ategion."
+	],
+	"Could not convert notes to Markdown: %s": [
+		"Methu trosi nodiadau i Markdown: %s"
+	],
+	"Could not delete conversation.": [
+		""
+	],
+	"Could not export notes: %s": [
+		"Methu allforio nodiadau: %s"
+	],
+	"Could not install plugin: %s": [
+		"Methu gosod ategyn: %s"
+	],
+	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
+		"Methwyd ymateb i'r gwahoddiad. Rhowch gynnig arall arni, neu holwch berchennog y llyfr nodiadau a ydynt yn dal i'w rannu.\n\nY gwall oedd: \"%s\""
+	],
+	"Could not switch profile: %s": [
+		"Methu newid proffil: %s"
+	],
+	"Could not upgrade master key: %s": [
+		"Methu uwchraddio'r brif allwedd: %s"
+	],
+	"Could not verify the share status of this notebook - aborting. Please try again when you are connected to the internet.": [
+		"Methwyd gwirio statws rhannu'r llyfr nodiadau hwn - yn rhoi'r gorau iddi. Rhowch gynnig arall arni pan fyddwch wedi cysylltu â'r rhyngrwyd."
+	],
+	"Could not verify your identity: %s": [
+		"Methu gwirio pwy ydych chi: %s"
+	],
+	"Create": [
+		"Creu"
+	],
+	"Create a new notebook under a parent notebook.": [
+		"Creu llyfr nodiadau newydd o dan lyfr nodiadau rhiant."
+	],
+	"Create a notebook": [
+		"Creu llyfr nodiadau"
+	],
+	"Create accessible document": [
+		"Creu dogfen hygyrch"
+	],
+	"Create new notebook": [
+		"Creu llyfr nodiadau newydd"
+	],
+	"Create new profile...": [
+		"Creu proffil newydd..."
+	],
+	"Create note": [
+		"Creu nodyn"
+	],
+	"Create notebook": [
+		"Creu llyfr nodiadau"
+	],
+	"Create user": [
+		"Creu defnyddiwr"
+	],
+	"Create whiteboard": [
+		"Creu bwrdd gwyn"
+	],
+	"Created": [
+		"Wedi'i greu"
+	],
+	"created date": [
+		"dyddiad creu"
+	],
+	"Created local items: %d.": [
+		"Eitemau lleol wedi'u creu: %d."
+	],
+	"Created locally": [
+		"Crëwyd yn lleol"
+	],
+	"Created note: %s": [
+		"Crëwyd nodyn: %s"
+	],
+	"Created notebook: %s": [
+		"Crëwyd llyfr nodiadau: %s"
+	],
+	"Created remote items: %d.": [
+		"Eitemau pell wedi'u creu: %d."
+	],
+	"Created: ": [
+		"Crëwyd: "
+	],
+	"Created: %d.": [
+		"Wedi'u creu: %d."
+	],
+	"Created: %s": [
+		"Crëwyd: %s"
+	],
+	"Creates a new note with an attachment of type %s": [
+		"Yn creu nodyn newydd gydag atodiad o'r math %s"
+	],
+	"Creates a new note.": [
+		"Yn creu nodyn newydd."
+	],
+	"Creates a new notebook.": [
+		"Yn creu llyfr nodiadau newydd."
+	],
+	"Creates a new to-do.": [
+		"Yn creu tasg newydd."
+	],
+	"Creating new note...": [
+		"Wrthi'n creu nodyn newydd..."
+	],
+	"Creating new to-do...": [
+		"Wrthi'n creu tasg newydd..."
+	],
+	"Creating note \"%s\"...": [
+		"Wrthi'n creu nodyn \"%s\"..."
+	],
+	"Creating note.": [
+		"Wrthi'n creu nodyn."
+	],
+	"Creating report...": [
+		"Wrthi'n creu adroddiad..."
+	],
+	"Ctrl-click to open": [
+		"Ctrl-clic i agor"
+	],
+	"Ctrl-click to open: %s": [
+		"Ctrl-clic i agor: %s"
+	],
+	"current match": [
+		"cyfatebiaeth gyfredol"
+	],
+	"Current password": [
+		"Cyfrinair cyfredol"
+	],
+	"Current version is up-to-date.": [
+		"Mae'r fersiwn gyfredol yn gyfoes."
+	],
+	"custom order": [
+		"trefn bersonol"
+	],
+	"Custom order": [
+		"Trefn bersonol"
+	],
+	"Custom stylesheet for Joplin-wide app styles": [
+		"Dalen arddull bersonol ar gyfer arddulliau'r rhaglen gyfan"
+	],
+	"Custom stylesheet for rendered Markdown": [
+		"Dalen arddull bersonol ar gyfer Markdown wedi'i rendro"
+	],
+	"Custom TLS certificates": [
+		"Tystysgrifau TLS personol"
+	],
+	"Customise the note publishing banner": [
+		"Addasu baner cyhoeddi nodiadau"
+	],
+	"Cut": [
+		"Torri"
+	],
+	"Dark": [
+		"Tywyll"
+	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
+	"Dashboard": [
+		"Dangosfwrdd"
+	],
+	"Date": [
+		"Dyddiad"
+	],
+	"Date format": [
+		"Fformat dyddiad"
+	],
+	"days": [
+		"diwrnod"
+	],
+	"Decrease indent level": [
+		"Lleihau lefel y mewnoliad"
+	],
+	"Decrypted items: %d": [
+		"Eitemau wedi'u dadgryptio: %d"
+	],
+	"Decrypted items: %s / %s": [
+		"Eitemau wedi'u dadgryptio: %s / %s"
+	],
+	"Decrypting items: %d/%d": [
+		"Wrthi'n dadgryptio eitemau: %d/%d"
+	],
+	"Default": [
+		"Diofyn"
+	],
+	"Default title to use for documents created by the scanner.": [
+		"Teitl diofyn ar gyfer dogfennau a grëir gan y sganiwr."
+	],
+	"Default view / edit state": [
+		"Cyflwr gweld / golygu diofyn"
+	],
+	"Default: %s": [
+		"Diofyn: %s"
+	],
+	"Delete": [
+		"Dileu"
+	],
+	"Delete attachment": [
+		"Dileu atodiad"
+	],
+	"Delete attachment \"%s\"?": [
+		"Dileu'r atodiad \"%s\"?"
+	],
+	"Delete column": [
+		"Dileu colofn"
+	],
+	"Delete expired sessions": [
+		"Dileu sesiynau sydd wedi dod i ben"
+	],
+	"Delete expired tokens": [
+		"Dileu tocynnau sydd wedi dod i ben"
+	],
+	"Delete history": [
+		"Dileu hanes"
+	],
+	"Delete line": [
+		"Dileu llinell"
+	],
+	"Delete local data and re-download from sync target": [
+		"Dileu data lleol a'i ail-lwytho i lawr o'r targed cysoni"
+	],
+	"Delete note": [
+		"Dileu nodyn"
+	],
+	"Delete notebook": [
+		"Dileu llyfr nodiadau"
+	],
+	"Delete plugin \"%s\"?": [
+		"Dileu'r ategyn \"%s\"?"
+	],
+	"Delete profile \"%s\"": [
+		"Dileu'r proffil \"%s\""
+	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"Dileu'r proffil \"%s\"?\n\nBydd yr holl ddata, gan gynnwys nodiadau, llyfrau nodiadau a thagiau, yn cael ei ddileu'n barhaol."
+	],
+	"Delete row": [
+		"Dileu rhes"
+	],
+	"Delete selected notes": [
+		"Dileu'r nodiadau a ddewiswyd"
+	],
+	"Delete tag \"%s\"?": [
+		"Dileu'r tag \"%s\"?"
+	],
+	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
+		"Dileu'r llyfr nodiadau Mewnflwch?\n\nOs byddwch yn dileu'r llyfr nodiadau mewnflwch, efallai y bydd unrhyw e-bost a anfonwyd ato'n ddiweddar yn cael ei golli."
+	],
+	"Delete this invitation? The recipient will no longer have access to this shared notebook.": [
+		"Dileu'r gwahoddiad hwn? Ni fydd gan y derbynnydd fynediad i'r llyfr nodiadau a rannwyd mwyach."
+	],
+	"Delete this profile?": [
+		"Dileu'r proffil hwn?"
+	],
+	"Deleted": [
+		"Wedi'i ddileu"
+	],
+	"Deleted local items: %d.": [
+		"Eitemau lleol wedi'u dileu: %d."
+	],
+	"Deleted note": [
+		"Nodyn wedi'i ddileu"
+	],
+	"Deleted remote items: %d.": [
+		"Eitemau pell wedi'u dileu: %d."
+	],
+	"Deletes notes permanently, skipping the trash.": [
+		"Yn dileu nodiadau'n barhaol, heb fynd drwy'r sbwriel."
+	],
+	"Deletes the given notebook.": [
+		"Yn dileu'r llyfr nodiadau a roddwyd."
+	],
+	"Deletes the notebook without asking for confirmation.": [
+		"Yn dileu'r llyfr nodiadau heb ofyn am gadarnhad."
+	],
+	"Deletes the notes matching <note-pattern>.": [
+		"Yn dileu'r nodiadau sy'n cyfateb i <note-pattern>."
+	],
+	"Deletes the notes without asking for confirmation.": [
+		"Yn dileu'r nodiadau heb ofyn am gadarnhad."
+	],
+	"Deletes this attachment": [
+		"Yn dileu'r atodiad hwn"
+	],
+	"Deletion log": [
+		"Log dileu"
+	],
+	"Deselect": [
+		"Dad-ddewis"
+	],
+	"Destination format: %s": [
+		"Fformat cyrchfan: %s"
+	],
+	"Detailed": [
+		"Manwl"
+	],
+	"Dev": [
+		"Datblygu"
+	],
+	"Device: %s": [
+		"Dyfais: %s"
+	],
+	"Directory": [
+		"Cyfeiriadur"
+	],
+	"Directory to synchronise with (absolute path)": [
+		"Cyfeiriadur i gysoni ag ef (llwybr absoliwt)"
+	],
+	"Disable": [
+		"Analluogi"
+	],
+	"Disable %s": [
+		"Analluogi %s"
+	],
+	"Disable encryption": [
+		"Analluogi amgryptio"
+	],
+	"Disable it": [
+		"Ei analluogi"
+	],
+	"Disable safe mode and restart": [
+		"Analluogi'r modd diogel ac ailgychwyn"
+	],
+	"Disable synchronisation": [
+		"Analluogi cysoni"
+	],
+	"Disable Web Clipper Service": [
+		"Analluogi Gwasanaeth Web Clipper"
+	],
+	"Disabled": [
+		"Wedi'i analluogi"
+	],
+	"Disabled keys": [
+		"Bysellau wedi'u hanalluogi"
+	],
+	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
+		"Mae analluogi amgryptio'n golygu y bydd *pob un* o'ch nodiadau a'ch atodiadau'n cael eu hailgysoni a'u hanfon heb eu hamgryptio i'r targed cysoni. Ydych chi am barhau?"
+	],
+	"Discard": [
+		"Taflu"
+	],
+	"Discard changes": [
+		"Taflu newidiadau"
+	],
+	"Dismiss": [
+		"Cau"
+	],
+	"Displays a geolocation URL for the note.": [
+		"Yn dangos URL geoleoliad ar gyfer y nodyn."
+	],
+	"Displays only the first top <num> notes.": [
+		"Yn dangos y <num> nodyn cyntaf yn unig."
+	],
+	"Displays only the items of the specific type(s). Can be `n` for notes, `t` for to-dos, or `nt` for notes and to-dos (eg. `-tt` would display only the to-dos, while `-tnt` would display notes and to-dos.": [
+		"Yn dangos eitemau o'r math(au) penodol yn unig. Gall fod yn `n` ar gyfer nodiadau, `t` ar gyfer tasgau, neu `nt` ar gyfer nodiadau a thasgau (e.e. byddai `-tt` yn dangos y tasgau yn unig, tra byddai `-tnt` yn dangos nodiadau a thasgau."
+	],
+	"Displays summary about the notes and notebooks.": [
+		"Yn dangos crynodeb am y nodiadau a'r llyfrau nodiadau."
+	],
+	"Displays the complete information about note.": [
+		"Yn dangos yr wybodaeth lawn am y nodyn."
+	],
+	"Displays the configured keyboard shortcuts.": [
+		"Yn dangos y llwybrau byr bysellfwrdd sydd wedi'u ffurfweddu."
+	],
+	"Displays the given note.": [
+		"Yn dangos y nodyn a roddwyd."
+	],
+	"Displays the notes in the current notebook. Use `ls /` to display the list of notebooks.": [
+		"Yn dangos y nodiadau yn y llyfr nodiadau cyfredol. Defnyddiwch `ls /` i ddangos y rhestr o lyfrau nodiadau."
+	],
+	"Displays usage information.": [
+		"Yn dangos gwybodaeth defnydd."
+	],
+	"Displays version information": [
+		"Yn dangos gwybodaeth y fersiwn"
+	],
+	"Do it now": [
+		"Gwneud hynny nawr"
+	],
+	"Do not ask for confirmation.": [
+		"Peidio â gofyn am gadarnhad."
+	],
+	"Do not ask for user confirmation.": [
+		"Peidio â gofyn i'r defnyddiwr gadarnhau."
+	],
+	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
+		"Peidiwch â cholli'r cyfrinair oherwydd, am resymau diogelwch, dyma fydd yr *unig* ffordd o ddadgryptio'r data! I alluogi amgryptio, rhowch eich cyfrinair isod."
+	],
+	"Document scanner: Title template": [
+		"Sganiwr dogfennau: templed teitl"
+	],
+	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
+		"Peidio â chaniatáu i dderbynnydd y rhannu ysgrifennu i'r llyfr nodiadau a rannwyd. Yn ddilys ar gyfer yr is-orchymyn `add` yn unig."
+	],
+	"Don't have an account yet?": [
+		"Heb gyfrif eto?"
+	],
+	"Don't show again": [
+		"Peidio â dangos eto"
+	],
+	"Don't show this message again": [
+		"Peidio â dangos y neges hon eto"
+	],
+	"Donate, website": [
+		"Rhoi rhodd, gwefan"
+	],
+	"Done": [
+		"Wedi gorffen"
+	],
+	"Double tap to open this attachment. Long press to expand or collapse details.": [
+		"Tapiwch ddwywaith i agor yr atodiad hwn. Pwyswch yn hir i ehangu neu gwympo'r manylion."
+	],
+	"Download": [
+		"Llwytho i lawr"
+	],
+	"Download and install the relevant extension for your browser:": [
+		"Llwythwch i lawr a gosodwch yr estyniad perthnasol ar gyfer eich porwr:"
+	],
+	"Download it from GitHub Releases": [
+		"Ei lwytho i lawr o GitHub Releases"
+	],
+	"Download it from the Joplin Android repository": [
+		"Ei lwytho i lawr o storfa Android Joplin"
+	],
+	"Download it now": [
+		"Ei lwytho i lawr nawr"
+	],
+	"Downloaded": [
+		"Wedi'i lwytho i lawr"
+	],
+	"Downloaded and decrypted": [
+		"Wedi'i lwytho i lawr a'i ddadgryptio"
+	],
+	"Downloaded and encrypted": [
+		"Wedi'i lwytho i lawr a'i amgryptio"
+	],
+	"Downloading": [
+		"Wrthi'n llwytho i lawr"
+	],
+	"Downloading %s language files...": [
+		"Wrthi'n llwytho ffeiliau iaith %s i lawr..."
+	],
+	"Downloading resources...": [
+		"Wrthi'n llwytho adnoddau i lawr..."
+	],
+	"Downloading…": [
+		"Wrthi'n llwytho i lawr…"
+	],
+	"Dracula": [
+		"Dracula"
+	],
+	"Drag to move group": [
+		"Llusgwch i symud y grŵp"
+	],
+	"Draw picture": [
+		"Tynnu llun"
+	],
+	"Drawing": [
+		"Llun"
+	],
+	"Drop notes or files here": [
+		"Gollyngwch nodiadau neu ffeiliau yma"
+	],
+	"Dropbox": [
+		"Dropbox"
+	],
+	"Dropbox Login": [
+		"Mewngofnodi i Dropbox"
+	],
+	"Due": [
+		"Dyddiad erbyn"
+	],
+	"due date": [
+		"dyddiad erbyn"
+	],
+	"Duplicate": [
+		"Dyblygu"
+	],
+	"Duplicate line": [
+		"Dyblygu llinell"
+	],
+	"Duplicate selected notes": [
+		"Dyblygu'r nodiadau a ddewiswyd"
+	],
+	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
+		"Yn dyblygu'r nodiadau sy'n cyfateb i <note> i [notebook]. Os na nodir llyfr nodiadau, caiff y nodyn ei ddyblygu yn y llyfr nodiadau cyfredol."
+	],
+	"Duration: %s": [
+		"Hyd: %s"
+	],
+	"Edit": [
+		"Golygu"
+	],
+	"Edit as Markdown": [
+		"Golygu fel Markdown"
+	],
+	"Edit as Rich Text": [
+		"Golygu fel Testun Cyfoethog"
+	],
+	"Edit link": [
+		"Golygu dolen"
+	],
+	"Edit mode": [
+		"Modd golygu"
+	],
+	"Edit note.": [
+		"Golygu nodyn."
+	],
+	"Edit notebook": [
+		"Golygu llyfr nodiadau"
+	],
+	"Edit profile": [
+		"Golygu proffil"
+	],
+	"Edit profile configuration...": [
+		"Golygu ffurfweddiad y proffil..."
+	],
+	"Edit tag": [
+		"Golygu tag"
+	],
+	"Editing": [
+		"Golygu"
+	],
+	"Editor": [
+		"Golygydd"
+	],
+	"Editor actions": [
+		"Gweithredoedd y golygydd"
+	],
+	"Editor font": [
+		"Ffont y golygydd"
+	],
+	"Editor font family": [
+		"Teulu ffont y golygydd"
+	],
+	"Editor font size": [
+		"Maint ffont y golygydd"
+	],
+	"Editor maximum width": [
+		"Lled mwyaf y golygydd"
+	],
+	"Editor monospace font family": [
+		"Teulu ffont unlled y golygydd"
+	],
+	"Editor: %s": [
+		"Golygydd: %s"
+	],
+	"Either \"text\" or \"json\"": [
+		"Naill ai \"text\" neu \"json\""
+	],
+	"Emacs": [
+		"Emacs"
+	],
+	"Email": [
+		"E-bost"
+	],
+	"Email to note": [
+		"E-bost i nodyn"
+	],
+	"Email to Note": [
+		"E-bost i Nodyn"
+	],
+	"Email To Note, login information": [
+		"E-bost i Nodyn, manylion mewngofnodi"
+	],
+	"Emails": [
+		"E-byst"
+	],
+	"Embedding index": [
+		"Mynegai mewnblannu"
+	],
+	"emphasised text": [
+		"testun wedi'i bwysleisio"
+	],
+	"Empty trash": [
+		"Gwagio'r sbwriel"
+	],
+	"Enable": [
+		"Galluogi"
+	],
+	"Enable %s": [
+		"Galluogi %s"
+	],
+	"Enable ++insert++ syntax": [
+		"Galluogi cystrawen ++insert++"
+	],
+	"Enable ==mark== syntax": [
+		"Galluogi cystrawen ==mark=="
+	],
+	"Enable ^sup^ syntax": [
+		"Galluogi cystrawen ^sup^"
+	],
+	"Enable abbreviation syntax": [
+		"Galluogi cystrawen talfyriadau"
+	],
+	"Enable ABC musical notation support": [
+		"Galluogi cymorth ar gyfer nodiant cerddorol ABC"
+	],
+	"Enable AI features": [
+		"Galluogi nodweddion AI"
+	],
+	"Enable audio player": [
+		"Galluogi'r chwaraewr sain"
+	],
+	"Enable biometrics authentication?": [
+		"Galluogi dilysu biometrig?"
+	],
+	"Enable deflist syntax": [
+		"Galluogi cystrawen rhestrau diffiniadau"
+	],
+	"Enable encryption": [
+		"Galluogi amgryptio"
+	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"Galluogi mewnblaniadau allanol (e.e. fideos YouTube)"
+	],
+	"Enable file:// URLs for images and videos": [
+		"Galluogi URLau file:// ar gyfer delweddau a fideos"
+	],
+	"Enable footnotes": [
+		"Galluogi troednodiadau"
+	],
+	"Enable Fountain syntax support": [
+		"Galluogi cymorth ar gyfer cystrawen Fountain"
+	],
+	"Enable handwritten transcription": [
+		"Galluogi trawsgrifio llawysgrifen"
+	],
+	"Enable HTML-to-Markdown conversion banner": [
+		"Galluogi'r faner trosi HTML i Markdown"
+	],
+	"Enable Linkify": [
+		"Galluogi Linkify"
+	],
+	"Enable markdown emoji": [
+		"Galluogi emoji markdown"
+	],
+	"Enable math expressions": [
+		"Galluogi mynegiadau mathemategol"
+	],
+	"Enable MCP server": [
+		"Galluogi gweinydd MCP"
+	],
+	"Enable Mermaid diagrams support": [
+		"Galluogi cymorth ar gyfer diagramau Mermaid"
+	],
+	"Enable multimarkdown table extension": [
+		"Galluogi estyniad tablau multimarkdown"
+	],
+	"Enable note history": [
+		"Galluogi hanes nodiadau"
+	],
+	"Enable or disable plugins": [
+		"Galluogi neu analluogi ategion"
+	],
+	"Enable PDF viewer": [
+		"Galluogi'r gwyliwr PDF"
+	],
+	"Enable plugin support": [
+		"Galluogi cymorth ar gyfer ategion"
+	],
+	"Enable soft breaks": [
+		"Galluogi toriadau meddal"
+	],
+	"Enable spell checking in Markdown editor": [
+		"Galluogi gwirio sillafu yn y golygydd Markdown"
+	],
+	"Enable spellcheck in the text editor": [
+		"Galluogi gwirio sillafu yn y golygydd testun"
+	],
+	"Enable table of contents extension": [
+		"Galluogi estyniad y tabl cynnwys"
+	],
+	"Enable the Markdown toolbar": [
+		"Galluogi bar offer Markdown"
+	],
+	"Enable typographer support": [
+		"Galluogi cymorth teipograffig"
+	],
+	"Enable video player": [
+		"Galluogi'r chwaraewr fideo"
+	],
+	"Enable Web Clipper Service": [
+		"Galluogi Gwasanaeth Web Clipper"
+	],
+	"Enable ~sub~ syntax": [
+		"Galluogi cystrawen ~sub~"
+	],
+	"Enabled": [
+		"Wedi'i alluogi"
+	],
+	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
+		"Yn galluogi parhau rhestrau Markdown, cau tagiau HTML yn awtomatig, a chwblhau iaith farcio arall yn awtomatig."
+	],
+	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
+		"Yn galluogi amnewid patrymau Markdown yn y Golygydd Testun Cyfoethog. Er enghraifft, pan fydd wedi'i alluogi, mae teipio **trwm** yn creu testun trwm."
+	],
+	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
+		"Yn galluogi'r gweithrediadau golygu diofyn ar gyfer nodiadau â phanel sgwrsio AI ar agor. Pan fydd wedi'i analluogi, gall y panel sgwrsio ddal i ddarllen y nodyn agored. Nid yw'n berthnasol i MCP."
+	],
+	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
+		"Mae galluogi amgryptio'n golygu y bydd *pob un* o'ch nodiadau a'ch atodiadau'n cael eu hailgysoni a'u hanfon wedi'u hamgryptio i'r targed cysoni."
+	],
+	"Encrypted": [
+		"Wedi'i amgryptio"
+	],
+	"Encrypted items cannot be modified": [
+		"Ni ellir addasu eitemau wedi'u hamgryptio"
+	],
+	"Encryption": [
+		"Amgryptio"
+	],
+	"Encryption Config": [
+		"Ffurfweddiad Amgryptio"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
+	],
+	"Encryption is: %s": [
+		"Mae amgryptio: %s"
+	],
+	"Encryption keys": [
+		"Allweddi amgryptio"
+	],
+	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
+		"Cafodd amgryptio ei osod o'r blaen, ond mae pob allwedd wedi'i hanalluogi. I barhau, defnyddiwch yr ap bwrdd gwaith i alluogi allwedd."
+	],
+	"Encryption:": [
+		"Amgryptio:"
+	],
+	"End-to-end encryption": [
+		"Amgryptio pen-i-ben"
+	],
+	"Ends voice typing": [
+		"Yn gorffen teipio â llais"
+	],
+	"Enter code here": [
+		"Rhowch y cod yma"
+	],
+	"Enter master password:": [
+		"Rhowch y prif gyfrinair:"
+	],
+	"Enter new password": [
+		"Rhowch gyfrinair newydd"
+	],
+	"Enter notebook title": [
+		"Rhowch deitl y llyfr nodiadau"
+	],
+	"Enter password": [
+		"Rhowch gyfrinair"
+	],
+	"Enter the code": [
+		"Rhowch y cod"
+	],
+	"Enter the code:": [
+		"Rhowch y cod:"
+	],
+	"Entering selection mode": [
+		"Wrthi'n mynd i'r modd dewis"
+	],
+	"Enum": [
+		"Enum"
+	],
+	"Error": [
+		"Gwall"
+	],
+	"Error opening note in editor: %s": [
+		"Gwall wrth agor nodyn yn y golygydd: %s"
+	],
+	"Error starting camera: %s": [
+		"Gwall wrth gychwyn y camera: %s"
+	],
+	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
+		"Gwall. Gwiriwch fod yr URL, yr enw defnyddiwr, y cyfrinair ac ati yn gywir a bod modd cyrchu'r targed cysoni. Y gwall a adroddwyd oedd:"
+	],
+	"Error. The AI provider test failed:": [
+		"Gwall. Methodd prawf y darparwr AI:"
+	],
+	"Error: %s": [
+		"Gwall: %s"
+	],
+	"Errors only": [
+		"Gwallau yn unig"
+	],
+	"Evernote Export File (as HTML)": [
+		"Ffeil Allforio Evernote (fel HTML)"
+	],
+	"Evernote Export File (as Markdown)": [
+		"Ffeil Allforio Evernote (fel Markdown)"
+	],
+	"Evernote Export Files (Directory, as HTML)": [
+		"Ffeiliau Allforio Evernote (Cyfeiriadur, fel HTML)"
+	],
+	"Evernote Export Files (Directory, as Markdown)": [
+		"Ffeiliau Allforio Evernote (Cyfeiriadur, fel Markdown)"
+	],
+	"Exits the application.": [
+		"Yn gadael y rhaglen."
+	],
+	"Expand %s": [
+		"Ehangu %s"
+	],
+	"Expand all notebooks": [
+		"Ehangu pob llyfr nodiadau"
+	],
+	"Expand title": [
+		"Ehangu'r teitl"
+	],
+	"Expanded": [
+		"Wedi ehangu"
+	],
+	"Export": [
+		"Allforio"
+	],
+	"Export all": [
+		"Allforio'r cyfan"
+	],
+	"Export all notes as JEX": [
+		"Allforio pob nodyn fel JEX"
+	],
+	"Export debug report": [
+		"Allforio adroddiad dadfygio"
+	],
+	"Export Debug Report": [
+		"Allforio Adroddiad Dadfygio"
+	],
+	"Export deletion log": [
+		"Allforio'r log dileu"
+	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
+	"Export profile": [
+		"Allforio proffil"
+	],
+	"Exported successfully!": [
+		"Wedi allforio'n llwyddiannus!"
+	],
+	"Exporting profile...": [
+		"Wrthi'n allforio'r proffil..."
+	],
+	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
+		"Wrthi'n allforio i \"%s\" yn y fformat \"%s\". Arhoswch..."
+	],
+	"Exporting...": [
+		"Wrthi'n allforio..."
+	],
+	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
+		"Yn allforio data Joplin i'r llwybr a roddwyd. Yn ddiofyn, bydd yn allforio'r gronfa ddata gyfan gan gynnwys llyfrau nodiadau, nodiadau, tagiau ac adnoddau."
+	],
+	"Exports only the given note.": [
+		"Yn allforio'r nodyn a roddwyd yn unig."
+	],
+	"Exports only the given notebook.": [
+		"Yn allforio'r llyfr nodiadau a roddwyd yn unig."
+	],
+	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
+		"Yn sicrhau bod nodiadau Joplin ar gael i raglenni AI allanol (Claude Desktop, Cursor, ac ati) drwy'r Model Context Protocol. Angen i'r gwasanaeth Web Clipper fod yn rhedeg. Gall offer AI cysylltiedig ddarllen cynnwys eich nodiadau; gall unrhyw destun y maent yn ei adfer gael ei anfon at y darparwr LLM allanol y mae'r offer hynny'n ei ddefnyddio."
+	],
+	"Fail-safe": [
+		"Atal methiant"
+	],
+	"Fail-safe: Do not wipe out local data when sync target is empty (often the result of a misconfiguration or bug)": [
+		"Atal methiant: Peidio â dileu data lleol pan fo'r targed cysoni'n wag (canlyniad camffurfweddiad neu nam yn aml)"
+	],
+	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
+		"Atal methiant: Torrwyd ar draws y cysoni i atal colli data, oherwydd bod y targed cysoni'n wag neu wedi'i ddifrodi. I ddiystyru'r ymddygiad hwn, analluogwch atal methiant yn y gosodiadau cysoni."
+	],
+	"Failed to connect to your account. Please try again.": [
+		"Methwyd cysylltu â'ch cyfrif. Rhowch gynnig arall arni."
+	],
+	"Failed to create accessible document: %s": [
+		"Methwyd creu dogfen hygyrch: %s"
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Fatal error:": [
+		"Gwall angheuol:"
+	],
+	"Feature flags": [
+		"Baneri nodweddion"
+	],
+	"Fetched items: %d/%d.": [
+		"Eitemau wedi'u nôl: %d/%d."
+	],
+	"Fetching resources: %d/%d": [
+		"Wrthi'n nôl adnoddau: %d/%d"
+	],
+	"File": [
+		"Ffeil"
+	],
+	"File system": [
+		"System ffeiliau"
+	],
+	"Filter": [
+		"Hidlo"
+	],
+	"Filtered by section [%s]": [
+		"Wedi'i hidlo yn ôl adran [%s]"
+	],
+	"Find": [
+		"Canfod"
+	],
+	"Find: ": [
+		"Canfod: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
+	],
+	"Finishes recording": [
+		"Yn gorffen recordio"
+	],
+	"Firefox Extension": [
+		"Estyniad Firefox"
+	],
+	"Fix search index": [
+		"Trwsio'r mynegai chwilio"
+	],
+	"Fixing search index...": [
+		"Wrthi'n trwsio'r mynegai chwilio..."
+	],
+	"Flip": [
+		"Troi drosodd"
+	],
+	"Focus": [
+		"Ffocysu"
+	],
+	"Focus body": [
+		"Ffocysu'r cynnwys"
+	],
+	"Focus title": [
+		"Ffocysu'r teitl"
+	],
+	"Folder \"%s\" is shared with:": [
+		"Mae'r ffolder \"%s\" wedi'i rannu gyda:"
+	],
+	"Follow link": [
+		"Dilyn dolen"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
+	"For debugging purpose only: export your profile to an external SD card.": [
+		"At ddibenion dadfygio yn unig: allforio eich proffil i gerdyn SD allanol."
+	],
+	"For example \"%s\"": [
+		"Er enghraifft \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
+	],
+	"For information on how to customise the shortcuts please visit %s": [
+		"Am wybodaeth am sut i addasu'r llwybrau byr, ewch i %s"
+	],
+	"For more information about End-To-End Encryption (E2EE) and advice on how to enable it please check the documentation:": [
+		"Am ragor o wybodaeth am Amgryptio Pen-i-Ben (E2EE) a chyngor ar sut i'w alluogi, darllenwch y ddogfennaeth:"
+	],
+	"For the list of keyboard shortcuts and config options, type `help keymap`": [
+		"Am y rhestr o lwybrau byr bysellfwrdd a dewisiadau ffurfweddu, teipiwch `help keymap`"
+	],
+	"Force path style": [
+		"Gorfodi arddull llwybr"
+	],
+	"Forgot password?": [
+		"Wedi anghofio'r cyfrinair?"
+	],
+	"Forward": [
+		"Ymlaen"
+	],
+	"Found: %d.": [
+		"Wedi'u canfod: %d."
+	],
+	"FTS enabled: %d": [
+		"FTS wedi'i alluogi: %d"
+	],
+	"Full changelog": [
+		"Log newidiadau llawn"
+	],
+	"Full name": [
+		"Enw llawn"
+	],
+	"Full public key: %s": [
+		""
+	],
+	"General": [
+		"Cyffredinol"
+	],
+	"Generated": [
+		"Wedi'i gynhyrchu"
+	],
+	"Generating link...": [
+		"Wrthi'n cynhyrchu dolen...",
+		"Wrthi'n cynhyrchu dolenni...",
+		"Wrthi'n cynhyrchu dolenni...",
+		"Wrthi'n cynhyrchu dolenni..."
+	],
+	"Geolocation, image resize": [
+		"Geoleoliad, newid maint delweddau"
+	],
+	"Get a quote": [
+		"Cael dyfynbris"
+	],
+	"Get it now:": [
+		"Ei gael nawr:"
+	],
+	"Get pre-releases when checking for updates": [
+		"Cael fersiynau cyn-ryddhau wrth wirio am ddiweddariadau"
+	],
+	"Gets or sets a config value. If [value] is not provided, it will show the value of [name]. If neither [name] nor [value] is provided, it will list the current configuration.": [
+		"Yn cael neu'n gosod gwerth ffurfweddu. Os na roddir [value], bydd yn dangos gwerth [name]. Os na roddir [name] na [value], bydd yn rhestru'r ffurfweddiad cyfredol."
+	],
+	"Global shortcut to show/hide Joplin": [
+		"Llwybr byr cyffredinol i ddangos/cuddio Joplin"
+	],
+	"Glossary:": [
+		"Geirfa:"
+	],
+	"go": [
+		"mynd"
+	],
+	"Go back": [
+		"Mynd yn ôl"
+	],
+	"Go to end of note": [
+		"Mynd i ddiwedd y nodyn"
+	],
+	"Go to Joplin Cloud profile": [
+		"Mynd i broffil Joplin Cloud"
+	],
+	"Go to line": [
+		"Mynd i linell"
+	],
+	"Go to source URL": [
+		"Mynd i'r URL ffynhonnell"
+	],
+	"Go to start of note": [
+		"Mynd i ddechrau'r nodyn"
+	],
+	"Goto Anything...": [
+		"Mynd i Unrhyw Beth..."
+	],
+	"Grant authorisation": [
+		"Rhoi awdurdodiad"
+	],
+	"Group": [
+		"Grŵp"
+	],
+	"Have you authorised the application login in the above URL?": [
+		"Ydych chi wedi awdurdodi mewngofnodi'r rhaglen yn yr URL uchod?"
+	],
+	"Header %d": [
+		"Pennawd %d"
+	],
+	"Heading": [
+		"Pennawd"
+	],
+	"Help": [
+		"Cymorth"
+	],
+	"Here's what we do to make plugins safer:": [
+		"Dyma beth rydym yn ei wneud i wneud ategion yn fwy diogel:"
+	],
+	"Hermes enabled: %d": [
+		"Hermes wedi'i alluogi: %d"
+	],
+	"Hide %s": [
+		"Cuddio %s"
+	],
+	"Hide advanced": [
+		"Cuddio opsiynau uwch"
+	],
+	"Hide disabled": [
+		"Cuddio'r rhai wedi'u hanalluogi"
+	],
+	"Hide disabled keys": [
+		"Cuddio bysellau wedi'u hanalluogi"
+	],
+	"Hide Joplin": [
+		"Cuddio Joplin"
+	],
+	"Hide keyboard": [
+		"Cuddio'r bysellfwrdd"
+	],
+	"Hide password": [
+		"Cuddio'r cyfrinair"
+	],
+	"Hide the AI Chat button": [
+		""
+	],
+	"Hides warning": [
+		"Yn cuddio rhybudd"
+	],
+	"Highlight": [
+		"Amlygu"
+	],
+	"Home": [
+		"Hafan"
+	],
+	"Horizontal Rule": [
+		"Llinell Lorweddol"
+	],
+	"How conflict resolution works": [
+		""
+	],
+	"HTML Directory": [
+		"Cyfeiriadur HTML"
+	],
+	"HTML document": [
+		"Dogfen HTML"
+	],
+	"HTML File": [
+		"Ffeil HTML"
+	],
+	"Hyperlink": [
+		"Hyperddolen"
+	],
+	"Icon": [
+		"Eicon"
+	],
+	"ID": [
+		"ID"
+	],
+	"Idle": [
+		"Segur"
+	],
+	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
+		"Os yw atodiad delwedd ar ei linell ei hun ac yn cael ei ddilyn gan linell wag, bydd yn cael ei rendro'n union o dan ei ffynhonnell Markdown."
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
+	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Os yw wedi'i alluogi, bydd agor nodyn HTML yn dangos neges yn cynnig trosi'r nodyn i Markdown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
+		""
+	],
+	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
+		"Os ydych wedi awdurdodi eisoes, arhoswch i'r rhaglen gysoni â Joplin Cloud."
+	],
+	"Ignore": [
+		"Anwybyddu"
+	],
+	"Ignore TLS certificate errors": [
+		"Anwybyddu gwallau tystysgrif TLS"
+	],
+	"Ignored items that cannot be synchronised": [
+		"Eitemau a anwybyddwyd na ellir eu cysoni"
+	],
+	"Images": [
+		"Delweddau"
+	],
+	"Import": [
+		"Mewnforio"
+	],
+	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
+		"Mewnforio nodyn o ffeil destun (%s). Bydd y nodyn yn cael ei fewnforio i'r llyfr nodiadau '%s'."
+	],
+	"Import and Export": [
+		"Mewnforio ac Allforio"
+	],
+	"Import anyway": [
+		"Mewnforio beth bynnag"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"Methodd y mewnforio. Gwnewch yn siŵr bod ffeil %s wedi'i dewis.\nManylion: %s"
+	],
+	"Import from JEX": [
+		"Mewnforio o JEX"
+	],
+	"Import from text file": [
+		"Mewnforio o ffeil destun"
+	],
+	"Import notes from a JEX (Joplin Export) file.": [
+		"Mewnforio nodiadau o ffeil JEX (Joplin Export)."
+	],
+	"Import or export your data": [
+		"Mewnforio neu allforio eich data"
+	],
+	"Import...": [
+		"Mewnforio..."
+	],
+	"Imported Notes": [
+		"Nodiadau wedi'u mewnforio"
+	],
+	"Imported successfully!": [
+		"Wedi mewnforio'n llwyddiannus!"
+	],
+	"Importing from \"%s\" as \"%s\" format. Please wait...": [
+		"Wrthi'n mewnforio o \"%s\" yn y fformat \"%s\". Arhoswch..."
+	],
+	"Importing notes...": [
+		"Wrthi'n mewnforio nodiadau..."
+	],
+	"Importing...": [
+		"Wrthi'n mewnforio..."
+	],
+	"Imports data into Joplin.": [
+		"Yn mewnforio data i Joplin."
+	],
+	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
+		"Yn y modd \"Â llaw\", dim ond pan fyddwch yn clicio arnynt y caiff atodiadau eu llwytho i lawr. Yn \"Awtomatig\", cânt eu llwytho i lawr pan fyddwch yn agor y nodyn. Yn \"Bob amser\", caiff pob atodiad ei lwytho i lawr p'un a ydych yn agor y nodyn ai peidio."
+	],
+	"In a notebook shared without encryption": [
+		""
+	],
+	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
+		"Mewn unrhyw orchymyn, gellir cyfeirio at nodyn neu lyfr nodiadau yn ôl teitl neu ID, neu drwy ddefnyddio'r llwybrau byr `$n` neu `$b` ar gyfer y nodyn neu'r llyfr nodiadau a ddewiswyd, yn y drefn honno. Gellir defnyddio `$c` i gyfeirio at yr eitem a ddewiswyd."
+	],
+	"In notebook %s, shared without encryption": [
+		""
+	],
+	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
+		"I wneud hynny, bydd yn rhaid amgryptio a chysoni eich holl ddata, felly mae'n well ei redeg dros nos.\n\nI ddechrau, dilynwch y cyfarwyddiadau hyn:\n\n1. Cysonwch eich holl ddyfeisiau.\n2. Cliciwch \"%s\".\n3. Gadewch iddo redeg nes iddo orffen. Tra mae'n rhedeg, peidiwch â newid unrhyw nodyn ar eich dyfeisiau eraill, er mwyn osgoi gwrthdaro.\n4. Unwaith y bydd y cysoni wedi gorffen ar y ddyfais hon, cysonwch eich holl ddyfeisiau eraill a gadewch iddo redeg nes iddo orffen.\n\nPwysig: dim ond UNWAITH ar un ddyfais y mae angen i chi redeg hwn."
+	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"I gysoni, uwchraddiwch eich rhaglen i fersiwn %s"
+	],
+	"In order to synchronise, please upgrade your application to version %s+": [
+		"I gysoni, uwchraddiwch eich rhaglen i fersiwn %s+"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"I gysoni, uwchraddiwch eich rhaglen i fersiwn %s. Methodd Joplin wirio gwybodaeth diweddaru."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"I gysoni, uwchraddiwch eich rhaglen i fersiwn %s: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"I gysoni, uwchraddiwch eich rhaglen i fersiwn %s: %s neu ei diweddaru gan ddefnyddio eich rheolwr pecynnau"
+	],
+	"In order to use file system synchronisation your permission to write to external storage is required.": [
+		"I ddefnyddio cysoni â'r system ffeiliau, mae angen eich caniatâd i ysgrifennu i storfa allanol."
+	],
+	"In order to use the web clipper, you need to do the following:": [
+		"I ddefnyddio'r web clipper, mae angen i chi wneud y canlynol:"
+	],
+	"In progress": [
+		"Ar y gweill"
+	],
+	"In: %s": [
+		"Yn: %s"
+	],
+	"Incoming shares:": [
+		"Rhaniadau sy'n dod i mewn:"
+	],
+	"Incompatible": [
+		"Anghydnaws"
+	],
+	"Incomplete": [
+		"Anghyflawn"
+	],
+	"Incomplete to-do": [
+		"Tasg anghyflawn"
+	],
+	"Incorrect public key.": [
+		""
+	],
+	"Increase indent level": [
+		"Cynyddu lefel y mewnoliad"
+	],
+	"Indent less": [
+		"Llai o fewnoliad"
+	],
+	"Indent more": [
+		"Mwy o fewnoliad"
+	],
+	"Index notes for AI search": [
+		"Mynegeio nodiadau ar gyfer chwilio AI"
+	],
+	"Indexed notes:": [
+		"Nodiadau wedi'u mynegeio:"
+	],
+	"Indexer:": [
+		"Mynegeiwr:"
+	],
+	"Indexing is disabled": [
+		"Mae mynegeio wedi'i analluogi"
+	],
+	"Indexing…": [
+		"Wrthi'n mynegeio…"
+	],
+	"Info": [
+		"Gwybodaeth"
+	],
+	"Information": [
+		"Gwybodaeth"
+	],
+	"Inline Code": [
+		"Cod mewnlin"
+	],
+	"Insert": [
+		"Mewnosod"
+	],
+	"Insert column left": [
+		"Mewnosod colofn i'r chwith"
+	],
+	"Insert column right": [
+		"Mewnosod colofn i'r dde"
+	],
+	"Insert Hyperlink": [
+		"Mewnosod Hyperddolen"
+	],
+	"Insert row above": [
+		"Mewnosod rhes uwchben"
+	],
+	"Insert row below": [
+		"Mewnosod rhes islaw"
+	],
+	"Insert table": [
+		"Mewnosod tabl"
+	],
+	"Insert time": [
+		"Mewnosod amser"
+	],
+	"Install": [
+		"Gosod"
+	],
+	"Install from file": [
+		"Gosod o ffeil"
+	],
+	"Installed": [
+		"Wedi'i osod"
+	],
+	"Installed (%d):": [
+		"Wedi'u gosod (%d):"
+	],
+	"Installing...": [
+		"Wrthi'n gosod..."
+	],
+	"Invalid": [
+		"Annilys"
+	],
+	"Invalid %s: %s.": [
+		"%s annilys: %s."
+	],
+	"Invalid answer: %s": [
+		"Ateb annilys: %s"
+	],
+	"Invalid command: \"%s\"": [
+		"Gorchymyn annilys: \"%s\""
+	],
+	"Invalid format. E.g.: 48.8581372, 2.2926735": [
+		"Fformat annilys. E.e.: 48.8581372, 2.2926735"
+	],
+	"Invalid option value: \"%s\". Possible values are: %s.": [
+		"Gwerth opsiwn annilys: \"%s\". Y gwerthoedd posibl yw: %s."
+	],
+	"Invalid password": [
+		"Cyfrinair annilys"
+	],
+	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
+		"Cyfrinair annilys. Rhowch gynnig arall arni. Os ydych wedi anghofio eich cyfrinair, bydd angen i chi ei ailosod."
+	],
+	"Invalid plugin manifest: %s": [
+		"Maniffest ategyn annilys: %s"
+	],
+	"iOS version: %s": [
+		"Fersiwn iOS: %s"
+	],
+	"Italic": [
+		"Italig"
+	],
+	"Item \"%s\" could not be downloaded: %s": [
+		"Methwyd llwytho'r eitem \"%s\" i lawr: %s"
+	],
+	"Item upload has been disabled.": [
+		"Mae llwytho eitemau i fyny wedi'i analluogi."
+	],
+	"Item upload will be disabled in %s.": [
+		"Bydd llwytho eitemau i fyny yn cael ei analluogi ymhen %s."
+	],
+	"Items": [
+		"Eitemau"
+	],
+	"Items that cannot be decrypted": [
+		"Eitemau na ellir eu dadgryptio"
+	],
+	"Items that cannot be synchronised": [
+		"Eitemau na ellir eu cysoni"
+	],
+	"Items with error: %s": [
+		"Eitemau â gwall: %s"
+	],
+	"Join us on %s": [
+		"Ymunwch â ni ar %s"
+	],
+	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
+		"Gall Joplin gysoni eich nodiadau gan ddefnyddio darparwyr amrywiol. Dewiswch un o'r rhestr isod."
+	],
+	"Joplin Cloud": [
+		"Joplin Cloud"
+	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
+	],
+	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
+		"Mae Joplin Cloud AI angen cysoni Joplin Cloud. Dewiswch ddarparwr gwahanol neu adferwch gysoni Joplin Cloud."
+	],
+	"Joplin Cloud Login": [
+		"Mewngofnodi i Joplin Cloud"
+	],
+	"Joplin Desktop": [
+		"Joplin Bwrdd Gwaith"
+	],
+	"Joplin doesn't recognise the %s extension. Opening this file could be dangerous. What would you like to do?": [
+		"Nid yw Joplin yn adnabod yr estyniad %s. Gallai agor y ffeil hon fod yn beryglus. Beth hoffech chi ei wneud?"
+	],
+	"Joplin Export Directory": [
+		"Cyfeiriadur Allforio Joplin"
+	],
+	"Joplin Export File": [
+		"Ffeil Allforio Joplin"
+	],
+	"Joplin failed to decrypt these items multiple times, possibly because they are corrupted or too large. These items will remain on the device but Joplin will no longer attempt to decrypt them.": [
+		"Methodd Joplin ddadgryptio'r eitemau hyn sawl gwaith, efallai am eu bod wedi'u llygru neu'n rhy fawr. Bydd yr eitemau hyn yn aros ar y ddyfais ond ni fydd Joplin yn ceisio eu dadgryptio mwyach."
+	],
+	"Joplin Forum": [
+		"Fforwm Joplin"
+	],
+	"Joplin is already running.": [
+		"Mae Joplin eisoes yn rhedeg."
+	],
+	"Joplin Mobile": [
+		"Joplin Symudol"
+	],
+	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
+		"Mae Joplin angen eich caniatâd i gyrchu eich cyfrif %s ac i gysoni data ag ef."
+	],
+	"Joplin Server": [
+		"Joplin Server"
+	],
+	"Joplin Server (SAML)": [
+		"Joplin Server (SAML)"
+	],
+	"Joplin Server Business": [
+		"Joplin Server Business"
+	],
+	"Joplin Server email": [
+		"E-bost Joplin Server"
+	],
+	"Joplin Server Login": [
+		"Mewngofnodi i Joplin Server"
+	],
+	"Joplin Server password": [
+		"Cyfrinair Joplin Server"
+	],
+	"Joplin Server URL": [
+		"URL Joplin Server"
+	],
+	"Joplin SSO Authentication": [
+		"Dilysu SSO Joplin"
+	],
+	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
+		"Gall Joplin gadw'r lleoliad lle caiff nodiadau eu cadw neu eu creu. Ydych chi am alluogi hyn? Gellir newid hyn unrhyw bryd yn y gosodiadau."
+	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Ap Gwe Joplin"
+	],
+	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
+		"Mae Joplin Web Clipper yn caniatáu cadw tudalennau gwe a sgrinluniau o'ch porwr i Joplin."
+	],
+	"Joplin website": [
+		"Gwefan Joplin"
+	],
+	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Gwasanaeth cysoni Joplin ei hun. Mae hefyd yn rhoi mynediad i nodweddion sy'n benodol i Joplin megis cyhoeddi nodiadau neu gydweithio ar lyfrau nodiadau gydag eraill."
+	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Ei gadw wedi'i alluogi"
+	],
+	"Keep note history for": [
+		"Cadw hanes nodiadau am"
+	],
+	"Keep notes in the trash for": [
+		"Cadw nodiadau yn y sbwriel am"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Uwchraddio allwedd"
+	],
+	"Keyboard Mode": [
+		"Modd bysellfwrdd"
+	],
+	"Keyboard Shortcut": [
+		"Llwybr Byr Bysellfwrdd"
+	],
+	"Keyboard Shortcuts": [
+		"Llwybrau Byr Bysellfwrdd"
+	],
+	"Keychain Supported: %s": [
+		"Cefnogir y Gadwyn Allweddi: %s"
+	],
+	"KEYS": [
+		"BYSELLAU"
+	],
+	"Keys that need upgrading": [
+		"Allweddi sydd angen eu huwchraddio"
+	],
+	"Label": [
+		"Label"
+	],
+	"Landscape": [
+		"Tirlun"
+	],
+	"Language": [
+		"Iaith"
+	],
+	"Language, date format": [
+		"Iaith, fformat dyddiad"
+	],
+	"Large": [
+		"Mawr"
+	],
+	"Last error: %s": [
+		"Gwall diwethaf: %s"
+	],
+	"Last used": [
+		"Defnyddiwyd ddiwethaf"
+	],
+	"Later": [
+		"Rhywbryd eto"
+	],
+	"Latitude": [
+		"Lledred"
+	],
+	"Layout": [
+		"Cynllun"
+	],
+	"Layout button sequence": [
+		"Trefn botymau cynllun"
+	],
+	"Learn more": [
+		"Dysgu rhagor"
+	],
+	"Leave it blank to download the language files from the default website": [
+		"Gadewch hwn yn wag i lwytho'r ffeiliau iaith i lawr o'r wefan ddiofyn"
+	],
+	"Leave notebook": [
+		"Gadael y llyfr nodiadau"
+	],
+	"Leave notebook...": [
+		"Gadael y llyfr nodiadau..."
+	],
+	"Legal": [
+		"Legal"
+	],
+	"Letter": [
+		"Letter"
+	],
+	"Light": [
+		"Golau"
+	],
+	"Like any software you install, plugins can potentially cause security issues or data loss.": [
+		"Fel unrhyw feddalwedd rydych yn ei gosod, gall ategion achosi problemau diogelwch neu golli data."
+	],
+	"Lines": [
+		"Llinellau"
+	],
+	"Link": [
+		"Dolen"
+	],
+	"Link created!": [
+		"Dolen wedi'i chreu!",
+		"Dolenni wedi'u creu!",
+		"Dolenni wedi'u creu!",
+		"Dolenni wedi'u creu!"
+	],
+	"Link description": [
+		"Disgrifiad y ddolen"
+	],
+	"Link has been copied to clipboard!": [
+		"Mae'r ddolen wedi'i chopïo i'r clipfwrdd!",
+		"Mae'r dolenni wedi'u copïo i'r clipfwrdd!",
+		"Mae'r dolenni wedi'u copïo i'r clipfwrdd!",
+		"Mae'r dolenni wedi'u copïo i'r clipfwrdd!"
+	],
+	"Link text": [
+		"Testun y ddolen"
+	],
+	"Link to note": [
+		"Dolen i nodyn"
+	],
+	"Link to note...": [
+		"Dolen i nodyn..."
+	],
+	"Linked item": [
+		"Eitem gysylltiedig"
+	],
+	"Links": [
+		"Dolenni"
+	],
+	"List item": [
+		"Eitem rhestr"
+	],
+	"Loaded": [
+		"Wedi'i lwytho"
+	],
+	"Loading...": [
+		"Wrthi'n llwytho..."
+	],
+	"Loading…": [
+		"Wrthi'n llwytho…"
+	],
+	"Location": [
+		"Lleoliad"
+	],
+	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
+		"Mae'r ffeil clo eisoes yn cael ei dal. Os ydych yn gwybod nad oes cysoni'n digwydd, gallwch ddileu'r ffeil clo yn \"%s\" a pharhau â'r weithred."
+	],
+	"Locked note": [
+		"Nodyn wedi'i gloi"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
+		""
+	],
+	"Locked notes cannot be opened in an external editor": [
+		"Ni ellir agor nodiadau wedi'u cloi mewn golygydd allanol"
+	],
+	"Log": [
+		"Log"
+	],
+	"Log in with your web browser": [
+		"Mewngofnodi gyda'ch porwr gwe"
+	],
+	"Login to Joplin Cloud.": [
+		"Mewngofnodi i Joplin Cloud."
+	],
+	"Login with Dropbox": [
+		"Mewngofnodi gyda Dropbox"
+	],
+	"Login with OneDrive": [
+		"Mewngofnodi gyda OneDrive"
+	],
+	"Logout": [
+		"Allgofnodi"
+	],
+	"Logs, profiles, sync status": [
+		"Logiau, proffiliau, statws cysoni"
+	],
+	"Longitude": [
+		"Hydred"
+	],
+	"Make a donation": [
+		"Rhoi rhodd"
+	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Rheoli galluoedd"
+	],
+	"Manage master password": [
+		"Rheoli'r prif gyfrinair"
+	],
+	"Manage master password...": [
+		"Rheoli'r prif gyfrinair..."
+	],
+	"Manage multiple users": [
+		"Rheoli sawl defnyddiwr"
+	],
+	"Manage password": [
+		"Rheoli cyfrinair"
+	],
+	"Manage profiles": [
+		"Rheoli proffiliau"
+	],
+	"Manage shared notebooks": [
+		"Rheoli llyfrau nodiadau a rannwyd"
+	],
+	"Manage this server's license from the [admin dashboard](%s).": [
+		"Rheolwch drwydded y gweinydd hwn o'r [dangosfwrdd gweinyddu](%s)."
+	],
+	"Manage toolbar options": [
+		"Rheoli dewisiadau'r bar offer"
+	],
+	"Manage your plugins": [
+		"Rheoli eich ategion"
+	],
+	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
+		"Rheolwch eich proffiliau. Gallwch ailenwi neu ddileu proffiliau. Ni ellir dileu'r proffil gweithredol."
+	],
+	"Manual": [
+		"Â llaw"
+	],
+	"Markdown": [
+		"Markdown"
+	],
+	"Markdown + Front Matter": [
+		"Markdown + Front Matter"
+	],
+	"Markdown editor": [
+		"Golygydd Markdown"
+	],
+	"Markdown editor: Highlight active line": [
+		"Golygydd Markdown: amlygu'r llinell weithredol"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Golygydd Markdown: golygu tablau'n rhyngweithiol"
+	],
+	"Markdown editor: Render images": [
+		"Golygydd Markdown: dangos delweddau"
+	],
+	"Markdown editor: Render markup in editor": [
+		"Golygydd Markdown: rendro'r iaith farcio yn y golygydd"
+	],
+	"Marks a to-do as done.": [
+		"Yn marcio tasg yn un wedi'i chwblhau."
+	],
+	"Marks a to-do as non-completed.": [
+		"Yn marcio tasg yn un heb ei chwblhau."
+	],
+	"Markup": [
+		"Iaith farcio"
+	],
+	"Master Key %s": [
+		"Prif allwedd %s"
+	],
+	"Master password": [
+		"Prif gyfrinair"
+	],
+	"Master password status:": [
+		"Statws y prif gyfrinair:"
+	],
+	"Master password:": [
+		"Prif gyfrinair:"
+	],
+	"match case": [
+		"cyfateb priflythrennau"
+	],
+	"Math": [
+		"Mathemateg"
+	],
+	"Max concurrent connections": [
+		"Uchafswm cysylltiadau ar yr un pryd"
+	],
+	"Max Item Size": [
+		"Maint mwyaf eitem"
+	],
+	"Max note or attachment size": [
+		"Maint mwyaf nodyn neu atodiad"
+	],
+	"Max Total Size": [
+		"Cyfanswm maint mwyaf"
+	],
+	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
+		"Mae MCP angen y gwasanaeth Web Clipper. Galluogwch ef yn Gosodiadau → Web Clipper."
+	],
+	"Media player, math, diagrams, table of contents": [
+		"Chwaraewr cyfryngau, mathemateg, diagramau, tabl cynnwys"
+	],
+	"Medium": [
+		"Canolig"
+	],
+	"Migrate": [
+		""
+	],
+	"Minimise": [
+		"Lleihau"
+	],
+	"Missing camera permission": [
+		"Dim caniatâd i ddefnyddio'r camera"
+	],
+	"Missing keys": [
+		"Allweddi coll"
+	],
+	"Missing Master Keys": [
+		"Prif Allweddi Coll"
+	],
+	"Missing permission to record audio.": [
+		"Dim caniatâd i recordio sain."
+	],
+	"Missing required argument: %s": [
+		"Dadl ofynnol ar goll: %s"
+	],
+	"Missing required flag value: %s": [
+		"Gwerth baner gofynnol ar goll: %s"
+	],
+	"Mobile data - auto-sync disabled": [
+		"Data symudol - cysoni awtomatig wedi'i analluogi"
+	],
+	"Model": [
+		"Model"
+	],
+	"Model:": [
+		"Model:"
+	],
+	"More info": [
+		"Rhagor o wybodaeth"
+	],
+	"More information": [
+		"Rhagor o wybodaeth"
+	],
+	"More than one item match \"%s\". Please narrow down your query.": [
+		"Mae mwy nag un eitem yn cyfateb i \"%s\". Cyfyngwch eich ymholiad."
+	],
+	"Most plugins have source code available for review on the plugin website.": [
+		"Mae cod ffynhonnell y rhan fwyaf o ategion ar gael i'w adolygu ar wefan yr ategion."
+	],
+	"Move %d note to notebook \"%s\"?": [
+		"Symud %d nodyn i'r llyfr nodiadau \"%s\"?",
+		"Symud %d nodyn i'r llyfr nodiadau \"%s\"?",
+		"Symud %d nodyn i'r llyfr nodiadau \"%s\"?",
+		"Symud %d nodyn i'r llyfr nodiadau \"%s\"?"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"Symud %d llyfr nodiadau i'r sbwriel?\n\nBydd pob nodyn ac is-lyfr nodiadau o fewn y llyfrau nodiadau hyn hefyd yn cael eu symud i'r sbwriel."
+	],
+	"Move %s down": [
+		"Symud %s i lawr"
+	],
+	"Move %s up": [
+		"Symud %s i fyny"
+	],
+	"Move column left": [
+		"Symud colofn i'r chwith"
+	],
+	"Move column right": [
+		"Symud colofn i'r dde"
+	],
+	"Move down": [
+		"Symud i lawr"
+	],
+	"Move left": [
+		"Symud i'r chwith"
+	],
+	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
+		"Symud y llyfr nodiadau \"%s\" i'r sbwriel?\n\nBydd pob nodyn ac is-lyfr nodiadau o fewn y llyfr nodiadau hwn hefyd yn cael eu symud i'r sbwriel."
+	],
+	"Move right": [
+		"Symud i'r dde"
+	],
+	"Move row down": [
+		"Symud y rhes i lawr"
+	],
+	"Move row up": [
+		"Symud y rhes i fyny"
+	],
+	"Move to notebook": [
+		"Symud i lyfr nodiadau"
+	],
+	"Move to notebook...": [
+		"Symud i lyfr nodiadau..."
+	],
+	"Move to notebook:": [
+		"Symud i lyfr nodiadau:"
+	],
+	"Move up": [
+		"Symud i fyny"
+	],
+	"Moves the given <item> to [notebook]": [
+		"Yn symud yr <item> a roddwyd i [notebook]"
+	],
+	"n": [
+		"n"
+	],
+	"N": [
+		"N"
+	],
+	"Never resize": [
+		"Peidio byth â newid maint"
+	],
+	"New attachment": [
+		"Atodiad newydd"
+	],
+	"New drawing": [
+		"Llun newydd"
+	],
+	"New group": [
+		"Grŵp newydd"
+	],
+	"New invitations": [
+		"Gwahoddiadau newydd"
+	],
+	"New model available\nA new voice typing model is available. Do you want to download it?": [
+		"Model newydd ar gael\nMae model teipio â llais newydd ar gael. Ydych chi am ei lwytho i lawr?"
+	],
+	"New note": [
+		"Nodyn newydd"
+	],
+	"New notebook": [
+		"Llyfr nodiadau newydd"
+	],
+	"New Notebook": [
+		"Llyfr Nodiadau Newydd"
+	],
+	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
+		"Bydd llyfr nodiadau newydd \"%s\" yn cael ei greu a bydd y ffeil \"%s\" yn cael ei mewnforio iddo"
+	],
+	"New notebook title": [
+		"Teitl newydd y llyfr nodiadau"
+	],
+	"New password": [
+		"Cyfrinair newydd"
+	],
+	"New photo": [
+		"Ffoto newydd"
+	],
+	"New profile": [
+		"Proffil newydd"
+	],
+	"New sub-notebook": [
+		"Is-lyfr nodiadau newydd"
+	],
+	"New text card": [
+		"Cerdyn testun newydd"
+	],
+	"New to-do": [
+		"Tasg newydd"
+	],
+	"New version: %s": [
+		"Fersiwn newydd: %s"
+	],
+	"next": [
+		"nesaf"
+	],
+	"Next": [
+		"Nesaf"
+	],
+	"Next match": [
+		"Cyfatebiaeth nesaf"
+	],
+	"Nextcloud": [
+		"Nextcloud"
+	],
+	"Nextcloud password": [
+		"Cyfrinair Nextcloud"
+	],
+	"Nextcloud username": [
+		"Enw defnyddiwr Nextcloud"
+	],
+	"Nextcloud WebDAV URL": [
+		"URL WebDAV Nextcloud"
+	],
+	"no": [
+		"na"
+	],
+	"No": [
+		"Na"
+	],
+	"No active notebook.": [
+		"Dim llyfr nodiadau gweithredol."
+	],
+	"No AI usage recorded yet.": [
+		"Dim defnydd AI wedi'i gofnodi eto."
+	],
+	"No arrow": [
+		"Dim saeth"
+	],
+	"No attachments match your search.": [
+		"Nid oes unrhyw atodiadau'n cyfateb i'ch chwiliad."
+	],
+	"No attachments!": [
+		"Dim atodiadau!"
+	],
+	"No colour": [
+		"Dim lliw"
+	],
+	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
+		"Nid oes model mewnblannu wedi'i osod. Caiff ei lwytho i lawr yn awtomatig y tro cyntaf y'i defnyddir — gwiriwch Gosodiadau → AI i weld y cynnydd."
+	],
+	"No matching results": [
+		"Dim canlyniadau cyfatebol"
+	],
+	"No new invitations": [
+		"Dim gwahoddiadau newydd"
+	],
+	"No notebook has been specified.": [
+		"Nid oes llyfr nodiadau wedi'i nodi."
+	],
+	"No notebook selected.": [
+		"Dim llyfr nodiadau wedi'i ddewis."
+	],
+	"No notes in here. Create one by clicking on \"New note\".": [
+		"Dim nodiadau yma. Crëwch un drwy glicio \"Nodyn newydd\"."
+	],
+	"No plugins are installed.": [
+		"Nid oes unrhyw ategion wedi'u gosod."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
+	"No resources!": [
+		"Dim adnoddau!"
+	],
+	"No results": [
+		"Dim canlyniadau"
+	],
+	"No revision selected": [
+		"Dim fersiwn wedi'i dewis"
+	],
+	"No such command: %s": [
+		"Dim gorchymyn o'r fath: %s"
+	],
+	"No suggestions": [
+		"Dim awgrymiadau"
+	],
+	"No tab selected": [
+		"Dim tab wedi'i ddewis"
+	],
+	"No tags": [
+		"Dim tagiau"
+	],
+	"No text editor is defined. Please set it using `config editor <editor-path>`": [
+		"Nid oes golygydd testun wedi'i ddiffinio. Gosodwch un gan ddefnyddio `config editor <editor-path>`"
+	],
+	"No updates available": [
+		"Dim diweddariadau ar gael"
+	],
+	"No URL for SAML authentication set.": [
+		"Nid oes URL wedi'i osod ar gyfer dilysu SAML."
+	],
+	"No valid notebook is available. Please create or select a notebook and try again.": [
+		"Nid oes llyfr nodiadau dilys ar gael. Crëwch neu dewiswch lyfr nodiadau a rhowch gynnig arall arni."
+	],
+	"None": [
+		"Dim"
+	],
+	"Nord": [
+		"Nord"
+	],
+	"Normal": [
+		"Arferol"
+	],
+	"Not authenticated with %s. Please provide any missing credentials.": [
+		"Heb ddilysu gyda %s. Rhowch unrhyw fanylion mewngofnodi sydd ar goll."
+	],
+	"Not checked": [
+		"Heb ei wirio"
+	],
+	"Not downloaded": [
+		"Heb ei lwytho i lawr"
+	],
+	"Not generated": [
+		"Heb ei gynhyrchu"
+	],
+	"Not now": [
+		"Nid nawr"
+	],
+	"Not published": [
+		"Heb ei gyhoeddi"
+	],
+	"Not set": [
+		"Heb ei osod"
+	],
+	"Not started": [
+		"Heb ddechrau"
+	],
+	"Not Used": [
+		"Heb ei ddefnyddio"
+	],
+	"note": [
+		"nodyn"
+	],
+	"Note": [
+		"Nodyn"
+	],
+	"Note area growth factor": [
+		"Ffactor twf ardal y nodyn"
+	],
+	"Note attachments": [
+		"Atodiadau'r nodyn"
+	],
+	"Note attachments...": [
+		"Atodiadau'r nodyn..."
+	],
+	"Note body": [
+		"Cynnwys y nodyn"
+	],
+	"Note does not exist: \"%s\". Create it?": [
+		"Nid yw'r nodyn yn bodoli: \"%s\". Ei greu?"
+	],
+	"Note editor": [
+		"Golygydd nodiadau"
+	],
+	"Note has been saved.": [
+		"Mae'r nodyn wedi'i gadw."
+	],
+	"Note history": [
+		"Hanes nodyn"
+	],
+	"Note History": [
+		"Hanes Nodyn"
+	],
+	"Note history has been deleted.": [
+		"Mae hanes y nodyn wedi'i ddileu."
+	],
+	"Note indexing is turned off in Settings → AI.": [
+		"Mae mynegeio nodiadau wedi'i ddiffodd yn Gosodiadau → AI."
+	],
+	"Note is not a to-do: \"%s\"": [
+		"Nid yw'r nodyn yn dasg: \"%s\""
+	],
+	"Note list": [
+		"Rhestr nodiadau"
+	],
+	"Note list growth factor": [
+		"Ffactor twf y rhestr nodiadau"
+	],
+	"Note list style": [
+		"Arddull y rhestr nodiadau"
+	],
+	"Note lock": [
+		"Clo nodyn"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
+		""
+	],
+	"Note lock password": [
+		"Cyfrinair clo nodiadau"
+	],
+	"Note lock password:": [
+		"Cyfrinair clo nodiadau:"
+	],
+	"Note not published: %s": [
+		"Nodyn heb ei gyhoeddi: %s"
+	],
+	"Note preview": [
+		"Rhagolwg nodyn"
+	],
+	"Note properties": [
+		"Priodweddau'r nodyn"
+	],
+	"Note title": [
+		"Teitl y nodyn"
+	],
+	"Note viewer": [
+		"Gwyliwr nodiadau"
+	],
+	"Note&book": [
+		"&Llyfr nodiadau"
+	],
+	"Note: Does not work in all desktop environments.": [
+		"Sylwer: Nid yw'n gweithio ym mhob amgylchedd bwrdd gwaith."
+	],
+	"Note: When a note is shared, it will no longer be encrypted on the server.": [
+		"Sylwer: Pan fydd nodyn yn cael ei rannu, ni fydd wedi'i amgryptio ar y gweinydd mwyach."
+	],
+	"Notebook": [
+		"Llyfr nodiadau"
+	],
+	"Notebook list growth factor": [
+		"Ffactor twf y rhestr llyfrau nodiadau"
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
+	"Notebook: %s": [
+		"Llyfr nodiadau: %s"
+	],
+	"Notebook: %s (%s)": [
+		"Llyfr nodiadau: %s (%s)"
+	],
+	"Notebooks": [
+		"Llyfrau nodiadau"
+	],
+	"Notebooks cannot be named \"%s\", which is a reserved title.": [
+		"Ni ellir enwi llyfrau nodiadau yn \"%s\", gan fod hwnnw'n deitl neilltuedig."
+	],
+	"Notes": [
+		"Nodiadau"
+	],
+	"Notes and settings are stored in: %s": [
+		"Mae nodiadau a gosodiadau'n cael eu storio yn: %s"
+	],
+	"Notes can only be created within a notebook.": [
+		"Dim ond o fewn llyfr nodiadau y gellir creu nodiadau."
+	],
+	"Notifications": [
+		"Hysbysiadau"
+	],
+	"Numbered List": [
+		"Rhestr rifol"
+	],
+	"Obsidian Vault": [
+		"Obsidian Vault"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"Mae OCR wedi'i roi yn y ciw. Arhoswch iddo orffen ac yna rhowch gynnig arall arni."
+	],
+	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
+		"Nid yw OCR wedi'i gwblhau. Arhoswch i OCR orffen cyn creu dogfen hygyrch."
+	],
+	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
+		"Mae angen rhedeg OCR i gynhyrchu dogfen hygyrch. Gall hyn gymryd ychydig o amser. Hoffech chi barhau?"
+	],
+	"OCR: Clear cache and re-download language data files": [
+		"OCR: Clirio'r storfa a llwytho ffeiliau data iaith i lawr eto"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Galluogi adnabod nodau optegol"
+	],
+	"OCR: Language data URL or path": [
+		"OCR: URL neu lwybr data iaith"
+	],
+	"OCR: PDF processing mode": [
+		"OCR: Modd prosesu PDF"
+	],
+	"OCR: Search in extracted content": [
+		"OCR: Chwilio yn y cynnwys a echdynnwyd"
+	],
+	"OK": [
+		"Iawn"
+	],
+	"OLED Dark": [
+		"OLED Dark"
+	],
+	"On %s: %s": [
+		"Ar %s: %s"
+	],
+	"on line": [
+		"ar linell"
+	],
+	"One of your master keys use an obsolete encryption method.": [
+		"Mae un o'ch prif allweddi'n defnyddio dull amgryptio hen ffasiwn."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
+	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
+		"Mae un neu ragor o eitemau wedi'u hamgryptio ar hyn o bryd ac efallai y bydd angen i chi roi prif gyfrinair. I wneud hynny, teipiwch `e2ee decrypt`. Os ydych wedi rhoi'r cyfrinair eisoes, mae'r eitemau wedi'u hamgryptio'n cael eu dadgryptio yn y cefndir a byddant ar gael cyn bo hir."
+	],
+	"One or more master keys need a password.": [
+		"Mae angen cyfrinair ar un neu ragor o'r prif allweddi."
+	],
+	"OneDrive": [
+		"OneDrive"
+	],
+	"OneDrive Login": [
+		"Mewngofnodi i OneDrive"
+	],
+	"OneNote Notebook": [
+		"Llyfr Nodiadau OneNote"
+	],
+	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
+		"Gwnewch hyn dim ond os ydych wedi anghofio eich cyfrinair cyfredol. Bydd cyfrinair newydd yn cael ei greu, a bydd unrhyw nodiadau a gloiwyd â'r hen un yn mynd yn annarllenadwy am byth."
+	],
+	"Only one note can be printed at a time.": [
+		"Dim ond un nodyn y gellir ei argraffu ar y tro."
+	],
+	"Open": [
+		"Agor"
+	],
+	"Open %s": [
+		"Agor %s"
+	],
+	"Open a note to start chatting.": [
+		"Agorwch nodyn i ddechrau sgwrsio."
+	],
+	"Open in external editor": [
+		"Agor mewn golygydd allanol"
+	],
+	"Open in new window": [
+		"Agor mewn ffenestr newydd"
+	],
+	"Open it": [
+		"Ei agor"
+	],
+	"Open log": [
+		"Agor y log"
+	],
+	"Open PDF viewer": [
+		"Agor y gwyliwr PDF"
+	],
+	"Open primary app instance...": [
+		"Agor prif enghraifft y rhaglen..."
+	],
+	"Open profile directory": [
+		"Agor cyfeiriadur y proffil"
+	],
+	"Open secondary app instance...": [
+		"Agor ail enghraifft y rhaglen..."
+	],
+	"Open settings": [
+		"Agor y gosodiadau"
+	],
+	"Open Source": [
+		"Cod agored"
+	],
+	"Open Sync Wizard...": [
+		"Agor y Dewin Cysoni..."
+	],
+	"Open-source licences": [
+		"Trwyddedau cod agored"
+	],
+	"Open...": [
+		"Agor..."
+	],
+	"OpenAI-compatible": [
+		"Cydnaws ag OpenAI"
+	],
+	"Opening section %s": [
+		"Wrthi'n agor adran %s"
+	],
+	"Opens dropdown": [
+		"Yn agor y gwymplen"
+	],
+	"Opens note": [
+		"Yn agor nodyn"
+	],
+	"Opens notebook": [
+		"Yn agor llyfr nodiadau"
+	],
+	"Operation cancelled": [
+		"Gweithred wedi'i diddymu"
+	],
+	"Options": [
+		"Dewisiadau"
+	],
+	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
+		"Opsiynau i'w defnyddio bob tro y caiff cod ABC ei rendro. Rhaid iddo fod yn wrthrych JSON5. Mae'r rhestr lawn o opsiynau ar gael yn: %s"
+	],
+	"Ordered list": [
+		"Rhestr drefnus"
+	],
+	"Other": [
+		"Arall"
+	],
+	"Other applications...": [
+		"Rhaglenni eraill..."
+	],
+	"Other sync options": [
+		"Opsiynau cysoni eraill"
+	],
+	"Output format: %s": [
+		"Fformat allbwn: %s"
+	],
+	"Page orientation for PDF export": [
+		"Cyfeiriadedd tudalen ar gyfer allforio PDF"
+	],
+	"Page size for PDF export": [
+		"Maint tudalen ar gyfer allforio PDF"
+	],
+	"Panel \"%s\" is visible": [
+		"Mae'r panel \"%s\" yn weladwy"
+	],
+	"Panel %s is hidden": [
+		"Mae panel %s wedi'i guddio"
+	],
+	"Password": [
+		"Cyfrinair"
+	],
+	"Password cannot be empty": [
+		"Ni all y cyfrinair fod yn wag"
+	],
+	"Password setup": [
+		"Gosod cyfrinair"
+	],
+	"Password:": [
+		"Cyfrinair:"
+	],
+	"Passwords do not match": [
+		"Nid yw'r cyfrineiriau'n cyfateb"
+	],
+	"Passwords do not match!": [
+		"Nid yw'r cyfrineiriau'n cyfateb!"
+	],
+	"Paste": [
+		"Gludo"
+	],
+	"Paste as Markdown": [
+		"Gludo fel Markdown"
+	],
+	"Paste as text": [
+		"Gludo fel testun"
+	],
+	"Path:": [
+		"Llwybr:"
+	],
+	"PDF": [
+		""
+	],
+	"PDF File": [
+		"Ffeil PDF"
+	],
+	"Per user. Minimum of 2 users.": [
+		"Fesul defnyddiwr. O leiaf 2 ddefnyddiwr."
+	],
+	"Permanently delete note": [
+		"Dileu nodyn yn barhaol"
+	],
+	"Permanently delete note \"%s\"?": [
+		"Dileu'r nodyn \"%s\" yn barhaol?"
+	],
+	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
+		"Dileu'r llyfr nodiadau \"%s\" yn barhaol?\n\nBydd pob nodyn ac is-lyfr nodiadau o fewn y llyfr nodiadau hwn yn cael eu dileu'n barhaol."
+	],
+	"Permanently delete this note?": [
+		"Dileu'r nodyn hwn yn barhaol?",
+		"Dileu'r %d nodyn hyn yn barhaol?",
+		"Dileu'r %d nodyn hyn yn barhaol?",
+		"Dileu'r %d nodyn hyn yn barhaol?"
+	],
+	"Permanently deletes the notebook, skipping the trash.": [
+		"Yn dileu'r llyfr nodiadau'n barhaol, heb fynd drwy'r sbwriel."
+	],
+	"Photo %d": [
+		"Ffoto %d"
+	],
+	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
+		"Cliciwch \"%s\" i barhau, neu gosodwch y cyfrineiriau yn y rhestr \"%s\" isod."
+	],
+	"Please confirm that you would like to re-encrypt your complete database.": [
+		"Cadarnhewch eich bod am ail-amgryptio eich cronfa ddata gyfan."
+	],
+	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
+		"Analluogwch ddefnyddwyr o'r [dangosfwrdd gweinyddu](%s) i ddod â'r gweinydd hwn o dan y terfyn."
+	],
+	"Please enter your password in the master key list below before upgrading the key.": [
+		"Rhowch eich cyfrinair yn y rhestr prif allweddi isod cyn uwchraddio'r allwedd."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Gwnewch yn siŵr eich bod yn cofio eich cyfrinair. Ni ellir ei adfer os caiff ei golli, a bydd unrhyw ddata a amgryptiwyd ag ef yn mynd yn anhygyrch."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
+	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
+		"Sylwer, os yw'n llyfr nodiadau mawr, y gall gymryd ychydig funudau i'r holl nodiadau ymddangos ar ddyfais y derbynnydd."
+	],
+	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
+		"Agorwch yr URL canlynol yn eich porwr i ddilysu'r rhaglen. Bydd y rhaglen yn creu cyfeiriadur yn \"Apps/Joplin\" a dim ond yn darllen ac yn ysgrifennu ffeiliau yn y cyfeiriadur hwn. Ni fydd ganddi fynediad i unrhyw ffeiliau y tu allan i'r cyfeiriadur hwn nac i unrhyw ddata personol arall. Ni fydd unrhyw ddata'n cael ei rannu ag unrhyw drydydd parti."
+	],
+	"Please provide the recipient email": [
+		"Rhowch e-bost y derbynnydd"
+	],
+	"Please record your voice...": [
+		"Recordiwch eich llais..."
+	],
+	"Please select a notebook first.": [
+		"Dewiswch lyfr nodiadau yn gyntaf."
+	],
+	"Please select the note or notebook to be deleted first.": [
+		"Dewiswch y nodyn neu'r llyfr nodiadau i'w ddileu yn gyntaf."
+	],
+	"Please select where the sync status should be exported to": [
+		"Dewiswch ble y dylid allforio'r statws cysoni"
+	],
+	"Please specify import format for %s": [
+		"Nodwch y fformat mewnforio ar gyfer %s"
+	],
+	"Please specify the notebook where the notes should be imported to.": [
+		"Nodwch y llyfr nodiadau y dylid mewnforio'r nodiadau iddo."
+	],
+	"Please update the license key from the [admin dashboard](%s).": [
+		"Diweddarwch yr allwedd drwydded o'r [dangosfwrdd gweinyddu](%s)."
+	],
+	"Please upgrade Joplin to version %s or later to use this plugin.": [
+		"Uwchraddiwch Joplin i fersiwn %s neu ddiweddarach i ddefnyddio'r ategyn hwn."
+	],
+	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
+		"Arhoswch i bob atodiad gael ei lwytho i lawr a'i ddadgryptio. Gallwch hefyd newid i %s i olygu'r nodyn."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
+	],
+	"Please wait while we load your organisation sign-in page...": [
+		"Arhoswch tra byddwn yn llwytho tudalen fewngofnodi eich sefydliad..."
+	],
+	"Please wait...": [
+		"Arhoswch..."
+	],
+	"Plugin message": [
+		"Neges ategyn"
+	],
+	"Plugin panels": [
+		"Paneli ategion"
+	],
+	"Plugin repository failed to load": [
+		"Methwyd llwytho'r storfa ategion"
+	],
+	"Plugin search": [
+		"Chwilio ategion"
+	],
+	"Plugin security": [
+		"Diogelwch ategion"
+	],
+	"Plugin tools": [
+		"Offer ategion"
+	],
+	"Plugin WebView debugging": [
+		"Dadfygio WebView ategion"
+	],
+	"Plugins": [
+		"Ategion"
+	],
+	"Plugins extend Joplin with features that are not present by default. Plugins can extend Joplin's editor, viewer, and more.": [
+		"Mae ategion yn ychwanegu nodweddion at Joplin nad ydynt yno yn ddiofyn. Gall ategion estyn golygydd, gwyliwr a mwy Joplin."
+	],
+	"Portrait": [
+		"Portread"
+	],
+	"Possible keys/values:": [
+		"Bysellau/gwerthoedd posibl:"
+	],
+	"Possible values: %s.": [
+		"Gwerthoedd posibl: %s."
+	],
+	"Prefer JSON output.": [
+		"Ffafrio allbwn JSON."
+	],
+	"Preferences": [
+		"Dewisiadau"
+	],
+	"Preferences...": [
+		"Dewisiadau..."
+	],
+	"Preferred dark theme": [
+		"Thema dywyll ddewisol"
+	],
+	"Preferred light theme": [
+		"Thema olau ddewisol"
+	],
+	"Preserve colours when pasting text in Rich Text Editor": [
+		"Cadw lliwiau wrth ludo testun yn y Golygydd Testun Cyfoethog"
+	],
+	"Press Ctrl+D or type \"exit\" to exit the application": [
+		"Pwyswch Ctrl+D neu teipiwch \"exit\" i adael y rhaglen"
+	],
+	"Press the shortcut": [
+		"Pwyswch y llwybr byr"
+	],
+	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
+		"Pwyswch y llwybr byr ac yna pwyswch ENTER. Neu pwyswch BACKSPACE i glirio'r llwybr byr."
+	],
+	"Press to dismiss.": [
+		""
+	],
+	"Press to set the decryption password.": [
+		"Pwyswch i osod y cyfrinair dadgryptio."
+	],
+	"previous": [
+		"blaenorol"
+	],
+	"Previous match": [
+		"Cyfatebiaeth flaenorol"
+	],
+	"Previous versions": [
+		"Fersiynau blaenorol"
+	],
+	"Previous versions of this note": [
+		"Fersiynau blaenorol o'r nodyn hwn"
+	],
+	"Print": [
+		"Argraffu"
+	],
+	"Priority support": [
+		"Cymorth â blaenoriaeth"
+	],
+	"Privacy Policy": [
+		"Polisi preifatrwydd"
+	],
+	"Pro": [
+		"Pro"
+	],
+	"Pro 100 GB": [
+		"Pro 100 GB"
+	],
+	"Process failed payment subscriptions": [
+		"Prosesu tanysgrifiadau â thaliadau a fethodd"
+	],
+	"Process oversized accounts": [
+		"Prosesu cyfrifon rhy fawr"
+	],
+	"Process user deletions": [
+		"Prosesu dileadau defnyddwyr"
+	],
+	"Processing": [
+		"Wrthi'n prosesu"
+	],
+	"Processing photo...": [
+		"Wrthi'n prosesu'r ffoto..."
+	],
+	"Profile": [
+		"Proffil"
+	],
+	"Profile name": [
+		"Enw proffil"
+	],
+	"Profile name cannot be empty": [
+		"Ni all enw'r proffil fod yn wag"
+	],
+	"Profile name:": [
+		"Enw proffil:"
+	],
+	"Profile Version: %s": [
+		"Fersiwn y Proffil: %s"
+	],
+	"Profiles": [
+		"Proffiliau"
+	],
+	"Promote to note": [
+		"Troi'n nodyn"
+	],
+	"Properties": [
+		"Priodweddau"
+	],
+	"Proxy enabled": [
+		"Dirprwy wedi'i alluogi"
+	],
+	"Proxy timeout (seconds)": [
+		"Terfyn amser y dirprwy (eiliadau)"
+	],
+	"Proxy URL": [
+		"URL dirprwy"
+	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
+	"Public-private key pair:": [
+		"Pâr allweddi cyhoeddus-preifat:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
+	],
+	"Publish Note": [
+		"Cyhoeddi Nodyn"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		"Cyhoeddi'r nodyn \"%s\" (yn y llyfr nodiadau \"%s\")?"
+	],
+	"Publish note...": [
+		"Cyhoeddi nodyn..."
+	],
+	"Publish notebook": [
+		"Cyhoeddi llyfr nodiadau"
+	],
+	"Publish Notebook": [
+		"Cyhoeddi Llyfr Nodiadau"
+	],
+	"Publish notebook...": [
+		"Cyhoeddi llyfr nodiadau..."
+	],
+	"Publish Notes": [
+		"Cyhoeddi Nodiadau"
+	],
+	"Publish notes to the internet": [
+		"Cyhoeddi nodiadau ar y rhyngrwyd"
+	],
+	"Publish/unpublish": [
+		"Cyhoeddi/dad-gyhoeddi"
+	],
+	"Published": [
+		"Wedi'i gyhoeddi"
+	],
+	"Published at URL: %s": [
+		"Wedi'i gyhoeddi yn yr URL: %s"
+	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
+	"Publishes a note to Joplin Server or Joplin Cloud": [
+		"Yn cyhoeddi nodyn i Joplin Server neu Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		"",
+		"",
+		""
+	],
+	"QR Code": [
+		"Cod QR"
+	],
+	"Quit": [
+		"Gadael"
+	],
+	"Quit anyway": [
+		"Gadael beth bynnag"
+	],
+	"Re-download model": [
+		"Ail-lwytho'r model i lawr"
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
+	"Re-encrypt data": [
+		"Ail-amgryptio data"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
+	],
+	"Re-encryption": [
+		"Ail-amgryptio"
+	],
+	"Re-enter password": [
+		"Rhowch y cyfrinair eto"
+	],
+	"Re-upload local data to sync target": [
+		"Ail-lwytho data lleol i fyny i'r targed cysoni"
+	],
+	"Read all tags": [
+		"Darllen pob tag"
+	],
+	"Read image: %s": [
+		"Darllen delwedd: %s"
+	],
+	"Read more": [
+		"Darllen rhagor"
+	],
+	"Read more about it": [
+		"Darllen rhagor amdano"
+	],
+	"Read note": [
+		"Darllen nodyn"
+	],
+	"Read note: %s": [
+		"Darllen nodyn: %s"
+	],
+	"Read notebooks": [
+		"Darllen llyfrau nodiadau"
+	],
+	"Read time: %s min": [
+		"Amser darllen: %s mun"
+	],
+	"Reading commands from standard input is only available in CLI mode.": [
+		"Dim ond yn y modd CLI y mae darllen gorchmynion o'r mewnbwn safonol ar gael."
+	],
+	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
+		"Mae darllen y nodyn hwn yn gofyn am y cyfrinair clo nodiadau, nad yw wedi'i osod ar y ddyfais hon eto."
+	],
+	"Recipient has accepted the invitation": [
+		"Mae'r derbynnydd wedi derbyn y gwahoddiad"
+	],
+	"Recipient has not yet accepted the invitation": [
+		"Nid yw'r derbynnydd wedi derbyn y gwahoddiad eto"
+	],
+	"Recipient has rejected the invitation": [
+		"Mae'r derbynnydd wedi gwrthod y gwahoddiad"
+	],
+	"Recipients:": [
+		"Derbynwyr:"
+	],
+	"Recognise text:": [
+		"Adnabod testun:"
+	],
+	"Recognize handwritten image": [
+		"Adnabod delwedd llawysgrifen"
+	],
+	"Recommended": [
+		"Argymhellir"
+	],
+	"Recommended plugins": [
+		"Ategion a argymhellir"
+	],
+	"Record audio": [
+		"Recordio sain"
+	],
+	"Recording": [
+		"Recordiad"
+	],
+	"Recording...": [
+		"Wrthi'n recordio..."
+	],
+	"Redo": [
+		"Ailwneud"
+	],
+	"Refresh": [
+		"Adnewyddu"
+	],
+	"Regular expression": [
+		"Mynegiad rheolaidd"
+	],
+	"Reject": [
+		"Gwrthod"
+	],
+	"Rejecting share...": [
+		"Wrthi'n gwrthod y rhannu..."
+	],
+	"Reload": [
+		""
+	],
+	"Remove": [
+		"Tynnu"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"Tynnu %d tag o bob nodyn? Ni ellir dadwneud hyn."
+	],
+	"Remove %s": [
+		"Tynnu %s"
+	],
+	"Remove %s from share": [
+		"Tynnu %s o'r rhannu"
+	],
+	"Remove tag \"%s\" from all notes?": [
+		"Tynnu'r tag \"%s\" o bob nodyn?"
+	],
+	"Remove this search from the sidebar?": [
+		"Tynnu'r chwiliad hwn o'r bar ochr?"
+	],
+	"Removed %d word": [
+		"Tynnwyd %d gair",
+		"Tynnwyd %d air",
+		"Tynnwyd %d gair",
+		"Tynnwyd %d gair"
+	],
+	"Removed %s from share.": [
+		"Tynnwyd %s o'r rhannu."
+	],
+	"Removed tag: %s": [
+		"Tynnwyd tag: %s",
+		"Tynnwyd tagiau: %s",
+		"Tynnwyd tagiau: %s",
+		"Tynnwyd tagiau: %s"
+	],
+	"Rename": [
+		"Ailenwi"
+	],
+	"Rename notebook:": [
+		"Ailenwi llyfr nodiadau:"
+	],
+	"Rename tag:": [
+		"Ailenwi tag:"
+	],
+	"Renames the given <item> (note or notebook) to <name>.": [
+		"Yn ailenwi'r <item> a roddwyd (nodyn neu lyfr nodiadau) yn <name>."
+	],
+	"Renders markup on all lines that don't include the cursor.": [
+		"Yn rendro'r iaith farcio ar bob llinell nad yw'r cyrchwr arni."
+	],
+	"Renew token": [
+		"Adnewyddu tocyn"
+	],
+	"Repeat password": [
+		"Ailadrodd y cyfrinair"
+	],
+	"replace": [
+		"amnewid"
+	],
+	"Replace": [
+		"Amnewid"
+	],
+	"replace all": [
+		"amnewid y cyfan"
+	],
+	"Replace all": [
+		"Amnewid y cyfan"
+	],
+	"Replace with...": [
+		"Amnewid gyda..."
+	],
+	"Replace: ": [
+		"Amnewid: "
+	],
+	"replaced $ matches": [
+		"amnewidiwyd $ cyfatebiaeth"
+	],
+	"replaced match on line $": [
+		"amnewidiwyd cyfatebiaeth ar linell $"
+	],
+	"Replaced selection": [
+		"Amnewidiwyd y detholiad"
+	],
+	"Report an issue": [
+		"Adrodd am broblem"
+	],
+	"Report any issues concerning the plugin.": [
+		"Adrodd am unrhyw broblemau gyda'r ategyn."
+	],
+	"Report fraudulent plugin": [
+		"Adrodd am ategyn twyllodrus"
+	],
+	"Report system": [
+		"System adroddiadau"
+	],
+	"Reports": [
+		"Adroddiadau"
+	],
+	"Reset AI token usage counters?": [
+		"Ailosod cownteri defnydd tocynnau AI?"
+	],
+	"Reset application layout": [
+		"Ailosod cynllun y rhaglen"
+	],
+	"Reset master password": [
+		"Ailosod y prif gyfrinair"
+	],
+	"Reset password": [
+		"Ailosod cyfrinair"
+	],
+	"Reset token usage": [
+		"Ailosod defnydd tocynnau"
+	],
+	"Resize large images:": [
+		"Newid maint delweddau mawr:"
+	],
+	"Resource not found": [
+		"Adnodd heb ei ganfod"
+	],
+	"Resources: %d.": [
+		"Adnoddau: %d."
+	],
+	"Restart and upgrade": [
+		"Ailgychwyn ac uwchraddio"
+	],
+	"Restart in safe mode": [
+		"Ailgychwyn yn y modd diogel"
+	],
+	"Restart now": [
+		"Ailgychwyn nawr"
+	],
+	"Restore": [
+		"Adfer"
+	],
+	"Restore defaults": [
+		"Adfer y gosodiadau diofyn"
+	],
+	"Restore note": [
+		"Adfer nodyn"
+	],
+	"Restore notebook": [
+		"Adfer llyfr nodiadau"
+	],
+	"Restore the items matching <pattern> from the trash.": [
+		"Adfer yr eitemau sy'n cyfateb i <pattern> o'r sbwriel."
+	],
+	"Restored items": [
+		"Eitemau wedi'u hadfer"
+	],
+	"Restored Notes": [
+		"Nodiadau wedi'u hadfer"
+	],
+	"Results (%d):": [
+		"Canlyniadau (%d):"
+	],
+	"Retry": [
+		"Ailgeisio"
+	],
+	"Retry All": [
+		"Ailgeisio'r cyfan"
+	],
+	"Reveal file in folder": [
+		"Dangos y ffeil yn y ffolder"
+	],
+	"Reveal in notebook": [
+		"Dangos yn y llyfr nodiadau"
+	],
+	"Reverse notebook sort order": [
+		"Gwrthdroi trefn llyfrau nodiadau"
+	],
+	"Reverse sort order": [
+		"Gwrthdroi'r drefn"
+	],
+	"Reverses the sorting order.": [
+		"Yn gwrthdroi trefn y didoli."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		"Fersiwn:"
+	],
+	"Revision: %s (%s)": [
+		"Fersiwn: %s (%s)"
+	],
+	"Rich Text": [
+		"Testun cyfoethog"
+	],
+	"Rich Text editor. Press Escape then Tab to escape focus.": [
+		"Golygydd Testun Cyfoethog. Pwyswch Escape ac yna Tab i adael y ffocws."
+	],
+	"Run OCR": [
+		"Rhedeg OCR"
+	],
+	"Runs the commands contained in the text file. There should be one command per line.": [
+		"Yn rhedeg y gorchmynion sydd yn y ffeil destun. Dylai fod un gorchymyn ar bob llinell."
+	],
+	"S3": [
+		"S3"
+	],
+	"S3 access key": [
+		"Allwedd mynediad S3"
+	],
+	"S3 bucket": [
+		"Bwced S3"
+	],
+	"S3 region": [
+		"Rhanbarth S3"
+	],
+	"S3 secret key": [
+		"Allwedd gyfrinachol S3"
+	],
+	"S3 URL": [
+		"URL S3"
+	],
+	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
+		"Mae'r modd diogel ar waith ar hyn o bryd. Mae rendro nodiadau a phob ategyn wedi'u hanalluogi dros dro."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
+	],
+	"Save": [
+		"Cadw"
+	],
+	"Save alarm": [
+		"Cadw'r larwm"
+	],
+	"Save as %s": [
+		"Cadw fel %s"
+	],
+	"Save as...": [
+		"Cadw fel..."
+	],
+	"Save changes": [
+		"Cadw newidiadau"
+	],
+	"Save changes?": [
+		"Cadw newidiadau?"
+	],
+	"Save geo-location with notes": [
+		"Cadw geoleoliad gyda nodiadau"
+	],
+	"Save geolocation?": [
+		"Cadw geoleoliad?"
+	],
+	"Scan notebook": [
+		"Sganio llyfr nodiadau"
+	],
+	"Scanned code": [
+		"Cod wedi'i sganio"
+	],
+	"Scrollbar size": [
+		"Maint y bar sgrolio"
+	],
+	"Search": [
+		"Chwilio"
+	],
+	"Search for plugins...": [
+		"Chwilio am ategion..."
+	],
+	"Search for...": [
+		"Chwilio am..."
+	],
+	"Search hidden": [
+		"Chwilio wedi'i guddio"
+	],
+	"Search in all the notes": [
+		"Chwilio ym mhob nodyn"
+	],
+	"Search in current note": [
+		"Chwilio yn y nodyn cyfredol"
+	],
+	"Search notes, notebooks...": [
+		"Chwilio nodiadau, llyfrau nodiadau..."
+	],
+	"Search results": [
+		"Canlyniadau chwilio"
+	],
+	"Search settings...": [
+		"Chwilio gosodiadau..."
+	],
+	"Search shown": [
+		"Chwilio'n weladwy"
+	],
+	"Search tags": [
+		"Chwilio tagiau"
+	],
+	"Search...": [
+		"Chwilio..."
+	],
+	"Search:": [
+		"Chwilio:"
+	],
+	"Searched for: %s": [
+		"Chwiliwyd am: %s"
+	],
+	"Searches for the given <pattern> in all the notes.": [
+		"Yn chwilio am y <pattern> a roddwyd ym mhob nodyn."
+	],
+	"See changelog": [
+		"Gweld y log newidiadau"
+	],
+	"See the pre-release page for more details: %s": [
+		"Gweler y dudalen cyn-ryddhau am ragor o fanylion: %s"
+	],
+	"Select": [
+		"Dewis"
+	],
+	"Select a revision...": [
+		"Dewiswch fersiwn..."
+	],
+	"Select all": [
+		"Dewis y cyfan"
+	],
+	"Select emoji...": [
+		"Dewis emoji..."
+	],
+	"Select file...": [
+		"Dewis ffeil..."
+	],
+	"Select notebook": [
+		"Dewis llyfr nodiadau"
+	],
+	"Select one of the other supported sync targets.": [
+		"Dewiswch un o'r targedau cysoni eraill a gefnogir."
+	],
+	"Select parent notebook": [
+		"Dewis llyfr nodiadau rhiant"
+	],
+	"Select the type of file to be imported:": [
+		"Dewiswch y math o ffeil i'w mewnforio:"
+	],
+	"Selected: %s": [
+		"Wedi'i ddewis: %s"
+	],
+	"Selection deleted": [
+		"Detholiad wedi'i ddileu"
+	],
+	"Selects a notebook": [
+		"Yn dewis llyfr nodiadau"
+	],
+	"Self-hosted": [
+		"Hunan-letyol"
+	],
+	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
+		"Ni all enghreifftiau hunan-letyol o ap gwe Joplin gysoni â Joplin Cloud. Agor yr ap gwe swyddogol?"
+	],
+	"Send": [
+		"Anfon"
+	],
+	"Send bug report": [
+		"Anfon adroddiad nam"
+	],
+	"Server is already running on port %d": [
+		"Mae'r gweinydd eisoes yn rhedeg ar borth %d"
+	],
+	"Server is not running.": [
+		"Nid yw'r gweinydd yn rhedeg."
+	],
+	"Server is running on port %d": [
+		"Mae'r gweinydd yn rhedeg ar borth %d"
+	],
+	"Set": [
+		"Gosod"
+	],
+	"Set alarm": [
+		"Gosod larwm"
+	],
+	"Set alarm:": [
+		"Gosod larwm:"
+	],
+	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
+		"Gosodwch ef yn 0 i ddefnyddio'r holl le sydd ar gael. Y lled a argymhellir yw 600."
+	],
+	"Set the password": [
+		"Gosod y cyfrinair"
+	],
+	"Set up note lock": [
+		"Gosod clo nodiadau"
+	],
+	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
+		"Yn gosod y briodwedd <name> ar y <note> a roddwyd i'r [value] a roddwyd. Y priodweddau posibl yw:\n\n%s"
+	],
+	"Settings": [
+		"Gosodiadau"
+	],
+	"Share": [
+		"Rhannu"
+	],
+	"Share a copy of all notes in a file format that can be imported by Joplin on a computer.": [
+		"Rhannu copi o bob nodyn mewn fformat ffeil y gall Joplin ar gyfrifiadur ei fewnforio."
+	],
+	"Share a notebook with others": [
+		"Rhannu llyfr nodiadau gydag eraill"
+	],
+	"Share from %s (%s)": [
+		"Rhannwyd gan %s (%s)"
+	],
+	"Share Notebook": [
+		"Rhannu Llyfr Nodiadau"
+	],
+	"Share notebook...": [
+		"Rhannu llyfr nodiadau..."
+	],
+	"Share permissions": [
+		"Caniatâd rhannu"
+	],
+	"Shared": [
+		"Wedi'i rannu"
+	],
+	"Shares": [
+		"Rhaniadau"
+	],
+	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
+		"Yn rhannu neu'n dad-rannu'r [notebook] a nodwyd gyda [user]. Angen Joplin Cloud neu Joplin Server."
+	],
+	"Sharing notebook...": [
+		"Wrthi'n rhannu'r llyfr nodiadau..."
+	],
+	"Shortcuts are not available in CLI mode.": [
+		"Nid yw llwybrau byr ar gael yn y modd CLI."
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
+	"Show advanced": [
+		"Dangos opsiynau uwch"
+	],
+	"Show Advanced Settings": [
+		"Dangos Gosodiadau Uwch"
+	],
+	"Show all": [
+		"Dangos y cyfan"
+	],
+	"Show all results": [
+		"Dangos pob canlyniad"
+	],
+	"Show checkbox completion chart in note list": [
+		"Dangos siart cwblhau blychau ticio yn y rhestr nodiadau"
+	],
+	"Show completed to-dos": [
+		"Dangos tasgau wedi'u cwblhau"
+	],
+	"Show disabled": [
+		"Dangos y rhai wedi'u hanalluogi"
+	],
+	"Show disabled keys": [
+		"Dangos bysellau wedi'u hanalluogi"
+	],
+	"Show Joplin icon for note links": [
+		"Dangos eicon Joplin ar gyfer dolenni nodiadau"
+	],
+	"Show monospace fonts only.": [
+		"Dangos ffontiau unlled yn unig."
+	],
+	"Show note counts": [
+		"Dangos nifer y nodiadau"
+	],
+	"Show notebook options": [
+		"Dangos dewisiadau'r llyfr nodiadau"
+	],
+	"Show password": [
+		"Dangos y cyfrinair"
+	],
+	"Show sort order buttons": [
+		"Dangos botymau trefnu"
+	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
+	"Show tray icon": [
+		"Dangos eicon yr hambwrdd"
+	],
+	"Show/hide the sidebar": [
+		"Dangos/cuddio'r bar ochr"
+	],
+	"Showing all matching settings": [
+		"Yn dangos pob gosodiad cyfatebol"
+	],
+	"Shows notes for tag": [
+		"Yn dangos nodiadau ar gyfer tag"
+	],
+	"Shrink large images before adding them to notes.": [
+		"Lleihau delweddau mawr cyn eu hychwanegu at nodiadau."
+	],
+	"Side menu closed": [
+		"Dewislen ochr ar gau"
+	],
+	"Side menu opened": [
+		"Dewislen ochr ar agor"
+	],
+	"Sidebar": [
+		"Bar ochr"
+	],
+	"Sign up to Joplin Cloud": [
+		"Cofrestru gyda Joplin Cloud"
+	],
+	"Signed in as:": [
+		""
+	],
+	"Size": [
+		"Maint"
+	],
+	"Size (largest first)": [
+		"Maint (mwyaf yn gyntaf)"
+	],
+	"Size (smallest first)": [
+		"Maint (lleiaf yn gyntaf)"
+	],
+	"Skip": [
+		""
+	],
+	"Skip this version": [
+		"Hepgor y fersiwn hon"
+	],
+	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
+		"Eitemau a hepgorwyd: %d (defnyddiwch --retry-failed-items i geisio eu dadgryptio eto)"
+	],
+	"Skipped: %d.": [
+		"Wedi'u hepgor: %d."
+	],
+	"Small": [
+		"Bach"
+	],
+	"Solarised Dark": [
+		"Solarised Dark"
+	],
+	"Solarised Light": [
+		"Solarised Light"
+	],
+	"Some attachments could not be downloaded. Please try to download them again.": [
+		"Methwyd llwytho rhai atodiadau i lawr. Ceisiwch eu llwytho i lawr eto."
+	],
+	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
+		"Mae angen llwytho rhai atodiadau i lawr. Gosodwch y modd llwytho atodiadau i lawr i \"bob amser\" a rhowch gynnig arall arni."
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
+	"Some items cannot be decrypted.": [
+		"Ni ellir dadgryptio rhai eitemau."
+	],
+	"Some items cannot be synchronised.": [
+		"Ni ellir cysoni rhai eitemau."
+	],
+	"Some items cannot be synchronised. Press for more info.": [
+		"Ni ellir cysoni rhai eitemau. Pwyswch am ragor o wybodaeth."
+	],
+	"Some items could not be synchronised. Please try to synchronise them first.": [
+		"Methwyd cysoni rhai eitemau. Ceisiwch eu cysoni yn gyntaf."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"Aeth rhywbeth o'i le."
+	],
+	"Sort \"%s\" in ascending order": [
+		"Trefnu \"%s\" yn esgynnol"
+	],
+	"Sort \"%s\" in descending order": [
+		"Trefnu \"%s\" yn ddisgynnol"
+	],
+	"Sort by size": [
+		"Trefnu yn ôl maint"
+	],
+	"Sort by title": [
+		"Trefnu yn ôl teitl"
+	],
+	"Sort notebooks by": [
+		"Trefnu llyfrau nodiadau yn ôl"
+	],
+	"Sort notes by": [
+		"Trefnu nodiadau yn ôl"
+	],
+	"Sort selected lines": [
+		"Trefnu'r llinellau a ddewiswyd"
+	],
+	"Sorts the item by <field> (eg. title, updated_time, created_time).": [
+		"Yn trefnu'r eitem yn ôl <field> (e.e. title, updated_time, created_time)."
+	],
+	"Source": [
+		"Ffynhonnell"
+	],
+	"Source code available": [
+		"Cod ffynhonnell ar gael"
+	],
+	"Source format: %s": [
+		"Fformat ffynhonnell: %s"
+	],
+	"Source: ": [
+		"Ffynhonnell: "
+	],
+	"SPACE": [
+		"BYLCH"
+	],
+	"Spacer": [
+		"Bylchwr"
+	],
+	"Specify the port that should be used by the API server. If not set, a default will be used.": [
+		"Nodwch y porth y dylai'r gweinydd API ei ddefnyddio. Os na chaiff ei osod, defnyddir porth diofyn."
+	],
+	"Spell checker": [
+		"Gwirydd sillafu"
+	],
+	"Split View": [
+		"Golwg hollt"
+	],
+	"Start application minimised in the tray icon": [
+		"Cychwyn y rhaglen wedi'i lleihau yn yr hambwrdd"
+	],
+	"Start free trial": [
+		"Dechrau treial am ddim"
+	],
+	"Start recording": [
+		"Dechrau recordio"
+	],
+	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
+		"Cychwyn, stopio neu wirio'r gweinydd API. I nodi pa borth y dylai redeg arno, gosodwch y newidyn ffurfweddu api.port. Y gorchmynion yw (%s)."
+	],
+	"Starting decryption... Please wait as it may take several minutes depending on how much there is to decrypt.": [
+		"Wrthi'n dechrau dadgryptio... Arhoswch, gan y gall gymryd sawl munud yn dibynnu ar faint sydd i'w ddadgryptio."
+	],
+	"Starting synchronisation...": [
+		"Wrthi'n dechrau cysoni..."
+	],
+	"Starting to edit note. Close the editor to get back to the prompt.": [
+		"Wrthi'n dechrau golygu'r nodyn. Caewch y golygydd i fynd yn ôl i'r anogwr."
+	],
+	"Statistics": [
+		"Ystadegau"
+	],
+	"Statistics...": [
+		"Ystadegau..."
+	],
+	"Status": [
+		"Statws"
+	],
+	"Status: %s": [
+		"Statws: %s"
+	],
+	"Status: Started on port %d": [
+		"Statws: Wedi cychwyn ar borth %d"
+	],
+	"Step 1: Enable the clipper service": [
+		"Cam 1: Galluogi'r gwasanaeth clipio"
+	],
+	"Step 1: Open this URL in your browser to authorise the application:": [
+		"Cam 1: Agorwch yr URL hwn yn eich porwr i awdurdodi'r rhaglen:"
+	],
+	"Step 2: Enter the code provided by Dropbox:": [
+		"Cam 2: Rhowch y cod a roddwyd gan Dropbox:"
+	],
+	"Step 2: Install the extension": [
+		"Cam 2: Gosod yr estyniad"
+	],
+	"Stop": [
+		"Stopio"
+	],
+	"Stop editing": [
+		"Stopio golygu"
+	],
+	"Stop external editing": [
+		"Stopio golygu allanol"
+	],
+	"Stop generating": [
+		"Stopio cynhyrchu"
+	],
+	"Storage space": [
+		"Lle storio"
+	],
+	"Strikethrough": [
+		"Llinell drwodd"
+	],
+	"strong text": [
+		"testun trwm"
+	],
+	"Submit": [
+		"Cyflwyno"
+	],
+	"Subscript": [
+		"Isysgrif"
+	],
+	"Success": [
+		"Llwyddiant"
+	],
+	"Success! Synchronisation configuration appears to be correct.": [
+		"Llwyddiant! Mae'n ymddangos bod y ffurfweddiad cysoni'n gywir."
+	],
+	"Success! The AI provider responded:": [
+		"Llwyddiant! Ymatebodd y darparwr AI:"
+	],
+	"Suggestions": [
+		"Awgrymiadau"
+	],
+	"Superscript": [
+		"Uwchysgrif"
+	],
+	"Swap line down": [
+		"Cyfnewid llinell i lawr"
+	],
+	"Swap line up": [
+		"Cyfnewid llinell i fyny"
+	],
+	"Swap source and target": [
+		"Cyfnewid tarddiad a tharged"
+	],
+	"Switch between note and to-do type": [
+		"Newid rhwng math nodyn a math tasg"
+	],
+	"Switch profile": [
+		"Newid proffil"
+	],
+	"Switch to back-facing camera": [
+		"Newid i'r camera cefn"
+	],
+	"Switch to front-facing camera": [
+		"Newid i'r camera blaen"
+	],
+	"Switch to note type": [
+		"Newid i fath nodyn"
+	],
+	"Switch to profile %d": [
+		"Newid i broffil %d"
+	],
+	"Switch to the %s Editor": [
+		"Newid i'r Golygydd %s"
+	],
+	"Switch to the legacy editor": [
+		"Newid i'r hen olygydd"
+	],
+	"Switch to the new editor": [
+		"Newid i'r golygydd newydd"
+	],
+	"Switch to to-do type": [
+		"Newid i fath tasg"
+	],
+	"Switched notes: %s": [
+		"Nodiadau wedi'u newid: %s"
+	],
+	"Switches to [notebook] - all further operations will happen within this notebook.": [
+		"Yn newid i [notebook] - bydd pob gweithred bellach yn digwydd o fewn y llyfr nodiadau hwn."
+	],
+	"Sync as many devices as you want": [
+		"Cysoni cymaint o ddyfeisiau ag y mynnwch"
+	],
+	"Sync report": [
+		"Adroddiad cysoni"
+	],
+	"Sync Status": [
+		"Statws Cysoni"
+	],
+	"Sync status (synced items / total items)": [
+		"Statws cysoni (eitemau wedi'u cysoni / cyfanswm eitemau)"
+	],
+	"Sync target must be upgraded! Run `%s` to proceed.": [
+		"Rhaid uwchraddio'r targed cysoni! Rhedwch `%s` i barhau."
+	],
+	"Sync Target Upgrade": [
+		"Uwchraddio'r Targed Cysoni"
+	],
+	"Sync target: %s": [
+		"Targed cysoni: %s"
+	],
+	"Sync to provided target (defaults to sync.target config value)": [
+		"Cysoni i'r targed a roddwyd (yn ddiofyn, gwerth ffurfweddu sync.target)"
+	],
+	"Sync Version: %s": [
+		"Fersiwn Cysoni: %s"
+	],
+	"Sync your notes": [
+		"Cysoni eich nodiadau"
+	],
+	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
+		"Cysonwch eich nodiadau â Joplin Cloud i'w cyrchu ar eich holl ddyfeisiau. Mae opsiynau cysoni eraill ar gael hefyd."
+	],
+	"Sync, encryption, proxy": [
+		"Cysoni, amgryptio, dirprwy"
+	],
+	"Synchronisation": [
+		"Cysoni"
+	],
+	"Synchronisation error": [
+		"Gwall cysoni"
+	],
+	"Synchronisation interval": [
+		"Cyfwng cysoni"
+	],
+	"Synchronisation is already in progress.": [
+		"Mae cysoni eisoes ar y gweill."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
+	"Synchronisation Status": [
+		"Statws Cysoni"
+	],
+	"Synchronisation target": [
+		"Targed cysoni"
+	],
+	"Synchronisation target: %s (%s)": [
+		"Targed cysoni: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
+	"Synchronise": [
+		"Cysoni"
+	],
+	"Synchronise only over WiFi connection": [
+		"Cysoni dros gysylltiad WiFi yn unig"
+	],
+	"Synchronise with Joplin Cloud": [
+		"Cysoni â Joplin Cloud"
+	],
+	"Synchronises with remote storage.": [
+		"Yn cysoni â storfa bell."
+	],
+	"Synchronising remaining changes, please wait...": [
+		"Wrthi'n cysoni'r newidiadau sy'n weddill, arhoswch..."
+	],
+	"Synchronising...": [
+		"Wrthi'n cysoni..."
+	],
+	"Synchronizing...": [
+		"Wrthi'n cysoni..."
+	],
+	"Tab indents": [
+		"Tab yn mewnoli"
+	],
+	"Tab moves focus": [
+		"Tab yn symud y ffocws"
+	],
+	"Table": [
+		"Tabl"
+	],
+	"Table: Add column": [
+		"Tabl: ychwanegu colofn"
+	],
+	"Table: Add row": [
+		"Tabl: ychwanegu rhes"
+	],
+	"Table: Delete column": [
+		"Tabl: dileu colofn"
+	],
+	"Table: Delete row": [
+		"Tabl: dileu rhes"
+	],
+	"Tabloid": [
+		"Tabloid"
+	],
+	"Tag: %s": [
+		"Tag: %s"
+	],
+	"Tagged: %d.": [
+		"Wedi'u tagio: %d."
+	],
+	"Tags": [
+		"Tagiau"
+	],
+	"Tags cannot be changed for locked notes while the session is locked": [
+		"Ni ellir newid tagiau nodiadau wedi'u cloi tra bo'r sesiwn wedi'i chloi"
+	],
+	"Take photo": [
+		"Tynnu ffoto"
+	],
+	"Task \"%s\" failed with error: %s": [
+		"Methodd y dasg \"%s\" gyda gwall: %s"
+	],
+	"Task list": [
+		"Rhestr dasgau"
+	],
+	"Tasks": [
+		"Tasgau"
+	],
+	"Teams": [
+		"Timau"
+	],
+	"Test AI configuration": [
+		"Profi ffurfweddiad AI"
+	],
+	"Text document": [
+		"Dogfen destun"
+	],
+	"Text editor command": [
+		"Gorchymyn y golygydd testun"
+	],
+	"The active profile cannot be deleted. Switch to a different profile and try again.": [
+		"Ni ellir dileu'r proffil gweithredol. Newidiwch i broffil arall a rhowch gynnig arall arni."
+	],
+	"The API key is missing. Set it in Settings → AI.": [
+		"Mae'r allwedd API ar goll. Gosodwch hi yn Gosodiadau → AI."
+	],
+	"The app is now going to close. Please relaunch it to complete the process.": [
+		"Bydd yr ap yn cau nawr. Agorwch ef eto i gwblhau'r broses."
+	],
+	"The application has been authorised - you may now close this browser tab.": [
+		"Mae'r rhaglen wedi'i hawdurdodi - gallwch gau'r tab porwr hwn nawr."
+	],
+	"The application has been authorised!": [
+		"Mae'r rhaglen wedi'i hawdurdodi!"
+	],
+	"The application has been successfully authorised.": [
+		"Mae'r rhaglen wedi'i hawdurdodi'n llwyddiannus."
+	],
+	"The application must be restarted for these changes to take effect.": [
+		"Rhaid ailgychwyn y rhaglen i'r newidiadau hyn ddod i rym."
+	],
+	"The attachments will no longer be watched when you switch to a different note.": [
+		"Ni fydd yr atodiadau'n cael eu gwylio mwyach pan fyddwch yn newid i nodyn arall."
+	],
+	"The command \"%s\" is only available in GUI mode": [
+		"Dim ond yn y modd GUI y mae'r gorchymyn \"%s\" ar gael"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"Nid yw'r cyfrinair gweinyddu diofyn wedi'i newid! [Newidiwch ef nawr](%s)"
+	],
+	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
+		"Mae'r cyfrinair gweinyddu diofyn yn anniogel ac nid yw wedi'i newid! [Newidiwch ef nawr](%s)"
+	],
+	"The default encryption method has been changed to a more secure one and it is recommended that you apply it to your data.": [
+		"Mae'r dull amgryptio diofyn wedi'i newid i un mwy diogel ac argymhellir eich bod yn ei roi ar waith ar eich data."
+	],
+	"The default encryption method has been changed, you should re-encrypt your data.": [
+		"Mae'r dull amgryptio diofyn wedi newid. Dylech ail-amgryptio eich data."
+	],
+	"The default profile has been reset.": [
+		"Mae'r proffil diofyn wedi'i ailosod."
+	],
+	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
+		"Gorchymyn y golygydd (gall gynnwys dadleuon) a ddefnyddir i agor nodyn. Os na roddir un, bydd yn ceisio canfod y golygydd diofyn yn awtomatig."
+	],
+	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
+		"Mae'r briodwedd ffactor yn pennu sut y bydd yr eitem yn tyfu neu'n crebachu i ffitio'r lle sydd ar gael yn ei chynhwysydd o'i chymharu â'r eitemau eraill. Felly bydd eitem â ffactor o 2 yn cymryd dwywaith cymaint o le ag eitem â ffactor o 1. Ailgychwynnwch yr ap i weld y newidiadau."
+	],
+	"The following attachment matches your search query:": [
+		"Mae'r atodiad canlynol yn cyfateb i'ch chwiliad:",
+		"Mae'r atodiadau canlynol yn cyfateb i'ch chwiliad:",
+		"Mae'r atodiadau canlynol yn cyfateb i'ch chwiliad:",
+		"Mae'r atodiadau canlynol yn cyfateb i'ch chwiliad:"
+	],
+	"The following attachments are being watched for changes:": [
+		"Mae'r atodiadau canlynol yn cael eu gwylio am newidiadau:"
+	],
+	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
+		"Mae'r allweddi canlynol yn defnyddio algorithm amgryptio hen ffasiwn ac argymhellir eu huwchraddio. Bydd yr allwedd wedi'i huwchraddio'n dal i allu dadgryptio ac amgryptio eich data fel arfer."
+	],
+	"The following plugins may not support the current markdown editor:": [
+		"Efallai na fydd yr ategion canlynol yn cefnogi'r golygydd markdown cyfredol:"
+	],
+	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
+		"Mae tîm Joplin wedi archwilio'r ategyn hwn ac mae'n cyrraedd ein safonau diogelwch a pherfformiad."
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
+	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		"Defnyddir yr allweddi â'r IDau hyn i amgryptio rhai o'ch eitemau, ond nid oes gan y rhaglen fynediad iddynt ar hyn o bryd. Mae'n debygol y byddant yn cael eu llwytho i lawr drwy gysoni yn y pen draw."
+	],
+	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
+		"Mae'n ymddangos bod yr hen olygydd Markdown wedi chwalu oherwydd anghydnawsedd ag ategyn. Rydym yn argymell defnyddio'r golygydd newydd."
+	],
+	"The license for this server failed to refresh.": [
+		"Methwyd adnewyddu'r drwydded ar gyfer y gweinydd hwn."
+	],
+	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
+		"Mae'r allwedd drwydded ar gyfer yr enghraifft hon o Joplin Server Business wedi dod i ben ac mae angen ei hadnewyddu."
+	],
+	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
+		"Mae'r allwedd drwydded ar gyfer yr enghraifft hon o Joplin Server Business wedi dod i ben neu'n annilys. Mae llwytho eitemau i fyny wedi'i analluogi nes y caiff y drwydded ei hadnewyddu."
+	],
+	"The master key has been upgraded successfully!": [
+		"Mae'r brif allwedd wedi'i huwchraddio'n llwyddiannus!"
+	],
+	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		"Defnyddir y prif allweddi â'r IDau hyn i amgryptio rhai o'ch eitemau, ond nid oes gan y rhaglen fynediad iddynt ar hyn o bryd. Mae'n debygol y byddant yn cael eu llwytho i lawr drwy gysoni yn y pen draw."
+	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
+	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"Mae'r gweinydd MCP wedi'i analluogi. Galluogwch ef yn Gosodiadau → MCP."
+	],
+	"The migration of your locked notes has completed.": [
+		""
+	],
+	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
+		"Dynodydd y model i'w ddefnyddio, er enghraifft gpt-4o-mini neu claude-3-5-sonnet-latest."
+	],
+	"The model name is missing. Set it in Settings → AI.": [
+		"Mae enw'r model ar goll. Gosodwch ef yn Gosodiadau → AI."
+	],
+	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
+		"Mae'r nodyn \"%s\" wedi'i adfer yn llwyddiannus i'r llyfr nodiadau \"%s\"."
+	],
+	"The note changed while the request was running; edits were not applied. Try again.": [
+		"Newidiodd y nodyn tra oedd y cais yn rhedeg; ni roddwyd y golygiadau ar waith. Rhowch gynnig arall arni."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
+	],
+	"The note lock state cannot be changed from the command line": [
+		"Ni ellir newid cyflwr clo'r nodyn o'r llinell orchymyn"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
+		""
+	],
+	"The note was successfully moved to the trash.": [
+		"Symudwyd y nodyn i'r sbwriel yn llwyddiannus.",
+		"Symudwyd y nodiadau i'r sbwriel yn llwyddiannus.",
+		"Symudwyd y nodiadau i'r sbwriel yn llwyddiannus.",
+		"Symudwyd y nodiadau i'r sbwriel yn llwyddiannus."
+	],
+	"The notebook and its content was successfully moved to the trash.": [
+		"Symudwyd y llyfr nodiadau a'i gynnwys i'r sbwriel yn llwyddiannus."
+	],
+	"The notebook could not be saved: %s": [
+		"Methwyd cadw'r llyfr nodiadau: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
+	"The notes have been imported: %s": [
+		"Mae'r nodiadau wedi'u mewnforio: %s"
+	],
+	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
+		"Pwynt terfyn API sy'n gydnaws ag OpenAI. Er enghraifft, https://api.openai.com/v1 neu http://localhost:11434/v1 ar gyfer Ollama."
+	],
+	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
+		"Mae angen URL sylfaenol ar y darparwr sy'n gydnaws ag OpenAI. Gosodwch ef yn Gosodiadau → AI."
+	],
+	"The possible commands are:": [
+		"Y gorchmynion posibl yw:"
+	],
+	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"Rhoddodd y darparwr ymateb gwag. Gwiriwch fod yr URL sylfaenol yn gorffen gyda /v1 a bod model wedi'i lwytho."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
+	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
+		"Methwyd tynnu'r derbynnydd o'r rhestr. Rhowch gynnig arall arni.\n\nY gwall oedd: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
+	],
+	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
+		"Ni ellir newid y targed cysoni am y rheswm canlynol: %s\n\nOs na ellir datrys y broblem, efallai y bydd angen i chi glirio eich data yn gyntaf drwy ddilyn y cyfarwyddiadau hyn:\n\n%s"
+	],
+	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
+		"Mae angen uwchraddio'r targed cysoni cyn y gall Joplin gysoni. Gall y weithred gymryd ychydig funudau i'w chwblhau a bydd angen ailgychwyn yr ap. I barhau, cliciwch y ddolen."
+	],
+	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		"Mae angen uwchraddio'r targed cysoni. Pwyswch y faner hon i barhau."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
+	],
+	"The synchronisation password is missing.": [
+		"Mae'r cyfrinair cysoni ar goll."
+	],
+	"The tag \"%s\" already exists. Please choose a different name.": [
+		"Mae'r tag \"%s\" yn bodoli eisoes. Dewiswch enw gwahanol."
+	],
+	"The target to synchronise to. Each sync target may have additional parameters which are named as `sync.NUM.NAME` (all documented below).": [
+		"Y targed i gysoni iddo. Gall fod gan bob targed cysoni baramedrau ychwanegol a enwir fel `sync.NUM.NAME` (pob un wedi'i ddogfennu isod)."
+	],
+	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
+		"Nid yw'r cleient gwe yn cefnogi derbyn llyfrau nodiadau a rannwyd sydd wedi'u hamgryptio. Newidiwch i'r ap bwrdd gwaith neu symudol cyn derbyn y rhannu.\n\nGwall: \"%s\""
+	],
+	"The Web Clipper needs your authorisation to access your data.": [
+		"Mae angen eich awdurdodiad ar y Web Clipper i gyrchu eich data."
+	],
+	"The web clipper service cannot be enabled in this instance of Joplin.": [
+		"Ni ellir galluogi'r gwasanaeth web clipper yn yr enghraifft hon o Joplin."
+	],
+	"The web clipper service is enabled and set to auto-start.": [
+		"Mae'r gwasanaeth web clipper wedi'i alluogi ac wedi'i osod i gychwyn yn awtomatig."
+	],
+	"The web clipper service is not enabled.": [
+		"Nid yw'r gwasanaeth web clipper wedi'i alluogi."
+	],
+	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
+		"Mae gweithrediad WebDAV %s yn anghydnaws â Joplin, ac felly nid yw'n cael ei gefnogi mwyach. Defnyddiwch ddull cysoni gwahanol."
+	],
+	"Theme": [
+		"Thema"
+	],
+	"Themes, notebook sort order": [
+		"Themâu, trefn llyfrau nodiadau"
+	],
+	"There are currently no notes. Create one by clicking on the (+) button.": [
+		"Nid oes unrhyw nodiadau ar hyn o bryd. Crëwch un drwy glicio'r botwm (+)."
+	],
+	"There are no notes in the trash folder.": [
+		"Nid oes unrhyw nodiadau yn y sbwriel."
+	],
+	"There are unsaved changes.": [
+		"Mae newidiadau heb eu cadw."
+	],
+	"There is no data to export.": [
+		"Nid oes data i'w allforio."
+	],
+	"There was a [conflict](%s) on the attachment below.\n\n%s": [
+		"Roedd [gwrthdaro](%s) ar yr atodiad isod.\n\n%s"
+	],
+	"There was an error downloading this attachment:": [
+		"Bu gwall wrth lwytho'r atodiad hwn i lawr:"
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
+		"Methodd yr eitemau hyn gysoni, ond maent wedi'u marcio fel \"wedi'u hanwybyddu\". Ni fyddant yn achosi i'r rhybudd cysoni ymddangos, ond nid ydynt wedi'u cysoni o hyd. I roi'r gorau i'w hanwybyddu, cliciwch \"ailgeisio\"."
+	],
+	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
+		"Bydd yr eitemau hyn yn aros ar y ddyfais ond ni fyddant yn cael eu llwytho i fyny i'r targed cysoni. I ddod o hyd i'r eitemau hyn, chwiliwch am y teitl neu'r ID (sy'n cael ei ddangos mewn cromfachau uchod)."
+	],
+	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
+		"Mae'r ategion hyn yn gwella'r rendrwr Markdown gyda nodweddion ychwanegol. Sylwer, er y gall y nodweddion hyn fod yn ddefnyddiol, nad ydynt yn Markdown safonol ac felly bydd y rhan fwyaf ohonynt yn gweithio yn Joplin yn unig. Yn ogystal, mae rhai ohonynt yn *anghydnaws* â'r golygydd WYSIWYG. Os byddwch yn agor nodyn sy'n defnyddio un o'r ategion hyn yn y golygydd hwnnw, byddwch yn colli fformatio'r ategyn. Nodir isod pa ategion sy'n gydnaws â'r golygydd WYSIWYG a pha rai sydd ddim."
+	],
+	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
+		"Mae hyn yn caniatáu i ddefnyddiwr arall rannu llyfr nodiadau gyda chi, ac yna gallwch eich dau gydweithio arno. Fodd bynnag, nid yw'n caniatáu i chi rannu llyfr nodiadau gyda rhywun arall, oni bai bod gennych y nodwedd \"%s\"."
+	],
+	"This attachment does not have OCR data (Status: %s)": [
+		"Nid oes data OCR gan yr atodiad hwn (Statws: %s)"
+	],
+	"This attachment is not downloaded or not decrypted yet": [
+		"Nid yw'r atodiad hwn wedi'i lwytho i lawr na'i ddadgryptio eto"
+	],
+	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
+		"Dim ond i ganiatáu i raglenni trydydd parti gyrchu Joplin y mae angen y tocyn awdurdodi hwn."
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
+	"This drawing may have unsaved changes.": [
+		"Efallai fod newidiadau heb eu cadw yn y llun hwn."
+	],
+	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
+		"Mae'r nodwedd hon wedi'i hanalluogi yn ddiofyn. Mae angen i chi ei galluogi â llaw drwy droi'r opsiwn 'Galluogi trawsgrifio llawysgrifen' ymlaen."
+	],
+	"This feature is only available for PDF files.": [
+		"Dim ond ar gyfer ffeiliau PDF y mae'r nodwedd hon ar gael."
+	],
+	"This feature is only available on Joplin Cloud and Joplin Server.": [
+		"Dim ond ar Joplin Cloud a Joplin Server y mae'r nodwedd hon ar gael."
+	],
+	"This file could not be opened: %s": [
+		"Methwyd agor y ffeil hon: %s"
+	],
+	"This image type is not supported by the recognition system.": [
+		"Nid yw'r system adnabod yn cefnogi'r math hwn o ddelwedd."
+	],
+	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
+		"Offeryn uwch yw hwn i ddangos yr atodiadau sy'n gysylltiedig â'ch nodiadau. Byddwch yn ofalus wrth ddileu un ohonynt gan na ellir eu hadfer wedyn."
+	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"Dim ond ar gyfer %d defnyddiwr y mae'r enghraifft hon o Joplin Server Business wedi'i thrwyddedu.",
+		"Dim ond ar gyfer %d ddefnyddiwr y mae'r enghraifft hon o Joplin Server Business wedi'i thrwyddedu.",
+		"Dim ond ar gyfer %d defnyddiwr y mae'r enghraifft hon o Joplin Server Business wedi'i thrwyddedu.",
+		"Dim ond ar gyfer %d defnyddiwr y mae'r enghraifft hon o Joplin Server Business wedi'i thrwyddedu."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Mae'r eitem gysylltiedig hon wedi'i dileu."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note could not be deleted: %s": [
+		"Methwyd dileu'r nodyn hwn: %s",
+		"Methwyd dileu'r nodiadau hyn: %s",
+		"Methwyd dileu'r nodiadau hyn: %s",
+		"Methwyd dileu'r nodiadau hyn: %s"
+	],
+	"This note could not be duplicated: %s": [
+		"Methwyd dyblygu'r nodyn hwn: %s",
+		"Methwyd dyblygu'r nodiadau hyn: %s",
+		"Methwyd dyblygu'r nodiadau hyn: %s",
+		"Methwyd dyblygu'r nodiadau hyn: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
+	"This note could not be moved: %s": [
+		"Methwyd symud y nodyn hwn: %s",
+		"Methwyd symud y nodiadau hyn: %s",
+		"Methwyd symud y nodiadau hyn: %s",
+		"Methwyd symud y nodiadau hyn: %s"
+	],
+	"This note does not have geolocation information.": [
+		"Nid oes gwybodaeth geoleoliad gan y nodyn hwn."
+	],
+	"This note has been modified:": [
+		"Mae'r nodyn hwn wedi'i addasu:"
+	],
+	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
+		"Nid oes cynnwys yn y nodyn hwn. Cliciwch \"%s\" i doglo'r golygydd a golygu'r nodyn."
+	],
+	"This note has no history": [
+		"Nid oes gan y nodyn hwn hanes"
+	],
+	"This note is currently being saved. Please try again in a moment.": [
+		"Mae'r nodyn hwn yn cael ei gadw ar hyn o bryd. Rhowch gynnig arall arni mewn eiliad."
+	],
+	"This note is encrypted and cannot be used with AI Chat.": [
+		"Mae'r nodyn hwn wedi'i amgryptio ac ni ellir ei ddefnyddio gyda Sgwrs AI."
+	],
+	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+		"Mae'r nodyn hwn yn y fformat HTML. Troswch ef i Markdown i'w olygu'n haws."
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"Mae'r llyfr nodiadau hwn yn cynnwys ffeiliau sy'n benodol i Windows. Er mwyn y cydnawsedd gorau, ystyriwch fewnforio'r llyfr nodiadau o Windows."
+	],
+	"This plugin doesn't support %s.": [
+		"Nid yw'r ategyn hwn yn cefnogi %s."
+	],
+	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
+		"Mae'r darparwr hwn yn anfon data oddi ar eich dyfais. Trowch \"Caniatáu darparwyr AI pell\" ymlaen yn Gosodiadau → AI."
+	],
+	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
+		"Mae gan y Golygydd Testun Cyfoethog hwn nifer o gyfyngiadau ac argymhellir eich bod yn ymwybodol ohonynt cyn ei ddefnyddio."
+	],
+	"This section opens in its own screen and is matched by section title.": [
+		"Mae'r adran hon yn agor yn ei sgrin ei hun ac yn cael ei chyfateb yn ôl teitl yr adran."
+	],
+	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
+		"Mae'r gwasanaeth hwn yn caniatáu i estyniad y porwr gyfathrebu â Joplin. Wrth ei alluogi, efallai y bydd eich wal dân yn gofyn i chi roi caniatâd i Joplin wrando ar borth penodol."
+	],
+	"This subfolder of the trash has no notes.": [
+		"Nid oes nodiadau yn yr is-ffolder hwn o'r sbwriel."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Methwyd llwytho'r bwrdd gwyn hwn"
+	],
+	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
+		"Bydd hyn yn caniatáu i Joplin redeg yn y cefndir. Argymhellir galluogi'r gosodiad hwn fel bod eich nodiadau'n cael eu cysoni'n gyson, gan leihau nifer yr achosion o wrthdaro."
+	],
+	"This will open a new screen. Save your current changes?": [
+		"Bydd hyn yn agor sgrin newydd. Cadw eich newidiadau cyfredol?"
+	],
+	"This will permanently delete all items in the trash. Continue?": [
+		"Bydd hyn yn dileu pob eitem yn y sbwriel yn barhaol. Parhau?"
+	],
+	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
+		"Bydd hyn yn tynnu'r llyfr nodiadau o'ch casgliad ac ni fydd gennych fynediad i'w gynnwys mwyach. Ydych chi am barhau?"
+	],
+	"Time format": [
+		"Fformat amser"
+	],
+	"title": [
+		"teitl"
+	],
+	"Title": [
+		"Teitl"
+	],
+	"Title (A-Z)": [
+		"Teitl (A–Z)"
+	],
+	"Title (Z-A)": [
+		"Teitl (Z–A)"
+	],
+	"To access your recovery codes please enter an authentication code or your password.": [
+		"I gyrchu eich codau adfer, rhowch god dilysu neu eich cyfrinair."
+	],
+	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
+		"I ganiatáu i Joplin gysoni â Dropbox, dilynwch y camau isod:"
+	],
+	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
+		"I ganiatáu i Joplin gysoni â Joplin Cloud, mewngofnodwch gan ddefnyddio'r URL hwn:"
+	],
+	"To allow Joplin to synchronise with your account, please follow these steps:": [
+		"I ganiatáu i Joplin gysoni â'ch cyfrif, dilynwch y camau hyn:"
+	],
+	"To continue, please enter your master password below.": [
+		"I barhau, rhowch eich prif gyfrinair isod."
+	],
+	"To create a new tag, type the name and press enter.": [
+		"I greu tag newydd, teipiwch yr enw a phwyso enter."
+	],
+	"To delete a tag, untag the associated notes.": [
+		"I ddileu tag, tynnwch y tag o'r nodiadau cysylltiedig."
+	],
+	"To delete: %d": [
+		"I'w dileu: %d"
+	],
+	"To enter command line mode, press \":\"": [
+		"I fynd i'r modd llinell orchymyn, pwyswch \":\""
+	],
+	"To exit command line mode, press ESCAPE": [
+		"I adael y modd llinell orchymyn, pwyswch ESCAPE"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
+	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
+		"I drefnu'r nodiadau â llaw, rhaid newid y drefn i \"%s\" yn y ddewislen \"%s\" > \"%s\""
+	],
+	"To maximise/minimise the console, press \"tc\".": [
+		"I fwyhau/leihau'r consol, pwyswch \"tc\"."
+	],
+	"To move from one pane to another, press Tab or Shift+Tab.": [
+		"I symud o un cwarel i'r llall, pwyswch Tab neu Shift+Tab."
+	],
+	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
+		"I geisio dadgryptio'r eitemau hyn eto, rhedwch `e2ee decrypt --retry-failed-items`"
+	],
+	"To switch the profile, the app is going to restart.": [
+		"I newid y proffil, bydd yr ap yn ailgychwyn."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
+	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
+		"I weithio'n gywir, mae'r ap angen y caniatadau canlynol. Galluogwch nhw yng ngosodiadau eich ffôn, yn Apps > Joplin > Permissions"
+	],
+	"to-do": [
+		"tasg"
+	],
+	"To-do": [
+		"Tasg"
+	],
+	"to-do: %s": [
+		"tasg: %s"
+	],
+	"Toggle AI Chat": [
+		"Toglo Sgwrs AI"
+	],
+	"Toggle all notebooks": [
+		"Toglo pob llyfr nodiadau"
+	],
+	"Toggle comment": [
+		"Toglo sylw"
+	],
+	"Toggle development tools": [
+		"Toglo'r offer datblygu"
+	],
+	"Toggle editor layout": [
+		"Toglo cynllun y golygydd"
+	],
+	"Toggle editor plugin": [
+		"Toglo ategyn y golygydd"
+	],
+	"Toggle editor tab key navigation": [
+		"Toglo llywio â'r fysell tab yn y golygydd"
+	],
+	"Toggle editors": [
+		"Toglo golygyddion"
+	],
+	"Toggle external editing": [
+		"Toglo golygu allanol"
+	],
+	"Toggle menu bar": [
+		"Toglo'r bar dewislen"
+	],
+	"Toggle note history, keep notes for": [
+		"Toglo hanes nodiadau, cadw nodiadau am"
+	],
+	"Toggle note list": [
+		"Toglo'r rhestr nodiadau"
+	],
+	"Toggle own sort order": [
+		"Toglo trefn bersonol"
+	],
+	"Toggle plugin editor": [
+		"Toglo golygydd yr ategyn"
+	],
+	"Toggle safe mode": [
+		"Toglo'r modd diogel"
+	],
+	"Toggle sidebar": [
+		"Toglo'r bar ochr"
+	],
+	"Toggle sort order field": [
+		"Toglo'r maes trefnu"
+	],
+	"Toggle whiteboard / Markdown view": [
+		"Toglo golwg bwrdd gwyn / Markdown"
+	],
+	"Token has been copied to the clipboard!": [
+		"Mae'r tocyn wedi'i gopïo i'r clipfwrdd!"
+	],
+	"Tool not found: %s": [
+		"Offeryn heb ei ganfod: %s"
+	],
+	"Toolbar": [
+		"Bar offer"
+	],
+	"Tools": [
+		"Offer"
+	],
+	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
+		"Offer a gwasanaethau i'w datgelu i AI. Gall asiantau AI ddefnyddio'r offer hyn naill ai drwy'r panel sgwrsio nodiadau neu weinydd MCP Joplin (os yw wedi'i alluogi)."
+	],
+	"Total Size": [
+		"Cyfanswm maint"
+	],
+	"Total: %d/%d": [
+		"Cyfanswm: %d/%d"
+	],
+	"Trash": [
+		"Sbwriel"
+	],
+	"Try again": [
+		"Rhoi cynnig arall"
+	],
+	"TYPE": [
+		"MATH"
+	],
+	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
+		"Teipiwch `help [command]` am ragor o wybodaeth am orchymyn; neu teipiwch `help all` am yr wybodaeth defnydd lawn."
+	],
+	"Type `joplin help` for usage information.": [
+		"Teipiwch `joplin help` i gael gwybodaeth defnydd."
+	],
+	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
+		"Teipiwch deitl nodyn neu ran o'i gynnwys i neidio ato. Neu teipiwch # ac yna enw tag, neu @ ac yna enw llyfr nodiadau. Neu teipiwch : i chwilio am orchmynion."
+	],
+	"Type a note title to search for it.": [
+		"Teipiwch deitl nodyn i chwilio amdano."
+	],
+	"Type: %s.": [
+		"Math: %s."
+	],
+	"Typography, spellcheck, layout": [
+		"Teipograffeg, gwirio sillafu, cynllun"
+	],
+	"Unable to access the recording file.": [
+		"Methu cyrchu'r ffeil recordio."
+	],
+	"Unable to edit resource of type %s": [
+		"Methu golygu adnodd o'r math %s"
+	],
+	"Unable to share log data. Reason: %s": [
+		"Methu rhannu data'r log. Rheswm: %s"
+	],
+	"Unable to share note data. Reason: %s": [
+		"Methu rhannu data'r nodyn. Rheswm: %s"
+	],
+	"Unavailable on this platform": [
+		"Ddim ar gael ar y platfform hwn"
+	],
+	"Unchecked": [
+		"Heb ei dicio"
+	],
+	"Uncompleted to-dos on top": [
+		"Tasgau heb eu cwblhau ar y brig"
+	],
+	"Undo": [
+		"Dadwneud"
+	],
+	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
+		"Dadosodwch y rhaglen a'i gosod eto. Gwnewch yn siŵr eich bod yn creu copi wrth gefn yn gyntaf drwy allforio eich holl nodiadau fel JEX o'r rhaglen bwrdd gwaith."
+	],
+	"Unknown": [
+		"Anhysbys"
+	],
+	"Unknown file type": [
+		"Math anhysbys o ffeil"
+	],
+	"Unknown flag: %s": [
+		"Baner anhysbys: %s"
+	],
+	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
+		"Llwythwyd math anhysbys o eitem i lawr - uwchraddiwch Joplin i'r fersiwn ddiweddaraf"
+	],
+	"Unknown platform": [
+		"Platfform anhysbys"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
+	"Unknown size": [
+		"Maint anhysbys"
+	],
+	"Unlock": [
+		"Datgloi"
+	],
+	"Unordered list": [
+		"Rhestr heb drefn"
+	],
+	"Unpublish": [
+		"Dad-gyhoeddi"
+	],
+	"Unpublish \"%s\"": [
+		"Dad-gyhoeddi \"%s\""
+	],
+	"Unpublish note": [
+		"Dad-gyhoeddi nodyn"
+	],
+	"Unpublish notebook": [
+		"Dad-gyhoeddi llyfr nodiadau"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Yn dad-gyhoeddi nodyn o Joplin Server neu Joplin Cloud"
+	],
+	"Unshare": [
+		"Dad-rannu"
+	],
+	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
+		"Dad-rannu'r llyfr nodiadau \"%s\"? Gall hyn achosi i ddefnyddwyr eraill golli mynediad i'r llyfr nodiadau."
+	],
+	"Unshare this notebook? The recipients will no longer have access to its content.": [
+		"Dad-rannu'r llyfr nodiadau hwn? Ni fydd gan y derbynwyr fynediad i'w gynnwys mwyach."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Estyniad ffeil heb ei gefnogi. Disgwyliwyd: %s"
+	],
+	"Unsupported image type: %s": [
+		"Math o ddelwedd heb ei gefnogi: %s"
+	],
+	"Unsupported link or message: %s": [
+		"Dolen neu neges heb ei chefnogi: %s"
+	],
+	"Unsupported link or message: %s.\nError: %s": [
+		"Dolen neu neges heb ei chefnogi: %s.\nGwall: %s"
+	],
+	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
+		"Fformat allwedd gyhoeddus heb ei gefnogi. Gwiriwch fod Joplin wedi'i ddiweddaru i'r fersiwn ddiweddaraf a rhowch gynnig arall arni."
+	],
+	"Untitled": [
+		"Heb deitl"
+	],
+	"Update": [
+		"Diweddaru"
+	],
+	"Update available": [
+		"Diweddariad ar gael"
+	],
+	"Update it from Google Play": [
+		"Ei ddiweddaru o Google Play"
+	],
+	"Update it from the App Store": [
+		"Ei ddiweddaru o'r App Store"
+	],
+	"Update later": [
+		"Diweddaru nes ymlaen"
+	],
+	"Update profile": [
+		"Diweddaru proffil"
+	],
+	"Update total sizes": [
+		"Diweddaru cyfanswm meintiau"
+	],
+	"Updated": [
+		"Wedi'i ddiweddaru"
+	],
+	"Updated %s block": [
+		"Diweddarwyd bloc %s"
+	],
+	"updated date": [
+		"dyddiad diweddaru"
+	],
+	"Updated local items: %d.": [
+		"Eitemau lleol wedi'u diweddaru: %d."
+	],
+	"Updated note": [
+		"Nodyn wedi'i ddiweddaru"
+	],
+	"Updated remote items: %d.": [
+		"Eitemau pell wedi'u diweddaru: %d."
+	],
+	"Updated: ": [
+		"Diweddarwyd: "
+	],
+	"Updated: %d.": [
+		"Wedi'u diweddaru: %d."
+	],
+	"Updated: %s": [
+		"Diweddarwyd: %s"
+	],
+	"Updating...": [
+		"Wrthi'n diweddaru..."
+	],
+	"Upgrade": [
+		"Uwchraddio"
+	],
+	"Upgrade key": [
+		"Uwchraddio allwedd"
+	],
+	"Upgrade the sync target to the latest version.": [
+		"Uwchraddio'r targed cysoni i'r fersiwn ddiweddaraf."
+	],
+	"Upgrade to 100 GB": [
+		"Uwchraddio i 100 GB"
+	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
+	"Upload photo": [
+		"Llwytho ffoto i fyny"
+	],
+	"URL": [
+		"URL"
+	],
+	"Usage: %s": [
+		"Defnydd: %s"
+	],
+	"Use biometrics to secure access to the app": [
+		"Defnyddio biometreg i ddiogelu mynediad i'r ap"
+	],
+	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
+		"Defnyddio fformat rhestr hir. Y fformat yw ID, NOTE_COUNT (ar gyfer llyfr nodiadau), DATE, TODO_CHECKED (ar gyfer tasgau), TITLE"
+	],
+	"Use own sort order": [
+		"Defnyddio trefn bersonol"
+	],
+	"Use spell checker": [
+		"Defnyddio'r gwirydd sillafu"
+	],
+	"Use the arrows and page up/down to scroll the lists and text areas (including this console).": [
+		"Defnyddiwch y saethau a page up/down i sgrolio'r rhestrau a'r ardaloedd testun (gan gynnwys y consol hwn)."
+	],
+	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
+		"Defnyddiwch y saethau i symud eitemau'r cynllun. Pwyswch \"Escape\" i adael."
+	],
+	"Use the legacy Markdown editor": [
+		"Defnyddio'r hen olygydd Markdown"
+	],
+	"Use this title": [
+		""
+	],
+	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
+		"Defnyddiwch hwn i ailadeiladu'r mynegai chwilio os oes problem gyda chwilio. Gall gymryd amser hir yn dibynnu ar nifer y nodiadau."
+	],
+	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
+		"Defnyddiwch eich biometreg i ddiogelu mynediad i'ch rhaglen. Gallwch ei osod yn nes ymlaen yn y Gosodiadau."
+	],
+	"Used": [
+		"Wedi'i ddefnyddio"
+	],
+	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
+		"Yn cael ei ddefnyddio ar gyfer y rhan fwyaf o destun yn y golygydd markdown. Os na chaiff ei ganfod, defnyddir ffont cyfraneddol (lled amrywiol) generig."
+	],
+	"Used where a fixed width font is needed to lay out text legibly (e.g. tables, checkboxes, code). If not found, a generic monospace (fixed width) font is used.": [
+		"Yn cael ei ddefnyddio lle mae angen ffont lled sefydlog i osod testun yn ddarllenadwy (e.e. tablau, blychau ticio, cod). Os na chaiff ei ganfod, defnyddir ffont unlled (lled sefydlog) generig."
+	],
+	"User deletions": [
+		"Dileadau defnyddwyr"
+	],
+	"Users": [
+		"Defnyddwyr"
+	],
+	"Valid": [
+		"Dilys"
+	],
+	"Vector search is not available on this platform": [
+		"Nid yw chwilio fector ar gael ar y platfform hwn"
+	],
+	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"Nid yw chwilio fector ar gael ar y platfform hwn (nid yw'r estyniad sqlite-vec wedi'i lwytho)."
+	],
+	"Verify public key": [
+		""
+	],
+	"Verify your identity": [
+		"Gwirio pwy ydych chi"
+	],
+	"View": [
+		"Gweld"
+	],
+	"View mode": [
+		"Modd gweld"
+	],
+	"View OCR text": [
+		"Gweld testun OCR"
+	],
+	"View on map": [
+		"Gweld ar fap"
+	],
+	"View them now": [
+		"Eu gweld nawr"
+	],
+	"Viewer": [
+		"Gwyliwr"
+	],
+	"Viewer and Rich Text Editor font family": [
+		"Teulu ffont y Gwyliwr a'r Golygydd Testun Cyfoethog"
+	],
+	"Viewer font size": [
+		"Maint ffont y gwyliwr"
+	],
+	"Viewing": [
+		"Gweld"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
+	],
+	"Vim": [
+		"Vim"
+	],
+	"Voice recorder": [
+		"Recordydd llais"
+	],
+	"Voice typing language files (URL)": [
+		"Ffeiliau iaith teipio â llais (URL)"
+	],
+	"Voice typing...": [
+		"Teipio â llais..."
+	],
+	"Voice typing: Glossary": [
+		"Teipio â llais: Geirfa"
+	],
+	"Waiting for authorisation...": [
+		"Yn aros am awdurdodiad..."
+	],
+	"Waiting: Notebook %s from %s": [
+		"Yn aros: llyfr nodiadau %s gan %s"
+	],
+	"Warning": [
+		"Rhybudd"
+	],
+	"Warning:": [
+		"Rhybudd:"
+	],
+	"Warning: not all resources shown for performance reasons (limit: %s).": [
+		"Rhybudd: nid yw pob adnodd yn cael ei ddangos am resymau perfformiad (terfyn: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
+	],
+	"We have a system for reporting and removing problematic plugins.": [
+		"Mae gennym system ar gyfer adrodd am ategion problemus a'u tynnu."
+	],
+	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
+		"Rydym yn marcio ategion a ddatblygwyd gan aelodau dibynadwy o gymuned Joplin fel rhai \"a argymhellir\"."
+	],
+	"Web Clipper": [
+		"Web Clipper"
+	],
+	"WebDAV": [
+		"WebDAV"
+	],
+	"WebDAV password": [
+		"Cyfrinair WebDAV"
+	],
+	"WebDAV URL": [
+		"URL WebDAV"
+	],
+	"WebDAV username": [
+		"Enw defnyddiwr WebDAV"
+	],
+	"Website and documentation": [
+		"Gwefan a dogfennaeth"
+	],
+	"WebView package: %s": [
+		"Pecyn WebView: %s"
+	],
+	"WebView version: %s": [
+		"Fersiwn WebView: %s"
+	],
+	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
+		"Croeso i Joplin!\n\nTeipiwch `:help shortcuts` am y rhestr o lwybrau byr bysellfwrdd, neu `:help` yn unig am wybodaeth defnydd.\n\nEr enghraifft, i greu llyfr nodiadau pwyswch `mb`; i greu nodyn pwyswch `mn`."
+	],
+	"Welcome!": [
+		"Croeso!"
+	],
+	"What are plugins?": [
+		"Beth yw ategion?"
+	],
+	"When creating a new note:": [
+		"Wrth greu nodyn newydd:"
+	],
+	"When creating a new to-do:": [
+		"Wrth greu tasg newydd:"
+	],
+	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
+		"Pan fydd wedi'i alluogi, gall ategion a nodweddion mewnol ddefnyddio modelau AI i gynhyrchu neu ddadansoddi testun."
+	],
+	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
+		"Pan fydd wedi'i alluogi, mae'n gofyn i'r delweddau yn y nodyn gael eu trawsgrifio gyda gwasanaeth trawsgrifio o ansawdd uwch ar y gweinydd. Angen cysoni gyda chopi o'r ap bwrdd gwaith."
+	],
+	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
+		"Pan fydd wedi'i alluogi, mae tablau'n cael eu rendro fel teclyn rhyngweithiol yn y golygydd. Analluogwch hwn os yw'n well gennych olygu tablau fel Markdown crai."
+	],
+	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
+		"Pan fydd wedi'i alluogi, bydd y rhaglen yn sganio eich atodiadau ac yn echdynnu'r testun ohonynt. Bydd hyn yn caniatáu i chi chwilio am destun yn yr atodiadau hyn."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
+	"Window unresponsive.": [
+		"Nid yw'r ffenestr yn ymateb."
+	],
+	"Words": [
+		"Geiriau"
+	],
+	"y": [
+		"i"
+	],
+	"Y": [
+		"I"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
+	],
+	"yes": [
+		"ie"
+	],
+	"Yes": [
+		"Ie"
+	],
+	"You are about to attach a large image (%dx%d pixels). Would you like to resize it down to %d pixels before attaching it?": [
+		"Rydych ar fin atodi delwedd fawr (%dx%d picsel). Hoffech chi ei lleihau i %d picsel cyn ei hatodi?"
+	],
+	"You are logged in into Joplin Cloud, you can leave this screen now.": [
+		"Rydych wedi mewngofnodi i Joplin Cloud. Gallwch adael y sgrin hon nawr."
+	],
+	"You are now logged into your account.": [
+		"Rydych bellach wedi mewngofnodi i'ch cyfrif."
+	],
+	"You are now using the latest version of the Markdown editor.": [
+		"Rydych bellach yn defnyddio'r fersiwn ddiweddaraf o'r golygydd Markdown."
+	],
+	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
+		"Rydych yn rhedeg fersiwn Intel o Joplin ar brosesydd Apple Silicon. Llwythwch y fersiwn Apple Silicon i lawr i gael perfformiad gwell."
+	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Gallwch gysoni eich nodiadau gan ddefnyddio Joplin Cloud, sydd hefyd yn rhoi mynediad i nodweddion sy'n benodol i Joplin megis cyhoeddi nodiadau neu gydweithio ar lyfrau nodiadau gydag eraill."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
+	"You currently have no notebooks.": [
+		"Nid oes gennych unrhyw lyfrau nodiadau ar hyn o bryd."
+	],
+	"You do not have any installed plugin.": [
+		"Nid oes gennych unrhyw ategyn wedi'i osod."
+	],
+	"You have unsaved tag changes. Discard them?": [
+		"Mae gennych newidiadau i dagiau heb eu cadw. Eu taflu?"
+	],
+	"You may also type `status` for more information.": [
+		"Gallwch hefyd deipio `status` am ragor o wybodaeth."
+	],
+	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
+		"Gallwch ddefnyddio'r offeryn isod i ail-amgryptio eich data, er enghraifft os ydych yn gwybod bod rhai o'ch nodiadau wedi'u hamgryptio â dull amgryptio hen ffasiwn."
+	],
+	"You switched notes while the request was running; edits were not applied. Try again.": [
+		"Fe wnaethoch newid nodyn tra oedd y cais yn rhedeg; ni roddwyd y golygiadau ar waith. Rhowch gynnig arall arni."
+	],
+	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
+		"Methwyd cysylltu â Joplin Cloud. Gwiriwch eich manylion mewngofnodi a rhowch gynnig arall arni. Gwall:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
+	"Your account doesn't have access to this feature": [
+		"Nid oes gan eich cyfrif fynediad i'r nodwedd hon"
+	],
+	"Your choice: ": [
+		"Eich dewis: "
+	],
+	"Your data is going to be re-encrypted and synced again.": [
+		"Bydd eich data'n cael ei ail-amgryptio a'i gysoni eto."
+	],
+	"Your Joplin Cloud credentials are invalid, please login.": [
+		"Mae eich manylion Joplin Cloud yn annilys, mewngofnodwch."
+	],
+	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
+		"Defnyddir eich prif gyfrinair i ddiogelu gwybodaeth sensitif. Yn benodol, fe'i defnyddir i amgryptio eich nodiadau pan fydd amgryptio pen-i-ben (E2EE) wedi'i alluogi, neu i rannu ac amgryptio nodiadau gyda rhywun sydd ag E2EE wedi'i alluogi."
+	],
+	"Your note will be sent to the configured AI provider (%s).": [
+		"Bydd eich nodyn yn cael ei anfon at y darparwr AI a ffurfweddwyd (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
+		""
+	],
+	"Your password is needed to decrypt some of your data.": [
+		"Mae angen eich cyfrinair i ddadgryptio rhywfaint o'ch data."
+	],
+	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
+		"Mae angen eich cyfrinair i ddadgryptio rhywfaint o'ch data. Teipiwch `:e2ee decrypt` i'w osod."
+	],
+	"Your version: %s": [
+		"Eich fersiwn: %s"
+	],
+	"Zoom In": [
+		"Chwyddo i mewn"
+	],
+	"Zoom Out": [
+		"Chwyddo allan"
+	],
+	"— now viewing: %s —": [
+		"— yn gweld nawr: %s —"
+	]
+}

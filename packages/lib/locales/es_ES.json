@@ -3,18 +3,34 @@
 		"A «%s» le falta la propiedad requerida de «%s»."
 	],
 	"%d card": [
+		"%d tarjeta",
+		"%d tarjetas"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		"",
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
+	"%d connection": [
+		"%d conexión",
+		"%d conexiones"
 	],
 	"%d day": [
 		"%d día",
 		"%d días"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"Se han aplicado %d modificaciones; %d no se han podido aplicar automáticamente."
 	],
 	"%d edit(s) applied.": [
-		""
+		"Se han aplicado %d modificaciones."
 	],
 	"%d GB": [
 		"%d GB"
@@ -26,6 +42,14 @@
 		"%d hora",
 		"%d horas"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -35,6 +59,14 @@
 	"%d minute": [
 		"%d minuto",
 		"%d minutos"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"%d nota en la libreta",
+		"%d notas en la libreta"
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d nota coincide con este patrón. ¿Eliminarlo?",
@@ -48,13 +80,16 @@
 		"%d foto(s) tomada(s)"
 	],
 	"%d sections found": [
-		""
+		"%d secciones encontradas"
 	],
 	"%s": [
 		"%s"
 	],
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
 		"%s (%s) no se ha podido subir: %s"
@@ -65,11 +100,17 @@
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
 	"%s (pre-release)": [
 		"%s (prelanzamiento)"
 	],
 	"%s - Copy": [
 		"%s - Copiar"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -84,7 +125,7 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s añadido a la barra de herramientas"
 	],
 	"%s cannot be greater than %s": [
 		"%s no puede ser mayor que %s"
@@ -95,20 +136,37 @@
 	"%s from %s": [
 		"%s de %s"
 	],
-	"%s input / %s output tokens used.": [
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
 		""
+	],
+	"%s input / %s output tokens used.": [
+		"Se han utilizado %s tokens de entrada y %s tokens de salida."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"%s no está optimizado para sincronizar muchos archivos pequeños, por lo que la sincronización inicial será lenta."
 	],
+	"%s moved down": [
+		"%s se ha desplazado hacia abajo"
+	],
 	"%s moved up": [
-		""
+		"%s se ha desplazado hacia arriba"
 	],
 	"%s must be a valid whole number": [
 		"%s debe ser un número entero válido"
 	],
+	"%s removed from toolbar": [
+		"%s eliminado de la barra de herramientas"
+	],
 	"%s tab opened": [
 		"%s pestaña abierta"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -153,11 +211,14 @@
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(Cancelado)"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(vacío — doble clic para editar)"
 	],
 	"(empty)": [
-		""
+		"(vacío)"
 	],
 	"(In plugin: %s)": [
 		"(En plugin: %s)"
@@ -165,20 +226,35 @@
 	"(level %d)": [
 		"(Nivel %d)"
 	],
+	"(no message)": [
+		"(sin mensaje)"
+	],
+	"(no title)": [
+		"(sin título)"
+	],
 	"(None)": [
 		"(Ninguno)"
 	],
 	"(Read-only)": [
 		"(Solo lectura)"
 	],
+	"(untitled)": [
+		"(sin título)"
+	],
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
 	],
 	"(You may disable this prompt in the options)": [
 		"(Puede desactivar este aviso en las opciones)"
 	],
 	"+ Group": [
-		""
+		"+ Grupo"
+	],
+	"+ Text": [
+		"+ Texto"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- Cámara: permite tomar una foto y adjuntarla a una nota."
@@ -189,11 +265,15 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- Almacenamiento: Permite adjuntar archivos a las notas y habilitar la sincronización con el sistema de archivos."
 	],
+	"1 day": [
+		"1 día",
+		"%d días"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"Prueba gratuita de 14 días. Cancela en cualquier momento durante el periodo de prueba y no se te cobrará nada."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
-		"<tag-command> Puede ser \"\"add\", \"remove\", \"list\", o \"notetags\" para asignar o eliminar [tag] de [note], para enumerar notas asociadas con [tag] o para enumerar etiquetas asociadas con [note]. El comando `tag list` se puede usar para enumerar todas las etiquetas (use -l para la opción larga)."
+		"<tag-command> puede ser «add», «remove», «list», o «notetags» para asignar o eliminar [tag] de [note], para enumerar notas asociadas con [tag] o para enumerar etiquetas asociadas con [note]. El comando `tag list` se puede usar para enumerar todas las etiquetas (usa -l para la opción larga)."
 	],
 	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
 		"<todo-command> puede ser «toggle» o «clear». Usa «toggle» para cambiar la tarea dada entre estado completado y sin completar. (Si el objetivo es una nota regular se convertirá en una tarea). Usa «clear» para convertir la tarea a una nota normal."
@@ -210,8 +290,11 @@
 	"A new update (%s) is available": [
 		"Una nueva actualización (%s) está disponible"
 	],
-	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"Un atajo de teclado válido para todo el sistema que activa o desactiva la ventana de Joplin. Funciona incluso cuando Joplin no tiene el foco. Ejemplo: Comando o Control + Mayús + J. Déjalo en blanco para desactivarlo."
 	],
 	"A3": [
 		"A3"
@@ -253,19 +336,19 @@
 		"Aceptando compartir..."
 	],
 	"Access denied: Please check your username and password": [
-		"Acceso denegado: Por favor, compruebe su nombre de usuario y contraseña"
+		"Acceso denegado: Por favor, comprueba tu nombre de usuario y contraseña"
 	],
 	"Access denied: Please re-enter your password and/or username": [
-		"Acceso denegado: Por favor, vuelva a introducir su contraseña y/o nombre de usuario"
+		"Acceso denegado: Vuelve a introducir tu contraseña y/o nombre de usuario"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"Accede a tus notas desde cualquier navegador web en %s."
 	],
 	"Accessible": [
-		""
+		"Accesible"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"El modo accesible guarda información adicional, lo que permite crear archivos PDF accesibles. Aumenta el tamaño de la base de datos en aproximadamente 10-20 KB por página."
 	],
 	"Account": [
 		"Cuenta"
@@ -288,8 +371,11 @@
 	"Actual Size": [
 		"Tamaño Original"
 	],
+	"Add a group": [
+		"Añadir un grupo"
+	],
 	"Add a text card": [
-		""
+		"Añadir una tarjeta de texto"
 	],
 	"Add body": [
 		"Añadir cuerpo"
@@ -301,7 +387,7 @@
 		"Añadir nuevo"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Añadir una nota a la pizarra..."
 	],
 	"Add or remove tags:": [
 		"Agregar o eliminar etiquetas:"
@@ -325,11 +411,15 @@
 		"Añadir a la nota"
 	],
 	"Added %d word": [
-		"",
-		""
+		"Añadida %d palabra",
+		"Añadida %d palabras"
 	],
 	"Added new: %s": [
 		"Añadido nuevo: %s"
+	],
+	"Added tag: %s": [
+		"Etiqueta añadida: %s",
+		"Etiquetas añadidas: %s"
 	],
 	"Adds tag": [
 		"Añade etiqueta"
@@ -350,19 +440,22 @@
 		"Herramientas avanzadas"
 	],
 	"AI": [
-		""
+		"IA"
 	],
 	"AI Chat": [
-		""
+		"Chat con IA"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"Las funciones de IA están deshabilitadas. Actívalas en Configuración → IA."
+	],
+	"AI is disabled": [
+		"La IA está deshabilitada"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"La IA funciona en modo de calidad reducida: se ha superado el límite mensual. Los créditos se reponen cada 30 días, o bien puedes"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"El uso de la IA ha superado tu límite mensual; las respuestas se generan con un modelo de calidad reducida. Los créditos se reponen cada 30 días de forma continua. Compra más en %s."
 	],
 	"all": [
 		"todo"
@@ -371,10 +464,13 @@
 		"Todos los datos, incluyendo notas, libretas y etiquetas, serán borrados."
 	],
 	"All item sync failures have been marked as \"ignored\".": [
-		"Todos los errores de sincronización de elementos se han marcado como \"ignorados\"."
+		"Todos los errores de sincronización de elementos se han marcado como «ignorados»."
 	],
 	"All notes": [
 		"Todas las notas"
+	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		"Todas las notas asociadas a esta etiqueta se mantendrán, pero la etiqueta se eliminará de todas las notas."
 	],
 	"All potential ports are in use - please report the issue at %s": [
 		"Todos los puertos potenciales están en uso - por favor informe del problema en %s"
@@ -382,29 +478,62 @@
 	"All shared folders:": [
 		"Todas las carpetas compartidas:"
 	],
+	"Allow creating notebooks": [
+		"Permitir la creación de libretas"
+	],
+	"Allow creating notes": [
+		"Permitir la creación de notas"
+	],
 	"Allow editing tags on notes": [
-		""
+		"Permitir editar etiquetas en notas"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"Permitir editar la nota actual (solo panel de chat)"
+	],
+	"Allow listing notebooks": [
+		"Permitir la publicación de libretas"
 	],
 	"Allow listing tags": [
+		"Permitir el uso de etiquetas en las listas"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"Permitir la lectura de imágenes"
+	],
+	"Allow reading notes": [
+		"Permitir la lectura de notas"
 	],
 	"Allow remote AI providers": [
-		""
+		"Permitir proveedores de IA remotos"
+	],
+	"Allow searching notes": [
+		"Permitir la búsqueda en las notas"
 	],
 	"Allow semantic search of notes": [
+		"Permitir la búsqueda semántica de notas"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"Permitir deshacer las notas"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Permitir la actualización de notas"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
-		"Permite depurar plugins móviles. Consulte %s para obtener más detalles."
+		"Permite depurar plugins móviles. Consulta %s para obtener más detalles."
 	],
 	"Already have an account? Log in": [
-		""
+		"¿Ya tienes una cuenta? Inicia sesión"
 	],
 	"Also displays unset and hidden config variables.": [
 		"También muestra variables no configuradas u ocultas."
@@ -428,10 +557,10 @@
 		"Redimensionar siempre"
 	],
 	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
-		"Libreta ambigua \"%s\". por favor, utilice el id de la libreta en su lugar- pulse \"ti\" para ver el id abreviado o utilice $b para la libreta seleccionada en ese momento"
+		"Libreta ambigua «%s». Por favor, utiliza el id de la libreta en su lugar. Pulsa «ti» para ver el id abreviado o usa $b para la libreta seleccionada en ese momento"
 	],
 	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
-		"Libreta \"%s\" es ambigua. Utilice el id abreviado - presione \"ti\" para ver el id abreviado de la libreta"
+		"Libreta «%s» es ambigua. Utiliza el id abreviado - presiona «ti» para ver el id abreviado de la libreta"
 	],
 	"An autosaved drawing was found. Attach a copy of it to the note?": [
 		"Se ha encontrado un dibujo autoguardado. ¿Adjuntar una copia a la nota?"
@@ -446,13 +575,13 @@
 		"Nivel de API de Android: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
 		"Cualquier correo electrónico enviado a esta dirección se convertirá en una nota y se añadirá a tu colección. La nota se guardará en la libreta Bandeja de entrada"
 	],
 	"API key": [
-		""
+		"Clave API"
 	],
 	"Appearance": [
 		"Apariencia"
@@ -460,17 +589,23 @@
 	"Application": [
 		"Aplicación"
 	],
+	"Applications": [
+		"Aplicaciones"
+	],
 	"Apply": [
 		"Aplicar"
 	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
-		"¿Está seguro de que desea restaurar el diseño predeterminado de la barra de herramientas?\nEsto no se puede deshacer."
+		"¿Estás seguro de que quieres restaurar el diseño predeterminado de la barra de herramientas?\nEsto no se puede deshacer."
 	],
 	"Are you sure you want to delete all history for this note? This cannot be undone.": [
 		"¿Estás seguro de que quieres borrar todo el historial de esta nota? Esto no se puede deshacer."
 	],
 	"Are you sure you want to renew the authorisation token?": [
-		"¿Está seguro de que desea renovar el token de autorización?"
+		"¿Estás seguro que quieres renovar el token de autorización?"
 	],
 	"Are you sure you want to return to the default layout? The current layout configuration will be lost.": [
 		"¿Estás seguro de que quieres volver al diseño predeterminado? La configuración de diseño actual se perderá."
@@ -481,20 +616,23 @@
 	"Aritim Dark": [
 		"Aritim Oscuro"
 	],
+	"Arrow at source": [
+		"Flecha en el origen"
+	],
 	"Arrow at target": [
-		""
+		"Flecha al objetivo"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"Pregunta sobre esta nota o solicita un cambio…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"Pregunta sobre esta nota o solicita cambios. Selecciona primero el texto en el editor para limitar la solicitud a esa selección."
 	],
 	"Associated tags:": [
 		"Etiquetas asociadas:"
 	],
 	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
-		"En la actualidad, Joplin Web solo se puede abrir en una pestaña a la vez. Por favor, cierre la otra instancia de Joplin."
+		"En la actualidad, Joplin Web solo se puede abrir en una pestaña a la vez. Por favor, cierra la otra instancia de Joplin."
 	],
 	"Attach": [
 		"Adjuntar"
@@ -523,6 +661,9 @@
 	"Attachment download behaviour": [
 		"Comportamiento de descarga de adjuntos"
 	],
+	"Attachment: %s. Size: %s": [
+		"Adjunto: %s. Tamaño: %s"
+	],
 	"Attachments": [
 		"Adjuntos"
 	],
@@ -530,13 +671,16 @@
 		"Adjuntos que no se han podido descargar"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"Atención: Una vez restablecida tu contraseña, ya no podrás descifrar ningún dato cifrado con tu contraseña actual. Además, se anulará el acceso a todos las libretas compartidas que estén cifradas, por lo que deberás pedir al propietario de la libreta que vuelva a compartirla contigo."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"Atención: Si cambias esta ubicación, asegúrate de copiar todo tu contenido antes de sincronizar, de lo contrario, ¡se eliminarán todos los archivos! Consulte las preguntas frecuentes para obtener más detalles: %s"
 	],
 	"Authentication was not completed (did not receive an authentication token).": [
 		"La autenticación no se ha completado (no se ha recibido un token de autenticación)."
+	],
+	"Authorisation required": [
+		"Se requiere autorización"
 	],
 	"Authorisation token:": [
 		"Token de autorización:"
@@ -546,9 +690,6 @@
 	],
 	"Auto": [
 		"Automático"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"Añadir automáticamente las cuentas deshabilitadas para su eliminación"
@@ -568,17 +709,23 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"Eliminar automáticamente notas en la papelera después de varios días"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"Cambiar automáticamente el tema para que coincida con el tema del sistema"
 	],
+	"Available": [
+		"Disponible"
+	],
 	"Back": [
-		"Retroceder"
+		"Atrás"
 	],
 	"Back to %s": [
-		""
+		"Volver a %s"
 	],
 	"Base URL": [
-		""
+		"URL Base"
 	],
 	"Basic": [
 		"Básico"
@@ -586,11 +733,17 @@
 	"Beta": [
 		"Beta"
 	],
+	"Bidirectional": [
+		"Bidireccional"
+	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"Facturación anual (%s por usuario y año, respectivamente)."
 	],
 	"Block code": [
 		"Código de bloque"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Negrita"
@@ -608,7 +761,7 @@
 		"Lista con Viñetas"
 	],
 	"buy more credits": [
-		""
+		"comprar más créditos"
 	],
 	"by %s": [
 		"por %s"
@@ -632,7 +785,7 @@
 		"Cancelar"
 	],
 	"Cancelling background synchronisation... Please wait.": [
-		"Cancelando sincronización en segundo plano... Por favor espere."
+		"Cancelando la sincronización en segundo plano... Por favor, espera."
 	],
 	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
 		"Al cancelar, se descartará la grabación. Esto no se puede deshacer. ¿Estás seguro de que quieres continuar?"
@@ -641,16 +794,22 @@
 		"Cancelando..."
 	],
 	"Cancelling... Please wait.": [
-		"Cancelando... Por favor espere."
+		"Cancelando... Por favor, espera."
 	],
 	"Cannot access %s": [
 		"No se ha podido acceder a %s"
 	],
+	"Cannot change a locked note": [
+		"No se puede cambiar una nota bloqueada"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"No se puede cambiar una nota bloqueada mientras la sesión está bloqueada"
 	],
 	"Cannot change encrypted item": [
 		"No se puede cambiar un elemento cifrado"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"No se puede convertir la nota bloqueada: «%s»"
 	],
 	"Cannot convert read-only item: \"%s\"": [
 		"No se puede convertir el elemento de solo lectura: «%s»."
@@ -686,19 +845,25 @@
 		"No se ha podido actualizar el token: faltan datos de autenticación. Reiniciar la sincronización podría solucionar el problema."
 	],
 	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
-		"No se puede guardar %s \"%s\" porque es más pesado que el límite permitido (%s)"
+		"No se puede guardar %s «%s» porque es más pesado que el límite permitido (%s)"
 	],
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
-		"No se puede guardar %s \"%s\" porque es más pesado que el límite permitido (%s)"
+		"No se puede guardar %s «%s» porque es más pesado que el límite permitido (%s)"
+	],
+	"Cannot share": [
+		"No se puede compartir"
 	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"No se puede compartir la libreta cifrada con el destinatario %s porque este no ha habilitado el cifrado de extremo a extremo. Puede hacerlo desde la pantalla Configuración > Cifrado."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"Distingue entre mayúsculas y minúsculas"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"Ahora, algunos formatos de Markdown se muestran de forma predeterminada en el editor. Por ejemplo, **negrita** aparecerá como texto en negrita. Puedes cambiar este comportamiento en la sección «Editor» de la configuración."
 	],
 	"Change application layout": [
 		"Cambiar el diseño de la aplicación"
@@ -706,11 +871,20 @@
 	"Change language": [
 		"Cambiar idioma"
 	],
+	"Change master password": [
+		"Cambiar la contraseña maestra"
+	],
+	"Change note lock password": [
+		"Cambiar la contraseña del bloqueo de nota"
+	],
 	"Change ratio": [
 		"Relación de cambio"
 	],
 	"Change shortcut for \"%s\"": [
-		"Cambiar el atajo para \"%s\""
+		"Cambiar el atajo para «%s»"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Caracteres"
@@ -718,8 +892,11 @@
 	"Characters excluding spaces": [
 		"Caracteres excluyendo espacios"
 	],
+	"Chat message": [
+		"Mensaje de chat"
+	],
 	"Chat provider": [
-		""
+		"Proveedor de chat"
 	],
 	"Check": [
 		"Comprobar"
@@ -727,14 +904,23 @@
 	"Check elements to display in the toolbar": [
 		"Verifica los elementos que se van a mostrar en la barra de herramientas"
 	],
+	"Check for updates": [
+		"Buscar actualizaciones"
+	],
 	"Check for updates...": [
 		"Comprobar actualizaciones..."
 	],
 	"Check synchronisation configuration": [
 		"Comprobar configuración de la sincronización"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Casilla de verificación"
+	],
+	"Checkbox completion": [
+		"Rellenado de casillas de verificación"
 	],
 	"Checkbox list": [
 		"Lista de casillas de verificación"
@@ -742,14 +928,17 @@
 	"Checked": [
 		"Comprobado"
 	],
+	"Checking...": [
+		"Comprobando..."
+	],
 	"Checking... Please wait.": [
-		"Comprobando... Por favor espere."
+		"Comprobando... Por favor, espera."
 	],
 	"Chinese/Japanese/Korean characters": [
 		"Caracteres chinos/japoneses/coreanos"
 	],
 	"Choose an option": [
-		"Seleccione una opción"
+		"Seleccionar una opción"
 	],
 	"Chrome Web Store": [
 		"Chrome Web Store"
@@ -764,19 +953,19 @@
 		"Borrar búsqueda"
 	],
 	"Clears the console output.": [
-		""
+		"Limpia la salida de la consola."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
-		"Haga clic en «%s» para restaurar la nota. Será copiada en la libreta «%s». La versión actual de la nota no se reemplazará ni se modificará."
+		"Haz clic en «%s» para restaurar la nota. Será copiada en la libreta «%s». La versión actual de la nota no se reemplazará ni se modificará."
 	],
 	"Click \"start\" to attach a new voice memo to the note.": [
-		"Haga clic en \"iniciar\" para adjuntar una nueva nota de voz a la nota."
+		"Haz clic en «iniciar» para adjuntar una nueva nota de voz a la nota."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"Haz clic en el icono del ojo de la barra de herramientas para cambiar al editor Markdown y corregir el JSON manualmente."
 	],
 	"Click to add tags...": [
-		"Haga clic aquí para agregar etiquetas..."
+		"Haz clic aquí para agregar etiquetas..."
 	],
 	"Client ID: %s": [
 		"ID del Cliente: %s"
@@ -797,7 +986,7 @@
 		"Cerrar menú lateral"
 	],
 	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
-		"Cierre la aplicación, luego elimine su perfil en \"%s\" y vuelva a iniciar la aplicación. Asegúrate de crear una copia de seguridad primero exportando todas tus notas como JEX."
+		"Cierra la aplicación, luego elimina tu perfil en «%s» y vuelve a iniciar la aplicación. Asegúrate de crear una copia de seguridad primero exportando todas tus notas como JEX."
 	],
 	"Close Window": [
 		"Cerrar Ventana"
@@ -806,7 +995,7 @@
 		"Cerrando sesión..."
 	],
 	"Cmd-click to open": [
-		"Cmd-haga clic para abrir"
+		"Cmd-haz clic para abrir"
 	],
 	"Cmd-click to open: %s": [
 		"Cmd-clic para abrir: %s"
@@ -839,7 +1028,7 @@
 		"Próximas alarmas"
 	],
 	"Comma-separated list of paths to directories to load the certificates from, or path to individual cert files. For example: /my/cert_dir, /other/custom.pem. Note that if you make changes to the TLS settings, you must save your changes before clicking on \"Check synchronisation configuration\".": [
-		"Lista separada por comas de rutas de acceso a directorios desde los que cargar los certificados, o ruta de acceso a archivos de certificado individuales. Por ejemplo: /my/cert_dir, /other/custom.pem. Tenga en cuenta que si realiza cambios en la configuración de TLS, debe guardar los cambios antes de hacer clic en \"Comprobar configuración de sincronización\"."
+		"Lista separada por comas de rutas de acceso a directorios desde los que cargar los certificados, o ruta de acceso a archivos de certificado individuales. Por ejemplo: /my/cert_dir, /other/custom.pem. Ten en cuenta que si realizas cambios en la configuración de TLS, deberás guardar los cambios antes de hacer clic en «Comprobar configuración de sincronización»."
 	],
 	"command": [
 		"comando"
@@ -899,7 +1088,7 @@
 		"Confirmar"
 	],
 	"Confirm credentials": [
-		""
+		"Confirmar credenciales"
 	],
 	"Confirm password cannot be empty": [
 		"La contraseña de confirmación no puede estar vacía"
@@ -919,11 +1108,11 @@
 	"Conflicts (attachments)": [
 		"Conflictos (archivos adjuntos)"
 	],
-	"Connect to Joplin Cloud": [
-		"Conéctese a Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Conéctate usando la cuenta de tu organización"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Facturación consolidada"
@@ -941,6 +1130,9 @@
 	"Continue": [
 		"Continuar"
 	],
+	"Continue?": [
+		"¿Continuar?"
+	],
 	"Control character": [
 		"Carácter de control"
 	],
@@ -948,7 +1140,7 @@
 		"Conviértelo"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"Convierte esta tarjeta en una nota de Joplin"
 	],
 	"Convert to Markdown": [
 		"Convertir a Markdown"
@@ -961,6 +1153,9 @@
 	],
 	"Converting speech to text...": [
 		"Convertir voz en texto..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"Copia un enlace en formato Markdown a este archivo adjunto"
 	],
 	"Copy": [
 		"Copiar"
@@ -1000,16 +1195,19 @@
 		"Copiar información de la versión"
 	],
 	"Could not authorise application:\n\n%s\n\nPlease try again.": [
-		"No se pudo autorizar la aplicación:\n\n%s\n\nPor favor, vuelva a intentarlo."
+		"No se pudo autorizar la aplicación:\n\n%s\n\nPor favor, vuelve a intentarlo."
 	],
 	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
-		"No se pudo conectar al servidor Joplin. Compruebe las opciones de sincronización en la pantalla de configuración. El error completo fue:\n\n%s"
+		"No se ha podido conectar a Joplin Server. Comprueba las opciones de sincronización en la pantalla de configuración. El mensaje de error completo era:\n\n%s"
 	],
 	"Could not connect to plugin repository.": [
 		"No se ha podido conectar con el repositorio de plugins."
 	],
 	"Could not convert notes to Markdown: %s": [
 		"No se pudieron convertir las notas a Markdown: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"No se pudo exportar las notas: %s"
@@ -1018,7 +1216,7 @@
 		"No se pudo instalar el plugin: %s"
 	],
 	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
-		"No se pudo responder a la invitación. Inténtalo de nuevo o consulta con el propietario del a libreta si aún la comparte.\n\nEl error fue: \"%s\""
+		"No se pudo responder a la invitación. Inténtalo de nuevo o consulta con el propietario del a libreta si aún la comparte.\n\nEl error fue: «%s»"
 	],
 	"Could not switch profile: %s": [
 		"No se pudo cambiar el perfil: %s"
@@ -1027,10 +1225,10 @@
 		"No se pudo actualizar la clave maestra: %s"
 	],
 	"Could not verify the share status of this notebook - aborting. Please try again when you are connected to the internet.": [
-		"No se ha podido verificar el estado de compartición de esta libreta - abortando. Por favor, inténtelo de nuevo cuando esté conectado a Internet."
+		"No se ha podido verificar el estado de uso compartido de esta libreta; se cancela la operación. Inténtalo de nuevo cuando estés conectado a Internet."
 	],
 	"Could not verify your identity: %s": [
-		"No se ha podido verificar su identidad: %s"
+		"No se ha podido verificar tu identidad: %s"
 	],
 	"Create": [
 		"Crear"
@@ -1039,13 +1237,13 @@
 		"Cree una nueva libreta en una libreta principal."
 	],
 	"Create a notebook": [
-		"Crea una libreta"
+		"Crear una libreta"
 	],
 	"Create accessible document": [
-		""
+		"Crear un documento accesible"
 	],
 	"Create new notebook": [
-		"Crea una nueva libreta"
+		"Crear una nueva libreta"
 	],
 	"Create new profile...": [
 		"Crear nuevo perfil..."
@@ -1054,10 +1252,13 @@
 		"Crear nota"
 	],
 	"Create notebook": [
-		"Crea libreta"
+		"Crear libreta"
 	],
 	"Create user": [
 		"Crear usuario"
+	],
+	"Create whiteboard": [
+		"Crear pizarra"
 	],
 	"Created": [
 		"Creado"
@@ -1070,6 +1271,12 @@
 	],
 	"Created locally": [
 		"Creado localmente"
+	],
+	"Created note: %s": [
+		"Nota creada: %s"
+	],
+	"Created notebook: %s": [
+		"Libreta creada: %s"
 	],
 	"Created remote items: %d.": [
 		"Elementos remotos creados: %d."
@@ -1102,7 +1309,7 @@
 		"Creando nueva tarea..."
 	],
 	"Creating note \"%s\"...": [
-		"Creando nota \"%s\"..."
+		"Creando nota «%s»..."
 	],
 	"Creating note.": [
 		"Creando nota."
@@ -1149,6 +1356,9 @@
 	"Dark": [
 		"Oscuro"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		"Panel"
 	],
@@ -1180,7 +1390,7 @@
 		"Título predeterminado que se utilizará para los documentos creados por el escáner."
 	],
 	"Default view / edit state": [
-		""
+		"Estado predeterminado de visualización/edición"
 	],
 	"Default: %s": [
 		"Por defecto: %s"
@@ -1188,8 +1398,11 @@
 	"Delete": [
 		"Borrar"
 	],
+	"Delete attachment": [
+		"Borrar adjunto"
+	],
 	"Delete attachment \"%s\"?": [
-		"¿Eliminar el archivo adjunto \"%s\"?"
+		"¿Eliminar el archivo adjunto «%s»?"
 	],
 	"Delete column": [
 		"Borrar columna"
@@ -1222,13 +1435,16 @@
 		"Eliminar perfil «%s»"
 	],
 	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
-		"¿Desea eliminar el perfil «%s»?\n\nTodos los datos, incluidas las notas, las libretas y las etiquetas, se eliminarán permanentemente."
+		"¿Quieres eliminar el perfil «%s»?\n\nTodos los datos, incluidas las notas, las libretas y las etiquetas, se eliminarán permanentemente."
 	],
 	"Delete row": [
 		"Borrar fila"
 	],
 	"Delete selected notes": [
 		"Borrar notas seleccionadas"
+	],
+	"Delete tag \"%s\"?": [
+		"¿Eliminar la etiqueta «%s»?"
 	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
 		"¿Eliminar la libreta de la bandeja de entrada?\n\nSi eliminas la libreta de la bandeja de entrada, es posible que se pierda cualquier correo electrónico que se haya enviado recientemente."
@@ -1244,6 +1460,9 @@
 	],
 	"Deleted local items: %d.": [
 		"Elementos locales borrados: %d."
+	],
+	"Deleted note": [
+		"Nota eliminada"
 	],
 	"Deleted remote items: %d.": [
 		"Elementos remotos borrados: %d."
@@ -1262,6 +1481,9 @@
 	],
 	"Deletes the notes without asking for confirmation.": [
 		"Elimina las notas sin pedir confirmación."
+	],
+	"Deletes this attachment": [
+		"Elimina este archivo adjunto"
 	],
 	"Deletion log": [
 		"Registro de eliminación"
@@ -1290,8 +1512,14 @@
 	"Disable": [
 		"Deshabilitar"
 	],
+	"Disable %s": [
+		"Desactivar %s"
+	],
 	"Disable encryption": [
 		"Deshabilitar cifrado"
+	],
+	"Disable it": [
+		"Desactivarlo"
 	],
 	"Disable safe mode and restart": [
 		"Desactivar el modo seguro y reiniciar"
@@ -1309,7 +1537,7 @@
 		"Teclas deshabilitadas"
 	],
 	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
-		"Deshabilitar el cifrado significa que *todas* sus notas y adjuntos van a ser resincronizados y enviados descifrados al objetivo de sincronización. ¿Desea continuar?"
+		"Desactivar el cifrado significa que *todas* tus notas y archivos adjuntos se volverán a sincronizar y se enviarán sin cifrar al destino de sincronización. ¿Deseas continuar?"
 	],
 	"Discard": [
 		"Descartar"
@@ -1342,7 +1570,7 @@
 		"Muestra la nota dada."
 	],
 	"Displays the notes in the current notebook. Use `ls /` to display the list of notebooks.": [
-		"Muestra las notas en la libreta actual. Use `ls /` para mostrar la lista de libretas."
+		"Muestra las notas en la libreta actual. Usa `ls /` para mostrar la lista de libretas."
 	],
 	"Displays usage information.": [
 		"Muestra información de uso."
@@ -1360,16 +1588,19 @@
 		"No pida la confirmación del usuario."
 	],
 	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
-		"¡No pierda la contraseña ya que, por motivos de seguridad, esta será la *única* forma de descifrar los datos! Para habilitar el cifrado, ingrese su contraseña a continuación."
+		"¡No pierdas la contraseña ya que, por motivos de seguridad, esta será la *única* forma de descifrar los datos! Para habilitar el cifrado, ingresa tu contraseña a continuación."
 	],
 	"Document scanner: Title template": [
 		"Escáner de documentos: Plantilla de título"
 	],
 	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
-		"No permita que el destinatario del recurso compartido escriba en la libreta  compartido. Válido solo para el subcomando `add`."
+		"No permitir que el destinatario del recurso compartido escriba en la libreta compartida. Válido solo para el subcomando `add`."
 	],
 	"Don't have an account yet?": [
-		""
+		"¿Aún no tienes una cuenta?"
+	],
+	"Don't show again": [
+		"No volver a mostrar"
 	],
 	"Don't show this message again": [
 		"No volver a mostrar este mensaje"
@@ -1381,19 +1612,19 @@
 		"Listo"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"Toca dos veces para abrir este archivo adjunto. Mantén pulsado para mostrar u ocultar los detalles."
 	],
 	"Download": [
 		"Descargar"
 	],
 	"Download and install the relevant extension for your browser:": [
-		"Descargue e instala la extensión correspondiente para su navegador:"
+		"Descargua e instala la extensión correspondiente para tu navegador:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"Descárgalo desde GitHub Releases"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Descárgalo desde el repositorio de Android de Joplin"
 	],
 	"Download it now": [
 		"Descárgalo ahora"
@@ -1416,11 +1647,14 @@
 	"Downloading resources...": [
 		"Descargando recursos..."
 	],
+	"Downloading…": [
+		"Descargando…"
+	],
 	"Dracula": [
 		"Drácula"
 	],
 	"Drag to move group": [
-		""
+		"Arrastra para mover el grupo"
 	],
 	"Draw picture": [
 		"Dibujo"
@@ -1470,6 +1704,9 @@
 	"Edit link": [
 		"Editar enlace"
 	],
+	"Edit mode": [
+		"Modo de edición"
+	],
 	"Edit note.": [
 		"Editar nota."
 	],
@@ -1484,6 +1721,9 @@
 	],
 	"Edit tag": [
 		"Editar etiqueta"
+	],
+	"Editing": [
+		"Editando"
 	],
 	"Editor": [
 		"Editor"
@@ -1510,7 +1750,7 @@
 		"Editor: %s"
 	],
 	"Either \"text\" or \"json\"": [
-		"Ya sea \"text\" o \"json\""
+		"Cualquiera «text» o «json»"
 	],
 	"Emacs": [
 		"Emacs"
@@ -1531,7 +1771,7 @@
 		"Emails"
 	],
 	"Embedding index": [
-		""
+		"Índice de incrustación"
 	],
 	"emphasised text": [
 		"texto en cursiva"
@@ -1540,7 +1780,10 @@
 		"Vaciar papelera"
 	],
 	"Enable": [
-		"Habilitar"
+		"Activar"
+	],
+	"Enable %s": [
+		"Activar %s"
 	],
 	"Enable ++insert++ syntax": [
 		"Activar sintaxis ++insert++"
@@ -1557,6 +1800,9 @@
 	"Enable ABC musical notation support": [
 		"Activar compatibilidad con notación musical ABC"
 	],
+	"Enable AI features": [
+		"Activar funciones de IA"
+	],
 	"Enable audio player": [
 		"Activar reproductor de audio"
 	],
@@ -1569,8 +1815,11 @@
 	"Enable encryption": [
 		"Activar cifrado"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"Activar la incrustación de contenidos externos (por ejemplo, vídeos de YouTube)"
 	],
 	"Enable file:// URLs for images and videos": [
 		"Activar URL de file:// para imágenes y videos"
@@ -1596,6 +1845,9 @@
 	"Enable math expressions": [
 		"Activar expresiones matemáticas"
 	],
+	"Enable MCP server": [
+		"Activar el servidor MCP"
+	],
 	"Enable Mermaid diagrams support": [
 		"Activar el soporte de diagramas de Mermaid"
 	],
@@ -1612,7 +1864,7 @@
 		"Activar visor de PDF"
 	],
 	"Enable plugin support": [
-		"Activar soporte de complementos"
+		"Activar soporte de plugins"
 	],
 	"Enable soft breaks": [
 		"Activar saltos de línea"
@@ -1645,16 +1897,16 @@
 		"Habilitado"
 	],
 	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
-		"Activa la continuación de listas Markdown, el cierre automático de etiquetas HTML y otros autocompletados de marcado."
+		"Permite continuar listas en Markdown, cerrar automáticamente las etiquetas HTML y otras funciones de autocompletado de marcado."
 	],
 	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
 		"Activa el reemplazo de patrones de Markdown en el Editor de texto enriquecido. Por ejemplo, cuando está habilitado, al escribir **negrita** se crea texto en negrita."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"Activa las operaciones de edición predeterminadas para las notas con un panel de chat de IA abierto. Cuando está desactivado, el panel de chat sigue pudiendo leer la nota abierta. No se aplica a MCP."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
-		"Habilitar el cifrado significa que *todas* sus notas y adjuntos van a ser resincronizados y enviados cifrados al objetivo de sincronización."
+		"Habilitar el cifrado significa que *todas* tus notas y adjuntos van a ser resincronizados y enviados cifrados al objetivo de sincronización."
 	],
 	"Encrypted": [
 		"Cifrado"
@@ -1662,14 +1914,14 @@
 	"Encrypted items cannot be modified": [
 		"Los elementos cifrados no pueden ser modificados"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Cifrado"
 	],
 	"Encryption Config": [
 		"Configuración del Cifrado"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"El cifrado está: %s"
@@ -1678,7 +1930,7 @@
 		"Claves de cifrado"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"El cifrado ya se había configurado anteriormente, pero todas las claves se han desactivado. Para continuar, utiliza la aplicación de escritorio para activar una clave."
 	],
 	"Encryption:": [
 		"Cifrado:"
@@ -1690,13 +1942,16 @@
 		"Finaliza la escritura por voz"
 	],
 	"Enter code here": [
-		"Introduzca el código aquí"
+		"Introduce el código aquí"
 	],
 	"Enter master password:": [
-		"Introduzca la contraseña maestra:"
+		"Introduce la contraseña maestra:"
+	],
+	"Enter new password": [
+		"Introduce una nueva contraseña"
 	],
 	"Enter notebook title": [
-		"Introduzca el título de la libreta"
+		"Introduce el título de la libreta"
 	],
 	"Enter password": [
 		"Introducir la contraseña"
@@ -1706,9 +1961,6 @@
 	],
 	"Enter the code:": [
 		"Introduce el código:"
-	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
 	],
 	"Entering selection mode": [
 		"Entrando en el modo de selección"
@@ -1726,10 +1978,10 @@
 		"Error al iniciar la cámara: %s"
 	],
 	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
-		"Error. Por favor compruebe que la URL, nombre de usuario, contraseña, etc. son correctos y que el objetivo de sincronización este accesible. El error reportado fue:"
+		"Error. Comprueba que la URL, el nombre de usuario, la contraseña, etc., sean correctos y que se pueda acceder al destino de sincronización. El error que se ha producido es el siguiente:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"Error. La prueba del proveedor de IA ha fallado:"
 	],
 	"Error: %s": [
 		"Error: %s"
@@ -1782,6 +2034,9 @@
 	"Export deletion log": [
 		"Exportar registro de eliminación"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Exportar perfil"
 	],
@@ -1792,7 +2047,7 @@
 		"Exportando perfil..."
 	],
 	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
-		"Exportando a «%s» como formato «%s». Por favor espere..."
+		"Se está exportando a «%s» en formato «%s». Por favor, espera..."
 	],
 	"Exporting...": [
 		"Exportando..."
@@ -1807,7 +2062,7 @@
 		"Exporta solo la libreta indicada."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Permite que las notas de Joplin estén disponibles para aplicaciones de IA externas (Claude Desktop, Cursor, etc.) a través del Protocolo de contexto del modelo. Requiere que el servicio Web Clipper esté en funcionamiento. Las herramientas de IA conectadas pueden leer el contenido de tus notas; cualquier texto que recuperen puede enviarse al proveedor externo de modelos de lenguaje grande (LLM) que utilicen dichas herramientas."
 	],
 	"Fail-safe": [
 		"A prueba de fallos"
@@ -1816,12 +2071,15 @@
 		"A prueba de errores: no borre los datos locales cuando el destino de sincronización esté vacío (a menudo como resultado de una configuración incorrecta o un error)"
 	],
 	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
-		"A prueba de errores: la sincronización se interrumpió para evitar la pérdida de datos, ya que el destino de sincronización está vacío o dañado. Para anular este comportamiento, deshabilite la prueba de errores en la configuración de sincronización."
+		"Protección contra fallos: la sincronización se ha interrumpido para evitar la pérdida de datos, ya que el destino de la sincronización está vacío o dañado. Para anular este comportamiento, desactiva la protección contra fallos en la configuración de sincronización."
 	],
 	"Failed to connect to your account. Please try again.": [
-		"No se ha podido conectar a su cuenta. Por favor, inténtalo de nuevo."
+		"No se ha podido conectar a tu cuenta. Por favor, inténtalo de nuevo."
 	],
 	"Failed to create accessible document: %s": [
+		"No se ha podido crear un documento accesible: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1846,13 +2104,25 @@
 		"Filtrar"
 	],
 	"Filtered by section [%s]": [
-		""
+		"Filtrado por sección [%s]"
 	],
 	"Find": [
 		"Buscar"
 	],
 	"Find: ": [
 		"Buscar: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Finaliza la grabación"
@@ -1867,7 +2137,7 @@
 		"Reparando índice de búsqueda..."
 	],
 	"Flip": [
-		""
+		"Dar la vuelta"
 	],
 	"Focus": [
 		"Enfocar"
@@ -1879,28 +2149,43 @@
 		"Enfocar título"
 	],
 	"Folder \"%s\" is shared with:": [
-		"La carpeta \"%s\" se comparte con:"
+		"La carpeta «%s» se comparte con:"
 	],
 	"Follow link": [
 		"Seguir enlace"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
-		"Solo para fines de depuración: exporte su perfil a una tarjeta SD externa."
+		"Solo con fines de depuración: exporta tu perfil a una tarjeta SD externa."
 	],
 	"For example \"%s\"": [
-		"Por ejemplo \"%s\""
+		"Por ejemplo «%s»"
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Para información de cómo personalizar los atajos, por favor visite %s"
 	],
 	"For more information about End-To-End Encryption (E2EE) and advice on how to enable it please check the documentation:": [
-		"Para más información acerca del Cifrado de Extremo a Extremo (E2EE) y recomendaciones acerca de como habilitarlo por favor revise la documentación:"
+		"Para obtener más información sobre el cifrado de extremo a extremo (E2EE) y consejos sobre cómo activarlo, consulta la documentación:"
 	],
 	"For the list of keyboard shortcuts and config options, type `help keymap`": [
-		"Para la lista de los atajos de teclado disponibles, escriba `help keymap`"
+		"Para ver la lista de atajos de teclado y opciones de configuración, escribe `help keymap`"
 	],
 	"Force path style": [
 		"Forzar estilo de ruta"
+	],
+	"Forgot password?": [
+		"¿Has olvidado la contraseña?"
 	],
 	"Forward": [
 		"Avanzar"
@@ -1917,6 +2202,9 @@
 	"Full name": [
 		"Nombre completo"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"General"
 	],
@@ -1926,6 +2214,9 @@
 	"Generating link...": [
 		"Creando enlace...",
 		"Creando enlaces..."
+	],
+	"Geolocation, image resize": [
+		"Geolocalización, redimensionamiento de la imagen"
 	],
 	"Get a quote": [
 		"Solicitar presupuesto"
@@ -1940,7 +2231,7 @@
 		"Obtiene o establece un valor de configuración. Si no se proporciona [value], se mostrará el valor de [name]. Si no se proporcionan [name] ni [value], se mostrará la configuración actual."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Atajo global para mostrar/ocultar Joplin"
 	],
 	"Glossary:": [
 		"Glosario:"
@@ -1952,7 +2243,7 @@
 		"Volver"
 	],
 	"Go to end of note": [
-		""
+		"Ir al final de la nota"
 	],
 	"Go to Joplin Cloud profile": [
 		"Ir al perfil de Joplin Cloud"
@@ -1964,7 +2255,7 @@
 		"Ir a la URL de origen"
 	],
 	"Go to start of note": [
-		""
+		"Ir al principio de la nota"
 	],
 	"Goto Anything...": [
 		"Ir a..."
@@ -1973,10 +2264,10 @@
 		"Conceder la autorización"
 	],
 	"Group": [
-		""
+		"Grupo"
 	],
 	"Have you authorised the application login in the above URL?": [
-		"¿Ha autorizado el inicio de sesión de la aplicación en la URL anterior?"
+		"¿Has autorizado el inicio de sesión de la aplicación en la URL anterior?"
 	],
 	"Header %d": [
 		"Encabezado %d"
@@ -2014,6 +2305,9 @@
 	"Hide password": [
 		"Ocultar la contraseña"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Oculta la advertencia"
 	],
@@ -2025,6 +2319,9 @@
 	],
 	"Horizontal Rule": [
 		"Regla Horizontal"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"Directorio HTML"
@@ -2050,11 +2347,23 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Si un archivo adjunto de imagen está en su propia línea y seguido de una línea en blanco, se renderizará justo debajo de su fuente Markdown."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Si está activada esta opción, al abrir una nota en formato HTML aparecerá un mensaje preguntando si se quiere convertir la nota a Markdown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
-		"Si ya lo ha autorizado, espere a que la aplicación se sincronice con Joplin Cloud."
+		"Si ya lo has autorizado, espera a que la aplicación se sincronice con Joplin Cloud."
 	],
 	"Ignore": [
 		"Ignorar"
@@ -2072,13 +2381,22 @@
 		"Importar"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"Importa una nota desde un archivo de texto (%s). La nota se importará a la libreta «%s»."
 	],
 	"Import and Export": [
 		"Importar y exportar"
 	],
+	"Import anyway": [
+		"Importar de todos modos"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"La importación ha fallado. Asegúrate de que se haya seleccionado un archivo %s.\nDetalles: %s"
+	],
 	"Import from JEX": [
 		"Importar desde JEX"
+	],
+	"Import from text file": [
+		"Importar desde archivo de texto"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
 		"Importar notas de un archivo JEX (Joplin Export)."
@@ -2089,11 +2407,14 @@
 	"Import...": [
 		"Importar..."
 	],
+	"Imported Notes": [
+		"Notas importadas"
+	],
 	"Imported successfully!": [
 		"¡Importado con éxito!"
 	],
 	"Importing from \"%s\" as \"%s\" format. Please wait...": [
-		"Importando desde «%s» como formato «%s». Por favor espere..."
+		"Importando desde «%s» en formato «%s». Por favor, espera..."
 	],
 	"Importing notes...": [
 		"Importando notas..."
@@ -2107,14 +2428,32 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"En modo «Manual», los archivos adjuntos se descargan solamente al hacer clic en ellos. En modo «Automático», se descargan cuando se abre la nota. En modo «Siempre», se descargan todos los archivos adjuntos aunque la nota no esté abierta."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"En cualquier comando, una nota o libreta puede ser referida por su título o ID, o utilizando los atajos `$n` o `$b`, respectivamente, para la nota o libreta seleccionada. Se puede utilizar `$c` para hacer referencia al elemento seleccionado."
 	],
+	"In notebook %s, shared without encryption": [
+		""
+	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
-		"Para hacerlo, todos sus datos deberán ser cifrados y sincronizados, por lo que es mejor realizarlo durante la noche.\n\nPara empezar, siga estas instrucciones:\n\n1. Sincronice todos sus dispositivos.\n2. Haga clic en \"%s\".\n3. Deje que se ejecute hasta su finalización. Mientras se ejecuta, evite modificar cualquier nota en sus otros dispositivos para evitar conflictos.\n4. Una vez que la sincronización finalice en este dispositivo, sincronice todos sus otros dispositivos y permítale ejecutarse hasta su finalización.\n\nImportante: solo necesita realizar este procedimiento UNA ÚNICA VEZ en un dispositivo."
+		"Para hacerlo, todos tus datos deberán ser cifrados y sincronizados, por lo que es mejor realizarlo durante la noche.\n\nPara empezar, sigue estas instrucciones:\n\n1. Sincroniza todos tus dispositivos.\n2. Haz clic en «%s».\n3. Deja que se ejecute hasta el final. Mientras se ejecuta, evita modificar cualquier nota en tus otros dispositivos para evitar conflictos.\n4. Una vez que la sincronización finalice en este dispositivo, sincroniza todos tus otros dispositivos y permítele ejecutarse hasta su finalización.\n\nImportante: solo necesitas realizar este procedimiento UNA ÚNICA VEZ en un dispositivo."
+	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"Para sincronizar, por favor actualiza tu aplicación a la versión %s"
 	],
 	"In order to synchronise, please upgrade your application to version %s+": [
-		"Para sincronizar, actualice su aplicación a la versión %s+"
+		"Para sincronizar, actualiza tu aplicación a la versión %s+"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"Para sincronizar, por favor actualiza tu aplicación a la versión %s. Joplin no pudo consultar la información de actualización."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"Para sincronizar, por favor actualica tu aplicación a la versión %s: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"Para sincronizar, por favor actualiza tu aplicación a la versión %s: %s o actualízala mediante tu gestor de paquetes"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"Para utilizar la sincronización del sistema de archivos, se requiere permiso para escribir en un almacenamiento externo."
@@ -2140,6 +2479,9 @@
 	"Incomplete to-do": [
 		"Tarea incompleta"
 	],
+	"Incorrect public key.": [
+		""
+	],
 	"Increase indent level": [
 		"Aumentar un nivel de sangría"
 	],
@@ -2150,13 +2492,19 @@
 		"Aumentar sangría"
 	],
 	"Index notes for AI search": [
-		""
+		"Indiza las notas para la búsqueda con IA"
+	],
+	"Indexed notes:": [
+		"Notas indexadas:"
 	],
 	"Indexer:": [
-		""
+		"Indexar:"
+	],
+	"Indexing is disabled": [
+		"La indexación está desactivada"
 	],
 	"Indexing…": [
-		""
+		"Indexando…"
 	],
 	"Info": [
 		"Información"
@@ -2170,17 +2518,23 @@
 	"Insert": [
 		"Insertar"
 	],
+	"Insert column left": [
+		"Insertar columna a la izquierda"
+	],
 	"Insert column right": [
-		""
+		"Insertar columna a la derecha"
 	],
 	"Insert Hyperlink": [
 		"Insertar Hipervínculo"
 	],
 	"Insert row above": [
-		""
+		"Insertar fila arriba"
 	],
 	"Insert row below": [
-		""
+		"Insertar fila abajo"
+	],
+	"Insert table": [
+		"Insertar tabla"
 	],
 	"Insert time": [
 		"Insertar hora"
@@ -2210,7 +2564,7 @@
 		"Respuesta no válida: %s"
 	],
 	"Invalid command: \"%s\"": [
-		"Comando no válido: \"%s\""
+		"Comando no válido: «%s»"
 	],
 	"Invalid format. E.g.: 48.8581372, 2.2926735": [
 		"Formato no válido. Por ejemplo: 48.8581372, 2.2926735"
@@ -2222,7 +2576,10 @@
 		"Contraseña inválida"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"Contraseña incorrecta. Inténtalo de nuevo. Si has olvidado tu contraseña, tendrás que restablecerla."
+	],
+	"Invalid plugin manifest: %s": [
+		"Manifiesto de plugin inválido: %s"
 	],
 	"iOS version: %s": [
 		"versión de iOS: %s"
@@ -2233,8 +2590,11 @@
 	"Item \"%s\" could not be downloaded: %s": [
 		"El elemento «%s» no se pudo descargar: %s"
 	],
+	"Item upload has been disabled.": [
+		"La subida de objetos ha sido deshabilitada."
+	],
 	"Item upload will be disabled in %s.": [
-		""
+		"La subida de objetos se desactivará en %s."
 	],
 	"Items": [
 		"Elementos"
@@ -2252,13 +2612,16 @@
 		"Únete a nosotros en %s"
 	],
 	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
-		"Joplin puede sincronizar sus notas utilizando varios proveedores. Seleccione uno de la lista siguiente."
+		"Joplin puede sincronizar tus notas utilizando varios proveedores. Selecciona uno de la lista siguiente."
 	],
 	"Joplin Cloud": [
 		"Joplin Cloud"
 	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
+	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud AI requiere la sincronización con Joplin Cloud. Elige otro proveedor o restablece la sincronización con Joplin Cloud."
 	],
 	"Joplin Cloud Login": [
 		"Inicio de sesión en Joplin Cloud"
@@ -2288,7 +2651,7 @@
 		"Joplin Móvil"
 	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin necesita tu permiso para acceder a tu cuenta %s y sincronizar datos con ella."
 	],
 	"Joplin Server": [
 		"Servidor de Joplin"
@@ -2317,8 +2680,14 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin permite guardar la ubicación en la que se guardan o crean las notas. ¿Quieres habilitarlo? Esto se puede cambiar en cualquier momento en la configuración."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Joplin Web App"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
-		"El Web Clipper de Joplin le permite guardar páginas web y capturas de pantalla desde su navegador a la aplicación."
+		"El Web Clipper de Joplin te permite guardar páginas web y capturas de pantalla desde tu navegador a la aplicación."
 	],
 	"Joplin website": [
 		"Sitio web de Joplin"
@@ -2326,11 +2695,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"El servicio de sincronización propio de Joplin. También da acceso a funciones específicas de Joplin, como la publicación de notas o la colaboración en libretas con otras personas."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Mantenlo activado"
+	],
 	"Keep note history for": [
 		"Mantener historial de la nota durante"
 	],
 	"Keep notes in the trash for": [
 		"Guarda las notas en la papelera durante"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Actualización de claves"
 	],
 	"Keyboard Mode": [
 		"Modo de Teclado"
@@ -2368,6 +2752,9 @@
 	"Last error: %s": [
 		"Último error: %s"
 	],
+	"Last used": [
+		"Último uso"
+	],
 	"Later": [
 		"Luego"
 	],
@@ -2402,7 +2789,7 @@
 		"Claro"
 	],
 	"Like any software you install, plugins can potentially cause security issues or data loss.": [
-		"Al igual que cualquier software que instale, los complementos pueden causar problemas de seguridad o pérdida de datos."
+		"Al igual que cualquier programa que instales, los plugins pueden causar problemas de seguridad o pérdida de datos."
 	],
 	"Lines": [
 		"Líneas"
@@ -2424,8 +2811,14 @@
 	"Link text": [
 		"Texto del enlace"
 	],
+	"Link to note": [
+		"Enlace a la nota"
+	],
 	"Link to note...": [
 		"Enlace a la nota..."
+	],
+	"Linked item": [
+		"Elemento enlazado"
 	],
 	"Links": [
 		"Enlaces"
@@ -2439,26 +2832,32 @@
 	"Loading...": [
 		"Cargando..."
 	],
+	"Loading…": [
+		"Cargando…"
+	],
 	"Location": [
-		"Localización"
+		"Ubicación"
 	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Ya hay un archivo de bloqueo. Si está seguro de que no hay ninguna sincronización en curso, puede eliminar el archivo de bloqueo en «%s» y reanudar la operación."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Nota bloqueada"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"Las notas bloqueadas no se pueden abrir en un editor externo"
 	],
 	"Log": [
 		"Registro"
 	],
 	"Log in with your web browser": [
-		"Inicie sesión con su navegador"
+		"Inicia sesión con tu navegador web"
 	],
 	"Login to Joplin Cloud.": [
-		"Inicie sesión en Joplin Cloud."
+		"Inicia sesión en Joplin Cloud."
 	],
 	"Login with Dropbox": [
 		"Acceder con Dropbox"
@@ -2478,6 +2877,12 @@
 	"Make a donation": [
 		"Hacer una donación"
 	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Gestionar capacidades"
+	],
 	"Manage master password": [
 		"Administrar contraseña maestra"
 	],
@@ -2487,6 +2892,9 @@
 	"Manage multiple users": [
 		"Gestionar varios usuarios"
 	],
+	"Manage password": [
+		"Gestionar contraseña"
+	],
 	"Manage profiles": [
 		"Gestionar perfiles"
 	],
@@ -2494,19 +2902,16 @@
 		"Gestionar libretas compartidas"
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"Gestiona la licencia de este servidor desde el [panel de administración](%s)."
 	],
 	"Manage toolbar options": [
 		"Gestionar opciones de la barra de herramientas"
 	],
 	"Manage your plugins": [
-		"Gestione sus plugins"
+		"Gestiona tus Plugins"
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Gestiona tus perfiles. Puedes renombrar o eliminar perfiles. El perfil activo no se puede eliminar."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Administra la configuración E2EE. Los comandos son `enable`, `disable`, `decrypt`, `status`, `decrypt-file` y `target-status`."
 	],
 	"Manual": [
 		"Manual"
@@ -2522,6 +2927,9 @@
 	],
 	"Markdown editor: Highlight active line": [
 		"Editor de Markdown: Resaltar línea activa"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Editor de Markdown: Edición interactiva de tablas"
 	],
 	"Markdown editor: Render images": [
 		"Editor de Markdown: Renderizar imágenes"
@@ -2543,6 +2951,9 @@
 	],
 	"Master password": [
 		"Contraseña maestra"
+	],
+	"Master password status:": [
+		"Estado de la contraseña maestra:"
 	],
 	"Master password:": [
 		"Contraseña maestra:"
@@ -2566,13 +2977,16 @@
 		"Tamaño total máximo"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP requiere el servicio Web Clipper. Actívalo en Configuración → Web Clipper."
 	],
 	"Media player, math, diagrams, table of contents": [
 		"Reproductor multimedia, matemáticas, diagramas, tabla de contenido"
 	],
 	"Medium": [
 		"Medio"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Minimizar"
@@ -2599,10 +3013,10 @@
 		"Datos móviles - sincronización automática deshabilitada"
 	],
 	"Model": [
-		""
+		"Modelo"
 	],
 	"Model:": [
-		""
+		"Modelo:"
 	],
 	"More info": [
 		"Más información"
@@ -2611,17 +3025,29 @@
 		"Más información"
 	],
 	"More than one item match \"%s\". Please narrow down your query.": [
-		"Hay más de un elemento que coincide con «%s». Intente mejorar su consulta."
+		"Hay más de un elemento que coincide con «%s». Intenta afinar tu consulta."
 	],
 	"Most plugins have source code available for review on the plugin website.": [
 		"La mayoría de los plugins tienen código fuente disponible para su revisión en el sitio web del plugin."
 	],
 	"Move %d note to notebook \"%s\"?": [
-		"¿Mover %d nota a la libreta \"%s\"?",
-		"¿Mover %d nota a la libreta \"%s\"?"
+		"¿Mover %d nota a la libreta «%s»?",
+		"¿Mover %d nota a la libreta «%s»?"
 	],
 	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
-		"¿Desea mover %d libretas a la papelera?\n\nTodas las notas y sublibretas que formen parte de estas libretas también se moverán a la papelera."
+		"¿Quieres mover %d libretas a la papelera?\n\nTodas las notas y sublibretas que formen parte de estas libretas también se moverán a la papelera."
+	],
+	"Move %s down": [
+		"Muévete %s abajo"
+	],
+	"Move %s up": [
+		"¡Muévete %s arriba"
+	],
+	"Move column left": [
+		"Mueve la columna a la izquierda"
+	],
+	"Move column right": [
+		"Mueve la columna a la derecha"
 	],
 	"Move down": [
 		"Mover hacia abajo"
@@ -2630,10 +3056,16 @@
 		"Mover a la izquierda"
 	],
 	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
-		"¿Mover la libreta \"%s\" a la papelera?\n\nTodas las notas y sublibretas de esta libreta también se moverán a la papelera."
+		"¿Mover la libreta «%s» a la papelera?\n\nTodas las notas y sublibretas de esta libreta también se moverán a la papelera."
 	],
 	"Move right": [
 		"Mover a la derecha"
+	],
+	"Move row down": [
+		"Mueve la fila hacia abajo"
+	],
+	"Move row up": [
+		"Mueve la fila hacia arriba"
 	],
 	"Move to notebook": [
 		"Mover a la libreta"
@@ -2665,6 +3097,9 @@
 	"New drawing": [
 		"Nuevo dibujo"
 	],
+	"New group": [
+		"Nuevo grupo"
+	],
 	"New invitations": [
 		"Nuevas invitaciones"
 	],
@@ -2686,6 +3121,9 @@
 	"New notebook title": [
 		"Nuevo título de libreta"
 	],
+	"New password": [
+		"Nueva contraseña"
+	],
 	"New photo": [
 		"Nueva foto"
 	],
@@ -2696,7 +3134,7 @@
 		"Nueva sublibreta"
 	],
 	"New text card": [
-		""
+		"Nueva tarjeta de texto"
 	],
 	"New to-do": [
 		"Nueva tarea"
@@ -2735,16 +3173,25 @@
 		"Ninguna libreta activa."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"Aún no se ha registrado ningún uso de IA."
 	],
 	"No arrow": [
-		""
+		"Sin flecha"
+	],
+	"No attachments match your search.": [
+		"Ningún archivo adjunto coincide con tu búsqueda."
+	],
+	"No attachments!": [
+		"¡Sin archivos adjuntos!"
 	],
 	"No colour": [
-		""
+		"Sin color"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"No hay ningún modelo integrado instalado. Se descarga automáticamente la primera vez que se utiliza; comprueba el progreso en Configuración → IA."
+	],
+	"No matching results": [
+		"No se encontraron resultados coincidentes"
 	],
 	"No new invitations": [
 		"No hay nuevas invitaciones"
@@ -2760,6 +3207,9 @@
 	],
 	"No plugins are installed.": [
 		"No hay plugins instalados."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
 	],
 	"No resources!": [
 		"¡No hay recursos!"
@@ -2783,7 +3233,7 @@
 		"Sin etiquetas"
 	],
 	"No text editor is defined. Please set it using `config editor <editor-path>`": [
-		"No hay editor de texto definido. Por favor configure uno usando `config editor <editor-path>`"
+		"No hay editor de texto definido. Por favor configura uno usando `config editor <editor-path>`"
 	],
 	"No updates available": [
 		"No hay actualizaciones disponibles"
@@ -2792,7 +3242,7 @@
 		"No se ha establecido ninguna URL para la autenticación SAML."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"No hay ninguna libreta válida disponible. Crea o selecciona una libreta e inténtalo de nuevo."
 	],
 	"None": [
 		"Ninguno"
@@ -2801,10 +3251,10 @@
 		"Nord"
 	],
 	"Normal": [
-		""
+		"Normal"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
-		"No autenticado con %s. Proporcione las credenciales que faltan."
+		"No se ha autenticado con %s. Introduce las credenciales que falten."
 	],
 	"Not checked": [
 		"No comprobado"
@@ -2817,6 +3267,18 @@
 	],
 	"Not now": [
 		"Ahora no"
+	],
+	"Not published": [
+		"No publicada"
+	],
+	"Not set": [
+		"No establecido"
+	],
+	"Not started": [
+		"No iniciado"
+	],
+	"Not Used": [
+		"No Utilizado"
 	],
 	"note": [
 		"nota"
@@ -2837,7 +3299,7 @@
 		"Cuerpo de la nota"
 	],
 	"Note does not exist: \"%s\". Create it?": [
-		"La nota no existe: \"%s\". ¿Crearla?"
+		"La nota «%s» no existe. ¿Quieres crearla?"
 	],
 	"Note editor": [
 		"Editor de nota"
@@ -2855,7 +3317,7 @@
 		"Se ha eliminado el historial de notas."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"La indexación de notas está desactivada en Configuración → IA."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"La nota no es una tarea: «%s»"
@@ -2869,8 +3331,17 @@
 	"Note list style": [
 		"Estilo de lista de nota"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"Bloqueo de nota"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"Contraseña de bloqueo de nota"
+	],
+	"Note lock password:": [
+		"Contraseña de bloqueo de nota:"
 	],
 	"Note not published: %s": [
 		"Nota no publicada: %s"
@@ -2902,6 +3373,9 @@
 	"Notebook list growth factor": [
 		"Factor de crecimiento de la lista de libretas"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Libreta: %s"
 	],
@@ -2930,22 +3404,28 @@
 		"Lista Numerada"
 	],
 	"Obsidian Vault": [
-		""
+		"Bóveda de Obsidian"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"El OCR se ha puesto en cola. Espera a que finalice y vuelve a intentarlo."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"El OCR no se ha completado. Espera a que finalice el OCR antes de crear un documento accesible."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"Es necesario ejecutar el OCR para generar un documento accesible. Esto puede tardar un momento. ¿Quieres continuar?"
 	],
 	"OCR: Clear cache and re-download language data files": [
 		"OCR: Borrar caché y volver a descargar archivos de datos de idioma"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Activar el reconocimiento óptico de caracteres"
 	],
 	"OCR: Language data URL or path": [
 		"OCR: URL o ruta de datos de idioma"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: Modo de procesamiento de PDF"
 	],
 	"OCR: Search in extracted content": [
 		"OCR: Búsqueda en contenido extraído"
@@ -2963,10 +3443,13 @@
 		"en línea"
 	],
 	"One of your master keys use an obsolete encryption method.": [
-		"Una de sus claves maestras usa un método de cifrado obsoleto."
+		"Una de tus claves maestras usa un método de cifrado obsoleto."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
-		"Uno o más elementos están cifrados y debe proporcionar la contraseña maestra. Para hacerlo por favor escriba `e2ee decrypt`. Si ya ha proporcionado la contraseña, los elementos están siendo descifrados en segundo plano y estarán disponibles en breve."
+		"Uno o más elementos están cifrados y debe proporcionar la contraseña maestra. Para hacerlo por favor escribe `e2ee decrypt`. Si ya ha proporcionado la contraseña, los elementos están siendo descifrados en segundo plano y estarán disponibles en breve."
 	],
 	"One or more master keys need a password.": [
 		"Una o más claves maestras necesitan una contraseña."
@@ -2981,7 +3464,7 @@
 		"Libreta de OneNote"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"Hazlo solo si has olvidado tu contraseña actual. Se creará una nueva contraseña y todas las notas protegidas con la antigua quedarán ilegibles de forma permanente."
 	],
 	"Only one note can be printed at a time.": [
 		"Solo una nota puede ser impresa a la vez."
@@ -2991,6 +3474,9 @@
 	],
 	"Open %s": [
 		"Abrir %s"
+	],
+	"Open a note to start chatting.": [
+		"Abre una nota para empezar a chatear."
 	],
 	"Open in external editor": [
 		"Abrir en un editor externo"
@@ -3014,7 +3500,7 @@
 		"Abrir directorio de perfiles"
 	],
 	"Open secondary app instance...": [
-		"Abra una instancia de aplicación secundaria..."
+		"Abre una instancia de aplicación secundaria..."
 	],
 	"Open settings": [
 		"Abrir configuración"
@@ -3030,6 +3516,9 @@
 	],
 	"Open...": [
 		"Abrir..."
+	],
+	"OpenAI-compatible": [
+		"Compatible con OpenAI"
 	],
 	"Opening section %s": [
 		"Apertura de la sección %s"
@@ -3061,6 +3550,9 @@
 	"Other applications...": [
 		"Otras aplicaciones..."
 	],
+	"Other sync options": [
+		"Otras opciones de sincronización"
+	],
 	"Output format: %s": [
 		"Formato de destino: %s"
 	],
@@ -3071,7 +3563,7 @@
 		"Tamaño de página al exportar como PDF"
 	],
 	"Panel \"%s\" is visible": [
-		"El panel \"%s\" está visible"
+		"El panel «%s» está visible"
 	],
 	"Panel %s is hidden": [
 		"El panel %s está oculto"
@@ -3082,8 +3574,14 @@
 	"Password cannot be empty": [
 		"La contraseña no puede estar vacía"
 	],
+	"Password setup": [
+		"Configuración de contraseñas"
+	],
 	"Password:": [
 		"Contraseña:"
+	],
+	"Passwords do not match": [
+		"Las contraseñas no coinciden"
 	],
 	"Passwords do not match!": [
 		"¡Las contraseñas no coinciden!"
@@ -3091,11 +3589,17 @@
 	"Paste": [
 		"Pegar"
 	],
+	"Paste as Markdown": [
+		"Pegar como Markdown"
+	],
 	"Paste as text": [
 		"Pegar como texto"
 	],
 	"Path:": [
 		"Ruta:"
+	],
+	"PDF": [
+		""
 	],
 	"PDF File": [
 		"Archivo PDF"
@@ -3107,10 +3611,10 @@
 		"Eliminar nota de forma permanente"
 	],
 	"Permanently delete note \"%s\"?": [
-		"¿Eliminar permanentemente la nota \"%s\"?"
+		"¿Eliminar permanentemente la nota «%s»?"
 	],
 	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
-		"¿Eliminar permanentemente la libreta %s\"?\n\nTodas las notas y sublibretas de esta libreta se eliminarán de forma permanente."
+		"¿Eliminar permanentemente la libreta «%s»?\n\nTodas las notas y sublibretas de esta libreta se eliminarán de forma permanente."
 	],
 	"Permanently delete this note?": [
 		"¿Eliminar permanentemente esta nota %d?",
@@ -3123,61 +3627,73 @@
 		"Foto %d"
 	],
 	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
-		"Haga click en \"%s\" para proceder, o indique las contraseñas en la lista \"%s\" debajo."
+		"Haz clic en «%s» para proceder, o indica las contraseñas en la lista «%s» debajo."
 	],
 	"Please confirm that you would like to re-encrypt your complete database.": [
-		"Por favor, confirme que desea volver a cifrar su base de datos completa."
+		"Por favor, confirma que quieres volver a cifrar tu base de datos completa."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"Por favor, desactiva a los usuarios desde el [panel de administrador](%s) para que este servidor esté por debajo del límite."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
-		"Por favor, ingrese su contraseña en la lista de claves maestras a continuación antes de actualizar la clave."
+		"Introduce tu contraseña en la lista de claves maestras que aparece a continuación antes de actualizar la clave."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Asegúrate de recordar tu contraseña. Si la pierdes, no se podrá recuperar y no podrás acceder a ningún dato cifrado con ella."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
-		"Tenga en cuenta de que si se trata de una libreta grande, puede tardar unos minutos para que todas las notas aparezcan en el dispositivo del destinatario."
+		"Ten en cuenta que si se trata de una libreta grande, puede tardar unos minutos para que todas las notas aparezcan en el dispositivo del destinatario."
 	],
 	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
-		"Por favor abra la siguiente dirección en su navegador para autenticar la aplicación. La aplicación creará un directorio en «Apps/Joplin» y solo leerá y escribirá archivos en ese directorio. No tendrá acceso a ningún archivo fuera de ese directorio ni a ningún otro tipo de dato personal. No se compartirá información con terceros."
+		"Por favor abre la siguiente dirección en tu navegador para autenticar la aplicación. La aplicación creará un directorio en «Apps/Joplin» y solo leerá y escribirá archivos en ese directorio. No tendrá acceso a ningún archivo fuera de ese directorio ni a ningún otro tipo de dato personal. No se compartirá información con terceros."
 	],
 	"Please provide the recipient email": [
-		"Proporcione el correo electrónico del destinatario"
+		"Proporciona el correo electrónico del destinatario"
 	],
 	"Please record your voice...": [
 		"Por favor, graba tu voz..."
 	],
 	"Please select a notebook first.": [
-		"Por favor primero seleccione una libreta."
+		"Por favor primero selecciona una libreta."
 	],
 	"Please select the note or notebook to be deleted first.": [
-		"Primero seleccione la nota o libreta que desea eliminar."
+		"Primero selecciona la nota o libreta que quieres eliminar."
 	],
 	"Please select where the sync status should be exported to": [
-		"Seleccione a dónde se debería exportar el estado de sincronización"
+		"Selecciona, por favor, dónde se debe exportar el estado de la sincronización"
 	],
 	"Please specify import format for %s": [
-		"Por favor especifique el formato de importación para %s"
+		"Por favor especifica el formato de importación para %s"
 	],
 	"Please specify the notebook where the notes should be imported to.": [
-		"Por favor especifique la libreta donde las notas deben ser importadas."
+		"Por favor especifica la libreta donde las notas deben ser importadas."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"Por favor, actualiza la clave de licencia desde el [panel de administración](%s)."
 	],
 	"Please upgrade Joplin to version %s or later to use this plugin.": [
-		"Actualice Joplin a la versión %s o posterior para usar este complemento."
+		"Actualiza Joplin a la versión %s o posterior para usar este plugin."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
-		"Por favor espere a que todos los adjuntos hayan sido descargados y descifrados. Puede también cambiar a %s para editar la nota."
+		"Por favor, espera a que se descarguen y descifren todos los archivos adjuntos. También puedes ir a %s para editar la nota."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
-		"Espere mientras cargamos la página de inicio de sesión de su organización..."
+		"Por favor, espera mientras cargamos la página de inicio de sesión de tu organización..."
 	],
 	"Please wait...": [
-		"Por favor espere..."
+		"Por favor, espera..."
 	],
 	"Plugin message": [
 		"Mensaje del plugin"
@@ -3186,7 +3702,7 @@
 		"Paneles de plugins"
 	],
 	"Plugin repository failed to load": [
-		"El repositorio de complementos no se pudo cargar"
+		"No se ha podido cargar el repositorio de plugins"
 	],
 	"Plugin search": [
 		"Búsqueda de plugins"
@@ -3234,16 +3750,19 @@
 		"Conservar los colores al pegar texto en el Editor de texto enriquecido"
 	],
 	"Press Ctrl+D or type \"exit\" to exit the application": [
-		"Pulse Ctrl+D o escriba «salir» para salir de la aplicación"
+		"Pulsa Ctrl+D o escribe «salir» para salir de la aplicación"
 	],
 	"Press the shortcut": [
-		"Pulse el atajo"
+		"Pulsa el atajo"
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
-		"Pulse el atajo; y luego, ENTER. O bien, pulse RETROCESO para borrar el atajo."
+		"Pulsa el atajo; y luego, ENTER. O bien, pulsa RETROCESO para borrar el atajo."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
-		"Pulse para establecer la contraseña de descifrado."
+		"Pulsa para establecer la contraseña de descifrado."
 	],
 	"previous": [
 		"anterior"
@@ -3270,7 +3789,7 @@
 		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
 		"Procesar las suscripciones de pago fallidas"
@@ -3305,6 +3824,9 @@
 	"Profiles": [
 		"Perfiles"
 	],
+	"Promote to note": [
+		"Pasar a la nota"
+	],
 	"Properties": [
 		"Propiedades"
 	],
@@ -3317,17 +3839,38 @@
 	"Proxy URL": [
 		"URL de Proxy"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Par de claves públicas y privadas:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Publicar nota"
 	],
 	"Publish note \"%s\" (in notebook \"%s\")?": [
-		"¿Publicar la nota \"%s\" (en la libreta \"%s\")?"
+		"¿Publicar la nota «%s» (en la libreta «%s»)?"
 	],
 	"Publish note...": [
 		"Publicar nota..."
+	],
+	"Publish notebook": [
+		"Publicar libreta"
+	],
+	"Publish Notebook": [
+		"Publicar libreta"
+	],
+	"Publish notebook...": [
+		"Publicar libreta..."
 	],
 	"Publish Notes": [
 		"Publicar notas"
@@ -3338,11 +3881,36 @@
 	"Publish/unpublish": [
 		"Publicar/despublicar"
 	],
+	"Published": [
+		"Publicada"
+	],
 	"Published at URL: %s": [
 		"Publicado en URL: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Publica una nota en Joplin Server o Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"Código QR"
@@ -3351,25 +3919,34 @@
 		"Salir"
 	],
 	"Quit anyway": [
-		""
+		"Salir de todas formas"
 	],
 	"Re-download model": [
 		"Volver a descargar el modelo"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Recifrar datos"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Recifrado"
 	],
 	"Re-enter password": [
-		"Escriba la contraseña otra vez"
+		"Escribe la contraseña otra vez"
 	],
 	"Re-upload local data to sync target": [
 		"Volver a cargar datos locales al objetivo de sincronización"
 	],
 	"Read all tags": [
-		""
+		"Leer todas las etiquetas"
+	],
+	"Read image: %s": [
+		"Imagen leída: %s"
 	],
 	"Read more": [
 		"Leer más"
@@ -3377,14 +3954,23 @@
 	"Read more about it": [
 		"Leer más al respecto"
 	],
+	"Read note": [
+		"Leer nota"
+	],
+	"Read note: %s": [
+		"Leer nota: %s"
+	],
+	"Read notebooks": [
+		"Leer libretas"
+	],
 	"Read time: %s min": [
-		"Tiempo de lectura: %s minutos"
+		"Tiempo de lectura: %s min"
 	],
 	"Reading commands from standard input is only available in CLI mode.": [
 		"La lectura de comandos desde la entrada estándar solo está disponible en modo CLI."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"Para leer esta nota es necesario introducir la contraseña de bloqueo de notas, que aún no se ha configurado en este dispositivo."
 	],
 	"Recipient has accepted the invitation": [
 		"El destinatario ha aceptado la invitación"
@@ -3434,26 +4020,37 @@
 	"Rejecting share...": [
 		"Rechazar la acción..."
 	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"Eliminar"
 	],
 	"Remove %d tags from all notes? This cannot be undone.": [
-		"¿Quitar %d etiquetas de todas las notas? Esta acción no se puede deshacer."
+		"¿Quieres eliminar %d etiquetas de todas las notas? Esta acción no se puede deshacer."
 	],
 	"Remove %s": [
-		"Eliminar %s"
+		"Quitar %s"
 	],
 	"Remove %s from share": [
 		"Eliminar %s del recurso compartido"
 	],
 	"Remove tag \"%s\" from all notes?": [
-		"¿Desea eliminar la etiqueta «%s» de todas las notas?"
+		"¿Quieres eliminar la etiqueta «%s» de todas las notas?"
 	],
 	"Remove this search from the sidebar?": [
-		"¿Desea eliminar esta búsqueda de la barra lateral?"
+		"¿Quieres eliminar esta búsqueda de la barra lateral?"
+	],
+	"Removed %d word": [
+		"Eliminada %d palabra",
+		"Eliminadas %d palabras"
 	],
 	"Removed %s from share.": [
 		"Eliminado %s del recurso compartido."
+	],
+	"Removed tag: %s": [
+		"Etiqueta eliminada: %s",
+		"Etiquetas eliminadas: %s"
 	],
 	"Rename": [
 		"Renombrar"
@@ -3472,6 +4069,9 @@
 	],
 	"Renew token": [
 		"Renovar token"
+	],
+	"Repeat password": [
+		"Repite la contraseña"
 	],
 	"replace": [
 		"reemplazar"
@@ -3497,6 +4097,9 @@
 	"replaced match on line $": [
 		"coincidencia reemplazada en línea $"
 	],
+	"Replaced selection": [
+		"Selección sustituida"
+	],
 	"Report an issue": [
 		"Informar de un problema"
 	],
@@ -3512,14 +4115,8 @@
 	"Reports": [
 		"Informes"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
-		""
-	],
 	"Reset AI token usage counters?": [
-		""
+		"¿Restablecerlos contadores de uso de tokens de IA?"
 	],
 	"Reset application layout": [
 		"Restablecer el diseño de la aplicación"
@@ -3527,8 +4124,17 @@
 	"Reset master password": [
 		"Restablecer contraseña maestra"
 	],
+	"Reset password": [
+		"Restablecer contraseña"
+	],
+	"Reset token usage": [
+		"Restablecer el uso del token"
+	],
 	"Resize large images:": [
 		"Cambiar el tamaño de las imágenes grandes:"
+	],
+	"Resource not found": [
+		"Recurso no encontrado"
 	],
 	"Resources: %d.": [
 		"Recursos: %d."
@@ -3575,11 +4181,23 @@
 	"Reveal file in folder": [
 		"Mostrar archivo en carpeta"
 	],
+	"Reveal in notebook": [
+		"Mostrar en la libreta"
+	],
+	"Reverse notebook sort order": [
+		"Invertir el orden de clasificación de la libreta"
+	],
 	"Reverse sort order": [
 		"Orden de clasificación inverso"
 	],
 	"Reverses the sorting order.": [
 		"Invierte el orden de clasificación."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
 	],
 	"Revision:": [
 		"Revisión:"
@@ -3591,10 +4209,10 @@
 		"Texto enriquecido"
 	],
 	"Rich Text editor. Press Escape then Tab to escape focus.": [
-		"Editor de texto enriquecido. Presione Escape y luego Tab para salir del foco."
+		"Editor de texto enriquecido. Pulsa Escape y luego Tab para salir del foco."
 	],
 	"Run OCR": [
-		""
+		"Ejecutar OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"Ejecuta los comandos contenidos en el archivo de texto. Debe haber un comando por línea."
@@ -3619,6 +4237,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"El modo seguro está actualmente activo. El renderizado de notas y todos los plugins están temporalmente deshabilitados."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Guardar"
@@ -3671,8 +4295,14 @@
 	"Search in current note": [
 		"Buscar en la nota actual"
 	],
+	"Search notes, notebooks...": [
+		"Buscar notas, libretas..."
+	],
 	"Search results": [
 		"Resultados de la búsqueda"
+	],
+	"Search settings...": [
+		"Buscar configuración..."
 	],
 	"Search shown": [
 		"Búsqueda mostrada"
@@ -3686,20 +4316,23 @@
 	"Search:": [
 		"Buscar:"
 	],
+	"Searched for: %s": [
+		"Buscado: %s"
+	],
 	"Searches for the given <pattern> in all the notes.": [
-		"Busca el <patern> dado en todas las notas."
+		"Busca el <pattern> dado en todas las notas."
 	],
 	"See changelog": [
 		"Ver el registro de cambios"
 	],
 	"See the pre-release page for more details: %s": [
-		"Consulte la página de prelanzamiento para obtener más detalles: %s"
+		"Consulta la página de prelanzamiento para obtener más detalles: %s"
 	],
 	"Select": [
-		"Seleccione"
+		"Selecciona"
 	],
 	"Select a revision...": [
-		"Seleccione una revisión..."
+		"Selecciona una revisión..."
 	],
 	"Select all": [
 		"Seleccionar todo"
@@ -3714,13 +4347,13 @@
 		"Seleccionar libreta"
 	],
 	"Select one of the other supported sync targets.": [
-		"Seleccione uno de los otros destinos de sincronización admitidos."
+		"Selecciona uno de los otros destinos de sincronización admitidos."
 	],
 	"Select parent notebook": [
 		"Seleccionar libreta principal"
 	],
 	"Select the type of file to be imported:": [
-		"Seleccione el tipo de archivo que desea importar:"
+		"Selecciona el tipo de archivo que quieres importar:"
 	],
 	"Selected: %s": [
 		"Seleccionado: %s"
@@ -3735,22 +4368,25 @@
 		"Autohospedado"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"Las instancias autoalojadas de la aplicación web de Joplin no pueden sincronizarse con Joplin Cloud. ¿Abrir la aplicación web oficial?"
 	],
 	"Send": [
-		""
+		"Enviar"
 	],
 	"Send bug report": [
 		"Enviar informe de error"
 	],
 	"Server is already running on port %d": [
-		"El servidor ya esta ejecutándose en el puerto %d"
+		"El servidor ya está ejecutándose en el puerto %d"
 	],
 	"Server is not running.": [
 		"El servidor no se está ejecutando."
 	],
 	"Server is running on port %d": [
 		"El servidor se está ejecutando en el puerto %d"
+	],
+	"Set": [
+		"Establecer"
 	],
 	"Set alarm": [
 		"Establecer alarma"
@@ -3759,10 +4395,13 @@
 		"Establecer alarma:"
 	],
 	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
-		"Estableczca el valor en 0 para que ocupe todo el espacio disponible. El ancho recomendado es 600."
+		"Establece el valor en 0 para que ocupe todo el espacio disponible. El ancho recomendado es 600."
 	],
 	"Set the password": [
 		"Establecer la contraseña"
+	],
+	"Set up note lock": [
+		"Configurar bloqueo de notas"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"Asigna la propiedad <name> de la <note> dada al [value] dada. Propiedades posibles son:\n\n%s"
@@ -3806,17 +4445,23 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Los atajos no están disponibles en el modo CLI."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Mostrar avanzado"
 	],
 	"Show Advanced Settings": [
-		"Mostrar configuración avanzada"
+		"Mostrar opciones avanzadas"
 	],
 	"Show all": [
 		"Mostrar todo"
 	],
+	"Show all results": [
+		"Mostrar todos los resultados"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Mostrar el gráfico de finalización de casillas de verificación en la lista de notas"
 	],
 	"Show completed to-dos": [
 		"Mostrar tareas pendientes completadas"
@@ -3828,7 +4473,7 @@
 		"Mostrar teclas desactivadas"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"Mostrar el icono de Joplin para los enlaces a las notas"
 	],
 	"Show monospace fonts only.": [
 		"Mostrar solo fuentes monoespaciadas."
@@ -3845,6 +4490,9 @@
 	"Show sort order buttons": [
 		"Mostrar botones de ordenación"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Mostrar icono en la bandeja"
 	],
@@ -3852,7 +4500,7 @@
 		"Mostrar/ocultar barra lateral"
 	],
 	"Showing all matching settings": [
-		""
+		"Mostrando todas las configuraciones que coinciden"
 	],
 	"Shows notes for tag": [
 		"Muestra notas para la etiqueta"
@@ -3870,19 +4518,28 @@
 		"Barra lateral"
 	],
 	"Sign up to Joplin Cloud": [
-		"Inicie sesión en Joplin Cloud"
+		"Inicia sesión en Joplin Cloud"
+	],
+	"Signed in as:": [
+		""
 	],
 	"Size": [
 		"Tamaño"
 	],
+	"Size (largest first)": [
+		"Tamaño (primero el más grande)"
+	],
 	"Size (smallest first)": [
+		"Tamaño (primero el más pequeño)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
 		"Omitir esta versión"
 	],
 	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
-		"Elementos omitidos: %d (use --retry-failed-items para intentar descifrarlos nuevamente)"
+		"Elementos omitidos: %d (usa --retry-failed-items para intentar descifrarlos nuevamente)"
 	],
 	"Skipped: %d.": [
 		"Omitido: %d."
@@ -3897,10 +4554,16 @@
 		"Claro Solarizado"
 	],
 	"Some attachments could not be downloaded. Please try to download them again.": [
-		"No se han podido descargar algunos archivos adjuntos. Por favor, intente descargarlos de nuevo."
+		"No se han podido descargar algunos archivos adjuntos. Por favor, intenta descargarlos de nuevo."
 	],
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
-		"Algunos archivos adjuntos deben descargarse. Establezca el modo de descarga de archivos adjuntos en \"siempre\" e inténtelo de nuevo."
+		"Algunos archivos adjuntos deben descargarse. Establece el modo de descarga de archivos adjuntos en «siempre» e inténtalo de nuevo."
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
 	],
 	"Some items cannot be decrypted.": [
 		"No se han podido descifrar algunos elementos."
@@ -3912,16 +4575,28 @@
 		"No se han podido sincronizar algunos de los elementos. Pulsa para más información."
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
-		"Algunos elementos no se han podido sincronizar. Por favor, intente sincronizarlos primero."
+		"Algunos elementos no se han podido sincronizar. Por favor, intenta sincronizarlos primero."
 	],
-	"Something went wrong.": [
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
 		""
 	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"Algo salió mal."
+	],
 	"Sort \"%s\" in ascending order": [
-		"Ordenar \"%s\" en orden ascendente"
+		"Ordenar «%s» en orden ascendente"
 	],
 	"Sort \"%s\" in descending order": [
-		"Ordenar \"%s\" en orden descendente"
+		"Ordenar «%s» en orden descendente"
+	],
+	"Sort by size": [
+		"Ordenar por tamaño"
+	],
+	"Sort by title": [
+		"Ordenar por título"
 	],
 	"Sort notebooks by": [
 		"Ordenar libretas por"
@@ -3954,7 +4629,7 @@
 		"Espaciador"
 	],
 	"Specify the port that should be used by the API server. If not set, a default will be used.": [
-		"Especifique el puerto que debe utilizar el servidor de la API. Si no está configurado, se utilizará un valor predeterminado."
+		"Especifica el puerto que debe utilizar el servidor de la API. Si no se configura, se utilizará el valor por defecto."
 	],
 	"Spell checker": [
 		"Corrector ortográfico"
@@ -3965,20 +4640,23 @@
 	"Start application minimised in the tray icon": [
 		"Iniciar aplicación minimizada como icono en la bandeja"
 	],
+	"Start free trial": [
+		"Empezar prueba gratuita"
+	],
 	"Start recording": [
 		"Empezar a grabar"
 	],
 	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
-		"Inicie, pare o compruebe el servidor de la API. Para especificar el puerto que debe ejecutarse, establezca la variable de configuración api.port. Los comandos son (%s)."
+		"Iniciar, detener o comprobar el servidor API. Para especificar en qué puerto debe ejecutarse, configura la variable de configuración «api.port». Los comandos son (%s)."
 	],
 	"Starting decryption... Please wait as it may take several minutes depending on how much there is to decrypt.": [
-		"Iniciando descifrado... Por favor espere, pues puede tardar varios minutos dependiendo de cuanto haya que descifrar."
+		"Iniciando el descifrado... Por favor, espera, ya que puede tardar varios minutos dependiendo de la cantidad de datos que haya que descifrar."
 	],
 	"Starting synchronisation...": [
 		"Iniciando sincronización..."
 	],
 	"Starting to edit note. Close the editor to get back to the prompt.": [
-		"Iniciando la edición de una nota. Cierre el editor para regresar a la ventana de diálogo."
+		"Iniciando la edición de una nota. Cierra el editor para regresar a la ventana de diálogo."
 	],
 	"Statistics": [
 		"Estadísticas"
@@ -3996,22 +4674,28 @@
 		"Estado: Iniciado en el puerto %d"
 	],
 	"Step 1: Enable the clipper service": [
-		"Paso 1: Habilite el servicio de Web Clipper"
+		"Paso 1: Activar el servicio «clipper»"
 	],
 	"Step 1: Open this URL in your browser to authorise the application:": [
-		"Paso 1: Abra esta dirección en su navegador para autorizar la aplicación:"
+		"Paso 1: Abre esta dirección en el navegador para autorizar la aplicación:"
 	],
 	"Step 2: Enter the code provided by Dropbox:": [
-		"Paso 2: Introduzca el código provisto por Dropbox:"
+		"Paso 2: Introduce el código provisto por Dropbox:"
 	],
 	"Step 2: Install the extension": [
-		"Paso 2: Instale la extensión"
+		"Paso 2: Instala la extensión"
 	],
 	"Stop": [
 		"Detener"
 	],
+	"Stop editing": [
+		"Detener edición"
+	],
 	"Stop external editing": [
 		"Detener la edición externa"
+	],
+	"Stop generating": [
+		"Dejar de generar"
 	],
 	"Storage space": [
 		"Espacio de almacenamiento"
@@ -4035,7 +4719,7 @@
 		"¡Éxito! La configuración de sincronización parece ser correcta."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"¡Éxito! El proveedor de IA respondió:"
 	],
 	"Suggestions": [
 		"Sugerencias"
@@ -4050,7 +4734,7 @@
 		"Mover línea hacia arriba"
 	],
 	"Swap source and target": [
-		""
+		"Intercambiar origen y destino"
 	],
 	"Switch between note and to-do type": [
 		"Cambiar entre el tipo de nota y de tarea"
@@ -4082,26 +4766,35 @@
 	"Switch to to-do type": [
 		"Cambiar a tarea"
 	],
+	"Switched notes: %s": [
+		"Notas cambiadas: %s"
+	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"Cambia a [notebook] - todas las demás operaciones se realizarán en esta libreta."
 	],
 	"Sync as many devices as you want": [
 		"Sincronice todos los dispositivos que desee"
 	],
+	"Sync report": [
+		"Informe de sincronización"
+	],
 	"Sync Status": [
-		"Estado sincronización"
+		"Estado de la sincronización"
 	],
 	"Sync status (synced items / total items)": [
 		"Estado de la sincronización (elementos sincronizados / elementos totales)"
 	],
 	"Sync target must be upgraded! Run `%s` to proceed.": [
-		"¡El objetivo de sincronización debe ser actualizado! Ejecute `%s` para proceder."
+		"¡El destino de sincronización debe ser actualizado! Ejecuta `%s` para proceder."
 	],
 	"Sync Target Upgrade": [
-		"Actualización del Objetivo de Sincronización"
+		"Actualización del destino de sincronización"
+	],
+	"Sync target: %s": [
+		"Destino de sincronización: %s"
 	],
 	"Sync to provided target (defaults to sync.target config value)": [
-		"Sincronizar con el objetivo indicado (por defecto al valor de configuración sync.target)"
+		"Sincronizar con el destino indicado (por defecto al valor de configuración sync.target)"
 	],
 	"Sync Version: %s": [
 		"Versión de la Sincronización: %s"
@@ -4110,7 +4803,7 @@
 		"Sincroniza tus notas"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Sincroniza tus notas con Joplin Cloud para acceder a ellas en todos tus dispositivos. También hay otras opciones de sincronización disponibles."
 	],
 	"Sync, encryption, proxy": [
 		"Sincronización, cifrado, proxy"
@@ -4118,11 +4811,17 @@
 	"Synchronisation": [
 		"Sincronización"
 	],
+	"Synchronisation error": [
+		"Error de sincronización"
+	],
 	"Synchronisation interval": [
 		"Intervalo de sincronización"
 	],
 	"Synchronisation is already in progress.": [
 		"La sincronización ya está en progreso."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"Estado de la Sincronización"
@@ -4133,17 +4832,38 @@
 	"Synchronisation target: %s (%s)": [
 		"Objetivo de sincronización: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"Sincronizar"
 	],
 	"Synchronise only over WiFi connection": [
 		"Sincronizar solo a través de una conexión WiFi"
 	],
+	"Synchronise with Joplin Cloud": [
+		"Sincronizar con Joplin Cloud"
+	],
 	"Synchronises with remote storage.": [
 		"Sincroniza con el almacenamiento remoto."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"Sincronizando los cambios pendientes, por favor, espera..."
 	],
 	"Synchronising...": [
 		"Sincronizando..."
@@ -4160,6 +4880,18 @@
 	"Table": [
 		"Tabla"
 	],
+	"Table: Add column": [
+		"Tabla: Añadir columna"
+	],
+	"Table: Add row": [
+		"Tabla: Añadir fila"
+	],
+	"Table: Delete column": [
+		"Tabla: Borrar columna"
+	],
+	"Table: Delete row": [
+		"Tabla: Borrar fila"
+	],
 	"Tabloid": [
 		"Tabloide"
 	],
@@ -4173,13 +4905,13 @@
 		"Etiquetas"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"No se pueden modificar las etiquetas de las notas bloqueadas mientras la sesión esté bloqueada"
 	],
 	"Take photo": [
 		"Tomar foto"
 	],
 	"Task \"%s\" failed with error: %s": [
-		"Error en la tarea \"%s\" con error: %s"
+		"Error en la tarea «%s» con error: %s"
 	],
 	"Task list": [
 		"Lista de tareas"
@@ -4190,6 +4922,9 @@
 	"Teams": [
 		"Equipos"
 	],
+	"Test AI configuration": [
+		"Prueba de configuración de IA"
+	],
 	"Text document": [
 		"Documento de texto"
 	],
@@ -4197,16 +4932,16 @@
 		"Comando de editor de texto"
 	],
 	"The active profile cannot be deleted. Switch to a different profile and try again.": [
-		"El perfil activo no puede eliminarse. Cambie de perfil e intente de nuevo."
+		"El perfil activo no puede eliminarse. Cambia de perfil e inténtalo de nuevo."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"Falta la clave API. Añádela en Configuración → IA."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
-		"La aplicación se va a cerrar. Por favor, vuelva a iniciarla para completar el proceso."
+		"La aplicación se va a cerrar. Por favor, vuelve a iniciarla para completar el proceso."
 	],
 	"The application has been authorised - you may now close this browser tab.": [
-		"La aplicación ha sido autorizada - ahora puede cerrar la pestaña de su navegador."
+		"La aplicación ha sido autorizada - ahora puedes cerrar la pestaña de tu navegador."
 	],
 	"The application has been authorised!": [
 		"¡La aplicación ha sido autorizada!"
@@ -4223,14 +4958,23 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"El comando «%s» solamente está disponible en modo GUI"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"¡La contraseña de administrador predeterminada no se ha cambiado! [Cámbiala ahora](%s)"
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"La contraseña de administrador por defecto es insegura y no ha sido cambiada! [Cambiarla ahora](%s)"
 	],
 	"The default encryption method has been changed to a more secure one and it is recommended that you apply it to your data.": [
-		"El método de cifrado predeterminado ha sido cambiado por uno más seguro y se recomienda que lo aplique a sus datos."
+		"El método de cifrado predeterminado se ha cambiado por uno más seguro y se recomienda que lo apliques a tus datos."
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
 		"El método de cifrado predeterminado ha sido cambiado, se recomienda recifrar los datos."
+	],
+	"The default profile has been reset.": [
+		"Se ha restablecido el perfil predeterminado."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
 		"El comando del editor (puede incluir argumentos) que se utilizará para abrir una nota. Si no se provee ninguno se intentará autodetectar el editor por defecto."
@@ -4246,28 +4990,31 @@
 		"Los adjuntos siguientes están siendo vigilados por si se producen cambios:"
 	],
 	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
-		"Las siguientes claves utilizan un algoritmo de cifrado obsoleto y se recomienda actualizarlas. La clave actualizada todavía será capaz de descifrar y cifrar sus datos como de costumbre."
+		"Las siguientes claves utilizan un algoritmo de cifrado obsoleto y se recomienda actualizarlas. La clave actualizada todavía será capaz de descifrar y cifrar tus datos como de costumbre."
 	],
 	"The following plugins may not support the current markdown editor:": [
-		"Es posible que los siguientes complementos no sean compatibles con el editor de markdown actual:"
+		"Es posible que los siguientes plugins no sean compatibles con el editor de markdown actual:"
 	],
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"El equipo de Joplin ha examinado este plugin y cumple con nuestros estándares de seguridad y rendimiento."
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
 	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Las claves con estos identificadores se utilizan para encriptar algunos de tus elementos, aunque la aplicación no tiene acceso a ellas actualmente. Es probable que con el tiempo se descarguen a través de la sincronización."
 	],
 	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
-		"El editor Markdown heredado parece haberse bloqueado debido a una incompatibilidad con un complemento. Recomendamos utilizar el nuevo editor."
+		"El editor Markdown heredado parece haberse bloqueado debido a una incompatibilidad con un plugin. Recomendamos utilizar el nuevo editor."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"No se pudo actualizar la licencia de este servidor."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"La clave de licencia de esta instancia de Joplin Server Business ha caducado y es necesario renovarla."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"La clave de licencia de esta instancia de Joplin Server Business ha caducado o no es válida. Se ha desactivado la subida de elementos hasta que se renueve la licencia."
 	],
 	"The master key has been upgraded successfully!": [
 		"¡La clave maestra ha sido actualizada exitosamente!"
@@ -4275,26 +5022,46 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Las claves maestras con estos ID se utilizan para encriptar algunos de tus elementos, sin embargo la aplicación no tiene acceso a ellas actualmente. Es probable que con el tiempo se descarguen a través de la sincronización."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"El servidor MCP está desactivado. Actívalo en Configuración → MCP."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"El identificador del modelo a utilizar, por ejemplo gpt-4o-mini o claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"Falta el nombre del modelo. Configúralo en Configuración → IA."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"La nota «%s» se ha restaurado exitosamente a la libreta «%s»."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"La nota se modificó mientras se ejecutaba la solicitud; los cambios no se han aplicado. Inténtalo de nuevo."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"La nota se ha convertido a Markdown y la nota original se ha movido a la papelera",
-		"Las notas se han convertido a Markdown y las notas originales se han movido a la papelera"
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"El estado de bloqueo de notas no se puede modificar desde la línea de comandos"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4307,32 +5074,50 @@
 	"The notebook could not be saved: %s": [
 		"No se ha podido guardar la libreta: %s"
 	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
 	"The notes have been imported: %s": [
 		"Las notas han sido importadas: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"El endpoint de la API compatible con OpenAI. Por ejemplo, https://api.openai.com/v1 o http://localhost:11434/v1 para Ollama."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"El proveedor compatible con OpenAI necesita una URL base. Configúrala en Configuración → IA."
 	],
 	"The possible commands are:": [
 		"Los comandos posibles son:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"El proveedor ha devuelto una respuesta vacía. Comprueba que la URL base termine en /v1 y que se haya cargado un modelo."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
-		"El destinatario no ha podido ser eliminado de la lista. Por favor, inténtelo de nuevo\n\nEl error fue: \"%s\""
+		"El destinatario no ha podido ser eliminado de la lista. Por favor, inténtalo de nuevo\n\nEl error fue: «%s»"
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
-		"El destino de sincronización no se puede cambiar por el siguiente motivo: %s\n\nSi el problema no se puede resolver, es posible que primero deba borrar sus datos siguiendo estas instrucciones:\n\n%s"
+		"No se puede cambiar el destino de sincronización por el siguiente motivo: %s\n\nSi no se puede resolver el problema, es posible que tengas que borrar primero tus datos siguiendo estas instrucciones:\n\n%s"
 	],
 	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
-		"El objetivo de sincronización necesita ser actualizado antes de que Joplin pueda sincronizarse. La operación puede tardar unos minutos en completarse y la aplicación necesita ser reiniciada. Para proceder, por favor, haga clic en el enlace."
+		"El objetivo de sincronización necesita ser actualizado antes de que Joplin pueda sincronizarse. La operación puede tardar unos minutos en completarse y la aplicación necesita ser reiniciada. Para proceder, por favor, haz clic en el enlace."
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
-		"El objetivo de sincronización debe ser actualizado. Pulse este aviso para proceder."
+		"El objetivo de sincronización debe ser actualizado. Pulsa este aviso para proceder."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Falta la contraseña de sincronización."
@@ -4344,13 +5129,13 @@
 		"El objetivo de la sincronización. Cada objetivo de sincronización puede tener parámetros adicionales los cuales se nombran como `sync.NUM.NAME` (todos documentados a continuación)."
 	],
 	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
-		"El cliente web no admite la aceptación de libretas compartidas cifradas. Cambie a la aplicación de escritorio o móvil antes de aceptar el uso compartido.\n\nError: \"%s\""
+		"El cliente web no admite la aceptación de libretas compartidas cifradas. Cambia a la aplicación de escritorio o móvil antes de aceptar el uso compartido.\n\nError: «%s»"
 	],
 	"The Web Clipper needs your authorisation to access your data.": [
-		"Web Clipper necesita su autorización para acceder a sus datos."
+		"Web Clipper necesita tu autorización para acceder a tus datos."
 	],
 	"The web clipper service cannot be enabled in this instance of Joplin.": [
-		"El servicio web clipperno se puede habilitar en esta instancia de Joplin."
+		"El servicio web clipper no se puede habilitar en esta instancia de Joplin."
 	],
 	"The web clipper service is enabled and set to auto-start.": [
 		"El servicio de Web Clipper está habilitado e iniciará automáticamente."
@@ -4359,10 +5144,13 @@
 		"El servicio de Web Clipper no está habilitado."
 	],
 	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
-		"La implementación de WebDAV de %s es incompatible con Joplin y, como tal, ya no es compatible. Utilice un método de sincronización diferente."
+		"La implementación de WebDAV de %s es incompatible con Joplin y, como tal, ya no es compatible. Utiliza un método de sincronización diferente."
 	],
 	"Theme": [
 		"Tema"
+	],
+	"Themes, notebook sort order": [
+		"Temas, orden de clasificación de la libreta"
 	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"Actualmente, no hay notas. Cree una pulsando en el botón (+)."
@@ -4382,17 +5170,26 @@
 	"There was an error downloading this attachment:": [
 		"Ha habido un error al descargar este adjunto:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
-		"Estos elementos no se han podido sincronizar, pero se han marcado como \"ignorados\". No harán que aparezca la advertencia de sincronización, pero aún así no se sincronizan. Para anular la ignoración, haga clic en \"reintentar\"."
+		"Estos elementos no se han sincronizado, pero se han marcado como «ignorados». No provocarán que aparezca la advertencia de sincronización, pero siguen sin estar sincronizados. Para dejar de ignorarlos, haz clic en «reintentar»."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"Estos elementos se mantendrán en el dispositivo pero no serán subidos al objetivo de sincronización. Para encontrar dichos elementos, busque su título o su ID (el cual se muestra arriba entre corchetes)."
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
-		"Estos plugins mejoran el renderizador de Markdown con características adicionales. Tenga en cuenta que, si bien estas características pueden ser útiles, no son Markdown estándar y, por lo tanto, la mayoría de ellas solo funcionarán en Joplin. Además, algunas de ellas son *incompatibles* con el editor WYSIWYG. Si abre una nota que usa uno de estos complementos en ese editor, perderá el formato del complemento. A continuación se indica qué complementos son compatibles o no con el editor WYSIWYG."
+		"Estos plugins mejoran el renderizador de Markdown con características adicionales. Ten en cuenta que, si bien estas características pueden ser útiles, no son Markdown estándar y, por lo tanto, la mayoría de ellas solo funcionarán en Joplin. Además, algunas de ellas son *incompatibles* con el editor WYSIWYG. Si abres una nota que usa uno de estos plugins en ese editor, perderá el formato del plugin. A continuación se indica qué plugins son compatibles o no con el editor WYSIWYG."
 	],
 	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
-		"Esto permite que otro usuario comparta una libreta con usted y, a continuación, ambos pueden colaborar en él. Sin embargo, no le permite compartir una libreta con otra persona, a menos que tenga la función \"%s\"."
+		"Esto permite que otro usuario comparta una libreta contigo y, a continuación, ambos pueden colaborar en él. Sin embargo, no te permite compartir una libreta con otra persona, a menos que dispongas de la función «%s»."
 	],
 	"This attachment does not have OCR data (Status: %s)": [
 		"Este archivo adjunto no tiene datos de OCR (Estado: %s)"
@@ -4403,26 +5200,71 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Este token de autorización se necesita solamente para permitirle a aplicaciones de terceros acceder a Joplin."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Es posible que este dibujo tenga cambios no guardados."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
 		"Esta función está deshabilitada de forma predeterminada, debe habilitarla manualmente activando la opción 'Habilitar transcripción manuscrita'."
 	],
+	"This feature is only available for PDF files.": [
+		"Esta función solo está disponible para archivos PDF."
+	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
 		"Esta función solo está disponible en Joplin Cloud y Joplin Server."
+	],
+	"This file could not be opened: %s": [
+		"No se ha podido abrir este archivo: %s"
 	],
 	"This image type is not supported by the recognition system.": [
 		"Este tipo de imagen no es compatible con el sistema de reconocimiento."
 	],
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
-		"Esta es una herramienta avanzada para mostrar los adjuntos vinculados a sus notas. Por favor, tenga cuidado al eliminar alguno de ellos, ya que no pueden ser recuperados después."
+		"Esta es una herramienta avanzada para mostrar los adjuntos vinculados a tus notas. Por favor, ten cuidado al eliminar alguno de ellos, ya que no pueden ser recuperados después."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
-		"",
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"Esta instancia de Joplin Server Business solo tiene licencia para %d usuario.",
+		"Esta instancia de Joplin Server Business solo tiene licencia para %d usuarios."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"El elemento enlazado se ha eliminado."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4432,6 +5274,9 @@
 	"This note could not be duplicated: %s": [
 		"Esta nota no se ha podido duplicar: %s",
 		"Estas notas no se han podido duplicar: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"Esta nota no se pudo mover: %s",
@@ -4444,55 +5289,67 @@
 		"Esta nota ha sido modificada:"
 	],
 	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
-		"Esta nota no tiene contenido. Haga clic en «%s» para cambiar al editor y editar la nota."
+		"Esta nota no tiene contenido. Haz clic en «%s» para cambiar al editor y editar la nota."
 	],
 	"This note has no history": [
 		"Esta nota no tiene historial"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"Esta nota se está guardando actualmente. Por favor, inténtalo de nuevo en un momento."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"Esta nota está cifrada y no se puede utilizar con AI Chat."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Esta nota está en formato HTML. Conviértela a Markdown para editarla más fácilmente."
 	],
-	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
 		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"Esta libreta contiene archivos específicos de Windows. Para máxima compatibilidad, considera importar la libreta desde Windows."
 	],
 	"This plugin doesn't support %s.": [
 		"Este plugin no es compatible con %s."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"Este proveedor envía datos desde tu dispositivo. Activa la opción «Permitir proveedores de IA remotos» en Configuración → IA."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
 		"Este editor de Texto Enriquecido tiene ciertas limitaciones y se recomienda estar consciente de estas antes de usarlo."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"Esta sección se abre en una ventana propia y se identifica por el título de la sección."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
-		"Este servicio le permite a la extensión de navegador comunicarse con Joplin. Cuando lo habilite, su cortafuegos solicitarle permisos para que Joplin escuche un puerto en particular."
+		"Este servicio permite que la extensión del navegador se comunique con Joplin. Al activarlo, es posible que tu cortafuegos te pida que autorices a Joplin a escuchar en un puerto concreto."
 	],
 	"This subfolder of the trash has no notes.": [
 		"Esta subcarpeta de la papelera no tiene notas."
 	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"No se ha podido cargar esta pizarra"
+	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
-		"Esto permitirá que Joplin se ejecute en segundo plano. Se recomienda habilitar esta configuración para que sus notas estén sincronizadas constantemente, reduciendo así el número de conflictos."
+		"Esto permitirá que Joplin se ejecute en segundo plano. Se recomienda habilitar esta configuración para que tus notas estén sincronizadas constantemente, reduciendo así el número de conflictos."
 	],
 	"This will open a new screen. Save your current changes?": [
-		"Esto abrirá una nueva pantalla. ¿Desea guardar los cambios actuales?"
+		"Esto abrirá una nueva pantalla. ¿Quieres guardar los cambios actuales?"
 	],
 	"This will permanently delete all items in the trash. Continue?": [
 		"Esto eliminará permanentemente todos los elementos de la papelera. ¿Continuar?"
 	],
 	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
-		"Esto eliminará la libreta de su colección y ya no tendrá acceso a su contenido. ¿Desea continuar?"
+		"Esto eliminará la libreta de tu colección y ya no tendrás acceso a su contenido. ¿Quieres continuar?"
 	],
 	"Time format": [
 		"Formato de hora"
@@ -4503,47 +5360,62 @@
 	"Title": [
 		"Título"
 	],
+	"Title (A-Z)": [
+		"Título (A-Z)"
+	],
+	"Title (Z-A)": [
+		"Título (Z-A)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"Para acceder a tus códigos de recuperación, introduce un código de autenticación o tu contraseña."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
 		"Para permitir que Joplin se sincronice con Dropbox, por favor siga estos pasos:"
 	],
 	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
-		"Para permitir que Joplin se sincronice con Joplin Cloud, inicie sesión con esta URL:"
+		"Para permitir que Joplin se sincronice con Joplin Cloud, inicia sesión con esta URL:"
 	],
 	"To allow Joplin to synchronise with your account, please follow these steps:": [
-		"Para permitir que Joplin se sincronice con su cuenta, siga estos pasos:"
+		"Para permitir que Joplin se sincronice con tu cuenta, sigue estos pasos:"
 	],
 	"To continue, please enter your master password below.": [
-		"Para continuar, por favor, introduzca su contraseña maestra a continuación."
+		"Para continuar, por favor, introduce tu contraseña maestra a continuación."
 	],
 	"To create a new tag, type the name and press enter.": [
-		"Para crear una nueva etiqueta, escriba el nombre y pulsa Intro."
+		"Para crear una nueva etiqueta, escribe el nombre y pulsa Intro."
 	],
 	"To delete a tag, untag the associated notes.": [
-		"Para eliminar una etiqueta, desmarque las notas asociadas."
+		"Para eliminar una etiqueta, retira la etiqueta de las notas asociadas."
 	],
 	"To delete: %d": [
 		"Por borrar: %d"
 	],
 	"To enter command line mode, press \":\"": [
-		"Para entrar al modo línea de comando, pulse «:»"
+		"Para entrar al modo línea de comando, pulsa «:»"
 	],
 	"To exit command line mode, press ESCAPE": [
-		"Para salir del modo línea de comando, pulse ESCAPE"
+		"Para salir del modo línea de comando, pulsa ESCAPE"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
 	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Para ordenar manualmente las notas, el orden de clasificación debe ser cambiado a «%s» en el menú «%s» > «%s»"
 	],
 	"To maximise/minimise the console, press \"tc\".": [
-		"Para maximizar/minimizar la consola, pulse «tc»."
+		"Para maximizar/minimizar la consola, pulsa «tc»."
 	],
 	"To move from one pane to another, press Tab or Shift+Tab.": [
-		"Para trasladarse desde un panel a otro, pulse Tab o Mayús+Tab."
+		"Para trasladarte desde un panel a otro, pulsa Tab o Mayús+Tab."
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Para reintentar el descifrado de estos elementos ejecute 'e2ee decrypt --retry-failed-items'"
+	],
+	"To switch the profile, the app is going to restart.": [
+		"Para cambiar de perfil, la aplicación se reiniciará."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"Para funcionar correctamente, la aplicación necesita los siguientes permisos. Por favor habilítelos en la configuración de su teléfono, en Aplicaciones > Joplin > Permisos"
@@ -4556,6 +5428,9 @@
 	],
 	"to-do: %s": [
 		"tarea: %s"
+	],
+	"Toggle AI Chat": [
+		"Alternar chat de IA"
 	],
 	"Toggle all notebooks": [
 		"Alternar todas las libretas"
@@ -4570,7 +5445,7 @@
 		"Alternar el diseño del editor"
 	],
 	"Toggle editor plugin": [
-		"Alternar el complemento del editor"
+		"Alternar el plugin del editor"
 	],
 	"Toggle editor tab key navigation": [
 		"Alternar la navegación con la tecla de tabulación del editor"
@@ -4594,7 +5469,7 @@
 		"Alternar orden propio"
 	],
 	"Toggle plugin editor": [
-		"Alternar editor de complementos"
+		"Alternar editor de plugins"
 	],
 	"Toggle safe mode": [
 		"Alternar modo seguro"
@@ -4606,10 +5481,13 @@
 		"Alternar el campo de orden"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"Alternar entre la vista de pizarra y la vista de Markdown"
 	],
 	"Token has been copied to the clipboard!": [
 		"¡El token ha sido copiado al portapapeles!"
+	],
+	"Tool not found: %s": [
+		"No se ha encontrado la herramienta: %s"
 	],
 	"Toolbar": [
 		"Barra de herramientas"
@@ -4618,7 +5496,7 @@
 		"Herramientas"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"Herramientas y servicios que se pueden poner a disposición de la IA. Los agentes de IA pueden utilizar estas herramientas a través del panel de chat de las notas o del servidor MCP de Joplin (si está habilitado)."
 	],
 	"Total Size": [
 		"Tamaño total"
@@ -4630,31 +5508,31 @@
 		"Papelera"
 	],
 	"Try again": [
-		"Vuelva a intentarlo"
+		"Vuelve a intentarlo"
 	],
 	"TYPE": [
 		"TIPO"
 	],
 	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
-		"Escriba `help [command]` para obtener más información sobre el comando o escriba `help all` para obtener toda la información acerca del uso del programa."
+		"Escribe `help [command]` para obtener más información sobre el comando o escribe `help all` para obtener toda la información acerca del uso del programa."
 	],
 	"Type `joplin help` for usage information.": [
-		"Escriba `joplin help` para mostrar información de uso."
+		"Escribe `joplin help` para mostrar información de uso."
 	],
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
-		"Escriba el título de una nota o parte de su contenido para abrirla. O escriba # seguido del nombre de una etiqueta, o @ seguido del nombre de una libreta. O escriba : para buscar comandos."
+		"Escribe el título de una nota o parte de su contenido para abrirla. O escribe # seguido del nombre de una etiqueta, o @ seguido del nombre de una libreta. O escribe : para buscar comandos."
 	],
 	"Type a note title to search for it.": [
-		"Escriba el título de una nota para buscarla."
+		"Escribe el título de una nota para buscarla."
 	],
 	"Type: %s.": [
 		"Tipo: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"Tipografía, corrector ortográfico, maquetación"
 	],
 	"Unable to access the recording file.": [
-		""
+		"No se puede acceder al archivo de grabación."
 	],
 	"Unable to edit resource of type %s": [
 		"No se puede editar el recurso de tipo %s"
@@ -4666,19 +5544,19 @@
 		"No se pueden compartir los datos de la nota. Motivo: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"No disponible en esta plataforma"
 	],
 	"Unchecked": [
 		"No marcado"
 	],
 	"Uncompleted to-dos on top": [
-		"Mostrar tareas incompletas al inicio de las listas"
+		"Tareas pendientes sin completar en la parte superior"
 	],
 	"Undo": [
 		"Deshacer"
 	],
 	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
-		"Desinstale y vuelva a instalar la aplicación. Asegúrate de crear una copia de seguridad primero exportando todas tus notas como JEX desde la aplicación de escritorio."
+		"Desinstala y vuelve a instalar la aplicación. Asegúrate de crear una copia de seguridad primero exportando todas tus notas como JEX desde la aplicación de escritorio."
 	],
 	"Unknown": [
 		"Desconocido"
@@ -4690,13 +5568,19 @@
 		"Flag desconocida: %s"
 	],
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
-		"Se ha descargado un elemento de tipo desconocido - por favor actualice Joplin a la última versión"
+		"Se ha descargado un elemento de tipo desconocido - por favor actualiza Joplin a la última versión"
 	],
 	"Unknown platform": [
 		"Plataforma desconocida"
 	],
-	"Unlock": [
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"Tamaño desconocido"
+	],
+	"Unlock": [
+		"Desbloquear"
 	],
 	"Unordered list": [
 		"Lista desordenada"
@@ -4705,19 +5589,28 @@
 		"Despublicar"
 	],
 	"Unpublish \"%s\"": [
-		"Cancelar la publicación de \"%s\""
+		"Cancelar la publicación de «%s»"
 	],
 	"Unpublish note": [
 		"Despublicar nota"
+	],
+	"Unpublish notebook": [
+		"Despublicar LA LIBRETA"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Dejar de publicar una nota de Joplin Server o Joplin Cloud"
 	],
 	"Unshare": [
 		"Dejar de compartir"
 	],
 	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
-		"¿Dejar de compartir la libreta \"%s\"? Esto puede hacer que otros usuarios pierdan el acceso a la libreta."
+		"¿Dejar de compartir la libreta «%s»? Esto puede hacer que otros usuarios pierdan el acceso a la libreta."
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"¿Dejar de compartir esta libreta? Los destinatarios ya no tendrán acceso a su contenido."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Extensión de archivo no compatible. Se esperaba: %s"
 	],
 	"Unsupported image type: %s": [
 		"Tipo de imagen no compatible: %s"
@@ -4729,13 +5622,10 @@
 		"Enlace o mensaje no compatible: %s.\nError: %s"
 	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"Formato de clave pública no compatible. Comprueba que Joplin esté actualizado a la última versión e inténtalo de nuevo."
 	],
 	"Untitled": [
 		"Sin título"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Actualizar"
@@ -4744,7 +5634,10 @@
 		"Actualización disponible"
 	],
 	"Update it from Google Play": [
-		""
+		"ActualízalO desde Google Play"
+	],
+	"Update it from the App Store": [
+		"Actualízalo desde la App Store"
 	],
 	"Update later": [
 		"Actualizar más tarde"
@@ -4758,11 +5651,17 @@
 	"Updated": [
 		"Actualizada"
 	],
+	"Updated %s block": [
+		"Bloque %s actualizado"
+	],
 	"updated date": [
 		"fecha de actualización"
 	],
 	"Updated local items: %d.": [
 		"Elementos locales actualizados: %d."
+	],
+	"Updated note": [
+		"Nota actualizada"
 	],
 	"Updated remote items: %d.": [
 		"Elementos remotos actualizados: %d."
@@ -4782,10 +5681,16 @@
 	"Upgrade": [
 		"Actualizar"
 	],
+	"Upgrade key": [
+		"Clave de actualización"
+	],
 	"Upgrade the sync target to the latest version.": [
-		"Actualice el destino de sincronización a la versión más reciente."
+		"Actualiza el destino de sincronización a la versión más reciente."
 	],
 	"Upgrade to 100 GB": [
+		"Actualizar a 100 GB"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
 	],
 	"Upload photo": [
@@ -4798,31 +5703,37 @@
 		"Uso: %s"
 	],
 	"Use biometrics to secure access to the app": [
-		"Utilice la biometría para proteger el acceso a la aplicación"
+		"Utiliza la biometría para proteger el acceso a la aplicación"
 	],
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"Usar formato de lista larga. El formato es ID, NOTE_COUNT (para libretas), DATE,TODO_CHECKED (para tareas), TITLE"
+	],
+	"Use own sort order": [
+		"Usa tu propio orden de clasificación"
 	],
 	"Use spell checker": [
 		"Utilizar el corrector ortográfico"
 	],
 	"Use the arrows and page up/down to scroll the lists and text areas (including this console).": [
-		"Utilice las flechas y la página hacia arriba/abajo para desplazarse por las listas y las áreas de texto (incluida esta consola)."
+		"Utiliza las flechas y la página hacia arriba/abajo para desplazarte por las listas y las áreas de texto (incluida esta consola)."
 	],
 	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
-		"Utilice las flechas para mover los elementos de diseño. Presione \"Escape\" para salir."
+		"Utiliza las flechas para mover los elementos de diseño. Presiona «Escape» para salir."
 	],
 	"Use the legacy Markdown editor": [
 		"Usar el editor Markdown heredado"
 	],
+	"Use this title": [
+		""
+	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
-		"Use esto para reparar el índice de búsqueda si hay un problema con la búsqueda. Puede tomar un largo tiempo dependiendo del número de notas."
+		"Usa esto para reparar el índice de búsqueda si hay un problema con la búsqueda. Puede tardar bastante según el número de notas."
 	],
 	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
 		"Usa tus biométricas para asegurar el acceso a la aplicación. Siempre puedes configurarlo luego en Ajustes."
 	],
 	"Used": [
-		""
+		"Usado"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
 		"Se utiliza para la mayor parte del texto en el editor markdown. Si no se encuentra, se utiliza una fuente genérica proporcional (ancho variable)."
@@ -4840,9 +5751,12 @@
 		"Válido"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"La búsqueda vectorial no está disponible en esta plataforma"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"La búsqueda vectorial no está disponible en esta plataforma (la extensión sqlite-vec no está cargada)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
@@ -4850,6 +5764,9 @@
 	],
 	"View": [
 		"Ver"
+	],
+	"View mode": [
+		"Modo de visualización"
 	],
 	"View OCR text": [
 		"Ver texto de OCR"
@@ -4868,6 +5785,12 @@
 	],
 	"Viewer font size": [
 		"Tamaño de fuente del visor"
+	],
+	"Viewing": [
+		"Visualización"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4893,14 +5816,20 @@
 	"Warning": [
 		"Advertencia"
 	],
+	"Warning:": [
+		"Advertencia:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Advertencia: no se muestran todos los recursos por razones de rendimiento (límite: %s)."
 	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
+	],
 	"We have a system for reporting and removing problematic plugins.": [
-		"Tenemos un sistema para informar y eliminar complementos problemáticos."
+		"Contamos con un sistema para informar sobre los plugins problemáticos y eliminarlos."
 	],
 	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
-		"Marcamos los plugins desarrollados por miembros de confianza de la comunidad de Joplin como \"recomendados\"."
+		"Marcamos los plugins desarrollados por miembros de confianza de la comunidad de Joplin como «recomendados»."
 	],
 	"Web Clipper": [
 		"Web Clipper"
@@ -4927,7 +5856,7 @@
 		"Versión de WebView: %s"
 	],
 	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
-		"Bienvenido a Joplin.\n\nEscriba `:help shortcuts` para obtener la lista de los atajos de teclado; o simplemente, `:help` para información general.\n\nPor ejemplo, para crear una libreta pulse `mb`, para crear una nota pulse `mn`."
+		"Bienvenido a Joplin.\n\nEscribe `:help shortcuts` para obtener la lista de los atajos de teclado; o simplemente, `:help` para información general.\n\nPor ejemplo, para crear una libreta pulsa `mb`, para crear una nota pulsa `mn`."
 	],
 	"Welcome!": [
 		"¡Bienvenido!"
@@ -4942,16 +5871,25 @@
 		"Al crear una tarea nueva:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Cuando está activada, los plugins y las funciones integradas pueden usar modelos de IA para generar o analizar texto."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
 		"Cuando está activada, solicita que las imágenes de la nota se transcriban con un servicio de transcripción en el servidor de mayor calidad. Requiere sincronización con una copia de la aplicación de escritorio."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Cuando está activada, las tablas se renderizan como un widget interactivo en el editor. Desactiva esto si prefieres editar tablas como Markdown en bruto."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
-		"Cuando está habilitado, la aplicación escaneará sus archivos adjuntos y extraerá el texto de ellos. Esto le permitirá buscar texto en estos archivos adjuntos."
+		"Cuando está habilitado, la aplicación escaneará tus archivos adjuntos y extraerá el texto de ellos. Esto te permitirá buscar texto en estos archivos adjuntos."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"La ventana no responde."
@@ -4965,6 +5903,9 @@
 	"Y": [
 		"Y"
 	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
+	],
 	"yes": [
 		"sí"
 	],
@@ -4972,13 +5913,13 @@
 		"Sí"
 	],
 	"You are about to attach a large image (%dx%d pixels). Would you like to resize it down to %d pixels before attaching it?": [
-		"Está a punto de adjuntar una imagen grande (%dx%d píxeles). ¿Desea reducirla a %d píxeles antes de adjuntarla?"
+		"Estás a punto de adjuntar una imagen grande (%dx%d píxeles). ¿Quieres reducirla a %d píxeles antes de adjuntarla?"
 	],
 	"You are logged in into Joplin Cloud, you can leave this screen now.": [
 		"Ha iniciado sesión en Joplin Cloud, puede salir de esta pantalla ahora."
 	],
 	"You are now logged into your account.": [
-		"Ya ha iniciado sesión en su cuenta."
+		"Ya has iniciado sesión en tu cuenta."
 	],
 	"You are now using the latest version of the Markdown editor.": [
 		"Ahora está utilizando la última versión del editor Markdown."
@@ -4986,53 +5927,68 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Estás ejecutando la versión Intel de Joplin en un procesador Apple Silicon. Descarga la versión Apple Silicon para un mejor rendimiento."
 	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Puedes sincronizar tus notas usando Joplin Cloud, que también da acceso a funciones específicas de Joplin como publicar notas o colaborar en libretas con otros."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
-		"Actualmente, no tiene ninguna libreta."
+		"Actualmente no tienes nunguna libreta."
 	],
 	"You do not have any installed plugin.": [
 		"No tiene ningún plugin instalado."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"Tienes cambios en las etiquetas sin guardar. ¿Quieres descartarlos?"
 	],
 	"You may also type `status` for more information.": [
 		"También puede escribir `status` para obtener más información."
 	],
 	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
-		"Puede utilizar la siguiente herramienta para volver a cifrar sus datos, por ejemplo, si sabe que algunas de sus notas están cifradas con un método de cifrado obsoleto."
+		"Puedes utilizar la herramienta que aparece a continuación para volver a cifrar tus datos, por ejemplo, si sabes que algunas de tus notas están cifradas con un método de cifrado obsoleto."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"Has cambiado de nota mientras se estaba procesando la solicitud; los cambios no se han aplicado."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
-		"No ha podido conectarse a Joplin Cloud. Compruebe sus credenciales y vuelva a intentarlo. Error:"
+		"No se ha podido conectar a Joplin Cloud. Comprueba tus credenciales y vuelve a intentarlo. Error:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
 	],
 	"Your account doesn't have access to this feature": [
 		"Tu cuenta no tiene acceso a esta función"
 	],
 	"Your choice: ": [
-		"Su elección: "
+		"Tu elección: "
 	],
 	"Your data is going to be re-encrypted and synced again.": [
-		"Sus datos van a ser cifrados y sincronizados nuevamente."
+		"Tus datos van a ser cifrados y sincronizados nuevamente."
 	],
 	"Your Joplin Cloud credentials are invalid, please login.": [
-		"Sus credenciales de Joplin Cloud no son válidas, inicie sesión."
+		"Tus credenciales de Joplin Cloud no son válidas, inicia sesión."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"Tu contraseña maestra se utiliza para proteger información sensible. En particular, se utiliza para cifrar tus notas cuando el cifrado de extremo a extremo (E2EE) está habilitado, o para compartir y cifrar notas con alguien que tenga activado el E2EE."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"Tu nota se enviará al proveedor de IA configurado (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
-		"Su contraseña es necesaria para descifrar algunos de sus datos."
+		"Tu contraseña es necesaria para descifrar algunos de tus datos."
 	],
 	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
-		"Su contraseña es necesaria para descrifrar algunos de sus datos. Escriba `:e2ee decrypt` para establecerla."
+		"Tu contraseña es necesaria para descifrar algunos de tus datos. Escribe `:e2ee decrypt` para establecerla."
 	],
 	"Your version: %s": [
-		"Su versión: %s"
+		"Tu versión: %s"
 	],
 	"Zoom In": [
 		"Acercar"
@@ -5041,6 +5997,6 @@
 		"Alejar"
 	],
 	"— now viewing: %s —": [
-		""
+		"— viendo ahora: %s —"
 	]
 }
