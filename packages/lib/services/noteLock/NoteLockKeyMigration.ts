@@ -4,6 +4,7 @@ import { _, _n } from '../../locale';
 import type { NoteLockMigrationStatus } from '../../reducer';
 import Note from '../../models/Note';
 import Revision from '../../models/Revision';
+import RevisionService from '../RevisionService';
 import BaseModel from '../../BaseModel';
 import { ExportModuleOutputFormat } from '../interop/types';
 import time from '../../time';
@@ -71,6 +72,10 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 	NoteLockSession.instance().setMigrating(true);
 	try {
 		onStarted?.();
+		// The version of a note that is still waiting to go into its history is dropped, not re-encrypted. After a key migration it
+		// could not be read anymore. After a re-encryption it still could, so there it is a trade-off. It is also dropped for these
+		// notes, which are already done, since it may be from before an earlier run.
+		const doneNoteIds: string[] = [];
 		for (const noteId of await Note.lockedNoteIds()) {
 			try {
 				const { body, encryption_applied } = await Note.load(noteId, { fields: ['id', 'body', 'encryption_applied'] });
@@ -79,7 +84,10 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 					continue;
 				}
 				const header = await encryptionService.decodeHeaderString(body, true);
-				if (isDone(header)) continue;
+				if (isDone(header)) {
+					doneNoteIds.push(noteId);
+					continue;
+				}
 				if (header.masterKeyId !== localKey.id) {
 					result.skipped++;
 					continue;
@@ -126,6 +134,11 @@ const runMigration = async (localKey: DecryptedNoteLockKey, targetKey: Decrypted
 				result.failedRevisions++;
 			}
 			if (!isNoteLockEnabled()) throw new Error(_('The migration of your locked notes was cancelled because the note lock feature was turned off.'));
+		}
+		try {
+			await RevisionService.instance().resetHistoryState(doneNoteIds);
+		} catch (error) {
+			logger.warn('Could not reset the note history state of the migrated notes:', error);
 		}
 	} finally {
 		NoteLockSession.instance().setMigrating(false);
