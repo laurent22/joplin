@@ -106,6 +106,13 @@ export default async function(env: Env, models: Models, config: Config, services
 			schedule: '0 0 * * *',
 			run: (models: Models) => models.backupItem().deleteOldAccountBackups(),
 		},
+
+		{
+			id: TaskId.DeleteExpiredPasskeyChallenges,
+			description: taskIdToLabel(TaskId.DeleteExpiredPasskeyChallenges),
+			schedule: '*/15 * * * *',
+			run: (models: Models) => models.passkeyChallenge().deleteExpired(),
+		},
 	];
 
 	if (config.DELETE_EXPIRED_SESSIONS_SCHEDULE) {

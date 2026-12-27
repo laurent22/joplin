@@ -146,6 +146,12 @@ export enum TaskId {
 	DeleteOldEvents,
 	DeleteExpiredAuthCodes,
 	DeleteArchivedBackups,
+	DeleteExpiredPasskeyChallenges,
+}
+
+export enum PasskeyChallengePurpose {
+	Registration = 'registration',
+	Login = 'login',
 }
 
 // AUTO-GENERATED-TYPES
@@ -391,6 +397,22 @@ export interface StripeEvent extends WithDates, WithUuid {
 	status?: StripeEventStatus;
 }
 
+export interface Passkey extends WithDates, WithUuid {
+	user_id?: Uuid;
+	credential_id?: Uuid;
+	public_key?: string;
+	counter?: number;
+	transports?: string;
+	name?: string;
+	last_used_time?: number;
+}
+
+export interface PasskeyChallenge extends WithDates, WithUuid {
+	user_id?: Uuid;
+	purpose?: PasskeyChallengePurpose;
+	challenge?: string;
+}
+
 export const databaseSchema: DatabaseTables = {
 	sessions: {
 		id: { type: 'string', defaultValue: null },
@@ -489,9 +511,9 @@ export const databaseSchema: DatabaseTables = {
 		id: { type: 'number', defaultValue: null },
 		value: { type: 'string', defaultValue: null },
 		user_id: { type: 'string', defaultValue: '' },
-		purpose: { type: 'string', defaultValue: '' },
 		updated_time: { type: 'string', defaultValue: null },
 		created_time: { type: 'string', defaultValue: null },
+		purpose: { type: 'string', defaultValue: '' },
 	},
 	subscriptions: {
 		id: { type: 'number', defaultValue: null },
@@ -651,6 +673,26 @@ export const databaseSchema: DatabaseTables = {
 		created_time: { type: 'string', defaultValue: null },
 		updated_time: { type: 'string', defaultValue: null },
 		status: { type: 'number', defaultValue: null },
+	},
+	passkeys: {
+		id: { type: 'string', defaultValue: null },
+		user_id: { type: 'string', defaultValue: null },
+		credential_id: { type: 'string', defaultValue: null },
+		public_key: { type: 'string', defaultValue: null },
+		counter: { type: 'string', defaultValue: 0 },
+		transports: { type: 'string', defaultValue: '[]' },
+		name: { type: 'string', defaultValue: '' },
+		last_used_time: { type: 'string', defaultValue: 0 },
+		updated_time: { type: 'string', defaultValue: null },
+		created_time: { type: 'string', defaultValue: null },
+	},
+	passkey_challenges: {
+		id: { type: 'string', defaultValue: null },
+		user_id: { type: 'string', defaultValue: '' },
+		purpose: { type: 'string', defaultValue: null },
+		challenge: { type: 'string', defaultValue: null },
+		updated_time: { type: 'string', defaultValue: null },
+		created_time: { type: 'string', defaultValue: null },
 	},
 };
 // AUTO-GENERATED-TYPES

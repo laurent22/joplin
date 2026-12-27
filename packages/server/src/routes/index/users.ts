@@ -11,7 +11,8 @@ import defaultView from '../../utils/defaultView';
 import { AclAction } from '../../models/BaseModel';
 import { NotificationKey } from '../../models/NotificationModel';
 import { accountTypeOptions, accountTypeToString, getNextSubscriptionPlan } from '../../models/UserModel';
-import { confirmUrl, stripePortalUrl } from '../../utils/urlUtils';
+import { confirmUrl, stripePortalUrl, passkeysUrl } from '../../utils/urlUtils';
+import { canUserHavePasskeys } from '../../utils/passkeys';
 import { initStripe, updateCustomerEmail } from '../../utils/stripe';
 import { checkNotCrossSiteRequest, createCsrfTag } from '../../utils/csrf';
 import { formatDateTime } from '../../utils/time';
@@ -105,6 +106,12 @@ router.get('users/:id', async (path: SubPath, ctx: AppContext, formUser: User = 
 	view.content.showSendAccountConfirmationEmailButton = !user.email_confirmed;
 	view.content.isMFAFeatureEnabled = config().MFA_ENABLED;
 	view.content.hasMFAEnabled = getIsMFAEnabled(user);
+
+	view.content.passkeysAvailable = canUserHavePasskeys(user);
+	const passkeyCount = (await models.passkey().allByUserId(userId)).length;
+	view.content.passkeyCount = passkeyCount;
+	view.content.hasPasskeys = view.content.passkeysAvailable && !!passkeyCount;
+	view.content.passkeysUrl = passkeysUrl();
 
 	if (subscription) {
 		const lastPaymentAttempt = models.subscription().lastPaymentAttempt(subscription);
