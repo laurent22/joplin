@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Dialog, Surface, Text } from 'react-native-paper';
 import { TextInputDialogData } from './types';
 import { StyleSheet, ViewStyle } from 'react-native';
-import { useId, useMemo, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import PromptButton from './PromptButton';
 import { _ } from '@joplin/lib/locale';
 import TextInput from '../TextInput';
@@ -13,6 +13,9 @@ interface Props {
 	containerStyle: ViewStyle;
 	themeId: number;
 }
+
+// Native modals are unmounted while the app is locked, so the text being edited is kept outside of the dialog
+const drafts = new WeakMap<TextInputDialogData, string>();
 
 const useStyles = (themeId: number) => {
 	return useMemo(() => {
@@ -40,7 +43,11 @@ const useStyles = (themeId: number) => {
 
 const TextInputDialog: React.FC<Props> = ({ dialog, containerStyle, themeId }) => {
 	const styles = useStyles(themeId);
-	const [text, setText] = useState(dialog.initialValue ?? '');
+	const [text, setText] = useState(drafts.get(dialog) ?? dialog.initialValue ?? '');
+	const onChangeText = useCallback((value: string) => {
+		drafts.set(dialog, value);
+		setText(value);
+	}, [dialog]);
 	const labelId = useId();
 
 	return (
@@ -60,7 +67,7 @@ const TextInputDialog: React.FC<Props> = ({ dialog, containerStyle, themeId }) =
 					themeId={themeId}
 					style={styles.textInput}
 					value={text}
-					onChangeText={setText}
+					onChangeText={onChangeText}
 					secureTextEntry={dialog.secureTextEntry}
 					autoCapitalize={dialog.secureTextEntry ? 'none' : undefined}
 					// Underline styles are set via styles

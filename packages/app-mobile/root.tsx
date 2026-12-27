@@ -338,6 +338,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 
 	private urlOpenListener_: EmitterSubscription|null = null;
 	private appStateChangeListener_: NativeEventSubscription|null = null;
+	private lockedBackPressListener_: NativeEventSubscription|null = null;
 	private themeChangeListener_: NativeEventSubscription|null = null;
 	private keyboardShowListener_: EmitterSubscription|null = null;
 	private keyboardHideListener_: EmitterSubscription|null = null;
@@ -526,7 +527,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 			void this.handleShareData();
 		}
 
-		BackButtonService.initialize(this.backButtonHandler_, () => this.isLocked());
+		BackButtonService.initialize(this.backButtonHandler_);
 
 		AlarmService.setInAppNotificationHandler(async (alarmId: string) => {
 			const alarm = await Alarm.load(alarmId);
@@ -572,6 +573,9 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 	}
 
 	public componentWillUnmount() {
+		this.lockedBackPressListener_?.remove();
+		this.lockedBackPressListener_ = null;
+
 		if (this.appStateChangeListener_) {
 			this.appStateChangeListener_.remove();
 			this.appStateChangeListener_ = null;
@@ -615,6 +619,8 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 	}
 
 	public async componentDidUpdate(prevProps: AppComponentProps) {
+		this.updateLockedBackPressListener();
+
 		if (this.props.biometricsDone !== prevProps.biometricsDone && this.props.biometricsDone) {
 			logger.info('Sharing: componentDidUpdate: biometricsDone');
 			void this.handleShareData();
@@ -624,6 +630,21 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 
 	private isLocked() {
 		return biometricsEnabled(this.state.sensorInfo) && !this.props.biometricsDone;
+	}
+
+	// Added when the app gets locked, so that it runs before all other Back button listeners, including
+	// those of the screens and dialogs behind the lock screen
+	private updateLockedBackPressListener() {
+		const locked = this.isLocked();
+		if (locked && !this.lockedBackPressListener_) {
+			this.lockedBackPressListener_ = BackHandler.addEventListener('hardwareBackPress', () => {
+				BackHandler.exitApp();
+				return true;
+			});
+		} else if (!locked && this.lockedBackPressListener_) {
+			this.lockedBackPressListener_.remove();
+			this.lockedBackPressListener_ = null;
+		}
 	}
 
 	private relockOnAppStateChange(state: AppStateStatus) {
