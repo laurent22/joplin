@@ -451,9 +451,18 @@ export default class Synchronizer {
 			throw error;
 		}
 
+		checkNoteLockMigrationNotRunning();
+
 		this.state_ = 'in_progress';
 		Synchronizer.inProgressCount_++;
+		try {
+			return await this.start_(options);
+		} finally {
+			Synchronizer.inProgressCount_--;
+		}
+	}
 
+	private async start_(options: SyncStartOptions) {
 		this.onProgress_ = options.onProgress ? options.onProgress : function() {};
 		this.progressReport_ = { errors: [] };
 
@@ -556,7 +565,6 @@ export default class Synchronizer {
 				// locked notes meeting a different key, for example after switching the sync target) stops its sync. Revisit if it
 				// gains these.
 				checkNoteLockKeyMigrationId(localSyncInfo(), remoteInfo);
-				checkNoteLockMigrationNotRunning();
 
 				let syncTargetIsNew = false;
 
@@ -1604,7 +1612,6 @@ export default class Synchronizer {
 		this.dispatch({ type: 'SYNC_COMPLETED', isFullSync: this.isFullSync(syncSteps) });
 
 		this.state_ = 'idle';
-		Synchronizer.inProgressCount_--;
 
 		if (errorToThrow) throw errorToThrow;
 		let hasOutgoingChanges = false;
