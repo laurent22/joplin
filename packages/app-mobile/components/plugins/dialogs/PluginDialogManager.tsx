@@ -9,6 +9,7 @@ import useViewInfos from './hooks/useViewInfos';
 import PluginPanelViewer from './PluginPanelViewer';
 import FocusControl from '../../accessibility/FocusControl/FocusControl';
 import { ModalState } from '../../accessibility/FocusControl/types';
+import { useAppLocked } from '../../biometrics/LockableContent';
 
 interface Props {
 	themeId: number;
@@ -27,6 +28,7 @@ const dismissDialog = (viewInfo: ViewInfo) => {
 
 const PluginDialogManager: React.FC<Props> = props => {
 	const viewInfos = useViewInfos(props.pluginStates);
+	const appLocked = useAppLocked();
 
 	const dialogs: ReactElement[] = [];
 	for (const viewInfo of viewInfos) {
@@ -39,7 +41,8 @@ const PluginDialogManager: React.FC<Props> = props => {
 				key={`${viewInfo.plugin.id}-${viewInfo.view.id}`}
 			>
 				<Modal
-					visible={true}
+					// Hidden while the app is locked, otherwise its Back button listener would dismiss it
+					visible={!appLocked}
 					onDismiss={() => dismissDialog(viewInfo)}
 				>
 					<FocusControl.ModalWrapper state={ModalState.Open}>

@@ -14,6 +14,7 @@ import { _ } from '@joplin/lib/locale';
 import KeyboardAvoidingView from './KeyboardAvoidingView';
 import Dialog from '@joplin/lib/components/Dialog';
 import useKeyboardState from '../utils/hooks/useKeyboardState';
+import { useAppLocked } from './biometrics/LockableContent';
 
 type AllScrollViewProps = ScrollViewProps & { ref?: React.Ref<ScrollView> };
 
@@ -171,6 +172,9 @@ const ModalElement: React.FC<ModalElementProps> = ({
 	...forwardedProps
 }) => {
 	const styles = useStyles(!!scrollOverflow, backgroundColor);
+	const appLocked = useAppLocked();
+	const appLockedRef = useRef(appLocked);
+	appLockedRef.current = appLocked;
 
 	// contentWrapper adds padding. To allow styling the region outside of the modal
 	// (e.g. to add a background), the content is wrapped twice.
@@ -188,6 +192,8 @@ const ModalElement: React.FC<ModalElementProps> = ({
 	const { onShouldBackgroundCaptureTouch, onBackgroundTouchFinished } = useBackgroundTouchListeners(onBackdropPress ?? onClose, containerRef);
 
 	const onDismiss = useCallback(() => {
+		// On iOS, hiding the modal while the app is locked also triggers onDismiss
+		if (appLockedRef.current) return;
 		onClose?.();
 		onDismissed?.();
 	}, [onClose, onDismissed]);
@@ -240,6 +246,7 @@ const ModalElement: React.FC<ModalElementProps> = ({
 				// Called before closing on Android and sometimes called before closing on iOS
 				onRequestClose={onClose}
 				{...forwardedProps}
+				visible={forwardedProps.visible && !appLocked}
 			>
 				{modalContent}
 			</ModalComponent> : (forwardedProps.visible ? modalContent : null)}

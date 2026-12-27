@@ -97,6 +97,7 @@ import ProfileSwitcher from './components/ProfileSwitcher/ProfileSwitcher';
 import ProfileEditor from './components/ProfileSwitcher/ProfileEditor';
 import sensorInfo, { SensorInfo } from './components/biometrics/sensorInfo';
 import shouldRelock from './components/biometrics/shouldRelock';
+import LockableContent from './components/biometrics/LockableContent';
 import { setDispatch } from './services/profiles';
 import { ReactNode } from 'react';
 import autodetectTheme, { onSystemColorSchemeChange } from './utils/autodetectTheme';
@@ -894,11 +895,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 		// Wrap everything in a PaperProvider -- this allows using components from react-native-paper
 		return (
 			<FocusControl.Provider>
-				<View
-					style={{ flex: 1 }}
-					importantForAccessibility={isLocked ? 'no-hide-descendants' : 'auto'}
-					accessibilityElementsHidden={isLocked}
-				>
+				<LockableContent locked={isLocked}>
 					<MenuProvider
 						style={{ flex: 1 }}
 						closeButtonLabel={_('Dismiss')}
@@ -950,7 +947,7 @@ class AppComponent extends React.Component<AppComponentProps, AppComponentState>
 							</DialogManager>
 						</PaperProvider>
 					</MenuProvider>
-				</View>
+				</LockableContent>
 				{/* Rendered last so that it is above Paper portals (e.g. plugin panels) and popup menus */}
 				{isLocked ? (
 					<SafeAreaProvider style={StyleSheet.absoluteFill}>
