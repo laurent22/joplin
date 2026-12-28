@@ -1,10 +1,10 @@
-import { BrowserWindow } from 'electron';
+import { app, BrowserWindow } from 'electron';
 import { autoUpdater, UpdateInfo } from 'electron-updater';
 import path = require('path');
 import Logger, { LoggerWrapper } from '@joplin/utils/Logger';
 import type ShimType from '@joplin/lib/shim';
 const shim: typeof ShimType = require('@joplin/lib/shim').default;
-import { GitHubRelease, GitHubReleaseAsset, handleReleaseResponseError } from '../../utils/checkForUpdatesUtils';
+import { currentSystemInfo, filterUnsupportedReleases, GitHubRelease, GitHubReleaseAsset, handleReleaseResponseError } from '../../utils/checkForUpdatesUtils';
 import * as semver from 'semver';
 
 export enum AutoUpdaterEvents {
@@ -80,8 +80,16 @@ export default class AutoUpdaterService implements AutoUpdaterServiceInterface {
 	};
 
 	public fetchLatestRelease = async (includePreReleases: boolean): Promise<GitHubRelease> => {
-		const releases = await this.fetchReleases(includePreReleases);
-		const release = releases[0];
+		const { supportedReleases, unsupportedReleases } = await filterUnsupportedReleases(await this.fetchReleases(includePreReleases), {
+			includePreReleases,
+			currentVersion: app.getVersion(),
+			systemInfo: currentSystemInfo(),
+			fetchJson: this.fetchJson,
+		});
+		if (unsupportedReleases.length) {
+			this.logger_.info(`Skipping releases not supported on this system: ${unsupportedReleases.map(r => r.tag_name).join(', ')}`);
+		}
+		const release = supportedReleases[0];
 
 		if (!release) {
 			throw new Error('No suitable release found');
@@ -109,6 +117,12 @@ export default class AutoUpdaterService implements AutoUpdaterServiceInterface {
 
 		return asset.browser_download_url;
 	}
+
+	private fetchJson = async (url: string): Promise<unknown> => {
+		const response = await fetch(url);
+		if (!response.ok) throw new Error(`Could not fetch ${url} (${response.status})`);
+		return response.json();
+	};
 
 	private fetchReleases = async (includePreReleases: boolean): Promise<GitHubRelease[]> => {
 		const response = await fetch(releasesLink);

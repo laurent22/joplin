@@ -5,6 +5,7 @@ import { BrowserWindow } from 'electron';
 
 jest.mock('electron', () => ({
 	BrowserWindow: jest.fn(),
+	app: { getVersion: () => '3.0.0' },
 }));
 
 jest.mock('electron-updater', () => {
@@ -26,6 +27,7 @@ describe('AutoUpdaterService', () => {
 		const mockWindow = new BrowserWindow();
 		mockLogger = { info: jest.fn(), error: jest.fn(), debug: jest.fn(), warn: jest.fn() };
 		service = new AutoUpdaterService(mockWindow, mockLogger, false, true);
+		process.getSystemVersion = () => '13.0.0';
 		global.fetch = jest.fn(() =>
 			Promise.resolve({
 				ok: true,

@@ -4,7 +4,7 @@ import { _ } from '@joplin/lib/locale';
 import bridge from './services/bridge';
 import KvStore from '@joplin/lib/services/KvStore';
 import * as ArrayUtils from '@joplin/lib/ArrayUtils';
-import { CheckForUpdateOptions, extractVersionInfo, GitHubRelease, handleReleaseResponseError } from './utils/checkForUpdatesUtils';
+import { CheckForUpdateOptions, currentSystemInfo, extractVersionInfo, filterUnsupportedReleases, GitHubRelease, handleReleaseResponseError } from './utils/checkForUpdatesUtils';
 import { PackageInfo } from '@joplin/lib/versionInfo';
 import { compareVersions } from 'compare-versions';
 const packageInfo: PackageInfo = require('./packageInfo.js');
@@ -34,6 +34,12 @@ async function fetchLatestReleases() {
 	}
 
 	return (await response.json()) as GitHubRelease[];
+}
+
+async function fetchJson(url: string) {
+	const response = await shim.fetch(url);
+	if (!response.ok) throw new Error(`Could not fetch ${url} (${response.status})`);
+	return response.json();
 }
 
 export async function isReleaseVersion(version: string): Promise<boolean | null> {
@@ -85,8 +91,16 @@ export default async function checkForUpdates(inBackground: boolean, parentWindo
 	logger.info(`Checking with options ${JSON.stringify(options)}`);
 
 	try {
-		const releases = await fetchLatestReleases();
-		const release = extractVersionInfo(releases, process.platform, process.arch, shim.isPortable(), options);
+		const { supportedReleases, unsupportedReleases } = await filterUnsupportedReleases(await fetchLatestReleases(), {
+			includePreReleases: !!options.includePreReleases,
+			currentVersion: packageInfo.version,
+			systemInfo: currentSystemInfo(),
+			fetchJson,
+		});
+		if (unsupportedReleases.length) {
+			logger.info(`Skipping releases not supported on this system: ${unsupportedReleases.map(r => r.tag_name).join(', ')}`);
+		}
+		const release = extractVersionInfo(supportedReleases, process.platform, process.arch, shim.isPortable(), options);
 
 		logger.info(`Current version: ${packageInfo.version}`);
 		logger.info(`Latest version: ${release.version}`);

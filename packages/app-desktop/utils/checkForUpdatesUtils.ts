@@ -1,4 +1,5 @@
 import { fileExtension } from '@joplin/lib/path-utils';
+import * as semver from 'semver';
 
 export interface CheckForUpdateOptions {
 	includePreReleases?: boolean;
@@ -138,6 +139,82 @@ export const extractVersionInfo = (releases: GitHubRelease[], platform: Platform
 	};
 
 	return output;
+};
+
+export const supportedPlatformsAssetName = 'supported-platforms.json';
+
+export interface PlatformRequirements {
+	minOsVersion?: string;
+	arch?: Architecture[];
+}
+
+// Published as a release asset. Releases without it are assumed to support every platform.
+export type SupportedPlatforms = Partial<Record<Platform, PlatformRequirements>>;
+
+export interface SystemInfo {
+	platform: Platform;
+	arch: Architecture;
+	// From process.getSystemVersion(): the macOS version (e.g. 13.6.1) rather than the Darwin version.
+	osVersion: string;
+}
+
+export const currentSystemInfo = (): SystemInfo => ({
+	platform: process.platform,
+	arch: process.arch,
+	osVersion: process.getSystemVersion(),
+});
+
+export const isPlatformSupported = (supportedPlatforms: SupportedPlatforms, { platform, arch, osVersion }: SystemInfo) => {
+	const platformInfo = supportedPlatforms[platform];
+	if (!platformInfo) return false;
+	if (platformInfo.arch && !platformInfo.arch.includes(arch)) return false;
+	if (platformInfo.minOsVersion) {
+		// semver.coerce: Robustness, to handle the case where the platform osVersion is not valid semver (e.g. something like 11.1.2.3.4-test).
+		if (semver.gt(semver.coerce(platformInfo.minOsVersion), semver.coerce(osVersion))) {
+			return false;
+		}
+	}
+	return true;
+};
+
+type FetchJson = (url: string)=> Promise<unknown>;
+
+const fetchSupportedPlatforms = async (release: GitHubRelease, fetchJson: FetchJson) => {
+	const asset = release.assets.find(asset => asset.name === supportedPlatformsAssetName);
+	if (!asset) return null;
+
+	const data = await fetchJson(asset.browser_download_url);
+	if (!data || typeof data !== 'object') throw new Error(`Invalid ${supportedPlatformsAssetName} in release ${release.tag_name}`);
+	return data as SupportedPlatforms;
+};
+
+interface FilterUnsupportedReleasesOptions {
+	includePreReleases: boolean;
+	currentVersion: string;
+	systemInfo: SystemInfo;
+	fetchJson: FetchJson;
+}
+
+// Only removes releases newer than the latest supported one, so that users on a platform dropped by a
+// newer version are still offered updates (e.g. security fixes) to an older release branch.
+export const filterUnsupportedReleases = async (releases: GitHubRelease[], { includePreReleases, currentVersion, systemInfo, fetchJson }: FilterUnsupportedReleasesOptions) => {
+	const candidates = releases
+		.filter(release => includePreReleases || !release.prerelease)
+		.sort((a, b) => semver.rcompare(a.tag_name, b.tag_name));
+
+	const unsupported = new Set<GitHubRelease>();
+	for (const release of candidates) {
+		if (semver.lte(release.tag_name, currentVersion)) break;
+
+		const supportedPlatforms = await fetchSupportedPlatforms(release, fetchJson);
+		if (!supportedPlatforms || isPlatformSupported(supportedPlatforms, systemInfo)) break;
+		unsupported.add(release);
+	}
+
+	return {
+		supportedReleases: releases.filter(release => !unsupported.has(release)),
+		unsupportedReleases: [...unsupported],
+	};
 };
 
 export const handleReleaseResponseError = (status: number, responseText: string): never => {
