@@ -79,6 +79,8 @@ import BackupItemModel from './BackupItemModel';
 import TaskStateModel from './TaskStateModel';
 import ApplicationModel from './ApplicationModel';
 import RecoveryCodeModel from './RecoveryCodeModel';
+import PasskeyModel from './PasskeyModel';
+import PasskeyChallengeModel from './PasskeyChallengeModel';
 import StripeEventModel from './StripeEventModel';
 
 export type NewModelFactoryHandler = (db: DbConnection)=> Models;
@@ -195,6 +197,14 @@ export class Models {
 
 	public recoveryCode() {
 		return new RecoveryCodeModel(this.db_, this.dbSlave_, this.newModelFactory, this.config_);
+	}
+
+	public passkey() {
+		return new PasskeyModel(this.db_, this.dbSlave_, this.newModelFactory, this.config_);
+	}
+
+	public passkeyChallenge() {
+		return new PasskeyChallengeModel(this.db_, this.dbSlave_, this.newModelFactory, this.config_);
 	}
 }
 

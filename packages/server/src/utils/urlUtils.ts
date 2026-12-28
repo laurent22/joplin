@@ -127,6 +127,10 @@ export function mfaUrl(userId: Uuid) {
 	return `${config().baseUrl}/mfa/${userId}`;
 }
 
+export function passkeysUrl() {
+	return `${config().baseUrl}/passkeys`;
+}
+
 export function applicationsConfirmUrl(applicationAuthId: string, client?: ApplicationClientDetails) {
 	const url = `${config().baseUrl}/applications/${applicationAuthId}/confirm`;
 	const searchParams = new URLSearchParams();

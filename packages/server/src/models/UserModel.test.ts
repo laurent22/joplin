@@ -4,6 +4,7 @@ import { ErrorBadRequest, ErrorNotFound, ErrorUnprocessableEntity } from '../uti
 import { TokenPurpose } from './TokenModel';
 import { betaUserDateRange, stripeConfig } from '../utils/stripe';
 import { accountByType, AccountType } from './UserModel';
+import PasskeyModel from './PasskeyModel';
 import { failedPaymentFinalAccount, failedPaymentWarningInterval } from './SubscriptionModel';
 import { stripePortalUrl } from '../utils/urlUtils';
 import { Day } from '../utils/time';
@@ -814,5 +815,20 @@ describe('UserModel', () => {
 			enabled: 0,
 		});
 		expect(await models().user().enabledNonAdminUserCount()).toBe(1);
+	});
+
+	test('should delete a user and their passkeys together', async () => {
+		const user = await createUser(1);
+		await models().passkey().save({ user_id: user.id, credential_id: 'credential', public_key: 'key' });
+
+		const deletePasskeys = jest.spyOn(PasskeyModel.prototype, 'deleteByUserId').mockRejectedValueOnce(new Error('Cannot delete passkeys'));
+		await expectThrow(async () => models().user().delete(user.id));
+		deletePasskeys.mockRestore();
+		expect(await models().user().count()).toBe(1);
+		expect(await models().passkey().count()).toBe(1);
+
+		await models().user().delete(user.id);
+		expect(await models().user().count()).toBe(0);
+		expect(await models().passkey().count()).toBe(0);
 	});
 });

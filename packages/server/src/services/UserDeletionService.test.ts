@@ -61,6 +61,9 @@ describe('UserDeletionService', () => {
 	test('should delete user account', async () => {
 		const { user: user1 } = await createUserAndSession(1);
 		const { user: user2 } = await createUserAndSession(2);
+		for (const user of [user1, user2]) {
+			await models().passkey().save({ user_id: user.id, credential_id: `credential-${user.id}`, public_key: 'key' });
+		}
 
 		const t0 = new Date('2021-12-14').getTime();
 		const t1 = t0 + 1000;
@@ -85,6 +88,8 @@ describe('UserDeletionService', () => {
 
 		const user = (await models().user().all())[0];
 		expect(user.id).toBe(user2.id);
+
+		expect((await models().passkey().all()).map(p => p.user_id)).toEqual([user2.id]);
 
 		const backupItems = await models().backupItem().all();
 		expect(backupItems.length).toBe(1);

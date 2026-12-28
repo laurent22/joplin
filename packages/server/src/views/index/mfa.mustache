@@ -56,6 +56,9 @@
 			</div>
 			<div class="block readable-block content notification is-warning">
 				<p>After enabling multi-factor authentication you will need an authentication code or a recovery code to log in.</p>
+				{{#hasPasskeys}}
+					<p>Your passkeys will also be removed. You can add them again afterwards, and use them to log in without a code.</p>
+				{{/hasPasskeys}}
 			</div>
 		{{/isMFAEnabled}}
 

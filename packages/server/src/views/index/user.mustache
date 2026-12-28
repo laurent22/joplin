@@ -34,6 +34,9 @@
 				<input {{disabledIfExternalAuth}} id="password" class="input" type="password" name="password" autocomplete="new-password"/>
 			</div>
 			<p id="password_strength" class="help"></p>
+			{{#hasPasskeys}}
+				<p class="help">Changing your password also removes your passkeys. You can add them again afterwards.</p>
+			{{/hasPasskeys}}
 		</div>
 
 		<div class="field">
@@ -59,6 +62,17 @@
 				{{/hasMFAEnabled}}
 			</div>
 		{{/isMFAFeatureEnabled}}
+
+		{{#passkeysAvailable}}
+			<div class="content my-5">
+				<h1 class="title">Passkeys</h1>
+				<p>A passkey lets you log in to this website with your fingerprint, face or device PIN, instead of your password.</p>
+				{{#hasPasskeys}}
+					<p>Number of passkeys on this account: <strong>{{passkeyCount}}</strong>.</p>
+				{{/hasPasskeys}}
+				<a href="{{{passkeysUrl}}}">Manage passkeys</a>
+			</div>
+		{{/passkeysAvailable}}
 		<div class="control block">
 			<input type="submit" name="post_button" class="button is-primary" value="{{buttonTitle}}" />
 			{{#showSendAccountConfirmationEmailButton}}
