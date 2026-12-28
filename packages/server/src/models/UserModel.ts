@@ -1,4 +1,4 @@
-import BaseModel, { AclAction, LoadOptions, SaveOptions, ValidateOptions } from './BaseModel';
+import BaseModel, { AclAction, DeleteOptions, LoadOptions, SaveOptions, ValidateOptions } from './BaseModel';
 import { EmailSender, Item, NotificationLevel, Subscription, User, UserFlagType, Uuid } from '../services/database/types';
 import { isHashedPassword, hashPassword, checkPassword } from '../utils/auth';
 import { randomBytes } from 'crypto';
@@ -534,6 +534,14 @@ export default class UserModel extends BaseModel<User> {
 	// 		await super.delete(id);
 	// 	}, 'UserModel::delete');
 	// }
+
+	public async delete(id: Uuid, options: DeleteOptions = {}) {
+		await this.withTransaction(async () => {
+			await super.delete(id, options);
+			// After the user, since a passkey can still be added until then
+			await this.models().passkey().deleteByUserId(id);
+		}, 'UserModel::delete');
+	}
 
 	private async confirmEmail(user: User) {
 		await this.save({ id: user.id, email_confirmed: 1 });
