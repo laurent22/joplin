@@ -77,12 +77,16 @@ describe('import-enex-md-gen', () => {
 	it('should import ENEX metadata', async () => {
 		await importEnexFile('sample-enex.xml');
 
+		const resource: ResourceEntity = (await Resource.all())[0];
+		expect(resource.id).toMatch(/^[0-9a-f]{32}$/);
+		expect(resource.id).not.toBe('3d0f4d01abc02cf8c4dc1c796df8c4b2');
+
 		const note: NoteEntity = (await Note.all())[0];
 		expect(note.title).toBe('Test Note for Export');
 		expect(note.body).toBe([
 			'    Hello, World.',
 			'',
-			'![snapshot-DAE9FC15-88E3-46CF-B744-DA9B1B56EB57.jpg](:/3d0f4d01abc02cf8c4dc1c796df8c4b2)',
+			`![snapshot-DAE9FC15-88E3-46CF-B744-DA9B1B56EB57.jpg](:/${resource.id})`,
 		].join('\n'));
 		expect(note.created_time).toBe(1375217524000);
 		expect(note.updated_time).toBe(1376560800000);
@@ -93,9 +97,6 @@ describe('import-enex-md-gen', () => {
 
 		const tag: TagEntity = (await Tag.tagsByNoteId(note.id))[0];
 		expect(tag.title).toBe('fake-tag');
-
-		const resource: ResourceEntity = (await Resource.all())[0];
-		expect(resource.id).toBe('3d0f4d01abc02cf8c4dc1c796df8c4b2');
 		const s = await stat(Resource.fullPath(resource));
 		expect(s.size).toBe(277);
 	});
@@ -278,8 +279,70 @@ describe('import-enex-md-gen', () => {
 		const resource: ResourceEntity = (await Resource.all())[0];
 		const note: NoteEntity = (await Note.all())[0];
 		const resourceIndex = note.body.indexOf(`:/${resource.id}`);
-		expect(resource.id).toBe(hash.toLowerCase());
+		expect(resource.id).toMatch(/^[0-9a-f]{32}$/);
+		expect(resource.id).not.toBe(hash.toLowerCase());
 		expect(resourceIndex).toBeGreaterThan(note.body.indexOf('before'));
 		expect(resourceIndex).toBeLessThan(note.body.indexOf('after'));
+	});
+
+	it('should generate new resource IDs, deduplicate within one import, and not reuse existing resources', async () => {
+		const evernoteHash = '5d41402abc4b2a76b9719d911017c592'; // md5("hello")
+
+		// Pre-existing profile resource whose ID happens to match the Evernote hash
+		const existingResource = await Resource.save({
+			id: evernoteHash,
+			title: 'existing.txt',
+			filename: 'existing.txt',
+			mime: 'text/plain',
+			file_extension: 'txt',
+		}, { isNew: true });
+		await shim.fsDriver().writeFile(Resource.fullPath(existingResource), 'original content', 'utf8');
+
+		const filePath = `${await createTempDir()}/duplicate_resource.enex`;
+		await shim.fsDriver().writeFile(filePath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>Note 1</title>
+		<content><![CDATA[<en-note><en-media hash="${evernoteHash}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<resource-attributes><file-name>hello.txt</file-name></resource-attributes>
+		</resource>
+	</note>
+	<note>
+		<title>Note 2</title>
+		<content><![CDATA[<en-note><en-media hash="${evernoteHash}" type="text/plain"/></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<resource-attributes><file-name>hello.txt</file-name></resource-attributes>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importEnex('', filePath);
+
+		const resourcesAfterFirstImport: ResourceEntity[] = await Resource.all();
+		expect(resourcesAfterFirstImport.length).toBe(2);
+
+		const importedResource = resourcesAfterFirstImport.find(r => r.id !== evernoteHash);
+		expect(importedResource).toBeTruthy();
+		expect(importedResource.id).toMatch(/^[0-9a-f]{32}$/);
+
+		const notesAfterFirstImport: NoteEntity[] = await Note.all();
+		expect(notesAfterFirstImport.length).toBe(2);
+		for (const n of notesAfterFirstImport) {
+			expect(n.body).toContain(`:/${importedResource.id}`);
+			expect(n.body).not.toContain(`:/${evernoteHash}`);
+		}
+
+		// Existing profile resource must remain untouched
+		expect(await readFile(Resource.fullPath(existingResource), 'utf8')).toBe('original content');
+
+		// Re-importing the same ENEX creates a new resource instead of reusing the prior import
+		await importEnex('', filePath);
+		const resourcesAfterSecondImport: ResourceEntity[] = await Resource.all();
+		expect(resourcesAfterSecondImport.length).toBe(3);
 	});
 });
