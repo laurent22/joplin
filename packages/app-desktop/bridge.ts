@@ -727,15 +727,31 @@ export class Bridge {
 					.filter(type => !type.startsWith('electron application/')),
 			);
 
-			const readBlob = async (type: `text/${string}`|`image/${string}`) => {
+			// Type workaround: Electron's .getType returns different types based on the format of
+			// the input. Restrict to image/* and text/* so that the return type is a Blob.
+			type ImageMime = `image/${string}`;
+			type TextMime = `text/${string}`;
+			const isImageMime = (type: string): type is ImageMime => type.startsWith('image/');
+
+			const readBlob = async (type: ImageMime|TextMime) => {
 				return clipboardItems.find(item => item.types.includes(type))?.getType(type);
 			};
 			const text = options.text ? await readBlob('text/plain') : undefined;
 			const html = options.html ? await readBlob('text/html') : undefined;
-			// PNG, then JPEG: Matches the readImage example in Electron's migration guide and these are
-			// the formats supported by nativeImage:
-			// https://github.com/electron/electron/blob/v45.7.0/docs/breaking-changes.md
-			const image = options.image ? (await readBlob('image/png') ?? await readBlob('image/jpeg')) : undefined;
+
+			const readImageBlob = async () => {
+				// Prefer PNG/JPEG. As of Electron 45, Electron seems to auto-convert to PNG.
+				// However, the migration guide suggests handling `image/*`. Handle other image types
+				// in case this behavior changes in the future.
+				// See https://github.com/electron/electron/blob/v45.7.0/docs/breaking-changes.md#api-changed-clipboard-module-rearchitected-to-align-with-the-w3c-clipboard-api
+				const blob = await readBlob('image/png') ?? await readBlob('image/jpeg');
+				if (blob) return blob;
+
+				const imageMimeType = formats.find(isImageMime);
+				if (imageMimeType) return await readBlob(imageMimeType);
+				return undefined;
+			};
+			const image = options.image ? await readImageBlob() : undefined;
 
 			return {
 				formats,
