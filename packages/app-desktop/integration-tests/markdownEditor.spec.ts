@@ -86,7 +86,7 @@ test.describe('markdownEditor', () => {
 			await expect(pdfViewer).toBeAttached();
 
 			// Verify that the PDF viewer has rendered. This relies on how Chrome/Electron loads PDFs: The viewer is
-			// a chrome-extension:// child frame of the <object>, and the title is currently only if the PDF loads.
+			// a chrome-extension:// child frame of the <object>, and the title is currently only set if the PDF loads.
 			// If this breaks due to an Electron upgrade,
 			// 1. manually verify that the PDF viewer has loaded and
 			// 2. replace this test with a screenshot comparison (https://playwright.dev/docs/test-snapshots)
