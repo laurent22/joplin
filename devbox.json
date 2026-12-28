@@ -11,7 +11,7 @@
     },
     "nodejs":     "26.8.2",
     "pkg-config": "latest",
-    "python": "3.14.4",
+    "python": "3.14.7",
     "bat":    "latest",
     "electron": {
       "version":            "latest",
