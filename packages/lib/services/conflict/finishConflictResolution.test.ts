@@ -22,7 +22,10 @@ describe('finishConflictResolution', () => {
 	test('should write the resolved version to the original and drop the conflict note', async () => {
 		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
 
+		const saveSpy = jest.spyOn(Note, 'save');
 		const result = await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
+		expect(saveSpy).toHaveBeenCalledWith(expect.objectContaining({ id: original.id }), expect.objectContaining({ useNoteLock: true }));
+		saveSpy.mockRestore();
 
 		expect(result.status).toBe(FinishStatus.Ok);
 		expect(result.originalId).toBe(original.id);
@@ -57,6 +60,65 @@ describe('finishConflictResolution', () => {
 		// Nothing was written and nothing was deleted, so the user can decide
 		expect((await Note.load(original.id)).body).toBe('arrived later');
 		expect(await Note.load(conflictNote.id)).toBeTruthy();
+	});
+
+	test('should preserve an original changed after the last read but before the update', async () => {
+		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
+		const db = Note.db();
+		const selectOne = db.selectOne.bind(db);
+		let changed = false;
+		const selectSpy = jest.spyOn(db, 'selectOne').mockImplementation(async (sql, params) => {
+			if (!changed && sql.startsWith('UPDATE `notes`') && sql.includes('RETURNING id')) {
+				changed = true;
+				await db.exec('UPDATE notes SET body = ? WHERE id = ?', ['concurrent edit', original.id]);
+			}
+			return selectOne(sql, params);
+		});
+		let result;
+		try {
+			result = await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
+		} finally {
+			selectSpy.mockRestore();
+		}
+		expect(changed).toBe(true);
+		expect(result.status).toBe(FinishStatus.OriginalChanged);
+		expect((await Note.load(original.id)).body).toBe('concurrent edit');
+		expect(await Note.load(conflictNote.id)).toBeTruthy();
+	});
+
+	test('should report a partial resolution if conflict deletion fails', async () => {
+		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
+		const deleteSpy = jest.spyOn(Note, 'delete').mockRejectedValueOnce(new Error('delete failed'));
+		let result;
+		try {
+			result = await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
+		} finally {
+			deleteSpy.mockRestore();
+		}
+		expect(result.status).toBe(FinishStatus.Partial);
+		expect(result.conflictNoteExists).toBe(true);
+		expect(result.errorMessage).toBe('delete failed');
+		expect((await Note.load(original.id)).body).toBe('resolved body');
+		expect(await Note.load(conflictNote.id)).toBeTruthy();
+	});
+
+	test('should report when the conflict row was removed but later cleanup failed', async () => {
+		const { original, conflictNote, remoteUpdatedTime } = await createConflict();
+		const deleteNote = Note.delete.bind(Note);
+		const deleteSpy = jest.spyOn(Note, 'delete').mockImplementationOnce(async (id, options) => {
+			await deleteNote(id, options);
+			throw new Error('cleanup failed');
+		});
+		let result;
+		try {
+			result = await finishConflictResolution(conflictNote.id, { title: 'Resolved', body: 'resolved body', remoteUpdatedTime });
+		} finally {
+			deleteSpy.mockRestore();
+		}
+		expect(result.status).toBe(FinishStatus.Partial);
+		expect(result.conflictNoteExists).toBe(false);
+		expect((await Note.load(original.id)).body).toBe('resolved body');
+		expect(await Note.load(conflictNote.id)).toBeFalsy();
 	});
 
 	test('should accept a resolution built from the current original', async () => {

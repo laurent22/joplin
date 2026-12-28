@@ -46,13 +46,6 @@ runs:
           rsync \
           xvfb
 
-    - name: Install macOs dependencies
-      if: runner.os == 'macOS'
-      shell: bash
-      run: |
-        # Required for building the canvas package
-        brew install pango
-
     - uses: olegtarasov/get-tag@v2.1.4
     - uses: dtolnay/rust-toolchain@stable
       if: ${{ runner.os != 'Windows' }}

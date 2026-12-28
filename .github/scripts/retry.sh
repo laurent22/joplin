@@ -22,11 +22,9 @@ retry() {
 
 	local i=1
 	while true; do
-		"$@"
+		# The && stops `bash -e`, which GitHub Actions uses, from exiting on the first failure.
+		"$@" && return 0
 		local result=$?
-		if [ $result -eq 0 ]; then
-			return 0
-		fi
 		if [ $i -ge $attempts ]; then
 			return $result
 		fi

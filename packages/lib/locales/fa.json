@@ -6,15 +6,27 @@
 		"",
 		""
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
 	"%d day": [
 		"%d روز",
 		"%d روز"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"%d ویرایش اعمال شد، %d ویرایش به‌طور خودکار قابل اعمال نبود."
 	],
 	"%d edit(s) applied.": [
-		""
+		"%d ویرایش اعمال شد."
 	],
 	"%d GB": [
 		"%d گیگابایت"
@@ -26,6 +38,18 @@
 		"%d ساعت",
 		"%d ساعت"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d مگابایت"
 	],
@@ -35,6 +59,10 @@
 	"%d minute": [
 		"%d دقیقه",
 		"%d دقیقه"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d یادداشت‌هایی که مطابق این الگو هستند. آیا حذف شوند؟",
@@ -48,7 +76,7 @@
 		"%d عکس ها گرفته شدند"
 	],
 	"%d sections found": [
-		""
+		"%d بخش یافت شد"
 	],
 	"%s": [
 		"%s"
@@ -71,6 +99,9 @@
 	"%s - Copy": [
 		"%s - کپی"
 	],
+	"%s - Preview": [
+		""
+	],
 	"%s / %s": [
 		"%s / %s"
 	],
@@ -84,7 +115,7 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s به نوار ابزار افزوده شد"
 	],
 	"%s cannot be greater than %s": [
 		"%s نمی‌تواند بزرگتر از %s باشد"
@@ -95,20 +126,31 @@
 	"%s from %s": [
 		"%s از %s"
 	],
-	"%s input / %s output tokens used.": [
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
 		""
+	],
+	"%s input / %s output tokens used.": [
+		"%s توکن ورودی / %s توکن خروجی مصرف شد."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"%s برای همگام سازی بسیاری از فایل های کوچک بهینه نشده است، بنابراین همگام سازی اولیه شما کند خواهد بود."
 	],
 	"%s moved up": [
-		""
+		"%s به بالا منتقل شد"
 	],
 	"%s must be a valid whole number": [
 		"%s باید یک عدد معتبر باشد"
 	],
 	"%s tab opened": [
 		"برگه %s باز شد"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -154,10 +196,10 @@
 		"(%s)"
 	],
 	"(empty — double-click to edit)": [
-		""
+		"(خالی — برای ویرایش دوبار کلیک کنید)"
 	],
 	"(empty)": [
-		""
+		"(خالی)"
 	],
 	"(In plugin: %s)": [
 		"(در افزونه: %s )"
@@ -174,11 +216,14 @@
 	"(wysiwyg: %s)": [
 		"(چیزی که بدست خواهی آورد: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
 		"(شما می توانید این درخواست را در گزینه ها غیرفعال کنید)"
 	],
 	"+ Group": [
-		""
+		"+ گروه"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- دوربین: دسترسی برای گرفتن عکس و پیوست آن به یک یادداشت."
@@ -190,7 +235,7 @@
 		"- فضای ذخیره‌سازی: برای پیوست فایل‌ها به یادداشت‌ها و فعال کردن همگام‌سازی فایل‌های سیستمی ."
 	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"آزمایش رایگان ۱۴ روزه. هر زمان در دوره آزمایش لغو کنید، هزینه‌ای از شما دریافت نمی‌شود."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
 		"<tag-command> می‌تواند \"افزودن\"، \"حذف\"، \"فهرست\" یا \"برچسب یادداشت\" برای تخصیص یا حذف [tag] از [note]، برای فهرست کردن یادداشت های مرتبط با [tag] و یا برای فهرست کردن برچسب های مرتبط با [note] باشد. دستور `tag list` می تواند برای فهرست کردن تمام برچسب‌ها باشد (از -l برای جزئیات بیشتر استفاده نمایید)."
@@ -210,8 +255,11 @@
 	"A new update (%s) is available": [
 		"بروز رسانی نسخه جدید %s در دسترس است"
 	],
-	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"میان‌بر صفحه‌کلید سراسری که پنجره Joplin را نمایش یا پنهان می‌کند. حتی وقتی Joplin در تمرکز نیست هم کار می‌کند. مثال: CommandOrControl+Shift+J. برای غیرفعال‌کردن خالی بگذارید."
 	],
 	"A3": [
 		"A3"
@@ -259,13 +307,13 @@
 		"دسترسی غیرمجاز: لطفاً نام کاربری و یا گذرواژه خود را مجدد وارد نمایید"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"از هر مرورگر وب در %s به یادداشت‌های خود دسترسی داشته باشید."
 	],
 	"Accessible": [
-		""
+		"دسترس‌پذیر"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"حالت دسترس‌پذیر اطلاعات بیشتری ذخیره می‌کند و امکان ساخت PDFهای دسترس‌پذیر را فراهم می‌کند. حجم پایگاه داده را تقریباً ۱۰ تا ۲۰ کیلوبایت به ازای هر صفحه افزایش می‌دهد."
 	],
 	"Account": [
 		"حساب کاربری"
@@ -289,7 +337,7 @@
 		"اندازه واقعی"
 	],
 	"Add a text card": [
-		""
+		"افزودن کارت متنی"
 	],
 	"Add body": [
 		"افزودن بدنه"
@@ -301,7 +349,7 @@
 		"افزودن جدید"
 	],
 	"Add note to whiteboard...": [
-		""
+		"افزودن یادداشت به تخته‌سفید..."
 	],
 	"Add or remove tags:": [
 		"افزودن  یا حذف برچسب‌ها:"
@@ -350,19 +398,19 @@
 		"ابزارهای پیشرفته"
 	],
 	"AI": [
-		""
+		"هوش مصنوعی"
 	],
 	"AI Chat": [
-		""
+		"گفت‌وگوی هوش مصنوعی"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"ویژگی‌های هوش مصنوعی غیرفعال‌اند. آن‌ها را در «تنظیمات → هوش مصنوعی» فعال کنید."
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"هوش مصنوعی در حالت کیفیت کاهش‌یافته اجرا می‌شود — سهمیه ماهانه تمام شده است. اعتبارها به‌صورت چرخشی هر ۳۰ روز شارژ می‌شوند، یا می‌توانید"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"مصرف هوش مصنوعی از سهمیه ماهانه شما بیشتر شده است — پاسخ‌ها از مدلی با کیفیت کاهش‌یافته استفاده می‌کنند. اعتبارها به‌صورت چرخشی هر ۳۰ روز شارژ می‌شوند. اعتبار بیشتر از %s بخرید."
 	],
 	"all": [
 		"همه"
@@ -383,28 +431,40 @@
 		"همه پوشه های اشتراک گذاری شده:"
 	],
 	"Allow editing tags on notes": [
-		""
+		"اجازهٔ ویرایش برچسب‌های یادداشت‌ها"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"اجازهٔ ویرایش یادداشت فعلی (فقط پنل گفت‌وگو)"
 	],
 	"Allow listing tags": [
+		"اجازهٔ فهرست‌کردن برچسب‌ها"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"اجازهٔ خواندن تصاویر"
 	],
 	"Allow remote AI providers": [
-		""
+		"اجازهٔ استفاده از ارائه‌دهندگان راه‌دور هوش مصنوعی"
 	],
 	"Allow semantic search of notes": [
+		"اجازهٔ جستجوی معنایی یادداشت‌ها"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
 		""
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
 		"اجازه اشکال زدایی به افزونه های موبایل را می دهد. برای جزئیات بیشتر به %s مراجعه کنید."
 	],
 	"Already have an account? Log in": [
-		""
+		"قبلاً حساب دارید؟ وارد شوید"
 	],
 	"Also displays unset and hidden config variables.": [
 		"همچنین متغیر‌های پیکربندی تنظیم نشده و مخفی را نمایش می‌دهد."
@@ -446,13 +506,13 @@
 		"سطح api اندروید : %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
 		"هر ایمیلی که به این آدرس ارسال شود به یادداشت تبدیل شده و به مجموعه شما اضافه می شود. یادداشت در صندوق دفترچه ذخیره خواهد شد"
 	],
 	"API key": [
-		""
+		"کلید API"
 	],
 	"Appearance": [
 		"ظاهر"
@@ -462,6 +522,9 @@
 	],
 	"Apply": [
 		"اعمال"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"آیا مطمئن هستید که می‌خواهید چیدمان پیش‌فرض نوار ابزار را بازیابی کنید؟\nاین عمل قابل بازگشت نیست."
@@ -482,13 +545,13 @@
 		"Aritim Dark"
 	],
 	"Arrow at target": [
-		""
+		"پیکان در مقصد"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"دربارهٔ این یادداشت بپرسید یا تغییری درخواست کنید…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"درباره این یادداشت بپرسید یا درخواست تغییر بدهید. برای محدودکردن درخواست به یک بخش، ابتدا متن را در ویرایشگر انتخاب کنید."
 	],
 	"Associated tags:": [
 		"برچسب های مرتبط:"
@@ -530,7 +593,7 @@
 		"پیوست‌هایی که دانلود نشده‌اند"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"توجه: پس از بازنشانی رمز عبور، دیگر نمی‌توان داده‌هایی را که با رمز فعلی رمزنگاری شده‌اند رمزگشایی کرد. اشتراک همه دفترچه‌های مشترک رمزنگاری‌شده نیز لغو می‌شود، پس از مالک دفترچه بخواهید دوباره آن را با شما به اشتراک بگذارد."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"هشدار: اگر این مکان را تغییر دادید، قبل از همگام‌سازی مطمئن شوید که تمام محتوای خود را در آن کپی کنید، در غیر این صورت تمام فایل ها حذف خواهند شد! برای جزئیات بیشتر به سوالات متداول مراجعه کنید:  %s"
@@ -546,9 +609,6 @@
 	],
 	"Auto": [
 		"خودکار"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"افزودن خودکار حساب های غیرفعال برای حذف"
@@ -568,6 +628,9 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"حذف خودکار یادداشت‌ها در سطل زباله پس از چند روز"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"پوسته برنامه خودکار با پوسته سیستم تغییر کند"
 	],
@@ -575,10 +638,10 @@
 		"بازگشت"
 	],
 	"Back to %s": [
-		""
+		"بازگشت به %s"
 	],
 	"Base URL": [
-		""
+		"نشانی پایه (Base URL)"
 	],
 	"Basic": [
 		"پایه"
@@ -587,10 +650,13 @@
 		"بتا"
 	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"صورت‌حساب سالانه (%s به ازای هر کاربر در سال)."
 	],
 	"Block code": [
 		"بلوک کد"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"پررنگ"
@@ -608,7 +674,7 @@
 		"لیست گلوله‌ای"
 	],
 	"buy more credits": [
-		""
+		"خرید اعتبار بیشتر"
 	],
 	"by %s": [
 		"توسط %s"
@@ -647,7 +713,7 @@
 		"عدم دسترسی به %s"
 	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"در حالی که نشست قفل است نمی‌توان یادداشت قفل‌شده را تغییر داد"
 	],
 	"Cannot change encrypted item": [
 		"آیتم رمزنگاری شده را نمی‌توان تغییر داد"
@@ -694,11 +760,14 @@
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"نمی توان دفترچه رمزنگاری شده را با گیرنده %s به اشتراک گذاشت؛ زیرا آنها رمزنگاری انتها به انتها (end-to-end) را فعال نکرده‌اند. آنها می‌توانند از طریق صفحه تنظیمات > رمزنگاری، این کار را انجام دهند."
 	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
 	"Case sensitive": [
 		"حساس به حروف کوچک و بزرگ لاتین"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"اکنون برخی قالب‌بندی‌های Markdown به‌طور پیش‌فرض در ویرایشگر نمایش داده می‌شوند. برای مثال، **bold** به‌صورت متن پررنگ واقعی دیده می‌شود. می‌توانید این رفتار را در بخش «ویرایشگر» تنظیمات تغییر دهید."
 	],
 	"Change application layout": [
 		"ویرایش چیدمان برنامه"
@@ -712,6 +781,9 @@
 	"Change shortcut for \"%s\"": [
 		"میان‌بر را برای %s تغییر دهید"
 	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"Characters": [
 		"کاراکترها"
 	],
@@ -719,7 +791,7 @@
 		"کاراکترها به غیر از فاصله‌ها"
 	],
 	"Chat provider": [
-		""
+		"ارائه‌دهندهٔ گفت‌وگو"
 	],
 	"Check": [
 		"بررسی"
@@ -733,6 +805,9 @@
 	"Check synchronisation configuration": [
 		"بررسی تنظیمات همگام‌سازی"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"چک‌باکس"
 	],
@@ -741,6 +816,9 @@
 	],
 	"Checked": [
 		"بررسی شده"
+	],
+	"Checking...": [
+		"در حال بررسی..."
 	],
 	"Checking... Please wait.": [
 		"در حال بررسی... لطفا صبور باشید."
@@ -764,7 +842,7 @@
 		"پاکسازی جستجو"
 	],
 	"Clears the console output.": [
-		""
+		"خروجی کنسول را پاک می‌کند."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
 		"برای بازیابی یادداشت بر روی «%s» کلیک نمایید. یادداشت در دفترچه‌ای به نام «%s» کپی می‌شود. این نسخه از یادداشت جایگزین یا تغییر داده نمی‌شود."
@@ -773,7 +851,7 @@
 		"بر روی \"شروع\" کلید کنید تا یک یادداشت صوتی جدید به یادداشت اضافه کنید."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"برای رفتن به ویرایشگر Markdown و اصلاح دستی JSON، روی نماد چشم در نوار ابزار کلیک کنید."
 	],
 	"Click to add tags...": [
 		"کلیک برای افزودن برچسب..."
@@ -899,7 +977,7 @@
 		"تایید"
 	],
 	"Confirm credentials": [
-		""
+		"تأیید اعتبارنامه‌ها"
 	],
 	"Confirm password cannot be empty": [
 		"تایید گذرواژه نمی‌تواند خالی باشد"
@@ -919,11 +997,11 @@
 	"Conflicts (attachments)": [
 		"تداخل (پیوست‌ها)"
 	],
-	"Connect to Joplin Cloud": [
-		"اتصال به سرویس ابری joplin"
-	],
 	"Connect using your organisation account": [
 		"با استفاده از حساب سازمانی خود متصل شوید"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"صورتحساب تلفیقی"
@@ -948,7 +1026,7 @@
 		"تبدیل‌اش کن"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"تبدیل این کارت به یادداشت Joplin"
 	],
 	"Convert to Markdown": [
 		"تبدیل به Markdown"
@@ -1011,6 +1089,9 @@
 	"Could not convert notes to Markdown: %s": [
 		"تبدیل یادداشت‌ها به Markdown امکان‌پذیر نبود: %s"
 	],
+	"Could not delete conversation.": [
+		""
+	],
 	"Could not export notes: %s": [
 		"یادداشت‌ها صادر نشدند: %s"
 	],
@@ -1042,7 +1123,7 @@
 		"ایجاد دفترچه"
 	],
 	"Create accessible document": [
-		""
+		"ساخت سند دسترس‌پذیر"
 	],
 	"Create new notebook": [
 		"ایجاد دفترچه جدید"
@@ -1149,6 +1230,9 @@
 	"Dark": [
 		"تیره"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		"داشبورد"
 	],
@@ -1180,7 +1264,7 @@
 		"عنوان پیشفرض برای استفاده در مستندات ساخته شده توسط اسکنر."
 	],
 	"Default view / edit state": [
-		""
+		"حالت پیش‌فرض نمایش / ویرایش"
 	],
 	"Default: %s": [
 		"پیش‌فرض: %s"
@@ -1369,7 +1453,7 @@
 		"به گیرنده اشتراک گذاری اجازه ندهید تا دفترچه یادداشت مشترک را ویرایش کند. فقط برای زیردستور `add` معتبر است."
 	],
 	"Don't have an account yet?": [
-		""
+		"هنوز حساب ندارید؟"
 	],
 	"Don't show this message again": [
 		"این پیام را دوباره نشان نده"
@@ -1381,7 +1465,7 @@
 		"انجام‌شده"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"برای بازکردن این پیوست دوبار ضربه بزنید. برای باز یا بسته‌کردن جزئیات، طولانی فشار دهید."
 	],
 	"Download": [
 		"دانلود"
@@ -1390,10 +1474,10 @@
 		"افزونه های مرتبط را برای مرورگر خود دانلود و نصب نمایید:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"آن را از GitHub Releases دانلود کنید"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"آن را از مخزن اندروید Joplin دانلود کنید"
 	],
 	"Download it now": [
 		"اکنون دانلود کنید"
@@ -1420,7 +1504,7 @@
 		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"برای جابه‌جایی گروه بکشید"
 	],
 	"Draw picture": [
 		"رسم تصویر"
@@ -1531,7 +1615,7 @@
 		"ایمیل‌ها"
 	],
 	"Embedding index": [
-		""
+		"نمایهٔ Embedding"
 	],
 	"emphasised text": [
 		"متن تأکید شده"
@@ -1569,8 +1653,11 @@
 	"Enable encryption": [
 		"فعال‌سازی رمزنگاری"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"فعال‌کردن جاسازی‌های خارجی (مثل ویدیوهای YouTube)"
 	],
 	"Enable file:// URLs for images and videos": [
 		"به file:// URL ها برای تصاویر و ویدیو ها اجازه دهید"
@@ -1651,7 +1738,7 @@
 		"امکان جایگزینی الگو های Markdown را در ویرایشگر متن غنی فراهم می‌کند. برای مثال، در صورت فعال بودن این قابلیت، تایپ کردن **bold** متن را به صورت ضخیم (Bold) درمی‌آورد."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"عملیات ویرایش پیش‌فرض را برای یادداشت‌هایی که پنل گفت‌وگوی هوش مصنوعی باز دارند فعال می‌کند. وقتی غیرفعال باشد، پنل گفت‌وگو همچنان می‌تواند یادداشت باز را بخواند. شامل MCP نمی‌شود."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
 		"فعال‌سازی رمزنگاری به این معنی است که *تمام* یادداشت‌ها و پیوست‌های شما دوباره همگام‌سازی می‌شوند و به صورت رمزنگاری شده به هدف همگام‌سازی ارسال می‌شوند."
@@ -1662,14 +1749,17 @@
 	"Encrypted items cannot be modified": [
 		"موارد رمزنگاری شده نمی‌توانند تغییر پیدا کنند"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"رمزنگاری"
 	],
 	"Encryption Config": [
 		"تنظیمات رمزنگاری"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"رمزنگاری: %s"
@@ -1678,7 +1768,7 @@
 		"کلیدهای رمزنگاری"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"رمزنگاری قبلاً تنظیم شده بود، اما همه کلیدها غیرفعال شده‌اند. برای ادامه، از برنامه دسکتاپ برای فعال‌کردن یک کلید استفاده کنید."
 	],
 	"Encryption:": [
 		"رمزنگاری:"
@@ -1707,9 +1797,6 @@
 	"Enter the code:": [
 		"کد را وارد نمایید:"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
-	],
 	"Entering selection mode": [
 		"ورود به حالت انتخاب"
 	],
@@ -1729,7 +1816,7 @@
 		"خطا. لطفا بررسی کنید که آدرس اینترنتی، نام‌کاربری، گذرواژه و غیره صحیح هستند و هدف همگام‌سازی قابل دسترس است. خطای گزارش شده:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"خطا. آزمایش ارائه‌دهندهٔ هوش مصنوعی ناموفق بود:"
 	],
 	"Error: %s": [
 		"خطا: %s"
@@ -1782,6 +1869,9 @@
 	"Export deletion log": [
 		"صدور گزارش حذف"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"صدور حساب‌کاربری"
 	],
@@ -1824,6 +1914,21 @@
 	"Failed to create accessible document: %s": [
 		""
 	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
+		""
+	],
 	"Fatal error:": [
 		"خطای مهلک:"
 	],
@@ -1853,6 +1958,18 @@
 	],
 	"Find: ": [
 		"یافت‌شده: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"پایان ضبط"
@@ -1884,11 +2001,23 @@
 	"Follow link": [
 		"لینک را دنبال کنید"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"تنها به منظور اشکال‌زدایی: صدور حساب‌کاربری شما به یک حافظه خارجی SD."
 	],
 	"For example \"%s\"": [
 		"برای مثال «%s»"
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"برای اطلاع از اینکه چگونه میانبر‌ها را شخصی‌سازی نمایید، لطفاً به %s مراجعه نمایید"
@@ -1916,6 +2045,9 @@
 	],
 	"Full name": [
 		"نام کامل"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"عمومی"
@@ -2014,6 +2146,9 @@
 	"Hide password": [
 		"پنهان کردن گذرواژه"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"پنهان کردن هشدار"
 	],
@@ -2025,6 +2160,9 @@
 	],
 	"Horizontal Rule": [
 		"خط افقی"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"مسیر پوشه HTML"
@@ -2050,7 +2188,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"اگر یک تصویرِ پیوست‌شده در سطری جداگانه قرار داشته باشد و پس از آن یک سطر خالی بیاید، درست در زیر Markdown خود نمایش داده خواهد شد."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		""
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2107,8 +2257,14 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"در حالت «دستی»، پیوست‌ها تنها زمانی دانلود می‌شوند که روی آن‌ها کلیک کنید. در حالت «خودکار»، وقتی یادداشت را باز می‌کنید، دانلود می‌شوند. در حالت«همیشه»، چه یادداشت را باز کنید یا نه، همه پیوست‌ها دانلود می‌شوند."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"در هر دستوری، یک یادداشت یا دفترچه را می توان با عنوان یا شناسه یا با استفاده از میانبرهای `$n` یا `$b` به ترتیب برای یادداشت یا دفترچه انتخاب شده در حال حاضر ارجاع داد. میانبر `$c` را می توان برای اشاره به مورد انتخاب شده فعلی استفاده نمود."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"برای انجام این کار، کل مجموعه داده شما باید رمزنگاری و همگام شود، بنابراین بهتر است آن را به یکباره اجرا نماید.\n\nبرای شروع، لطفا این دستورالعمل‌ها را دنبال کنید:\n1. همه دستگاه های خود را همگام سازی کنید.\n2. بر روی «%s» کلیک نمایید.\n3. اجازه دهید تا کامل شود. در حین اجرا، از تغییر هر یادداشتی در دستگاه‌های دیگر خود اجتناب نمایید  تا از بروز تداخل جلوگیری شود.\n4.پس از انجام همگام‌سازی در این دستگاه، همه دستگاه‌های دیگر خود را همگام‌سازی کنید و اجازه دهید تا کامل شود.\n\nنکته‌ی مهم: شما فقط باید این عملیات را یک مرتبه و تنها روی یک دستگاه اجرا کنید."
@@ -2140,6 +2296,9 @@
 	"Incomplete to-do": [
 		"کار ناتمام"
 	],
+	"Incorrect public key.": [
+		""
+	],
 	"Increase indent level": [
 		"افزایش سطح تورفتگی"
 	],
@@ -2150,13 +2309,13 @@
 		"تورفتگی بیشتر"
 	],
 	"Index notes for AI search": [
-		""
+		"نمایه‌سازی یادداشت‌ها برای جستجوی هوش مصنوعی"
 	],
 	"Indexer:": [
-		""
+		"نمایه‌ساز:"
 	],
 	"Indexing…": [
-		""
+		"در حال نمایه‌سازی…"
 	],
 	"Info": [
 		"اطلاعات"
@@ -2317,6 +2476,9 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin از ذخیره موقعیت مکانیِ محل ذخیره یا ایجاد یادداشت‌ ها پشتیبانی می‌کند. آیا می‌خواهید این قابلیت را فعال کنید؟ این تنظیمات را می‌توان هر زمان در بخش تنظیمات تغییر داد."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Web Clipper اجازه می دهد تا صفحات وب و اسکرین‌شات ها را از مرورگر خود در joplin ذخیره کنید."
 	],
@@ -2326,11 +2488,20 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"سرویس همگام‌سازی اختصاصی joplin. همچنین به ویژگی‌های خاص joplin مانند انتشار یادداشت‌ها یا همکاری در دفترچه‌ها با دیگران دسترسی می‌دهد."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
 	"Keep note history for": [
 		"تاریخچه ی یادداشت را نگه دار به مدت"
 	],
 	"Keep notes in the trash for": [
 		"یادداشت ها را در سطل زباله نگه دار برای"
+	],
+	"Key changed. Click to re-verify": [
+		""
 	],
 	"Keyboard Mode": [
 		"حالت صفحه‌کلید"
@@ -2445,7 +2616,7 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"فایل قفل در حال حاضر نگه داشته شده است. اگر می‌دانید که هیچ همگام‌سازی صورت نمی‌گیرد، می‌توانید فایل قفل را در «%s» حذف کرده و عملیات را ادامه دهید."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
@@ -2478,6 +2649,9 @@
 	"Make a donation": [
 		"کمک مالی"
 	],
+	"Manage": [
+		""
+	],
 	"Manage master password": [
 		"مدیریت گذرواژه اصلی"
 	],
@@ -2504,9 +2678,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"نمایه های خود را مدیریت کنید. می‌توانید نام نمایه ها را تغییر دهید یا آن ها را حذف کنید. نمایه فعال را نمی‌توان حذف کرد."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"تنظیمات رمزنگاری انتها به انتها (E2EE) را مدیریت می‌کند. دستورات شامل `enable`، `disable`، `decrypt`، `status`، `decrypt-file` و `target-status` هستند."
 	],
 	"Manual": [
 		"دستی"
@@ -2574,6 +2745,9 @@
 	"Medium": [
 		"متوسط"
 	],
+	"Migrate": [
+		""
+	],
 	"Minimise": [
 		"کوچک کردن"
 	],
@@ -2599,10 +2773,10 @@
 		"داده همراه - غیرفعال شدن همگام‌سازی خودکار"
 	],
 	"Model": [
-		""
+		"مدل"
 	],
 	"Model:": [
-		""
+		"مدل:"
 	],
 	"More info": [
 		"اطلاعات بیشتر"
@@ -2696,7 +2870,7 @@
 		"دفترچه فرزند جدید"
 	],
 	"New text card": [
-		""
+		"کارت متنی جدید"
 	],
 	"New to-do": [
 		"فهرست کار جدید"
@@ -2735,7 +2909,7 @@
 		"دفترچه‌ی فعالی وجود ندارد."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"هنوز استفاده‌ای از هوش مصنوعی ثبت نشده است."
 	],
 	"No arrow": [
 		""
@@ -2760,6 +2934,9 @@
 	],
 	"No plugins are installed.": [
 		"هیچ افزونه‌ای نصب نشده است."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
 	],
 	"No resources!": [
 		"بدون منابع!"
@@ -2855,7 +3032,7 @@
 		"تاریخچه یادداشت حذف شد."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"نمایه‌سازی یادداشت‌ها در «تنظیمات → هوش مصنوعی» خاموش است."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"یادداشت یک فهرست کار نیست: «%s»"
@@ -2869,7 +3046,7 @@
 	"Note list style": [
 		"استایل فهرست یادداشت"
 	],
-	"Note lock password, auto lock": [
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
 	],
 	"Note not published: %s": [
@@ -2902,6 +3079,9 @@
 	"Notebook list growth factor": [
 		"فاکتور رشد فهرست دفترچه"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"دفترچه: %s"
 	],
@@ -2922,6 +3102,9 @@
 	],
 	"Notes can only be created within a notebook.": [
 		"یادداشت‌ها فقط می‌توانند در دفترچه ایجاد شوند."
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
 	],
 	"Notifications": [
 		"اعلان‌ها"
@@ -2945,7 +3128,7 @@
 		"OCR: آدرس یا مسیر داده زبان"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: حالت پردازش PDF"
 	],
 	"OCR: Search in extracted content": [
 		"OCR: جستجو در محتوای استخراج‌شده"
@@ -2964,6 +3147,9 @@
 	],
 	"One of your master keys use an obsolete encryption method.": [
 		"یکی از کلید‌های اصلی شما از یک روش رمزنگاری منسوخ شده استفاده می‌کند."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"در حال حاضر یک یا چند مورد رمزنگاری شده‌اند و ممکن است شما به ارائه یک گذرواژه اصلی نیاز داشته باشید. برای اینکار لطفا «e2ee decrypt» را تایپ کنید. اگر در حال حاضر گذرواژه را ارائه کرده‌اید، موارد رمزنگاری شده در پس‌زمینه در حال رمزگشایی هستند و به زودی در دسترس خواهند بود."
@@ -3097,6 +3283,9 @@
 	"Path:": [
 		"مسیر:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"فایل PDF"
 	],
@@ -3137,6 +3326,12 @@
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
 		""
 	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
 		"لطفاً توجه داشته باشید که اگر یک دفترچه حجیم باشد، ممکن است چند دقیقه طول بکشد تا همه یادداشت‌ها در دستگاه گیرنده نمایش داده شوند."
 	],
@@ -3172,6 +3367,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"لطفا صبر کنید تا همه پیوست‌ها دانلود و رمزگشایی شوند. شما همچنین می‌توانید به %s برای ویرایش یادداشت بروید."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"لطفا منتظر بمانید تا صفحه ورود سازمان شما بارگذاری شود..."
@@ -3241,6 +3445,9 @@
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"میانبر را فشار دهید و سپس ENTER را فشار دهید. یا BACKSPACE برای پاکسازی میانبر، فشار دهید."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
 		"برای تنظیم گذرواژه رمزگشایی بفشارید."
@@ -3317,8 +3524,20 @@
 	"Proxy URL": [
 		"آدرس پروکسی"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"جفت کلید عمومی-خصوصی:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"اشتراک‌گذاری یادداشت"
@@ -3341,8 +3560,30 @@
 	"Published at URL: %s": [
 		"منتشر شده در آدرس: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"یک یادداشت را در سرور Joplin یا فضای ابری Joplin منتشر می‌کند"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"کد QR"
@@ -3356,8 +3597,14 @@
 	"Re-download model": [
 		"دانلود دوباره مدل"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"رمزنگاری دوباره داده"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"رمزنگاری مجدد"
@@ -3433,6 +3680,9 @@
 	],
 	"Rejecting share...": [
 		"در حال رد کردن اشتراک‌گذاری..."
+	],
+	"Reload": [
+		""
 	],
 	"Remove": [
 		"حذف"
@@ -3512,14 +3762,11 @@
 	"Reports": [
 		"گزارش ها"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
 		""
 	],
 	"Reset AI token usage counters?": [
-		""
+		"شمارنده‌های مصرف توکن هوش مصنوعی بازنشانی شوند؟"
 	],
 	"Reset application layout": [
 		"بازیابی چیدمان برنامه"
@@ -3581,6 +3828,12 @@
 	"Reverses the sorting order.": [
 		"معکوس کردن ترتیب مرتب‌سازی."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
 	"Revision:": [
 		"تجدید نظر:"
 	],
@@ -3594,7 +3847,7 @@
 		"ویرایشگر متن غنی. برای خروج از حالت تمرکز، کلید Escape و سپس Tab را فشار دهید."
 	],
 	"Run OCR": [
-		""
+		"اجرای OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"دستورات موجود در فایل متنی را اجرا می کند. در هر خط باید یک دستور وجود داشته باشد."
@@ -3619,6 +3872,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"حالت ایمن در حال حاضر فعال است. ارائه یادداشت و همه افزونه ها به طور موقت غیرفعال هستند."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"ذخیره"
@@ -3806,6 +4065,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"میانبر‌ها در حالت خط فرمان (CLI) کار نمی‌کنند."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"نمایش پیشرفته"
 	],
@@ -3845,6 +4107,9 @@
 	"Show sort order buttons": [
 		"نمایش دکمه های نحوه مرتب سازی"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"نمایش آیکن trry در تسک‌بار"
 	],
@@ -3872,10 +4137,16 @@
 	"Sign up to Joplin Cloud": [
 		"ثبت‌نام در سرویس ابری joplin"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"اندازه"
 	],
 	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3902,6 +4173,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"برخی از پیوست ها باید دانلود شوند. حالت دانلود پیوست را روی «همیشه» تنظیم کنید و دوباره امتحان کنید."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"بعضی از موارد نمی‌توانند رمزگشایی شوند."
 	],
@@ -3914,8 +4191,14 @@
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"برخی از موارد را نمی توان همگام سازی کرد. لطفا ابتدا سعی کنید آنها را همگام سازی کنید."
 	],
-	"Something went wrong.": [
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
 		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"مشکلی پیش آمد."
 	],
 	"Sort \"%s\" in ascending order": [
 		"مرتب‌سازی «%s» به ترتیب صعودی"
@@ -4035,7 +4318,7 @@
 		"موفق! تنظیمات همگام‌سازی به نظر صحیح است."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"موفق! پاسخ ارائه‌دهندهٔ هوش مصنوعی:"
 	],
 	"Suggestions": [
 		"پیشنهادها"
@@ -4124,6 +4407,9 @@
 	"Synchronisation is already in progress.": [
 		"همگام سازی در حال حاضر در حال انجام است."
 	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
 	"Synchronisation Status": [
 		"وضعیت همگام‌سازی"
 	],
@@ -4132,6 +4418,24 @@
 	],
 	"Synchronisation target: %s (%s)": [
 		"هدف همگام‌سازی: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
 	],
 	"Synchronise": [
 		"همگام سازی"
@@ -4200,7 +4504,7 @@
 		"حساب‌کاربری فعال را نمی توان حذف کرد. به حساب‌کاربری دیگری بروید و دوباره امتحان کنید."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"کلید API وجود ندارد. آن را در «تنظیمات → هوش مصنوعی» تنظیم کنید."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
 		"برنامه اکنون در حال بسته شدن است. لطفاً برای تکمیل مراحل آن را مجدداً راه اندازی کنید."
@@ -4222,6 +4526,9 @@
 	],
 	"The command \"%s\" is only available in GUI mode": [
 		"دستور «%s» فقط در حالت گرافیکی (GUI) کاربرد دارد"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
 	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"رمز عبور پیشفرض مدیر امن نیست و تا کنون تغییر نکرده است! [اکنون آن را تغییر دهید] (%s)"
@@ -4254,6 +4561,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"تیم joplin این افزونه را بررسی کرده است و استانداردهای ما را برای امنیت و عملکرد مطابقت دارد."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"کلیدهای دارای این شناسه‌ها برای رمزنگاری برخی از آیتم‌های شما استفاده می‌شوند، اما برنامه در حال حاضر به آنها دسترسی ندارد. این احتمال وجود دارد که آنها در نهایت از طریق همگام سازی دانلود شوند."
 	],
@@ -4275,26 +4585,52 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"کلیدهای اصلی با این شناسه ها برای رمزنگاری برخی از موارد شما استفاده می‌شوند، اما برنامه در حال حاضر به آنها دسترسی ندارد. این احتمال وجود دارد که آنها در نهایت از طریق همگام سازی دانلود شوند."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"سرور MCP غیرفعال است. آن را در «تنظیمات → MCP» فعال کنید."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
 		""
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"نام مدل وجود ندارد. آن را در «تنظیمات → هوش مصنوعی» تنظیم کنید."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"یادداشت «%s» با موفقیت به دفترچه «%s» بازگردانده شد."
 	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"یادداشت‌ها به Markdown تبدیل شدند و یادداشت‌های اصلی به سطل زباله منتقل شدند",
-		"یادداشت به Markdown تبدیل شد و یادداشت اصلی به سطل زباله منتقل شد"
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		""
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4306,6 +4642,9 @@
 	],
 	"The notebook could not be saved: %s": [
 		"دفترچه نتوانست ذخیره شود: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"یادداشت‌ها وارد شدند: %s"
@@ -4322,8 +4661,17 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		""
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"گیرنده را نمی توان از لیست حذف کرد. لطفا دوباره تلاش کنید.\n\nجزئیات خطا: «%s»"
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"هدف همگام سازی به دلایل زیر قابل تغییر نیست:%s\n\nاگر مشکل حل نشد، ممکن است لازم باشد ابتدا اطلاعات خود را با دنبال کردن این دستورالعمل ها پاک کنید:\n\n%s"
@@ -4333,6 +4681,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"هدف همگام سازی باید ارتقا یابد. برای ادامه این بنر را فشار دهید."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"گذرواژه همگام‌سازی یافت نشد."
@@ -4382,11 +4736,23 @@
 	"There was an error downloading this attachment:": [
 		"یک خطا در دانلود این پیوست بود:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"این موارد همگام‌سازی نشدند، اما به‌عنوان «نادیده‌گرفته» علامت‌گذاری شدند. آنها باعث نمی شوند که هشدار همگام سازی ظاهر شود، اما همچنان همگام سازی نمی شوند. برای لغو نادیده گرفتن، روی «تلاش مجدد» کلیک کنید."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"این موارد در دستگاه باقی می‌مانند اما در هدف همگام‌سازی آپلود نمی‌شوند. برای یافتن این موارد، عنوان یا شناسه (که در پرانتز بالا نمایش داده شده است) را جستجو نمایید."
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		"این افزونه ها رندر Markdown را با ویژگی های اضافی تقویت می کنند. لطفاً توجه داشته باشید که اگرچه این ویژگی‌ها ممکن است مفید باشند، اما Markdown استاندارد نیستند و بنابراین اکثر آنها فقط در joplin کار می‌کنند. علاوه بر این، برخی از آنها با ویرایشگر WYSIWYG *ناسازگار* هستند. اگر یادداشتی را باز کنید که از یکی از این افزونه ها در آن ویرایشگر استفاده می کند، قالب بندی افزونه را از دست خواهید داد. در زیر مشخص شده است که کدام افزونه ها با ویرایشگر WYSIWYG سازگار هستند یا خیر."
@@ -4403,6 +4769,27 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"این توکن مجوز تنها برای اجازه دادن به برنامه‌های شخص ثالث برای دسترسی به joplin مورد نیاز است."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"این طراحی ممکن است دارای تغییرات ذخیره نشده باشد."
 	],
@@ -4418,11 +4805,29 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"این یک ابزار پیشرفته برای نشان دادن پیوست‌هایی است که به یادداشت‌های شما پیوند داده شده‌اند. لطفاً هنگام حذف یکی از آنها مراقب باشید زیرا پس از آن قابل بازیابی نیستند."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"",
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4433,9 +4838,15 @@
 		"این یادداشت قابل تکرار نیست: %s",
 		"دفترچه نتوانست ذخیره شود: %s"
 	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
 	"This note could not be moved: %s": [
 		"این یادداشت قابل انتقال نیست: %s",
 		"دفترچه نتوانست ذخیره شود: %s"
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		""
 	],
 	"This note does not have geolocation information.": [
 		"این یادداشت اطلاعات موقعیت جغرافیایی ندارد."
@@ -4455,11 +4866,14 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		""
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
-	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"این یادداشت در فرمت HTML است. برای ویرایش راحت تر به Markdown تبدیل‌اش کنید."
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
 		""
@@ -4481,6 +4895,12 @@
 	],
 	"This subfolder of the trash has no notes.": [
 		"این زیرپوشه سطل زباله هیچ یادداشتی ندارد."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"این به joplin اجازه می‌دهد تا در پس زمینه اجرا شود. توصیه می‌شود این تنظیم را فعال کنید تا یادداشت های شما دائماً همگام شوند و در نتیجه تعداد تداخل‌ها کاهش یابند."
@@ -4533,6 +4953,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"برای خروج از حالت خط فرمان، دکمه ی Esc را فشار دهید"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"برای مرتب‌سازی دستی یادداشت‌ها، ترتیب مرتب‌سازی باید به «%s» از منوی «%s» > «%s» تغییر پیدا کند"
 	],
@@ -4544,6 +4967,9 @@
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"برای تلاش مجدد رمزگشایی این موارد «e2ee decrypt --retry-failed-items» را اجرا کنید"
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"برای کارکرد صحیح، برنامه به این دسترسی‌ها نیاز دارد. لطفا آن‌ها را در تنظیمات گوشی خود در برنامه‌ها > joplin > دسترسی‌ها فعال کنید"
@@ -4606,7 +5032,7 @@
 		"تغییر وضعیت فیلد ترتیب مرتب‌سازی"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"تغییر نمای تخته‌سفید / Markdown"
 	],
 	"Token has been copied to the clipboard!": [
 		"توکن در کلیپ‌بورد کپی شد!"
@@ -4695,6 +5121,9 @@
 	"Unknown platform": [
 		"پلتفرم ناشناخته"
 	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
 	"Unlock": [
 		""
 	],
@@ -4733,9 +5162,6 @@
 	],
 	"Untitled": [
 		"بدون عنوان"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"بروزرسانی"
@@ -4788,6 +5214,9 @@
 	"Upgrade to 100 GB": [
 		""
 	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
 	"Upload photo": [
 		"بارگذاری عکس"
 	],
@@ -4814,6 +5243,9 @@
 	],
 	"Use the legacy Markdown editor": [
 		"استفاده از ویرایشگر قدیمی Markdown"
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"اگر مشکلی در جستجو وجود دارد از این برای بازسازی فهرست جستجو استفاده کنید. بسته به تعداد یادداشت ها ممکن است زمان زیادی طول بکشد."
@@ -4845,6 +5277,9 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		""
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		"هویت خود را تأیید نمایید"
 	],
@@ -4868,6 +5303,9 @@
 	],
 	"Viewer font size": [
 		"اندازه فونت نمایشگر"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4895,6 +5333,9 @@
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"هشدار: همه منابع به دلایل عملکرد نشان داده نمی شوند (محدود: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"ما سیستمی برای گزارش دهی و حذف افزونه های مشکل دار داریم."
@@ -4953,6 +5394,15 @@
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"وقتی فعال باشد، برنامه پیوست های شما را اسکن کرده و متن را از آن استخراج می کند. این به شما امکان می دهد متن را در این پیوست ها جستجو کنید."
 	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
 	"Window unresponsive.": [
 		"صفحه پاسخگو نیست."
 	],
@@ -4964,6 +5414,9 @@
 	],
 	"Y": [
 		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"بله"
@@ -4986,6 +5439,9 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"شما در حال اجرای نسخه Intel برنامه Joplin روی پردازنده Apple Silicon هستید. برای عملکرد بهتر، نسخه مخصوص Apple Silicon را دانلود کنید."
 	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"شما در حال حاضر دفترچه‌ای ندارید."
 	],
@@ -5007,6 +5463,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"شما نتوانستید به سرویس ابری Joplin متصل شوید. لطفا اعتبارات خود را بررسی نمایید و دوباره امتحان کنید. خطا:"
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		"حساب شما به این ویژگی دسترسی ندارد"
 	],
@@ -5023,6 +5482,12 @@
 		""
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"یادداشت شما برای ارائه‌دهندهٔ هوش مصنوعی پیکربندی‌شده (%s) ارسال خواهد شد."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
@@ -5041,6 +5506,6 @@
 		"کوچک نمایی"
 	],
 	"— now viewing: %s —": [
-		""
+		"— در حال مشاهده: %s —"
 	]
 }

@@ -48,7 +48,7 @@ export default async function(env: Env, models: Models, config: Config, services
 		{
 			id: TaskId.ProcessUserDeletions,
 			description: taskIdToLabel(TaskId.ProcessUserDeletions),
-			schedule: '10 * * * *',
+			schedule: '*/10 * * * *',
 			run: (_models: Models, services: Services) => services.userDeletion.runMaintenance(),
 		},
 
@@ -105,6 +105,13 @@ export default async function(env: Env, models: Models, config: Config, services
 			description: taskIdToLabel(TaskId.DeleteArchivedBackups),
 			schedule: '0 0 * * *',
 			run: (models: Models) => models.backupItem().deleteOldAccountBackups(),
+		},
+
+		{
+			id: TaskId.DeleteExpiredPasskeyChallenges,
+			description: taskIdToLabel(TaskId.DeleteExpiredPasskeyChallenges),
+			schedule: '*/15 * * * *',
+			run: (models: Models) => models.passkeyChallenge().deleteExpired(),
 		},
 	];
 

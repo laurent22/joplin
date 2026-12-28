@@ -1567,7 +1567,7 @@ const TinyMCE = (props: NoteBodyEditorProps, ref: Ref<NoteBodyEditorRef>) => {
 		// This allows overriding TinyMCE's built-in paste handler with .preventDefault.
 		editor.on(TinyMceEditorEvents.Paste, onPaste, true);
 		editor.on(TinyMceEditorEvents.PasteAsText, onPasteAsText);
-		editor.on(TinyMceEditorEvents.Copy, onCopy);
+		editor.on(TinyMceEditorEvents.Copy, onCopy, true);
 		// `compositionend` means that a user has finished entering a Chinese
 		// (or other languages that require IME) character.
 		editor.on(TinyMceEditorEvents.CompositionEnd, onChangeHandler);

@@ -16,43 +16,74 @@ interface Props {
 	contentMarkupLanguage: number;
 	editorRef: RefObject<CodeMirrorControl>;
 	reloadCount: number;
+	noteLockSessionUnlocked?: boolean;
+	noteLockEnabled?: boolean;
 }
 
 interface LoadedDocument {
 	noteId: string;
-	document: ConflictDocument;
+	document: ConflictDocument|null;
 	remoteUpdatedTime: number;
 	loadCount: number;
+	reloadCount: number;
+	contentMarkupLanguage: number;
+	noteIsLocked: boolean;
+	noteLockEnabled: boolean;
+	noteLockSessionUnlocked: boolean;
 }
 
-const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount }: Props) => {
+const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRef, reloadCount, noteLockSessionUnlocked, noteLockEnabled }: Props) => {
 	const [loaded, setLoaded] = useState<LoadedDocument|null>(null);
 	const [installFailedFor, setInstallFailedFor] = useState<string|null>(null);
 	const [installed, setInstalled] = useState<{ noteId: string; text: string }|null>(null);
+	// Until the note has been checked, a session or flag change must still reload it:
+	// it may turn out to be locked.
+	const lockMayAffectNote = loaded?.noteId === noteId ? loaded.noteIsLocked : true;
+	const relevantLockEnabled = lockMayAffectNote ? noteLockEnabled : null;
+	const relevantSessionUnlocked = lockMayAffectNote ? noteLockSessionUnlocked : null;
+	const lockSettingsRef = useRef({ noteLockEnabled, noteLockSessionUnlocked });
+	lockSettingsRef.current = { noteLockEnabled, noteLockSessionUnlocked };
 
-	const conflictDocument = loaded && loaded.noteId === noteId ? loaded.document : null;
+	const currentLoad = inView && loaded && loaded.noteId === noteId && loaded.reloadCount === reloadCount
+		&& loaded.contentMarkupLanguage === contentMarkupLanguage
+		&& (!loaded.noteIsLocked || (loaded.noteLockEnabled === noteLockEnabled && loaded.noteLockSessionUnlocked === noteLockSessionUnlocked)) ? loaded : null;
+	const conflictDocument = currentLoad?.document ?? null;
 
 	const extension = useMemo(() => conflictResolutionExtension(), []);
 	const installedRef = useRef(false);
 	const loadCountRef = useRef(0);
 
 	useEffect(() => {
-		setInstallFailedFor(null);
-
 		if (!inView) {
 			setLoaded(null);
+			setInstallFailedFor(null);
 			return () => {};
 		}
+		if (currentLoad) return () => {};
+		setInstallFailedFor(null);
 
 		let cancelled = false;
+		const lockSettingsAtLoad = lockSettingsRef.current;
+		const markLoaded = (noteIsLocked: boolean, document: ConflictDocument|null = null, remoteUpdatedTime = 0) => {
+			if (cancelled) return;
+			if (document) loadCountRef.current++;
+			setLoaded({
+				noteId, document, remoteUpdatedTime, loadCount: loadCountRef.current,
+				reloadCount, contentMarkupLanguage, noteIsLocked,
+				noteLockEnabled: lockSettingsAtLoad.noteLockEnabled,
+				noteLockSessionUnlocked: lockSettingsAtLoad.noteLockSessionUnlocked,
+			});
+		};
 
 		const load = async () => {
+			let noteIsLocked = true;
 			try {
 				const note = await Note.load(noteId);
 				if (cancelled) return;
+				noteIsLocked = !!note?.is_locked;
 
 				if (!conflictNoteIsResolvable(note)) {
-					setLoaded(null);
+					markLoaded(noteIsLocked);
 					return;
 				}
 
@@ -60,17 +91,16 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 				if (cancelled) return;
 
 				if (data.status !== ConflictDataStatus.Ok) {
-					setLoaded(null);
+					markLoaded(noteIsLocked);
 					setInstallFailedFor(noteId);
 					return;
 				}
 
-				loadCountRef.current++;
-				setLoaded({ noteId, document: buildConflictDocument(data.sections), remoteUpdatedTime: data.remoteUpdatedTime, loadCount: loadCountRef.current });
+				markLoaded(noteIsLocked, buildConflictDocument(data.sections), data.remoteUpdatedTime);
 			} catch (error) {
 				logger.warn('Could not load the conflict data for note', noteId, error);
 				if (!cancelled) {
-					setLoaded(null);
+					markLoaded(noteIsLocked);
 					setInstallFailedFor(noteId);
 				}
 			}
@@ -81,7 +111,7 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 		return () => {
 			cancelled = true;
 		};
-	}, [noteId, inView, contentMarkupLanguage, reloadCount]);
+	}, [noteId, inView, contentMarkupLanguage, reloadCount, relevantLockEnabled, relevantSessionUnlocked, currentLoad]);
 
 	useEffect(() => {
 		setInstalled(null);
@@ -146,9 +176,10 @@ const useConflictResolution = ({ noteId, inView, contentMarkupLanguage, editorRe
 
 	return {
 		conflictContent: conflictDocument ? conflictDocument.text : null,
-		conflictRemoteUpdatedTime: conflictDocument && installed?.noteId === noteId && installed.text === conflictDocument.text ? loaded.remoteUpdatedTime : 0,
+		conflictRemoteUpdatedTime: conflictDocument && installed?.noteId === noteId && installed.text === conflictDocument.text ? currentLoad.remoteUpdatedTime : 0,
 		conflictInstallFailed: installFailedFor === noteId,
-		conflictLoadCount: conflictDocument ? loaded.loadCount : 0,
+		conflictLoadCount: conflictDocument ? currentLoad.loadCount : 0,
+		conflictPending: inView && !currentLoad,
 	};
 };
 

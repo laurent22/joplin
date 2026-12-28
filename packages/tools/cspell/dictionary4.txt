@@ -394,5 +394,13 @@ osslsigncode
 sigin
 globbing
 conin
+sharedterm
+cipherneedle
 conout
 findtext
+reco
+simplewebauthn
+webauthn
+RPID
+CBOR
+safetynet

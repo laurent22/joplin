@@ -1,4 +1,5 @@
 import addFormattingClasses from './addFormattingClasses';
+import indentWrappedListItems from './indentWrappedListItems';
 import replaceBackslashEscapes from './replaceBackslashEscapes';
 import replaceBulletLists from './replaceBulletLists';
 import replaceCheckboxes from './replaceCheckboxes';
@@ -11,6 +12,7 @@ import { RenderedContentContext } from './types';
 
 export default (context: RenderedContentContext, tableEditingEnabled = true) => {
 	return [
+		indentWrappedListItems,
 		replaceCheckboxes,
 		replaceBulletLists,
 		replaceFormatCharacters,

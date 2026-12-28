@@ -35,10 +35,8 @@ const findWorkingGitHubUrl = async (defaultContentUrl: string): Promise<string> 
 
 	const mirrorUrls = [
 		defaultContentUrl,
-		'https://cdn.staticaly.com/gh/joplin/plugins/master',
 		'https://ghproxy.com/https://raw.githubusercontent.com/joplin/plugins/master',
 		'https://cdn.jsdelivr.net/gh/joplin/plugins@master',
-		'https://raw.fastgit.org/joplin/plugins/master',
 	];
 
 	for (const mirrorUrl of mirrorUrls) {

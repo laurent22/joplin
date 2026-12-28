@@ -81,6 +81,9 @@ const tool = buildTool({
 		if (!existing || existing.is_conflict || (existing.deleted_time && existing.deleted_time > 0)) {
 			throw new ToolError(`Note not found: ${input.id}`);
 		}
+		// AI edits are unpredictable, and a partial body edit would corrupt the cipher.
+		// Reject locked notes even when note lock is disabled for additional safety.
+		if (existing.is_locked) throw new ToolError('Locked notes cannot be updated');
 
 		if (input.notebook_id) {
 			const folder = await Folder.load(input.notebook_id);

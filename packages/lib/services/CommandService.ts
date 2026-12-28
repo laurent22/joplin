@@ -16,6 +16,7 @@ export interface CommandContext {
 	// The state may also be of type "AppState" (used by the desktop app), which inherits from "State" (used by all apps)
 	state: State;
 	dispatch: Dispatch;
+	isFromPlugin?: boolean;
 }
 
 export interface CommandRuntime {
@@ -112,6 +113,7 @@ export interface RegisteredRuntime {
 export interface ExecuteInWindowOptions {
 	windowId: string|null; // null -> active window
 	args: unknown[];
+	isFromPlugin?: boolean;
 }
 
 export default class CommandService extends BaseService {
@@ -297,9 +299,10 @@ export default class CommandService extends BaseService {
 		delete command.runtime;
 	}
 
-	private createContext(): CommandContext {
+	private createContext(isFromPlugin = false): CommandContext {
 		return {
 			state: this.store_.getState(),
+			isFromPlugin,
 			dispatch: (action: unknown) => {
 				return this.store_.dispatch(action);
 			},
@@ -337,7 +340,7 @@ export default class CommandService extends BaseService {
 		const runtime = this.getRuntime(command, options.windowId);
 		if (!runtime) throw new Error(`Cannot execute a command without a runtime: ${commandName}`);
 
-		return runtime.execute(this.createContext(), ...options.args);
+		return runtime.execute(this.createContext(options.isFromPlugin), ...options.args);
 	}
 
 	public scheduleExecute(commandName: string, args: unknown) {

@@ -45,6 +45,8 @@ export interface FileViewerResponse {
 	mime: string;
 	size: number;
 	filename: string;
+	// Only server-generated HTML may be served as-is. Anything else has a user-controlled MIME type.
+	isRenderedHtml?: boolean;
 }
 
 interface ResourceInfo {
@@ -721,6 +723,7 @@ async function renderNotePage(
 		mime: 'text/html',
 		size: Buffer.byteLength(bodyHtml, 'utf-8'),
 		filename: '',
+		isRenderedHtml: true,
 	};
 }
 
@@ -869,6 +872,8 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 		};
 
 		itemToRender = models_.item().itemToJoplinItem(noteItem);
+		// Resource metadata is also stored as "<id>.md"
+		if (itemToRender.type_ !== ModelType.Note) throw new ErrorNotFound(`No such note: ${query.note_id}`);
 		linkedItemInfos = await noteLinkedItemInfos(userId, models_.item(), itemToRender.body);
 		resourceInfos = await getResourceInfos(linkedItemInfos);
 	} else {

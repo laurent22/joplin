@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@joplin/utils": "~3.8",
-    "fs-extra": "11.4.0",
+    "fs-extra": "11.4.1",
     "yargs": "17.7.2"
   }
 }

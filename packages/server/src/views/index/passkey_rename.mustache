@@ -1,0 +1,17 @@
+<h1 class="title">Rename passkey</h1>
+
+{{! No password field here, otherwise browsers may fill in the name with the user's email }}
+<form action="{{{postUrl}}}" method="POST" class="block">
+	{{{csrfTag}}}
+	<input type="hidden" name="id" value="{{passkey.id}}"/>
+	<div class="field">
+		<label class="label" for="passkey_name">Name</label>
+		<div class="control">
+			<input id="passkey_name" class="input" type="text" name="passkey_name" value="{{passkey.name}}" maxlength="100" autocomplete="off" required autofocus/>
+		</div>
+	</div>
+	<div class="buttons">
+		<button class="button is-primary">Save</button>
+		<a class="button" href="{{{passkeysUrl}}}">Cancel</a>
+	</div>
+</form>

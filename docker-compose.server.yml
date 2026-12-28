@@ -45,6 +45,8 @@ services:
         depends_on:
             - db
             - transcribe
+        # This publishes the port on all network interfaces. If a reverse proxy is installed on this
+        # machine, use "127.0.0.1:22300:22300" so that clients cannot bypass it.
         ports:
             - "22300:22300"
         networks:

@@ -42,6 +42,16 @@ const tool = buildTool({
 		if (!loaded) throw new ToolError(`Note not found: ${input.id}`);
 
 		const { metadata, body: fullBody } = loaded;
+		if (loaded.bodyIsLocked) {
+			return {
+				...metadata,
+				body: fullBody,
+				body_length: fullBody.length,
+				body_offset: 0,
+				body_returned_chars: fullBody.length,
+				has_more: false,
+			};
+		}
 
 		// The outline is paged with the same offset / max_chars semantics as the
 		// body, so both go through one slicing path below.

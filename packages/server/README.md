@@ -17,7 +17,7 @@ Using Joplin Server for a business or organisation? **Joplin Server Business** p
 docker run --env-file .env -p 22300:22300 joplin/server:latest
 ```
 
-The server will listen on port **22300** on **localhost**. By default, the server will use SQLite, which allows you to test the app without setting up a database. When running the server for production use, you should connect the container to a database, as described below.
+The server will listen on port **22300** on all network interfaces, which means that other machines on your network may be able to access it. To only allow access from the local machine, use `-p 127.0.0.1:22300:22300` instead. By default, the server will use SQLite, which allows you to test the app without setting up a database. When running the server for production use, you should connect the container to a database, as described below.
 
 
 ## Supported Docker tags
@@ -81,6 +81,12 @@ Joplin Server takes the client IP address from the `X-Real-IP` header and uses i
 - Caddy: `header_up X-Real-IP {remote_host}`
 
 If Joplin Server is exposed to the internet without a reverse proxy, the rate limits can be bypassed in the same way.
+
+By default, the Joplin Server port is published on all network interfaces, so clients may also be able to connect to it directly and bypass the reverse proxy. To prevent this:
+
+- If the reverse proxy is installed directly on the same machine, publish the port as `127.0.0.1:22300:22300`, either with the `-p` option or under `ports` in the docker compose file.
+- If the reverse proxy runs in a Docker container, connect both containers to the same Docker network and do not publish the Joplin Server port.
+- If you use `--net=host`, Docker ignores published ports, so block external access to the port with a firewall.
 
 ## Setup storage
 

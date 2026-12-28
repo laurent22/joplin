@@ -169,17 +169,17 @@ describe('ChangeModel', () => {
 		// Since all items have been deleted, the first change page is empty.
 		// However the "hasMore" property should be true to tell caller that
 		// they should fetch more changes.
-		const allFromIds1 = await models().change().allFromId('', changeCount / 2);
-		expect(allFromIds1.items.length).toBe(0);
-		expect(allFromIds1.has_more).toBe(true);
+		const allFromCounter1 = await models().change().allFromCounter(0, changeCount / 2);
+		expect(allFromCounter1.items.length).toBe(0);
+		expect(allFromCounter1.has_more).toBe(true);
 
-		const allFromIds2 = await models().change().allFromId(allFromIds1.cursor, changeCount / 2);
-		expect(allFromIds2.items.length).toBe(5);
-		expect(allFromIds2.has_more).toBe(true);
+		const allFromCounter2 = await models().change().allFromCounter(allFromCounter1.counter, changeCount / 2);
+		expect(allFromCounter2.items.length).toBe(5);
+		expect(allFromCounter2.has_more).toBe(true);
 
-		const allFromIds3 = await models().change().allFromId(allFromIds2.cursor, changeCount / 2);
-		expect(allFromIds3.items.length).toBe(0);
-		expect(allFromIds3.has_more).toBe(false);
+		const allFromCounter3 = await models().change().allFromCounter(allFromCounter2.counter, changeCount / 2);
+		expect(allFromCounter3.items.length).toBe(0);
+		expect(allFromCounter3.has_more).toBe(false);
 	});
 
 	test('should not fail when retrieving many changes', async () => {
@@ -194,7 +194,7 @@ describe('ChangeModel', () => {
 
 		let changeCount = 0;
 		await expectNotThrow(async () => {
-			const changes = await models().change().allFromId('');
+			const changes = await models().change().allFromCounter(0);
 			changeCount = changes.items.length;
 		});
 
@@ -221,8 +221,8 @@ describe('ChangeModel', () => {
 		// Clear all changes
 		await models().change().delete((await models().change().all()).map(change => change.id));
 
-		let changes = await models().change().allFromId('');
-		expect(changes.items).toHaveLength(0);
+		let allChanges = await models().change().allFromCounter(0);
+		expect(allChanges.items).toHaveLength(0);
 
 		// Create changes in the old table
 		await recordLegacyChange(user, item, ChangeType.Create);
@@ -233,14 +233,14 @@ describe('ChangeModel', () => {
 		await msleep(1);
 		await models().item().saveForUser(user.id, { id: item.id, name: '0000000000000000000000000000001A.md', content: Buffer.from('') });
 
-		// allFromId should query from both tables:
-		changes = await models().change().allFromId('');
-		expect(changes.items).toHaveLength(4);
-		changes = await models().change().allFromId(changes.cursor);
-		expect(changes.items).toHaveLength(0);
+		// allFromCounter should query from both tables:
+		allChanges = await models().change().allFromCounter(0);
+		expect(allChanges.items).toHaveLength(4);
+		allChanges = await models().change().allFromCounter(allChanges.counter);
+		expect(allChanges.items).toHaveLength(0);
 
 		// delta should query from both tables
-		changes = await models().change().delta(user.id);
+		let changes = await models().change().delta(user.id);
 		// Change compression results in 1 change initially, since the creates and
 		// updates are compressed:
 		expect(changes.items).toHaveLength(1);
@@ -249,6 +249,36 @@ describe('ChangeModel', () => {
 		await models().item().makeTestItem(user.id, 1);
 		changes = await models().change().delta(user.id);
 		expect(changes.items).toHaveLength(2);
+	});
+
+	test('should resume after the last processed change even if it has been deleted', async () => {
+		const { user } = await createUserAndSession(1, true);
+		await models().item().makeTestItems(user.id, 6);
+		const allChanges = (await models().change().allFromCounter(0)).items;
+
+		const firstPage = await models().change().allFromCounter(0, 3);
+		await models().change().delete(firstPage.items[2].id);
+
+		const secondPage = await models().change().allFromCounter(firstPage.counter, 3);
+		expect(secondPage.items.map(c => c.id)).toEqual(allChanges.slice(3).map(c => c.id));
+	});
+
+	test('should continue from the change ID saved by previous versions, or from the latest change if it has been deleted', async () => {
+		const { user } = await createUserAndSession(1, true);
+		await models().item().makeTestItems(user.id, 3);
+		const [change1, , change3] = (await models().change().allFromCounter(0)).items;
+		const latestProcessedCounter = () => models().change().latestProcessedCounter('test::counter', 'test::id');
+
+		expect(await latestProcessedCounter()).toBe(0);
+
+		await models().keyValue().setValue('test::id', change1.id);
+		expect(await latestProcessedCounter()).toBe(change1.counter);
+
+		await models().change().delete(change1.id);
+		expect(await latestProcessedCounter()).toBe(change3.counter);
+
+		await models().keyValue().setValue('test::counter', change1.counter);
+		expect(await latestProcessedCounter()).toBe(change1.counter);
 	});
 
 	test('should delete old changes in the legacy changes table', () => runWithFakeTimers(async () => {

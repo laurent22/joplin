@@ -277,6 +277,8 @@ export async function downloadMediaFile(url: string, fetchOptions?: FetchOptions
 			await shim.imageFromDataUrl(url, mediaPath);
 		} else if (urlProtocol === 'file:') {
 			const localPath = fileUriToPath(url);
+			// Reading a network path makes Windows send the user's credentials to that host
+			if (/^[\\/]{2}/.test(localPath)) throw new Error(`Network paths are not allowed: ${localPath}`);
 			await shim.fsDriver().copy(localPath, mediaPath);
 		} else {
 			const response = await shim.fetchBlob(url, { path: mediaPath, maxRetry: 1, ...fetchOptions });
@@ -505,13 +507,13 @@ export default async function(request: Request, id: string = null, link: string 
 
 		if (!requestNote) throw new Error(`Could not parse note body: ${request.body}`);
 
-		// const allowFileProtocolImages = urlUtils.urlProtocol(requestNote.base_url).toLowerCase() === 'file:';
-
 		const imageSizes = requestNote.image_sizes ? requestNote.image_sizes : {};
 
 		logger.info('Images:', imageSizes);
 
-		const allowedProtocolsForDownloadMediaFiles = ['http:', 'https:', 'file:', 'data:'];
+		// The clipped page chooses the image URLs, so local files can only be read when the page itself is a local file
+		const isLocalPage = urlUtils.urlProtocol(requestNote.base_url)?.toLowerCase() === 'file:';
+		const allowedProtocolsForDownloadMediaFiles = ['http:', 'https:', 'data:'].concat(isLocalPage ? ['file:'] : []);
 		const extracted = await extractNoteFromHTML(
 			requestNote,
 			String(requestId),

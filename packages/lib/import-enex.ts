@@ -41,8 +41,10 @@ function dateToTimestamp(s: string, defaultValue: number = null): number {
 }
 
 function extractRecognitionObjId(recognitionXml: string) {
-	const r = recognitionXml.match(/objID="(.*?)"/);
-	return r && r.length >= 2 ? r[1] : null;
+	// The ID becomes the resource ID and is used to build file paths, so only
+	// accept an MD5 hash. Otherwise the ID is derived from the resource data.
+	const r = recognitionXml.match(/objID="([0-9a-f]{32})"/i);
+	return r && r.length >= 2 ? r[1].toLowerCase() : null;
 }
 
 async function decodeBase64File(sourceFilePath: string, destFilePath: string) {
