@@ -110,6 +110,11 @@ class ItemList<ItemType> extends React.Component<Props<ItemType>, State> {
 	}
 
 	public makeItemIndexVisible(itemIndex: number) {
+		// Before the container has a measured height, scrollBottom - height scrolls the item above the viewport.
+		if (!this.listRef.current || this.props.style.height <= 0 || itemIndex < 0 || itemIndex >= this.props.items.length) {
+			return;
+		}
+
 		// The first and last visible indices are often partially out of view and can thus be made more visible
 		if (this.isIndexVisible(itemIndex) && itemIndex !== this.lastVisibleIndex && itemIndex !== this.firstVisibleIndex) {
 			return;

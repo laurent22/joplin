@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { DragEventHandler, MouseEventHandler, useCallback, useMemo, useRef } from 'react';
+import { DragEventHandler, MouseEventHandler, useCallback, useEffect, useMemo, useRef } from 'react';
 import { ItemClickListener, ItemDragListener, ListItem, ListItemType } from '../types';
 import TagItem from '../listItemComponents/TagItem';
 import { Dispatch } from 'redux';
@@ -407,6 +407,26 @@ const useOnRenderItem = (props: Props) => {
 		return output;
 	}, [props.folders, props.shares]);
 
+	const hadFocusRef = useRef(false);
+
+	useEffect(() => {
+		const onFocusIn = (event: Event) => {
+			hadFocusRef.current = event.target instanceof Node && !!props.containerRef.current?.contains(event.target);
+		};
+		const onPointerDown = (event: Event) => {
+			if (!(event.target instanceof Node) || !props.containerRef.current?.contains(event.target)) {
+				hadFocusRef.current = false;
+			}
+		};
+
+		document.addEventListener('focusin', onFocusIn);
+		document.addEventListener('pointerdown', onPointerDown);
+		return () => {
+			document.removeEventListener('focusin', onFocusIn);
+			document.removeEventListener('pointerdown', onPointerDown);
+		};
+	}, [props.containerRef]);
+
 	const itemCount = props.listItems.length;
 	return useCallback((item: ListItem, index: number) => {
 		const primarySelected = props.selectedIndex === index;
@@ -417,11 +437,14 @@ const useOnRenderItem = (props: Props) => {
 			multipleItemsSelected: props.selectedIndexes.length > 1,
 		};
 
-		const sidebarContainsFocus = props.containerRef.current?.contains(document.activeElement);
-		// Focus moves to <body> when the previously-focused element is removed
-		// from the DOM (e.g. scrolled out of the virtualized list). We still
-		// want to restore focus to the newly-selected item in that case.
-		const focusLostFromDom = document.activeElement === document.body;
+		const sidebarContainsFocus = !!props.containerRef.current?.contains(document.activeElement);
+		if (sidebarContainsFocus) {
+			hadFocusRef.current = true;
+		} else if (document.activeElement && document.activeElement !== document.body) {
+			hadFocusRef.current = false;
+		}
+		// Only recover focus from <body> if the sidebar itself lost focus due to virtualization unmounting the active item.
+		const focusLostFromDom = hadFocusRef.current && document.activeElement === document.body;
 		const focusInList = document.hasFocus() && (sidebarContainsFocus || focusLostFromDom);
 		const anchorRef = (focusInList && primarySelected) ? focusListItem : noFocusListItem;
 
