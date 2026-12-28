@@ -465,8 +465,8 @@ msgid ""
 "%s was shared with you without end-to-end encryption, so your changes to it "
 "can only be uploaded unencrypted."
 msgstr ""
-"Poznámka %s bola zdieľaná s vami bez šifrovania typu end-to-end, takže vaše "
-"zmeny v nej je možné nahrať iba v nezašifrovanej podobe."
+"Zápisník %s bol zdieľaný s vami bez šifrovania typu end-to-end, takže vaše "
+"zmeny v ňom je možné nahrať iba v nezašifrovanej podobe."
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:104
 msgid ""
@@ -920,7 +920,7 @@ msgstr "Povoliť na tomto zariadení"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:324
 msgid "Allow publishing with end-to-end encryption on?"
-msgstr "Povoliť zverejňovanie so šifrovaním typu end-to-end?"
+msgstr "Povoliť zverejňovanie, keď je zapnuté end-to-end šifrovanie?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:966
 msgid "Allow reading images"
