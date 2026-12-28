@@ -36,7 +36,7 @@ const startRegistration = async (sessionId: string, password: string) => {
 
 const addPasskey = async (sessionId: string, password: string, authenticator = new PasskeyAuthenticator(config().baseUrl)) => {
 	const { options, challengeId } = await startRegistration(sessionId, password);
-	const { context } = await post(sessionId, 'passkeys', { name: 'My phone', passkeyResponse: authenticator.register(options) }, { challengeId });
+	const { context } = await post(sessionId, 'passkeys', { passkeyResponse: authenticator.register(options) }, { challengeId });
 	return { authenticator, context };
 };
 
@@ -98,7 +98,7 @@ describe('index/passkeys', () => {
 		const { authenticator } = await addPasskey(session.id, password);
 
 		const [passkey] = await models().passkey().allByUserId(user.id);
-		expect(passkey.name).toBe('My phone');
+		expect(passkey.name).toBe('Passkey');
 		expect(passkey.transports).toBe('["internal"]');
 		expect(passkey.last_used_time).toBe(0);
 		expect((await models().email().all()).some(e => e.recipient_id === user.id && e.subject.includes('passkey was added'))).toBe(true);
@@ -126,6 +126,38 @@ describe('index/passkeys', () => {
 
 		const { redirectUrl } = await login(authenticator, { applicationAuthId: 'abcd', applicationPlatform: '1', applicationType: '2', applicationVersion: '3.8.0' });
 		expect(redirectUrl).toBe(`${config().baseUrl}/applications/abcd/confirm?platform=1&type=2&version=3.8.0`);
+	});
+
+	test('should name passkeys after the password manager that created them', async () => {
+		const { user, session, password } = await createUserAndSession(1);
+		for (const aaguid of ['fbfc3007-154e-4ecc-8c0b-6e020557d7bd', 'fbfc3007-154e-4ecc-8c0b-6e020557d7bd', '12345678-1234-1234-1234-123456789012']) {
+			const authenticator = new PasskeyAuthenticator(config().baseUrl);
+			authenticator.aaguid = aaguid;
+			await addPasskey(session.id, password, authenticator);
+		}
+		const names = (await models().passkey().allByUserId(user.id)).map(p => p.name);
+		expect(names.sort()).toEqual(['Apple Passwords', 'Apple Passwords 2', 'Passkey']);
+	});
+
+	test('should rename a passkey', async () => {
+		const { user, session, password } = await createUserAndSession(1);
+		const { session: session2 } = await createUserAndSession(2);
+		await addPasskey(session.id, password);
+		const passkey = async () => (await models().passkey().allByUserId(user.id))[0];
+		const { id } = await passkey();
+
+		expect((await execRequestC(session.id, 'GET', 'passkeys/rename', null, { query: { id } })).response.body).toContain('value="Passkey"');
+		await post(session.id, 'passkeys/rename', { id, passkey_name: ' My phone ' });
+		expect((await passkey()).name).toBe('My phone');
+
+		for (const name of [undefined, ' ', 'a'.repeat(101)]) {
+			const { context } = await post(session.id, 'passkeys/rename', { id, passkey_name: name });
+			expect(context.response.status).toBe(ErrorUnprocessableEntity.httpCode);
+		}
+
+		const { context } = await post(session2.id, 'passkeys/rename', { id, passkey_name: 'Not mine' });
+		expect(context.response.status).toBe(ErrorNotFound.httpCode);
+		expect((await passkey()).name).toBe('My phone');
 	});
 
 	test('should require the current password to add a passkey', async () => {

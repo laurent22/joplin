@@ -6,10 +6,12 @@ A passkey lets you log in to the Joplin Cloud or Joplin Server website with your
 
 - Log in to the website and open your profile
 - Go to the **Passkeys** section and click **Manage passkeys**
-- Enter a name for the passkey, so that you can recognise it later, and your current password
+- Enter your current password
 - Click **Add a passkey** and follow the instructions shown by your browser
 
 You can add several passkeys, for example one for each of your devices. You will receive an email each time one is added.
+
+A passkey is named after the password manager or device that created it, when it is known. To give it another name, click **Rename** next to it.
 
 ## How to log in with a passkey
 

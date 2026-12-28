@@ -16,6 +16,7 @@ export default class PasskeyAuthenticator {
 	public userVerified = true;
 	// Passkeys that are synchronised between devices don't count signatures, and always send 0
 	public hasCounter = true;
+	public aaguid = '00000000-0000-0000-0000-000000000000';
 
 	private keyPair_: KeyPairKeyObjectResult = generateKeyPairSync('ec', { namedCurve: 'P-256' });
 	private credentialId_ = randomBytes(16);
@@ -58,7 +59,7 @@ export default class PasskeyAuthenticator {
 		this.userHandle_ = options.user.id;
 
 		const authData = this.authenticatorData(options.rp.id, AuthenticatorFlag.AttestedCredentialData, Buffer.concat([
-			Buffer.alloc(16),
+			Buffer.from(this.aaguid.replace(/-/g, ''), 'hex'),
 			Buffer.from([0, this.credentialId_.length]),
 			this.credentialId_,
 			this.cosePublicKey(),

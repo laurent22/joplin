@@ -90,6 +90,7 @@ const routes: Routers = {
 	'recovery_codes/auth': indexRecoveryCodes,
 	'recovery_codes': indexRecoveryCodes,
 	'passkeys/registration_options': indexPasskeys,
+	'passkeys/rename': indexPasskeys,
 	'passkeys/delete': indexPasskeys,
 	'passkeys': indexPasskeys,
 

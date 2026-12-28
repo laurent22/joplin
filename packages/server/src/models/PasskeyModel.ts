@@ -2,7 +2,7 @@ import { AuthenticationResponseJSON, generateAuthenticationOptions, generateRegi
 import Logger from '@joplin/utils/Logger';
 import { Passkey, PasskeyChallengePurpose, User, Uuid } from '../services/database/types';
 import { ErrorBadRequest, ErrorForbidden, errorMessageForLog, ErrorNotFound, ErrorUnprocessableEntity } from '../utils/errors';
-import { arePasskeysAvailable, canUserHavePasskeys, passkeyRelyingParty } from '../utils/passkeys';
+import { arePasskeysAvailable, canUserHavePasskeys, defaultPasskeyName, passkeyRelyingParty } from '../utils/passkeys';
 import BaseModel from './BaseModel';
 
 const logger = Logger.create('PasskeyModel');
@@ -77,23 +77,22 @@ export default class PasskeyModel extends BaseModel<Passkey> {
 		}, 'PasskeyModel::startRegistration');
 	}
 
-	public async finishRegistration(userId: Uuid, challengeId: Uuid, responseJson: string, name: string) {
+	public async finishRegistration(userId: Uuid, challengeId: Uuid, responseJson: string) {
 		const { id: expectedRPID, origin: expectedOrigin } = this.relyingParty();
 
 		const user = await this.models().user().load(userId);
 		this.checkUserCanHavePasskeys(user);
-
-		const trimmedName = (typeof name === 'string' ? name : '').trim() || 'Passkey';
-		if (trimmedName.length > maxNameLength) throw new ErrorUnprocessableEntity(`The passkey name cannot be longer than ${maxNameLength} characters`);
 
 		const response = parseResponse<RegistrationResponseJSON>(responseJson);
 		const expectedChallenge = await this.models().passkeyChallenge().consume(challengeId, PasskeyChallengePurpose.Registration, userId);
 		if (!expectedChallenge) throw new ErrorForbidden('The request has expired. Please try again.');
 
 		let credential = null;
+		let aaguid = '';
 		try {
 			const verification = await verifyRegistrationResponse({ response, expectedChallenge, expectedOrigin, expectedRPID, requireUserVerification: true });
 			credential = verification.registrationInfo?.credential;
+			aaguid = verification.registrationInfo?.aaguid;
 		} catch (error) {
 			logger.warn(`Could not verify new passkey for user ${userId}: ${errorMessageForLog(error.message)}`);
 		}
@@ -113,7 +112,7 @@ export default class PasskeyModel extends BaseModel<Passkey> {
 				public_key: Buffer.from(credential.publicKey).toString('base64'),
 				counter: credential.counter,
 				transports: JSON.stringify(transports),
-				name: trimmedName,
+				name: defaultPasskeyName(aaguid, (await this.allByUserId(userId)).map(p => p.name)),
 			});
 
 			await this.models().user().sendPasskeyAddedEmail(user);
@@ -185,6 +184,15 @@ export default class PasskeyModel extends BaseModel<Passkey> {
 
 			return this.models().session().createUserSession(user.id);
 		}, 'PasskeyModel::login');
+	}
+
+	public async rename(userId: Uuid, passkeyId: Uuid, name: string) {
+		const trimmedName = (typeof name === 'string' ? name : '').trim();
+		if (!trimmedName) throw new ErrorUnprocessableEntity('The passkey name cannot be empty');
+		if (trimmedName.length > maxNameLength) throw new ErrorUnprocessableEntity(`The passkey name cannot be longer than ${maxNameLength} characters`);
+
+		const updatedCount = await this.db(this.tableName).where({ id: passkeyId, user_id: userId }).update({ name: trimmedName, updated_time: Date.now() });
+		if (!updatedCount) throw new ErrorNotFound('No such passkey');
 	}
 
 	public async deleteForUser(userId: Uuid, passkeyId: Uuid) {

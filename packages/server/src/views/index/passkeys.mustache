@@ -28,7 +28,7 @@
 						<td>{{name}}</td>
 						<td>{{createdTime}}</td>
 						<td>{{lastUsedTime}}</td>
-						<td class="has-text-right"><button name="id" value="{{id}}" class="button is-danger is-small">Remove</button></td>
+						<td class="has-text-right"><a href="{{{renameUrl}}}" class="button is-small">Rename</a> <button name="id" value="{{id}}" class="button is-danger is-small">Remove</button></td>
 					</tr>
 				{{/passkeys}}
 			</tbody>
@@ -48,12 +48,6 @@
 <form action="{{{postUrl}}}" method="POST" id="passkey-registration-form" class="block" data-options-url="{{{postUrl}}}/registration_options">
 	{{{csrfTag}}}
 	<h2 class="title is-4">Add a passkey</h2>
-	<div class="field">
-		<label class="label" for="name">Name</label>
-		<div class="control">
-			<input id="name" class="input" type="text" name="name" maxlength="100" placeholder="For example: My phone"/>
-		</div>
-	</div>
 	<div class="field">
 		<label class="label" for="add_password">Current password</label>
 		<div class="control">
