@@ -78,9 +78,10 @@ export default class UserDeletionService extends BaseService {
 
 		await this.models.session().deleteByUserId(userId);
 		await this.models.application().deleteByUserId(userId);
-		await this.models.passkey().deleteByUserId(userId);
 		await this.models.notification().deleteByUserId(userId);
 		await this.models.user().delete(userId);
+		// After the user, since a passkey can still be added until then
+		await this.models.passkey().deleteByUserId(userId);
 		await this.models.userFlag().deleteByUserId(userId);
 	}
 

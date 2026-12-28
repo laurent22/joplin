@@ -174,9 +174,14 @@ export default class PasskeyModel extends BaseModel<Passkey> {
 		return this.withTransaction(async () => {
 			await this.models().user().lockIfCredentialsUnchanged(user);
 
+			// The counter was verified before the lock, and another login may have increased it since. It must always go up,
+			// except for passkeys that don't have one and always send 0.
 			const now = Date.now();
-			const updatedCount = await this.db(this.tableName).where('id', '=', passkey.id).update({ counter: newCounter, last_used_time: now, updated_time: now });
-			if (!updatedCount) throw new ErrorForbidden('This passkey has been removed');
+			const updatedCount = await this.db(this.tableName)
+				.where('id', '=', passkey.id)
+				.where('counter', newCounter ? '<' : '=', newCounter)
+				.update({ counter: newCounter, last_used_time: now, updated_time: now });
+			if (!updatedCount) throw new ErrorForbidden('This passkey has just been used or removed. Please try again.');
 
 			return this.models().session().createUserSession(user.id);
 		}, 'PasskeyModel::login');

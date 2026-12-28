@@ -338,6 +338,21 @@ describe('index/passkeys', () => {
 	});
 
 	test.each([
+		['refuse', true, 3],
+		['accept', false, 0],
+	])('should %s a login if the passkey is used again while it is being verified (has counter: %s)', async (expected, hasCounter, expectedCounter) => {
+		const { user, session, password } = await createUserAndSession(1);
+		const authenticator = new PasskeyAuthenticator(config().baseUrl);
+		authenticator.hasCounter = hasCounter;
+		await addPasskey(session.id, password, authenticator);
+		runAfterOnce(UserModel.prototype, 'load', () => login(authenticator));
+
+		const { context } = await login(authenticator);
+		expect(await loggedInUserId(context)).toBe(expected === 'accept' ? user.id : '');
+		expect((await models().passkey().allByUserId(user.id))[0].counter).toBe(expectedCounter);
+	});
+
+	test.each([
 		['passkeys are disabled', () => { config().PASSKEYS_ENABLED = false; }],
 		['local authentication is disabled', () => { config().LOCAL_AUTH_ENABLED = false; }],
 		['the account is managed by a directory', async (userId: Uuid) => {
