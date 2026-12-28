@@ -6043,7 +6043,7 @@ msgstr "بلوک کد"
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:61
 msgid ""
 "Note lock changes were cancelled because the note lock feature was disabled."
-msgstr تغییرات قفل یادداشت لغو شد، چون قابلیت قفل یادداشت غیرفعال بود."
+msgstr "تغییرات قفل یادداشت لغو شد، چون قابلیت قفل یادداشت غیرفعال بود."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:82
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:74
