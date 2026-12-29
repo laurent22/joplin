@@ -308,8 +308,8 @@ export async function updateMasterPassword(currentPassword: string, newPassword:
 				reencryptedMasterKeys.push(await EncryptionService.instance().reencryptMasterKey(mk, currentPassword, newPassword));
 			} catch (error) {
 				if (!masterKeyEnabled(mk)) continue; // Ignore if the master key is disabled, because the password is probably forgotten
-				error.message = `Key ${mk.id} could not be reencrypted - this is most likely due to an incorrect password. Please try again. Error was: ${error.message}`;
-				throw error;
+				// WebCrypto errors have a read-only message, so wrap them instead of modifying them
+				throw new Error(`Key ${mk.id} could not be reencrypted - this is most likely due to an incorrect password. Please try again. Error was: ${error.message}`);
 			}
 		}
 
@@ -317,8 +317,7 @@ export async function updateMasterPassword(currentPassword: string, newPassword:
 			try {
 				reencryptedPpk = await pkReencryptPrivateKey(EncryptionService.instance(), localSyncInfo().ppk, currentPassword, newPassword);
 			} catch (error) {
-				error.message = `Private key could not be reencrypted - this is most likely due to an incorrect password. Please try again. Error was: ${error.message}`;
-				throw error;
+				throw new Error(`Private key could not be reencrypted - this is most likely due to an incorrect password. Please try again. Error was: ${error.message}`);
 			}
 		}
 
