@@ -894,7 +894,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:324
 msgid "Allow publishing with end-to-end encryption on?"
-msgstr ""
+msgstr "انتشار با فعال بودن رمزنگاری سرتاسری مجاز باشد؟"
 
 #: packages/lib/models/settings/builtInMetadata.ts:966
 msgid "Allow reading images"
@@ -930,7 +930,7 @@ msgstr "همچنین یادداشت‌های مرتبط را منتشر کن"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1691
 msgid "Allow unencrypted uploads when end-to-end encryption is on"
-msgstr ""
+msgstr "وقتی رمزنگاری سرتاسری فعال است، بارگذاری‌های رمزنگاری‌نشده مجاز باشد"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:304
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:310
@@ -1059,7 +1059,7 @@ msgstr "اعمال"
 #: packages/app-desktop/gui/WarningBanner.tsx:190
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:234
 msgid "Applying note lock changes. Please wait…"
-msgstr ""
+msgstr "در حال اعمال تغییرات قفل یادداشت. لطفاً صبر کنید…"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:365
 msgid ""
@@ -1632,7 +1632,7 @@ msgstr ""
 msgid ""
 "Cannot verify public key fingerprint: Recipient has not enabled end-to-end "
 "encryption."
-msgstr ""
+msgstr "تأیید اثر انگشت کلید عمومی ممکن نیست: گیرنده رمزنگاری سرتاسری را فعال نکرده است."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:340
 msgid "Case sensitive"
@@ -1738,7 +1738,7 @@ msgstr "بررسی تنظیمات همگام‌سازی"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:118
 msgid "Check the fingerprint before sharing."
-msgstr ""
+msgstr "پیش از اشتراک‌گذاری، اثر انگشت را بررسی کنید."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:107
 msgid "Checkbox"
@@ -2303,7 +2303,7 @@ msgstr "امکان تغییر حساب‌کاربری وجود ندارد: %s"
 #: packages/lib/components/shared/config/useNoteLockMode.ts:11
 #, fuzzy
 msgid "Could not unlock. Please try again."
-msgstr ""
+msgstr "باز کردن قفل ممکن نشد. لطفاً دوباره تلاش کنید."
 "عدم احراز هویت برنامه:\n"
 "\n"
 " %s\n"
@@ -2313,7 +2313,7 @@ msgstr ""
 #: packages/app-mobile/components/screens/Note/Note.tsx:1001
 #, fuzzy
 msgid "Could not update the note lock. Please try again."
-msgstr ""
+msgstr "به‌روزرسانی قفل یادداشت ممکن نشد. لطفاً دوباره تلاش کنید."
 "عدم احراز هویت برنامه:\n"
 "\n"
 " %s\n"
@@ -3490,7 +3490,7 @@ msgstr "تنظیمات رمزنگاری"
 #: packages/app-desktop/gui/WarningBanner.tsx:225
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:218
 msgid "Encryption has been disabled on the sync target."
-msgstr ""
+msgstr "رمزنگاری در مقصد همگام‌سازی غیرفعال شده است."
 
 #: packages/app-cli/app/command-sync.ts:252
 msgid ""
@@ -3584,7 +3584,7 @@ msgstr "مدیریت گذرواژه اصلی"
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:72
 #, fuzzy
 msgid "Enter your password to unlock your notes for this session."
-msgstr ""
+msgstr "برای باز کردن قفل یادداشت‌هایتان در این نشست، گذرواژه خود را وارد کنید."
 "رمز قفل یادداشت را وارد کنید تا یادداشت‌های رمزنگاری‌شده برای این نشست باز "
 "شوند."
 
@@ -3805,11 +3805,11 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:66
 msgid "Failed to fetch public key: %s"
-msgstr ""
+msgstr "دریافت کلید عمومی ناموفق بود: %s"
 
 #: packages/app-cli/app/command-e2ee.ts:197
 msgid "Failed to get public key fingerprint: %s"
-msgstr ""
+msgstr "دریافت اثر انگشت کلید عمومی ناموفق بود: %s"
 
 #: packages/app-mobile/commands/util/showResource.ts:39
 msgid "Failed to open preview window"
@@ -3817,7 +3817,7 @@ msgstr ""
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:41
 msgid "Failed to reset key pair: %s"
-msgstr ""
+msgstr "بازنشانی جفت کلید ناموفق بود: %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:82
 msgid "Failed to save confirmation: %s"
@@ -3876,11 +3876,11 @@ msgstr "یافت‌شده: "
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:26
 msgid "Fingerprint confirmed"
-msgstr ""
+msgstr "اثر انگشت تأیید شد"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:106
 msgid "Fingerprint confirmed:"
-msgstr ""
+msgstr "اثر انگشت تأیید شد:"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:124
 #, fuzzy
@@ -3973,7 +3973,7 @@ msgstr "برای مثال «%s»"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:245
 msgid "For full security, review the key before sharing."
-msgstr ""
+msgstr "برای امنیت کامل، پیش از اشتراک‌گذاری کلید را بررسی کنید."
 
 #: packages/app-cli/app/command-help.ts:36
 msgid "For information on how to customise the shortcuts please visit %s"
@@ -4029,7 +4029,7 @@ msgstr "نام کامل"
 
 #: packages/app-cli/app/command-e2ee.ts:186
 msgid "Full public key: %s"
-msgstr ""
+msgstr "کلید عمومی کامل: %s"
 
 #: packages/lib/models/Setting.ts:1356
 #: packages/server/src/services/MustacheService.ts:114
@@ -4405,7 +4405,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In a notebook shared without encryption"
-msgstr ""
+msgstr "در دفترچه‌ای که بدون رمزنگاری به اشتراک گذاشته شده است"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:197
 #, fuzzy
@@ -4425,7 +4425,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In notebook %s, shared without encryption"
-msgstr ""
+msgstr "در دفترچه %s، که بدون رمزنگاری به اشتراک گذاشته شده است"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:565
 msgid ""
@@ -4531,7 +4531,7 @@ msgstr "کار ناتمام"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:56
 msgid "Incorrect public key."
-msgstr ""
+msgstr "کلید عمومی نادرست است."
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:138
 msgid "Increase indent level"
@@ -4942,7 +4942,7 @@ msgstr "یادداشت ها را در سطل زباله نگه دار برای"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:30
 msgid "Key changed. Click to re-verify"
-msgstr ""
+msgstr "کلید تغییر کرده است. برای تأیید دوباره کلیک کنید"
 
 #: packages/app-cli/app/command-e2ee.ts:179
 #, fuzzy
@@ -5200,7 +5200,7 @@ msgstr ""
 
 #: packages/app-desktop/commands/startExternalEditing.ts:25
 msgid "Locked notes cannot be opened in an external editor"
-msgstr ""
+msgstr "یادداشت‌های قفل‌شده را نمی‌توان در ویرایشگر خارجی باز کرد"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:34
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
@@ -5837,7 +5837,7 @@ msgstr "هیچ افزونه‌ای نصب نشده است."
 msgid ""
 "No public key. Please ask \"%s\" to enable encryption in settings > "
 "encryption."
-msgstr ""
+msgstr "کلید عمومی وجود ندارد. لطفاً از \"%s\" بخواهید رمزنگاری را در تنظیمات > رمزنگاری فعال کند."
 
 #: packages/app-cli/app/command-e2ee.ts:158
 #, fuzzy
@@ -6043,7 +6043,7 @@ msgstr "بلوک کد"
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:61
 msgid ""
 "Note lock changes were cancelled because the note lock feature was disabled."
-msgstr ""
+msgstr "تغییرات قفل یادداشت لغو شد، چون قابلیت قفل یادداشت غیرفعال بود."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:82
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:74
@@ -6934,16 +6934,16 @@ msgstr "آدرس پروکسی"
 
 #: packages/app-cli/app/command-share.ts:93
 msgid "Public key fingerprint mismatch. Was %s but expected %s."
-msgstr ""
+msgstr "اثر انگشت کلید عمومی مطابقت ندارد. %s بود، اما %s انتظار می‌رفت."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:35
 #: packages/app-mobile/components/screens/encryption-config.tsx:532
 msgid "Public key fingerprint:"
-msgstr ""
+msgstr "اثر انگشت کلید عمومی:"
 
 #: packages/app-cli/app/command-e2ee.ts:183
 msgid "Public key fingerprint: %s"
-msgstr ""
+msgstr "اثر انگشت کلید عمومی: %s"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:41
 #: packages/app-mobile/components/screens/encryption-config.tsx:542
@@ -6960,7 +6960,7 @@ msgstr "جفت کلید عمومی-خصوصی:"
 msgid ""
 "Public-private key pairs are used when sending and receiving share "
 "invitations."
-msgstr ""
+msgstr "جفت کلیدهای عمومی-خصوصی هنگام ارسال و دریافت دعوت‌های اشتراک‌گذاری استفاده می‌شوند."
 
 #: packages/app-mobile/components/screens/ShareNoteDialog.tsx:222
 msgid "Publish Note"
@@ -7083,7 +7083,7 @@ msgstr "دانلود دوباره مدل"
 
 #: packages/app-cli/app/command-e2ee.ts:98
 msgid "Re-enabled E2EE. Sync to apply changes."
-msgstr ""
+msgstr "رمزنگاری سرتاسری دوباره فعال شد. برای اعمال تغییرات همگام‌سازی کنید."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:561
 msgid "Re-encrypt data"
@@ -7549,7 +7549,7 @@ msgstr "معکوس کردن ترتیب مرتب‌سازی."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
 msgid "Review key"
-msgstr ""
+msgstr "بررسی کلید"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:77
 msgid "Review the highlighted changes below"
@@ -7620,11 +7620,11 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:28
 msgid "Same key as last share"
-msgstr ""
+msgstr "همان کلید اشتراک‌گذاری قبلی"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:110
 msgid "Same key as last share:"
-msgstr ""
+msgstr "همان کلید اشتراک‌گذاری قبلی:"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:122
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:200
@@ -8159,7 +8159,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:305
 msgid "Some changes may be uploaded without end-to-end encryption."
-msgstr ""
+msgstr "ممکن است برخی تغییرات بدون رمزنگاری سرتاسری بارگذاری شوند."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1381
 msgid ""
@@ -8725,7 +8725,7 @@ msgstr "برچسب‌ها"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/setTags.ts:26
 msgid "Tags cannot be changed for locked notes while the session is locked"
-msgstr ""
+msgstr "تا وقتی نشست قفل است، برچسب‌های یادداشت‌های قفل‌شده را نمی‌توان تغییر داد"
 
 #: packages/app-mobile/components/CameraView/ActionButtons.tsx:111
 #: packages/app-mobile/components/screens/Note/commands/attachFile.ts:96
@@ -9148,7 +9148,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:242
 msgid "The share key for \"%s\" has changed."
-msgstr ""
+msgstr "کلید اشتراک‌گذاری برای \"%s\" تغییر کرده است."
 
 #: packages/lib/models/settings/settingValidations.ts:35
 msgid ""
@@ -9417,7 +9417,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:115
 msgid "This device remembers a different key for \"%s\"."
-msgstr ""
+msgstr "این دستگاه کلید متفاوتی برای \"%s\" به یاد دارد."
 
 #: packages/app-mobile/components/NoteEditor/ImageEditor/ImageEditor.tsx:45
 msgid "This drawing may have unsaved changes."
@@ -10091,7 +10091,7 @@ msgstr "ناشناس"
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:83
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:136
 msgid "Unlock"
-msgstr ""
+msgstr "باز کردن قفل"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:70
 #, fuzzy
@@ -10292,7 +10292,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:319
 msgid "Upload changes to notebooks shared without encryption?"
-msgstr ""
+msgstr "تغییرات در دفترچه‌هایی که بدون رمزنگاری به اشتراک گذاشته شده‌اند بارگذاری شود؟"
 
 #: packages/app-mobile/components/CameraView/CameraView.web.tsx:45
 msgid "Upload photo"
@@ -10426,7 +10426,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:24
 msgid "Verify public key"
-msgstr ""
+msgstr "تأیید کلید عمومی"
 
 #: packages/app-mobile/components/biometrics/biometricAuthenticate.ts:9
 msgid "Verify your identity"
@@ -10477,7 +10477,7 @@ msgstr "نما"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:102
 msgid "Viewing a public key fingerprint requires a recent version of Joplin."
-msgstr ""
+msgstr "مشاهده اثر انگشت کلید عمومی به نسخه جدیدی از Joplin نیاز دارد."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2015
 msgid "Vim"
@@ -10845,7 +10845,7 @@ msgstr ""
 msgid ""
 "Your notes are protected by end-to-end encryption. To publish notes, run "
 "\"%s\"."
-msgstr ""
+msgstr "یادداشت‌های شما با رمزنگاری سرتاسری محافظت می‌شوند. برای انتشار یادداشت‌ها، \"%s\" را اجرا کنید."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:465
 msgid "Your password is needed to decrypt some of your data."
