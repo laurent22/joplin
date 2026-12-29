@@ -1118,9 +1118,9 @@ class Setting extends BaseModel {
 	}
 
 	private static async getFileValuesAndDbUpdateQueries() {
-		// Registration exposes a key before its value has loaded. Only replace entries
-		// in this snapshot, even if more settings load during a keychain write.
-		const cache = this.cache_.map(item => ({ ...item }));
+		// Keep the set of keys stable during keychain writes, but let updates to
+		// existing entries remain visible until their values are read.
+		const cache = this.cache_.slice();
 		const keys = cache.map(item => item.key);
 
 		const valuesForFile: SettingValues = {};

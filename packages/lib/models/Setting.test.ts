@@ -117,6 +117,29 @@ describe('models/Setting', () => {
 		expect(Setting.value('sync.target')).toBe(9);
 	});
 
+	it('should preserve updates to entries read after a pending keychain write', async () => {
+		const registerSetting = await prepareStoredSetting(SettingStorage.Database);
+		Setting.setValue('encryption.masterPassword', 'test');
+		await registerSetting();
+
+		let finishWrite!: (success: boolean) => void;
+		const pendingWrite = new Promise<boolean>(resolve => { finishWrite = resolve; });
+		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockResolvedValue(true).mockReturnValueOnce(pendingWrite);
+		try {
+			const firstSave = Setting.saveAll();
+			expect(setPassword).toHaveBeenCalled();
+			Setting.setValue('myCustom', 'new');
+			await Setting.saveAll();
+			expect((await Setting.loadOne('myCustom')).value).toBe('new');
+
+			finishWrite(true);
+			await firstSave;
+			expect((await Setting.loadOne('myCustom')).value).toBe('new');
+		} finally {
+			setPassword.mockRestore();
+		}
+	});
+
 	it('should preserve a stored setting registered during a keychain write', async () => {
 		const registerSetting = await prepareStoredSetting(SettingStorage.Database);
 		Setting.setValue('encryption.masterPassword', 'test');
@@ -127,6 +150,7 @@ describe('models/Setting', () => {
 		try {
 			await Setting.saveAll();
 			expect(setPassword).toHaveBeenCalled();
+			expect(Setting.value('myCustom')).toBe('saved');
 			expect((await Setting.loadOne('myCustom')).value).toBe('saved');
 		} finally {
 			setPassword.mockRestore();
