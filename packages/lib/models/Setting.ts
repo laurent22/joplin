@@ -1129,8 +1129,9 @@ class Setting extends BaseModel {
 		const queries = [];
 		queries.push(`DELETE FROM settings WHERE key IN ('${keys.join('\',\'')}')`);
 
-		for (let i = 0; i < this.cache_.length; i++) {
-			const s = { ...this.cache_[i] };
+		// Plugin registration can change the cache while we await keychain writes.
+		const cache = this.cache_.map(item => ({ ...item }));
+		for (const s of cache) {
 			const valueAsString = this.valueToString(s.key, s.value);
 
 			if (this.isSecureKey(s.key)) {
