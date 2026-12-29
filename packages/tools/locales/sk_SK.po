@@ -5,15 +5,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Joplin v3.7.22\n"
+"Project-Id-Version: Joplin v3.8.6\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
 "Last-Translator: Jozef Gaal <preklady@mayday.sk>\n"
-"Language-Team: Slovak <preklady@mayday.sk>\n"
+"Language-Team: Jozef Gaal <preklady@mayday.sk>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:624
 msgid "- Camera: to allow taking a picture and attaching it to a note."
@@ -37,9 +39,8 @@ msgid "— now viewing: %s —"
 msgstr "— práve sa zobrazuje: %s —"
 
 #: packages/app-cli/app/command-sync.ts:303
-#, fuzzy
 msgid "...and %d more"
-msgstr "Prečítajte si viac"
+msgstr "...a ďalších %d"
 
 #: packages/lib/services/KeymapService.ts:350
 #: packages/lib/services/KeymapService.ts:356
@@ -102,7 +103,7 @@ msgstr "(wysiwyg: %s)"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:461
 msgid "(You can show it again from Settings → AI)"
-msgstr ""
+msgstr "(Môžete to znova zobraziť v sekcii Nastavenia → AI)"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1072
 #: packages/lib/shim-init-node.ts:255
@@ -159,25 +160,26 @@ msgstr[2] "%d kariet"
 msgid "%d change to a notebook shared without encryption wasn't uploaded."
 msgid_plural ""
 "%d changes to notebooks shared without encryption weren't uploaded."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d zmena nebola nahraná v zdieľanom zápisníku bez šifrovania."
+msgstr[1] "%d zmeny neboli nahrané v zdieľaných zápisníkoch bez šifrovania."
+msgstr[2] "%d zmien nebolo nahraných v zdieľaných zápisníkoch bez šifrovania."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:369
 msgid "%d change wasn't uploaded because it may be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they may be sent without encryption."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d zmena nebola nahraná, pretože môže byť odoslaná bez šifrovania."
+msgstr[1] "%d zmeny neboli nahrané, pretože môžu byť odoslané bez šifrovania."
 msgstr[2] ""
+"%d zmien nebolo nahraných, pretože môžu byť odoslané bez šifrovania."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:376
 msgid "%d change wasn't uploaded because it would be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they would be sent without encryption."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d zmena nebola nahraná, pretože by bola odoslaná bez šifrovania."
+msgstr[1] "%d zmeny neboli nahraté, pretože by boli odoslané bez šifrovania."
+msgstr[2] "%d zmien nebolo nahratých, pretože by boli odoslané bez šifrovania."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:514
 msgid "%d connection"
@@ -231,32 +233,37 @@ msgid ""
 msgid_plural ""
 "%d locked items are still waiting to be decrypted and were not migrated yet."
 msgstr[0] ""
+"%d uzamknutá položka stále čaká na dešifrovanie a zatiaľ nebola prenesená."
 msgstr[1] ""
+"%d zamknuté položky stále čakajú na dešifrovanie a zatiaľ neboli prenesené."
 msgstr[2] ""
+"%d zamknutých položiek stále čaká na dešifrovanie a zatiaľ neboli prenesené."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:215
 msgid "%d locked item was skipped because it is locked with another key."
 msgid_plural ""
 "%d locked items were skipped because they are locked with another key."
 msgstr[0] ""
+"%d uzamknutá položka bola preskočená, pretože je uzamknutá iným kľúčom."
 msgstr[1] ""
+"%d uzamknuté položky boli preskočené, pretože sú uzamknuté iným kľúčom."
 msgstr[2] ""
+"%d uzamknutých položiek bolo preskočených pretože sú uzamknuté iným kľúčom."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:201
-#, fuzzy
 msgid "%d locked note could not be migrated."
 msgid_plural "%d locked notes could not be migrated."
-msgstr[0] "Túto poznámku nebolo možné duplikovať: %s"
-msgstr[1] "Tieto poznámky nebolo možné duplikovať: %s"
-msgstr[2] "Tieto poznámky nebolo možné duplikovať: %s"
+msgstr[0] "%d uzamknutú poznámku sa nepodarilo preniesť."
+msgstr[1] "%d uzamknuté poznámky sa nepodarilo preniesť."
+msgstr[2] "%d uzamknutých poznámok sa nepodarilo preniesť."
 
 #: packages/lib/services/interop/InteropService.ts:467
-#, fuzzy
 msgid "%d locked note could not be unlocked and was not exported."
 msgid_plural "%d locked notes could not be unlocked and were not exported."
-msgstr[0] "Zamknuté poznámky nie je možné otvoriť v externom editore"
-msgstr[1] "Zamknuté poznámky nie je možné otvoriť v externom editore"
-msgstr[2] "Zamknuté poznámky nie je možné otvoriť v externom editore"
+msgstr[0] "%d uzamknutú poznámku sa nepodarilo odomknúť a nebola exportovaná."
+msgstr[1] "%d uzamknuté poznámky sa nepodarilo odomknúť a neboli exportované."
+msgstr[2] ""
+"%d uzamknutých poznámok sa nepodarilo odomknúť a neboli exportované."
 
 #: packages/lib/utils/joplinCloud/index.ts:269
 #: packages/lib/utils/joplinCloud/index.ts:270
@@ -282,19 +289,18 @@ msgstr[1] "%d minúty"
 msgstr[2] "%d minút"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:100
-#, fuzzy
 msgid "%d note could not be locked."
 msgid_plural "%d notes could not be locked."
-msgstr[0] "Túto poznámku nebolo možné presunúť: %s"
-msgstr[1] "Tieto poznámky nebolo možné presunúť: %s"
-msgstr[2] "Tieto poznámky nebolo možné presunúť: %s"
+msgstr[0] "%d poznámku sa nepodarilo uzamknúť."
+msgstr[1] "%d poznámky sa nepodarilo uzamknúť."
+msgstr[2] "%d poznámok sa nepodarilo uzamknúť."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:202
 msgid "%d note history version of a locked note could not be migrated."
 msgid_plural "%d note history versions of locked notes could not be migrated."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%d verziu histórie zamknutej poznámky nebolo možné preniesť."
+msgstr[1] "%d verzie histórie zamknutých poznámok nebolo možné preniesť."
+msgstr[2] "%d verzií histórie zamknutých poznámok nebolo možné preniesť."
 
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:98
 msgid "%d note in notebook"
@@ -336,7 +342,7 @@ msgstr "%s - Kópia"
 
 #: packages/app-mobile/commands/util/showResource.ts:46
 msgid "%s - Preview"
-msgstr ""
+msgstr "%s – Náhľad"
 
 #: packages/lib/services/commands/ToolbarButtonUtils.ts:65
 msgid "%s (%s)"
@@ -347,9 +353,8 @@ msgid "%s (%s) could not be uploaded: %s"
 msgstr "%s (%s) sa nepodarilo nahrať: %s"
 
 #: packages/lib/services/ReportService.ts:207
-#, fuzzy
 msgid "%s (%s) is waiting to be uploaded without encryption: %s"
-msgstr "%s (%s) sa nepodarilo nahrať: %s"
+msgstr "%s (%s) čaká na nahratie bez šifrovania: %s"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:268
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:247
@@ -414,8 +419,14 @@ msgid_plural ""
 "These plugins have been turned off because of known security issues: %s. You "
 "can turn them back on in the plugin settings."
 msgstr[0] ""
+"%s bol vypnutý kvôli známemu bezpečnostnému problému. Môžete ho opäť "
+"aktivovať v nastaveniach doplnku."
 msgstr[1] ""
+"Tieto doplnky boli vypnuté kvôli známym bezpečnostným problémom: %s. Môžete "
+"ich opäť zapnúť v nastaveniach doplnku."
 msgstr[2] ""
+"Tieto doplnky boli vypnuté kvôli známym bezpečnostným problémom: %s. Môžete "
+"ich opäť zapnúť v nastaveniach doplnku."
 
 #: packages/lib/models/settings/builtInMetadata.ts:852
 msgid "%s input / %s output tokens used."
@@ -454,6 +465,8 @@ msgid ""
 "%s was shared with you without end-to-end encryption, so your changes to it "
 "can only be uploaded unencrypted."
 msgstr ""
+"Zápisník %s bol zdieľaný s vami bez šifrovania typu end-to-end, takže vaše "
+"zmeny v ňom je možné nahrať iba v nezašifrovanej podobe."
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:104
 msgid ""
@@ -463,8 +476,13 @@ msgid_plural ""
 "These plugins will be turned off when Joplin restarts, because of known "
 "security issues: %s."
 msgstr[0] ""
+"%s sa po reštarte programu Joplin vypne kvôli známej bezpečnostnej chybe."
 msgstr[1] ""
+"Tieto doplnky budú po reštarte Joplinu vypnuté z dôvodu známych "
+"bezpečnostných problémov: %s."
 msgstr[2] ""
+"Tieto doplnky budú po reštarte Joplinu vypnuté z dôvodu známych "
+"bezpečnostných problémov: %s."
 
 #: packages/lib/services/ReportService.ts:344
 #: packages/lib/services/ReportService.ts:345
@@ -562,6 +580,9 @@ msgid ""
 "A note lock key is required to update these notes, but hasn't been set up "
 "yet on your profile. Would you like to set one up now?"
 msgstr ""
+"Na aktualizáciu týchto poznámok je potrebný kľúč na uzamknutie poznámok, "
+"ktorý však vo vašom profile ešte nie je nastavený. Chcete si ho nastaviť "
+"teraz?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1646
 msgid ""
@@ -895,11 +916,11 @@ msgstr "Povoliť zoznam štítkov"
 #: packages/app-desktop/gui/WarningBanner.tsx:240
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
 msgid "Allow on this device"
-msgstr ""
+msgstr "Povoliť na tomto zariadení"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:324
 msgid "Allow publishing with end-to-end encryption on?"
-msgstr ""
+msgstr "Povoliť zverejňovanie, keď je zapnuté end-to-end šifrovanie?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:966
 msgid "Allow reading images"
@@ -925,6 +946,8 @@ msgstr "Povoliť sémantické vyhľadávanie v poznámkach"
 msgid ""
 "Allow this on this device? You can turn it off in Settings > Synchronisation."
 msgstr ""
+"Povoliť na tomto zariadení? Túto funkciu môžete vypnúť v sekcii Nastavenia > "
+"Synchronizácia."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1021
 msgid "Allow trashing notes"
@@ -932,13 +955,12 @@ msgstr "Povoliť vymazanie poznámok"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1691
 msgid "Allow unencrypted uploads when end-to-end encryption is on"
-msgstr ""
+msgstr "Povoliť nešifrované nahrávanie, ak je zapnuté end-to-end šifrovanie"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:304
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:310
-#, fuzzy
 msgid "Allow unencrypted uploads?"
-msgstr "Odomknúť šifrované poznámky"
+msgstr "Povoliť nešifrované nahrávanie?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1010
 msgid "Allow updating notes"
@@ -1015,9 +1037,8 @@ msgid "Android API level: %d"
 msgstr "Úroveň Android API: %d"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.ts:42
-#, fuzzy
 msgid "Another print or PDF export is already in progress."
-msgstr "Synchronizácia už prebieha."
+msgstr "Práve prebieha ďalšia tlač alebo export do formátu PDF."
 
 #: packages/lib/models/settings/builtInMetadata.ts:742
 msgid "Anthropic"
@@ -1056,7 +1077,7 @@ msgstr "Použiť"
 #: packages/app-desktop/gui/WarningBanner.tsx:190
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:234
 msgid "Applying note lock changes. Please wait…"
-msgstr ""
+msgstr "Prebieha aplikácia zmien uzamknutia poznámok. Prosím, počkajte…"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:365
 msgid ""
@@ -1075,44 +1096,38 @@ msgstr ""
 "vrátiť späť."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:88
-#, fuzzy
 msgid ""
 "Are you sure you want to lock all notes in this notebook and its nested "
 "notebooks?"
 msgstr ""
-"Ste si istí, že chcete vymazať celú históriu tejto poznámky? Toto sa nedá "
-"vrátiť späť."
+"Naozaj chcete uzamknúť všetky poznámky v tomto zápisníku a v jeho vnorených "
+"zápisníkoch?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:91
-#, fuzzy
 msgid "Are you sure you want to lock the selected notes?"
-msgstr "Naozaj chcete obnoviť autorizačný token?"
+msgstr "Naozaj chcete uzamknúť vybrané poznámky?"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:49
 #: packages/app-mobile/components/screens/Note/Note.tsx:1023
-#, fuzzy
 msgid "Are you sure you want to lock this note?"
-msgstr "Naozaj chcete obnoviť autorizačný token?"
+msgstr "Naozaj chcete túto poznámku uzamknúť?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:89
-#, fuzzy
 msgid ""
 "Are you sure you want to remove lock from all notes in this notebook and its "
 "nested notebooks?"
 msgstr ""
-"Ste si istí, že chcete vymazať celú históriu tejto poznámky? Toto sa nedá "
-"vrátiť späť."
+"Naozaj chcete odstrániť zámok zo všetkých poznámok v tomto zápisníku a v "
+"jeho vnorených zápisníkoch?"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:91
-#, fuzzy
 msgid "Are you sure you want to remove lock from the selected notes?"
-msgstr "Naozaj chcete obnoviť autorizačný token?"
+msgstr "Naozaj chcete odstrániť zámok z vybraných poznámok?"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:27
 #: packages/app-mobile/components/screens/Note/Note.tsx:1023
-#, fuzzy
 msgid "Are you sure you want to remove lock from this note?"
-msgstr "Naozaj chcete obnoviť autorizačný token?"
+msgstr "Naozaj chcete odstrániť uzamknutie tejto poznámky?"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:45
 msgid "Are you sure you want to renew the authorisation token?"
@@ -1208,9 +1223,8 @@ msgid "Attachment download behaviour"
 msgstr "Správanie pri sťahovaní príloh"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:184
-#, fuzzy
 msgid "Attachment of a published note"
-msgstr "Zverejniť aj prepojené poznámky"
+msgstr "Príloha zverejnenej poznámky"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:367
 msgid "Attachment: %s. Size: %s"
@@ -1272,9 +1286,8 @@ msgid "Auto"
 msgstr "Automaticky"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2440
-#, fuzzy
 msgid "Auto relock when switching notes"
-msgstr "Automaticky uzamknúť pri prechode na ďalšiu poznámku"
+msgstr "Automatické uzamknutie pri prechode medzi poznámkami"
 
 #: packages/server/src/services/TaskService.ts:31
 msgid "Auto-add disabled accounts for deletion"
@@ -1302,7 +1315,7 @@ msgstr "Automaticky odstraňovať poznámky v koši po určitom počte dní"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2428
 msgid "Automatically merge non-conflicting note changes"
-msgstr ""
+msgstr "Automaticky zlúčiť bezkonfliktné zmeny v poznámke"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1080
 msgid "Automatically switch theme to match system theme"
@@ -1353,9 +1366,8 @@ msgstr "Blok kódu"
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:112
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:118
-#, fuzzy
 msgid "Blockquote"
-msgstr "Blok kódu"
+msgstr "Citát v bloku"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:96
 msgid ""
@@ -1363,6 +1375,9 @@ msgid ""
 "device(s). If present, this content will be kept by default, and can be "
 "edited directly."
 msgstr ""
+"Modrá sekcia – obsah z verzie, ktorá bola synchronizovaná s vašimi ostatnými "
+"zariadeniami. Ak je tento obsah prítomný, bude štandardne zachovaný a je "
+"možné ho priamo upravovať."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:72
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:80
@@ -1555,9 +1570,8 @@ msgstr "Nedá sa nájsť \"%s\"."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1352
 #: packages/app-mobile/components/screens/Note/Note.tsx:1357
-#, fuzzy
 msgid "Cannot find the note to share."
-msgstr "Nie je možné presunúť poznámku do zápisníka „%s“"
+msgstr "Nie je možné nájsť poznámku, ktorú chcete zdieľať."
 
 #: packages/app-cli/app/command-mkbook.ts:28
 msgid "Cannot find: \"%s\""
@@ -1624,6 +1638,8 @@ msgid ""
 "Cannot verify public key fingerprint: Recipient has not enabled end-to-end "
 "encryption."
 msgstr ""
+"Nie je možné overiť odtlačok verejného kľúča: Príjemca nemá zapnuté end-to-"
+"end šifrovanie."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:340
 msgid "Case sensitive"
@@ -1673,6 +1689,12 @@ msgid ""
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
 msgstr ""
+"Zmeny v zverejnených poznámkach a v zápisníkoch zdieľaných bez šifrovania "
+"typu end-to-end zostanú na tomto zariadení, takže ich ostatní ľudia "
+"neuvidia. Aj neskoršie zmeny v tých istých poznámkach zostanú na tomto "
+"zariadení. Ak ich chcete nahrať, aktivujte v Nastaveniach > Synchronizácia "
+"možnosť „Povoliť nešifrované nahrávanie, keď je zapnuté šifrovanie typu end-"
+"to-end“."
 
 #: packages/app-desktop/gui/NoteContentPropertiesDialog.tsx:114
 msgid "Characters"
@@ -1684,9 +1706,8 @@ msgstr "Znaky bez medzier"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:552
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:553
-#, fuzzy
 msgid "Chat history"
-msgstr "História poznámky"
+msgstr "História konverzácie"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:511
 msgid "Chat message"
@@ -1701,9 +1722,8 @@ msgid "Check"
 msgstr "Označiť"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:94
-#, fuzzy
 msgid "Check connection security"
-msgstr "Skontrolovať nastavenie synchronizácie"
+msgstr "Skontrolovať bezpečnosť pripojenia"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:387
 msgid "Check elements to display in the toolbar"
@@ -1725,7 +1745,7 @@ msgstr "Skontrolovať nastavenie synchronizácie"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:118
 msgid "Check the fingerprint before sharing."
-msgstr ""
+msgstr "Pred zdieľaním skontrolujte odtlačok."
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:107
 msgid "Checkbox"
@@ -1744,9 +1764,8 @@ msgid "Checked"
 msgstr "Označené"
 
 #: packages/lib/services/e2ee/utils.ts:413
-#, fuzzy
 msgid "Checking..."
-msgstr "Nahráva sa..."
+msgstr "Kontroluje sa..."
 
 #: packages/lib/components/shared/config/config-shared.ts:108
 #: packages/lib/components/shared/config/config-shared.ts:161
@@ -1901,9 +1920,8 @@ msgid "Collaborate on notebooks with others"
 msgstr "Spolupracujte na zápisníkoch s ostatnými"
 
 #: packages/app-mobile/components/SideMenuContent/SideMenuItem.tsx:46
-#, fuzzy
 msgid "Collapse %s"
-msgstr "Zbalené"
+msgstr "Zbaliť %s"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderListWrapper.tsx:30
 msgid "Collapse all notebooks"
@@ -1984,11 +2002,8 @@ msgid "Completed decryption."
 msgstr "Dokončené dešifrovanie."
 
 #: packages/app-desktop/InteropServiceHelper.ts:37
-#, fuzzy
 msgid "Completed with warnings:"
-msgstr ""
-"Dokončené s upozorneniami:\n"
-"%s"
+msgstr "Dokončené s upozorneniami:"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/TaskButton.tsx:93
 msgid ""
@@ -2047,9 +2062,8 @@ msgid "Confirmation"
 msgstr "Potvrdenie"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:111
-#, fuzzy
 msgid "Conflict note title"
-msgstr "Zadajte názov zápisníka"
+msgstr "Názov konfliktnej poznámky"
 
 #: packages/lib/services/ReportService.ts:388
 msgid "Conflicted: %d"
@@ -2064,9 +2078,8 @@ msgid "Conflicts (attachments)"
 msgstr "Konflikty (prílohy)"
 
 #: packages/lib/models/settings/builtInMetadata.ts:47
-#, fuzzy
 msgid "Connect to %s"
-msgstr "Premeniť na poznámku"
+msgstr "Pripojiť sa k %s"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:314
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:472
@@ -2078,6 +2091,8 @@ msgid ""
 "Connected successfully, but the model used its entire output budget on "
 "reasoning and returned no text."
 msgstr ""
+"Pripojenie prebehlo úspešne, model však celý svoj výstupný rozpočet "
+"spotreboval na uvažovanie a nevrátil žiadny text."
 
 #: packages/lib/utils/joplinCloud/index.ts:377
 msgid "Consolidated billing"
@@ -2114,14 +2129,12 @@ msgid "Control character"
 msgstr "Kontrolný znak"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:86
-#, fuzzy
 msgid "Conversation title"
-msgstr "Previesť ju"
+msgstr "Názov konverzácie"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:71
-#, fuzzy
 msgid "Conversations"
-msgstr "Potvrdenie"
+msgstr "Konverzácie"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:1027
 msgid "Convert it"
@@ -2148,9 +2161,8 @@ msgid "Converting speech to text..."
 msgstr "Prevod reči na text..."
 
 #: packages/app-desktop/gui/CopyableCode.tsx:15
-#, fuzzy
 msgid "Copied to clipboard"
-msgstr "Kopírovať do schránky"
+msgstr "Skopírované do schránky"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:378
 msgid "Copies a Markdown link to this attachment"
@@ -2257,7 +2269,7 @@ msgstr "Poznámky sa nepodarilo previesť do formátu Markdown: %s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:417
 msgid "Could not delete conversation."
-msgstr ""
+msgstr "Konverzáciu sa nepodarilo odstrániť."
 
 #: packages/app-desktop/InteropServiceHelper.ts:315
 msgid "Could not export notes: %s"
@@ -2268,9 +2280,8 @@ msgid "Could not install plugin: %s"
 msgstr "Nepodarilo sa nainštalovať doplnok: %s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:431
-#, fuzzy
 msgid "Could not rename conversation."
-msgstr "Nežiadať o potvrdenie."
+msgstr "Nepodarilo sa premenovať konverzáciu."
 
 #: packages/lib/services/share/invitationRespond.ts:22
 msgid ""
@@ -2289,24 +2300,13 @@ msgid "Could not switch profile: %s"
 msgstr "Nepodarilo sa prepnúť profil: %s"
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:11
-#, fuzzy
 msgid "Could not unlock. Please try again."
-msgstr ""
-"Nepodarilo sa autorizovať aplikáciu:\n"
-"\n"
-"%s\n"
-"\n"
-"Skúste to prosím znova."
+msgstr "Nepodarilo sa odomknúť. Skúste to prosím znova."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1001
-#, fuzzy
 msgid "Could not update the note lock. Please try again."
 msgstr ""
-"Nepodarilo sa autorizovať aplikáciu:\n"
-"\n"
-"%s\n"
-"\n"
-"Skúste to prosím znova."
+"Nepodarilo sa aktualizovať uzamknutie poznámky. Skúste to prosím znova."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:257
 msgid "Could not upgrade master key: %s"
@@ -2463,9 +2463,8 @@ msgid "Current password"
 msgstr "Aktuálne heslo"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:45
-#, fuzzy
 msgid "Current version"
-msgstr "Súčasná verzia je aktuálna."
+msgstr "Súčasná verzia"
 
 #: packages/app-desktop/checkForUpdates.ts:97
 msgid "Current version is up-to-date."
@@ -2507,7 +2506,7 @@ msgstr "Tmavá"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:97
 msgid "Darker highlights show the words that differ."
-msgstr ""
+msgstr "Tmavšie zvýraznené časti označujú slová, ktoré sa líšia."
 
 #: packages/server/src/services/MustacheService.ts:117
 msgid "Dashboard"
@@ -2744,9 +2743,8 @@ msgstr "Podrobné"
 #: packages/app-desktop/gui/WarningBanner.tsx:181
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:167
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:138
-#, fuzzy
 msgid "Details"
-msgstr "Podrobné"
+msgstr "Podrobnosti"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginBox/PluginChips.tsx:111
 msgid "Dev"
@@ -2940,9 +2938,8 @@ msgstr "Túto správu už nezobrazovať"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:242
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
-#, fuzzy
 msgid "Don't upload"
-msgstr "Stiahnuť"
+msgstr "Nenahrávať"
 
 #: packages/lib/models/Setting.ts:1416
 msgid "Donate, website"
@@ -3260,9 +3257,8 @@ msgid "Enable AI features"
 msgstr "Povoliť funkcie AI"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:153
-#, fuzzy
 msgid "Enable anyway"
-msgstr "Povoliť Linkify"
+msgstr "Povoliť aj tak"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1583
 msgid "Enable audio player"
@@ -3273,9 +3269,8 @@ msgid "Enable biometrics authentication?"
 msgstr "Povoliť biometrické overenie?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2503
-#, fuzzy
 msgid "Enable conflict resolution UI"
-msgstr "Povoliť šifrovanie"
+msgstr "Povoliť rozhranie na riešenie konfliktov"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1591
 msgid "Enable deflist syntax"
@@ -3289,12 +3284,11 @@ msgstr "Povoliť šifrovanie"
 
 #: packages/app-cli/app/command-e2ee.ts:192
 msgid "Enable encryption (\"%s\") to create a key pair."
-msgstr ""
+msgstr "Zapnite šifrovanie („%s“), aby ste vytvorili pár kľúčov."
 
 #: packages/app-cli/app/command-share.ts:82
-#, fuzzy
 msgid "Enable encryption first, using \"%s\"."
-msgstr "Povoliť šifrovanie"
+msgstr "Najskôr zapnite šifrovanie pomocou „%s“."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1596
 msgid "Enable external embeds (e.g. YouTube Videos)"
@@ -3382,9 +3376,8 @@ msgid "Enable the Markdown toolbar"
 msgstr "Povoliť panel nástrojov Markdown"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:150
-#, fuzzy
 msgid "Enable this plugin anyway?"
-msgstr "Povoliť alebo zakázať doplnky"
+msgstr "Povoliť tento doplnok aj tak?"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1575
 msgid "Enable typographer support"
@@ -3459,13 +3452,15 @@ msgstr "Nastavenie šifrovania"
 #: packages/app-desktop/gui/WarningBanner.tsx:225
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:218
 msgid "Encryption has been disabled on the sync target."
-msgstr ""
+msgstr "Šifrovanie bolo na synchronizovanom cieľovom zariadení vypnuté."
 
 #: packages/app-cli/app/command-sync.ts:252
 msgid ""
 "Encryption has been disabled remotely: Run either \"%s\" (to disable "
 "encryption) or \"%s\" (to keep encryption enabled)"
 msgstr ""
+"Šifrovanie bolo vzdialene vypnuté: Spustite buď „%s“ (na vypnutie "
+"šifrovania), alebo „%s“ (na zachovanie šifrovania)"
 
 #: packages/app-cli/app/command-e2ee.ts:148
 #: packages/app-mobile/components/screens/encryption-config.tsx:450
@@ -3478,9 +3473,8 @@ msgid "Encryption keys"
 msgstr "Šifrovacie kľúče"
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:205
-#, fuzzy
 msgid "Encryption needs to be reconfigured."
-msgstr "Nastavenie šifrovania"
+msgstr "Šifrovanie je potrebné prekonfigurovať."
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:207
 msgid ""
@@ -3507,9 +3501,8 @@ msgid "Enter code here"
 msgstr "Tu zadajte kód"
 
 #: packages/app-mobile/components/screens/folder.tsx:235
-#, fuzzy
 msgid "Enter emoji"
-msgstr "Zadajte kód"
+msgstr "Zadajte emotikon"
 
 #: packages/app-cli/app/command-e2ee.ts:104
 #: packages/app-cli/app/command-e2ee.ts:42
@@ -3538,23 +3531,16 @@ msgid "Enter the code:"
 msgstr "Zadajte kód:"
 
 #: packages/lib/services/noteLock/noteLockPrompts.ts:61
-#, fuzzy
 msgid "Enter the note lock password the backup was created with"
-msgstr ""
-"Zadajte heslo na odomknutie poznámok, aby ste odomkli šifrované poznámky pre "
-"túto reláciu."
+msgstr "Zadajte heslo na uzamknutie poznámok, s ktorým bola záloha vytvorená"
 
 #: packages/lib/services/noteLock/noteLockPrompts.ts:35
-#, fuzzy
 msgid "Enter your current note lock password"
-msgstr "Zmeniť heslo na uzamknutie poznámok"
+msgstr "Zadajte svoje aktuálne heslo na uzamknutie poznámok"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:72
-#, fuzzy
 msgid "Enter your password to unlock your notes for this session."
-msgstr ""
-"Zadajte heslo na odomknutie poznámok, aby ste odomkli šifrované poznámky pre "
-"túto reláciu."
+msgstr "Zadajte heslo, aby ste odomkli svoje poznámky v tejto relácii."
 
 #: packages/app-mobile/components/NoteItem.tsx:188
 msgid "Entering selection mode"
@@ -3674,27 +3660,26 @@ msgid "Export deletion log"
 msgstr "Exportovať záznam o vymazaní"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
-#, fuzzy
 msgid "Export failed."
-msgstr "Exportovať profil"
+msgstr "Exportovanie zlyhalo."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
 msgid "Export partially completed: %d of %d notes failed."
 msgstr ""
+"Exportovanie bolo čiastočne dokončené: %d z %d poznámok sa nepodarilo "
+"exportovať."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:16
 msgid "Export profile"
 msgstr "Exportovať profil"
 
 #: packages/app-desktop/InteropServiceHelper.ts:247
-#, fuzzy
 msgid "Export unprotected"
-msgstr "Exportovať profil"
+msgstr "Exportovať nechránené"
 
 #: packages/app-desktop/InteropServiceHelper.ts:247
-#, fuzzy
 msgid "Export without locked notes"
-msgstr "Zamknutú poznámku nie je možné previesť: „%s“"
+msgstr "Exportovať bez uzamknutých poznámok"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/NoteExportButton.test.tsx:42
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/NoteExportButton.tsx:70
@@ -3780,33 +3765,28 @@ msgid "Failed to create accessible document: %s"
 msgstr "Nepodarilo sa vytvoriť prístupný dokument: %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:66
-#, fuzzy
 msgid "Failed to fetch public key: %s"
-msgstr "Nepodarilo sa vytvoriť prístupný dokument: %s"
+msgstr "Nepodarilo sa načítať verejný kľúč: %s"
 
 #: packages/app-cli/app/command-e2ee.ts:197
-#, fuzzy
 msgid "Failed to get public key fingerprint: %s"
-msgstr "Nepodarilo sa vytvoriť prístupný dokument: %s"
+msgstr "Nepodarilo sa získať odtlačok verejného kľúča: %s"
 
 #: packages/app-mobile/commands/util/showResource.ts:39
 msgid "Failed to open preview window"
-msgstr ""
+msgstr "Nepodarilo sa otvoriť okno náhľadu"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:41
-#, fuzzy
 msgid "Failed to reset key pair: %s"
-msgstr "Nepodarilo sa vytvoriť prístupný dokument: %s"
+msgstr "Nepodarilo sa obnoviť pár kľúčov: %s"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:82
-#, fuzzy
 msgid "Failed to save confirmation: %s"
-msgstr "Filtrované podľa sekcie [%s]"
+msgstr "Nepodarilo sa uložiť potvrdenie: %s"
 
 #: packages/app-mobile/components/screens/ConfigScreen/SettingComponent.tsx:179
-#, fuzzy
 msgid "Failed: %s"
-msgstr "Vytvorené: %s"
+msgstr "Zlyhalo: %s"
 
 #: packages/app-cli/app/main.js:107
 msgid "Fatal error:"
@@ -3856,25 +3836,24 @@ msgstr "Nájsť: "
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:26
 msgid "Fingerprint confirmed"
-msgstr ""
+msgstr "Otlačok bol potvrdený"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:106
 msgid "Fingerprint confirmed:"
-msgstr ""
+msgstr "Otlačok potvrdený:"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:124
-#, fuzzy
 msgid "Fingerprints match"
-msgstr "aktuálna zhoda"
+msgstr "Odtlačky sa zhodujú"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:29
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish"
-msgstr ""
+msgstr "Dokončiť"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish resolving this conflict?"
-msgstr ""
+msgstr "Chcete dokončiť riešenie tohto konfliktu?"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:228
 msgid "Finishes recording"
@@ -3929,12 +3908,17 @@ msgid ""
 "For \"share add\": Expected recipient public key fingerprint (default: "
 "accept any public key)"
 msgstr ""
+"Pre „pridať zdieľanie“: Očakávaný odtlačok verejného kľúča príjemcu "
+"(predvolené nastavenie: prijať akýkoľvek verejný kľúč)"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:96
 msgid ""
 "For added security, check that this public key fingerprint matches what's "
 "shown in the recipient's app (in settings > encryption):"
 msgstr ""
+"Pre väčšiu bezpečnosť skontrolujte, či sa odtlačok tohto verejného kľúča "
+"zhoduje s tým, čo sa zobrazuje v aplikácii príjemcu (v nastavenia > "
+"šifrovanie):"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:200
 msgid ""
@@ -3942,6 +3926,9 @@ msgid ""
 "method. Enter your password to upgrade it. Your notes will keep locking and "
 "unlocking as usual."
 msgstr ""
+"V záujme väčšej bezpečnosti je možné ochranu uzamknutia poznámok "
+"aktualizovať na novšiu verziu. Na aktualizáciu zadajte svoje heslo. Vaše "
+"poznámky sa budú naďalej zamykať a odomykať ako zvyčajne."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:38
 msgid "For debugging purpose only: export your profile to an external SD card."
@@ -3954,6 +3941,7 @@ msgstr "Napríklad \"%s\""
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:245
 msgid "For full security, review the key before sharing."
 msgstr ""
+"Aby ste zaistili maximálnu bezpečnosť, skontrolujte kľúč pred jeho zdieľaním."
 
 #: packages/app-cli/app/command-help.ts:36
 msgid "For information on how to customise the shortcuts please visit %s"
@@ -4005,7 +3993,7 @@ msgstr "Celé meno"
 
 #: packages/app-cli/app/command-e2ee.ts:186
 msgid "Full public key: %s"
-msgstr ""
+msgstr "Úplný verejný kľúč: %s"
 
 #: packages/lib/models/Setting.ts:1356
 #: packages/server/src/services/MustacheService.ts:114
@@ -4162,7 +4150,7 @@ msgstr "Skryť heslo"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:458
 msgid "Hide the AI Chat button"
-msgstr ""
+msgstr "Skryť tlačidlo AI konverzácie"
 
 #: packages/app-mobile/components/NoteEditor/WarningBanner.tsx:46
 msgid "Hides warning"
@@ -4184,12 +4172,11 @@ msgstr "Vodorovná čiara"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:87
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:89
 msgid "How conflict resolution works"
-msgstr ""
+msgstr "Ako funguje riešenie konfliktov"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1453
-#, fuzzy
 msgid "HTML"
-msgstr "Súbor HTML"
+msgstr "HTML"
 
 #: packages/lib/services/interop/InteropService.ts:207
 msgid "HTML Directory"
@@ -4239,6 +4226,8 @@ msgid ""
 "If any files are reported missing, download all relevant attachments to this "
 "device and try again."
 msgstr ""
+"Ak sa zobrazí hlásenie o chýbajúcich súboroch, stiahnite si všetky príslušné "
+"prílohy do tohto zariadenia a skúste to znova."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1192
 msgid ""
@@ -4253,6 +4242,8 @@ msgid ""
 "If the fingerprint doesn't match what's shown in the recipient's settings, "
 "do not add them as a share recipient."
 msgstr ""
+"Ak sa odtlačok prsta nezhoduje s údajmi uvedenými v nastaveniach príjemcu, "
+"nepridávajte ho ako príjemcu zdieľania."
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:99
 msgid ""
@@ -4260,11 +4251,16 @@ msgid ""
 "The box on the right is the title that will be saved - edit it, or click the "
 "arrow to use the one on the left"
 msgstr ""
+"Ak bol názov zmenený, obe verzie názvu sa zobrazia vedľa seba. V poli vpravo "
+"je názov, ktorý sa uloží – môžete ho upraviť alebo kliknúť na šípku a použiť "
+"ten vľavo"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:455
 msgid ""
 "If you do not want to use the AI features, you may hide the toolbar button:"
 msgstr ""
+"Ak nechcete používať funkcie umelej inteligencie, môžete skryť tlačidlo na "
+"paneli nástrojov:"
 
 #: packages/lib/services/joplinCloudUtils.ts:40
 msgid ""
@@ -4379,12 +4375,11 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In a notebook shared without encryption"
-msgstr ""
+msgstr "In a notebook shared without encryption"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:197
-#, fuzzy
 msgid "In a shared notebook"
-msgstr "Spravovať zdieľané zápisníky"
+msgstr "V zdieľanom zápisníku"
 
 #: packages/app-cli/app/command-help.ts:77
 msgid ""
@@ -4399,7 +4394,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In notebook %s, shared without encryption"
-msgstr ""
+msgstr "V zápisníku %s, zdieľanom bez šifrovania"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:565
 msgid ""
@@ -4482,9 +4477,8 @@ msgid "In progress"
 msgstr "Prebieha"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:185
-#, fuzzy
 msgid "In published notebook %s"
-msgstr "Zrušiť zverejnenie zápisníka"
+msgstr "V zverejnenom zápisníku %s"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:930
 msgid "In: %s"
@@ -4508,7 +4502,7 @@ msgstr "Nedokončená úloha"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:56
 msgid "Incorrect public key."
-msgstr ""
+msgstr "Nesprávny verejný kľúč."
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:138
 msgid "Increase indent level"
@@ -4642,9 +4636,8 @@ msgid "Invalid format. E.g.: 48.8581372, 2.2926735"
 msgstr "Neplatný formát. Napr: 48.8581372, 2.2926735"
 
 #: packages/app-cli/app/command-e2ee.ts:156
-#, fuzzy
 msgid "Invalid master password"
-msgstr "Neplatné heslo"
+msgstr "Neplatné hlavné heslo"
 
 #: packages/lib/models/Setting.ts:817
 msgid "Invalid option value: \"%s\". Possible values are: %s."
@@ -4670,9 +4663,8 @@ msgid "Invalid plugin manifest: %s"
 msgstr "Neplatný manifest doplnku: %s"
 
 #: packages/app-cli/app/command-e2ee.ts:163
-#, fuzzy
 msgid "Invalid public-private key pair"
-msgstr "Pár verejného a súkromného kľúča:"
+msgstr "Neplatný pár verejného a súkromného kľúča"
 
 #: packages/app-mobile/utils/getVersionInfoText.ts:24
 msgid "iOS version: %s"
@@ -4684,9 +4676,8 @@ msgid "Italic"
 msgstr "Kurzíva"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:100
-#, fuzzy
 msgid "Item"
-msgstr "Položky"
+msgstr "Položka"
 
 #: packages/lib/services/ReportService.ts:211
 msgid "Item \"%s\" could not be downloaded: %s"
@@ -4857,6 +4848,10 @@ msgid ""
 "\n"
 "We recommend uninstalling them."
 msgstr ""
+"Aplikácia Joplin bola reštartovaná, pretože tím Joplin z bezpečnostných "
+"dôvodov vypol nasledujúce doplnky: %s\n"
+"\n"
+"Odporúčame ich odinštalovať."
 
 #: packages/lib/utils/joplinCloud/index.ts:314
 msgid "Joplin Web App"
@@ -4886,22 +4881,20 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both"
-msgstr ""
+msgstr "Ponechať obe"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:28
-#, fuzzy
 msgid "Keep both versions"
-msgstr "Preskočiť túto verziu"
+msgstr "Ponechať obe verzie"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both versions as separate notes?"
-msgstr ""
+msgstr "Ponechať obe verzie ako samostatné poznámky?"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:226
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:221
-#, fuzzy
 msgid "Keep encryption enabled"
-msgstr "Ponechajte to zapnuté"
+msgstr "Ponechať šifrovanie zapnuté"
 
 #: packages/lib/components/shared/NoteEditor/WarningBanner/useEditorTypeMigrationBanner.ts:33
 msgid "Keep it enabled"
@@ -4917,12 +4910,11 @@ msgstr "Uchovávať poznámky v koši po dobu"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:30
 msgid "Key changed. Click to re-verify"
-msgstr ""
+msgstr "Kľúč sa zmenil. Kliknite na opätovné overenie"
 
 #: packages/app-cli/app/command-e2ee.ts:179
-#, fuzzy
 msgid "Key pair is not valid."
-msgstr "Urýchľovač \"%s\" nie je platný."
+msgstr "Kľúčový pár nie je platný."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:199
 msgid "Key upgrade"
@@ -5114,9 +5106,8 @@ msgstr "Načítava sa…"
 #: packages/lib/services/noteList/defaultLeftToRightListRenderer.ts:211
 #: packages/lib/services/noteList/defaultListRenderer.ts:232
 #: packages/lib/services/noteList/defaultMultiColumnsRenderer.ts:188
-#, fuzzy
 msgid "Local only"
-msgstr "Poloha"
+msgstr "Iba lokálne"
 
 #: packages/app-desktop/gui/NotePropertiesDialog.tsx:80
 msgid "Location"
@@ -5124,9 +5115,8 @@ msgstr "Poloha"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:279
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:234
-#, fuzzy
 msgid "Lock all notes"
-msgstr "Zamknutá poznámka"
+msgstr "Zamknúť všetky poznámky"
 
 #: packages/app-cli/app/command-sync.ts:155
 msgid ""
@@ -5138,24 +5128,21 @@ msgstr ""
 "môžete odstrániť súbor zámku na „%s“ a pokračovať v operácii."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNotes.ts:8
-#, fuzzy
 msgid "Lock these notes"
-msgstr "Zamknutá poznámka"
+msgstr "Zamknúť tieto poznámky"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:13
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
 #: packages/app-mobile/components/screens/Note/Note.tsx:1772
-#, fuzzy
 msgid "Lock this note"
-msgstr "Zamknutá poznámka"
+msgstr "Zamknúť túto poznámku"
 
 #: packages/app-mobile/components/NoteItem.tsx:250
 #: packages/lib/services/noteList/defaultLeftToRightListRenderer.ts:209
 #: packages/lib/services/noteList/defaultListRenderer.ts:230
 #: packages/lib/services/noteList/defaultMultiColumnsRenderer.ts:186
-#, fuzzy
 msgid "Locked"
-msgstr "Zamknutá poznámka"
+msgstr "Zamknuté"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:99
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:144
@@ -5170,6 +5157,11 @@ msgid ""
 "restarting Joplin. To protect your privacy, locking a note also permanently "
 "deletes its note history."
 msgstr ""
+"Zamknuté poznámky sú poznámky, ktoré sú zašifrované v zariadení a chránené "
+"vaším heslom na zamknutie poznámok. Prečítať ich je možné len po ich "
+"odomknutí týmto heslom, pričom heslo je potrebné zadať znova po opätovnom "
+"zamknutí poznámok alebo po reštarte aplikácie Joplin. V záujme ochrany vášho "
+"súkromia sa pri zamknutí poznámky trvalo vymaže aj jej história."
 
 #: packages/app-desktop/commands/startExternalEditing.ts:25
 msgid "Locked notes cannot be opened in an external editor"
@@ -5177,13 +5169,12 @@ msgstr "Zamknuté poznámky nie je možné otvoriť v externom editore"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/lockNote.ts:34
 #: packages/app-mobile/components/screens/Note/Note.tsx:1007
-#, fuzzy
 msgid ""
 "Locking a note requires the note lock password, which has not been set up "
 "yet. Set it up now?"
 msgstr ""
-"Na zašifrovanie poznámky je potrebné heslo na uzamknutie poznámky, ktoré "
-"ešte nebolo nastavené. Chcete ho nastaviť teraz?"
+"Na uzamknutie poznámky je potrebné heslo na uzamknutie poznámky, ktoré ešte "
+"nebolo nastavené. Chcete ho nastaviť teraz?"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:569
 #: packages/app-mobile/components/screens/LogScreen.tsx:214
@@ -5228,7 +5219,7 @@ msgstr "Prispejte"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:325
 msgid "Manage"
-msgstr ""
+msgstr "Spravovať"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:490
 msgid "Manage capabilities"
@@ -5282,13 +5273,12 @@ msgstr ""
 
 #. `generate-ppk`
 #: packages/app-cli/app/command-e2ee.ts:23
-#, fuzzy
 msgid ""
 "Manages E2EE configuration. Commands are `enable`, `re-enable`, `disable`, "
 "`decrypt`, `status`, `public-key`, `decrypt-file`, and `target-status`."
 msgstr ""
-"Spravuje konfiguráciu E2EE. Príkazy sú `enable`, `disable`, `decrypt`, "
-"`status`, `decrypt-file`, a `target-status`."
+"Spravuje konfiguráciu E2EE. Príkazy sú `enable`, `re-enable`, `disable`, "
+"`decrypt`, `status`, `public-key`, `decrypt-file`, a `target-status`."
 
 #: packages/lib/models/settings/builtInMetadata.ts:512
 msgid "Manual"
@@ -5400,18 +5390,16 @@ msgstr "Stredná"
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:88
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:123
 msgid "Migrate"
-msgstr ""
+msgstr "Preniesť"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:68
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:92
-#, fuzzy
 msgid "Migrate locked notes"
-msgstr "Duplikovať vybraté poznámky"
+msgstr "Migrovať uzamknuté poznámky"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:210
-#, fuzzy
 msgid "Migrate your locked notes"
-msgstr "Zamknutú poznámku nie je možné previesť: „%s“"
+msgstr "Preneste svoje uzamknuté poznámky"
 
 #: packages/app-desktop/gui/KeymapConfig/utils/getLabel.ts:24
 msgid "Minimise"
@@ -5430,9 +5418,8 @@ msgid "Missing Master Keys"
 msgstr "Chýbajúce hlavné kľúče"
 
 #: packages/app-cli/app/command-e2ee.ts:154
-#, fuzzy
 msgid "Missing master password"
-msgstr "Spravovať hlavné heslo"
+msgstr "Chýba hlavné heslo"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:120
 msgid "Missing permission to record audio."
@@ -5589,9 +5576,8 @@ msgid "New attachment"
 msgstr "Nová príloha"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:532
-#, fuzzy
 msgid "New chat"
-msgstr "Nová fotka"
+msgstr "Nová konverzácia"
 
 #: packages/app-mobile/setupQuickActions.ts:34
 msgid "New drawing"
@@ -5675,9 +5661,8 @@ msgid "New version: %s"
 msgstr "Nová verzia: %s"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/newWhiteboard.ts:16
-#, fuzzy
 msgid "New whiteboard"
-msgstr "Vytvoriť nástenku"
+msgstr "Nová nástenka"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:16
 msgid "next"
@@ -5688,9 +5673,8 @@ msgid "Next"
 msgstr "Ďalej"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:24
-#, fuzzy
 msgid "Next change"
-msgstr "Uložiť zmeny"
+msgstr "Ďalšia zmena"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:280
 msgid "Next match"
@@ -5769,9 +5753,8 @@ msgstr ""
 "AI."
 
 #: packages/app-mobile/utils/pickImageFile.ts:46
-#, fuzzy
 msgid "No image was selected"
-msgstr "Nie je vybratá žiadna karta"
+msgstr "Nebol vybraný žiadny obrázok"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:511
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:525
@@ -5803,16 +5786,16 @@ msgid ""
 "No public key. Please ask \"%s\" to enable encryption in settings > "
 "encryption."
 msgstr ""
+"Chýba verejný kľúč. Požiadajte „%s“, aby v sekcii Nastavenia > Šifrovanie "
+"povolil šifrovanie."
 
 #: packages/app-cli/app/command-e2ee.ts:158
-#, fuzzy
 msgid "No public-private key pair"
-msgstr "Pár verejného a súkromného kľúča:"
+msgstr "Chýba pár verejného a súkromného kľúča"
 
 #: packages/app-cli/app/command-e2ee.ts:189
-#, fuzzy
 msgid "No public-private key pair."
-msgstr "Pár verejného a súkromného kľúča:"
+msgstr "Chýba pár verejného a súkromného kľúča."
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:315
 msgid "No resources!"
@@ -6006,6 +5989,8 @@ msgstr "Uzamknutie poznámky"
 msgid ""
 "Note lock changes were cancelled because the note lock feature was disabled."
 msgstr ""
+"Zmeny v uzamknutí poznámok boli zrušené, pretože bola vypnutá funkcia "
+"uzamknutia poznámok."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:82
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:74
@@ -6017,18 +6002,15 @@ msgstr "Heslo na uzamknutie poznámky"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:78
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:108
-#, fuzzy
 msgid "Note lock password on the sync target"
-msgstr "Heslo na uzamknutie poznámky, automatické uzamknutie"
+msgstr "Heslo uzamknutia poznámkyk na cieľovom zariadení pre synchronizáciu"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:73
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:95
-#, fuzzy
 msgid "Note lock password on this device"
-msgstr "Heslo na uzamknutie poznámky, automatické uzamknutie"
+msgstr "Heslo uzamknutia poznámky na tomto zariadení"
 
 #: packages/lib/models/Setting.ts:1407
-#, fuzzy
 msgid "Note lock password, auto relock"
 msgstr "Heslo na uzamknutie poznámky, automatické uzamknutie"
 
@@ -6087,6 +6069,8 @@ msgid ""
 "Notebook not found with ID \"%s\". Please check that the notebook still "
 "exists locally."
 msgstr ""
+"Zápisník s ID „%s“ nebol nájdený. Skontrolujte, či tento zápisník stále "
+"existuje v lokálnom úložisku."
 
 #: packages/app-desktop/gui/NoteListHeader/utils/getColumnTitle.ts:6
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:96
@@ -6124,12 +6108,12 @@ msgid "Notes can only be created within a notebook."
 msgstr "Poznámky možno vytvárať len v rámci zápisníka."
 
 #: packages/lib/services/noteLock/setNoteLockState.ts:33
-#, fuzzy
 msgid ""
 "Notes cannot be locked or unlocked while a note lock key migration is "
 "required."
 msgstr ""
-"Zatvorené poznámky nemožno označiť štítkami, pokiaľ je relácia uzamknutá"
+"Poznámky nie je možné zamknúť ani odomknúť, pokiaľ je potrebná migrácia "
+"kľúča na zamknutie poznámok."
 
 #: packages/app-desktop/gui/PopupNotification/PopupNotificationList.tsx:32
 msgid "Notifications"
@@ -6235,15 +6219,16 @@ msgstr "Jeden z vašich hlavných kľúčov používa zastaranú metódu šifrov
 
 #: packages/app-desktop/gui/WarningBanner.tsx:324
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:234
-#, fuzzy
 msgid "One or more encryption keys are stored in an unknown format."
-msgstr "Jeden alebo viac hlavných kľúčov potrebuje heslo."
+msgstr "Jeden alebo viac šifrovacích kľúčov je uložených v neznámom formáte."
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:162
 msgid ""
 "One or more encryption keys are stored in an unknown format. Press for more "
 "info."
 msgstr ""
+"Jeden alebo viac šifrovacích kľúčov je uložených v neznámom formáte. Stlačte "
+"pre viac informácií."
 
 #: packages/app-cli/app/gui/NoteWidget.ts:56
 msgid ""
@@ -6341,9 +6326,8 @@ msgid "Open Source"
 msgstr "Otvoriť zdroj"
 
 #: packages/app-desktop/commands/openSyncWizard.ts:6
-#, fuzzy
 msgid "Open sync wizard"
-msgstr "Otvoriť Sprievodcu synchronizáciou..."
+msgstr "Otvoriť Sprievodcu synchronizáciou"
 
 #: packages/lib/models/settings/builtInMetadata.ts:151
 msgid "Open Sync Wizard..."
@@ -6490,7 +6474,7 @@ msgstr "Cesta:"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1455
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:15
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:39
@@ -6536,9 +6520,8 @@ msgid "Photo %d"
 msgstr "Fotka %d"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1452
-#, fuzzy
 msgid "Plain text"
-msgstr "Text odkazu"
+msgstr "Obyčajný text"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:467
 msgid ""
@@ -6578,14 +6561,12 @@ msgstr ""
 "nedostupné."
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:56
-#, fuzzy
 msgid ""
 "Please make sure you remember your password. It cannot be recovered if lost, "
 "and any locked notes will become inaccessible."
 msgstr ""
-"Svoje heslo si prosím nezabudnite zapamätať. V prípade straty ho nebude "
-"možné obnoviť a všetky údaje, ktoré boli pomocou neho zašifrované, budú "
-"nedostupné."
+"Svoje heslo si prosím nezabudnite zapamätať. V prípade jeho straty ho nebude "
+"možné obnoviť a k zamknutým poznámkam už nebudete mať prístup."
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:55
 msgid ""
@@ -6595,6 +6576,11 @@ msgid ""
 "as the information required to access your locked notes is updated when you "
 "set up sync."
 msgstr ""
+"Uistite sa, prosím, že si heslo zapamätáte. V prípade straty ho nebude možné "
+"obnoviť a k uzamknutým poznámkam už nebudete mať prístup. Ak ste si heslo na "
+"uzamknutie poznámok už nastavili na inom zariadení, nie je potrebné ho "
+"nastavovať znovu, pretože informácie potrebné na prístup k vašim uzamknutým "
+"poznámkam sa aktualizujú pri nastavení synchronizácie."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:499
 msgid ""
@@ -6668,16 +6654,16 @@ msgstr ""
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:178
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:69
 msgid "Please wait until the current export has finished."
-msgstr ""
+msgstr "Počkajte, prosím, kým sa dokončí aktuálne exportovanie."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:70
 msgid "Please wait until the current import has finished."
-msgstr ""
+msgstr "Počkajte, prosím, kým sa dokončí aktuálne importovanie."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:77
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:176
 msgid "Please wait until the current note lock change has finished."
-msgstr ""
+msgstr "Počkajte, prosím, kým sa dokončí aktuálna zmena uzamknutia poznámky."
 
 #: packages/server/src/utils/saml.ts:102
 msgid "Please wait while we load your organisation sign-in page..."
@@ -6787,7 +6773,7 @@ msgstr ""
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "Press to dismiss."
-msgstr ""
+msgstr "Stlačte pre zamietnutie."
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:155
 msgid "Press to set the decryption password."
@@ -6798,9 +6784,8 @@ msgid "previous"
 msgstr "predchádzajúca"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:21
-#, fuzzy
 msgid "Previous change"
-msgstr "Predchádzajúca zhoda"
+msgstr "Predchádzajúca zmena"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:290
 msgid "Previous match"
@@ -6903,22 +6888,21 @@ msgstr "Proxy URL adresa"
 
 #: packages/app-cli/app/command-share.ts:93
 msgid "Public key fingerprint mismatch. Was %s but expected %s."
-msgstr ""
+msgstr "Nesúlad odtlačku verejného kľúča. Bol %s, očakávalo sa však %s."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:35
 #: packages/app-mobile/components/screens/encryption-config.tsx:532
 msgid "Public key fingerprint:"
-msgstr ""
+msgstr "Otlačok verejného kľúča:"
 
 #: packages/app-cli/app/command-e2ee.ts:183
 msgid "Public key fingerprint: %s"
-msgstr ""
+msgstr "Otlačok verejného kľúča: %s"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:41
 #: packages/app-mobile/components/screens/encryption-config.tsx:542
-#, fuzzy
 msgid "Public-private key pair"
-msgstr "Pár verejného a súkromného kľúča:"
+msgstr "Pár verejného a súkromného kľúča"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:446
 msgid "Public-private key pair:"
@@ -6930,6 +6914,8 @@ msgid ""
 "Public-private key pairs are used when sending and receiving share "
 "invitations."
 msgstr ""
+"Pri odosielaní a prijímaní pozvánok na zdieľanie sa používajú páry verejných "
+"a súkromných kľúčov."
 
 #: packages/app-mobile/components/screens/ShareNoteDialog.tsx:222
 msgid "Publish Note"
@@ -6980,38 +6966,44 @@ msgstr "Uverejnené na URL adrese: %s"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:188
 msgid "Published attachment, not linked from a published note"
-msgstr ""
+msgstr "Zverejnená príloha, na ktorú nie je odkaz v zverejnenej poznámke"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:183
-#, fuzzy
 msgid "Published note"
-msgstr "Zverejniť poznámku"
+msgstr "Zverejnená poznámka"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:325
 msgid ""
 "Published notes and their attachments are uploaded without encryption, so "
 "that they can be viewed on the web."
 msgstr ""
+"Zverejnené poznámky a ich prílohy sa nahrajú bez šifrovania, aby bolo možné "
+"ich zobraziť na webe."
 
 #: packages/lib/models/settings/builtInMetadata.ts:1692
 msgid ""
 "Published notes and their attachments are uploaded without encryption. Also "
 "needed to edit notebooks shared by users who don't use encryption."
 msgstr ""
+"Zverejnené poznámky a ich prílohy sa nahrajú bez šifrovania. Je to potrebné "
+"aj na úpravu zápisníkov zdieľaných používateľmi, ktorí šifrovanie "
+"nepoužívajú."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:311
 msgid ""
 "Published notes, and notebooks shared with you without end-to-end "
 "encryption, can only be uploaded unencrypted."
 msgstr ""
+"Zverejnené poznámky a zápisníky zdieľané s vami bez šifrovania typu end-to-"
+"end je možné nahrať iba v nezašifrovanej podobe."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:186
 msgid "Published, in a notebook that hasn't been decrypted yet"
-msgstr ""
+msgstr "Zverejnené, v zápisníku, ktorý ešte nebol dešifrovaný"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:187
 msgid "Published, in a notebook that hasn't been downloaded yet"
-msgstr ""
+msgstr "Zverejnené, v zápisníku, ktorý ešte nebol stiahnutý"
 
 #: packages/app-cli/app/command-publish.ts:28
 msgid "Publishes a note to Joplin Server or Joplin Cloud"
@@ -7025,8 +7017,14 @@ msgid_plural ""
 "Publishing is turned off while end-to-end encryption is on: %d changes "
 "weren't uploaded."
 msgstr[0] ""
+"Zverejnenie je vypnuté, zatiaľ čo šifrovanie end-to-end je zapnuté: %d zmena "
+"nebola nahratá."
 msgstr[1] ""
+"Zverejnenie je vypnuté, zatiaľ čo šifrovanie end-to-end je zapnuté: %d zmeny "
+"neboli nahraté."
 msgstr[2] ""
+"Zverejnenie je vypnuté, zatiaľ čo šifrovanie end-to-end je zapnuté: %d zmien "
+"nebolo nahratých."
 
 #: packages/app-mobile/components/CameraView/ScannedBarcodes.tsx:79
 msgid "QR Code"
@@ -7050,6 +7048,7 @@ msgstr "Opätovne stiahnuť model"
 #: packages/app-cli/app/command-e2ee.ts:98
 msgid "Re-enabled E2EE. Sync to apply changes."
 msgstr ""
+"Šifrovanie E2E bolo znovu zapnuté. Synchronizujte, aby sa zmeny uplatnili."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:561
 msgid "Re-encrypt data"
@@ -7061,6 +7060,8 @@ msgid ""
 "Re-encrypting your locked notes with the synced key. Migration is in "
 "progress..."
 msgstr ""
+"Opätovné šifrovanie vašich uzamknutých poznámok pomocou synchronizovaného "
+"kľúča. Prebieha migrácia..."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:573
 msgid "Re-encryption"
@@ -7075,9 +7076,8 @@ msgid "Re-upload local data to sync target"
 msgstr "Opätovné odoslanie lokálnych údajov do cieľa synchronizácie"
 
 #: packages/lib/services/ai/tools/global/readNotes.ts:15
-#, fuzzy
 msgid "Read %d notes"
-msgstr "Prečítať poznámku"
+msgstr "Prečítať %d poznámok"
 
 #: packages/lib/services/ai/tools/global/listTags.ts:7
 msgid "Read all tags"
@@ -7184,9 +7184,8 @@ msgstr "Obnoviť"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:30
 #: packages/app-mobile/components/screens/encryption-config.tsx:525
-#, fuzzy
 msgid "Regenerate key pair"
-msgstr "Pár verejného a súkromného kľúča:"
+msgstr "Obnoviť pár kľúčov"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:325
 msgid "Regular expression"
@@ -7205,13 +7204,12 @@ msgstr "Odmietanie zdieľania..."
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:26
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:254
 msgid "Reload"
-msgstr ""
+msgstr "Znovu načítať"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/relockAllNotes.ts:8
 #: packages/app-mobile/components/screens/Note/Note.tsx:1795
-#, fuzzy
 msgid "Relock all notes"
-msgstr "Všetky poznámky"
+msgstr "Znovu uzamknúť všetky poznámky"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:159
 msgid "Remove"
@@ -7232,20 +7230,17 @@ msgstr "Odstrániť %s zo zdieľania"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:280
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:234
-#, fuzzy
 msgid "Remove lock from all notes"
-msgstr "Odstrániť štítok \"%s\" zo všetkých poznámok?"
+msgstr "Odstrániť zámok zo všetkých poznámok"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:9
 #: packages/app-mobile/components/screens/Note/Note.tsx:1781
-#, fuzzy
 msgid "Remove note lock"
-msgstr "Nastaviť uzamknutie poznámok"
+msgstr "Odstrániť uzamknutie poznámky"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLockFromNotes.ts:8
-#, fuzzy
 msgid "Remove note lock from these notes"
-msgstr "Odstrániť štítok \"%s\" zo všetkých poznámok?"
+msgstr "Odstrániť uzamknutie týchto poznámok"
 
 #: packages/app-desktop/gui/Sidebar/hooks/useOnRenderItem.tsx:164
 msgid "Remove tag \"%s\" from all notes?"
@@ -7366,14 +7361,13 @@ msgid "Reports"
 msgstr "Hlásenia"
 
 #: packages/lib/models/settings/builtInMetadata.ts:716
-#, fuzzy
 msgid ""
 "Required to use cloud-hosted AI models, including Joplin Cloud AI. When "
 "disabled, only providers on your own device or private network can be used."
 msgstr ""
-"Vyžaduje používanie modelov umelej inteligencie hostovaných v cloude, "
+"Je potrebné na používanie modelov umelej inteligencie hostovaných v cloude, "
 "vrátane Joplin Cloud AI. Ak je táto funkcia vypnutá, je možné používať iba "
-"poskytovateľov fungujúcich priamo na zariadení."
+"poskytovateľov na vašom vlastnom zariadení alebo v súkromnej sieti."
 
 #: packages/lib/components/shared/config/config-shared.ts:411
 msgid "Reset AI token usage counters?"
@@ -7402,14 +7396,12 @@ msgid "Resize large images:"
 msgstr "Zmeniť veľkosť veľkých obrázkov:"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:71
-#, fuzzy
 msgid "Resolve Conflicts"
-msgstr "Konflikty"
+msgstr "Vyriešiť konflikty"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:124
-#, fuzzy
 msgid "Resolved note title"
-msgstr "Nový názov zápisníka"
+msgstr "Názov vyriešenej poznámky"
 
 #: packages/app-desktop/commands/createAccessibleDocument.ts:21
 msgid "Resource not found"
@@ -7512,11 +7504,11 @@ msgstr "Obráti poradie zoradenia."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
 msgid "Review key"
-msgstr ""
+msgstr "Skontrolovať kľúč"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:77
 msgid "Review the highlighted changes below"
-msgstr ""
+msgstr "Skontrolujte nižšie uvedené zvýraznené zmeny"
 
 #: packages/app-mobile/components/screens/NoteRevisionViewer.tsx:255
 msgid "Revision:"
@@ -7583,11 +7575,11 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:28
 msgid "Same key as last share"
-msgstr ""
+msgstr "Rovnaký kľúč ako pri poslednom zdieľaní"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:110
 msgid "Same key as last share:"
-msgstr ""
+msgstr "Rovnaký kľúč ako pri poslednom zdieľaní:"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:122
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:200
@@ -7658,9 +7650,8 @@ msgstr "Hľadať"
 
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:62
 #: packages/app-desktop/gui/ChatPanel/ChatHistory.tsx:63
-#, fuzzy
 msgid "Search conversations"
-msgstr "Výsledky vyhľadávania"
+msgstr "Vyhľadávať konverzácie"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/plugins/SearchPlugins.tsx:118
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/SearchPlugins.tsx:157
@@ -7729,14 +7720,12 @@ msgid "Searches for the given <pattern> in all the notes."
 msgstr "Vyhľadá zadaný <vzor> vo všetkých poznámkach."
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/PluginBox/PluginChips.tsx:81
-#, fuzzy
 msgid "Security issue"
-msgstr "Nahlásiť problém"
+msgstr "Bezpečnostný problém"
 
 #: packages/app-cli/app/command-sync.ts:305
-#, fuzzy
 msgid "See %s for more information."
-msgstr "Viac informácií"
+msgstr "Ďalšie informácie nájdete v %s."
 
 #: packages/app-desktop/gui/UpdateNotification/UpdateNotification.tsx:39
 msgid "See changelog"
@@ -7769,9 +7758,8 @@ msgid "Select file..."
 msgstr "Vybrať súbor..."
 
 #: packages/app-mobile/components/screens/folder.tsx:241
-#, fuzzy
 msgid "Select image..."
-msgstr "Vybrať súbor..."
+msgstr "Vybrať obrázok..."
 
 #: packages/app-mobile/components/screens/DocumentScanner/NotePreview.tsx:188
 msgid "Select notebook"
@@ -7902,9 +7890,8 @@ msgid "Share a notebook with others"
 msgstr "Zdieľajte zápisník s ostatnými"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
-#, fuzzy
 msgid "Share anyway"
-msgstr "Importovať aj tak"
+msgstr "Zdieľať aj tak"
 
 #: packages/app-mobile/components/screens/ShareManager/AcceptedShareItem.tsx:82
 #: packages/app-mobile/components/screens/ShareManager/IncomingShareItem.tsx:33
@@ -7950,6 +7937,8 @@ msgstr "Skratky nie sú dostupné v režime CLI."
 #: packages/lib/models/settings/builtInMetadata.ts:2504
 msgid "Show a view to review and merge the two versions of a conflicted note."
 msgstr ""
+"Zobraziť pohľad na kontrolu a zlúčenie dvoch verzií poznámky, v ktorej došlo "
+"ku konfliktu."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:220
 msgid "Show advanced"
@@ -8009,7 +7998,7 @@ msgstr "Zobraziť tlačidlá zoradenia"
 
 #: packages/lib/models/settings/builtInMetadata.ts:803
 msgid "Show the AI Chat button in the note toolbar"
-msgstr ""
+msgstr "Zobraziť tlačidlo AI konverzácie na paneli nástrojov poznámok"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1622
 msgid "Show tray icon"
@@ -8054,7 +8043,7 @@ msgstr "Zaregistrujte sa do Joplin Cloud"
 
 #: packages/server/src/routes/index/applications.ts:35
 msgid "Signed in as:"
-msgstr ""
+msgstr "Prihlásený ako:"
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:115
 msgid "Size"
@@ -8073,7 +8062,7 @@ msgstr "Veľkosť (najmenšie ako prvé)"
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:190
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:124
 msgid "Skip"
-msgstr ""
+msgstr "Preskočiť"
 
 #: packages/app-desktop/checkForUpdates.ts:116
 msgid "Skip this version"
@@ -8118,12 +8107,12 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:305
 msgid "Some changes may be uploaded without end-to-end encryption."
-msgstr ""
+msgstr "Niektoré zmeny môžu byť nahrané bez end-to-end šifrovania."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1381
 msgid ""
 "Some content may be missing from the note. Do you still want to share it?"
-msgstr ""
+msgstr "V poznámke môže chýbať časť obsahu. Chcete ju aj tak zdieľať?"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:247
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:181
@@ -8151,6 +8140,8 @@ msgid ""
 "Some notebooks were shared with you without end-to-end encryption, so your "
 "changes to them can only be uploaded unencrypted."
 msgstr ""
+"Niektoré zápisníky boli s vami zdieľané bez end-to-end šifrovania, takže "
+"vaše zmeny v nich je možné nahrať iba v nezašifrovanej podobe."
 
 #: packages/app-desktop/InteropServiceHelper.ts:246
 msgid ""
@@ -8158,6 +8149,9 @@ msgid ""
 "Would you like to export these notes unprotected, or export without these "
 "notes?"
 msgstr ""
+"Niektoré poznámky sú uzamknuté a tento formát exportu vyžaduje, aby boli "
+"odomknuté. Chcete tieto poznámky exportovať bez ochrany, alebo exportovať "
+"vynechaním týchto poznámok?"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:372
 msgid "Something went wrong."
@@ -8306,9 +8300,8 @@ msgid "Status: Started on port %d"
 msgstr "Stav: Spustené na porte %d"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:177
-#, fuzzy
 msgid "Status: Unsupported key format"
-msgstr "Stav: Spustené na porte %d"
+msgstr "Stav: Nepodporovaný formát kľúča"
 
 #: packages/app-desktop/gui/ClipperConfigScreen.tsx:142
 msgid "Step 1: Enable the clipper service"
@@ -8537,6 +8530,8 @@ msgid ""
 "Synchronisation is stopped because the sync target uses a different note "
 "lock key to the one on your device."
 msgstr ""
+"Synchronizácia bola zastavená, pretože cieľ synchronizácie používa iný kľúč "
+"uzamknutia poznámky ako vaše zariadenie."
 
 #: packages/app-desktop/gui/MenuBar.tsx:487
 #: packages/app-desktop/gui/Root.tsx:171
@@ -8556,30 +8551,43 @@ msgid ""
 "Synchronisation was stopped because a note lock key migration is required. "
 "Enable the note lock feature to migrate your locked notes."
 msgstr ""
+"Synchronizácia bola zastavená, pretože je potrebná migrácia kľúčov "
+"uzamknutia poznámok. Aktivujte funkciu uzamknutia poznámok, aby ste mohli "
+"migrovať svoje uzamknuté poznámky."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:802
 msgid ""
 "Synchronisation was stopped because the note lock key changed on this device "
 "during the sync. Please synchronise again."
 msgstr ""
+"Synchronizácia bola prerušená, pretože sa počas synchronizácie na tomto "
+"zariadení zmenil uzamykací kľúč poznámok. Prosím, synchronizujte znova."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:807
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target "
 "changed during the sync. Please synchronise again."
 msgstr ""
+"Synchronizácia bola prerušená, pretože sa počas synchronizácie zmenil kľúč "
+"pre uzamknutie poznámok na cieľovom zariadení. Prosím, vykonajte "
+"synchronizáciu znovu."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:817
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target has "
 "no sync migration ID."
 msgstr ""
+"Synchronizácia bola zastavená, pretože kľúč uzamknutia poznámky na cieľovom "
+"zariadení nemá migračné ID synchronizácie."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:816
 msgid ""
 "Synchronisation was stopped because the note lock key on this device has no "
 "sync migration ID. Please reset the note lock password."
 msgstr ""
+"Synchronizácia bola zastavená, pretože kľúč na uzamknutie poznámok na tomto "
+"zariadení nemá migračné ID synchronizácie. Prosím, obnovte heslo na "
+"uzamknutie poznámok."
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:790
 msgid ""
@@ -8587,6 +8595,9 @@ msgid ""
 "lock key to the one on your device. Your locked notes must be migrated to "
 "the synced key before synchronisation can continue."
 msgstr ""
+"Synchronizácia bola zastavená, pretože cieľ synchronizácie používa iný kľúč "
+"uzamknutia poznámok ako vaše zariadenie. Pred pokračovaním synchronizácie je "
+"potrebné preniesť vaše uzamknuté poznámky do synchronizovaného kľúča."
 
 #: packages/app-desktop/gui/Sidebar/Sidebar.tsx:33
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:408
@@ -8654,9 +8665,8 @@ msgid "Tabloid"
 msgstr "Tabloid"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:99
-#, fuzzy
 msgid "Tag"
-msgstr "Štítky"
+msgstr "Štítok"
 
 #: packages/app-mobile/components/screens/tags.tsx:222
 msgid "Tag: %s"
@@ -8767,6 +8777,8 @@ msgid ""
 "The conflict could not be resolved. The note may have been deleted or "
 "changed elsewhere."
 msgstr ""
+"Konflikt sa nepodarilo vyriešiť. Poznámka mohla byť vymazaná alebo upravená "
+"niekde inde."
 
 #: packages/server/src/middleware/notificationHandler.ts:43
 msgid "The default admin password has not been changed! [Change it now](%s)"
@@ -8863,6 +8875,8 @@ msgstr ""
 msgid ""
 "The key pair format is not supported on this device. Click to regenerate it."
 msgstr ""
+"Tento formát páru kľúčov nie je na tomto zariadení podporovaný. Kliknutím ho "
+"môžete vygenerovať nanovo."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:540
 msgid ""
@@ -8922,6 +8936,8 @@ msgid ""
 "The master password cannot decrypt the private key. The key pair may have "
 "been replaced."
 msgstr ""
+"Hlavné heslo nedokáže dešifrovať súkromný kľúč. Je možné, že bola nahradený "
+"pár kľúčov."
 
 #: packages/lib/services/ai/availability.ts:84
 msgid "The MCP server is disabled. Enable it in Settings → MCP."
@@ -8930,7 +8946,7 @@ msgstr "Server MCP je vypnutý. Zapnite ho v Nastaveniach → MCP."
 #: packages/app-desktop/gui/WarningBanner.tsx:203
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "The migration of your locked notes has completed."
-msgstr ""
+msgstr "Migrácia vašich uzamknutých poznámok bola dokončená."
 
 #: packages/lib/models/settings/builtInMetadata.ts:791
 msgid ""
@@ -8950,11 +8966,8 @@ msgid "The note \"%s\" has been successfully restored to the notebook \"%s\"."
 msgstr "Poznámka \"%s\" bola úspešne obnovená do zápisníka \"%s\"."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:323
-#, fuzzy
 msgid "The note changed while finishing. Please try again."
-msgstr ""
-"Poznámka sa zmenila počas spracovávania požiadavky; úpravy neboli "
-"zapracované. Skúste to znova."
+msgstr "Poznámka sa počas dokončovania zmenila. Skúste to prosím znova."
 
 #: packages/lib/services/ai/noteChat.ts:348
 msgid ""
@@ -8965,7 +8978,6 @@ msgstr ""
 "zapracované. Skúste to znova."
 
 #: packages/lib/commands/convertNoteToMarkdown.ts:82
-#, fuzzy
 msgid ""
 "The note has been converted to Markdown and an HTML copy has been moved to "
 "the trash"
@@ -8973,33 +8985,33 @@ msgid_plural ""
 "The notes have been converted to Markdown and HTML copies have been moved to "
 "the trash"
 msgstr[0] ""
-"Poznámka bola prevedená do formátu Markdown a pôvodná poznámka bola "
-"presunutá do koša"
+"Poznámka bola prevedená do formátu Markdown a kópia HTML bola presunutá do "
+"koša"
 msgstr[1] ""
-"Poznámky boli prevedené do formátu Markdown a pôvodné poznámky boli "
-"presunuté do koša"
+"Poznámky bola prevedené do formátu Markdown a kópie HTML boli presunuté do "
+"koša"
 msgstr[2] ""
-"Poznámky boli prevedené do formátu Markdown a pôvodné poznámky boli "
-"presunuté do koša"
+"Poznámky bola prevedené do formátu Markdown a kópie HTML boli presunuté do "
+"koša"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:28
-#, fuzzy
 msgid "The note lock cannot be changed while a migration is in progress."
-msgstr "Stav uzamknutia poznámky nie je možné zmeniť z príkazového riadku"
+msgstr "Počas prebiehajúcej migrácie nie je možné zmeniť uzamknutie poznámok."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:27
 msgid ""
 "The note lock cannot be changed while your locked notes need to be migrated "
 "to the synced key."
 msgstr ""
+"Zámok poznámok nie je možné zmeniť, pokiaľ je potrebné migrovať vaše "
+"zamknuté poznámky na synchronizovaný kľúč."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:101
-#, fuzzy
 msgid "The note lock could not be removed from %d note."
 msgid_plural "The note lock could not be removed from %d notes."
-msgstr[0] "Túto poznámku nebolo možné presunúť: %s"
-msgstr[1] "Tieto poznámky nebolo možné presunúť: %s"
-msgstr[2] "Tieto poznámky nebolo možné presunúť: %s"
+msgstr[0] "Uzamknutie poznámky sa nepodarilo odstrániť z %d poznámky."
+msgstr[1] "Uzamknutie poznámky sa nepodarilo odstrániť z %d poznámok."
+msgstr[2] "Uzamknutie poznámky sa nepodarilo odstrániť z %d poznámok."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:127
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:97
@@ -9007,16 +9019,22 @@ msgid ""
 "The note lock key migration was cancelled because the note lock feature was "
 "turned off."
 msgstr ""
+"Migrácia kľúča na uzamknutie poznámok bola zrušená, pretože bola vypnutá "
+"funkcia uzamknutia poznámok."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:67
 msgid "The note lock key on the sync target changed. Please try again."
 msgstr ""
+"Kľúč na uzamknutie poznámky na cieľovom zariadení pre synchronizáciu sa "
+"zmenil. Skúste to prosím znova."
 
 #: packages/lib/services/noteLock/NoteLockSession.ts:55
 msgid ""
 "The note lock password cannot be reset while a note lock key migration is in "
 "progress."
 msgstr ""
+"Heslo na uzamknutie poznámok nie je možné obnoviť, pokiaľ prebieha migrácia "
+"kľúča na uzamknutie poznámok."
 
 #: packages/app-cli/app/command-set.ts:40
 msgid "The note lock state cannot be changed from the command line"
@@ -9028,12 +9046,16 @@ msgid ""
 "The note this conflict belongs to is in the trash. Restore it to finish "
 "resolving the conflict."
 msgstr ""
+"Poznámka, ku ktorej tento konflikt patrí, je v koši. Obnovte ju, aby ste "
+"konflikt úplne vyriešili."
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:60
 msgid ""
 "The note title \"%s\" was truncated to \"%s\" in the exported file name. "
 "Note ID: %s"
 msgstr ""
+"Názov poznámky „%s“ bol v názve exportovaného súboru skrátený na „%s“. ID "
+"poznámky: %s"
 
 #: packages/app-desktop/gui/TrashNotification/TrashNotification.tsx:45
 msgid "The note was successfully moved to the trash."
@@ -9051,15 +9073,16 @@ msgid "The notebook could not be saved: %s"
 msgstr "Zápisník sa nepodarilo uložiť: %s"
 
 #: packages/app-mobile/components/screens/folder.tsx:117
-#, fuzzy
 msgid "The notebook icon could not be set: %s"
-msgstr "Zápisník sa nepodarilo uložiť: %s"
+msgstr "Ikonu zápisníka sa nepodarilo nastaviť: %s"
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:59
 msgid ""
 "The notebook title \"%s\" was truncated to \"%s\" in the exported folder "
 "name. Notebook ID: %s"
 msgstr ""
+"Názov zápisníka „%s“ bol v názve exportovaného priečinka skrátený na „%s“. "
+"ID zápisníka: %s"
 
 #: packages/app-cli/app/command-import.ts:81
 #: packages/app-desktop/gui/ImportScreen.tsx:117
@@ -9098,6 +9121,8 @@ msgid ""
 "The public key fingerprint matches the last share invitation sent to \"%s\" "
 "from this device."
 msgstr ""
+"Otlačok verejného kľúča sa zhoduje s poslednou pozvánkou na zdieľanie, ktorá "
+"bola z tohto zariadenia odoslaná používateľovi „%s“."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:354
 msgid ""
@@ -9110,19 +9135,21 @@ msgstr ""
 "Chyba bola: „%s“"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:328
-#, fuzzy
 msgid "The resolved note could not be read. Please try again."
-msgstr "Táto poznámka sa práve ukladá. Skúste to prosím o chvíľu znova."
+msgstr "Vyriešenú poznámku sa nepodarilo prečítať. Skúste to prosím znova."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:354
 msgid ""
 "The resolved note was saved, but conflict cleanup did not complete. Check "
 "whether the conflict copy remains before trying again."
 msgstr ""
+"Vyriešená poznámka bola uložená, ale opravovanie konfliktu nebolo dokončené. "
+"Skôr než to skúsite znova, skontrolujte, či tam stále zostala kópia s "
+"konfliktom."
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:242
 msgid "The share key for \"%s\" has changed."
-msgstr ""
+msgstr "Kľúč zdieľania pre „%s“ sa zmenil."
 
 #: packages/lib/models/settings/settingValidations.ts:35
 msgid ""
@@ -9161,6 +9188,8 @@ msgid ""
 "The sync target uses a different note lock key to the one on your device. "
 "Press to migrate your locked notes."
 msgstr ""
+"Cieľ synchronizácie používa iný kľúč uzamknutia poznámok ako vaše "
+"zariadenie. Stlačením premigrujte svoje uzamknuté poznámky."
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:70
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:94
@@ -9170,6 +9199,10 @@ msgid ""
 "synchronisation can continue. Locked notes cannot be read while they are "
 "being migrated."
 msgstr ""
+"Cieľ synchronizácie používa iný kľúč na uzamknutie poznámok ako vaše "
+"zariadenie. Vaše uzamknuté poznámky je potrebné opätovne zašifrovať pomocou "
+"synchronizovaného kľúča, aby mohla synchronizácia pokračovať. Uzamknuté "
+"poznámky nie je možné čítať počas ich migrácie."
 
 #: packages/app-desktop/gui/WarningBanner.tsx:185
 msgid "The synchronisation password is missing."
@@ -9272,6 +9305,11 @@ msgid ""
 "people won't see them. To upload them, enable \"Allow unencrypted uploads "
 "when end-to-end encryption is on\" in Settings > Synchronisation."
 msgstr ""
+"Tieto zmeny, ako aj neskoršie úpravy tých istých poznámok, zostanú uložené "
+"na tomto zariadení, keďže ich možno bude potrebné nahrať bez šifrovania typu "
+"end-to-end. Ostatní používatelia ich neuvidia. Ak ich chcete nahrať, v "
+"nastaveniach v časti „Synchronizácia“ aktivujte možnosť „Povoliť nešifrované "
+"nahrávanie, ak je zapnuté end-to-end šifrovanie“."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:344
 msgid ""
@@ -9280,6 +9318,10 @@ msgid ""
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
 msgstr ""
+"Tieto zmeny, ako aj neskoršie úpravy tých istých poznámok, zostanú uložené "
+"na tomto zariadení. Ostatní používatelia v zdieľanom zošite ich neuvidia. Ak "
+"ich chcete nahrať, aktivujte v nastaveniach v časti „Synchronizácia“ možnosť "
+"„Povoliť nešifrované nahrávanie, keď je zapnuté end-to-end šifrovanie“."
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:346
 msgid ""
@@ -9287,6 +9329,10 @@ msgid ""
 "device. To upload them, enable \"Allow unencrypted uploads when end-to-end "
 "encryption is on\" in Settings > Synchronisation."
 msgstr ""
+"Tieto zmeny, ako aj neskoršie úpravy tých istých poznámok, zostanú uložené v "
+"tomto zariadení. Ak ich chcete nahrať, aktivujte v nastaveniach v časti "
+"„Synchronizácia“ možnosť „Povoliť nešifrované nahrávanie, keď je zapnuté end-"
+"to-end šifrovanie“."
 
 #: packages/lib/services/ReportService.ts:261
 msgid ""
@@ -9310,13 +9356,13 @@ msgstr ""
 "ID (ktoré je zobrazené v zátvorkách vyššie)."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:235
-#, fuzzy
 msgid ""
 "These keys were most likely created by a newer version of Joplin. Please "
 "check that Joplin has been updated to the latest version."
 msgstr ""
-"Nepodporovaný formát verejného kľúča. Skontrolujte, či máte nainštalovanú "
-"najnovšiu verziu aplikácie Joplin, a skúste to znova."
+"Tieto kľúče boli s najväčšou pravdepodobnosťou vytvorené novšou verziou "
+"programu Joplin. Skontrolujte, prosím, či je program Joplin aktualizovaný na "
+"najnovšiu verziu."
 
 #: packages/lib/models/Setting.ts:1384
 msgid ""
@@ -9369,38 +9415,47 @@ msgid ""
 "now to use your current key, or they'll remain inaccessible and cannot be "
 "updated later. Would you like to update them?"
 msgstr ""
+"Táto záloha obsahuje poznámky uzamknuté iným kľúčom. Je potrebné ich teraz "
+"aktualizovať tak, aby používali váš aktuálny kľúč, inak zostanú neprístupné "
+"a nebude možné ich aktualizovať neskôr. Chcete ich aktualizovať?"
 
 #: packages/lib/services/interop/InteropService.ts:384
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:163
 msgid "This cannot be done while a migration is in progress."
-msgstr ""
+msgstr "Toto nie je možné vykonať počas prebiehajúcej migrácie."
 
 #: packages/app-cli/app/command-e2ee.ts:88
 msgid ""
 "This command can only be used to resolve E2EE enabled state conflicts. To "
 "enable encryption for the first time, use \"e2ee enable\"."
 msgstr ""
+"Tento príkaz sa dá použiť iba na vyriešenie konfliktov v stave s povoleným "
+"šifrovaním E2EE. Ak chcete šifrovanie povoliť po prvýkrát, použite príkaz "
+"„e2ee enable“."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:309
 msgid ""
 "This conflict could not be loaded, so it cannot be saved. Reload the note "
 "and try again."
 msgstr ""
+"Tento konflikt sa nepodarilo načítať, preto ho nie je možné uložiť. "
+"Načítajte poznámku znova a skúste to ešte raz."
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:18
 msgid ""
 "This conflict could not be loaded, so your version is not shown. Reload the "
 "note to try again."
 msgstr ""
+"Tento konflikt sa nepodarilo načítať, preto sa vaša verzia nezobrazuje. "
+"Načítate poznámku znovu a skúste to ešte raz."
 
 #: packages/app-desktop/commands/startExternalEditing.ts:26
-#, fuzzy
 msgid "This conflict note cannot be opened in an external editor."
-msgstr "Zamknuté poznámky nie je možné otvoriť v externom editore"
+msgstr "Túto konfliktnú poznámku nie je možné otvoriť v externom editore."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:115
 msgid "This device remembers a different key for \"%s\"."
-msgstr ""
+msgstr "Toto zariadenie si pamätá iný kľúč pre „%s“."
 
 #: packages/app-mobile/components/NoteEditor/ImageEditor/ImageEditor.tsx:45
 msgid "This drawing may have unsaved changes."
@@ -9447,6 +9502,9 @@ msgid ""
 "This is expected if the recipient recently updated Joplin or regenerated the "
 "key pair. Otherwise, someone else may be trying to receive the invitation."
 msgstr ""
+"To je očakávané, ak príjemca nedávno aktualizoval Joplin alebo znovu "
+"vygeneroval pár kľúčov. V opačnom prípade sa môže stať, že sa niekto iný "
+"pokúša prijať pozvánku."
 
 #: packages/server/src/middleware/notificationHandler.ts:92
 msgid "This Joplin Server Business instance is only licensed for %d user."
@@ -9460,21 +9518,24 @@ msgstr[2] ""
 "Táto inštancia Joplin Server Business má licenciu len pre %d používateľov."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:114
-#, fuzzy
 msgid "This key has changed:"
-msgstr "Táto poznámka bola upravená:"
+msgstr "Tento kľúč bol zmenený:"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:228
 msgid ""
 "This linked item cannot be displayed because the note is locked and could "
 "not be unlocked"
 msgstr ""
+"Táto prepojená položka sa nedá zobraziť, pretože poznámka je uzamknutá a "
+"nepodarilo sa ju odomknúť"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:227
 msgid ""
 "This linked item cannot be displayed because the note is locked. Unlock the "
 "session to view it"
 msgstr ""
+"Táto prepojená položka sa nedá zobraziť, pretože poznámka je uzamknutá. Ak "
+"ju chcete zobraziť, odomknite reláciu"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:257
 msgid "This linked item has been deleted."
@@ -9486,24 +9547,32 @@ msgstr "Táto prepojená položka bola odstránená."
 msgid ""
 "This note cannot be read while a note lock key migration is in progress."
 msgstr ""
+"Túto poznámku nie je možné prečítať, pokiaľ prebieha migrácia kľúča na "
+"uzamknutie poznámok."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:367
 msgid ""
 "This note cannot be updated, so the conflict was left as it is. It may be "
 "read-only, locked or encrypted."
 msgstr ""
+"Túto poznámku nie je možné aktualizovať, preto bol konflikt ponechaný tak, "
+"ako je. Môže byť len na čítanie, uzamknutá alebo zašifrovaná."
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:20
 msgid ""
 "This note changed elsewhere while you were resolving it. Reload to see the "
 "latest changes."
 msgstr ""
+"Táto poznámka bola niekde medzičasom upravená, kým ste ju riešili. Obnovte "
+"stránku, aby ste videli najnovšie zmeny."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:253
 msgid ""
 "This note changed while you were resolving it. Reload to see the latest "
 "changes."
 msgstr ""
+"Táto poznámka sa zmenila, kým ste ju riešili. Obnovte stránku, aby ste "
+"videli najnovšie zmeny."
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:274
 msgid "This note could not be deleted: %s"
@@ -9523,6 +9592,8 @@ msgstr[2] "Tieto poznámky nebolo možné duplikovať: %s"
 msgid ""
 "This note could not be kept. It may have been deleted or changed elsewhere."
 msgstr ""
+"Túto poznámku sa nepodarilo zachovať. Možno bola vymazaná alebo upravená "
+"niekde inde."
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:627
 msgid "This note could not be moved: %s"
@@ -9533,12 +9604,11 @@ msgstr[2] "Tieto poznámky nebolo možné presunúť: %s"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:65
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:103
-#, fuzzy
 msgid ""
 "This note could not be unlocked. If it was locked prior to a password reset, "
 "the content is no longer recoverable."
 msgstr ""
-"Túto poznámku sa nepodarilo dešifrovať. Ak bola zašifrovaná pred obnovením "
+"Túto poznámku sa nepodarilo odomknúť. Ak bola uzamknutá pred obnovením "
 "hesla, jej obsah už nie je možné obnoviť."
 
 #: packages/lib/models/Note.ts:158
@@ -9582,13 +9652,12 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:79
 #: packages/app-mobile/components/screens/Note/NoteLockPanel.tsx:120
-#, fuzzy
 msgid ""
 "This note is locked. Enter your password to unlock your notes for this "
 "session."
 msgstr ""
-"Táto poznámka je zašifrovaná. Zadajte heslo na odomknutie poznámok, aby ste "
-"mohli odomknúť zašifrované poznámky pre túto reláciu."
+"Táto poznámka je uzamknutá. Zadajte heslo, aby ste odomkli svoje poznámky "
+"pre túto reláciu."
 
 #: packages/app-desktop/gui/NoteEditor/WarningBanner/WarningBanner.tsx:61
 #: packages/app-desktop/gui/NoteListItem/NoteListItem.tsx:70
@@ -9599,11 +9668,15 @@ msgid ""
 "This note is read-only because it is locked and contained within a share. To "
 "enable editing, it must be moved outside of the share."
 msgstr ""
+"Táto poznámka je len na čítanie, pretože je uzamknutá a nachádza sa v "
+"zdieľanej zložke. Ak chcete povoliť jej úpravy, je potrebné ju presunúť mimo "
+"zdieľanej zložky."
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:103
 #: packages/app-mobile/components/screens/Note/Note.tsx:2308
 msgid "This note may not be readable because it is contained within a share."
 msgstr ""
+"Táto poznámka nemusí byť čitateľná, pretože je súčasťou zdieľaného obsahu."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/importFrom.ts:127
 msgid ""
@@ -9658,13 +9731,13 @@ msgstr "Tento podpriečinok koša neobsahuje žiadne poznámky."
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:151
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:159
 msgid "This version has a known security issue."
-msgstr ""
+msgstr "Táto verzia má známy bezpečnostný problém."
 
 #: packages/lib/services/plugins/PluginService.ts:611
 msgid ""
 "This version of the plugin has been disabled by the Joplin team for security "
 "reasons."
-msgstr ""
+msgstr "Túto verziu doplnku deaktivoval tím Joplin z bezpečnostných dôvodov."
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardEditor.tsx:181
 msgid "This whiteboard could not be loaded"
@@ -9786,6 +9859,8 @@ msgstr "Ak chcete ukončiť režim príkazového riadka, stlačte ESC"
 msgid ""
 "To keep both versions of the full note, click \"Keep both versions\" instead."
 msgstr ""
+"Ak chcete zachovať obe verzie úplnej poznámky, kliknite namiesto toho na "
+"„Ponechať obe verzie“."
 
 #: packages/app-desktop/gui/NoteList/utils/canManuallySortNotes.ts:10
 msgid ""
@@ -9821,6 +9896,8 @@ msgid ""
 "To upload them, run \"%s\". Only do this if you use published notes or "
 "unencrypted shared notebooks."
 msgstr ""
+"Ak ich chcete nahrať, spustite príkaz „%s“. Urobte to len v prípade, že "
+"používate zverejnené poznámky alebo nezašifrované zdieľané zápisníky."
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:618
 msgid ""
@@ -10015,9 +10092,9 @@ msgstr "Nie je možné zdieľať údaje poznámky. Dôvod: %s"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:233
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:230
-#, fuzzy
 msgid "Unable to sync: Invalid public-private key pair."
-msgstr "Pár verejného a súkromného kľúča:"
+msgstr ""
+"Synchronizácia sa nepodarila: Neplatný pár verejného a súkromného kľúča."
 
 #: packages/app-desktop/gui/ConfigScreen/controls/AiIndexStatus.tsx:16
 msgid "Unavailable on this platform"
@@ -10067,9 +10144,8 @@ msgstr ""
 "verziu"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:215
-#, fuzzy
 msgid "Unknown key format"
-msgstr "Neznáma platforma"
+msgstr "Neznámy formát kľúča"
 
 #: packages/app-mobile/utils/getVersionInfoText.ts:28
 msgid "Unknown platform"
@@ -10080,6 +10156,9 @@ msgid ""
 "Unknown public key format. The key may have been created by a newer version "
 "of Joplin. Update Joplin or regenerate the key pair."
 msgstr ""
+"Neznámy formát verejného kľúča. Kľúč bol pravdepodobne vytvorený novšou "
+"verziou aplikácie Joplin. Aktualizujte aplikáciu Joplin alebo znovu "
+"vygenerujte pár kľúčov."
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:42
 msgid "Unknown size"
@@ -10092,9 +10171,8 @@ msgid "Unlock"
 msgstr "Odomknúť"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:70
-#, fuzzy
 msgid "Unlock notes"
-msgstr "Odomknúť šifrované poznámky"
+msgstr "Odomknúť poznámky"
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:108
 msgid "Unordered list"
@@ -10150,9 +10228,8 @@ msgid "Unsupported image type: %s"
 msgstr "Nepodporovaný typ obrázka: %s"
 
 #: packages/lib/services/e2ee/utils.ts:418
-#, fuzzy
 msgid "Unsupported key format"
-msgstr "Nepodporovaný odkaz alebo správa: %s"
+msgstr "Nepodporovaný formát kľúča"
 
 #: packages/app-desktop/gui/NoteRevisionViewer.tsx:198
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/openItem.ts:55
@@ -10168,9 +10245,8 @@ msgstr ""
 "Chyba: %s"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/usePrintToCallback.ts:69
-#, fuzzy
 msgid "Unsupported print target: %s"
-msgstr "Nepodporovaný typ obrázka: %s"
+msgstr "Nepodporovaný cieľ tlače: %s"
 
 #: packages/lib/services/e2ee/ppk/ppk.ts:75
 msgid ""
@@ -10285,7 +10361,7 @@ msgstr "Zväčšiť kapacitu na 100 GB"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:319
 msgid "Upload changes to notebooks shared without encryption?"
-msgstr ""
+msgstr "Nahrať zmeny do zdieľaných zápisníkov bez šifrovania?"
 
 #: packages/app-mobile/components/CameraView/CameraView.web.tsx:45
 msgid "Upload photo"
@@ -10316,9 +10392,8 @@ msgstr ""
 "TODO_CHECKED (pre úlohy), TITLE"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:44
-#, fuzzy
 msgid "Use my version"
-msgstr "Nová verzia: %s"
+msgstr "Použiť moju verziu"
 
 #: packages/app-mobile/components/screens/Notes/Notes.tsx:113
 msgid "Use own sort order"
@@ -10349,7 +10424,7 @@ msgstr "Použiť starší editor Markdown"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:119
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:120
 msgid "Use this title"
-msgstr ""
+msgstr "Použiť tento názov"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:571
 msgid ""
@@ -10419,7 +10494,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:24
 msgid "Verify public key"
-msgstr ""
+msgstr "Overiť verejný kľúč"
 
 #: packages/app-mobile/components/biometrics/biometricAuthenticate.ts:9
 msgid "Verify your identity"
@@ -10469,6 +10544,8 @@ msgstr "Zobrazuje sa"
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:102
 msgid "Viewing a public key fingerprint requires a recent version of Joplin."
 msgstr ""
+"Na zobrazenie odtlačku verejného kľúča je potrebná najnovšia verzia "
+"aplikácie Joplin."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2015
 msgid "Vim"
@@ -10513,9 +10590,8 @@ msgid "Warning:"
 msgstr "Upozornenie:"
 
 #: packages/app-mobile/components/screens/encryption-config.tsx:424
-#, fuzzy
 msgid "Warning: "
-msgstr "Upozornenie:"
+msgstr "Upozornenie: "
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:319
 msgid "Warning: not all resources shown for performance reasons (limit: %s)."
@@ -10531,6 +10607,11 @@ msgid ""
 "if the correct password is used. Are you sure you want to continue without "
 "migrating the remaining notes?"
 msgstr ""
+"Upozornenie: Poznámky, ktoré sú stále uzamknuté aktuálnym uzamykacím kľúčom, "
+"sa stanú natrvalo nečitateľnými. Pred pokračovaním odporúčame najskôr "
+"exportovať všetky poznámky z tohto zariadenia ako zálohu vo formáte JEX, "
+"ktorú bude možné neskôr opäť importovať, ak zadáte správne heslo. Naozaj "
+"chcete pokračovať bez presunu zostávajúcich poznámok?"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/EnablePluginSupportPage.tsx:116
 msgid "We have a system for reporting and removing problematic plugins."
@@ -10651,6 +10732,9 @@ msgid ""
 "yellow sections which have not been accepted will be discarded upon "
 "completion. Click \"Finish\" to complete resolution."
 msgstr ""
+"Ak zostanú nejaké sekcie, zachovajú sa len modré sekcie, zatiaľ čo všetky "
+"zostávajúce žlté sekcie, ktoré neboli prijaté, budú po dokončení odstránené. "
+"Kliknutím na tlačidlo „Dokončiť“ dokončíte vyriešenie."
 
 #: packages/lib/models/settings/builtInMetadata.ts:2429
 msgid ""
@@ -10658,10 +10742,14 @@ msgid ""
 "are usually merged automatically. In rare cases, automatic merging may "
 "result in duplicated content or formatting changes"
 msgstr ""
+"Ak sa tá istá poznámka upravuje na dvoch zariadeniach, zmeny vykonané v "
+"rôznych riadkoch sa zvyčajne automaticky zlúčia. V ojedinelých prípadoch "
+"môže automatické zlúčenie viesť k zdvojenému obsahu alebo k zmenám "
+"formátovania"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:198
 msgid "Will be uploaded on the next sync"
-msgstr ""
+msgstr "Bude nahraté pri najbližšej synchronizácii"
 
 #: packages/app-desktop/ElectronAppWrapper.ts:320
 msgid "Window unresponsive."
@@ -10685,6 +10773,8 @@ msgid ""
 "Yellow section - content from your version on this device. Click \"Use my "
 "version\" to keep it."
 msgstr ""
+"Žltá sekcia – obsah z vašej verzie na tomto zariadení. Kliknutím na „Použiť "
+"moju verziu“ si ju ponecháte."
 
 #: packages/lib/models/settings/builtInMetadata.ts:97
 msgid "yes"
@@ -10754,6 +10844,8 @@ msgid ""
 "You confirmed on this device that this fingerprint matches what's shown in "
 "%s's app."
 msgstr ""
+"Na tomto zariadení ste potvrdili, že tento odtlačok zodpovedá tomu, čo sa "
+"zobrazuje v aplikácii %s."
 
 #: packages/app-mobile/components/NoteList.tsx:98
 msgid "You currently have no notebooks."
@@ -10801,6 +10893,8 @@ msgid ""
 "You're reviewing changes between your copy of this note and the latest "
 "synced version. Some changes may have been merged automatically."
 msgstr ""
+"Kontrolujete zmeny medzi vašou kópiou tejto poznámky a najnovšou "
+"synchronizovanou verziou. Niektoré zmeny sa mohli automaticky zlúčiť."
 
 #: packages/app-desktop/gui/JoplinCloudConfigScreen.tsx:55
 #: packages/app-mobile/components/screens/ConfigScreen/JoplinCloudConfig.tsx:70
@@ -10844,12 +10938,17 @@ msgid ""
 "\"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > "
 "Synchronisation."
 msgstr ""
+"Vaše poznámky sú chránené end-to-end šifrovaním. Ak chcete poznámky "
+"zverejniť, aktivujte v nastaveniach v časti „Synchronizácia“ možnosť "
+"„Povoliť nešifrované nahrávanie, keď je zapnuté end-to-end šifrovanie“."
 
 #: packages/app-cli/app/command-publish.ts:48
 msgid ""
 "Your notes are protected by end-to-end encryption. To publish notes, run "
 "\"%s\"."
 msgstr ""
+"Vaše poznámky sú chránené end-to-end šifrovaním. Ak chcete poznámky "
+"zverejniť, spustite „%s“."
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:465
 msgid "Your password is needed to decrypt some of your data."
