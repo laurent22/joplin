@@ -89,6 +89,34 @@ describe('models/Setting', () => {
 		expect(Setting.value('myCustom')).toBe('123');
 	}));
 
+	it('should preserve a stored setting registered during a keychain write', async () => {
+		const registerSetting = () => Setting.registerSetting('myCustom', {
+			public: true,
+			value: 'default',
+			type: Setting.TYPE_STRING,
+			storage: SettingStorage.Database,
+		});
+
+		await registerSetting();
+		Setting.setValue('myCustom', 'saved');
+		await Setting.saveAll();
+		await Setting.reset();
+		await Setting.load();
+
+		Setting.setValue('encryption.masterPassword', 'test');
+		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockImplementationOnce(async () => {
+			await registerSetting();
+			return true;
+		});
+		try {
+			await Setting.saveAll();
+			expect(setPassword).toHaveBeenCalled();
+			expect((await Setting.loadOne('myCustom')).value).toBe('saved');
+		} finally {
+			setPassword.mockRestore();
+		}
+	});
+
 	it.each([SettingStorage.Database, SettingStorage.File])('should not clear old custom settings if not registered immediately', (async (storage) => {
 		// In general the following should work:
 		//
