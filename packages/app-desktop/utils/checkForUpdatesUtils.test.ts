@@ -1,4 +1,4 @@
-import { extractVersionInfo, Release, Platform, Architecture, GitHubRelease, handleReleaseResponseError, isPlatformSupported, SupportedPlatforms, supportedPlatformsAssetName, filterUnsupportedReleases } from './checkForUpdatesUtils';
+import { extractVersionInfo, Release, Platform, Architecture, GitHubRelease, handleReleaseResponseError, filterUnsupportedReleases, isReleaseSupported } from './checkForUpdatesUtils';
 import { releases1, releases2 } from './checkForUpdatesUtilsTestData';
 
 describe('checkForUpdatesUtils', () => {
@@ -157,68 +157,41 @@ describe('checkForUpdatesUtils', () => {
 		expect(() => handleReleaseResponseError(status, body)).toThrow(expectedError);
 	});
 
-	const macOs13Only: SupportedPlatforms = {
-		darwin: { minOsVersion: '13.0.0', arch: ['x64', 'arm64'] },
-		win32: { minOsVersion: '10.0.0', arch: ['x64', 'arm64'] },
-		linux: {},
-	};
-
-	test.each([
-		['darwin', 'arm64', '13.6.1', true],
-		['darwin', 'x64', '12.7.6', false],
-		['win32', 'ia32', '10.0.19045', false],
-		['win32', 'x64', '10.0.22631', true],
-		['linux', 'ia32', '6.8.0', true],
-	] as const)('isPlatformSupported should return the expected result for %s %s %s', (platform, arch, osVersion, expected) => {
-		expect(isPlatformSupported(macOs13Only, { platform, arch, osVersion })).toBe(expected);
-	});
-
-	const macOs12AndNewer: SupportedPlatforms = {
-		...macOs13Only,
-		darwin: { minOsVersion: '12.0.0', arch: ['x64', 'arm64'] },
-	};
-
-	const dataUrlPrefix = 'data:application/json,';
-	const makeRelease = (version: string, supportedPlatforms: SupportedPlatforms|null, prerelease = false): GitHubRelease => ({
+	const makeRelease = (version: string, supportedPlatformsAssetName: string|null): GitHubRelease => ({
 		tag_name: `v${version}`,
-		prerelease,
+		prerelease: false,
 		body: '',
 		html_url: `https://example.com/${version}`,
-		assets: supportedPlatforms ? [{ name: supportedPlatformsAssetName, browser_download_url: `${dataUrlPrefix}${JSON.stringify(supportedPlatforms)}` }] : [],
+		assets: supportedPlatformsAssetName ? [{ name: supportedPlatformsAssetName, browser_download_url: '' }] : [],
 	});
-	const singleUnsupportedSeries = [
-		makeRelease('3.8.2', macOs13Only, true),
-		makeRelease('3.7.11', null),
-		makeRelease('3.8.1', macOs13Only),
-		makeRelease('3.8.0', macOs13Only),
-		makeRelease('3.7.10', null),
-	];
-	const droppedMidSeries = [
-		makeRelease('3.9.0', macOs13Only),
-		makeRelease('3.8.2', macOs13Only),
-		makeRelease('3.8.1', macOs12AndNewer),
-		makeRelease('3.7.11', macOs12AndNewer),
-	];
+	const macOs12AndNewer = 'supported-platforms_darwin-min12.0.0-Ax64-Aarm64_win32-min10.0.0-Ax64-Aia32-Aarm64_linux.json';
+	const macOs13AndNewer = 'supported-platforms_darwin-min13.0.0-Ax64-Aarm64_win32-min10.0.0-Ax64-Aarm64_linux.json';
 
 	test.each([
-		{ description: 'stable releases only', releases: singleUnsupportedSeries, osVersion: '12.7.6', currentVersion: '3.7.10', includePreReleases: false, expectedUnsupported: ['v3.8.2', 'v3.8.1', 'v3.8.0'], expectedFetches: 1 },
-		{ description: 'including pre-releases', releases: singleUnsupportedSeries, osVersion: '12.7.6', currentVersion: '3.7.10', includePreReleases: true, expectedUnsupported: ['v3.8.2', 'v3.8.1', 'v3.8.0'], expectedFetches: 1 },
-		{ description: 'current version is in the unsupported series', releases: singleUnsupportedSeries, osVersion: '12.7.6', currentVersion: '3.8.0', includePreReleases: false, expectedUnsupported: ['v3.8.2', 'v3.8.1', 'v3.8.0'], expectedFetches: 1 },
-		{ description: 'latest release is supported', releases: singleUnsupportedSeries, osVersion: '13.6.1', currentVersion: '3.7.10', includePreReleases: true, expectedUnsupported: [], expectedFetches: 1 },
-		// 3.8.1 supports macOS 12, but is skipped because support is only checked for the latest release in each series
-		{ description: 'multiple unsupported series, with support dropped mid-series', releases: droppedMidSeries, osVersion: '12.7.6', currentVersion: '3.7.10', includePreReleases: false, expectedUnsupported: ['v3.9.0', 'v3.8.2', 'v3.8.1'], expectedFetches: 3 },
-	])('filterUnsupportedReleases should skip each minor series that has an unsupported latest release ($description)', async ({ releases, osVersion, currentVersion, includePreReleases, expectedUnsupported, expectedFetches }) => {
-		const fetchJson = jest.fn(async (url: string) => JSON.parse(url.substring(dataUrlPrefix.length)));
-		const { supportedReleases, unsupportedReleases } = await filterUnsupportedReleases(releases, {
-			includePreReleases,
-			currentVersion,
-			systemInfo: { platform: 'darwin', arch: 'x64', osVersion },
-			fetchJson,
-		});
+		['OS version is new enough', macOs12AndNewer, 'darwin', 'arm64', '12.7.6', true],
+		['OS version is too old', macOs13AndNewer, 'darwin', 'x64', '12.7.6', false],
+		['OS version has a build number', macOs12AndNewer, 'win32', 'ia32', '10.0.19045', true],
+		['architecture is not listed', macOs13AndNewer, 'win32', 'ia32', '10.0.19045', false],
+		['platform has no requirements', macOs12AndNewer, 'linux', 'arm64', '6.8.0', true],
+		['platform is not listed', 'supported-platforms_darwin2-min12.0.0_linux.json', 'darwin', 'arm64', '15.0.0', false],
+		['platform has no architecture requirements', 'supported-platforms_darwin-min12.0.0.json', 'darwin', 'arm64', '12.7.6', true],
+		['requirement is not recognised', 'supported-platforms_linux-Ax64-minGLIBC9.0.json', 'linux', 'x64', '6.8.0', true],
+		['minimum OS version is invalid', 'supported-platforms_darwin-minInvalid-Ax64.json', 'darwin', 'x64', '12.7.6', true],
+		['name has no platform information', 'supported-platforms.json', 'darwin', 'arm64', '15.0.0', false],
+		['asset is missing', null, 'darwin', 'arm64', '12.7.6', true],
+	] as const)('isReleaseSupported should return the expected result when the %s (%s, %s %s %s)', (_description, assetName, platform, arch, osVersion, expected) => {
+		expect(isReleaseSupported(makeRelease('3.8.0', assetName), { platform, arch, osVersion })).toBe(expected);
+	});
 
-		expect(unsupportedReleases.map(r => r.tag_name)).toEqual(expectedUnsupported);
-		expect(supportedReleases.map(r => r.tag_name)).toEqual(releases.map(r => r.tag_name).filter(tag => !expectedUnsupported.includes(tag)));
-		// At most one request per minor series, stopping at the first supported release or the current version
-		expect(fetchJson).toHaveBeenCalledTimes(expectedFetches);
+	test('filterUnsupportedReleases should keep all supported releases, including when support is dropped mid-series', () => {
+		const releases = [
+			makeRelease('3.8.2', macOs13AndNewer),
+			makeRelease('3.7.11', null),
+			makeRelease('3.8.1', macOs12AndNewer),
+		];
+		const { supportedReleases, unsupportedReleases } = filterUnsupportedReleases(releases, { platform: 'darwin', arch: 'x64', osVersion: '12.7.6' });
+
+		expect(supportedReleases.map(r => r.tag_name)).toEqual(['v3.7.11', 'v3.8.1']);
+		expect(unsupportedReleases.map(r => r.tag_name)).toEqual(['v3.8.2']);
 	});
 });

@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron';
+import { BrowserWindow } from 'electron';
 import { autoUpdater, UpdateInfo } from 'electron-updater';
 import path = require('path');
 import Logger, { LoggerWrapper } from '@joplin/utils/Logger';
@@ -80,12 +80,7 @@ export default class AutoUpdaterService implements AutoUpdaterServiceInterface {
 	};
 
 	public fetchLatestRelease = async (includePreReleases: boolean): Promise<GitHubRelease> => {
-		const { supportedReleases, unsupportedReleases } = await filterUnsupportedReleases(await this.fetchReleases(includePreReleases), {
-			includePreReleases,
-			currentVersion: app.getVersion(),
-			systemInfo: currentSystemInfo(),
-			fetchJson: this.fetchJson,
-		});
+		const { supportedReleases, unsupportedReleases } = filterUnsupportedReleases(await this.fetchReleases(includePreReleases), currentSystemInfo());
 		if (unsupportedReleases.length) {
 			this.logger_.info(`Skipping releases not supported on this system: ${unsupportedReleases.map(r => r.tag_name).join(', ')}`);
 		}
@@ -117,12 +112,6 @@ export default class AutoUpdaterService implements AutoUpdaterServiceInterface {
 
 		return asset.browser_download_url;
 	}
-
-	private fetchJson = async (url: string): Promise<unknown> => {
-		const response = await fetch(url);
-		if (!response.ok) throw new Error(`Could not fetch ${url} (${response.status})`);
-		return response.json();
-	};
 
 	private fetchReleases = async (includePreReleases: boolean): Promise<GitHubRelease[]> => {
 		const response = await fetch(releasesLink);

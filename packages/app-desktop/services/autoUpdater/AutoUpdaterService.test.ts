@@ -5,7 +5,6 @@ import { BrowserWindow } from 'electron';
 
 jest.mock('electron', () => ({
 	BrowserWindow: jest.fn(),
-	app: { getVersion: () => '3.0.0' },
 }));
 
 jest.mock('electron-updater', () => {

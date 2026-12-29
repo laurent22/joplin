@@ -141,15 +141,14 @@ export const extractVersionInfo = (releases: GitHubRelease[], platform: Platform
 	return output;
 };
 
-export const supportedPlatformsAssetName = 'supported-platforms.json';
+// The requirements are in the asset's name, so that they can be read from the release list without additional requests.
+// For example: supported-platforms_darwin-min12.0.0-Ax64-Aarm64_win32-min10.0.0-Ax64-Aia32-Aarm64_linux.json
+const supportedPlatformsAssetPrefix = 'supported-platforms';
 
-export interface PlatformRequirements {
+interface PlatformRequirements {
 	minOsVersion?: string;
 	arch?: Architecture[];
 }
-
-// Published as a release asset. Releases without it are assumed to support every platform.
-export type SupportedPlatforms = Partial<Record<Platform, PlatformRequirements>>;
 
 export interface SystemInfo {
 	platform: Platform;
@@ -164,62 +163,57 @@ export const currentSystemInfo = (): SystemInfo => ({
 	osVersion: process.getSystemVersion(),
 });
 
-export const isPlatformSupported = (supportedPlatforms: SupportedPlatforms, { platform, arch, osVersion }: SystemInfo) => {
-	const platformInfo = supportedPlatforms[platform];
-	if (!platformInfo) return false;
-	if (platformInfo.arch && !platformInfo.arch.includes(arch)) return false;
-	if (platformInfo.minOsVersion) {
+// `parts` is what follows the platform name, e.g. ['min12.0.0', 'Ax64', 'Aarm64']. Unknown parts are ignored:
+// Otherwise, adding a new type of requirement would block updates for everyone on the platform.
+const parsePlatformRequirements = (parts: string[]) => {
+	const requirements: PlatformRequirements = {};
+	for (const part of parts) {
+		if (/^min\d/.test(part)) {
+			const version = semver.coerce(part.substring(3));
+			// Joplin currently only supports comparing versions that can be interpreted as semver
+			if (version) {
+				requirements.minOsVersion = version.toString();
+			}
+		} else if (part.startsWith('A')) {
+			requirements.arch ??= [];
+			requirements.arch.push(part.substring(1) as Architecture);
+		}
+	}
+	return requirements;
+};
+
+const requirementsFromAssetName = (assetName: string, platform: Platform) => {
+	const segments = assetName.replace(/\.json$/, '').split('_').slice(1).map(segment => segment.split('-'));
+	const platformSegment = segments.find(([name]) => name === platform);
+	return platformSegment ? parsePlatformRequirements(platformSegment.slice(1)) : null;
+};
+
+const meetsRequirements = (requirements: PlatformRequirements, { arch, osVersion }: SystemInfo) => {
+	if (requirements.arch && !requirements.arch.includes(arch)) return false;
+	if (requirements.minOsVersion) {
 		// semver.coerce: Robustness, to handle the case where the platform osVersion is not valid semver (e.g. something like 11.1.2.3.4-test).
-		if (semver.gt(semver.coerce(platformInfo.minOsVersion), semver.coerce(osVersion))) {
+		if (semver.gt(semver.coerce(requirements.minOsVersion), semver.coerce(osVersion))) {
 			return false;
 		}
 	}
 	return true;
 };
 
-type FetchJson = (url: string)=> Promise<unknown>;
-
-const fetchSupportedPlatforms = async (release: GitHubRelease, fetchJson: FetchJson) => {
-	const asset = release.assets.find(asset => asset.name === supportedPlatformsAssetName);
-	if (!asset) return null;
-
-	const data = await fetchJson(asset.browser_download_url);
-	if (!data || typeof data !== 'object') throw new Error(`Invalid ${supportedPlatformsAssetName} in release ${release.tag_name}`);
-	return data as SupportedPlatforms;
+// Releases without the asset are assumed to support every platform. Platforms not listed in the asset's name are
+// unsupported, so renaming a platform's segment prevents older clients from being offered a release.
+export const isReleaseSupported = (release: GitHubRelease, systemInfo: SystemInfo) => {
+	return release.assets
+		.filter(asset => asset.name.startsWith(supportedPlatformsAssetPrefix))
+		.every(asset => {
+			const requirements = requirementsFromAssetName(asset.name, systemInfo.platform);
+			return !!requirements && meetsRequirements(requirements, systemInfo);
+		});
 };
 
-interface FilterUnsupportedReleasesOptions {
-	includePreReleases: boolean;
-	currentVersion: string;
-	systemInfo: SystemInfo;
-	fetchJson: FetchJson;
-}
-
-// Only removes releases newer than the latest supported one, so that users on a platform dropped by a
-// newer version are still offered updates (e.g. security fixes) to an older release branch.
-export const filterUnsupportedReleases = async (releases: GitHubRelease[], { includePreReleases, currentVersion, systemInfo, fetchJson }: FilterUnsupportedReleasesOptions) => {
-	const candidates = releases
-		.filter(release => includePreReleases || !release.prerelease)
-		.sort((a, b) => semver.rcompare(a.tag_name, b.tag_name));
-
-	const getMajorMinorFromRelease = (release: GitHubRelease) => getMajorMinorTagName(release.tag_name ?? '');
-	type MajorMinorTag = string;
-	const unsupportedSeries = new Set<MajorMinorTag>();
-	for (const release of candidates) {
-		const majorMinor = getMajorMinorFromRelease(release);
-		if (unsupportedSeries.has(majorMinor)) continue;
-		if (semver.lte(release.tag_name, currentVersion)) break;
-
-		const supportedPlatforms = await fetchSupportedPlatforms(release, fetchJson);
-		if (!supportedPlatforms || isPlatformSupported(supportedPlatforms, systemInfo)) break;
-		unsupportedSeries.add(majorMinor);
-	}
-
-	return {
-		supportedReleases: releases.filter(release => !unsupportedSeries.has(getMajorMinorFromRelease(release))),
-		unsupportedReleases: releases.filter(release => unsupportedSeries.has(getMajorMinorFromRelease(release))),
-	};
-};
+export const filterUnsupportedReleases = (releases: GitHubRelease[], systemInfo: SystemInfo) => ({
+	supportedReleases: releases.filter(release => isReleaseSupported(release, systemInfo)),
+	unsupportedReleases: releases.filter(release => !isReleaseSupported(release, systemInfo)),
+});
 
 export const handleReleaseResponseError = (status: number, responseText: string): never => {
 	if ((status === 403 || status === 429) && responseText.toLowerCase().includes('rate limit')) {

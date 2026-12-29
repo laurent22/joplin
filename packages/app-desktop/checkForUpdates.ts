@@ -36,12 +36,6 @@ async function fetchLatestReleases() {
 	return (await response.json()) as GitHubRelease[];
 }
 
-async function fetchJson(url: string) {
-	const response = await shim.fetch(url);
-	if (!response.ok) throw new Error(`Could not fetch ${url} (${response.status})`);
-	return response.json();
-}
-
 export async function isReleaseVersion(version: string): Promise<boolean | null> {
 	const releases = await fetchLatestReleases();
 	const release = releases.find(release => release.tag_name === `v${version}`);
@@ -91,12 +85,7 @@ export default async function checkForUpdates(inBackground: boolean, parentWindo
 	logger.info(`Checking with options ${JSON.stringify(options)}`);
 
 	try {
-		const { supportedReleases, unsupportedReleases } = await filterUnsupportedReleases(await fetchLatestReleases(), {
-			includePreReleases: !!options.includePreReleases,
-			currentVersion: packageInfo.version,
-			systemInfo: currentSystemInfo(),
-			fetchJson,
-		});
+		const { supportedReleases, unsupportedReleases } = filterUnsupportedReleases(await fetchLatestReleases(), currentSystemInfo());
 		if (unsupportedReleases.length) {
 			logger.info(`Skipping releases not supported on this system: ${unsupportedReleases.map(r => r.tag_name).join(', ')}`);
 		}
