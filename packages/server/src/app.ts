@@ -393,7 +393,7 @@ async function main() {
 
 		appLogger().info(`Call this for testing: \`curl ${config().apiBaseUrl}/api/ping\``);
 
-		app.listen(config().port);
+		app.listen(config().port, config().APP_BIND_ADDRESS || undefined);
 	}
 
 	if (runCommandAndExitApp) process.exit(0);

@@ -160,6 +160,20 @@ describe('e2ee/utils', () => {
 		await expectThrow(async () => updateMasterPassword('wrong', masterPassword1));
 	});
 
+	it('should tell which key failed when the master password cannot be changed', async () => {
+		const masterPassword = '111111';
+		Setting.setValue('encryption.masterPassword', masterPassword);
+		setPpk(await generateKeyPair(encryptionService(), masterPassword));
+		const validKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword));
+		const otherPasswordKey = await MasterKey.save(await encryptionService().generateMasterKey('333333'));
+
+		await expect(updateMasterPassword(masterPassword, '222222')).rejects.toThrow(`Key ${otherPasswordKey.id} could not be reencrypted`);
+
+		expect(Setting.value('encryption.masterPassword')).toBe(masterPassword);
+		expect(await ppkPasswordIsValid(encryptionService(), localSyncInfo().ppk, masterPassword)).toBe(true);
+		expect(await encryptionService().checkMasterKeyPassword(await MasterKey.load(validKey.id), masterPassword)).toBe(true);
+	});
+
 	it('should decrypt lazily-loaded keys successfully after changing the master password', async () => {
 		const masterPassword1 = '111111';
 		const masterPassword2 = '222222';
