@@ -10,6 +10,12 @@ Multi-Factor Authentication (MFA), also known as Two Factor Authentication (2FA)
 - Click the link to **Enable Multi-Factor Authentication**
 - Follow the instructions shown in the page
 
+## Using MFA with passkeys
+
+If you log in with a [passkey](https://github.com/laurent22/joplin/blob/dev/readme/apps/passkeys.md), you won't be asked for an authentication code.
+
+Enabling MFA removes any passkeys you have already added, so if you want to use both, enable MFA first and then add your passkeys.
+
 ## How to disable MFA
 
 - [Access your profile](https://joplincloud.com/users/me)

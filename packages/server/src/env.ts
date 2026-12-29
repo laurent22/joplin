@@ -53,9 +53,10 @@ const defaultEnvValues: EnvVariables = {
 	// When disabled they must use the browser login. Web UI login is not affected
 	API_EMAIL_LOGIN_ENABLED: true,
 
-	// Lets users log in to the web UI with a passkey. When disabled, existing passkeys are kept but cannot be used.
+	// Lets users log in to the web UI with a passkey. Disabled by default because the apps cannot use them with Joplin
+	// Server, only with Joplin Cloud. When disabled, existing passkeys are kept but cannot be used.
 	// They also require LOCAL_AUTH_ENABLED, and APP_BASE_URL to be an HTTPS URL with a domain name, or localhost
-	PASSKEYS_ENABLED: true,
+	PASSKEYS_ENABLED: false,
 
 	// ==================================================
 	// URL config

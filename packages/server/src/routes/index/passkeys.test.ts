@@ -71,6 +71,7 @@ describe('index/passkeys', () => {
 	beforeAll(async () => {
 		await beforeAllDb('index_passkeys', {
 			envValues: {
+				PASSKEYS_ENABLED: 'true',
 				MFA_ENCRYPTION_KEY: 'b73e50cd8970ed5eefb980d860c8406eb8f6519a90ce9c8f9f2b2b73661a5ab21',
 			},
 		});

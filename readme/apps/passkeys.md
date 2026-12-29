@@ -1,6 +1,8 @@
 # Passkeys
 
-A passkey lets you log in to the Joplin Cloud or Joplin Server website with your fingerprint, face or device PIN, instead of your password. You also won't be asked for a [multi-factor authentication](https://github.com/laurent22/joplin/blob/dev/readme/apps/mfa.md) code, since a passkey already requires both your device and a way to unlock it.
+A passkey lets you log in to [Joplin Cloud](https://joplincloud.com) with your fingerprint, face or device PIN, instead of your password. You also won't be asked for a [multi-factor authentication](https://github.com/laurent22/joplin/blob/dev/readme/apps/mfa.md) code, since a passkey already requires both your device and a way to unlock it.
+
+Passkeys are currently only supported on Joplin Cloud.
 
 ## How to add a passkey
 
@@ -30,16 +32,4 @@ All your passkeys are removed when your password is changed or reset, and when y
 
 ## Connecting the Joplin applications
 
-With Joplin Cloud, the applications open the website for you to log in, so you can use a passkey there.
-
-With a self-hosted Joplin Server, the applications still need your email and password. Passkeys can only be used to log in to the website.
-
-## Self-hosting Joplin Server
-
-Passkeys are enabled by default. To turn them off, set `PASSKEYS_ENABLED=false`. Existing passkeys are then kept but cannot be used, and they work again if you turn the feature back on.
-
-Also note that:
-
-- `APP_BASE_URL` must start with `https://` and use a domain name. Browsers do not support passkeys on a plain `http://` address, or on an IP address. The only exception is `http://localhost`.
-- Passkeys are tied to the domain name. If you change it, existing passkeys will stop working, and users will need to log in with their password and add new ones.
-- Passkeys are not available to users who log in through LDAP or SAML, nor when `LOCAL_AUTH_ENABLED` is off.
+The applications open the Joplin Cloud website for you to log in, so you can use a passkey there.
