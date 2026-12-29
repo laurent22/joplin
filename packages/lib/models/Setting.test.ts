@@ -127,8 +127,8 @@ describe('models/Setting', () => {
 		if (registered) await registerSetting();
 
 		let valueAfterFirstSave: unknown;
-		let startWrite!: () => void;
-		let finishWrite!: (success: boolean) => void;
+		let startWrite!: ()=> void;
+		let finishWrite!: (success: boolean)=> void;
 		const writeStarted = new Promise<void>(resolve => { startWrite = resolve; });
 		const pendingWrite = new Promise<boolean>(resolve => { finishWrite = resolve; });
 		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockResolvedValue(true).mockImplementationOnce(() => {
