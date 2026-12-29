@@ -86,7 +86,7 @@ By default, the Joplin Server port is published on all network interfaces, so cl
 
 - If the reverse proxy is installed directly on the same machine, publish the port as `127.0.0.1:22300:22300`, either with the `-p` option or under `ports` in the docker compose file.
 - If the reverse proxy runs in a Docker container, connect both containers to the same Docker network and do not publish the Joplin Server port.
-- If you use `--net=host`, Docker ignores published ports, so block external access to the port with a firewall.
+- If you use `--net=host`, or run the server without Docker, set `APP_BIND_ADDRESS=127.0.0.1` in the .env file. Do not set it when publishing the port with `-p` or `ports`, as the server would no longer be accessible from outside the container.
 
 ## Setup storage
 

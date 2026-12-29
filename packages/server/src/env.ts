@@ -16,6 +16,7 @@ const defaultEnvValues: EnvVariables = {
 
 	APP_NAME: 'Joplin Server',
 	APP_PORT: 22300,
+	APP_BIND_ADDRESS: '', // Leave empty to listen on all network interfaces
 	SIGNUP_ENABLED: false,
 	TERMS_ENABLED: false,
 	ACCOUNT_TYPES_ENABLED: false,
@@ -207,6 +208,7 @@ const defaultEnvValues: EnvVariables = {
 export interface EnvVariables {
 	APP_NAME: string;
 	APP_PORT: number;
+	APP_BIND_ADDRESS: string;
 	SIGNUP_ENABLED: boolean;
 	TERMS_ENABLED: boolean;
 	ACCOUNT_TYPES_ENABLED: boolean;
