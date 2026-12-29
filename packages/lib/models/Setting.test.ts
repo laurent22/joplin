@@ -117,25 +117,41 @@ describe('models/Setting', () => {
 		expect(Setting.value('sync.target')).toBe(9);
 	});
 
-	it('should preserve updates to entries read after a pending keychain write', async () => {
-		const registerSetting = await prepareStoredSetting(SettingStorage.Database);
+	it.each([
+		{ storage: SettingStorage.Database, registered: true, registerDuringSave: false },
+		{ storage: SettingStorage.Database, registered: true, registerDuringSave: true },
+		{ storage: SettingStorage.File, registered: false, registerDuringSave: true },
+	])('should save overlapping updates in order (%j)', async ({ storage, registered, registerDuringSave }) => {
+		const registerSetting = await prepareStoredSetting(storage);
 		Setting.setValue('encryption.masterPassword', 'test');
-		await registerSetting();
+		if (registered) await registerSetting();
 
+		let startWrite!: () => void;
 		let finishWrite!: (success: boolean) => void;
+		const writeStarted = new Promise<void>(resolve => { startWrite = resolve; });
 		const pendingWrite = new Promise<boolean>(resolve => { finishWrite = resolve; });
-		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockResolvedValue(true).mockReturnValueOnce(pendingWrite);
+		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockResolvedValue(true).mockImplementationOnce(() => {
+			startWrite();
+			return pendingWrite;
+		});
 		try {
 			const firstSave = Setting.saveAll();
-			expect(setPassword).toHaveBeenCalled();
+			await writeStarted;
+			if (registerDuringSave) await registerSetting();
 			Setting.setValue('myCustom', 'new');
-			await Setting.saveAll();
-			expect((await Setting.loadOne('myCustom')).value).toBe('new');
+			const secondSave = Setting.saveAll();
+			await new Promise<void>(resolve => setImmediate(resolve));
+			const writesBeforeRelease = setPassword.mock.calls.length;
 
 			finishWrite(true);
-			await firstSave;
-			expect((await Setting.loadOne('myCustom')).value).toBe('new');
+			await Promise.all([firstSave, secondSave]);
+			expect(writesBeforeRelease).toBe(1);
+			await Setting.reset();
+			await Setting.load();
+			await registerSetting();
+			expect(Setting.value('myCustom')).toBe('new');
 		} finally {
+			finishWrite(true);
 			setPassword.mockRestore();
 		}
 	});
