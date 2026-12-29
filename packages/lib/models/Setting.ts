@@ -1118,7 +1118,10 @@ class Setting extends BaseModel {
 	}
 
 	private static async getFileValuesAndDbUpdateQueries() {
-		const keys = this.keys();
+		// Registration exposes a key before its value has loaded. Only replace entries
+		// in this snapshot, even if more settings load during a keychain write.
+		const cache = this.cache_.map(item => ({ ...item }));
+		const keys = cache.map(item => item.key);
 
 		const valuesForFile: SettingValues = {};
 		for (const key of keys) {
@@ -1129,8 +1132,6 @@ class Setting extends BaseModel {
 		const queries = [];
 		queries.push(`DELETE FROM settings WHERE key IN ('${keys.join('\',\'')}')`);
 
-		// Plugin registration can change the cache while we await keychain writes.
-		const cache = this.cache_.map(item => ({ ...item }));
 		for (const s of cache) {
 			const valueAsString = this.valueToString(s.key, s.value);
 
