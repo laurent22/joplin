@@ -126,6 +126,7 @@ describe('models/Setting', () => {
 		Setting.setValue('encryption.masterPassword', 'test');
 		if (registered) await registerSetting();
 
+		let valueAfterFirstSave: unknown;
 		let startWrite!: () => void;
 		let finishWrite!: (success: boolean) => void;
 		const writeStarted = new Promise<void>(resolve => { startWrite = resolve; });
@@ -133,6 +134,10 @@ describe('models/Setting', () => {
 		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockResolvedValue(true).mockImplementationOnce(() => {
 			startWrite();
 			return pendingWrite;
+		}).mockImplementationOnce(async () => {
+			// The first save has finished and the second hasn't written its values yet.
+			valueAfterFirstSave = storage === SettingStorage.File ? (await loadSettingsFromFile()).myCustom : (await Setting.loadOne('myCustom')).value;
+			return true;
 		});
 		try {
 			const firstSave = Setting.saveAll();
@@ -146,6 +151,7 @@ describe('models/Setting', () => {
 			finishWrite(true);
 			await Promise.all([firstSave, secondSave]);
 			expect(writesBeforeRelease).toBe(1);
+			expect(valueAfterFirstSave).toBe('saved');
 			await Setting.reset();
 			await Setting.load();
 			await registerSetting();
