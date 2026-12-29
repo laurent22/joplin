@@ -202,18 +202,22 @@ export const filterUnsupportedReleases = async (releases: GitHubRelease[], { inc
 		.filter(release => includePreReleases || !release.prerelease)
 		.sort((a, b) => semver.rcompare(a.tag_name, b.tag_name));
 
-	const unsupported = new Set<GitHubRelease>();
+	const getMajorMinorFromRelease = (release: GitHubRelease) => getMajorMinorTagName(release.tag_name ?? '');
+	type MajorMinorTag = string;
+	const unsupportedSeries = new Set<MajorMinorTag>();
 	for (const release of candidates) {
+		const majorMinor = getMajorMinorFromRelease(release);
+		if (unsupportedSeries.has(majorMinor)) continue;
 		if (semver.lte(release.tag_name, currentVersion)) break;
 
 		const supportedPlatforms = await fetchSupportedPlatforms(release, fetchJson);
 		if (!supportedPlatforms || isPlatformSupported(supportedPlatforms, systemInfo)) break;
-		unsupported.add(release);
+		unsupportedSeries.add(majorMinor);
 	}
 
 	return {
-		supportedReleases: releases.filter(release => !unsupported.has(release)),
-		unsupportedReleases: [...unsupported],
+		supportedReleases: releases.filter(release => !unsupportedSeries.has(getMajorMinorFromRelease(release))),
+		unsupportedReleases: releases.filter(release => unsupportedSeries.has(getMajorMinorFromRelease(release))),
 	};
 };
 
