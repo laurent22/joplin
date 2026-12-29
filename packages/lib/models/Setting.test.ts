@@ -89,12 +89,12 @@ describe('models/Setting', () => {
 		expect(Setting.value('myCustom')).toBe('123');
 	}));
 
-	it('should preserve a stored setting registered during a keychain write', async () => {
+	const prepareStoredSetting = async (storage: SettingStorage) => {
 		const registerSetting = () => Setting.registerSetting('myCustom', {
 			public: true,
 			value: 'default',
 			type: Setting.TYPE_STRING,
-			storage: SettingStorage.Database,
+			storage,
 		});
 
 		await registerSetting();
@@ -102,7 +102,23 @@ describe('models/Setting', () => {
 		await Setting.saveAll();
 		await Setting.reset();
 		await Setting.load();
+		return registerSetting;
+	};
 
+	it.each([SettingStorage.Database, SettingStorage.File])('should preserve a setting while registration is loading it (storage: %d)', async storage => {
+		const registerSetting = await prepareStoredSetting(storage);
+		Setting.setValue('sync.target', 9);
+		await Promise.all([registerSetting(), Setting.saveAll()]);
+
+		await Setting.reset();
+		await Setting.load();
+		await registerSetting();
+		expect(Setting.value('myCustom')).toBe('saved');
+		expect(Setting.value('sync.target')).toBe(9);
+	});
+
+	it('should preserve a stored setting registered during a keychain write', async () => {
+		const registerSetting = await prepareStoredSetting(SettingStorage.Database);
 		Setting.setValue('encryption.masterPassword', 'test');
 		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockImplementationOnce(async () => {
 			await registerSetting();
