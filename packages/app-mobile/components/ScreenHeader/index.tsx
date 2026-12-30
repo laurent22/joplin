@@ -208,6 +208,7 @@ class ScreenHeaderComponent extends PureComponent<ScreenHeaderProps, ScreenHeade
 
 		const topIcon: TextStyle = { ...theme.icon, flex: 1, textAlignVertical: 'center', color: theme.color };
 		styleObject.topIcon = topIcon;
+		styleObject.sortIcon = { ...topIcon, fontSize: 22, lineHeight: 30 };
 
 		styleObject.backButton = { ...styleObject.iconButton };
 		styleObject.backButton.marginRight = 1;
@@ -551,10 +552,10 @@ class ScreenHeaderComponent extends PureComponent<ScreenHeaderProps, ScreenHeade
 					onPress={onPress}
 					themeId={themeId}
 
-					description={_('Sort notes by')}
-					iconName='ionicon filter'
+					description={_('Filters')}
+					iconName='fas fa-sort-amount-down'
 					contentWrapperStyle={styles.iconButton}
-					iconStyle={styles.topIcon}
+					iconStyle={styles.sortIcon}
 				/>
 			);
 		}

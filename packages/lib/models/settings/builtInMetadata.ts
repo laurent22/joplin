@@ -1159,6 +1159,20 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 			storage: SettingStorage.File,
 			isGlobal: false,
 		},
+		'notes.typeFilter': {
+			value: 'all',
+			type: SettingItemType.String,
+			isEnum: true,
+			public: false,
+			appTypes: [AppType.Mobile],
+			options: () => ({
+				all: _('All notes'),
+				note: _('Notes'),
+				todo: _('To-dos'),
+			}),
+			storage: SettingStorage.File,
+			isGlobal: true,
+		},
 		'editor.autoMatchingBraces': {
 			value: true,
 			type: SettingItemType.Bool,
