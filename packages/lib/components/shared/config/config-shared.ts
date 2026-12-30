@@ -7,6 +7,7 @@ import Logger from '@joplin/utils/Logger';
 import { type ReactNode } from 'react';
 import { reg, type Registry } from '../../../registry';
 import settingValidations from '../../../models/settings/settingValidations';
+import { showJoplinServerUsernamePassword } from '../../../models/settings/builtInMetadata';
 import { convertValuesToFunctions } from '../../../ObjectUtils';
 import aiSettingsTransition from '../../../services/ai/aiSettingsTransition';
 import { ChatRole } from '../../../services/ai/types';
@@ -87,7 +88,10 @@ export const checkSyncConfig = async (comp: ConfigScreenComponent, settings: Set
 	const syncTargetId = settings['sync.target'];
 	const SyncTargetClass = SyncTargetRegistry.classById(syncTargetId);
 
-	if (isJoplinOAuthSyncTarget(syncTargetId) && hasValidBaseUrl(syncTargetId, settings)) {
+	// Skip the Joplin Server/Cloud path unless necessary: This path saves all settings to do
+	// the auth check, which may be unexpected.
+	const usesWebLogin = isJoplinOAuthSyncTarget(syncTargetId) && !showJoplinServerUsernamePassword(settings);
+	if (usesWebLogin && hasValidBaseUrl(syncTargetId, settings)) {
 		// Settings need to be saved in order for the authentication check to be successful
 		if (!await saveSettings(comp)) {
 			return { ok: false, errorMessage: _('Failed to save settings') };
