@@ -1,7 +1,8 @@
 use crate::page::Renderer;
+use crate::page::outline::flatten_outline_items;
 use crate::utils::{AttributeSet, StyleSet, px};
 use color_eyre::Result;
-use parser::contents::{OutlineElement, Table, TableCell};
+use parser::contents::{OutlineItem, Table, TableCell};
 
 impl<'a> Renderer<'a> {
     pub(crate) fn render_table(&mut self, table: &Table) -> Result<String> {
@@ -89,7 +90,7 @@ impl<'a> Renderer<'a> {
 
         let cell_level = self.table_cell_level(cell.contents());
 
-        let elements = cell.contents().iter().map(|el| (el, 0, cell_level));
+        let elements = flatten_outline_items(cell.contents(), 0, cell_level);
         contents.push_str(&self.render_list(elements, cell.outline_indent_distance().value())?);
 
         contents.push_str("</td>");
@@ -97,8 +98,9 @@ impl<'a> Renderer<'a> {
         Ok(())
     }
 
-    fn table_cell_level(&self, elements: &[OutlineElement]) -> u8 {
-        let needs_nesting = elements.iter().any(|element| self.is_list(element));
+    fn table_cell_level(&self, items: &[OutlineItem]) -> u8 {
+        let needs_nesting =
+            flatten_outline_items(items, 0, 0).any(|(element, _, _)| self.is_list(element));
 
         if needs_nesting { 2 } else { 1 }
     }

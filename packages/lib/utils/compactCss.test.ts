@@ -34,9 +34,10 @@ describe('compactCss', () => {
 		['comments', '/*'.repeat(500_000)],
 		['whitespace', ' '.repeat(1_000_000)],
 	])('should compact many %s quickly', (_case, css) => {
-		const startTime = Date.now();
+		const startUsage = process.cpuUsage();
 		compactCss(css);
-		// Takes ~50ms normally. A quadratic implementation would take minutes, so a generous limit avoids failing on a loaded CI machine.
-		expect(Date.now() - startTime).toBeLessThan(10_000);
+		const usage = process.cpuUsage(startUsage);
+		// Takes ~50ms normally, while a quadratic implementation would take minutes. CPU time is used because elapsed time includes pauses on a loaded CI machine.
+		expect((usage.user + usage.system) / 1000).toBeLessThan(10_000);
 	});
 });

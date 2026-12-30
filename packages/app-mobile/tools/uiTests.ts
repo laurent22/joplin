@@ -1,5 +1,5 @@
 import { execCommand } from '@joplin/utils';
-import { Second } from '@joplin/utils/time';
+import { Minute, Second } from '@joplin/utils/time';
 import { dirname, join } from 'path';
 
 const getSimulator = async () => {
@@ -56,6 +56,8 @@ const uiTests = async () => {
 
 	// Run, with normal output. This makes it easier to debug test failures
 	const runUiTests = () => {
+		// xcodebuild sometimes hangs indefinitely after a simulator launch error. The timeout
+		// kills it so that the retry loop below can reset the simulators and try again.
 		return execCommand([
 			'xcrun',
 			'xcodebuild',
@@ -64,7 +66,7 @@ const uiTests = async () => {
 
 			'-retry-tests-on-failure',
 			'-test-iterations', '3',
-		], { env });
+		], { env, timeout: 15 * Minute });
 	};
 
 	// On CI, the test runner sometimes fails to bootstrap ("Early unexpected exit"), which

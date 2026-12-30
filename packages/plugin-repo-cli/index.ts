@@ -16,6 +16,7 @@ import { isJoplinPluginPackage, readJsonFile } from './lib/utils';
 import { applyManifestOverrides, getObsoleteManifests, getSupersededPackages, readManifestOverrides } from './lib/overrideUtils';
 import { execCommand } from '@joplin/utils';
 import validateUntrustedManifest from './lib/validateUntrustedManifest';
+import validatePluginFileSize from './lib/validatePluginFileSize';
 import searchPlugins, { PackageInfo } from './lib/searchPlugins';
 import { PluginManifest } from '@joplin/lib/services/plugins/utils/types';
 
@@ -64,6 +65,8 @@ async function extractPluginFilesFromPackage(existingManifests: PluginManifests,
 
 	if (!(await fs.pathExists(manifestFilePath))) throw new Error(`Could not find manifest file at ${manifestFilePath}`);
 	if (!(await fs.pathExists(pluginFilePath))) throw new Error(`Could not find plugin file at ${pluginFilePath}`);
+
+	validatePluginFileSize((await fs.stat(pluginFilePath)).size);
 
 	const manifest = await readJsonFile<PluginManifest>(manifestFilePath);
 	manifest._npm_package_name = packageName;
@@ -289,6 +292,8 @@ const commandPublishPlugin = async (args: CommandPublishPluginArgs) => {
 	if (!(await fs.pathExists(repoDir))) throw new Error(`No plugin repository at: ${repoDir}`);
 	if (!(await fs.pathExists(manifestFile))) throw new Error(`Manifest file does not exist: ${manifestFile}`);
 	if (!(await fs.pathExists(jplFile))) throw new Error(`JPL file does not exist: ${jplFile}`);
+
+	validatePluginFileSize((await fs.stat(jplFile)).size);
 
 	const manifest = await readJsonFile<PluginManifest>(manifestFile);
 	const originalPluginManifests = await readManifests(repoDir);

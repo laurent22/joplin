@@ -259,11 +259,11 @@ export default class CodeMirrorControl extends CodeMirror5Emulation implements E
 		this._callbacks.onRemove();
 	}
 
-	public cutText(writeClipboard: (text: string)=> void) {
+	public cutText(writeClipboard: (text: string)=> Promise<void>) {
 		return cutOrCopyText(writeClipboard, ClipboardAction.Cut)(this.editor);
 	}
 
-	public copyText(writeClipboard: (text: string)=> void) {
+	public copyText(writeClipboard: (text: string)=> Promise<void>) {
 		return cutOrCopyText(writeClipboard, ClipboardAction.Copy)(this.editor);
 	}
 

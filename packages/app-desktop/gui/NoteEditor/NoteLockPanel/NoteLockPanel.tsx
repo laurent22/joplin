@@ -2,9 +2,13 @@ import * as React from 'react';
 import { useCallback, useState } from 'react';
 import { Dispatch } from 'redux';
 import { _ } from '@joplin/lib/locale';
+import { noteLockPasswordErrorMessage } from '@joplin/lib/components/shared/config/useNoteLockMode';
 import NoteLockSession from '@joplin/lib/services/noteLock/NoteLockSession';
 import Button, { ButtonLevel } from '../../Button/Button';
 import LabelledPasswordInput from '../../PasswordInput/LabelledPasswordInput';
+import Logger from '@joplin/utils/Logger';
+
+const logger = Logger.create('NoteLockPanel');
 
 interface Props {
 	noteTitle: string;
@@ -13,6 +17,8 @@ interface Props {
 	undecryptable?: boolean;
 	migrationRunning?: boolean;
 	lockedInShare?: boolean;
+	onBack?: ()=> void;
+	canGoBack?: boolean;
 }
 
 export default function NoteLockPanel(props: Props) {
@@ -31,8 +37,8 @@ export default function NoteLockPanel(props: Props) {
 			await NoteLockSession.instance().unlock(password);
 			// No success handling: the unlock event swaps this panel out for the note.
 		} catch (error) {
-			// WebCrypto reports a wrong password as a generic OperationError.
-			setErrorMessage(error.name === 'OperationError' ? _('Invalid password') : error.message);
+			logger.warn('Could not unlock the note lock session:', error);
+			setErrorMessage(noteLockPasswordErrorMessage(error));
 			setUnlocking(false);
 		}
 	}, [password, unlocking]);
@@ -86,9 +92,14 @@ export default function NoteLockPanel(props: Props) {
 
 	return (
 		<div className={`note-lock-panel ${props.lockedInShare ? '-in-share' : ''}`}>
-			<i className="icon fas fa-lock" role="img" aria-label={_('Locked note')}></i>
-			<h2 className="title">{props.noteTitle}</h2>
-			{renderAction()}
+			{props.onBack && <div className="back-row">
+				<Button level={ButtonLevel.Secondary} iconName="fa fa-chevron-left" title={_('Back')} disabled={!props.canGoBack} onClick={props.onBack} />
+			</div>}
+			<div className="content">
+				<i className="icon fas fa-lock" role="img" aria-label={_('Locked note')}></i>
+				<h2 className="title">{props.noteTitle}</h2>
+				{renderAction()}
+			</div>
 			{props.lockedInShare ? <div className="warning-banner banner">{_('This note may not be readable because it is contained within a share.')}</div> : null}
 		</div>
 	);

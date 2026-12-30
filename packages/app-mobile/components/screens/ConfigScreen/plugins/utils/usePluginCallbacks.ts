@@ -4,6 +4,7 @@ import useOnInstallHandler from '@joplin/lib/components/shared/config/plugins/us
 import NavService from '@joplin/lib/services/NavService';
 import { PluginSettings, defaultPluginSetting } from '@joplin/lib/services/plugins/PluginService';
 import RepositoryApi from '@joplin/lib/services/plugins/RepositoryApi';
+import { confirmEnablePlugin, onPluginToggledByUser } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 import { useCallback, useMemo, useRef, useState } from 'react';
 
 interface Props {
@@ -38,9 +39,11 @@ const usePluginCallbacks = (props: Props) => {
 		props.updatePluginStates(newSettings);
 	}, [props.pluginSettings, props.updatePluginStates]);
 
-	const onToggle = useCallback((event: ItemEvent) => {
+	const onToggle = useCallback(async (event: ItemEvent) => {
 		const pluginId = event.item.manifest.id;
 		const settings = props.pluginSettings[pluginId] ?? defaultPluginSetting();
+		if (!settings.enabled && !(await confirmEnablePlugin(event.item.manifest))) return;
+		onPluginToggledByUser(pluginId);
 		updatePluginEnabled(pluginId, !settings.enabled);
 	}, [props.pluginSettings, updatePluginEnabled]);
 

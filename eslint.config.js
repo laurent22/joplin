@@ -9,7 +9,7 @@ const seiyabEslintPluginReactHooks = require('@seiyab/eslint-plugin-react-hooks'
 const _import = require('eslint-plugin-import');
 const promise = require('eslint-plugin-promise');
 const jest = require('eslint-plugin-jest');
-const github = require('eslint-plugin-github');
+const github = require('eslint-plugin-github').default;
 
 const { fixupPluginRules, includeIgnoreFile } = require('@eslint/compat');
 const js = require('@eslint/js');
@@ -119,6 +119,9 @@ module.exports = defineConfig([{
 		'no-unused-vars': ['error', { 'argsIgnorePattern': '^_', 'caughtErrors': 'none' }],
 		'@typescript-eslint/no-unused-vars': ['error', { 'argsIgnorePattern': '^_', 'caughtErrors': 'none' }],
 		'@typescript-eslint/explicit-member-accessibility': 'off',
+		// Added to `recommended` in ESLint 10. Disabled to keep the upgrade free of code changes.
+		'no-useless-assignment': 'off',
+		'preserve-caught-error': 'off',
 		'no-constant-condition': 0,
 		'no-prototype-builtins': 0,
 		// This error is always a false positive so far since it detects

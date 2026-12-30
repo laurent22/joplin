@@ -3,6 +3,7 @@
 
 import { VersionInfo } from './api/types';
 import { Implementation as ImagingImplementation } from './api/JoplinImaging';
+import { ClipboardApi } from '../../shim';
 
 export interface ShowOpenDialogOptions {
 	filters?: { name: string; extensions: string[] }[];
@@ -29,7 +30,7 @@ export default class BasePlatformImplementation {
 		throw new Error('Not implemented: versionInfo');
 	}
 
-	public get clipboard(): unknown {
+	public get clipboard(): ClipboardApi {
 		throw new Error('Not implemented: clipboard');
 	}
 

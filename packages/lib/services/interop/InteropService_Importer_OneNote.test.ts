@@ -511,4 +511,18 @@ describe('InteropService_Importer_OneNote', () => {
 		expect(importedNote.user_updated_time).toBe(new Date('2019-12-11T23:37:28.000Z').getTime());
 		expect(importedNote.user_created_time).toBe(new Date('2019-12-11T23:35:52.000Z').getTime());
 	});
+
+	it('should import table cells that contain an outline group', async () => {
+		const onError = jest.fn();
+		const notes = await importNote(`${supportDir}/onenote/table_cell_outline_group.one`, { onError });
+		expect(onError).not.toHaveBeenCalled();
+
+		const note = notes.find(n => n.title === 'Table cell with an outline group');
+		expectWithInstructions(note).toBeTruthy();
+
+		// The first two lines are in the outline group, so they should keep their indent
+		const dom = new JSDOM(note.body);
+		const cellLines = [...dom.window.document.querySelectorAll<HTMLElement>('td .outline-element')];
+		expect(cellLines.map(line => line.style.marginLeft)).toEqual(['36px', '36px', '0px', '72px', '0px', '72px', '0px', '0px']);
+	});
 });

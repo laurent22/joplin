@@ -9,6 +9,7 @@ import bridge from '../../../../services/bridge';
 import { ItemEvent, PluginItem } from '@joplin/lib/components/shared/config/plugins/types';
 import PluginService from '@joplin/lib/services/plugins/PluginService';
 import getPluginHelpUrl from '@joplin/lib/services/plugins/utils/getPluginHelpUrl';
+import { pluginSecurityIssues } from '@joplin/lib/services/plugins/pluginSecurityIssues';
 
 export enum InstallState {
 	NotInstalled = 1,
@@ -226,6 +227,22 @@ export default function(props: Props) {
 		return null;
 	};
 
+	function renderSecurityIssues() {
+		const issues = pluginSecurityIssues(item.manifest);
+		if (!issues.length) return null;
+
+		const onDetailsClick = () => {
+			for (const issue of issues) void bridge().openExternal(issue.url);
+		};
+
+		return (
+			<div className='plugin-security-issue'>
+				{_('This version has a known security issue.')}
+				<a className='details' href='#' onClick={onDetailsClick}>{_('Details')}</a>
+			</div>
+		);
+	}
+
 	function renderFooter() {
 		if (item.devMode) return null;
 
@@ -273,6 +290,7 @@ export default function(props: Props) {
 			<CellContent>
 				<StyledDescription>{item.manifest.description}</StyledDescription>
 			</CellContent>
+			{renderSecurityIssues()}
 			{renderFooter()}
 		</CellRoot>
 	);

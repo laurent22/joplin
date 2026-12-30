@@ -99,6 +99,12 @@ export const getApplicationInformation = async () => {
 	}
 };
 
+export const getUserAgent = () => {
+	const appType = Setting.appTypeToLabel(Setting.value('appType'));
+	const platformName = shim.platformName();
+	return `Joplin/${shim.appVersion()} (${appType}; ${shim.getOsName(platformName) || platformName})`;
+};
+
 export const generateApplicationConfirmUrl = async (confirmUrl: string) => {
 	const applicationInfo = await getApplicationInformation();
 	const searchParams = new URLSearchParams();
@@ -205,8 +211,10 @@ export const checkIfLoginWasSuccessful = async ({ apiBaseUrl, applicationAuthId,
 		const response = await shim.fetch(applicationsUrl, {
 			headers: {
 				'X-JOPLIN-CUSTOM-API-KEY': syncTarget === 10 ? Setting.value('sync.10.apiKey') : '',
+				'User-Agent': getUserAgent(),
 			},
 			timeout,
+			maxRetry: 0,
 		});
 		if (response.status === 403) { // Not authorized yet
 			isWaitingResponse = false;

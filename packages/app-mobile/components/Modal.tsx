@@ -3,7 +3,7 @@
 // it uses a <dialog>.
 
 import * as React from 'react';
-import { RefObject, useCallback, useMemo, useRef, useState } from 'react';
+import { RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, GestureResponderEvent, Modal, Platform, Pressable, ScrollView, ScrollViewProps, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import FocusControl from './accessibility/FocusControl/FocusControl';
 import { msleep, Second } from '@joplin/utils/time';
@@ -14,6 +14,7 @@ import { _ } from '@joplin/lib/locale';
 import KeyboardAvoidingView from './KeyboardAvoidingView';
 import Dialog from '@joplin/lib/components/Dialog';
 import useKeyboardState from '../utils/hooks/useKeyboardState';
+import { useAppLocked } from './biometrics/LockableContent';
 
 type AllScrollViewProps = ScrollViewProps & { ref?: React.Ref<ScrollView> };
 
@@ -25,6 +26,7 @@ export interface ModalElementProps {
 	// If provided, acts similar to the React Native modal's "onRequestClose", must be provided
 	// but can be `null` to prevent the default close behavior.
 	onClose: OnClose|null;
+	onBackdropPress?: ()=> void;
 	onShow?: OnShow;
 	// iOS only: Called once the modal has finished its dismissal transition
 	onDismissed?: ()=> void;
@@ -163,12 +165,19 @@ const ModalElement: React.FC<ModalElementProps> = ({
 	modalBackgroundStyle: extraModalBackgroundStyles,
 	dismissButtonStyle,
 	onClose,
+	onBackdropPress,
 	onDismissed,
 	wrapContent,
 	useNativeModal = true,
 	...forwardedProps
 }) => {
 	const styles = useStyles(!!scrollOverflow, backgroundColor);
+	const appLocked = useAppLocked();
+	const appLockedRef = useRef(appLocked);
+	appLockedRef.current = appLocked;
+	const visibleRef = useRef(forwardedProps.visible);
+	visibleRef.current = forwardedProps.visible;
+	const dismissedWhileLockedRef = useRef(false);
 
 	// contentWrapper adds padding. To allow styling the region outside of the modal
 	// (e.g. to add a background), the content is wrapped twice.
@@ -183,12 +192,24 @@ const ModalElement: React.FC<ModalElementProps> = ({
 
 	const containerRef = useRef<View|null>(null);
 	containerRef.current = containerComponent;
-	const { onShouldBackgroundCaptureTouch, onBackgroundTouchFinished } = useBackgroundTouchListeners(onClose, containerRef);
+	const { onShouldBackgroundCaptureTouch, onBackgroundTouchFinished } = useBackgroundTouchListeners(onBackdropPress ?? onClose, containerRef);
 
 	const onDismiss = useCallback(() => {
+		// On iOS, hiding the modal while the app is locked also triggers onDismiss. If the modal was
+		// actually closed, completion is deferred so that it cannot open other views above the lock screen.
+		if (appLockedRef.current) {
+			if (!visibleRef.current) dismissedWhileLockedRef.current = true;
+			return;
+		}
 		onClose?.();
 		onDismissed?.();
 	}, [onClose, onDismissed]);
+
+	useEffect(() => {
+		if (appLocked || !dismissedWhileLockedRef.current) return;
+		dismissedWhileLockedRef.current = false;
+		onDismiss();
+	}, [appLocked, onDismiss]);
 
 	// A close button for accessibility tools. Since iOS accessibility focus order is based on the position
 	// of the element on the screen, the close button is placed after the modal content, rather than behind.
@@ -238,6 +259,7 @@ const ModalElement: React.FC<ModalElementProps> = ({
 				// Called before closing on Android and sometimes called before closing on iOS
 				onRequestClose={onClose}
 				{...forwardedProps}
+				visible={forwardedProps.visible && !appLocked}
 			>
 				{modalContent}
 			</ModalComponent> : (forwardedProps.visible ? modalContent : null)}

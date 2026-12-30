@@ -1,7 +1,10 @@
 import * as React from 'react';
 import { Dispatch } from 'redux';
 import { useCallback, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { AppState } from '../../app.reducer';
 import { _ } from '@joplin/lib/locale';
+import { noteLockPasswordErrorMessage } from '@joplin/lib/components/shared/config/useNoteLockMode';
 import DialogButtonRow, { ClickEvent } from '../DialogButtonRow';
 import Dialog from '@joplin/lib/components/Dialog';
 import DialogTitle from '../DialogTitle';
@@ -18,6 +21,8 @@ export default function(props: Props) {
 	const [targetPassword, setTargetPassword] = useState('');
 	const [migrating, setMigrating] = useState(false);
 	const [errorMessage, setErrorMessage] = useState('');
+	const bulkChangeRunning = useSelector((state: AppState) => state.noteLockBulkChangeRunning);
+	const backupExportRunning = useSelector((state: AppState) => state.noteLockBackupExportRunning);
 
 	const onClose = useCallback(() => {
 		props.dispatch({
@@ -49,13 +54,13 @@ export default function(props: Props) {
 			setMigrating(true);
 			setErrorMessage('');
 			try {
-				await startNoteLockKeyMigration(localPassword, targetPassword, props.dispatch, onClose);
+				await startNoteLockKeyMigration(localPassword, targetPassword, props.dispatch, onClose, bulkChangeRunning, backupExportRunning);
 			} catch (error) {
-				setErrorMessage(error.name === 'OperationError' ? _('Invalid password') : error.message);
+				setErrorMessage(noteLockPasswordErrorMessage(error, true));
 				setMigrating(false);
 			}
 		}
-	}, [localPassword, targetPassword, onClose, props.dispatch]);
+	}, [localPassword, targetPassword, onClose, props.dispatch, bulkChangeRunning, backupExportRunning]);
 
 	return (
 		<Dialog onCancel={migrating ? undefined : onClose} className="note-lock-migration-dialog">

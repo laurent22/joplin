@@ -45,6 +45,8 @@ export interface FileViewerResponse {
 	mime: string;
 	size: number;
 	filename: string;
+	// Only server-generated HTML may be served as-is. Anything else has a user-controlled MIME type.
+	isRenderedHtml?: boolean;
 }
 
 interface ResourceInfo {
@@ -162,6 +164,13 @@ export function isJoplinResourceBlobPath(path: string): boolean {
 	return path.indexOf(`${resourceDirName}/`) === 0;
 }
 
+class ErrorStillEncrypted extends ErrorNotFound {
+	public constructor(message = 'Not found. Please check that this item has been synchronised.') {
+		super(message);
+		Object.setPrototypeOf(this, ErrorStillEncrypted.prototype);
+	}
+}
+
 const resolveUnsafeAssetPath = (relativeAssetPath: string) => {
 	const resolvedPath = resolvePathWithinDir(pluginAssetRootDir_, relativeAssetPath);
 	if (resolvedPath === null) {
@@ -235,6 +244,8 @@ async function renderResource(userId: string, resourceId: string, item: Item, co
 		logger.error(`Could not load Joplin item ${resourceId} associated with item: ${item.id}`);
 	}
 
+	if (jopItem?.encryption_applied) throw new ErrorStillEncrypted();
+
 	return {
 		body: content,
 		mime: jopItem ? jopItem.mime : item.mime_type,
@@ -292,6 +303,7 @@ async function renderNote(
 	folderTree: RenderedFolderTree = null,
 ): Promise<FileViewerResponse> {
 	if (note.is_locked) throw new ErrorForbidden('The note cannot be displayed because it is locked');
+	if (note.encryption_applied) throw new ErrorStillEncrypted();
 
 	const markupToHtml = new MarkupToHtml({
 		ResourceModel: Resource as OptionsResourceModel,
@@ -711,6 +723,7 @@ async function renderNotePage(
 		mime: 'text/html',
 		size: Buffer.byteLength(bodyHtml, 'utf-8'),
 		filename: '',
+		isRenderedHtml: true,
 	};
 }
 
@@ -859,6 +872,8 @@ export async function renderItem(userId: Uuid, item: Item, share: Share, query: 
 		};
 
 		itemToRender = models_.item().itemToJoplinItem(noteItem);
+		// Resource metadata is also stored as "<id>.md"
+		if (itemToRender.type_ !== ModelType.Note) throw new ErrorNotFound(`No such note: ${query.note_id}`);
 		linkedItemInfos = await noteLinkedItemInfos(userId, models_.item(), itemToRender.body);
 		resourceInfos = await getResourceInfos(linkedItemInfos);
 	} else {

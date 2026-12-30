@@ -121,7 +121,7 @@ impl<'a> Renderer<'a> {
     }
 }
 
-fn flatten_outline_items<'a>(
+pub(crate) fn flatten_outline_items<'a>(
     items: &'a [OutlineItem],
     parent_level: u8,
     current_level: u8,

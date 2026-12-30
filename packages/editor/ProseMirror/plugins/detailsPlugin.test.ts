@@ -50,5 +50,8 @@ describe('detailsPlugin', () => {
 				},
 			],
 		});
+
+		// Otherwise the DOM observer reacts to the toggle after the test environment has been torn down
+		view.destroy();
 	});
 });

@@ -38,6 +38,7 @@ export interface ContextMenuOptions {
 	linkToCopy: string;
 	textToCopy: string;
 	htmlToCopy: string;
+	clipboardAvailableFormats: string[];
 	insertContent: (content: string)=> void;
 	isReadOnly?: boolean;
 	fireEditorEvent: (event: TinyMceEditorEvents)=> void;

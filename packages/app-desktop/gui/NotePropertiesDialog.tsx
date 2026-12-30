@@ -9,7 +9,6 @@ import { NoteEntity } from '@joplin/lib/services/database/types';
 import { focus } from '@joplin/lib/utils/focusHandler';
 import Dialog from '@joplin/lib/components/Dialog';
 import { formatDateTimeLocalToMs, formatMsToDateTimeLocal, formatMsToLocal } from '@joplin/utils/time';
-import { clipboard } from 'electron';
 const formatcoords = require('formatcoords');
 
 interface Props {
@@ -439,7 +438,7 @@ class NotePropertiesDialog extends React.Component<Props, State> {
 			// Add the copy icon and the 'copy on click' event
 			if (key === 'id') {
 				editCompIcon = 'fa-copy';
-				editCompHandler = () => clipboard.writeText(value);
+				editCompHandler = () => shim.clipboard.writeText(value);
 				editComDescription = _('Copy');
 			}
 		}

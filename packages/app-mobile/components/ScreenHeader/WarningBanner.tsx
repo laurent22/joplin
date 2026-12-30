@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { connect } from 'react-redux';
 import { Platform } from 'react-native';
 import { AppState } from '../../utils/types';
 import WarningBox, { WarningBoxAction, WarningBoxTarget } from './WarningBox';
 import NavService from '@joplin/lib/services/NavService';
 import { _ } from '@joplin/lib/locale';
-import { showMissingMasterKeyMessage, showUnknownKeyFormatBanner } from '@joplin/lib/services/e2ee/utils';
+import { resolveE2eeEnabledStateConflict, showMissingMasterKeyMessage, showUnknownKeyFormatBanner } from '@joplin/lib/services/e2ee/utils';
 import { localSyncInfoFromState, noteLockKeyConflictFromState } from '@joplin/lib/services/synchronizer/syncInfoUtils';
 import { NoteLockMigrationStatus } from '@joplin/lib/reducer';
 import { confirmAndSkipNoteLockKeyMigration, notMigratedMessage, withSkippedCount } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
@@ -19,14 +19,23 @@ import shim from '@joplin/lib/shim';
 import Logger from '@joplin/utils/Logger';
 import { isJoplinOAuthSyncTarget } from '@joplin/lib/services/joplinOAuthUtils';
 import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
+import { reg } from '@joplin/lib/registry';
+import { DialogContext } from '../DialogManager';
+import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
+import { onAllowUnencryptedUploads, onKeepHeldBackChanges, plaintextUploadBannerMessage, PlaintextUploadHeldBackCauses } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
+import { dismissPluginSecurityNotice, openPluginSecurityNoticeIssues, pluginSecurityNoticeMessage } from '@joplin/lib/services/plugins/pluginSecurityIssues';
+import { PluginSecurityNotice } from '@joplin/lib/services/plugins/utils/securityIssues';
 
 const logger = Logger.create('WarningBanner');
 
 interface Props {
 	themeId: number;
+	routeName: string;
 	showMissingMasterKeyMessage: boolean;
 	showUnknownKeyFormatMessage: boolean;
 	hasDisabledSyncItems: boolean;
+	plaintextUploadHeldBackItemIds: string[];
+	plaintextUploadHeldBackCauses: PlaintextUploadHeldBackCauses;
 	shouldUpgradeSyncTarget: boolean;
 	showShouldUpgradeSyncTargetMessage: boolean|undefined;
 	hasDisabledEncryptionItems: boolean;
@@ -36,9 +45,13 @@ interface Props {
 	processingShareInvitationResponse: boolean;
 	showInvalidJoplinOAuthCredential: boolean;
 	syncTargetId: number;
+	showReEnableEncryptionBanner: boolean;
+	mustFixPpk: boolean;
+	noteLockBulkChangeRunning: boolean;
 	noteLockKeyConflict: boolean;
 	showNoteLockKeyConflictMessage: boolean|undefined;
 	noteLockMigrationStatus: NoteLockMigrationStatus|null;
+	pluginSecurityNotice: PluginSecurityNotice;
 	dispatch: Dispatch;
 }
 
@@ -55,6 +68,8 @@ const fetchAndroidVersionIsPreRelease = async (version: string) => {
 
 const WarningBannerComponent: React.FC<Props> = props => {
 	const warningComps = [];
+
+	const dialogs = useContext(DialogContext);
 
 	const [isAndroidTargetPreRelease, setIsAndroidTargetPreRelease] = useState<boolean|null>(null);
 
@@ -80,6 +95,26 @@ const WarningBannerComponent: React.FC<Props> = props => {
 			actions={actions}
 		/>;
 	};
+
+	const renderPlaintextUploadWarning = () => {
+		const message = plaintextUploadBannerMessage(props.plaintextUploadHeldBackItemIds.length, props.plaintextUploadHeldBackCauses);
+		const onPress = async () => {
+			const allowId = 0;
+			const keepId = 1;
+			const cancelId = 2;
+			const choice = await shim.showMessageBox(message, {
+				buttons: [_('Allow on this device'), _('Don\'t upload'), _('Cancel')],
+				cancelId,
+				defaultId: cancelId,
+			});
+			if (choice === allowId) await onAllowUnencryptedUploads(props.plaintextUploadHeldBackCauses);
+			else if (choice === keepId) await onKeepHeldBackChanges(props.plaintextUploadHeldBackItemIds, props.plaintextUploadHeldBackCauses, props.dispatch);
+		};
+		return renderWarningBox('plaintextUpload', message, { onPress: () => void onPress() });
+	};
+
+	// The status screen already lists the changes
+	const showPlaintextUploadWarning = props.routeName !== 'Status' && props.plaintextUploadHeldBackItemIds.length > 0;
 
 	const renderMustUpgradeAppMessage = () => {
 		if (props.syncTargetAppMinVersion) {
@@ -122,10 +157,19 @@ const WarningBannerComponent: React.FC<Props> = props => {
 	if (props.showMissingMasterKeyMessage) {
 		warningComps.push(renderWarningBox('missingDecryptionPassword', _('Press to set the decryption password.'), { screen: 'EncryptionConfig' }));
 	}
+	if (showPlaintextUploadWarning) {
+		warningComps.push(renderPlaintextUploadWarning());
+	}
 	if (props.showUnknownKeyFormatMessage) {
 		warningComps.push(
 			renderWarningBox('unknownKeyFormat', _('One or more encryption keys are stored in an unknown format. Press for more info.'), { screen: 'EncryptionConfig' }),
 		);
+	}
+	if (Object.keys(props.pluginSecurityNotice).length) {
+		warningComps.push(renderWarningBox('pluginSecurityNotice', pluginSecurityNoticeMessage(props.pluginSecurityNotice, false), null, [
+			{ title: _('Details'), onPress: () => openPluginSecurityNoticeIssues(props.pluginSecurityNotice) },
+			{ title: _('Dismiss'), onPress: dismissPluginSecurityNotice },
+		]));
 	}
 	if (props.hasDisabledSyncItems) {
 		warningComps.push(renderWarningBox('cannotSync', _('Some items cannot be synchronised. Press for more info.'), { screen: 'Status' }));
@@ -143,7 +187,7 @@ const WarningBannerComponent: React.FC<Props> = props => {
 	if (props.showNoteLockKeyConflictMessage !== false) {
 		if (migration?.running) {
 			warningComps.push(renderWarningBox('noteLockMigration', _('Re-encrypting your locked notes with the synced key. Migration is in progress...'), null));
-		} else if (migration?.failed || migration?.awaitingDecryption) {
+		} else if (migration?.failed || migration?.awaitingDecryption || migration?.failedRevisions) {
 			warningComps.push(renderWarningBox('noteLockMigration', notMigratedMessage(migration), null, [
 				{ title: _('Retry'), onPress: () => void NavService.go('NoteLockMigration') },
 				{ title: _('Skip'), onPress: () => void confirmAndSkipNoteLockKeyMigration(props.dispatch) },
@@ -169,6 +213,39 @@ const WarningBannerComponent: React.FC<Props> = props => {
 		warningComps.push(renderWarningBox(
 			'auth', _('Your %s credentials are invalid, please log in.', syncTargetLabel), target,
 		));
+	}
+	if (props.showReEnableEncryptionBanner) {
+		warningComps.push(
+			renderWarningBox('reEnableEncryption', _('Encryption needs to be reconfigured.'), {
+				onPress: () => {
+					const resolveConflict = async (reEnable: boolean) => {
+						await resolveE2eeEnabledStateConflict(
+							EncryptionService.instance(),
+							reEnable,
+							props.dispatch,
+						);
+						void reg.scheduleSync(0);
+					};
+
+					dialogs.prompt(
+						'',
+						_('Encryption has been disabled on the sync target.'),
+						[
+							{ text: _('Disable encryption'), style: 'destructive', onPress: () => resolveConflict(false) },
+							{ text: _('Keep encryption enabled'), style: 'default', onPress: () => resolveConflict(true) },
+						],
+					);
+				},
+			}),
+		);
+	}
+	if (props.mustFixPpk) {
+		warningComps.push(
+			renderWarningBox('ppkError', _('Unable to sync: Invalid public-private key pair.'), { screen: 'EncryptionConfig' }),
+		);
+	}
+	if (props.noteLockBulkChangeRunning) {
+		warningComps.push(renderWarningBox('noteLockBulkChange', _('Applying note lock changes. Please wait…'), null));
 	}
 
 	const shareInvitation = props.shareInvitations.find(inv => inv.status === ShareUserStatus.Waiting);
@@ -217,6 +294,9 @@ export default connect((state: AppState) => {
 		showMissingMasterKeyMessage: !isEncryptionConfigRoute(state) && showMissingMasterKeyMessage(syncInfo, state.notLoadedMasterKeys),
 		showUnknownKeyFormatMessage: !isEncryptionConfigRoute(state) && showUnknownKeyFormatBanner(syncInfo),
 		hasDisabledSyncItems: state.hasDisabledSyncItems,
+		plaintextUploadHeldBackItemIds: state.plaintextUploadHeldBackItemIds,
+		plaintextUploadHeldBackCauses: state.plaintextUploadHeldBackCauses,
+		routeName: state.route?.routeName,
 		shouldUpgradeSyncTarget: state.settings['sync.upgradeState'] === Setting.SYNC_UPGRADE_STATE_SHOULD_DO,
 		mustUpgradeAppMessage: state.mustUpgradeAppMessage,
 		syncTargetAppMinVersion: state.mustUpgradeAppMinVersion,
@@ -224,7 +304,11 @@ export default connect((state: AppState) => {
 		processingShareInvitationResponse: state.shareService.processingShareInvitationResponse,
 		showInvalidJoplinOAuthCredential: isJoplinOAuthSyncTarget(state.settings['sync.target']) && !isSyncLoginRoute(state) && state.mustAuthenticate,
 		syncTargetId: state.settings['sync.target'],
+		showReEnableEncryptionBanner: syncInfo.e2ee && state.mustResolveE2eeEnabledConflict,
+		mustFixPpk: state.mustFixPpk,
+		noteLockBulkChangeRunning: state.noteLockBulkChangeRunning,
 		noteLockKeyConflict: noteLockKeyConflictFromState(state),
 		noteLockMigrationStatus: state.noteLockMigrationStatus,
+		pluginSecurityNotice: state.settings['plugins.securityNotice'] ?? {},
 	};
 })(WarningBannerComponent);

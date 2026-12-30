@@ -10,6 +10,15 @@ import { toForwardSlashes } from '@joplin/utils/path';
 import mockClipboard from './util/mockClipboard';
 import { ElectronApplication, Page } from '@playwright/test';
 import { extractResourceUrls } from '@joplin/lib/urlUtils';
+import type shim from '@joplin/lib/shim';
+
+interface ExtendedWindow extends Window {
+	joplin: {
+		shim: typeof shim;
+	};
+}
+
+declare const window: ExtendedWindow;
 
 const importAndOpenHtmlExport = async (mainWindow: Page, electronApp: ElectronApplication, noteTitle: string) => {
 	const mainScreen = await new MainScreen(mainWindow).setup();
@@ -373,7 +382,7 @@ test.describe('markdownEditor', () => {
 		const markdownEditor = await noteEditor.showMarkdownEditor();
 		await markdownEditor.typeText('Test content.');
 
-		const { expectClipboardToMatch } = await mockClipboard(electronApp, 'original');
+		const { expectClipboardToMatch } = await mockClipboard(electronApp, { text: 'original' });
 
 		await mainScreen.goToAnything.runCommand(electronApp, 'textCopy');
 		await expectClipboardToMatch('Test content.\n');
@@ -386,7 +395,7 @@ test.describe('markdownEditor', () => {
 		await mainScreen.createNewNote('Test paste');
 		await mainScreen.noteEditor.showMarkdownEditor();
 
-		const { expectClipboardToMatch } = await mockClipboard(electronApp, 'test!');
+		const { expectClipboardToMatch } = await mockClipboard(electronApp, { text: 'test!' });
 		await expectClipboardToMatch('test!');
 
 		// Should paste text using the textPaste command
@@ -413,33 +422,30 @@ test.describe('markdownEditor', () => {
 		{ name: 'CodeMirror 6', useLegacyMarkdownEditor: false },
 		{ name: 'CodeMirror 5', useLegacyMarkdownEditor: true },
 	]) {
-		test(`should paste Affinity Copy Merged clipboard data as an image resource (${testCase.name})`, async ({ electronApp, mainWindow }) => {
+		const setupPasteTest = async (electronApp: ElectronApplication, mainWindow: Page) => {
 			const mainScreen = new MainScreen(mainWindow);
 			await setSettingValue(electronApp, mainWindow, 'editor.legacyMarkdown', testCase.useLegacyMarkdownEditor);
 			await mainScreen.noteEditor.disableInlineRendering(electronApp);
 			await setSettingValue(electronApp, mainWindow, 'imageResizing', 'neverResize');
 			await mainScreen.setup();
 
-			const noteEditor = await mainScreen.createNewNote('Test Affinity image paste');
+			const noteEditor = await mainScreen.createNewNote('Test image paste');
 			const markdownEditor = await noteEditor.showMarkdownEditor();
+
+			return { mainScreen, noteEditor, markdownEditor };
+		};
+
+		test(`should paste Affinity Copy Merged clipboard data as an image resource (${testCase.name})`, async ({ electronApp, mainWindow }) => {
+			const { mainScreen, noteEditor, markdownEditor } = await setupPasteTest(electronApp, mainWindow);
 			const editorContent = markdownEditor.container;
 			const noteBody = async () => editorContent.innerText();
 			await editorContent.click();
 
 			const affinityClipboardText = await readFile(join(__dirname, 'resources', 'affinity.txt'), 'utf8');
 
-			await mainWindow.evaluate((affinityClipboardText: string) => {
-				const { clipboard, nativeImage } = require('electron');
-				const affinityImageData = affinityClipboardText.match(/data:image\/png;base64,[^"]+/)?.[0];
-				if (!affinityImageData) throw new Error('Affinity clipboard text does not contain PNG image data');
-				const image = nativeImage.createFromDataURL(affinityImageData);
-				if (image.isEmpty()) throw new Error('Could not create image from Affinity clipboard data');
-
-				clipboard.write({
-					text: affinityClipboardText,
-					image,
-				});
-			}, affinityClipboardText);
+			const affinityImageData = affinityClipboardText.match(/data:image\/png;base64,[^"]+/)?.[0];
+			if (!affinityImageData) throw new Error('Affinity clipboard text does not contain PNG image data');
+			await mockClipboard(electronApp, { text: affinityClipboardText, image: { dataUri: affinityImageData } });
 
 			await mainScreen.goToAnything.runCommand(electronApp, 'textPaste');
 
@@ -455,6 +461,18 @@ test.describe('markdownEditor', () => {
 			const renderedImage = (await noteEditor.showNoteViewer()).content.locator('img');
 			await expect(renderedImage).toHaveCount(1);
 			await expect(await getImageSourceSize(renderedImage.first())).toMatchObject([64, 64]);
+		});
+
+		test(`should paste only the image when both an image and text are on the clipboard (${testCase.name})`, async ({ electronApp, mainWindow }) => {
+			const { noteEditor, markdownEditor } = await setupPasteTest(electronApp, mainWindow);
+			await markdownEditor.focusContent();
+
+			const imagePath = join(__dirname, 'resources', 'test.png');
+			const mock = await mockClipboard(electronApp, { text: 'Test', image: { path: imagePath } });
+			await mock.sendPasteEvent(markdownEditor.content);
+
+			// Should paste only the image
+			await noteEditor.expectToHaveText(/^\s*!\[[^\]]*\]\(:\/[a-z0-9]{32}\)\s*$/);
 		});
 	}
 
@@ -498,10 +516,7 @@ test.describe('markdownEditor', () => {
 		const modifier = process.platform === 'darwin' ? 'Meta' : 'Control';
 		await mainWindow.keyboard.press(`${modifier}+c`);
 
-		const clipboardHtml = await mainWindow.evaluate(() => {
-			const { clipboard } = require('electron');
-			return clipboard.readHTML();
-		});
+		const clipboardHtml = await mainWindow.evaluate(() => window.joplin.shim.clipboard.readHTML());
 
 		expect(clipboardHtml).toContain('hello');
 		// Dark theme background (#1D2024) must not leak into clipboard

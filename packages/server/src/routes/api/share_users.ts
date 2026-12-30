@@ -17,6 +17,9 @@ router.patch('api/share_users/:id', async (path: SubPath, ctx: AppContext) => {
 
 	await shareUserModel.checkIfAllowed(ctx.joplin.owner, AclAction.Update, shareUser);
 
+	// checkIfAllowed() also lets the share owner through, who must not accept or reject the invitation on the recipient's behalf
+	if (ctx.joplin.owner.id !== shareUser.user_id) throw new ErrorForbidden('only the recipient can accept or reject a share');
+
 	const body = await bodyFields<{ status?: number }>(ctx.req);
 
 	if ('status' in body) {

@@ -17,6 +17,7 @@ import { profileUrl } from '../../utils/urlUtils';
 import { getIsMFAEnabled } from '../../models/utils/user';
 import * as QRCode from 'qrcode';
 import { cookieSet } from '../../utils/cookies';
+import { arePasskeysAvailable } from '../../utils/passkeys';
 
 const router = new Router(RouteType.Web);
 
@@ -28,6 +29,7 @@ type MFAWebpageContent = {
 	postUrl?: string;
 	totpSecret?: string;
 	qrcodeImage?: string;
+	hasPasskeys?: boolean;
 	error?: Error;
 };
 
@@ -61,6 +63,7 @@ router.get('mfa/:id', async (path: SubPath, ctx: AppContext, fields: Enable2FaFo
 		content.title = 'Enable multi-factor authentication';
 		content.buttonTitle = 'Enable MFA';
 		content.postUrl = mfaUrl(owner.id);
+		content.hasPasskeys = arePasskeysAvailable() && !!(await ctx.joplin.models.passkey().allByUserId(owner.id)).length;
 		content.totpSecret = secretEncoded;
 		content.qrcodeImage = await QRCode.toDataURL(totp.keyuri(owner.email, config().appName, secretEncoded));
 		content.error = error;

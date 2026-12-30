@@ -1,7 +1,8 @@
-import BaseModel, { AclAction, LoadOptions, SaveOptions, ValidateOptions } from './BaseModel';
+import BaseModel, { AclAction, DeleteOptions, LoadOptions, SaveOptions, ValidateOptions } from './BaseModel';
 import { EmailSender, Item, NotificationLevel, Subscription, User, UserFlagType, Uuid } from '../services/database/types';
 import { isHashedPassword, hashPassword, checkPassword } from '../utils/auth';
 import { randomBytes } from 'crypto';
+import { isIP } from 'net';
 import { limiterLoginAccountBruteForce } from '../utils/request/limiterAccountBruteForce';
 import { ErrorUnprocessableEntity, ErrorForbidden, ErrorPayloadTooLarge, ErrorNotFound, ErrorBadRequest } from '../utils/errors';
 import { ModelType } from '@joplin/lib/BaseModel';
@@ -10,7 +11,7 @@ import { formatBytes, GB, MB } from '../utils/bytes';
 import { itemIsEncrypted } from '../utils/joplinUtils';
 import { getIsMFAEnabled, getMaxItemSize, getMaxTotalItemSize } from './utils/user';
 import zxcvbn from 'zxcvbn';
-import { confirmUrl, resetPasswordUrl } from '../utils/urlUtils';
+import { confirmUrl, forgotPasswordUrl, resetPasswordUrl } from '../utils/urlUtils';
 import { checkRepeatPassword, CheckRepeatPasswordInput } from '../routes/index/users';
 import { TokenPurpose } from './TokenModel';
 import accountConfirmationTemplate from '../views/emails/accountConfirmationTemplate';
@@ -24,10 +25,12 @@ import oversizedAccount1 from '../views/emails/oversizedAccount1';
 import oversizedAccount2 from '../views/emails/oversizedAccount2';
 import dayjs = require('dayjs');
 import { failedPaymentFinalAccount } from './SubscriptionModel';
-import { Day } from '../utils/time';
+import { Day, formatDateOnServer } from '../utils/time';
 import paymentFailedAccountDisabledTemplate from '../views/emails/paymentFailedAccountDisabledTemplate';
 import changeEmailConfirmationTemplate from '../views/emails/changeEmailConfirmationTemplate';
 import changeEmailNotificationTemplate from '../views/emails/changeEmailNotificationTemplate';
+import newSignInTemplate, { NewSignInView } from '../views/emails/newSignInTemplate';
+import passkeyAddedTemplate from '../views/emails/passkeyAddedTemplate';
 import { NotificationKey } from './NotificationModel';
 import prettyBytes = require('pretty-bytes');
 import { isValidEmailRecipient, validateEmail } from '../utils/validation';
@@ -532,6 +535,14 @@ export default class UserModel extends BaseModel<User> {
 	// 	}, 'UserModel::delete');
 	// }
 
+	public async delete(id: Uuid, options: DeleteOptions = {}) {
+		await this.withTransaction(async () => {
+			await super.delete(id, options);
+			// After the user, since a passkey can still be added until then
+			await this.models().passkey().deleteByUserId(id);
+		}, 'UserModel::delete');
+	}
+
 	private async confirmEmail(user: User) {
 		await this.save({ id: user.id, email_confirmed: 1 });
 	}
@@ -645,6 +656,30 @@ export default class UserModel extends BaseModel<User> {
 		});
 	}
 
+	public async sendNewSignInEmail(userId: Uuid, signIn: Pick<NewSignInView, 'client' | 'ip'>) {
+		const user = await this.load(userId);
+
+		await this.models().email().push({
+			...newSignInTemplate({
+				...signIn,
+				ip: isIP(signIn.ip) ? signIn.ip : 'Unknown',
+				signInTime: formatDateOnServer(Date.now()),
+				canEnableMfa: !!config().MFA_ENABLED && !getIsMFAEnabled(user),
+			}),
+			...this.userEmailDetails(user),
+		});
+	}
+
+	public async sendPasskeyAddedEmail(user: User) {
+		await this.models().email().push({
+			...passkeyAddedTemplate({
+				addedTime: formatDateOnServer(Date.now()),
+				changePasswordUrl: forgotPasswordUrl(),
+			}),
+			...this.userEmailDetails(user),
+		});
+	}
+
 	public async generateLinkForPasswordReset(userId: Uuid) {
 		const validationToken = await this.models().token().generate(userId, TokenPurpose.PasswordReset);
 		return resetPasswordUrl(validationToken);
@@ -667,10 +702,11 @@ export default class UserModel extends BaseModel<User> {
 		const user = await this.models().token().userFromToken(token, TokenPurpose.PasswordReset);
 
 		await this.withTransaction(async () => {
+			// Consume the token before saving, since saving a new password deletes all reset tokens
+			if (!(await this.models().token().deleteByValue(user.id, token, TokenPurpose.PasswordReset))) throw new ErrorNotFound('No such token');
 			await this.models().user().save({ id: user.id, password: fields.password });
 			await this.models().session().deleteByUserId(user.id);
 			await this.models().application().deleteByUserId(user.id);
-			await this.models().token().deleteByValue(user.id, token, TokenPurpose.PasswordReset);
 		}, 'UserModel::resetPassword');
 
 		// Anyone can block logins to an account by sending wrong passwords, and the reset link proves at least as much as
@@ -958,8 +994,11 @@ export default class UserModel extends BaseModel<User> {
 			const savedUser = await super.save(user, options);
 
 			// Changing the password is how an owner recovers their account, so nothing that someone else may have set up
-			// while they had access must survive it, such as a reset link or a pending email change to their address
-			if (passwordChanged) await this.cancelPendingAccountChanges(savedUser.id);
+			// while they had access must survive it, such as a passkey, a reset link or a pending email change to their address
+			if (passwordChanged) {
+				await this.cancelPendingAccountChanges(savedUser.id);
+				await this.models().passkey().deleteByUserId(savedUser.id);
+			}
 
 			if (isNew && (object.email_confirmed !== 1 || object.must_set_password !== 0)) {
 				await this.sendAccountConfirmationEmail(savedUser);
@@ -1016,6 +1055,17 @@ export default class UserModel extends BaseModel<User> {
 		}
 	}
 
+	// To be called at the start of a transaction that adds a passkey or logs in with one, with the user as it was loaded
+	// before their credentials were checked. A password change, or enabling MFA, updates the user, then removes the passkeys
+	// and sessions. As this locks the user, it has either been done already, which throws here, or it will only start after
+	// the transaction, and will remove what was added too.
+	public async lockIfCredentialsUnchanged(user: User) {
+		const current: User = await this.db(this.tableName).select(['password', 'totp_secret']).where('id', '=', user.id).forUpdate().first();
+		if (!current || current.password !== user.password || current.totp_secret !== user.totp_secret) {
+			throw new ErrorForbidden('The account password or security settings have just been changed. Please try again.');
+		}
+	}
+
 	public async isPasswordValid(userId: Uuid, password: string) {
 		if (!password) throw new ErrorBadRequest('Password cannot be empty');
 		const user = await this.load(userId, { fields: ['password'] });
@@ -1034,6 +1084,8 @@ export default class UserModel extends BaseModel<User> {
 			await super.models().keyValue().setValue(`RecoveryCode::isNewlyCreated::${userId}`, 1);
 			await super.models().session().deleteByUserId(userId, currentSessionId);
 			await super.models().application().deleteByUserId(userId);
+			// Someone else may have added one, and it would let them log in without an MFA code
+			await super.models().passkey().deleteByUserId(userId);
 		}, 'UserModel::enableMFA');
 
 		await this.models().notification().add(userId, NotificationKey.Any, NotificationLevel.Important, 'Multi-factor authentication has been enabled for your account. Please remember to copy and save your recovery codes');

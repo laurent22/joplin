@@ -4,6 +4,7 @@ import { ErrorBadRequest, ErrorNotFound, ErrorUnprocessableEntity } from '../uti
 import { TokenPurpose } from './TokenModel';
 import { betaUserDateRange, stripeConfig } from '../utils/stripe';
 import { accountByType, AccountType } from './UserModel';
+import PasskeyModel from './PasskeyModel';
 import { failedPaymentFinalAccount, failedPaymentWarningInterval } from './SubscriptionModel';
 import { stripePortalUrl } from '../utils/urlUtils';
 import { Day } from '../utils/time';
@@ -95,6 +96,16 @@ describe('UserModel', () => {
 		expect(email.sent_success).toBe(0);
 		expect(email.sent_time).toBe(0);
 		expect(email.error).toBe('');
+	});
+
+	test.each([
+		[1, true],
+		[0, false],
+	])('should mention MFA in the welcome email only if the MFA feature is enabled (MFA_ENABLED=%s)', async (mfaEnabled, expected) => {
+		config().MFA_ENABLED = mfaEnabled;
+		await createUserAndSession(1);
+		const email = (await models().email().all()).pop();
+		expect(email.body.includes('multi-factor authentication')).toBe(expected);
 	});
 
 	test('should clear must_set_password when a password is set', async () => {
@@ -603,6 +614,19 @@ describe('UserModel', () => {
 		expect(await models().token().isValid(user.id, token, TokenPurpose.PasswordReset)).toBe(false);
 	});
 
+	test('should accept a reset token only once when it is used concurrently', async () => {
+		const user = await models().user().save({ email: 'test@example.com', password: '111111' });
+		const ctx = await koaAppContext();
+		const token = await models().token().generate(user.id, TokenPurpose.PasswordReset);
+		const passwords = Array.from({ length: 10 }, (_, index) => `password-${index}`);
+
+		const results = await Promise.allSettled(passwords.map(password => models().user().resetPassword(token, { password, password2: password })));
+
+		const successIndexes = results.flatMap((result, index) => result.status === 'fulfilled' ? [index] : []);
+		expect(successIndexes.length).toBe(1);
+		expect(await models().user().login('test@example.com', passwords[successIndexes[0]], ctx.joplin.services)).toBeTruthy();
+	});
+
 	test('should reject a password that is too long before checking its strength', async () => {
 		const user = await models().user().save({ email: 'test@example.com', password: '111111' });
 		const token = await models().token().generate(user.id, TokenPurpose.PasswordReset);
@@ -791,5 +815,20 @@ describe('UserModel', () => {
 			enabled: 0,
 		});
 		expect(await models().user().enabledNonAdminUserCount()).toBe(1);
+	});
+
+	test('should delete a user and their passkeys together', async () => {
+		const user = await createUser(1);
+		await models().passkey().save({ user_id: user.id, credential_id: 'credential', public_key: 'key' });
+
+		const deletePasskeys = jest.spyOn(PasskeyModel.prototype, 'deleteByUserId').mockRejectedValueOnce(new Error('Cannot delete passkeys'));
+		await expectThrow(async () => models().user().delete(user.id));
+		deletePasskeys.mockRestore();
+		expect(await models().user().count()).toBe(1);
+		expect(await models().passkey().count()).toBe(1);
+
+		await models().user().delete(user.id);
+		expect(await models().user().count()).toBe(0);
+		expect(await models().passkey().count()).toBe(0);
 	});
 });

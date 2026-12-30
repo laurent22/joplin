@@ -61,13 +61,8 @@ router.get('shares/:id', async (path: SubPath, ctx: AppContext) => {
 	ctx.response.body = result.body;
 	ctx.response.set('Content-Length', result.size.toString());
 
-	// Note HTML is server-rendered, so it can be served as-is. Resource
-	// attachments use user-controlled MIME/filename and must be sanitized.
-	const isRenderedShareHtml = !ctx.query.resource_id && (
-		item.jop_type === ModelType.Note ||
-		item.jop_type === ModelType.Folder
-	);
-	if (isRenderedShareHtml) {
+	// Decided by what was rendered, not by the share's root item type, since a share can also serve its resources
+	if (result.isRenderedHtml) {
 		ctx.response.set('Content-Type', result.mime);
 	} else {
 		const safe = safeUserContentResponse(result.mime, result.filename);

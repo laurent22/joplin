@@ -11,6 +11,19 @@ const serverVersion = '1.0.0';
 
 class InvalidParamsError extends Error {}
 
+const noteContentKeys = ['title', 'body', 'append', 'prepend', 'find', 'replace', 'text'];
+
+// Tool calls are logged in production, so note content is replaced by its length
+export const redactToolInput = (value: unknown): unknown => {
+	if (Array.isArray(value)) return value.map(redactToolInput);
+	if (!value || typeof value !== 'object') return value;
+	const output: Record<string, unknown> = {};
+	for (const [key, item] of Object.entries(value)) {
+		output[key] = noteContentKeys.includes(key) && typeof item === 'string' ? `[${item.length} chars]` : redactToolInput(item);
+	}
+	return output;
+};
+
 // Routes a JSON-RPC request to the matching MCP method. The transport layer
 // (HTTP today, possibly stdio later) calls this with a parsed envelope and
 // gets back a response envelope to write.
@@ -95,6 +108,7 @@ export default class McpServer {
 			return toolErrorResult(index.describeToolNotFoundFailure(params.name));
 		}
 		const input = params.arguments ?? {};
+		logger.info(`tools/call ${params.name}: ${JSON.stringify(redactToolInput(input))}`);
 		try {
 			const payload = await tool.handler(input, {}) as ToolOutput;
 
@@ -103,6 +117,7 @@ export default class McpServer {
 			};
 		} catch (error) {
 			if (error instanceof ToolError) {
+				logger.info(`tools/call ${params.name} failed: ${error.message}`);
 				return toolErrorResult(error.message);
 			}
 			// Internal bug — let it bubble to the JSON-RPC layer as InternalError.

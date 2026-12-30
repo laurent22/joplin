@@ -11,8 +11,11 @@ type PluginRecord = {
 };
 
 const loadedPlugins: Record<string, PluginRecord> = Object.create(null);
+// Lets runPlugin know that the plugin was stopped while its script was loading
+const stopCounts: Record<string, number> = Object.create(null);
 
 export const stopPlugin = async (pluginId: string) => {
+	stopCounts[pluginId] = (stopCounts[pluginId] ?? 0) + 1;
 	if (!loadedPlugins[pluginId]) {
 		return;
 	}
@@ -34,6 +37,8 @@ export const runPlugin = async (
 		return;
 	}
 
+	const stopCount = stopCounts[pluginId];
+
 	// When scriptText is provided (web), use it directly. Otherwise load
 	// the plugin script from the filesystem (native mobile). We use
 	// XMLHttpRequest because fetch() doesn't support file:// URLs on
@@ -47,6 +52,7 @@ export const runPlugin = async (
 			xhr.onerror = () => reject(new Error(`Failed to load plugin script: ${scriptFilePath}`));
 			xhr.send();
 		});
+		if (stopCounts[pluginId] !== stopCount || loadedPlugins[pluginId]) return;
 	}
 
 	const bodyHtml = '';

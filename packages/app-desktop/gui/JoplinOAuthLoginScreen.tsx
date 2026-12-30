@@ -2,7 +2,6 @@ import * as React from 'react';
 import { useEffect, useMemo, useReducer, useState } from 'react';
 import ButtonBar from './ConfigScreen/ButtonBar';
 import { _ } from '@joplin/lib/locale';
-import { clipboard } from 'electron';
 import Button, { ButtonLevel } from './Button/Button';
 import { Dispatch } from 'redux';
 import { reducer, defaultState, generateApplicationConfirmUrl, checkIfLoginWasSuccessful, saveApplicationAuthId, isJoplinOAuthSyncTarget, assertIsJoplinOAuthSyncTarget, Action, fetchLoginUrl, normalizeBaseUrl, generateAppId, isValidBaseUrl, openSyncSettings, failedToDetermineLoginUrlMessage } from '@joplin/lib/services/joplinOAuthUtils';
@@ -16,6 +15,7 @@ const logger = Logger.create('JoplinCloudLoginScreen');
 import { connect } from 'react-redux';
 import useAsyncEffect from '@joplin/lib/hooks/useAsyncEffect';
 import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
+import shim from '@joplin/lib/shim';
 
 interface Props {
 	dispatch: Dispatch;
@@ -83,7 +83,7 @@ const JoplinOAuthScreenComponent = (props: Props) => {
 	const onCopyToClipboardClicked = async () => {
 		const url = await generateApplicationConfirmUrl(confirmUrl);
 		await onButtonUsed();
-		clipboard.writeText(url);
+		void shim.clipboard.writeText(url);
 	};
 
 	useEffect(() => {

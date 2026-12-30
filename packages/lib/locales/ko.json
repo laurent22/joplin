@@ -1,15 +1,30 @@
 {
 	"\"%s\" is missing the required \"%s\" property.": [
-		"\"%s\"에 \"%s\" 필수 속성이 없습니다."
+		"\"%s\"에 필수 속성 \"%s\"이(가) 없습니다."
 	],
 	"%d card": [
+		"카드 %d개"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		""
+	],
+	"%d connection": [
+		"연결 %d개"
+	],
+	"%d day": [
+		"%d일"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"%d개의 편집이 적용되었고, %d개는 자동으로 배치할 수 없었습니다."
 	],
 	"%d edit(s) applied.": [
-		""
+		"%d개의 편집이 적용되었습니다."
 	],
 	"%d GB": [
 		"%d GB"
@@ -17,17 +32,41 @@
 	"%d GB storage space": [
 		"%d GB 저장 공간"
 	],
+	"%d hour": [
+		"%d시간"
+	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
 	"%d MB per note or attachment": [
 		"노트 또는 첨부 파일당 %d MB"
 	],
-	"%d photo(s) taken": [
+	"%d minute": [
+		"%d분"
+	],
+	"%d note history version of a locked note could not be migrated.": [
 		""
 	],
+	"%d note in notebook": [
+		"노트북에 노트 %d개"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"%d개의 노트가 이 패턴과 일치합니다. 삭제하시겠습니까?"
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"%d개의 노트가 영구적으로 삭제됩니다. 계속하시겠습니까?"
+	],
+	"%d photo(s) taken": [
+		"사진 %d장 촬영됨"
+	],
 	"%d sections found": [
-		""
+		"섹션 %d개 발견됨"
 	],
 	"%s": [
 		"%s"
@@ -35,23 +74,29 @@
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
 	],
+	"%s (%s)": [
+		"%s (%s)"
+	],
 	"%s (%s) could not be uploaded: %s": [
-		"%s (%s) 는 업로드 할 수 없습니다: %s"
+		"%s (%s)을(를) 업로드할 수 없습니다: %s"
 	],
 	"%s (%s) would like to share a notebook with you.": [
-		"%s (%s) 님이 당신과 노트북을 공유하길 원합니다."
+		"%s (%s) 님이 노트북을 공유하려고 합니다."
 	],
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
 	"%s (Beta)": [
-		""
+		"%s (베타)"
 	],
 	"%s (pre-release)": [
-		"%s (사전 출시)"
+		"%s (시험판)"
 	],
 	"%s - Copy": [
-		"%s - 복사"
+		"%s - 복사본"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -66,28 +111,52 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s이(가) 도구 모음에 추가됨"
+	],
+	"%s cannot be greater than %s": [
+		"%s은(는) %s보다 클 수 없습니다"
 	],
 	"%s cannot be less than %s": [
+		"%s은(는) %s보다 작을 수 없습니다"
+	],
+	"%s from %s": [
+		"%s (출처: %s)"
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
 		""
 	],
 	"%s input / %s output tokens used.": [
-		""
+		"입력 토큰 %s개 / 출력 토큰 %s개 사용됨."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
-		"%s 는 많은 작은 파일을 동기화하는 데 최적화되어 있지 않으므로 초기 동기화 속도가 느려집니다."
+		"%s은(는) 작은 파일을 많이 동기화하는 데 최적화되어 있지 않으므로 초기 동기화가 느릴 수 있습니다."
+	],
+	"%s moved down": [
+		"%s 아래로 이동됨"
 	],
 	"%s moved up": [
-		""
+		"%s 위로 이동됨"
 	],
 	"%s must be a valid whole number": [
-		""
+		"%s은(는) 올바른 정수여야 합니다"
+	],
+	"%s removed from toolbar": [
+		"%s이(가) 도구 모음에서 제거됨"
 	],
 	"%s tab opened": [
+		"%s 탭 열림"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
 		""
 	],
 	"%s: %d": [
 		"%s: %d"
+	],
+	"%s: %d note": [
+		"%s: 노트 %d개"
 	],
 	"%s: %d/%d": [
 		"%s: %d/%d"
@@ -119,65 +188,95 @@
 	"&View": [
 		"보기(&V)"
 	],
+	"&Window": [
+		"창(&W)"
+	],
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(취소됨)"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(비어 있음 — 두 번 클릭하여 편집)"
 	],
 	"(empty)": [
-		""
+		"(비어 있음)"
 	],
 	"(In plugin: %s)": [
-		"(플러그: %s)"
+		"(플러그인: %s)"
 	],
 	"(level %d)": [
-		""
+		"(레벨 %d)"
+	],
+	"(no message)": [
+		"(메시지 없음)"
+	],
+	"(no title)": [
+		"(제목 없음)"
 	],
 	"(None)": [
 		"(없음)"
 	],
 	"(Read-only)": [
-		""
+		"(읽기 전용)"
+	],
+	"(untitled)": [
+		"(제목 없음)"
 	],
 	"(wysiwyg: %s)": [
 		"(위지윅: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
-		"(옵션에서 이 프롬프트를 비활성화할 수 있습니다)"
+		"(옵션에서 이 알림을 비활성화할 수 있습니다)"
 	],
 	"+ Group": [
-		""
+		"+ 그룹"
 	],
 	"+ Text": [
-		""
+		"+ 텍스트"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
-		"- 카메라: 사진을 찍고 노트에 첨부하기 위해 필요합니다."
+		"- 카메라: 사진을 찍어 메모에 첨부할수 있도록 합니다."
 	],
 	"- Location: to allow attaching geo-location information to a note.": [
-		"- 위치: 지리적 위치 정보를 노트에 첨부하기 위해 필요합니다."
+		"- 위치: 노트에 위치 정보를 첨부할 수 있도록 합니다."
 	],
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
-		"- 저장소: 노트에 파일을 첨부하고 파일시스템 동기화를 활성화하기 위해 필요합니다."
+		"- 저장소: 노트에 파일을 첨부하고 파일 시스템 동기화를 사용할 수 있도록 합니다."
+	],
+	"1 day": [
+		"%d일"
 	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"14일 무료 체험. 체험 기간 중 언제든지 취소하면 요금이 청구되지 않습니다."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
-		"[노트]로부터 [태그]를 지우거나 지정할 때, 아니면 [태그]와 관련된 노트의 목록을 확인할 때 <tag-command>로 \"add\", \"remove\", \"list\" 또는 \"notetags\" 를 사용하실 수 있습니다. 또한 `tag list` 명령어로 모든 태그의 목록을 확인할 수 있습니다 (긴 태그인 옵션 -l 을 사용하실수 있습니다)."
+		"<tag-command>는 \"add\", \"remove\", \"list\", \"notetags\" 중 하나이며, [note]에 [tag]를 지정하거나 제거하고, [tag]와 연결된 노트를 나열하거나, [note]와 연결된 태그를 나열합니다. `tag list` 명령으로 모든 태그를 나열할 수 있습니다(자세히 보려면 -l 사용)."
 	],
 	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
-		"<todo-command>로 \"toggle\" 이나 \"clear\"를 사용하실 수 있습니다. \"toggle\"은 주어진 목록의 상태를 '완료됨' 또는 '완료되지 않음'으로 바꾸는 데 사용됩니다.(만약 대상이 일반적인 노트일 경우에는 목록으로 전환됩니다).\"clear\"는 목록을 일반적인 노트로 변환하는 데 사용됩니다."
+		"<todo-command>는 \"toggle\" 또는 \"clear\"입니다. \"toggle\"은 지정한 할 일의 완료/미완료 상태를 전환합니다(대상이 일반 노트이면 할 일로 변환됩니다). \"clear\"는 할 일을 다시 일반 노트로 변환합니다."
+	],
+	"[None]": [
+		"[없음]"
 	],
 	"A brief description of the image:": [
-		""
+		"이미지에 대한 간단한 설명:"
 	],
 	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		"쉼표로 구분된 단어 목록입니다. 음성 입력이 흔하지 않은 단어의 철자를 올바르게 인식하도록 돕는 데 사용할 수 있습니다."
+	],
+	"A new update (%s) is available": [
+		"새 업데이트(%s)를 사용할 수 있습니다"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
-		""
+		"Joplin 창을 전환하는 시스템 전역 단축키입니다. Joplin에 포커스가 없어도 작동합니다. 예: CommandOrControl+Shift+J. 비워 두면 비활성화됩니다."
 	],
 	"A3": [
 		"A3"
@@ -189,49 +288,64 @@
 		"A5"
 	],
 	"ABC musical notation: Options": [
-		""
+		"ABC 악보 표기법: 옵션"
 	],
 	"About": [
 		"정보"
 	],
 	"About Joplin": [
-		"Joplin에 대해서"
+		"Joplin 정보"
 	],
 	"accelerator": [
 		"단축키"
 	],
 	"Accelerator \"%s\" is not valid.": [
-		"단축키 \"%s\"는 유효하지 않습니다."
+		"단축키 \"%s\"이(가) 올바르지 않습니다."
 	],
 	"Accelerator \"%s\" is used for \"%s\" and \"%s\" commands. This may lead to unexpected behaviour.": [
-		"단축키 \"%s\"는 \"%s\"와 \"%s\" 명령으로 사용 중입니다. 이러한 설정은 예기치 못한 동작을 할 수도 있습니다."
+		"단축키 \"%s\"이(가) \"%s\" 및 \"%s\" 명령에 함께 사용되고 있습니다. 예기치 않은 동작이 발생할 수 있습니다."
 	],
 	"Accept": [
-		"허용"
+		"수락"
+	],
+	"Accepted invitations": [
+		"수락한 초대"
+	],
+	"Accepted: Notebook %s from %s": [
+		"수락됨: 노트북 %s (보낸 사람: %s)"
+	],
+	"Accepting share...": [
+		"공유 수락 중..."
 	],
 	"Access denied: Please check your username and password": [
-		"접근 거부: 아이디와 비밀번호를 확인해주세요"
+		"접근 거부: 사용자 이름과 비밀번호를 확인하세요"
 	],
 	"Access denied: Please re-enter your password and/or username": [
-		"접근 거부: 아이디 또는 비밀번호를 다시 입력해주세요"
+		"접근 거부: 비밀번호 및/또는 사용자 이름을 다시 입력하세요"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"%s에서 웹 브라우저로 노트에 접근할 수 있습니다."
 	],
 	"Accessible": [
-		""
+		"접근성"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"접근성 모드는 추가 정보를 저장하여 접근성 있는 PDF를 만들 수 있게 합니다. 페이지당 약 10~20 KB씩 데이터베이스 크기가 늘어납니다."
 	],
 	"Account": [
 		"계정"
 	],
+	"Account information": [
+		"계정 정보"
+	],
+	"Account type": [
+		"계정 유형"
+	],
 	"Action": [
-		"동작"
+		"작업"
 	],
 	"Actions": [
-		"동작"
+		"작업"
 	],
 	"Active": [
 		"활성"
@@ -239,26 +353,35 @@
 	"Actual Size": [
 		"실제 크기"
 	],
+	"Add a group": [
+		"그룹 추가"
+	],
 	"Add a text card": [
-		""
+		"텍스트 카드 추가"
 	],
 	"Add body": [
-		"내용 추가"
+		"본문 추가"
 	],
 	"Add column": [
-		""
+		"열 추가"
 	],
 	"Add new": [
 		"새로 추가"
 	],
 	"Add note to whiteboard...": [
-		""
+		"화이트보드에 노트 추가..."
 	],
 	"Add or remove tags:": [
-		"태그 추가 및 제거:"
+		"태그 추가 또는 제거:"
 	],
 	"Add recipient:": [
 		"받는 사람 추가:"
+	],
+	"Add row": [
+		"행 추가"
+	],
+	"Add tags:": [
+		"태그 추가:"
 	],
 	"Add title": [
 		"제목 추가"
@@ -266,14 +389,20 @@
 	"Add to dictionary": [
 		"사전에 추가"
 	],
+	"Add to note": [
+		"노트에 추가"
+	],
 	"Added %d word": [
-		""
+		"단어 %d개 추가됨"
+	],
+	"Added new: %s": [
+		"새로 추가됨: %s"
 	],
 	"Added tag: %s": [
-		""
+		"태그 추가됨: %s"
 	],
 	"Adds tag": [
-		""
+		"태그 추가"
 	],
 	"Admin": [
 		"관리자"
@@ -284,71 +413,116 @@
 	"Advanced options": [
 		"고급 옵션"
 	],
+	"Advanced settings": [
+		"고급 설정"
+	],
 	"Advanced tools": [
 		"고급 도구"
 	],
 	"AI": [
-		""
+		"AI"
 	],
 	"AI Chat": [
-		""
+		"AI 채팅"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"AI 기능이 비활성화되어 있습니다. 설정 → AI에서 활성화하세요."
+	],
+	"AI is disabled": [
+		"AI가 비활성화됨"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"월간 허용량을 초과하여 AI가 저품질 모드로 실행 중입니다. 크레딧은 30일 단위로 순차 충전되며, 또는 다음을 할 수 있습니다:"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"AI 사용량이 월간 허용량을 초과했습니다 — 응답에 저품질 모델이 사용됩니다. 크레딧은 30일 단위로 순차 충전됩니다. %s에서 추가 구매하세요."
+	],
+	"all": [
+		"모두"
 	],
 	"All data, including notes, notebooks and tags will be permanently deleted.": [
-		"노트, 노트북, 태그를 포함한 모든 데이터는 영구적으로 삭제됩니다."
+		"노트, 노트북, 태그를 포함한 모든 데이터가 영구적으로 삭제됩니다."
 	],
 	"All item sync failures have been marked as \"ignored\".": [
-		""
+		"모든 항목 동기화 실패가 \"무시됨\"으로 표시되었습니다."
 	],
 	"All notes": [
 		"모든 노트"
 	],
 	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
-		""
+		"이 태그와 연결된 모든 노트는 유지되지만, 모든 노트에서 태그가 제거됩니다."
 	],
 	"All potential ports are in use - please report the issue at %s": [
-		"모든 포트들이 사용 중입니다 - %s에 문제를 공유해주시면 감사하겠습니다"
+		"사용 가능한 모든 포트가 사용 중입니다 - %s에 문제를 보고해 주세요"
 	],
 	"All shared folders:": [
-		""
+		"모든 공유 폴더:"
+	],
+	"Allow creating notebooks": [
+		"노트북 생성 허용"
+	],
+	"Allow creating notes": [
+		"노트 생성 허용"
 	],
 	"Allow editing tags on notes": [
-		""
+		"노트의 태그 편집 허용"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"현재 노트 편집 허용(채팅 패널 전용)"
+	],
+	"Allow listing notebooks": [
+		"노트북 목록 조회 허용"
 	],
 	"Allow listing tags": [
+		"태그 목록 조회 허용"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"이미지 읽기 허용"
+	],
+	"Allow reading notes": [
+		"노트 읽기 허용"
 	],
 	"Allow remote AI providers": [
-		""
+		"원격 AI 제공자 허용"
+	],
+	"Allow searching notes": [
+		"노트 검색 허용"
 	],
 	"Allow semantic search of notes": [
+		"노트 의미 기반 검색 허용"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"노트를 휴지통으로 이동 허용"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"노트 업데이트 허용"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
-		""
+		"모바일 플러그인 디버깅을 허용합니다. 자세한 내용은 %s을(를) 참조하세요."
 	],
 	"Already have an account? Log in": [
-		""
+		"이미 계정이 있으신가요? 로그인"
 	],
 	"Also displays unset and hidden config variables.": [
-		"또한 설정하지 않았거나 숨겨진 설정 변수를 표시합니다."
+		"설정되지 않았거나 숨겨진 구성 변수도 표시합니다."
 	],
 	"Also publish linked notes": [
-		"링크된 노트들도 공유하기"
+		"링크된 노트도 게시"
+	],
+	"Alternative instance ID: %s": [
+		"대체 인스턴스 ID: %s"
 	],
 	"Always": [
 		"항상"
@@ -357,73 +531,88 @@
 		"항상 묻기"
 	],
 	"Always open %s files without asking.": [
-		""
+		"%s 파일을 묻지 않고 항상 열기."
 	],
 	"Always resize": [
 		"항상 크기 조정"
 	],
 	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
-		"모호한 노트북 \"%s\". 대신 노트북 ID를 사용하세요. 짧은 노트북 ID를 보려면 \"ti\"를 누르거나 현재 선택한 노트북에 $b 를 사용하세요"
+		"노트북 \"%s\"이(가) 모호합니다. 노트북 ID를 사용하세요 - \"ti\"를 눌러 짧은 노트북 ID를 확인하거나, 현재 선택된 노트북은 $b를 사용하세요"
 	],
 	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
-		"모호한 노트북 \"%s\". 대신 짧은 노트북 ID를 사용하세요. 짧은 노트북 ID를 보려면 \"ti\"를 누르세요"
+		"노트북 \"%s\"이(가) 모호합니다. 짧은 노트북 ID를 사용하세요 - \"ti\"를 눌러 짧은 노트북 ID를 확인하세요"
 	],
 	"An autosaved drawing was found. Attach a copy of it to the note?": [
-		"자동 저장된 그림을 찾았습니다. 노트에 사본을 첨부하시겠습니까?"
+		"자동 저장된 그림이 있습니다. 노트에 사본을 첨부하시겠습니까?"
 	],
 	"An error occurred: %s": [
 		"오류가 발생했습니다: %s"
 	],
 	"An update is available, do you want to download it now?": [
-		"업데이트가 있습니다. 지금 다운로드까요?"
+		"업데이트를 사용할 수 있습니다. 지금 다운로드하시겠습니까?"
 	],
 	"Android API level: %d": [
-		""
+		"Android API 레벨: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
-		"이 주소로 전송된 모든 이메일은 노트로 변환되어 당신의 컬렉션에 추가됩니다. 메모는 Inbox 노트북에 저장됩니다"
+		"이 주소로 보낸 모든 이메일은 노트로 변환되어 컬렉션에 추가됩니다. 노트는 받은 편지함(Inbox) 노트북에 저장됩니다"
 	],
 	"API key": [
-		""
+		"API 키"
 	],
 	"Appearance": [
-		"보기"
+		"모양"
 	],
 	"Application": [
+		"애플리케이션"
+	],
+	"Applications": [
 		"애플리케이션"
 	],
 	"Apply": [
 		"적용"
 	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		"기본 도구 모음 레이아웃으로 복원하시겠습니까?\n이 작업은 되돌릴 수 없습니다."
+	],
+	"Are you sure you want to delete all history for this note? This cannot be undone.": [
+		"이 노트의 모든 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+	],
 	"Are you sure you want to renew the authorisation token?": [
-		"정말로 인증 토큰을 새로 고치시겠습니까?"
+		"인증 토큰을 갱신하시겠습니까?"
 	],
 	"Are you sure you want to return to the default layout? The current layout configuration will be lost.": [
-		"기본 레이아웃으로 돌아가시겠습니까? 현재 레이아웃 구성이 손실됩니다."
+		"기본 레이아웃으로 되돌리시겠습니까? 현재 레이아웃 구성은 사라집니다."
 	],
 	"Arguments:": [
-		"전달할 인수:"
+		"인수:"
 	],
 	"Aritim Dark": [
-		"Aritim Dark"
+		"Aritim 다크"
+	],
+	"Arrow at source": [
+		"시작점에 화살표"
 	],
 	"Arrow at target": [
-		""
+		"끝점에 화살표"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"이 노트에 대해 질문하거나 변경을 요청하세요…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"이 노트에 대해 질문하거나 변경을 요청하세요. 편집기에서 먼저 텍스트를 선택하면 요청 범위를 해당 선택 영역으로 한정할 수 있습니다."
 	],
 	"Associated tags:": [
-		""
+		"연결된 태그:"
 	],
 	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
-		""
+		"현재 Joplin Web은 한 번에 하나의 탭에서만 열 수 있습니다. 다른 Joplin 인스턴스를 닫아 주세요."
 	],
 	"Attach": [
 		"첨부"
@@ -438,232 +627,295 @@
 		"첨부..."
 	],
 	"Attaches the given file to the note.": [
-		"주어진 파일을 노트에 첨부합니다."
+		"지정한 파일을 노트에 첨부합니다."
 	],
 	"attachment": [
-		"첨부"
+		"첨부 파일"
+	],
+	"Attachment": [
+		"첨부 파일"
 	],
 	"Attachment conflict: \"%s\"": [
-		"첨부 충돌: \"%s\""
+		"첨부 파일 충돌: \"%s\""
 	],
 	"Attachment download behaviour": [
-		"첨부 내려받기 방식"
+		"첨부 파일 다운로드 방식"
+	],
+	"Attachment: %s. Size: %s": [
+		"첨부 파일: %s. 크기: %s"
 	],
 	"Attachments": [
-		"첨부"
+		"첨부 파일"
 	],
 	"Attachments that could not be downloaded": [
-		"첨부 파일을 내려받을 수 없습니다: %s"
+		"다운로드할 수 없는 첨부 파일"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"주의: 비밀번호를 재설정하면 현재 비밀번호로 암호화된 데이터는 더 이상 복호화할 수 없습니다. 암호화된 모든 공유 노트북도 공유가 해제되므로, 노트북 소유자에게 다시 공유해 달라고 요청하세요."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
-		"주의: 이 위치를 변경하시려면, 동기화 전에 모든 내용들을 복사하였는지 확인해주세요. 변경 중에 모든 파일이 삭제 됩니다! 자세한 정보는 FAQ를 참조해주세요: %s"
+		"주의: 이 위치를 변경하는 경우 동기화하기 전에 모든 콘텐츠를 새 위치로 복사해야 합니다. 그렇지 않으면 모든 파일이 삭제됩니다! 자세한 내용은 FAQ를 참조하세요: %s"
 	],
 	"Authentication was not completed (did not receive an authentication token).": [
-		"인증이 완료되지 않았습니다 (인증 토큰을 받을 수 없음)."
+		"인증이 완료되지 않았습니다(인증 토큰을 받지 못했습니다)."
+	],
+	"Authorisation required": [
+		"인증 필요"
 	],
 	"Authorisation token:": [
 		"인증 토큰:"
 	],
 	"Authorise": [
-		"권한 부여"
+		"인증"
 	],
 	"Auto": [
 		"자동"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
-		"삭제를 위해 비활성화된 계정을 자동으로 추가"
+		"비활성화된 계정을 삭제 대상에 자동 추가"
 	],
 	"Auto-format Markdown in the Rich Text Editor": [
-		""
+		"서식 있는 텍스트 편집기에서 Markdown 자동 서식 지정"
 	],
 	"Auto-pair braces, parentheses, quotations, etc.": [
-		"괄호, 중괄호, 인용 부호 등의 자동 완성."
+		"중괄호, 괄호, 따옴표 등을 자동으로 쌍 맞추기"
 	],
 	"Autocomplete Markdown and HTML": [
-		""
+		"Markdown 및 HTML 자동 완성"
 	],
 	"Automatically check for updates": [
-		"자동으로 업데이트를 확인"
+		"자동으로 업데이트 확인"
 	],
 	"Automatically delete notes in the trash after a number of days": [
-		"다음 기간이 지나면 자동으로 휴지통에 있는 노트 삭제"
+		"일정 일수가 지나면 휴지통의 노트 자동 삭제"
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
 	],
 	"Automatically switch theme to match system theme": [
-		"시스템 테마에 적합한 테마로 자동으로 변경"
+		"시스템 테마에 맞게 테마 자동 전환"
+	],
+	"Available": [
+		"사용 가능"
 	],
 	"Back": [
-		"뒤로 가기"
+		"뒤로"
 	],
 	"Back to %s": [
-		""
+		"%s(으)로 돌아가기"
 	],
 	"Base URL": [
-		""
+		"기본 URL"
 	],
 	"Basic": [
-		"기초"
+		"기본"
 	],
 	"Beta": [
-		""
+		"베타"
+	],
+	"Bidirectional": [
+		"양방향"
 	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"연간 청구(각각 사용자당 연 %s)."
 	],
 	"Block code": [
+		"코드 블록"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
 		""
 	],
 	"Bold": [
 		"굵게"
 	],
 	"Browse all plugins": [
-		"모든 플러그인 보기"
+		"모든 플러그인 둘러보기"
 	],
 	"Browse...": [
 		"찾아보기..."
 	],
 	"Built-in": [
-		"내장된"
+		"기본 제공"
 	],
 	"Bulleted List": [
 		"글머리 기호 목록"
 	],
 	"buy more credits": [
-		""
+		"크레딧 추가 구매"
 	],
 	"by %s": [
-		""
+		"작성자: %s"
 	],
 	"by word": [
-		""
+		"단어 단위"
 	],
 	"Camera": [
-		""
+		"카메라"
 	],
 	"Can Share": [
 		"공유 가능"
 	],
 	"Can view": [
-		"조회 가능"
+		"보기 가능"
 	],
 	"Can view and edit": [
-		"조회&편집 가능"
+		"보기 및 편집 가능"
 	],
 	"Cancel": [
 		"취소"
 	],
 	"Cancelling background synchronisation... Please wait.": [
-		"백그라운드 동기화를 취소하는 중입니다... 잠시만 기다려주세요."
+		"백그라운드 동기화 취소 중... 잠시 기다려 주세요."
 	],
 	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
-		""
+		"취소하면 녹음이 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 계속하시겠습니까?"
 	],
 	"Cancelling...": [
-		"취소하는 중..."
+		"취소 중..."
 	],
 	"Cancelling... Please wait.": [
-		"취소하는 중입니다... 잠시만 기다리세요."
+		"취소 중... 잠시 기다려 주세요."
 	],
 	"Cannot access %s": [
-		"%s에 접근할 수 없음"
+		"%s에 접근할 수 없습니다"
+	],
+	"Cannot change a locked note": [
+		"잠긴 노트는 변경할 수 없습니다"
 	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"세션이 잠겨 있는 동안에는 잠긴 노트를 변경할 수 없습니다"
 	],
 	"Cannot change encrypted item": [
-		"암호화된 항목을 변경할 수 없습니다"
+		"암호화된 항목은 변경할 수 없습니다"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"잠긴 노트를 변환할 수 없습니다: \"%s\""
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"읽기 전용 항목을 변환할 수 없습니다: \"%s\""
 	],
 	"Cannot copy note to \"%s\" notebook": [
 		"노트를 \"%s\" 노트북으로 복사할 수 없습니다"
 	],
 	"Cannot create a new note: %s": [
-		"새 노트를 생성할 수 없습니다: %s"
+		"새 노트를 만들 수 없습니다: %s"
 	],
 	"Cannot find \"%s\".": [
-		"\"%s\"를 찾을 수 없습니다."
+		"\"%s\"을(를) 찾을 수 없습니다."
 	],
 	"Cannot find: \"%s\"": [
-		"찾을 수 없습니다: \"%s\""
+		"찾을 수 없음: \"%s\""
 	],
 	"Cannot initialise synchroniser.": [
-		"동기화를 시작할 수 없습니다."
+		"동기화 도구를 초기화할 수 없습니다."
 	],
 	"Cannot load \"%s\" module for format \"%s\" and output \"%s\"": [
-		"\"%s\" 모듈(\"%s\" 포맷과 \"%s\" 출력을 위한)을 불러올 수 없습니다"
+		"\"%s\" 모듈을 불러올 수 없습니다(형식: \"%s\", 출력: \"%s\")"
 	],
 	"Cannot load \"%s\" module for format \"%s\" and target \"%s\"": [
-		"\"%s\" 모듈(\"%s\" 포맷과 \"%s\" 대상을 위한)을 불러올 수 없습니다"
+		"\"%s\" 모듈을 불러올 수 없습니다(형식: \"%s\", 대상: \"%s\")"
 	],
 	"Cannot move note to \"%s\" notebook": [
-		"노트를 \"%s\" 노트북으로 옮길 수 없습니다"
+		"노트를 \"%s\" 노트북으로 이동할 수 없습니다"
 	],
 	"Cannot move notebook to this location": [
-		"노트북을 이 위치로 옮길 수 없습니다"
+		"노트북을 이 위치로 이동할 수 없습니다"
 	],
 	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
-		"인증 데이터를 찾을 수 없어서 토큰을 새로고침 할 수 없습니다. 동기화를 다시 시도하면 문제가 해결될 수 있습니다."
+		"토큰을 갱신할 수 없습니다: 인증 데이터가 없습니다. 동기화를 다시 시작하면 문제가 해결될 수 있습니다."
 	],
 	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
-		"%s \"%s\"(이)가 허용된 제한 크기(%s)보다 크기 때문에 저장할 수 없습니다"
+		"%s \"%s\"이(가) 허용 한도(%s)보다 커서 저장할 수 없습니다"
 	],
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
-		"%s \"%s\"(이)가 이 계정에 허용된 사용량(%s)을 초과했기 때문에 저장할 수 없습니다"
+		"%s \"%s\"을(를) 저장하면 이 계정의 총 허용 크기(%s)를 초과하므로 저장할 수 없습니다"
+	],
+	"Cannot share": [
+		"공유할 수 없음"
 	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
-		"종단간 암호화가 활성화되어 있지 않기 때문에 암호화된 노트북을 공유할 수 없습니다. 설정 > 암호화 화면에서 설정할 수 있습니다."
+		"받는 사람 %s이(가) 종단 간 암호화를 활성화하지 않아 암호화된 노트북을 공유할 수 없습니다. 받는 사람은 구성 > 암호화 화면에서 활성화할 수 있습니다."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"대소문자 구분"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"이제 일부 Markdown 서식이 기본적으로 편집기에서 렌더링됩니다. 예를 들어 **굵게**는 실제 굵은 텍스트로 표시됩니다. 설정의 \"편집기\" 섹션에서 이 동작을 변경할 수 있습니다."
 	],
 	"Change application layout": [
 		"애플리케이션 레이아웃 변경"
 	],
 	"Change language": [
-		"언어 전환"
+		"언어 변경"
+	],
+	"Change master password": [
+		"마스터 비밀번호 변경"
+	],
+	"Change note lock password": [
+		"노트 잠금 비밀번호 변경"
+	],
+	"Change ratio": [
+		"비율 변경"
 	],
 	"Change shortcut for \"%s\"": [
+		"\"%s\"의 단축키 변경"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
 		""
 	],
 	"Characters": [
-		"문자"
+		"문자 수"
 	],
 	"Characters excluding spaces": [
-		"공백을 제외한 문자"
+		"공백 제외 문자 수"
+	],
+	"Chat message": [
+		"채팅 메시지"
 	],
 	"Chat provider": [
-		""
+		"채팅 제공자"
+	],
+	"Check": [
+		"확인"
 	],
 	"Check elements to display in the toolbar": [
-		""
+		"도구 모음에 표시할 요소를 선택하세요"
+	],
+	"Check for updates": [
+		"업데이트 확인"
 	],
 	"Check for updates...": [
 		"업데이트 확인..."
 	],
 	"Check synchronisation configuration": [
-		"동기화 설정 확인"
+		"동기화 구성 확인"
 	],
-	"Checkbox": [
-		"확인 상자"
-	],
-	"Checkbox list": [
-		"선택상자 목록"
-	],
-	"Checking... Please wait.": [
-		"확인 중입니다... 잠시만 기다리세요."
-	],
-	"Chinese/Japanese/Korean characters": [
+	"Check the fingerprint before sharing.": [
 		""
 	],
+	"Checkbox": [
+		"체크박스"
+	],
+	"Checkbox completion": [
+		"체크박스 완료"
+	],
+	"Checkbox list": [
+		"체크박스 목록"
+	],
+	"Checked": [
+		"선택됨"
+	],
+	"Checking... Please wait.": [
+		"확인 중... 잠시 기다려 주세요."
+	],
+	"Chinese/Japanese/Korean characters": [
+		"한중일(CJK) 문자"
+	],
 	"Choose an option": [
-		"옵션 선택"
+		"옵션을 선택하세요"
 	],
 	"Chrome Web Store": [
 		"Chrome 웹 스토어"
@@ -672,49 +924,58 @@
 		"지우기"
 	],
 	"Clear alarm": [
-		"알람 취소"
+		"알림 지우기"
+	],
+	"Clear search": [
+		"검색 지우기"
 	],
 	"Clears the console output.": [
-		""
+		"콘솔 출력을 지웁니다."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
-		"\"%s\"를 클릭해서 노트를 복구하세요. 노트는 \"%s\" 이름을 가진 노트북에 복사됩니다. 노트의 현재 버전이 이동 혹은 수정되지는 않습니다."
+		"\"%s\"을(를) 클릭하여 노트를 복원하세요. 노트는 \"%s\" 노트북에 복사됩니다. 현재 버전의 노트는 교체되거나 수정되지 않습니다."
 	],
 	"Click \"start\" to attach a new voice memo to the note.": [
-		""
+		"\"시작\"을 클릭하여 노트에 새 음성 메모를 첨부하세요."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"도구 모음의 눈 아이콘을 클릭하여 Markdown 편집기로 전환한 뒤 JSON을 직접 수정하세요."
 	],
 	"Click to add tags...": [
-		"태그를 추가하려면 클릭하세요..."
+		"클릭하여 태그 추가..."
 	],
 	"Client ID: %s": [
 		"클라이언트 ID: %s"
 	],
+	"close": [
+		"닫기"
+	],
 	"Close": [
 		"닫기"
+	],
+	"Close dialog": [
+		"대화 상자 닫기"
 	],
 	"Close dropdown": [
 		"드롭다운 닫기"
 	],
 	"Close side menu": [
-		""
+		"사이드 메뉴 닫기"
 	],
 	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
-		"프로그램을 닫은 다음 \"%s\"에서 프로필을 삭제하고 프로그램을 다시 시작하십시오. 먼저 모든 메모를 JEX로 내보내 백업을 생성하세요."
+		"애플리케이션을 닫은 다음 \"%s\"에 있는 프로필을 삭제하고 애플리케이션을 다시 시작하세요. 먼저 모든 노트를 JEX로 내보내 백업해 두세요."
 	],
 	"Close Window": [
 		"창 닫기"
 	],
 	"Closing session...": [
-		""
+		"세션 종료 중..."
 	],
 	"Cmd-click to open": [
-		""
+		"Cmd-클릭하여 열기"
 	],
 	"Cmd-click to open: %s": [
-		""
+		"Cmd-클릭하여 열기: %s"
 	],
 	"Code": [
 		"코드"
@@ -726,16 +987,25 @@
 		"코드 보기"
 	],
 	"Collaborate on a notebook with others": [
-		"다른 사람과 노트북에서 협업하기"
+		"다른 사람과 노트북 공동 작업"
 	],
 	"Collaborate on notebooks with others": [
-		"다른 사람과 노트북들에서 협업하기"
+		"다른 사람과 노트북 공동 작업"
+	],
+	"Collapse all notebooks": [
+		"모든 노트북 접기"
+	],
+	"Collapse title": [
+		"제목 접기"
+	],
+	"Collapsed": [
+		"접힘"
 	],
 	"Coming alarms": [
-		"예정된 알람"
+		"예정된 알림"
 	],
 	"Comma-separated list of paths to directories to load the certificates from, or path to individual cert files. For example: /my/cert_dir, /other/custom.pem. Note that if you make changes to the TLS settings, you must save your changes before clicking on \"Check synchronisation configuration\".": [
-		"인증서를 불러올 (쉼표로 구분되어 있는) 경로들의 목록, 또는 개별적인 인증서 파일들의 경로입니다. 예를 들면 다음과 같은 형식입니다: /my/cert_dir, /other/custom.pem. 참고사항: 만약 TLS 설정을 변경했다면 \"동기화 설정 확인\"을 진행하기 전에 반드시 변경 사항을 저장해야 합니다."
+		"인증서를 불러올 디렉터리 경로 또는 개별 인증서 파일 경로를 쉼표로 구분한 목록입니다. 예: /my/cert_dir, /other/custom.pem. TLS 설정을 변경한 경우 \"동기화 구성 확인\"을 클릭하기 전에 변경 사항을 저장해야 합니다."
 	],
 	"command": [
 		"명령"
@@ -744,7 +1014,7 @@
 		"명령"
 	],
 	"COMMAND": [
-		""
+		"명령"
 	],
 	"Command palette": [
 		"명령 팔레트"
@@ -753,10 +1023,16 @@
 		"명령 팔레트..."
 	],
 	"Commands: `add`, `remove`, `list`, `delete`, `accept`, `leave`, and `reject`.": [
-		""
+		"명령: `add`, `remove`, `list`, `delete`, `accept`, `leave`, `reject`."
 	],
 	"Compact": [
-		"간단히 보기"
+		"간단히"
+	],
+	"Complete": [
+		"완료"
+	],
+	"Complete to-do": [
+		"할 일 완료"
 	],
 	"Completed": [
 		"완료됨"
@@ -765,31 +1041,34 @@
 		"복호화가 완료되었습니다."
 	],
 	"Completed with warnings:\n%s": [
-		""
+		"경고와 함께 완료됨:\n%s"
 	],
 	"Completed: %s (%s)": [
 		"완료됨: %s (%s)"
 	],
 	"completion date": [
-		""
+		"완료 날짜"
 	],
 	"Compress old changes": [
-		"오래된 변경을 압축"
+		"오래된 변경 사항 압축"
 	],
 	"Configuration": [
-		"설정"
+		"구성"
+	],
+	"Configured keyboard shortcuts:": [
+		"구성된 키보드 단축키:"
 	],
 	"Configures the size of scrollbars used in the app.": [
-		""
+		"앱에서 사용하는 스크롤바의 크기를 설정합니다."
 	],
 	"Confirm": [
 		"확인"
 	],
 	"Confirm credentials": [
-		""
+		"자격 증명 확인"
 	],
 	"Confirm password cannot be empty": [
-		"비밀번호 확인칸은 비어져 있으면 안됩니다"
+		"비밀번호 확인란은 비워 둘 수 없습니다"
 	],
 	"Confirm password:": [
 		"비밀번호 확인:"
@@ -798,46 +1077,67 @@
 		"확인"
 	],
 	"Conflicted: %d": [
-		"충돌됨: %d"
+		"충돌: %d"
 	],
 	"Conflicts": [
 		"충돌"
 	],
 	"Conflicts (attachments)": [
-		"충돌 (첨부파일)"
+		"충돌(첨부 파일)"
 	],
 	"Connect using your organisation account": [
+		"조직 계정으로 연결"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
 		""
 	],
 	"Consolidated billing": [
-		"통합결제"
+		"통합 청구"
+	],
+	"Contains %d note": [
+		"노트 %d개 포함"
 	],
 	"Content provided by %s": [
-		"%s에서 제공한 콘텐츠"
+		"%s 제공 콘텐츠"
 	],
 	"Content provided by: %s": [
-		"콘텐츠 제공자: %s"
+		"콘텐츠 제공: %s"
 	],
 	"Continue": [
 		"계속"
 	],
+	"Continue?": [
+		"계속하시겠습니까?"
+	],
+	"Control character": [
+		"제어 문자"
+	],
+	"Convert it": [
+		"변환하기"
+	],
 	"Convert this card into a Joplin note": [
-		""
+		"이 카드를 Joplin 노트로 변환"
+	],
+	"Convert to Markdown": [
+		"Markdown으로 변환"
 	],
 	"Convert to note": [
 		"노트로 변환"
 	],
 	"Convert to todo": [
-		"목록으로 변환"
+		"할 일로 변환"
 	],
 	"Converting speech to text...": [
-		"음성을 텍스트로 변환하는 중..."
+		"음성을 텍스트로 변환 중..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"이 첨부 파일에 대한 Markdown 링크를 복사합니다"
 	],
 	"Copy": [
 		"복사"
 	],
 	"Copy dev mode command to clipboard": [
-		"개발자 모드 명령을 클립보드에 복사"
+		"개발 모드 명령을 클립보드에 복사"
 	],
 	"Copy external link": [
 		"외부 링크 복사"
@@ -852,7 +1152,7 @@
 		"웹사이트 링크 복사"
 	],
 	"Copy Markdown link": [
-		"마크다운 링크 복사"
+		"Markdown 링크 복사"
 	],
 	"Copy path to clipboard": [
 		"경로를 클립보드에 복사"
@@ -866,14 +1166,23 @@
 	"Copy token": [
 		"토큰 복사"
 	],
+	"Copy version info": [
+		"버전 정보 복사"
+	],
 	"Could not authorise application:\n\n%s\n\nPlease try again.": [
-		"애플리케이션이 허가되지 않았습니다:\n\n%s\n\n다시 시도해 주세요."
+		"애플리케이션을 인증할 수 없습니다:\n\n%s\n\n다시 시도해 주세요."
 	],
 	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
-		"Joplin 서버에 연결할 수 없습니다. 동기화 설정 화면에서 설정을 확인해주세요. 전체 오류 메시지:\n\n%s"
+		"Joplin Server에 연결할 수 없습니다. 구성 화면에서 동기화 옵션을 확인하세요. 전체 오류 내용:\n\n%s"
 	],
 	"Could not connect to plugin repository.": [
 		"플러그인 저장소에 연결할 수 없습니다."
+	],
+	"Could not convert notes to Markdown: %s": [
+		"노트를 Markdown으로 변환할 수 없습니다: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"노트를 내보낼 수 없습니다: %s"
@@ -882,7 +1191,7 @@
 		"플러그인을 설치할 수 없습니다: %s"
 	],
 	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
-		"초대에 응답할 수 없습니다. 노트북 소유자가 계속 공유 중인지 확인한 후에 다시 시도해보보세요.\n\n발생한 오류: \"%s\""
+		"초대에 응답할 수 없습니다. 다시 시도하거나, 노트북 소유자에게 아직 공유 중인지 확인해 주세요.\n\n오류 내용: \"%s\""
 	],
 	"Could not switch profile: %s": [
 		"프로필을 전환할 수 없습니다: %s"
@@ -891,55 +1200,73 @@
 		"마스터 키를 업그레이드할 수 없습니다: %s"
 	],
 	"Could not verify the share status of this notebook - aborting. Please try again when you are connected to the internet.": [
-		"이 노트북의 공유 상태를 확인할 수 없습니다 - 취소. 인터넷에 연결됐을 때 다시 시도해보세요."
+		"이 노트북의 공유 상태를 확인할 수 없어 중단합니다. 인터넷에 연결된 상태에서 다시 시도해 주세요."
 	],
 	"Could not verify your identity: %s": [
-		"신원을 확인할 수 없습니다: %s"
+		"본인 확인을 할 수 없습니다: %s"
 	],
 	"Create": [
-		"생성됨"
+		"만들기"
 	],
 	"Create a new notebook under a parent notebook.": [
 		"상위 노트북 아래에 새 노트북을 만듭니다."
 	],
 	"Create a notebook": [
-		"새 노트북을 만듭니다"
+		"노트북 만들기"
 	],
 	"Create accessible document": [
-		""
+		"접근성 있는 문서 만들기"
+	],
+	"Create new notebook": [
+		"새 노트북 만들기"
 	],
 	"Create new profile...": [
-		"새 프로파일을 만듭니다..."
+		"새 프로필 만들기..."
+	],
+	"Create note": [
+		"노트 만들기"
 	],
 	"Create notebook": [
-		"새 노트북을 만듭니다"
+		"노트북 만들기"
 	],
 	"Create user": [
-		"사용자 생성"
+		"사용자 만들기"
+	],
+	"Create whiteboard": [
+		"화이트보드 만들기"
 	],
 	"Created": [
 		"생성됨"
 	],
 	"created date": [
-		"만든 날짜"
+		"생성 날짜"
 	],
 	"Created local items: %d.": [
-		"로컬 항목 생성됨: %d."
+		"생성된 로컬 항목: %d."
 	],
 	"Created locally": [
 		"로컬에서 생성됨"
 	],
+	"Created note: %s": [
+		"노트 생성됨: %s"
+	],
+	"Created notebook: %s": [
+		"노트북 생성됨: %s"
+	],
 	"Created remote items: %d.": [
-		"원격 항목 생성됨: %d."
+		"생성된 원격 항목: %d."
 	],
 	"Created: ": [
-		"생성됨: "
+		"생성일: "
 	],
 	"Created: %d.": [
 		"생성됨: %d."
 	],
 	"Created: %s": [
-		"생성됨: %s"
+		"생성일: %s"
+	],
+	"Creates a new note with an attachment of type %s": [
+		"%s 유형의 첨부 파일이 포함된 새 노트를 만듭니다"
 	],
 	"Creates a new note.": [
 		"새 노트를 만듭니다."
@@ -948,49 +1275,64 @@
 		"새 노트북을 만듭니다."
 	],
 	"Creates a new to-do.": [
-		"새 목록을 만듭니다."
+		"새 할 일을 만듭니다."
 	],
 	"Creating new note...": [
-		"새 노트 만들기..."
+		"새 노트 만드는 중..."
 	],
 	"Creating new to-do...": [
-		"새 목록 만들기..."
+		"새 할 일 만드는 중..."
+	],
+	"Creating note \"%s\"...": [
+		"노트 \"%s\" 만드는 중..."
+	],
+	"Creating note.": [
+		"노트 만드는 중."
 	],
 	"Creating report...": [
-		"보고서 생성하기..."
+		"보고서 만드는 중..."
 	],
 	"Ctrl-click to open": [
-		""
+		"Ctrl-클릭하여 열기"
 	],
 	"Ctrl-click to open: %s": [
-		""
+		"Ctrl-클릭하여 열기: %s"
+	],
+	"current match": [
+		"현재 일치 항목"
+	],
+	"Current password": [
+		"현재 비밀번호"
 	],
 	"Current version is up-to-date.": [
-		"현재 최신 버전을 사용 중입니다."
+		"현재 버전이 최신입니다."
 	],
 	"custom order": [
-		"사용자 정의"
+		"사용자 지정 순서"
 	],
 	"Custom order": [
-		"사용자 정의"
+		"사용자 지정 순서"
 	],
 	"Custom stylesheet for Joplin-wide app styles": [
-		"Joplin 앱에 전역적으로 적용되는 사용자 정의 스타일시트"
+		"Joplin 앱 전체 스타일에 대한 사용자 지정 스타일시트"
 	],
 	"Custom stylesheet for rendered Markdown": [
-		"렌더링된 마크다운에 적용할 사용자 정의 스타일시트"
+		"렌더링된 Markdown에 대한 사용자 지정 스타일시트"
 	],
 	"Custom TLS certificates": [
-		"사용자 TLS 인증서"
+		"사용자 지정 TLS 인증서"
 	],
 	"Customise the note publishing banner": [
-		"노트 게시 배너 사용자 정의"
+		"노트 게시 배너 사용자 지정"
 	],
 	"Cut": [
 		"잘라내기"
 	],
 	"Dark": [
-		"Dark"
+		"다크"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"대시보드"
@@ -1005,7 +1347,7 @@
 		"일"
 	],
 	"Decrease indent level": [
-		"들여쓰기 수준 낮추기"
+		"들여쓰기 수준 줄이기"
 	],
 	"Decrypted items: %d": [
 		"복호화된 항목: %d"
@@ -1014,118 +1356,163 @@
 		"복호화된 항목: %s / %s"
 	],
 	"Decrypting items: %d/%d": [
-		"복호화 항목: %d/%d"
+		"항목 복호화 중: %d/%d"
 	],
 	"Default": [
 		"기본값"
 	],
 	"Default title to use for documents created by the scanner.": [
-		""
+		"스캐너로 만든 문서에 사용할 기본 제목입니다."
 	],
 	"Default view / edit state": [
-		""
+		"기본 보기 / 편집 상태"
 	],
 	"Default: %s": [
-		"기본값:  %s"
+		"기본값: %s"
 	],
 	"Delete": [
 		"삭제"
 	],
+	"Delete attachment": [
+		"첨부 파일 삭제"
+	],
 	"Delete attachment \"%s\"?": [
-		"첨부된 \"%s\"를 삭제할까요?"
+		"첨부 파일 \"%s\"을(를) 삭제하시겠습니까?"
+	],
+	"Delete column": [
+		"열 삭제"
 	],
 	"Delete expired sessions": [
-		"만료된 세션을 제거"
+		"만료된 세션 삭제"
 	],
 	"Delete expired tokens": [
-		"만료된 토큰을 제거"
+		"만료된 토큰 삭제"
+	],
+	"Delete history": [
+		"기록 삭제"
 	],
 	"Delete line": [
 		"줄 삭제"
 	],
 	"Delete local data and re-download from sync target": [
-		"로컬 데이터를 지우고 동기화 대상의 데이터를 다시 내려받기"
+		"로컬 데이터를 삭제하고 동기화 대상에서 다시 다운로드"
 	],
 	"Delete note": [
-		"메모 삭제"
+		"노트 삭제"
 	],
 	"Delete notebook": [
 		"노트북 삭제"
 	],
 	"Delete plugin \"%s\"?": [
-		"\"%s\" 플러그인을 삭제할까요?"
+		"플러그인 \"%s\"을(를) 삭제하시겠습니까?"
 	],
 	"Delete profile \"%s\"": [
 		"프로필 \"%s\" 삭제"
 	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"프로필 \"%s\"을(를) 삭제하시겠습니까?\n\n노트, 노트북, 태그를 포함한 모든 데이터가 영구적으로 삭제됩니다."
+	],
+	"Delete row": [
+		"행 삭제"
+	],
 	"Delete selected notes": [
-		"선택된 노트 삭제"
+		"선택한 노트 삭제"
+	],
+	"Delete tag \"%s\"?": [
+		"태그 \"%s\"을(를) 삭제하시겠습니까?"
 	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
-		"인박스 노트북을 삭제하시겠습니까?\n\n인박스 노트북을 삭제하면 최근에 해당 노트북으로 전송된 모든 이메일이 손실될 수 있습니다."
+		"받은 편지함(Inbox) 노트북을 삭제하시겠습니까?\n\n받은 편지함 노트북을 삭제하면 최근에 이 노트북으로 보낸 이메일이 유실될 수 있습니다."
 	],
 	"Delete this invitation? The recipient will no longer have access to this shared notebook.": [
-		"이 초대를 제거하시겠어요? 이 초대를 받았던 공유 수신자는 더 이상 공유 노트북에 접근할 수 없게 됩니다."
+		"이 초대를 삭제하시겠습니까? 받는 사람은 더 이상 이 공유 노트북에 접근할 수 없습니다."
 	],
 	"Delete this profile?": [
-		"이 프로필을 삭제할까요?"
+		"이 프로필을 삭제하시겠습니까?"
 	],
 	"Deleted": [
 		"삭제됨"
 	],
 	"Deleted local items: %d.": [
-		"로컬 항목 삭제됨: %d."
+		"삭제된 로컬 항목: %d."
+	],
+	"Deleted note": [
+		"삭제된 노트"
 	],
 	"Deleted remote items: %d.": [
-		"원격 항목 삭제됨: %d."
+		"삭제된 원격 항목: %d."
 	],
 	"Deletes notes permanently, skipping the trash.": [
-		""
+		"휴지통을 거치지 않고 노트를 영구적으로 삭제합니다."
 	],
 	"Deletes the given notebook.": [
-		"해당 노트북을 삭제합니다."
+		"지정한 노트북을 삭제합니다."
 	],
 	"Deletes the notebook without asking for confirmation.": [
-		"확인을 거치지 않고 노트북을 삭제합니다."
+		"확인 없이 노트북을 삭제합니다."
 	],
 	"Deletes the notes matching <note-pattern>.": [
-		"<note-pattern>에 일치하는 노트를 삭제합니다."
+		"<note-pattern>과 일치하는 노트를 삭제합니다."
 	],
 	"Deletes the notes without asking for confirmation.": [
-		"확인을 거치지 않고 노트를 삭제합니다."
+		"확인 없이 노트를 삭제합니다."
+	],
+	"Deletes this attachment": [
+		"이 첨부 파일을 삭제합니다"
+	],
+	"Deletion log": [
+		"삭제 로그"
+	],
+	"Deselect": [
+		"선택 해제"
 	],
 	"Destination format: %s": [
-		"목표 포맷: %s"
+		"대상 형식: %s"
 	],
 	"Detailed": [
-		"상세히 보기"
+		"자세히"
+	],
+	"Dev": [
+		"개발"
 	],
 	"Device: %s": [
-		""
+		"장치: %s"
 	],
 	"Directory": [
-		"폴더"
+		"디렉터리"
 	],
 	"Directory to synchronise with (absolute path)": [
-		"동기화를 할 폴더 (절대 경로)"
+		"동기화할 디렉터리(절대 경로)"
 	],
 	"Disable": [
 		"비활성화"
 	],
+	"Disable %s": [
+		"%s 비활성화"
+	],
 	"Disable encryption": [
-		"암호화 해제"
+		"암호화 비활성화"
+	],
+	"Disable it": [
+		"비활성화하기"
 	],
 	"Disable safe mode and restart": [
 		"안전 모드를 끄고 다시 시작"
 	],
+	"Disable synchronisation": [
+		"동기화 비활성화"
+	],
 	"Disable Web Clipper Service": [
-		"웹 수집기 서비스 사용 안함"
+		"웹 클리퍼 서비스 비활성화"
 	],
 	"Disabled": [
-		"사용하지 않음"
+		"비활성화됨"
+	],
+	"Disabled keys": [
+		"비활성화된 키"
 	],
 	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
-		"암호화를 해제하게 되면 모든 노트와 첨부들이 다시 동기화되며, 암호화 되지 않은 상태로 동기화 대상에게 전달됩니다. 계속 진행할까요?"
+		"암호화를 비활성화하면 *모든* 노트와 첨부 파일이 다시 동기화되어 암호화되지 않은 상태로 동기화 대상에 전송됩니다. 계속하시겠습니까?"
 	],
 	"Discard": [
 		"버리기"
@@ -1134,115 +1521,124 @@
 		"변경 사항 버리기"
 	],
 	"Dismiss": [
-		"취소"
+		"닫기"
 	],
 	"Displays a geolocation URL for the note.": [
-		"노트 위치 URL을 표시합니다."
+		"노트의 위치 정보 URL을 표시합니다."
 	],
 	"Displays only the first top <num> notes.": [
-		"맨 처음 <num>개의 노트만 표시합니다."
+		"상위 <num>개의 노트만 표시합니다."
 	],
 	"Displays only the items of the specific type(s). Can be `n` for notes, `t` for to-dos, or `nt` for notes and to-dos (eg. `-tt` would display only the to-dos, while `-tnt` would display notes and to-dos.": [
-		"특정 형식의 항목만 표시합니다.노트의 경우 `n`, 목록의 경우 `t`, 노트와 목록 모두는 `nt` 입니다.(예시: 목록은 `-tt`, 노트와 목록은 `-tnt`)."
+		"특정 유형의 항목만 표시합니다. 노트는 `n`, 할 일은 `t`, 노트와 할 일은 `nt`를 사용합니다(예: `-tt`는 할 일만 표시하고, `-tnt`는 노트와 할 일을 표시합니다)."
 	],
 	"Displays summary about the notes and notebooks.": [
-		"노트와 노트북에 관한 요약 정보를 표시합니다."
+		"노트와 노트북에 대한 요약을 표시합니다."
 	],
 	"Displays the complete information about note.": [
-		"노트와 관련된 모든 정보를 표시합니다."
+		"노트에 대한 전체 정보를 표시합니다."
 	],
 	"Displays the configured keyboard shortcuts.": [
-		""
+		"구성된 키보드 단축키를 표시합니다."
 	],
 	"Displays the given note.": [
-		"주어진 노트를 표시합니다."
+		"지정한 노트를 표시합니다."
 	],
 	"Displays the notes in the current notebook. Use `ls /` to display the list of notebooks.": [
-		"현재 노트북에 있는 노트를 표시합니다. `ls /`로 노트북의 목록을 확인하실 수 있습니다."
+		"현재 노트북의 노트를 표시합니다. 노트북 목록을 표시하려면 `ls /`를 사용하세요."
 	],
 	"Displays usage information.": [
-		"사용량 정보를 보여줍니다."
+		"사용법 정보를 표시합니다."
 	],
 	"Displays version information": [
-		"버전 정보 표시"
+		"버전 정보를 표시합니다"
 	],
 	"Do it now": [
-		"지금하기"
+		"지금 실행"
 	],
 	"Do not ask for confirmation.": [
-		"더 이상 확인을 묻지 않습니다."
+		"확인을 요청하지 않습니다."
+	],
+	"Do not ask for user confirmation.": [
+		"사용자 확인을 요청하지 않습니다."
 	],
 	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
-		"비밀번호는 데이터를 복호화할 수 있는 *유일한* 수단이므로 절대로 비밀번호를 잃어버리지 마세요.암호화를 사용하려면 아래에 비밀번호를 넣어주세요."
+		"보안상 비밀번호가 데이터를 복호화하는 *유일한* 방법이므로 비밀번호를 잃어버리지 마세요! 암호화를 활성화하려면 아래에 비밀번호를 입력하세요."
 	],
 	"Document scanner: Title template": [
-		""
+		"문서 스캐너: 제목 템플릿"
 	],
 	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
-		""
+		"공유 받는 사람이 공유 노트북에 쓰지 못하도록 합니다. `add` 하위 명령에서만 유효합니다."
 	],
 	"Don't have an account yet?": [
-		""
+		"아직 계정이 없으신가요?"
 	],
 	"Don't show again": [
-		""
+		"다시 표시 안 함"
 	],
 	"Don't show this message again": [
-		""
+		"이 메시지를 다시 표시하지 않음"
 	],
 	"Donate, website": [
-		"Joplin 웹사이트에 기부하기"
+		"후원, 웹사이트"
 	],
 	"Done": [
 		"완료"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"두 번 탭하여 이 첨부 파일을 엽니다. 길게 눌러 세부 정보를 펼치거나 접습니다."
 	],
 	"Download": [
 		"다운로드"
 	],
 	"Download and install the relevant extension for your browser:": [
-		"브라우저에 맞는 확장 기능을 내려받아 설치하세요:"
+		"브라우저에 맞는 확장 프로그램을 다운로드하여 설치하세요:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"GitHub Releases에서 다운로드"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Joplin Android 저장소에서 다운로드"
+	],
+	"Download it now": [
+		"지금 다운로드"
 	],
 	"Downloaded": [
-		"다운로드 완료"
+		"다운로드됨"
 	],
 	"Downloaded and decrypted": [
-		"다운로드 및 복호화 완료"
+		"다운로드 및 복호화됨"
 	],
 	"Downloaded and encrypted": [
-		"다운로드 및 암호화 완료"
+		"다운로드 및 암호화됨"
 	],
 	"Downloading": [
 		"다운로드 중"
 	],
 	"Downloading %s language files...": [
-		"%s 언어 파일을 다운로드 중..."
+		"%s 언어 파일 다운로드 중..."
 	],
 	"Downloading resources...": [
-		"리소스 내려받는 중..."
+		"리소스 다운로드 중..."
+	],
+	"Downloading…": [
+		"다운로드 중…"
 	],
 	"Dracula": [
 		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"드래그하여 그룹 이동"
 	],
 	"Draw picture": [
 		"그림 그리기"
 	],
 	"Drawing": [
-		"그리는 중"
+		"그림"
 	],
 	"Drop notes or files here": [
-		"노트나 파일을 여기에 끌어놓습니다"
+		"노트나 파일을 여기에 놓으세요"
 	],
 	"Dropbox": [
 		"Dropbox"
@@ -1252,6 +1648,9 @@
 	],
 	"Due": [
 		"마감"
+	],
+	"due date": [
+		"마감 날짜"
 	],
 	"Duplicate": [
 		"복제"
@@ -1263,16 +1662,25 @@
 		"선택한 노트 복제"
 	],
 	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
-		"<note>와 일치하는 노트를 [노트북]에 복제합니다. 노트북이 특정되지 않았다면 노트는 현재의 노트북에 복제됩니다."
+		"<note>와 일치하는 노트를 [notebook]에 복제합니다. 노트북을 지정하지 않으면 현재 노트북에 복제됩니다."
+	],
+	"Duration: %s": [
+		"길이: %s"
 	],
 	"Edit": [
 		"편집"
 	],
+	"Edit as Markdown": [
+		"Markdown으로 편집"
+	],
 	"Edit as Rich Text": [
-		""
+		"서식 있는 텍스트로 편집"
 	],
 	"Edit link": [
 		"링크 편집"
+	],
+	"Edit mode": [
+		"편집 모드"
 	],
 	"Edit note.": [
 		"노트를 편집합니다."
@@ -1284,16 +1692,25 @@
 		"프로필 편집"
 	],
 	"Edit profile configuration...": [
-		"프로파일 설정 편집..."
+		"프로필 구성 편집..."
+	],
+	"Edit tag": [
+		"태그 편집"
+	],
+	"Editing": [
+		"편집 중"
 	],
 	"Editor": [
-		"편집"
+		"편집기"
+	],
+	"Editor actions": [
+		"편집기 작업"
 	],
 	"Editor font": [
 		"편집기 글꼴"
 	],
 	"Editor font family": [
-		"편집기 글꼴 모음"
+		"편집기 글꼴 패밀리"
 	],
 	"Editor font size": [
 		"편집기 글꼴 크기"
@@ -1302,10 +1719,10 @@
 		"편집기 최대 너비"
 	],
 	"Editor monospace font family": [
-		"편집기 모노스페이스 글꼴 모음"
+		"편집기 고정폭 글꼴 패밀리"
 	],
 	"Editor: %s": [
-		"편집자: %s"
+		"편집기: %s"
 	],
 	"Either \"text\" or \"json\"": [
 		"\"text\" 또는 \"json\""
@@ -1314,25 +1731,25 @@
 		"Emacs"
 	],
 	"Email": [
-		"전자우편"
+		"이메일"
 	],
 	"Email to note": [
-		"이메일로 노트 보내기"
+		"이메일을 노트로"
 	],
 	"Email to Note": [
-		"이메일로 노트 보내기"
+		"이메일을 노트로"
 	],
 	"Email To Note, login information": [
-		"이메일로 노트, 로그인 정보 보내기"
+		"이메일을 노트로, 로그인 정보"
 	],
 	"Emails": [
-		"전자우편"
+		"이메일"
 	],
 	"Embedding index": [
-		""
+		"임베딩 인덱스"
 	],
 	"emphasised text": [
-		"강조"
+		"강조된 텍스트"
 	],
 	"Empty trash": [
 		"휴지통 비우기"
@@ -1340,185 +1757,242 @@
 	"Enable": [
 		"활성화"
 	],
+	"Enable %s": [
+		"%s 활성화"
+	],
 	"Enable ++insert++ syntax": [
-		"++insert++ 확장 활성화"
+		"++삽입++ 구문 사용"
 	],
 	"Enable ==mark== syntax": [
-		"==mark== 구문 활성화"
+		"==형광펜== 구문 사용"
 	],
 	"Enable ^sup^ syntax": [
-		"^sup^ 구문 활성화"
+		"^위첨자^ 구문 사용"
 	],
 	"Enable abbreviation syntax": [
-		"약어 구문 활성화"
+		"약어 구문 사용"
+	],
+	"Enable ABC musical notation support": [
+		"ABC 악보 표기법 지원 사용"
+	],
+	"Enable AI features": [
+		"AI 기능 사용"
 	],
 	"Enable audio player": [
-		"음성 재생 활성화"
+		"오디오 플레이어 사용"
 	],
 	"Enable biometrics authentication?": [
-		"생체 인식 인증을 사용하시겠습니까?"
+		"생체 인증을 사용하시겠습니까?"
 	],
 	"Enable deflist syntax": [
-		"정의 목록 구문 활성화"
+		"정의 목록(deflist) 구문 사용"
 	],
 	"Enable encryption": [
 		"암호화 사용"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"외부 임베드 사용(예: YouTube 동영상)"
 	],
 	"Enable file:// URLs for images and videos": [
-		""
+		"이미지 및 동영상에 file:// URL 사용"
 	],
 	"Enable footnotes": [
-		"각주 활성화"
+		"각주 사용"
 	],
 	"Enable Fountain syntax support": [
-		"Fountain 구문 지원 활성화"
+		"Fountain 구문 지원 사용"
+	],
+	"Enable handwritten transcription": [
+		"손글씨 인식 사용"
+	],
+	"Enable HTML-to-Markdown conversion banner": [
+		"HTML-Markdown 변환 배너 사용"
 	],
 	"Enable Linkify": [
-		"링크 자동 감지 활성화"
+		"Linkify 사용"
 	],
 	"Enable markdown emoji": [
-		"마크다운 이모지 활성화"
+		"Markdown 이모지 사용"
 	],
 	"Enable math expressions": [
-		"수식 표현 활성화"
+		"수식 사용"
+	],
+	"Enable MCP server": [
+		"MCP 서버 사용"
 	],
 	"Enable Mermaid diagrams support": [
-		"Mermaid 다이어그램 지원 활성화"
+		"Mermaid 다이어그램 지원 사용"
 	],
 	"Enable multimarkdown table extension": [
-		"MultiMarkdown 테이블 확장 활성화"
+		"MultiMarkdown 표 확장 사용"
 	],
 	"Enable note history": [
-		"노트 변경 이력 활성화"
+		"노트 기록 사용"
 	],
 	"Enable or disable plugins": [
-		"플러그인 활성화/비활성화"
+		"플러그인 활성화 또는 비활성화"
 	],
 	"Enable PDF viewer": [
-		"PDF 보기 활성화"
+		"PDF 뷰어 사용"
+	],
+	"Enable plugin support": [
+		"플러그인 지원 사용"
 	],
 	"Enable soft breaks": [
-		"소프트 브레이크 활성화"
+		"소프트 줄바꿈 사용"
+	],
+	"Enable spell checking in Markdown editor": [
+		"Markdown 편집기에서 맞춤법 검사 사용"
 	],
 	"Enable spellcheck in the text editor": [
-		"텍스트 편집기에서 맞춤법 검사 활성화하기"
+		"텍스트 편집기에서 맞춤법 검사 사용"
 	],
 	"Enable table of contents extension": [
-		"목차 확장 활성화"
+		"목차 확장 사용"
 	],
 	"Enable the Markdown toolbar": [
-		"마크다운 툴바 활성화"
+		"Markdown 도구 모음 사용"
 	],
 	"Enable typographer support": [
-		"조판 부호 지원 활성화"
+		"타이포그래퍼 지원 사용"
 	],
 	"Enable video player": [
-		"비디오 재생 활성화"
+		"동영상 플레이어 사용"
 	],
 	"Enable Web Clipper Service": [
-		"웹 수집기 서비스 사용"
+		"웹 클리퍼 서비스 사용"
 	],
 	"Enable ~sub~ syntax": [
-		"~sub~ 구문 활성화"
+		"~아래첨자~ 구문 사용"
 	],
 	"Enabled": [
 		"활성화됨"
 	],
 	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
-		""
+		"Markdown 목록 이어쓰기, HTML 태그 자동 닫기 및 기타 마크업 자동 완성을 사용합니다."
 	],
 	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
-		""
+		"서식 있는 텍스트 편집기에서 Markdown 패턴 치환을 사용합니다. 예를 들어 활성화하면 **굵게**를 입력할 때 굵은 텍스트가 만들어집니다."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"AI 채팅 패널이 열려 있는 노트에 대해 기본 편집 작업을 사용합니다. 비활성화해도 채팅 패널은 열린 노트를 읽을 수 있습니다. MCP에는 적용되지 않습니다."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
-		"암호화를 활성화하면 *모든* 노트와 첨부들이 다시 동기화되고 동기화 대상으로 암호화되어 전송됩니다."
+		"암호화를 활성화하면 *모든* 노트와 첨부 파일이 다시 동기화되어 암호화된 상태로 동기화 대상에 전송됩니다."
 	],
 	"Encrypted": [
 		"암호화됨"
 	],
 	"Encrypted items cannot be modified": [
-		"암호화된 항목은 변경될 수 없습니다"
-	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
+		"암호화된 항목은 수정할 수 없습니다"
 	],
 	"Encryption": [
 		"암호화"
 	],
 	"Encryption Config": [
-		"암호화 설정"
+		"암호화 구성"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
-		"암호화: %s"
+		"암호화 상태: %s"
 	],
 	"Encryption keys": [
 		"암호화 키"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"이전에 암호화가 설정되었지만 모든 키가 비활성화되었습니다. 계속하려면 데스크톱 앱에서 키를 활성화하세요."
 	],
 	"Encryption:": [
 		"암호화:"
 	],
 	"End-to-end encryption": [
-		"종단간 암호화"
+		"종단 간 암호화"
+	],
+	"Ends voice typing": [
+		"음성 입력 종료"
 	],
 	"Enter code here": [
-		"코드를 입력하세요"
+		"여기에 코드 입력"
 	],
 	"Enter master password:": [
-		"마스터 키를 넣어주세요:"
+		"마스터 비밀번호 입력:"
+	],
+	"Enter new password": [
+		"새 비밀번호 입력"
 	],
 	"Enter notebook title": [
-		"노트북 제목을 입력해주세요"
+		"노트북 제목 입력"
 	],
 	"Enter password": [
 		"비밀번호 입력"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+	"Enter the code": [
+		"코드 입력"
+	],
+	"Enter the code:": [
+		"코드 입력:"
+	],
+	"Entering selection mode": [
+		"선택 모드로 전환 중"
 	],
 	"Enum": [
-		"열거"
+		"열거형"
 	],
 	"Error": [
 		"오류"
 	],
 	"Error opening note in editor: %s": [
-		"편집기에서 노트를 열 수 없는 오류가 발생하였습니다: %s"
+		"편집기에서 노트를 여는 중 오류 발생: %s"
+	],
+	"Error starting camera: %s": [
+		"카메라 시작 중 오류 발생: %s"
 	],
 	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
-		"오류. URL, 사용자 이름, 비밀번호를 확인해주세요. 또한 동기화 장소가 접근 가능한지 확인해주세요. 보고된 오류는 다음과 같습니다:"
+		"오류. URL, 사용자 이름, 비밀번호 등이 올바른지, 동기화 대상에 접근할 수 있는지 확인하세요. 보고된 오류:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"오류. AI 제공자 테스트에 실패했습니다:"
 	],
 	"Error: %s": [
 		"오류: %s"
 	],
 	"Errors only": [
-		"오류 보기"
+		"오류만"
 	],
 	"Evernote Export File (as HTML)": [
-		"Evernote 내보내기 파일 (HTML로)"
+		"Evernote 내보내기 파일(HTML)"
 	],
 	"Evernote Export File (as Markdown)": [
-		"Evernote 내보내기 파일 (마크다운으로)"
+		"Evernote 내보내기 파일(Markdown)"
 	],
 	"Evernote Export Files (Directory, as HTML)": [
-		"Evernote 파일 내보내기 (디렉토리, HTML로)"
+		"Evernote 내보내기 파일(디렉터리, HTML)"
 	],
 	"Evernote Export Files (Directory, as Markdown)": [
-		"Evernote 파일 내보내기 (디렉토리, 마크다운으로)"
+		"Evernote 내보내기 파일(디렉터리, Markdown)"
 	],
 	"Exits the application.": [
 		"애플리케이션을 종료합니다."
+	],
+	"Expand %s": [
+		"%s 펼치기"
+	],
+	"Expand all notebooks": [
+		"모든 노트북 펼치기"
+	],
+	"Expand title": [
+		"제목 펼치기"
+	],
+	"Expanded": [
+		"펼쳐짐"
 	],
 	"Export": [
 		"내보내기"
@@ -1535,46 +2009,55 @@
 	"Export Debug Report": [
 		"디버그 보고서 내보내기"
 	],
+	"Export deletion log": [
+		"삭제 로그 내보내기"
+	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
-		"프로파일 내보내기"
+		"프로필 내보내기"
 	],
 	"Exported successfully!": [
-		"성공적으로 내보냈습니다!"
+		"내보내기에 성공했습니다!"
 	],
 	"Exporting profile...": [
-		"프로파일을 내보내는 중..."
+		"프로필 내보내는 중..."
 	],
 	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
-		"\"%s\"에 \"%s\" 포맷으로 내보내는 중입니다. 잠시만 기다려주세요..."
+		"\"%s\"(으)로 \"%s\" 형식으로 내보내는 중입니다. 잠시 기다려 주세요..."
 	],
 	"Exporting...": [
 		"내보내는 중..."
 	],
 	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
-		"Joplin의 데이터를 주어진 경로로 내보냅니다. 기본적으로 노트북, 노트, 태그, 기타 자원을 포함한 완전한 데이터베이스를 내보내게 됩니다."
+		"Joplin 데이터를 지정한 경로로 내보냅니다. 기본적으로 노트북, 노트, 태그, 리소스를 포함한 전체 데이터베이스를 내보냅니다."
 	],
 	"Exports only the given note.": [
-		"특정 노트를 내보냅니다."
+		"지정한 노트만 내보냅니다."
 	],
 	"Exports only the given notebook.": [
-		"특정 노트북을 내보냅니다."
+		"지정한 노트북만 내보냅니다."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Model Context Protocol을 통해 Joplin 노트를 외부 AI 애플리케이션(Claude Desktop, Cursor 등)에 제공합니다. 웹 클리퍼 서비스가 실행 중이어야 합니다. 연결된 AI 도구는 노트 내용을 읽을 수 있으며, 가져간 텍스트는 해당 도구가 사용하는 외부 LLM 제공자에게 전송될 수 있습니다."
 	],
 	"Fail-safe": [
-		"안전 장치"
+		"안전장치"
 	],
 	"Fail-safe: Do not wipe out local data when sync target is empty (often the result of a misconfiguration or bug)": [
-		"안전 장치: 동기화할 대상이 비어 있다면, 로컬 데이터를 지우지 않습니다. (종종 잘못된 설정이나 버그로 인해 발생됩니다)"
+		"안전장치: 동기화 대상이 비어 있을 때 로컬 데이터를 지우지 않음(대개 잘못된 구성이나 버그로 인해 발생)"
 	],
 	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
-		""
+		"안전장치: 동기화 대상이 비어 있거나 손상되어 데이터 손실을 막기 위해 동기화가 중단되었습니다. 이 동작을 무시하려면 동기화 설정에서 안전장치를 비활성화하세요."
 	],
 	"Failed to connect to your account. Please try again.": [
-		""
+		"계정에 연결하지 못했습니다. 다시 시도해 주세요."
 	],
 	"Failed to create accessible document: %s": [
+		"접근성 있는 문서를 만들지 못했습니다: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1599,73 +2082,106 @@
 		"필터"
 	],
 	"Filtered by section [%s]": [
-		""
+		"섹션 [%s](으)로 필터링됨"
+	],
+	"Find": [
+		"찾기"
 	],
 	"Find: ": [
 		"찾기: "
 	],
-	"Finishes recording": [
+	"Fingerprint confirmed": [
 		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
+	],
+	"Finishes recording": [
+		"녹음 종료"
 	],
 	"Firefox Extension": [
-		"Firefox 확장"
+		"Firefox 확장 프로그램"
 	],
 	"Fix search index": [
-		"검색 색인 수정"
+		"검색 색인 복구"
 	],
 	"Fixing search index...": [
-		"검색 색인을 수정하는 중..."
+		"검색 색인 복구 중..."
 	],
 	"Flip": [
-		""
+		"뒤집기"
 	],
 	"Focus": [
-		"강조"
+		"포커스"
 	],
 	"Focus body": [
-		"내용에 포커스"
+		"본문에 포커스"
 	],
 	"Focus title": [
 		"제목에 포커스"
 	],
 	"Folder \"%s\" is shared with:": [
-		""
+		"\"%s\" 폴더를 공유 중인 사용자:"
 	],
 	"Follow link": [
+		"링크 열기"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
 		""
 	],
 	"For debugging purpose only: export your profile to an external SD card.": [
-		"디버깅 목적으로만 사용: 프로파일을 외장 SD 카드에 내보냅니다."
+		"디버깅 전용: 프로필을 외부 SD 카드로 내보냅니다."
 	],
 	"For example \"%s\"": [
 		"예: \"%s\""
 	],
+	"For full security, review the key before sharing.": [
+		""
+	],
 	"For information on how to customise the shortcuts please visit %s": [
-		"바로가기를 편집하는 것은 여기서 찾아보실 수 있습니다: %s"
+		"단축키를 사용자 지정하는 방법은 %s을(를) 참조하세요"
 	],
 	"For more information about End-To-End Encryption (E2EE) and advice on how to enable it please check the documentation:": [
-		"종단간 암호화(E2EE)에 관한 정보, 사용법 및 조언은 다음 문서에서 확인해주세요:"
+		"종단 간 암호화(E2EE)에 대한 자세한 정보와 활성화 방법은 다음 문서를 확인하세요:"
 	],
 	"For the list of keyboard shortcuts and config options, type `help keymap`": [
-		"키보드 단축키 및 설정 옵션을 변경하려면 `help keymap`을 입력해주세요"
+		"키보드 단축키 및 구성 옵션 목록을 보려면 `help keymap`을 입력하세요"
 	],
 	"Force path style": [
-		"경로 스타일을 강제"
+		"경로 스타일 강제"
+	],
+	"Forgot password?": [
+		"비밀번호를 잊으셨나요?"
 	],
 	"Forward": [
-		"앞으로 가기"
+		"앞으로"
 	],
 	"Found: %d.": [
 		"발견됨: %d."
 	],
 	"FTS enabled: %d": [
-		"FTS 활성됨: %d"
+		"FTS 사용: %d"
 	],
 	"Full changelog": [
-		"바뀐 내용을 모두 보기"
+		"전체 변경 기록"
 	],
 	"Full name": [
-		"전체 이름"
+		"이름"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"일반"
@@ -1674,67 +2190,73 @@
 		"생성됨"
 	],
 	"Generating link...": [
-		"링크를 만드는 중..."
+		"링크 생성 중..."
+	],
+	"Geolocation, image resize": [
+		"위치 정보, 이미지 크기 조정"
 	],
 	"Get a quote": [
-		""
+		"견적 받기"
 	],
 	"Get it now:": [
-		"설치하기:"
+		"지금 받기:"
 	],
 	"Get pre-releases when checking for updates": [
-		"사전-출시 버전일 경우에도 업데이트"
+		"업데이트 확인 시 시험판 받기"
 	],
 	"Gets or sets a config value. If [value] is not provided, it will show the value of [name]. If neither [name] nor [value] is provided, it will list the current configuration.": [
-		"설정값을 가져오거나 지정합니다. 만약 [value] 가 제공되지 않았다면, [name]의 값을 표시할 것입니다. [name] 과 [value] 모두 제공되지 않았다면, 현재 설정을 표시할 것입니다."
+		"구성 값을 가져오거나 설정합니다. [value]를 지정하지 않으면 [name]의 값을 표시합니다. [name]과 [value]를 모두 지정하지 않으면 현재 구성 목록을 표시합니다."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Joplin 표시/숨기기 전역 단축키"
 	],
 	"Glossary:": [
-		""
+		"용어집:"
 	],
 	"go": [
-		""
+		"이동"
 	],
 	"Go back": [
-		""
+		"뒤로 가기"
 	],
 	"Go to end of note": [
-		""
+		"노트 끝으로 이동"
+	],
+	"Go to Joplin Cloud profile": [
+		"Joplin Cloud 프로필로 이동"
 	],
 	"Go to line": [
-		""
+		"줄로 이동"
 	],
 	"Go to source URL": [
-		"소스 URL로 이동"
+		"원본 URL로 이동"
 	],
 	"Go to start of note": [
-		""
+		"노트 시작으로 이동"
 	],
 	"Goto Anything...": [
-		"가고자 하는 곳으로 이동..."
+		"어디로든 이동..."
 	],
 	"Grant authorisation": [
-		"허가된 권한"
+		"권한 부여"
 	],
 	"Group": [
-		""
+		"그룹"
 	],
 	"Have you authorised the application login in the above URL?": [
-		"위 URL에서 애플리케이션 로그인을 승인하셨나요?"
+		"위 URL에서 애플리케이션 로그인을 인증하셨습니까?"
 	],
 	"Header %d": [
-		"헤더 %d"
+		"제목 %d"
 	],
 	"Heading": [
-		"표제"
+		"제목"
 	],
 	"Help": [
 		"도움말"
 	],
 	"Here's what we do to make plugins safer:": [
-		""
+		"플러그인을 더 안전하게 만들기 위해 다음과 같은 조치를 취하고 있습니다:"
 	],
 	"Hermes enabled: %d": [
 		"Hermes 사용: %d"
@@ -1746,10 +2268,10 @@
 		"고급 숨기기"
 	],
 	"Hide disabled": [
-		"비활성화 숨기기"
+		"비활성화된 항목 숨기기"
 	],
 	"Hide disabled keys": [
-		"비활성화된 키들을 숨기기"
+		"비활성화된 키 숨기기"
 	],
 	"Hide Joplin": [
 		"Joplin 숨기기"
@@ -1757,14 +2279,26 @@
 	"Hide keyboard": [
 		"키보드 숨기기"
 	],
+	"Hide password": [
+		"비밀번호 숨기기"
+	],
+	"Hide the AI Chat button": [
+		""
+	],
+	"Hides warning": [
+		"경고 숨기기"
+	],
 	"Highlight": [
-		"하이라이트"
+		"강조 표시"
 	],
 	"Home": [
 		"홈"
 	],
 	"Horizontal Rule": [
-		"수평줄"
+		"가로줄"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML 디렉터리"
@@ -1779,28 +2313,43 @@
 		"하이퍼링크"
 	],
 	"Icon": [
-		"Icon"
+		"아이콘"
 	],
 	"ID": [
-		"식별자"
+		"ID"
 	],
 	"Idle": [
-		"대기"
+		"대기 중"
 	],
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
+		"이미지 첨부 파일이 한 줄을 단독으로 차지하고 그 뒤에 빈 줄이 있으면, Markdown 원본 바로 아래에 렌더링됩니다."
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
 		""
 	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"활성화하면 HTML 노트를 열 때 노트를 Markdown으로 변환할지 묻는 메시지가 표시됩니다."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
-		"이미 승인하셨다면, 애플리케이션이 Joplin Cloud에 동기화될 때까지 기다려주세요Joplin Cloud."
+		"이미 인증했다면 애플리케이션이 Joplin Cloud와 동기화될 때까지 기다려 주세요."
 	],
 	"Ignore": [
-		"무시하기"
+		"무시"
 	],
 	"Ignore TLS certificate errors": [
 		"TLS 인증서 오류 무시"
+	],
+	"Ignored items that cannot be synchronised": [
+		"동기화할 수 없어 무시된 항목"
 	],
 	"Images": [
 		"이미지"
@@ -1809,73 +2358,133 @@
 		"가져오기"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"텍스트 파일(%s)에서 노트를 가져옵니다. 노트는 '%s' 노트북으로 가져옵니다."
+	],
+	"Import and Export": [
+		"가져오기 및 내보내기"
+	],
+	"Import anyway": [
+		"그래도 가져오기"
 	],
 	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
-		""
+		"가져오기에 실패했습니다. %s 파일을 선택했는지 확인하세요.\n세부 정보: %s"
 	],
 	"Import from JEX": [
-		""
+		"JEX에서 가져오기"
+	],
+	"Import from text file": [
+		"텍스트 파일에서 가져오기"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
-		""
+		"JEX(Joplin 내보내기) 파일에서 노트를 가져옵니다."
+	],
+	"Import or export your data": [
+		"데이터 가져오기 또는 내보내기"
+	],
+	"Import...": [
+		"가져오기..."
+	],
+	"Imported Notes": [
+		"가져온 노트"
+	],
+	"Imported successfully!": [
+		"가져오기에 성공했습니다!"
 	],
 	"Importing from \"%s\" as \"%s\" format. Please wait...": [
-		"\"%s\"에서 \"%s\" 포맷으로 가져오는 중입니다. 잠시만 기다려주세요..."
+		"\"%s\"에서 \"%s\" 형식으로 가져오는 중입니다. 잠시 기다려 주세요..."
 	],
 	"Importing notes...": [
-		"노트를 가져오는 중..."
+		"노트 가져오는 중..."
+	],
+	"Importing...": [
+		"가져오는 중..."
 	],
 	"Imports data into Joplin.": [
-		"데이터를 Joplin으로 가져옵니다."
+		"Joplin으로 데이터를 가져옵니다."
 	],
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
-		"\"수동\" 모드에서, 첨부 대상을 클릭했을 때 내려받으며, \"자동\" 모드에서는 노트를 열 때 내려받습니다. \"항상\" 모드에서는 노트를 열지 않아도 첨부를 내려받습니다."
+		"\"수동\" 모드에서는 첨부 파일을 클릭할 때만 다운로드합니다. \"자동\" 모드에서는 노트를 열 때 다운로드합니다. \"항상\" 모드에서는 노트를 열었는지와 관계없이 모든 첨부 파일을 다운로드합니다."
+	],
+	"In a notebook shared without encryption": [
+		""
 	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
-		"어느 명령어에서든, 노트 또는 노트북에서 제목이나 ID를 통해 참조할 수 있습니다. 현재 선택된 노트 또는 노트북의 경우 `$n` 이나 `$b`같은 바로가기로, 현재 선택된 항목의 경우 `$c`로 참조할 수 있습니다."
+		"모든 명령에서 노트나 노트북은 제목이나 ID로 지정할 수 있으며, 단축어 `$n`과 `$b`로 현재 선택된 노트와 노트북을 각각 지정할 수 있습니다. `$c`는 현재 선택된 항목을 가리킵니다."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
-		"전체 데이터가 암호 및 동기화되므로, 충분한 시간을 가지고 실행하는게 좋습니다.\n시작하기 위해 아래 방법으로 할 수 있습니다.\n\n1. 모든 디바이스를 동기화.\n2. Click \"%s\".\n3. 충돌을 방지하기 위해, 암호화가 진행되는 동안 다른 장치에서 노트를 변경하지 말아주세요.\n4. 하나의 디바이스에서 동기화가 완료되면, 다른 모든 디바이스에서 동기화하세요.\n\n중요: 암호화는 하나의 디바이스에서만 실행하면 됩니다."
+		"이를 위해 전체 데이터를 암호화하고 동기화해야 하므로 밤새 실행해 두는 것이 가장 좋습니다.\n\n시작하려면 다음 지침을 따르세요:\n\n1. 모든 장치를 동기화합니다.\n2. \"%s\"을(를) 클릭합니다.\n3. 완료될 때까지 실행합니다. 실행 중에는 충돌을 피하기 위해 다른 장치에서 노트를 변경하지 마세요.\n4. 이 장치에서 동기화가 끝나면 다른 모든 장치를 동기화하고 완료될 때까지 기다립니다.\n\n중요: 이 작업은 하나의 장치에서 한 번만 실행하면 됩니다."
+	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"동기화하려면 애플리케이션을 %s 버전으로 업그레이드하세요"
 	],
 	"In order to synchronise, please upgrade your application to version %s+": [
-		"동기화하려면 애플리케이션을 %s+ 버전으로 업그레이드하세요"
+		"동기화하려면 애플리케이션을 %s 이상 버전으로 업그레이드하세요"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"동기화하려면 애플리케이션을 %s 버전으로 업그레이드하세요. Joplin이 업데이트 정보를 확인할 수 없습니다."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"동기화하려면 애플리케이션을 %s 버전으로 업그레이드하세요: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"동기화하려면 애플리케이션을 %s 버전으로 업그레이드하세요: %s 또는 패키지 관리자를 사용하여 업데이트하세요"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
-		"파일 시스템 동기화는 외부 저장소 쓰기 권한을 필요로 합니다."
+		"파일 시스템 동기화를 사용하려면 외부 저장소 쓰기 권한이 필요합니다."
 	],
 	"In order to use the web clipper, you need to do the following:": [
-		"웹 수집기를 사용하려면 다음 절차를 따라주세요:"
+		"웹 클리퍼를 사용하려면 다음을 수행해야 합니다:"
 	],
 	"In progress": [
 		"진행 중"
 	],
 	"In: %s": [
-		"내부: %s"
+		"위치: %s"
+	],
+	"Incoming shares:": [
+		"받은 공유:"
 	],
 	"Incompatible": [
+		"호환되지 않음"
+	],
+	"Incomplete": [
+		"미완료"
+	],
+	"Incomplete to-do": [
+		"미완료 할 일"
+	],
+	"Incorrect public key.": [
 		""
 	],
 	"Increase indent level": [
-		"들여쓰기 수준 높이기"
+		"들여쓰기 수준 늘리기"
 	],
 	"Indent less": [
-		"들여쓰기 제거"
+		"내어쓰기"
 	],
 	"Indent more": [
-		"들여쓰기 추가"
+		"들여쓰기"
 	],
 	"Index notes for AI search": [
-		""
+		"AI 검색을 위해 노트 색인 생성"
+	],
+	"Indexed notes:": [
+		"색인된 노트:"
 	],
 	"Indexer:": [
-		""
+		"색인기:"
+	],
+	"Indexing is disabled": [
+		"색인 생성이 비활성화됨"
 	],
 	"Indexing…": [
-		""
+		"색인 생성 중…"
 	],
 	"Info": [
-		""
+		"정보"
 	],
 	"Information": [
 		"정보"
@@ -1886,161 +2495,227 @@
 	"Insert": [
 		"삽입"
 	],
+	"Insert column left": [
+		"왼쪽에 열 삽입"
+	],
 	"Insert column right": [
-		""
+		"오른쪽에 열 삽입"
 	],
 	"Insert Hyperlink": [
 		"하이퍼링크 삽입"
 	],
 	"Insert row above": [
-		""
+		"위에 행 삽입"
 	],
 	"Insert row below": [
-		""
+		"아래에 행 삽입"
+	],
+	"Insert table": [
+		"표 삽입"
 	],
 	"Insert time": [
-		"시간 삽입하기"
+		"시간 삽입"
 	],
 	"Install": [
 		"설치"
 	],
 	"Install from file": [
-		"플러그인 파일로 설치"
+		"파일에서 설치"
 	],
 	"Installed": [
 		"설치됨"
+	],
+	"Installed (%d):": [
+		"설치됨(%d):"
 	],
 	"Installing...": [
 		"설치 중..."
 	],
 	"Invalid": [
-		"유효하지 않음"
+		"올바르지 않음"
 	],
 	"Invalid %s: %s.": [
-		"유효하지 않은 %s: %s."
+		"올바르지 않은 %s: %s."
 	],
 	"Invalid answer: %s": [
-		"잘못된 응답: %s"
+		"올바르지 않은 응답: %s"
 	],
 	"Invalid command: \"%s\"": [
-		"올바르지 않은 명령어: \"%s\""
+		"올바르지 않은 명령: \"%s\""
 	],
 	"Invalid format. E.g.: 48.8581372, 2.2926735": [
-		""
+		"형식이 올바르지 않습니다. 예: 48.8581372, 2.2926735"
 	],
 	"Invalid option value: \"%s\". Possible values are: %s.": [
-		"올바르지 않은 옵션 값: \"%s\". 가능한 값은 다음과 같습니다: %s."
+		"올바르지 않은 옵션 값: \"%s\". 가능한 값: %s."
 	],
 	"Invalid password": [
-		"유효하지 않은 비밀번호"
+		"비밀번호가 올바르지 않습니다"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"비밀번호가 올바르지 않습니다. 다시 시도해 주세요. 비밀번호를 잊으셨다면 재설정해야 합니다."
+	],
+	"Invalid plugin manifest: %s": [
+		"올바르지 않은 플러그인 매니페스트: %s"
+	],
+	"iOS version: %s": [
+		"iOS 버전: %s"
 	],
 	"Italic": [
-		"기울임"
+		"기울임꼴"
 	],
 	"Item \"%s\" could not be downloaded: %s": [
-		"\"%s\" 항목을 내려받을 수 없습니다: %s"
+		"항목 \"%s\"을(를) 다운로드할 수 없습니다: %s"
+	],
+	"Item upload has been disabled.": [
+		"항목 업로드가 비활성화되었습니다."
 	],
 	"Item upload will be disabled in %s.": [
-		""
+		"항목 업로드가 %s 후 비활성화됩니다."
 	],
 	"Items": [
 		"항목"
 	],
 	"Items that cannot be decrypted": [
-		"항목을 복호화 할 수 없습니다"
+		"복호화할 수 없는 항목"
 	],
 	"Items that cannot be synchronised": [
-		"동기화 할 수 없는 항목"
+		"동기화할 수 없는 항목"
+	],
+	"Items with error: %s": [
+		"오류가 있는 항목: %s"
+	],
+	"Join us on %s": [
+		"%s에서 함께하세요"
 	],
 	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
-		"Joplin은 다양한 서비스 제공자들을 통해 노트를 동기화할 수 있습니다. 아래의 목록에서 하나를 선택하세요."
+		"Joplin은 다양한 제공자를 사용하여 노트를 동기화할 수 있습니다. 아래 목록에서 하나를 선택하세요."
 	],
 	"Joplin Cloud": [
-		"Joplin 클라우드"
+		"Joplin Cloud"
+	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI(베타)"
 	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud AI를 사용하려면 Joplin Cloud 동기화가 필요합니다. 다른 제공자를 선택하거나 Joplin Cloud 동기화를 복원하세요."
 	],
 	"Joplin Cloud Login": [
-		"Joplin 클라우드 로그인"
+		"Joplin Cloud 로그인"
+	],
+	"Joplin Desktop": [
+		"Joplin 데스크톱"
 	],
 	"Joplin doesn't recognise the %s extension. Opening this file could be dangerous. What would you like to do?": [
-		""
+		"Joplin이 %s 확장자를 인식하지 못합니다. 이 파일을 여는 것은 위험할 수 있습니다. 어떻게 하시겠습니까?"
 	],
 	"Joplin Export Directory": [
-		"Joplin 내보내기 폴더"
+		"Joplin 내보내기 디렉터리"
 	],
 	"Joplin Export File": [
 		"Joplin 내보내기 파일"
 	],
 	"Joplin failed to decrypt these items multiple times, possibly because they are corrupted or too large. These items will remain on the device but Joplin will no longer attempt to decrypt them.": [
-		"Joplin이 여러 항목에 대해서 복호화를 실패했습니다. 아마도 너무 크거나 혹은 손상되었기 때문일 것입니다. 이 파일들은 기기에 남지만, Joplin은 더이상 이 항목들을 복호화 할 수 없습니다."
+		"Joplin이 이 항목들을 여러 번 복호화하지 못했습니다. 손상되었거나 너무 크기 때문일 수 있습니다. 이 항목들은 장치에 남아 있지만 Joplin은 더 이상 복호화를 시도하지 않습니다."
 	],
 	"Joplin Forum": [
 		"Joplin 포럼"
 	],
+	"Joplin is already running.": [
+		"Joplin이 이미 실행 중입니다."
+	],
+	"Joplin Mobile": [
+		"Joplin 모바일"
+	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin이 %s 계정에 접근하고 데이터를 동기화하려면 권한이 필요합니다."
 	],
 	"Joplin Server": [
-		"Joplin 서버"
+		"Joplin Server"
+	],
+	"Joplin Server (SAML)": [
+		"Joplin Server(SAML)"
+	],
+	"Joplin Server Business": [
+		"Joplin Server Business"
 	],
 	"Joplin Server email": [
-		"Joplin 서버 전자우편"
+		"Joplin Server 이메일"
+	],
+	"Joplin Server Login": [
+		"Joplin Server 로그인"
 	],
 	"Joplin Server password": [
-		"Joplin 서버 암호"
+		"Joplin Server 비밀번호"
 	],
 	"Joplin Server URL": [
-		"Joplin 서버 URL"
+		"Joplin Server URL"
 	],
 	"Joplin SSO Authentication": [
-		""
+		"Joplin SSO 인증"
 	],
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
+		"Joplin은 노트를 저장하거나 만든 위치를 저장하는 기능을 지원합니다. 활성화하시겠습니까? 설정에서 언제든지 변경할 수 있습니다."
+	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
 		""
 	],
+	"Joplin Web App": [
+		"Joplin 웹 앱"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
-		"Joplin 웹 수집기는 브라우저에서 웹 페이지 및 스크린샷을 Joplin에 저장할 수 있게 해줍니다."
+		"Joplin 웹 클리퍼를 사용하면 브라우저에서 웹 페이지와 스크린샷을 Joplin에 저장할 수 있습니다."
 	],
 	"Joplin website": [
 		"Joplin 웹사이트"
 	],
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
-		"Joplin의 자체 동기화 서비스. 노트 발행이나 노트북 협업과 같은 Joplin에서만 지원하는 기능들을 제공합니다."
+		"Joplin 자체 동기화 서비스입니다. 노트 게시나 다른 사람과의 노트북 공동 작업 등 Joplin 전용 기능도 사용할 수 있습니다."
+	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"활성화 상태 유지"
 	],
 	"Keep note history for": [
-		"다음 기간 동안 노트 변경 이력을 유지"
+		"노트 기록 보관 기간"
 	],
 	"Keep notes in the trash for": [
-		"다음 기간 동안 노트를 휴지통에 보관"
+		"휴지통의 노트 보관 기간"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"키 업그레이드"
 	],
 	"Keyboard Mode": [
 		"키보드 모드"
 	],
 	"Keyboard Shortcut": [
-		"키보드 바로가기"
+		"키보드 단축키"
 	],
 	"Keyboard Shortcuts": [
-		"키보드 바로가기"
+		"키보드 단축키"
 	],
 	"Keychain Supported: %s": [
 		"키체인 지원: %s"
 	],
 	"KEYS": [
-		""
+		"키"
 	],
 	"Keys that need upgrading": [
-		"키 업그레이드가 필요합니다"
+		"업그레이드가 필요한 키"
 	],
 	"Label": [
-		""
+		"레이블"
 	],
 	"Landscape": [
-		"가로 방향"
+		"가로"
 	],
 	"Language": [
 		"언어"
@@ -2049,10 +2724,13 @@
 		"언어, 날짜 형식"
 	],
 	"Large": [
-		""
+		"크게"
 	],
 	"Last error: %s": [
-		"최근 오류: %s"
+		"마지막 오류: %s"
+	],
+	"Last used": [
+		"마지막 사용"
 	],
 	"Later": [
 		"나중에"
@@ -2061,16 +2739,22 @@
 		"위도"
 	],
 	"Layout": [
-		"배치"
+		"레이아웃"
 	],
 	"Layout button sequence": [
 		"레이아웃 버튼 순서"
 	],
+	"Learn more": [
+		"자세히 알아보기"
+	],
 	"Leave it blank to download the language files from the default website": [
 		"기본 웹사이트에서 언어 파일을 다운로드하려면 비워 두세요"
 	],
+	"Leave notebook": [
+		"노트북 나가기"
+	],
 	"Leave notebook...": [
-		"노트북 떠나기..."
+		"노트북 나가기..."
 	],
 	"Legal": [
 		"Legal"
@@ -2082,52 +2766,79 @@
 		"라이트"
 	],
 	"Like any software you install, plugins can potentially cause security issues or data loss.": [
-		""
+		"설치하는 다른 소프트웨어와 마찬가지로, 플러그인도 보안 문제나 데이터 손실을 일으킬 수 있습니다."
 	],
 	"Lines": [
-		"줄"
+		"줄 수"
 	],
 	"Link": [
 		"링크"
+	],
+	"Link created!": [
+		"링크가 생성되었습니다!"
 	],
 	"Link description": [
 		"링크 설명"
 	],
 	"Link has been copied to clipboard!": [
-		"링크가 클립보드로 복사되었습니다!"
+		"링크가 클립보드에 복사되었습니다!"
 	],
 	"Link text": [
-		"텍스트 링크"
+		"링크 텍스트"
+	],
+	"Link to note": [
+		"노트에 링크"
+	],
+	"Link to note...": [
+		"노트에 링크..."
+	],
+	"Linked item": [
+		"링크된 항목"
+	],
+	"Links": [
+		"링크"
 	],
 	"List item": [
-		"아이템 리스트"
+		"목록 항목"
 	],
 	"Loaded": [
-		"로딩됨"
+		"불러옴"
 	],
 	"Loading...": [
-		"로딩 중..."
+		"불러오는 중..."
+	],
+	"Loading…": [
+		"불러오는 중…"
 	],
 	"Location": [
 		"위치"
 	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
-		"잠금 파일이 잠겨있습니다. 동기화가 시작되지 않는다면 \"%s\"에서 잠금 파일을 삭제하고 작업을 재개하실 수 있습니다."
+		"잠금 파일이 이미 사용 중입니다. 진행 중인 동기화가 없다고 확신한다면 \"%s\"에 있는 잠금 파일을 삭제하고 작업을 다시 시작할 수 있습니다."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"잠긴 노트"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"잠긴 노트는 외부 편집기에서 열 수 없습니다"
 	],
 	"Log": [
 		"로그"
+	],
+	"Log in with your web browser": [
+		"웹 브라우저로 로그인"
+	],
+	"Login to Joplin Cloud.": [
+		"Joplin Cloud에 로그인합니다."
 	],
 	"Login with Dropbox": [
 		"Dropbox로 로그인"
 	],
 	"Login with OneDrive": [
-		"OneDrive 로그인"
+		"OneDrive로 로그인"
 	],
 	"Logout": [
 		"로그아웃"
@@ -2139,7 +2850,13 @@
 		"경도"
 	],
 	"Make a donation": [
-		"기부하기"
+		"후원하기"
+	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"기능 관리"
 	],
 	"Manage master password": [
 		"마스터 비밀번호 관리"
@@ -2150,38 +2867,56 @@
 	"Manage multiple users": [
 		"여러 사용자 관리"
 	],
+	"Manage password": [
+		"비밀번호 관리"
+	],
 	"Manage profiles": [
 		"프로필 관리"
 	],
+	"Manage shared notebooks": [
+		"공유 노트북 관리"
+	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"[관리자 대시보드](%s)에서 이 서버의 라이선스를 관리하세요."
+	],
+	"Manage toolbar options": [
+		"도구 모음 옵션 관리"
 	],
 	"Manage your plugins": [
 		"플러그인 관리"
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
-		""
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"E2EE(종단간 암호화) 설정을 관리합니다. `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, `target-status`와 같은 명령들이 있습니다."
+		"프로필을 관리합니다. 프로필의 이름을 바꾸거나 삭제할 수 있습니다. 활성 프로필은 삭제할 수 없습니다."
 	],
 	"Manual": [
 		"수동"
 	],
 	"Markdown": [
-		"마크다운"
+		"Markdown"
 	],
 	"Markdown + Front Matter": [
-		"마크다운 + Front Matter"
+		"Markdown + Front Matter"
+	],
+	"Markdown editor": [
+		"Markdown 편집기"
+	],
+	"Markdown editor: Highlight active line": [
+		"Markdown 편집기: 현재 줄 강조 표시"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Markdown 편집기: 대화형 표 편집"
+	],
+	"Markdown editor: Render images": [
+		"Markdown 편집기: 이미지 렌더링"
 	],
 	"Markdown editor: Render markup in editor": [
-		""
+		"Markdown 편집기: 편집기에서 마크업 렌더링"
 	],
 	"Marks a to-do as done.": [
-		"목록 항목을 완료로 표시합니다."
+		"할 일을 완료로 표시합니다."
 	],
 	"Marks a to-do as non-completed.": [
-		"목록을 '완료되지 않음'으로 표시합니다."
+		"할 일을 미완료로 표시합니다."
 	],
 	"Markup": [
 		"마크업"
@@ -2192,110 +2927,158 @@
 	"Master password": [
 		"마스터 비밀번호"
 	],
+	"Master password status:": [
+		"마스터 비밀번호 상태:"
+	],
 	"Master password:": [
 		"마스터 비밀번호:"
 	],
 	"match case": [
-		""
+		"대소문자 구분"
 	],
 	"Math": [
-		""
+		"수식"
 	],
 	"Max concurrent connections": [
-		"최대 동시 연결수"
+		"최대 동시 연결 수"
 	],
 	"Max Item Size": [
-		"최대 아이템 크기"
+		"최대 항목 크기"
 	],
 	"Max note or attachment size": [
-		"최대 노트 또는 첨부파일 크기"
+		"최대 노트 또는 첨부 파일 크기"
 	],
 	"Max Total Size": [
 		"최대 총 크기"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP를 사용하려면 웹 클리퍼 서비스가 필요합니다. 설정 → 웹 클리퍼에서 활성화하세요."
 	],
 	"Media player, math, diagrams, table of contents": [
-		"미디어 플레이어, 수학, 도표, 목차"
+		"미디어 플레이어, 수식, 다이어그램, 목차"
 	],
 	"Medium": [
+		"보통"
+	],
+	"Migrate": [
 		""
 	],
 	"Minimise": [
 		"최소화"
 	],
+	"Missing camera permission": [
+		"카메라 권한 없음"
+	],
 	"Missing keys": [
-		"키를 찾을 수 없음"
+		"누락된 키"
 	],
 	"Missing Master Keys": [
-		"마스터 키를 찾을 수 없음"
+		"누락된 마스터 키"
+	],
+	"Missing permission to record audio.": [
+		"오디오 녹음 권한이 없습니다."
 	],
 	"Missing required argument: %s": [
-		"필요한 인자가 없습니다: %s"
+		"필수 인수 누락: %s"
 	],
 	"Missing required flag value: %s": [
-		"필요하 플래그 값이 없습니다: %s"
+		"필수 플래그 값 누락: %s"
 	],
 	"Mobile data - auto-sync disabled": [
-		"모바일 데이터 - 자동 동기화 비활성화"
+		"모바일 데이터 - 자동 동기화 비활성화됨"
 	],
 	"Model": [
-		""
+		"모델"
 	],
 	"Model:": [
-		""
+		"모델:"
 	],
 	"More info": [
-		"더 많은 정보"
+		"추가 정보"
 	],
 	"More information": [
-		"더 많은 정보"
+		"추가 정보"
 	],
 	"More than one item match \"%s\". Please narrow down your query.": [
-		"\"%s\"에 대한 하나 이상의 항목이 일치합니다. 검색 범위를 한번 좁혀보세요."
+		"\"%s\"과(와) 일치하는 항목이 둘 이상입니다. 검색 범위를 좁혀 주세요."
 	],
 	"Most plugins have source code available for review on the plugin website.": [
-		""
+		"대부분의 플러그인은 플러그인 웹사이트에서 소스 코드를 검토할 수 있습니다."
+	],
+	"Move %d note to notebook \"%s\"?": [
+		"노트 %d개를 노트북 \"%s\"(으)로 이동하시겠습니까?"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"노트북 %d개를 휴지통으로 이동하시겠습니까?\n\n이 노트북들에 포함된 모든 노트와 하위 노트북도 휴지통으로 이동됩니다."
+	],
+	"Move %s down": [
+		"%s 아래로 이동"
+	],
+	"Move %s up": [
+		"%s 위로 이동"
 	],
 	"Move column left": [
-		""
+		"열을 왼쪽으로 이동"
 	],
 	"Move column right": [
-		""
+		"열을 오른쪽으로 이동"
+	],
+	"Move down": [
+		"아래로 이동"
 	],
 	"Move left": [
-		""
+		"왼쪽으로 이동"
 	],
 	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
-		"\"%s\" 노트북을 휴지통으로 이동할까요?\n\n이 노트북 안에 있는 모든 노트와 더불어 하위 노트북들도 함께 휴지통으로 이동합니다."
+		"노트북 \"%s\"을(를) 휴지통으로 이동하시겠습니까?\n\n이 노트북에 포함된 모든 노트와 하위 노트북도 휴지통으로 이동됩니다."
 	],
 	"Move right": [
-		""
+		"오른쪽으로 이동"
+	],
+	"Move row down": [
+		"행을 아래로 이동"
+	],
+	"Move row up": [
+		"행을 위로 이동"
 	],
 	"Move to notebook": [
-		"노트북으로 옮기기"
+		"노트북으로 이동"
 	],
 	"Move to notebook...": [
-		"노트북으로 옮기기..."
+		"노트북으로 이동..."
 	],
 	"Move to notebook:": [
-		"노트북으로 옮기기:"
+		"노트북으로 이동:"
 	],
 	"Move up": [
-		""
+		"위로 이동"
 	],
 	"Moves the given <item> to [notebook]": [
-		"주어진 <item>을 [notebook]으로 이동합니다."
+		"지정한 <item>을 [notebook]으로 이동합니다"
 	],
 	"n": [
-		"아니오"
+		"n"
 	],
 	"N": [
-		"아니오"
+		"N"
 	],
 	"Never resize": [
 		"크기 조정 안 함"
+	],
+	"New attachment": [
+		"새 첨부 파일"
+	],
+	"New drawing": [
+		"새 그림"
+	],
+	"New group": [
+		"새 그룹"
+	],
+	"New invitations": [
+		"새 초대"
+	],
+	"New model available\nA new voice typing model is available. Do you want to download it?": [
+		"새 모델 사용 가능\n새 음성 입력 모델을 사용할 수 있습니다. 다운로드하시겠습니까?"
 	],
 	"New note": [
 		"새 노트"
@@ -2307,31 +3090,46 @@
 		"새 노트북"
 	],
 	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
-		"새 \"%s\" 노트북이 생성되고 \"%s\" 파일을 여기에 가져옵니다"
+		"새 노트북 \"%s\"이(가) 생성되고 파일 \"%s\"을(를) 이 노트북으로 가져옵니다"
+	],
+	"New notebook title": [
+		"새 노트북 제목"
+	],
+	"New password": [
+		"새 비밀번호"
+	],
+	"New photo": [
+		"새 사진"
+	],
+	"New profile": [
+		"새 프로필"
 	],
 	"New sub-notebook": [
 		"새 하위 노트북"
 	],
 	"New text card": [
-		""
+		"새 텍스트 카드"
 	],
 	"New to-do": [
-		"새 목록"
+		"새 할 일"
 	],
 	"New version: %s": [
 		"새 버전: %s"
 	],
 	"next": [
-		""
+		"다음"
+	],
+	"Next": [
+		"다음"
 	],
 	"Next match": [
-		"다음 매치"
+		"다음 일치 항목"
 	],
 	"Nextcloud": [
 		"Nextcloud"
 	],
 	"Nextcloud password": [
-		"Nextcloud 암호"
+		"Nextcloud 비밀번호"
 	],
 	"Nextcloud username": [
 		"Nextcloud 사용자 이름"
@@ -2340,85 +3138,121 @@
 		"Nextcloud WebDAV URL"
 	],
 	"no": [
-		"아니오"
+		"아니요"
 	],
 	"No": [
-		"아니오"
+		"아니요"
 	],
 	"No active notebook.": [
-		"활성화된 노트북이 없습니다."
+		"활성 노트북이 없습니다."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"아직 기록된 AI 사용량이 없습니다."
 	],
 	"No arrow": [
-		""
+		"화살표 없음"
+	],
+	"No attachments match your search.": [
+		"검색과 일치하는 첨부 파일이 없습니다."
+	],
+	"No attachments!": [
+		"첨부 파일이 없습니다!"
 	],
 	"No colour": [
-		""
+		"색 없음"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"설치된 임베딩 모델이 없습니다. 처음 사용할 때 자동으로 다운로드되며, 진행 상황은 설정 → AI에서 확인하세요."
+	],
+	"No matching results": [
+		"일치하는 결과 없음"
 	],
 	"No new invitations": [
-		""
+		"새 초대 없음"
 	],
 	"No notebook has been specified.": [
-		"특정된 노트북이 없습니다."
+		"노트북이 지정되지 않았습니다."
 	],
 	"No notebook selected.": [
 		"선택된 노트북이 없습니다."
 	],
 	"No notes in here. Create one by clicking on \"New note\".": [
-		"노트가 없습니다. \"새 노트\"를 선택해서 노트를 새로 만드세요."
+		"여기에 노트가 없습니다. \"새 노트\"를 클릭하여 만드세요."
 	],
 	"No plugins are installed.": [
+		"설치된 플러그인이 없습니다."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
 		""
 	],
 	"No resources!": [
-		"없는 리소스입니다!"
+		"리소스가 없습니다!"
 	],
 	"No results": [
 		"결과 없음"
 	],
+	"No revision selected": [
+		"선택된 버전 없음"
+	],
 	"No such command: %s": [
-		"다음 명령어가 없습니다: %s"
+		"해당 명령이 없습니다: %s"
 	],
 	"No suggestions": [
 		"제안 없음"
 	],
+	"No tab selected": [
+		"선택된 탭 없음"
+	],
+	"No tags": [
+		"태그 없음"
+	],
 	"No text editor is defined. Please set it using `config editor <editor-path>`": [
-		"텍스트 편집기가 지정되지 않았습니다. `config editor <editor-path>` 명령어로 지정해주세요"
+		"텍스트 편집기가 지정되지 않았습니다. `config editor <editor-path>`를 사용하여 설정하세요"
+	],
+	"No updates available": [
+		"사용 가능한 업데이트 없음"
 	],
 	"No URL for SAML authentication set.": [
-		""
+		"SAML 인증 URL이 설정되지 않았습니다."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"사용할 수 있는 올바른 노트북이 없습니다. 노트북을 만들거나 선택한 후 다시 시도하세요."
+	],
+	"None": [
+		"없음"
 	],
 	"Nord": [
-		"노드"
+		"Nord"
 	],
 	"Normal": [
-		""
+		"보통"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
-		"%s과 인증되지 않았습니다. 증명서를 제공해주세요."
+		"%s 인증이 되지 않았습니다. 누락된 자격 증명을 입력하세요."
 	],
 	"Not checked": [
-		""
+		"선택 안 됨"
 	],
 	"Not downloaded": [
-		"다운로드되지 않았습니다"
+		"다운로드되지 않음"
 	],
 	"Not generated": [
-		"생성되지 않았습니다"
+		"생성되지 않음"
 	],
 	"Not now": [
-		"지금은 아닙니다"
+		"나중에"
+	],
+	"Not published": [
+		"게시되지 않음"
+	],
+	"Not set": [
+		"설정되지 않음"
+	],
+	"Not started": [
+		"시작되지 않음"
 	],
 	"Not Used": [
-		""
+		"사용 안 함"
 	],
 	"note": [
 		"노트"
@@ -2427,19 +3261,19 @@
 		"노트"
 	],
 	"Note area growth factor": [
-		"노트 영역 증가 인수"
+		"노트 영역 확장 비율"
 	],
 	"Note attachments": [
-		"첨부 파일"
+		"노트 첨부 파일"
 	],
 	"Note attachments...": [
-		"첨부 파일..."
+		"노트 첨부 파일..."
 	],
 	"Note body": [
 		"노트 본문"
 	],
 	"Note does not exist: \"%s\". Create it?": [
-		"\"%s\" 노트가 존재하지 않습니다. 새로 만들까요?"
+		"노트가 존재하지 않습니다: \"%s\". 만드시겠습니까?"
 	],
 	"Note editor": [
 		"노트 편집기"
@@ -2447,26 +3281,47 @@
 	"Note has been saved.": [
 		"노트가 저장되었습니다."
 	],
+	"Note history": [
+		"노트 기록"
+	],
 	"Note History": [
-		"노트 역사"
+		"노트 기록"
+	],
+	"Note history has been deleted.": [
+		"노트 기록이 삭제되었습니다."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"설정 → AI에서 노트 색인 생성이 꺼져 있습니다."
 	],
 	"Note is not a to-do: \"%s\"": [
-		"노트는 목록 항목이 아닙니다: \"%s\""
+		"할 일이 아닌 노트입니다: \"%s\""
 	],
 	"Note list": [
-		"노트 리스트"
+		"노트 목록"
 	],
 	"Note list growth factor": [
-		"노트 리스트 증가 인수"
+		"노트 목록 확장 비율"
 	],
 	"Note list style": [
 		"노트 목록 스타일"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"노트 잠금"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"노트 잠금 비밀번호"
+	],
+	"Note lock password:": [
+		"노트 잠금 비밀번호:"
+	],
+	"Note not published: %s": [
+		"노트가 게시되지 않았습니다: %s"
+	],
+	"Note preview": [
+		"노트 미리 보기"
 	],
 	"Note properties": [
 		"노트 속성"
@@ -2474,77 +3329,104 @@
 	"Note title": [
 		"노트 제목"
 	],
+	"Note viewer": [
+		"노트 뷰어"
+	],
 	"Note&book": [
-		"노트북(&b)"
+		"노트북(&B)"
 	],
 	"Note: Does not work in all desktop environments.": [
-		"참고: 모든 데스크탑 환경에서 작동하는 것은 아닙니다."
+		"참고: 일부 데스크톱 환경에서는 작동하지 않습니다."
 	],
 	"Note: When a note is shared, it will no longer be encrypted on the server.": [
-		"참고: 공유된 노트는 서버에서 암호화될 수 없습니다."
+		"참고: 노트를 공유하면 서버에서 더 이상 암호화되지 않습니다."
 	],
 	"Notebook": [
 		"노트북"
 	],
 	"Notebook list growth factor": [
-		"노트북 목록 증가 인수"
+		"노트북 목록 확장 비율"
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
 	],
 	"Notebook: %s": [
 		"노트북: %s"
+	],
+	"Notebook: %s (%s)": [
+		"노트북: %s (%s)"
 	],
 	"Notebooks": [
 		"노트북"
 	],
 	"Notebooks cannot be named \"%s\", which is a reserved title.": [
-		"노트북 제목을 \"%s\" 으로 정할 수 없습니다. 이미 예약 중입니다."
+		"노트북 이름을 \"%s\"(으)로 지정할 수 없습니다. 예약된 제목입니다."
 	],
 	"Notes": [
 		"노트"
 	],
 	"Notes and settings are stored in: %s": [
-		"노트와 설정값이 다음에 저장되었습니다: %s"
+		"노트와 설정이 저장된 위치: %s"
 	],
 	"Notes can only be created within a notebook.": [
-		"노트는 노트북 내에서만 만들 수 있습니다."
+		"노트는 노트북 안에서만 만들 수 있습니다."
+	],
+	"Notifications": [
+		"알림"
 	],
 	"Numbered List": [
 		"번호 매기기 목록"
 	],
 	"Obsidian Vault": [
-		""
+		"Obsidian 보관소"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"OCR이 대기열에 추가되었습니다. 완료될 때까지 기다린 후 다시 시도하세요."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"OCR이 완료되지 않았습니다. 접근성 있는 문서를 만들기 전에 OCR이 끝날 때까지 기다려 주세요."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"접근성 있는 문서를 생성하려면 OCR을 실행해야 합니다. 시간이 다소 걸릴 수 있습니다. 계속하시겠습니까?"
 	],
 	"OCR: Clear cache and re-download language data files": [
-		""
+		"OCR: 캐시를 지우고 언어 데이터 파일 다시 다운로드"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: 광학 문자 인식 사용"
+	],
+	"OCR: Language data URL or path": [
+		"OCR: 언어 데이터 URL 또는 경로"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: PDF 처리 모드"
+	],
+	"OCR: Search in extracted content": [
+		"OCR: 추출된 콘텐츠에서 검색"
 	],
 	"OK": [
 		"확인"
 	],
 	"OLED Dark": [
-		"OLED Dark"
+		"OLED 다크"
 	],
 	"On %s: %s": [
 		"%s: %s"
 	],
 	"on line": [
-		""
+		"줄"
 	],
 	"One of your master keys use an obsolete encryption method.": [
-		"마스터 키 중 하나가 오래된 암호화 방식을 사용합니다."
+		"마스터 키 중 하나가 더 이상 사용되지 않는 암호화 방식을 사용합니다."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
-		"현재 하나 또는 여러개의 항목이 암호화되어 있으며, 해당 마스터 키의 비밀번호를 입력하셔야 합니다. `e2ee decrypt`를 입력하셔서 암호화를 해제해주세요. 비밀번호를 입력하셨다면 백그라운드에서 복호화가 될 것입니다."
+		"하나 이상의 항목이 현재 암호화되어 있어 마스터 비밀번호를 입력해야 할 수 있습니다. 입력하려면 `e2ee decrypt`를 입력하세요. 이미 비밀번호를 입력했다면 암호화된 항목이 백그라운드에서 복호화되고 있으며 곧 사용할 수 있습니다."
 	],
 	"One or more master keys need a password.": [
-		"하나 혹은 그 이상의 마스터 키 비밀번호가 필요합니다."
+		"하나 이상의 마스터 키에 비밀번호가 필요합니다."
 	],
 	"OneDrive": [
 		"OneDrive"
@@ -2552,11 +3434,14 @@
 	"OneDrive Login": [
 		"OneDrive 로그인"
 	],
+	"OneNote Notebook": [
+		"OneNote 전자 필기장"
+	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"현재 비밀번호를 잊어버린 경우에만 이 작업을 하세요. 새 비밀번호가 생성되며, 이전 비밀번호로 잠긴 노트는 영구적으로 읽을 수 없게 됩니다."
 	],
 	"Only one note can be printed at a time.": [
-		"한 번에 하나의 노트만 출력할 수 있습니다."
+		"한 번에 하나의 노트만 인쇄할 수 있습니다."
 	],
 	"Open": [
 		"열기"
@@ -2564,83 +3449,122 @@
 	"Open %s": [
 		"%s 열기"
 	],
+	"Open a note to start chatting.": [
+		"채팅을 시작하려면 노트를 여세요."
+	],
+	"Open in external editor": [
+		"외부 편집기에서 열기"
+	],
 	"Open in new window": [
-		""
+		"새 창에서 열기"
+	],
+	"Open it": [
+		"열기"
+	],
+	"Open log": [
+		"로그 열기"
 	],
 	"Open PDF viewer": [
 		"PDF 뷰어 열기"
 	],
 	"Open primary app instance...": [
-		""
+		"기본 앱 인스턴스 열기..."
 	],
 	"Open profile directory": [
-		"프로파일 디렉터리 열기"
+		"프로필 디렉터리 열기"
 	],
 	"Open secondary app instance...": [
-		""
+		"보조 앱 인스턴스 열기..."
+	],
+	"Open settings": [
+		"설정 열기"
+	],
+	"Open Source": [
+		"오픈 소스"
 	],
 	"Open Sync Wizard...": [
 		"동기화 마법사 열기..."
 	],
 	"Open-source licences": [
-		""
+		"오픈 소스 라이선스"
 	],
 	"Open...": [
 		"열기..."
 	],
 	"OpenAI-compatible": [
-		""
+		"OpenAI 호환"
 	],
 	"Opening section %s": [
-		"섹션 %s 열기"
+		"%s 섹션 여는 중"
+	],
+	"Opens dropdown": [
+		"드롭다운 열기"
+	],
+	"Opens note": [
+		"노트 열기"
+	],
+	"Opens notebook": [
+		"노트북 열기"
 	],
 	"Operation cancelled": [
-		"작업이 중지되었습니다"
+		"작업이 취소되었습니다"
 	],
 	"Options": [
 		"옵션"
 	],
 	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
-		""
+		"ABC 코드를 렌더링할 때마다 사용할 옵션입니다. JSON5 객체여야 합니다. 전체 옵션 목록: %s"
 	],
 	"Ordered list": [
-		"정렬 목록"
+		"순서 있는 목록"
 	],
 	"Other": [
-		""
+		"기타"
 	],
 	"Other applications...": [
-		"다른 애플리케이션..."
+		"기타 애플리케이션..."
+	],
+	"Other sync options": [
+		"기타 동기화 옵션"
 	],
 	"Output format: %s": [
-		"출력 포맷: %s"
+		"출력 형식: %s"
 	],
 	"Page orientation for PDF export": [
-		"PDF를 내보낼 때의 페이지 방향"
+		"PDF 내보내기 페이지 방향"
 	],
 	"Page size for PDF export": [
-		"PDF로 내보낼때 페이지 크기"
+		"PDF 내보내기 페이지 크기"
 	],
 	"Panel \"%s\" is visible": [
-		""
+		"\"%s\" 패널이 표시됨"
 	],
 	"Panel %s is hidden": [
-		""
+		"%s 패널이 숨겨짐"
 	],
 	"Password": [
 		"비밀번호"
 	],
 	"Password cannot be empty": [
-		"암호가 비어져 있으면 안됩니다"
+		"비밀번호는 비워 둘 수 없습니다"
+	],
+	"Password setup": [
+		"비밀번호 설정"
 	],
 	"Password:": [
-		"암호:"
+		"비밀번호:"
+	],
+	"Passwords do not match": [
+		"비밀번호가 일치하지 않습니다"
 	],
 	"Passwords do not match!": [
-		"비밀번호가 맞지 않습니다!"
+		"비밀번호가 일치하지 않습니다!"
 	],
 	"Paste": [
 		"붙여넣기"
+	],
+	"Paste as Markdown": [
+		"Markdown으로 붙여넣기"
 	],
 	"Paste as text": [
 		"텍스트로 붙여넣기"
@@ -2648,74 +3572,107 @@
 	"Path:": [
 		"경로:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"PDF 파일"
 	],
+	"Per user. Minimum of 2 users.": [
+		"사용자당. 최소 2명."
+	],
 	"Permanently delete note": [
-		"선택된 노트를 영구적으로 삭제"
+		"노트 영구 삭제"
 	],
 	"Permanently delete note \"%s\"?": [
-		"\"%s\" 노트를 영구적으로 삭제하시겠습니까?"
+		"노트 \"%s\"을(를) 영구적으로 삭제하시겠습니까?"
+	],
+	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
+		"노트북 \"%s\"을(를) 영구적으로 삭제하시겠습니까?\n\n이 노트북에 포함된 모든 노트와 하위 노트북이 영구적으로 삭제됩니다."
+	],
+	"Permanently delete this note?": [
+		"노트 %d개를 영구적으로 삭제하시겠습니까?"
+	],
+	"Permanently deletes the notebook, skipping the trash.": [
+		"휴지통을 거치지 않고 노트북을 영구적으로 삭제합니다."
 	],
 	"Photo %d": [
-		""
+		"사진 %d"
 	],
 	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
-		"계속하려면 \"%s\"(을)를 클릭하거나 아래 \"%s\" 목록에서 비밀번호를 설정하세요."
+		"계속하려면 \"%s\"을(를) 클릭하거나, 아래 \"%s\" 목록에서 비밀번호를 설정하세요."
 	],
 	"Please confirm that you would like to re-encrypt your complete database.": [
-		"전체 데이터베이스를 다시 암호화 할것입니다."
+		"전체 데이터베이스를 다시 암호화할지 확인해 주세요."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"서버를 한도 이내로 유지하려면 [관리자 대시보드](%s)에서 사용자를 비활성화하세요."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
-		"키를 업그레이드하기 전에 마스터 키 목록에 있는 비밀번호를 입력하십시오."
+		"키를 업그레이드하기 전에 아래 마스터 키 목록에 비밀번호를 입력하세요."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"비밀번호를 반드시 기억하세요. 분실하면 복구할 수 없으며, 이 비밀번호로 암호화된 모든 데이터에 접근할 수 없게 됩니다."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
-		"큰 노트북의 경우 모든 노트가 전송되기까지 몇 분 정도 걸릴 수 있습니다."
+		"노트북이 큰 경우 받는 사람의 장치에 모든 노트가 표시되기까지 몇 분 정도 걸릴 수 있습니다."
 	],
 	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
-		"다음의 URL을 브라우저에서 열어 애플리케이션을 허가해주세요. 애플리케이션은 \"Apps/Joplin\" 경로에 폴더를 만들게 되며 이 폴더 안에 있는 파일만 읽고 쓸 것입니다. 다른 경로에 있는 파일 및 다른 개인 정보에는 접근할 권한이 없으며, 이 데이터는 제3자와 공유되지 않습니다."
+		"애플리케이션을 인증하려면 브라우저에서 다음 URL을 여세요. 애플리케이션은 \"Apps/Joplin\"에 디렉터리를 만들고 이 디렉터리의 파일만 읽고 씁니다. 이 디렉터리 밖의 파일이나 다른 개인 데이터에는 접근하지 않으며, 어떤 데이터도 제3자와 공유하지 않습니다."
 	],
 	"Please provide the recipient email": [
-		""
+		"받는 사람 이메일을 입력하세요"
 	],
 	"Please record your voice...": [
-		"목소리를 녹음하세요..."
+		"음성을 녹음하세요..."
 	],
 	"Please select a notebook first.": [
-		"노트북을 먼저 선택해주세요."
+		"먼저 노트북을 선택하세요."
 	],
 	"Please select the note or notebook to be deleted first.": [
-		"삭제할 노트나 노트북을 먼저 선택해주세요."
+		"먼저 삭제할 노트나 노트북을 선택하세요."
 	],
 	"Please select where the sync status should be exported to": [
-		"동기화 상태를 내보낼 대상을 선택하세요"
+		"동기화 상태를 내보낼 위치를 선택하세요"
 	],
 	"Please specify import format for %s": [
-		"%s 항목에 사용할 가져오기 형식을 지정하세요"
+		"%s의 가져오기 형식을 지정하세요"
 	],
 	"Please specify the notebook where the notes should be imported to.": [
-		"노트를 가져와서 저장할 노트북을 지정해주세요."
+		"노트를 가져올 노트북을 지정하세요."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"[관리자 대시보드](%s)에서 라이선스 키를 업데이트하세요."
+	],
+	"Please upgrade Joplin to version %s or later to use this plugin.": [
+		"이 플러그인을 사용하려면 Joplin을 %s 버전 이상으로 업그레이드하세요."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
-		"모든 첨부 파일들을 내려받아서 복호화할 때까지 기다려주세요. %s를 통해 이 노트를 편집하도록 전환할 수 있습니다."
+		"모든 첨부 파일이 다운로드되고 복호화될 때까지 기다려 주세요. 또는 %s(으)로 전환하여 노트를 편집할 수 있습니다."
 	],
-	"Please wait while we load your organisation sign-in page...": [
+	"Please wait until the current export has finished.": [
 		""
 	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
+	],
+	"Please wait while we load your organisation sign-in page...": [
+		"조직 로그인 페이지를 불러오는 중입니다. 잠시 기다려 주세요..."
+	],
 	"Please wait...": [
-		"잠시만 기다려주세요..."
+		"잠시 기다려 주세요..."
 	],
 	"Plugin message": [
 		"플러그인 메시지"
+	],
+	"Plugin panels": [
+		"플러그인 패널"
 	],
 	"Plugin repository failed to load": [
 		"플러그인 저장소를 불러오지 못했습니다"
@@ -2723,20 +3680,23 @@
 	"Plugin search": [
 		"플러그인 검색"
 	],
+	"Plugin security": [
+		"플러그인 보안"
+	],
 	"Plugin tools": [
 		"플러그인 도구"
 	],
 	"Plugin WebView debugging": [
-		""
+		"플러그인 WebView 디버깅"
 	],
 	"Plugins": [
 		"플러그인"
 	],
 	"Plugins extend Joplin with features that are not present by default. Plugins can extend Joplin's editor, viewer, and more.": [
-		""
+		"플러그인은 기본으로 제공되지 않는 기능을 Joplin에 추가합니다. 플러그인으로 Joplin의 편집기, 뷰어 등을 확장할 수 있습니다."
 	],
 	"Portrait": [
-		"세로 방향"
+		"세로"
 	],
 	"Possible keys/values:": [
 		"가능한 키/값:"
@@ -2745,82 +3705,100 @@
 		"가능한 값: %s."
 	],
 	"Prefer JSON output.": [
-		""
+		"JSON 출력을 우선합니다."
 	],
 	"Preferences": [
-		"설정"
+		"환경설정"
 	],
 	"Preferences...": [
-		"설정..."
+		"환경설정..."
 	],
 	"Preferred dark theme": [
-		"선호하는 어두운 테마"
+		"선호하는 다크 테마"
 	],
 	"Preferred light theme": [
-		"선호하는 밝은 테마"
+		"선호하는 라이트 테마"
 	],
 	"Preserve colours when pasting text in Rich Text Editor": [
-		""
+		"서식 있는 텍스트 편집기에 텍스트를 붙여넣을 때 색상 유지"
 	],
 	"Press Ctrl+D or type \"exit\" to exit the application": [
-		"Ctrl+D 키를 누르거나 혹은 \"exit\"를 입력해서 종료해주세요"
+		"애플리케이션을 종료하려면 Ctrl+D를 누르거나 \"exit\"를 입력하세요"
 	],
 	"Press the shortcut": [
-		"바로가기를 입력하세요"
+		"단축키를 누르세요"
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
-		"바로가기를 입력한 후 엔터 키를 누르세요. 바로가기를 지우려면 백스페이스 키를 누릅니다."
+		"단축키를 누른 다음 Enter 키를 누르세요. 또는 Backspace 키를 눌러 단축키를 지우세요."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
-		"복호화 암호를 설정하려면 누르세요."
+		"눌러서 복호화 비밀번호를 설정하세요."
+	],
+	"previous": [
+		"이전"
 	],
 	"Previous match": [
-		"이전 매치"
+		"이전 일치 항목"
+	],
+	"Previous versions": [
+		"이전 버전"
 	],
 	"Previous versions of this note": [
-		"노트의 이전 버전들"
+		"이 노트의 이전 버전"
 	],
 	"Print": [
 		"인쇄"
 	],
 	"Priority support": [
-		"우선 지원 사항"
+		"우선 지원"
 	],
 	"Privacy Policy": [
-		"개인 정보 보호 정책"
+		"개인정보 처리방침"
 	],
 	"Pro": [
-		"프로"
+		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
-		"구독 결제 처리 실패"
+		"결제 실패 구독 처리"
 	],
 	"Process oversized accounts": [
-		"사용량이 많은 계정 처리"
+		"용량 초과 계정 처리"
 	],
 	"Process user deletions": [
 		"사용자 삭제 처리"
 	],
 	"Processing": [
-		""
+		"처리 중"
+	],
+	"Processing photo...": [
+		"사진 처리 중..."
 	],
 	"Profile": [
-		"프로파일"
+		"프로필"
 	],
 	"Profile name": [
-		"프로파일 이름"
+		"프로필 이름"
+	],
+	"Profile name cannot be empty": [
+		"프로필 이름은 비워 둘 수 없습니다"
 	],
 	"Profile name:": [
-		"프로파일 이름:"
+		"프로필 이름:"
 	],
 	"Profile Version: %s": [
-		"프로파일 버전: %s"
+		"프로필 버전: %s"
 	],
 	"Profiles": [
-		"프로파일"
+		"프로필"
+	],
+	"Promote to note": [
+		"노트로 승격"
 	],
 	"Properties": [
 		"속성"
@@ -2829,97 +3807,220 @@
 		"프록시 사용"
 	],
 	"Proxy timeout (seconds)": [
-		"프록시 시간 초과(초)"
+		"프록시 시간 제한(초)"
 	],
 	"Proxy URL": [
 		"프록시 URL"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
-		"공개-비공개 키 쌍:"
+		"공개-개인 키 쌍:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
+	],
+	"Publish Note": [
+		"노트 게시"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		"노트 \"%s\"(노트북 \"%s\")을(를) 게시하시겠습니까?"
 	],
 	"Publish note...": [
-		"노트 발행..."
+		"노트 게시..."
+	],
+	"Publish notebook": [
+		"노트북 게시"
+	],
+	"Publish Notebook": [
+		"노트북 게시"
+	],
+	"Publish notebook...": [
+		"노트북 게시..."
 	],
 	"Publish Notes": [
-		"노트 발행"
+		"노트 게시"
 	],
 	"Publish notes to the internet": [
-		"인터넷에 노트를 발행합니다"
+		"인터넷에 노트 게시"
 	],
 	"Publish/unpublish": [
+		"게시/게시 취소"
+	],
+	"Published": [
+		"게시됨"
+	],
+	"Published at URL: %s": [
+		"게시된 URL: %s"
+	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
 		""
 	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
+		"Joplin Server 또는 Joplin Cloud에 노트를 게시합니다"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
 		""
+	],
+	"QR Code": [
+		"QR 코드"
 	],
 	"Quit": [
 		"종료"
 	],
 	"Quit anyway": [
-		""
+		"그래도 종료"
 	],
 	"Re-download model": [
+		"모델 다시 다운로드"
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
 		""
 	],
 	"Re-encrypt data": [
-		"데이터를 다시 암호화"
+		"데이터 다시 암호화"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"다시 암호화"
+	],
+	"Re-enter password": [
+		"비밀번호 다시 입력"
 	],
 	"Re-upload local data to sync target": [
 		"로컬 데이터를 동기화 대상에 다시 업로드"
 	],
 	"Read all tags": [
-		""
+		"모든 태그 읽기"
+	],
+	"Read image: %s": [
+		"이미지 읽기: %s"
+	],
+	"Read more": [
+		"더 읽기"
 	],
 	"Read more about it": [
-		"더 자세히 알아보기"
+		"자세히 읽어 보기"
+	],
+	"Read note": [
+		"노트 읽기"
+	],
+	"Read note: %s": [
+		"노트 읽기: %s"
+	],
+	"Read notebooks": [
+		"노트북 읽기"
 	],
 	"Read time: %s min": [
-		"읽기 시간: %s 분"
+		"읽는 시간: %s분"
+	],
+	"Reading commands from standard input is only available in CLI mode.": [
+		"표준 입력에서 명령을 읽는 기능은 CLI 모드에서만 사용할 수 있습니다."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"이 노트를 읽으려면 노트 잠금 비밀번호가 필요하지만 이 장치에는 아직 설정되지 않았습니다."
 	],
 	"Recipient has accepted the invitation": [
-		"공유 수신자가 초대를 승락하였습니다"
+		"받는 사람이 초대를 수락했습니다"
 	],
 	"Recipient has not yet accepted the invitation": [
-		"공유 수신자가 아직 초대를 수락하지 않았습니다"
+		"받는 사람이 아직 초대를 수락하지 않았습니다"
 	],
 	"Recipient has rejected the invitation": [
-		"공유 수신자가 초대를 거부했습니다"
+		"받는 사람이 초대를 거절했습니다"
 	],
 	"Recipients:": [
-		"공유 수신자:"
+		"받는 사람:"
+	],
+	"Recognise text:": [
+		"텍스트 인식:"
+	],
+	"Recognize handwritten image": [
+		"손글씨 이미지 인식"
 	],
 	"Recommended": [
 		"추천"
 	],
+	"Recommended plugins": [
+		"추천 플러그인"
+	],
 	"Record audio": [
-		""
+		"오디오 녹음"
+	],
+	"Recording": [
+		"녹음"
+	],
+	"Recording...": [
+		"녹음 중..."
 	],
 	"Redo": [
 		"다시 실행"
 	],
 	"Refresh": [
-		"새로고침"
+		"새로 고침"
 	],
 	"Regular expression": [
-		"정규식"
+		"정규 표현식"
 	],
 	"Reject": [
 		"거절"
 	],
+	"Rejecting share...": [
+		"공유 거절 중..."
+	],
+	"Reload": [
+		""
+	],
 	"Remove": [
-		"삭제"
+		"제거"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"모든 노트에서 태그 %d개를 제거하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+	],
+	"Remove %s": [
+		"%s 제거"
+	],
+	"Remove %s from share": [
+		"공유에서 %s 제거"
 	],
 	"Remove tag \"%s\" from all notes?": [
-		"모든 노트에서 “%s” 태그를 제거할까요?"
+		"모든 노트에서 태그 \"%s\"을(를) 제거하시겠습니까?"
 	],
 	"Remove this search from the sidebar?": [
-		"사이드바에서 이 검색 항목을 제거할까요?"
+		"사이드바에서 이 검색을 제거하시겠습니까?"
+	],
+	"Removed %d word": [
+		"단어 %d개 제거됨"
+	],
+	"Removed %s from share.": [
+		"공유에서 %s을(를) 제거했습니다."
+	],
+	"Removed tag: %s": [
+		"태그 제거됨: %s"
 	],
 	"Rename": [
 		"이름 바꾸기"
@@ -2931,16 +4032,25 @@
 		"태그 이름 바꾸기:"
 	],
 	"Renames the given <item> (note or notebook) to <name>.": [
-		"해당 <item> (노트 또는 노트북)의 이름을 <name>로 바꿉니다."
+		"지정한 <item>(노트 또는 노트북)의 이름을 <name>으로 바꿉니다."
 	],
 	"Renders markup on all lines that don't include the cursor.": [
-		""
+		"커서가 없는 모든 줄의 마크업을 렌더링합니다."
 	],
 	"Renew token": [
-		"인증 토큰 새로 고침"
+		"토큰 갱신"
+	],
+	"Repeat password": [
+		"비밀번호 반복"
+	],
+	"replace": [
+		"바꾸기"
 	],
 	"Replace": [
 		"바꾸기"
+	],
+	"replace all": [
+		"모두 바꾸기"
 	],
 	"Replace all": [
 		"모두 바꾸기"
@@ -2952,52 +4062,67 @@
 		"바꾸기: "
 	],
 	"replaced $ matches": [
-		""
+		"일치 항목 $개를 바꿨습니다"
 	],
 	"replaced match on line $": [
-		""
+		"$번째 줄의 일치 항목을 바꿨습니다"
+	],
+	"Replaced selection": [
+		"선택 영역을 바꿨습니다"
 	],
 	"Report an issue": [
-		""
+		"문제 보고"
 	],
 	"Report any issues concerning the plugin.": [
-		""
+		"플러그인 관련 문제를 보고하세요."
 	],
 	"Report fraudulent plugin": [
-		""
+		"사기성 플러그인 신고"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
+	"Report system": [
+		"시스템 보고서"
 	],
-	"Reset": [
-		""
+	"Reports": [
+		"보고서"
 	],
 	"Reset AI token usage counters?": [
-		""
+		"AI 토큰 사용량 카운터를 초기화하시겠습니까?"
 	],
 	"Reset application layout": [
-		"애플리케이션 레이아웃 재설정"
+		"애플리케이션 레이아웃 초기화"
 	],
 	"Reset master password": [
 		"마스터 비밀번호 재설정"
 	],
+	"Reset password": [
+		"비밀번호 재설정"
+	],
+	"Reset token usage": [
+		"토큰 사용량 초기화"
+	],
 	"Resize large images:": [
-		"큰 이미지 크기 조정하기:"
+		"큰 이미지 크기 조정:"
+	],
+	"Resource not found": [
+		"리소스를 찾을 수 없습니다"
 	],
 	"Resources: %d.": [
 		"리소스: %d."
 	],
 	"Restart and upgrade": [
-		"재시작 및 업그레이드"
+		"다시 시작 및 업그레이드"
 	],
 	"Restart in safe mode": [
-		"안전 모드에서 다시 시작"
+		"안전 모드로 다시 시작"
 	],
 	"Restart now": [
-		"지금 재시작"
+		"지금 다시 시작"
 	],
 	"Restore": [
 		"복원"
+	],
+	"Restore defaults": [
+		"기본값 복원"
 	],
 	"Restore note": [
 		"노트 복원"
@@ -3006,52 +4131,67 @@
 		"노트북 복원"
 	],
 	"Restore the items matching <pattern> from the trash.": [
-		"<pattern>에 일치하는 노트를 삭제합니다."
+		"<pattern>과 일치하는 항목을 휴지통에서 복원합니다."
 	],
 	"Restored items": [
 		"복원된 항목"
 	],
 	"Restored Notes": [
-		"복구된 노트들"
+		"복원된 노트"
 	],
 	"Results (%d):": [
-		""
+		"결과(%d):"
 	],
 	"Retry": [
-		"재시도"
+		"다시 시도"
 	],
 	"Retry All": [
-		"전부 재시도"
+		"모두 다시 시도"
 	],
 	"Reveal file in folder": [
-		"폴더에 있는 파일 표시"
+		"폴더에서 파일 보기"
+	],
+	"Reveal in notebook": [
+		"노트북에서 보기"
+	],
+	"Reverse notebook sort order": [
+		"노트북 정렬 순서 반전"
 	],
 	"Reverse sort order": [
 		"정렬 순서 반전"
 	],
 	"Reverses the sorting order.": [
-		"정렬 순서를 바꿉니다."
+		"정렬 순서를 반대로 합니다."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		"버전:"
 	],
 	"Revision: %s (%s)": [
-		"개정판: %s (%s)"
+		"버전: %s (%s)"
 	],
 	"Rich Text": [
-		""
+		"서식 있는 텍스트"
 	],
 	"Rich Text editor. Press Escape then Tab to escape focus.": [
-		""
+		"서식 있는 텍스트 편집기. 포커스를 벗어나려면 Esc를 누른 다음 Tab을 누르세요."
 	],
 	"Run OCR": [
-		""
+		"OCR 실행"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
-		"텍스트 파일에 포함된 명령들을 실행합니다. 한 줄에 하나씩 명령이 실행됩니다."
+		"텍스트 파일에 포함된 명령을 실행합니다. 한 줄에 하나의 명령이 있어야 합니다."
 	],
 	"S3": [
 		"S3"
 	],
 	"S3 access key": [
-		"S3 접근 키"
+		"S3 액세스 키"
 	],
 	"S3 bucket": [
 		"S3 버킷"
@@ -3060,19 +4200,25 @@
 		"S3 리전"
 	],
 	"S3 secret key": [
-		"S3 보안 키"
+		"S3 비밀 키"
 	],
 	"S3 URL": [
 		"S3 URL"
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
-		"안전 모드가 현재 활성화되어 있습니다. 노트 렌더링과 더불어 모든 플러그인이 일시적으로 비활성화됩니다."
+		"현재 안전 모드가 활성화되어 있습니다. 노트 렌더링과 모든 플러그인이 일시적으로 비활성화됩니다."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"저장"
 	],
 	"Save alarm": [
-		"알람 저장"
+		"알림 저장"
 	],
 	"Save as %s": [
 		"%s(으)로 저장"
@@ -3087,25 +4233,31 @@
 		"변경 사항을 저장하시겠습니까?"
 	],
 	"Save geo-location with notes": [
-		"노트에 지리적 위치 정보 포함시키기"
+		"노트와 함께 위치 정보 저장"
+	],
+	"Save geolocation?": [
+		"위치 정보를 저장하시겠습니까?"
+	],
+	"Scan notebook": [
+		"노트북 스캔"
 	],
 	"Scanned code": [
-		""
+		"스캔된 코드"
 	],
 	"Scrollbar size": [
-		""
+		"스크롤바 크기"
 	],
 	"Search": [
 		"검색"
 	],
 	"Search for plugins...": [
-		"플러그인 찾기..."
+		"플러그인 검색..."
 	],
 	"Search for...": [
-		"검색하기..."
+		"검색..."
 	],
 	"Search hidden": [
-		"숨김 검색"
+		"검색 숨김"
 	],
 	"Search in all the notes": [
 		"모든 노트에서 검색"
@@ -3113,23 +4265,44 @@
 	"Search in current note": [
 		"현재 노트에서 검색"
 	],
-	"Search shown": [
+	"Search notes, notebooks...": [
+		"노트, 노트북 검색..."
+	],
+	"Search results": [
 		"검색 결과"
 	],
+	"Search settings...": [
+		"설정 검색..."
+	],
+	"Search shown": [
+		"검색 표시됨"
+	],
+	"Search tags": [
+		"태그 검색"
+	],
 	"Search...": [
-		"찾기..."
+		"검색..."
 	],
 	"Search:": [
 		"검색:"
 	],
+	"Searched for: %s": [
+		"검색어: %s"
+	],
 	"Searches for the given <pattern> in all the notes.": [
-		"주어진 <pattern>을 모든 노트에서 검색합니다."
+		"모든 노트에서 지정한 <pattern>을 검색합니다."
+	],
+	"See changelog": [
+		"변경 기록 보기"
 	],
 	"See the pre-release page for more details: %s": [
-		"자세한 내용은 사전-출시 페이지를 참조해주세요: %s"
+		"자세한 내용은 시험판 페이지를 참조하세요: %s"
 	],
 	"Select": [
 		"선택"
+	],
+	"Select a revision...": [
+		"버전 선택..."
 	],
 	"Select all": [
 		"모두 선택"
@@ -3140,62 +4313,83 @@
 	"Select file...": [
 		"파일 선택..."
 	],
+	"Select notebook": [
+		"노트북 선택"
+	],
 	"Select one of the other supported sync targets.": [
-		""
+		"지원되는 다른 동기화 대상 중 하나를 선택하세요."
 	],
 	"Select parent notebook": [
 		"상위 노트북 선택"
 	],
 	"Select the type of file to be imported:": [
-		""
+		"가져올 파일 유형을 선택하세요:"
+	],
+	"Selected: %s": [
+		"선택됨: %s"
+	],
+	"Selection deleted": [
+		"선택 영역이 삭제됨"
+	],
+	"Selects a notebook": [
+		"노트북 선택"
 	],
 	"Self-hosted": [
-		""
+		"자체 호스팅"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"자체 호스팅된 Joplin 웹 앱은 Joplin Cloud와 동기화할 수 없습니다. 공식 웹 앱을 여시겠습니까?"
 	],
 	"Send": [
-		""
+		"보내기"
 	],
 	"Send bug report": [
-		"버그 리포트 보내기"
+		"버그 보고서 보내기"
 	],
 	"Server is already running on port %d": [
-		"서버가 이미 %d 포트에서 동작하고 있습니다"
+		"서버가 이미 %d 포트에서 실행 중입니다"
 	],
 	"Server is not running.": [
-		"서버가 동작하지 않습니다."
+		"서버가 실행 중이 아닙니다."
 	],
 	"Server is running on port %d": [
-		"서버가 %d 포트에서 동작하고 있습니다"
+		"서버가 %d 포트에서 실행 중입니다"
+	],
+	"Set": [
+		"설정"
 	],
 	"Set alarm": [
-		"알람 설정"
+		"알림 설정"
 	],
 	"Set alarm:": [
-		"알람 설정:"
+		"알림 설정:"
 	],
 	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
-		"전체 가용 공간을 사용하려면 0으로 설정합니다. 권장 너비는 600입니다."
+		"사용 가능한 전체 공간을 사용하려면 0으로 설정하세요. 권장 너비는 600입니다."
 	],
 	"Set the password": [
-		"암호 설정"
+		"비밀번호 설정"
+	],
+	"Set up note lock": [
+		"노트 잠금 설정"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
-		"주어진 <note>의 <name> 속성을 주어진 [value]로 설정합니다. 가능한 속성은 다음과 같습니다:\n\n%s"
+		"지정한 <note>의 <name> 속성을 [value]로 설정합니다. 가능한 속성:\n\n%s"
 	],
 	"Settings": [
-		""
+		"설정"
 	],
 	"Share": [
 		"공유"
 	],
 	"Share a copy of all notes in a file format that can be imported by Joplin on a computer.": [
-		"Joplin이 컴퓨터로 가져올 수 있는 파일 형식으로 모든 노트의 사본을 공유하세요."
+		"컴퓨터의 Joplin에서 가져올 수 있는 파일 형식으로 모든 노트의 사본을 공유합니다."
 	],
 	"Share a notebook with others": [
-		"다른 사람과 노트북을 공유하기"
+		"다른 사람과 노트북 공유"
+	],
+	"Share from %s (%s)": [
+		"%s (%s)의 공유"
 	],
 	"Share Notebook": [
 		"노트북 공유"
@@ -3206,56 +4400,83 @@
 	"Share permissions": [
 		"공유 권한"
 	],
+	"Shared": [
+		"공유됨"
+	],
+	"Shares": [
+		"공유"
+	],
 	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
-		""
+		"지정한 [notebook]을 [user]와 공유하거나 공유를 해제합니다. Joplin Cloud 또는 Joplin Server가 필요합니다."
 	],
 	"Sharing notebook...": [
-		"노트북을 공유하는 중..."
+		"노트북 공유 중..."
 	],
 	"Shortcuts are not available in CLI mode.": [
-		"바로가기는 명령줄 인터페이스 모드에서는 사용할 수 없습니다."
+		"CLI 모드에서는 단축키를 사용할 수 없습니다."
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
 	],
 	"Show advanced": [
-		"고급 보이기"
+		"고급 표시"
 	],
 	"Show Advanced Settings": [
-		"고급 옵션"
+		"고급 설정 표시"
 	],
 	"Show all": [
 		"모두 표시"
 	],
+	"Show all results": [
+		"모든 결과 표시"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"노트 목록에 체크박스 완료 차트 표시"
 	],
 	"Show completed to-dos": [
-		"완료된 목록을 표시"
+		"완료된 할 일 표시"
 	],
 	"Show disabled": [
-		"비활성화 보기"
+		"비활성화된 항목 표시"
 	],
 	"Show disabled keys": [
-		"비활성화된 키 보기"
+		"비활성화된 키 표시"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"노트 링크에 Joplin 아이콘 표시"
+	],
+	"Show monospace fonts only.": [
+		"고정폭 글꼴만 표시합니다."
 	],
 	"Show note counts": [
-		"노트 수 보이기"
+		"노트 개수 표시"
+	],
+	"Show notebook options": [
+		"노트북 옵션 표시"
+	],
+	"Show password": [
+		"비밀번호 표시"
 	],
 	"Show sort order buttons": [
-		"정렬 순서 버튼 보기"
+		"정렬 순서 버튼 표시"
+	],
+	"Show the AI Chat button in the note toolbar": [
+		""
 	],
 	"Show tray icon": [
 		"트레이 아이콘 표시"
 	],
 	"Show/hide the sidebar": [
-		"사이드바 보이기/숨기기"
+		"사이드바 표시/숨기기"
 	],
 	"Showing all matching settings": [
-		""
+		"일치하는 모든 설정 표시 중"
+	],
+	"Shows notes for tag": [
+		"태그의 노트 표시"
 	],
 	"Shrink large images before adding them to notes.": [
-		"큰 이미지를 노트에 추가하기 전에 축소하세요."
+		"노트에 추가하기 전에 큰 이미지를 축소합니다."
 	],
 	"Side menu closed": [
 		"사이드 메뉴 닫힘"
@@ -3266,116 +4487,146 @@
 	"Sidebar": [
 		"사이드바"
 	],
+	"Sign up to Joplin Cloud": [
+		"Joplin Cloud 가입"
+	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"크기"
 	],
+	"Size (largest first)": [
+		"크기(큰 순)"
+	],
 	"Size (smallest first)": [
+		"크기(작은 순)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
 		"이 버전 건너뛰기"
 	],
 	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
-		"건너뛴 항목: %d (복호화를 다시 시도하려면 --retry-failed-items를 사용)"
+		"건너뛴 항목: %d(복호화를 다시 시도하려면 --retry-failed-items 사용)"
 	],
 	"Skipped: %d.": [
-		"넘겨짐: %d."
+		"건너뜀: %d."
 	],
 	"Small": [
-		""
+		"작게"
 	],
 	"Solarised Dark": [
-		"부드러운 다크"
+		"Solarized 다크"
 	],
 	"Solarised Light": [
-		"부드러운 라이트"
+		"Solarized 라이트"
 	],
 	"Some attachments could not be downloaded. Please try to download them again.": [
-		"일부 첨부파일을 다운로드할 수 없습니다. 다시 다운로드해 보세요."
+		"일부 첨부 파일을 다운로드할 수 없습니다. 다시 다운로드해 보세요."
 	],
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
-		"일부 첨부 파일을 다운로드해야 합니다. 첨부파일 다운로드 모드를 '항상'으로 설정하고 다시 시도해 보세요."
+		"일부 첨부 파일을 다운로드해야 합니다. 첨부 파일 다운로드 모드를 \"항상\"으로 설정하고 다시 시도하세요."
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
 	],
 	"Some items cannot be decrypted.": [
-		"일부 항목들은 암호화할 수 없습니다."
+		"일부 항목을 복호화할 수 없습니다."
 	],
 	"Some items cannot be synchronised.": [
-		"일부 항목들은 동기화할 수 없습니다."
+		"일부 항목을 동기화할 수 없습니다."
 	],
 	"Some items cannot be synchronised. Press for more info.": [
-		"일부 항목들을 동기화할 수 없습니다. 자세한 정보를 보려면 누르세요."
+		"일부 항목을 동기화할 수 없습니다. 자세한 내용을 보려면 누르세요."
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
-		"일부 항목들을 동기화할 수 없습니다. 먼저 동기화를 시도해 보세요."
+		"일부 항목을 동기화할 수 없습니다. 먼저 해당 항목을 동기화해 보세요."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
 	],
 	"Something went wrong.": [
-		""
+		"문제가 발생했습니다."
 	],
 	"Sort \"%s\" in ascending order": [
-		""
+		"\"%s\" 오름차순 정렬"
 	],
 	"Sort \"%s\" in descending order": [
-		""
+		"\"%s\" 내림차순 정렬"
 	],
 	"Sort by size": [
-		""
+		"크기순 정렬"
+	],
+	"Sort by title": [
+		"제목순 정렬"
 	],
 	"Sort notebooks by": [
-		"노트북을 다음 기준으로 정렬"
+		"노트북 정렬 기준"
 	],
 	"Sort notes by": [
-		"노트를 다음 기준으로 정렬"
+		"노트 정렬 기준"
 	],
 	"Sort selected lines": [
-		"선택된 줄들을 정렬"
+		"선택한 줄 정렬"
 	],
 	"Sorts the item by <field> (eg. title, updated_time, created_time).": [
-		"항목을 <field>별로 정렬합니다 (예시: title, updated_time, created_time)."
+		"<field>(예: title, updated_time, created_time) 기준으로 항목을 정렬합니다."
 	],
 	"Source": [
 		"원본"
 	],
+	"Source code available": [
+		"소스 코드 공개"
+	],
 	"Source format: %s": [
-		"원본 포맷: %s"
+		"원본 형식: %s"
 	],
 	"Source: ": [
 		"원본: "
 	],
 	"SPACE": [
-		""
+		"SPACE"
 	],
 	"Spacer": [
-		""
+		"간격"
 	],
 	"Specify the port that should be used by the API server. If not set, a default will be used.": [
-		"API 서버가 사용할 포트를 선택해주세요. 선택되지 않으면, 기본 포트를 선택합니다."
+		"API 서버가 사용할 포트를 지정합니다. 설정하지 않으면 기본값이 사용됩니다."
 	],
 	"Spell checker": [
 		"맞춤법 검사기"
 	],
 	"Split View": [
-		"화면 나누기"
+		"분할 보기"
 	],
 	"Start application minimised in the tray icon": [
-		"Joplin을 최소화된 상태로 트레이 아이콘에서 시작"
+		"트레이 아이콘으로 최소화된 상태로 애플리케이션 시작"
 	],
 	"Start free trial": [
-		""
+		"무료 체험 시작"
 	],
 	"Start recording": [
-		""
+		"녹음 시작"
 	],
 	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
-		"API 서버를 시작, 중지 혹은 확인할수 있습니다. 실행할 포트를 지정하실려면, api.port 변수 설정을 변경해주세요. 명령어는 (%s) 입니다."
+		"API 서버를 시작, 중지 또는 확인합니다. 실행할 포트를 지정하려면 api.port 구성 변수를 설정하세요. 명령: (%s)."
 	],
 	"Starting decryption... Please wait as it may take several minutes depending on how much there is to decrypt.": [
-		"복호화를 시작합니다... 복호화 양에 따라서 몇 분 정도 걸릴수 있으니 잠시 기다러주세요."
+		"복호화를 시작합니다... 복호화할 양에 따라 몇 분 정도 걸릴 수 있으니 잠시 기다려 주세요."
 	],
 	"Starting synchronisation...": [
-		"동기화를 시작합니다..."
+		"동기화 시작 중..."
 	],
 	"Starting to edit note. Close the editor to get back to the prompt.": [
-		"노트 편집을 시작합니다. 돌아가시려면 편집기를 종료해주세요."
+		"노트 편집을 시작합니다. 프롬프트로 돌아가려면 편집기를 닫으세요."
 	],
 	"Statistics": [
 		"통계"
@@ -3390,25 +4641,31 @@
 		"상태: %s"
 	],
 	"Status: Started on port %d": [
-		"상태: %d 포트 열림"
+		"상태: %d 포트에서 시작됨"
 	],
 	"Step 1: Enable the clipper service": [
-		"1단계: 웹 수집기 서비스 활성화"
+		"1단계: 클리퍼 서비스 활성화"
 	],
 	"Step 1: Open this URL in your browser to authorise the application:": [
-		"1단계: 브라우저에서 이 URL에 접근하여 애플리케이션을 허가합니다:"
+		"1단계: 애플리케이션을 인증하려면 브라우저에서 이 URL을 여세요:"
 	],
 	"Step 2: Enter the code provided by Dropbox:": [
-		"2단계: Dropbox에서 제공하는 코드를 입력합니다:"
+		"2단계: Dropbox에서 제공한 코드를 입력하세요:"
 	],
 	"Step 2: Install the extension": [
-		"2단계: 확장 기능 설치"
+		"2단계: 확장 프로그램 설치"
 	],
 	"Stop": [
 		"중지"
 	],
+	"Stop editing": [
+		"편집 중지"
+	],
 	"Stop external editing": [
-		"외부 편집을 그만 두시려면 클릭하세요"
+		"외부 편집 중지"
+	],
+	"Stop generating": [
+		"생성 중지"
 	],
 	"Storage space": [
 		"저장 공간"
@@ -3417,70 +4674,97 @@
 		"취소선"
 	],
 	"strong text": [
-		"굵게"
+		"굵은 텍스트"
 	],
 	"Submit": [
 		"제출"
 	],
 	"Subscript": [
-		"아랫 첨자"
+		"아래첨자"
+	],
+	"Success": [
+		"성공"
 	],
 	"Success! Synchronisation configuration appears to be correct.": [
-		"성공! 동기화 설정이 올바릅니다."
+		"성공! 동기화 구성이 올바른 것으로 보입니다."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"성공! AI 제공자 응답:"
+	],
+	"Suggestions": [
+		"제안"
 	],
 	"Superscript": [
-		"윗첨자"
+		"위첨자"
 	],
 	"Swap line down": [
-		"아랫줄과 위치 바꾸기"
+		"줄을 아래로 이동"
 	],
 	"Swap line up": [
-		"윗줄과 위치 바꾸기"
+		"줄을 위로 이동"
 	],
 	"Swap source and target": [
-		""
+		"시작점과 끝점 바꾸기"
 	],
 	"Switch between note and to-do type": [
-		"노트 또는 목록 형식으로 전환합니다"
+		"노트와 할 일 유형 전환"
 	],
 	"Switch profile": [
-		"프로파일 전환"
+		"프로필 전환"
 	],
 	"Switch to back-facing camera": [
-		""
+		"후면 카메라로 전환"
+	],
+	"Switch to front-facing camera": [
+		"전면 카메라로 전환"
 	],
 	"Switch to note type": [
-		"노트 형식으로 전환합니다"
+		"노트 유형으로 전환"
 	],
 	"Switch to profile %d": [
-		"%d 프로파일로 전환"
+		"프로필 %d(으)로 전환"
+	],
+	"Switch to the %s Editor": [
+		"%s 편집기로 전환"
+	],
+	"Switch to the legacy editor": [
+		"기존 편집기로 전환"
+	],
+	"Switch to the new editor": [
+		"새 편집기로 전환"
 	],
 	"Switch to to-do type": [
-		"목록 형식으로 전환합니다"
+		"할 일 유형으로 전환"
+	],
+	"Switched notes: %s": [
+		"노트 전환됨: %s"
 	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
-		"[notebook]으로 전환 - 앞으로의 모든 작업은 이 노트북 안에서만 해당됩니다."
+		"[notebook]으로 전환합니다. 이후의 모든 작업은 이 노트북 안에서 수행됩니다."
 	],
 	"Sync as many devices as you want": [
-		"원하는 만큼 많은 장치를 동기화하세요"
+		"원하는 만큼 많은 장치 동기화"
+	],
+	"Sync report": [
+		"동기화 보고서"
 	],
 	"Sync Status": [
 		"동기화 상태"
 	],
 	"Sync status (synced items / total items)": [
-		"동기화 상태 (동기화 완료 항목 / 전체 항목)"
+		"동기화 상태(동기화된 항목 / 전체 항목)"
 	],
 	"Sync target must be upgraded! Run `%s` to proceed.": [
-		"동기화 대상의 업그레이드가 필요합니다! 처리를 위해 `%s` 누르세요."
+		"동기화 대상을 업그레이드해야 합니다! 계속하려면 `%s`을(를) 실행하세요."
 	],
 	"Sync Target Upgrade": [
 		"동기화 대상 업그레이드"
 	],
+	"Sync target: %s": [
+		"동기화 대상: %s"
+	],
 	"Sync to provided target (defaults to sync.target config value)": [
-		"지정된 대상으로 동기화 합니다 (기본값은 sync.target config value)"
+		"지정한 대상으로 동기화(기본값은 sync.target 구성 값)"
 	],
 	"Sync Version: %s": [
 		"동기화 버전: %s"
@@ -3489,7 +4773,7 @@
 		"노트 동기화"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Joplin Cloud와 노트를 동기화하여 모든 장치에서 접근하세요. 다른 동기화 옵션도 사용할 수 있습니다."
 	],
 	"Sync, encryption, proxy": [
 		"동기화, 암호화, 프록시"
@@ -3497,11 +4781,17 @@
 	"Synchronisation": [
 		"동기화"
 	],
+	"Synchronisation error": [
+		"동기화 오류"
+	],
 	"Synchronisation interval": [
 		"동기화 간격"
 	],
 	"Synchronisation is already in progress.": [
-		"이미 동기화가 진행중입니다."
+		"이미 동기화가 진행 중입니다."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"동기화 상태"
@@ -3512,17 +4802,38 @@
 	"Synchronisation target: %s (%s)": [
 		"동기화 대상: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"동기화"
 	],
 	"Synchronise only over WiFi connection": [
-		"WiFi 상에서만 동기화"
+		"Wi-Fi 연결에서만 동기화"
+	],
+	"Synchronise with Joplin Cloud": [
+		"Joplin Cloud와 동기화"
 	],
 	"Synchronises with remote storage.": [
-		"원격 저장소와 동기화 합니다."
+		"원격 저장소와 동기화합니다."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"남은 변경 사항을 동기화하는 중입니다. 잠시 기다려 주세요..."
 	],
 	"Synchronising...": [
 		"동기화 중..."
@@ -3531,28 +4842,46 @@
 		"동기화 중..."
 	],
 	"Tab indents": [
-		""
+		"Tab으로 들여쓰기"
 	],
 	"Tab moves focus": [
-		""
+		"Tab으로 포커스 이동"
+	],
+	"Table": [
+		"표"
+	],
+	"Table: Add column": [
+		"표: 열 추가"
+	],
+	"Table: Add row": [
+		"표: 행 추가"
+	],
+	"Table: Delete column": [
+		"표: 열 삭제"
+	],
+	"Table: Delete row": [
+		"표: 행 삭제"
 	],
 	"Tabloid": [
 		"Tabloid"
 	],
+	"Tag: %s": [
+		"태그: %s"
+	],
 	"Tagged: %d.": [
-		"태그됨: %d."
+		"태그 지정됨: %d."
 	],
 	"Tags": [
 		"태그"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"세션이 잠겨 있는 동안에는 잠긴 노트의 태그를 변경할 수 없습니다"
 	],
 	"Take photo": [
 		"사진 찍기"
 	],
 	"Task \"%s\" failed with error: %s": [
-		""
+		"작업 \"%s\"이(가) 오류로 실패했습니다: %s"
 	],
 	"Task list": [
 		"작업 목록"
@@ -3563,296 +4892,428 @@
 	"Teams": [
 		"팀"
 	],
+	"Test AI configuration": [
+		"AI 구성 테스트"
+	],
 	"Text document": [
 		"텍스트 문서"
 	],
 	"Text editor command": [
-		"텍스트 편집기 명령어"
+		"텍스트 편집기 명령"
 	],
 	"The active profile cannot be deleted. Switch to a different profile and try again.": [
-		"활성 프로필은 삭제할 수 없습니다. 다른 프로필로 전환하고 다시 시도하세요."
+		"활성 프로필은 삭제할 수 없습니다. 다른 프로필로 전환한 후 다시 시도하세요."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"API 키가 없습니다. 설정 → AI에서 설정하세요."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
-		"애플리케이션이 곧 종료됩니다. 프로세스를 완료하려면 다시 실행해주세요."
+		"이제 앱이 종료됩니다. 프로세스를 완료하려면 앱을 다시 실행하세요."
 	],
 	"The application has been authorised - you may now close this browser tab.": [
-		"애플리케이션이 허가되었습니다 - 브라우저 탭을 닫으셔도 됩니다."
+		"애플리케이션이 인증되었습니다. 이제 이 브라우저 탭을 닫아도 됩니다."
 	],
 	"The application has been authorised!": [
-		"애플리케이션이 성공적으로 허가되었습니다!"
+		"애플리케이션이 인증되었습니다!"
 	],
 	"The application has been successfully authorised.": [
-		"애플리케이션이 성공적으로 허가되었습니다."
+		"애플리케이션이 성공적으로 인증되었습니다."
 	],
 	"The application must be restarted for these changes to take effect.": [
-		"변경 사항이 적용되려면 애플리케이션이 반드시 재시작되어야 합니다."
+		"변경 사항을 적용하려면 애플리케이션을 다시 시작해야 합니다."
 	],
 	"The attachments will no longer be watched when you switch to a different note.": [
-		"다른 노트로 전환하면 첨부 파일들이 더 이상 감시되지 않습니다."
+		"다른 노트로 전환하면 첨부 파일의 변경 감시가 중단됩니다."
 	],
 	"The command \"%s\" is only available in GUI mode": [
-		"\"%s\" 명령어는 그래픽 인터페이스 모드에서만 사용 가능합니다"
+		"\"%s\" 명령은 GUI 모드에서만 사용할 수 있습니다"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"기본 관리자 비밀번호가 변경되지 않았습니다! [지금 변경하기](%s)"
 	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
-		"기본 관리자 암호가 변경되지 않았으며, 이는 보안상 안전하지 않습니다! [지금 바꾸기](%s)"
+		"기본 관리자 비밀번호는 안전하지 않으며 아직 변경되지 않았습니다! [지금 변경하기](%s)"
 	],
 	"The default encryption method has been changed to a more secure one and it is recommended that you apply it to your data.": [
-		"기본 암호화 방법이 변경 되었습니다. 데이터에 적용하는 것을 권장합니다."
+		"기본 암호화 방식이 더 안전한 방식으로 변경되었으며, 데이터에 적용하는 것이 좋습니다."
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
-		"기본 암호 방법이 변경되었습니다. 데이터를 다시 암호화해야 합니다."
+		"기본 암호화 방식이 변경되었습니다. 데이터를 다시 암호화해야 합니다."
+	],
+	"The default profile has been reset.": [
+		"기본 프로필이 초기화되었습니다."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
-		"노트를 여는데 사용할 텍스트 편집기 명령어(인자를 포함할 수 있습니다)를 지정합니다. 주어진 명령어가 없을 시 기본 편집기를 자동으로 찾을 것입니다."
+		"노트를 여는 데 사용할 편집기 명령(인수 포함 가능)입니다. 지정하지 않으면 기본 편집기를 자동으로 감지합니다."
 	],
 	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
-		"이 인수는 각 항목들이 컨테이너 상에서 가용 공간에 적합하게 증가 혹은 감소되는 방식을 설정합니다. 따라서 인수가 2인 항목은 인수가 1인 항목보다 약 2배 더 많은 공간을 차지하게 될 것입니다. 변경은 애플리케이션을 재시작한 후에 적용됩니다."
+		"비율 속성은 컨테이너의 사용 가능한 공간에 맞추기 위해 다른 항목에 비해 해당 항목이 얼마나 늘어나거나 줄어들지를 설정합니다. 따라서 비율이 2인 항목은 비율이 1인 항목보다 두 배의 공간을 차지합니다. 변경 사항을 보려면 앱을 다시 시작하세요."
 	],
 	"The following attachment matches your search query:": [
-		"다음 첨부 파일은 검색어와 일치합니다:"
+		"다음 첨부 파일이 검색어와 일치합니다:"
 	],
 	"The following attachments are being watched for changes:": [
-		"다음 첨부 파일들이 변경되었는지 감시하고 있습니다:"
+		"다음 첨부 파일의 변경 사항을 감시하고 있습니다:"
 	],
 	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
-		"다음 키들이 오래된 암호화 알고리즘을 사용하고 있기 때문에 업그레이드를 권장합니다. 업그레이드된 마스터 키는 기존 데이터의 암호화 및 복호화에 그대로 사용될 수 있습니다."
+		"다음 키는 오래된 암호화 알고리즘을 사용하므로 업그레이드하는 것이 좋습니다. 업그레이드된 키로도 평소와 같이 데이터를 복호화하고 암호화할 수 있습니다."
 	],
 	"The following plugins may not support the current markdown editor:": [
-		""
+		"다음 플러그인은 현재 Markdown 편집기를 지원하지 않을 수 있습니다:"
 	],
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
-		"Joplin 팀은 이 플러그인을 검사했으며 보안 및 성능에 대한 표준을 충족합니다."
+		"Joplin 팀이 이 플러그인을 검토했으며, 보안 및 성능 기준을 충족합니다."
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
 	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
-		"이 ID와 연관된 키는 일부 항목을 암호화하는데에 사용되었으나, 현재 애플리케이션이 해당 키에 접근할 수 없습니다. 이는 추후에 동기화를 통해 내려받을 가능성이 있습니다."
+		"이 ID의 키들은 일부 항목을 암호화하는 데 사용되지만, 애플리케이션이 현재 해당 키에 접근할 수 없습니다. 동기화를 통해 결국 다운로드될 가능성이 높습니다."
 	],
 	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
-		""
+		"기존 Markdown 편집기가 플러그인과의 비호환성으로 인해 충돌한 것으로 보입니다. 새 편집기를 사용하는 것을 권장합니다."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"이 서버의 라이선스를 갱신하지 못했습니다."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"이 Joplin Server Business 인스턴스의 라이선스 키가 만료되어 갱신해야 합니다."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"이 Joplin Server Business 인스턴스의 라이선스 키가 만료되었거나 올바르지 않습니다. 라이선스가 갱신될 때까지 항목 업로드가 비활성화되었습니다."
 	],
 	"The master key has been upgraded successfully!": [
 		"마스터 키가 성공적으로 업그레이드되었습니다!"
 	],
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
-		"이 ID와 연관된 마스터 키는 일부 항목을 암호화하는데에 사용되었으나, 현재 애플리케이션이 해당 키에 접근할 수 없습니다. 이는 추후에 동기화를 통해 내려받을 가능성이 있습니다."
+		"이 ID의 마스터 키들은 일부 항목을 암호화하는 데 사용되지만, 애플리케이션이 현재 해당 키에 접근할 수 없습니다. 동기화를 통해 결국 다운로드될 가능성이 높습니다."
+	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
 	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"MCP 서버가 비활성화되어 있습니다. 설정 → MCP에서 활성화하세요."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"사용할 모델 식별자입니다. 예: gpt-4o-mini 또는 claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"모델 이름이 없습니다. 설정 → AI에서 설정하세요."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
-		"노트 \"%s\"가 노트북 \"%s\"에 성공적으로 복구되었습니다."
+		"노트 \"%s\"이(가) 노트북 \"%s\"에 성공적으로 복원되었습니다."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"요청이 실행되는 동안 노트가 변경되어 편집 내용이 적용되지 않았습니다. 다시 시도하세요."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
 		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"명령줄에서는 노트 잠금 상태를 변경할 수 없습니다"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
-		"노트가 성공적으로 휴지통으로 이동하였습니다."
+		"노트를 휴지통으로 이동했습니다."
 	],
 	"The notebook and its content was successfully moved to the trash.": [
-		"노트북과 하위 콘텐츠가 성공적으로 휴지통으로 이동되었습니다."
+		"노트북과 그 내용을 휴지통으로 이동했습니다."
 	],
 	"The notebook could not be saved: %s": [
 		"노트북을 저장할 수 없습니다: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"노트를 가져왔습니다: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"OpenAI 호환 API 엔드포인트입니다. 예: https://api.openai.com/v1 또는 Ollama의 경우 http://localhost:11434/v1."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"OpenAI 호환 제공자에는 기본 URL이 필요합니다. 설정 → AI에서 설정하세요."
 	],
 	"The possible commands are:": [
-		"가능한 명령어는 다음과 같습니다:"
+		"사용 가능한 명령:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"제공자가 빈 응답을 반환했습니다. 기본 URL이 /v1로 끝나는지, 모델이 로드되었는지 확인하세요."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
-		"수신자를 목록에서 제거할 수 없습니다. 다시 시도해주세요.\n\n발생한 오류: \"%s\""
+		"목록에서 받는 사람을 제거할 수 없습니다. 다시 시도해 주세요.\n\n오류 내용: \"%s\""
 	],
-	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
-		"다음 이유로 인해 동기화 대상을 변경할 수 없습니다: %s\n\n문제를 해결할 수 없는 경우 먼저 다음 지침에 따라 데이터를 지워야 할 수도 있습니다:\n\n%s"
-	],
-	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
-		"Joplin이 동기화를 하기에 앞서 동기화 대상의 업그레이드가 필요합니다. 작업이 완료되기 위해서 몇 분 정도 걸릴 수 있으며, 앱을 다시 시작해야 합니다. 계속하려면 링크를 눌러주세요."
-	],
-	"The sync target needs to be upgraded. Press this banner to proceed.": [
-		"동기화 대상의 업그레이드가 필요합니다! 처리를 위해 이 배너를 누르세요."
-	],
-	"The synchronisation password is missing.": [
-		"동기화 비밀번호가 누락되었습니다."
-	],
-	"The tag \"%s\" already exists. Please choose a different name.": [
-		"태그 \"%s\"(이)가 이미 존재합니다. 다른 이름을 선택해 주세요."
-	],
-	"The target to synchronise to. Each sync target may have additional parameters which are named as `sync.NUM.NAME` (all documented below).": [
-		"동기화를 할 대상을 선택합니다. 각각의 동기화 대상은 `sync.NUM.NAME` 형식으로 된 추가적인 매개 변수를 포함할 수 있습니다. (아래에 문서화되어 있습니다)."
-	],
-	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
 		""
 	],
+	"The share key for \"%s\" has changed.": [
+		""
+	],
+	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
+		"다음 이유로 동기화 대상을 변경할 수 없습니다: %s\n\n문제를 해결할 수 없다면 다음 지침에 따라 먼저 데이터를 지워야 할 수 있습니다:\n\n%s"
+	],
+	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
+		"Joplin이 동기화하려면 먼저 동기화 대상을 업그레이드해야 합니다. 작업을 완료하는 데 몇 분 정도 걸릴 수 있으며 앱을 다시 시작해야 합니다. 계속하려면 링크를 클릭하세요."
+	],
+	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		"동기화 대상을 업그레이드해야 합니다. 계속하려면 이 배너를 누르세요."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
+	],
+	"The synchronisation password is missing.": [
+		"동기화 비밀번호가 없습니다."
+	],
+	"The tag \"%s\" already exists. Please choose a different name.": [
+		"태그 \"%s\"이(가) 이미 존재합니다. 다른 이름을 선택하세요."
+	],
+	"The target to synchronise to. Each sync target may have additional parameters which are named as `sync.NUM.NAME` (all documented below).": [
+		"동기화할 대상입니다. 각 동기화 대상에는 `sync.NUM.NAME` 형식의 추가 매개변수가 있을 수 있습니다(모두 아래에 설명되어 있음)."
+	],
+	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
+		"웹 클라이언트는 암호화된 공유 노트북 수락을 지원하지 않습니다. 공유를 수락하기 전에 데스크톱 또는 모바일 앱으로 전환하세요.\n\n오류: \"%s\""
+	],
 	"The Web Clipper needs your authorisation to access your data.": [
-		"웹 클리퍼가 데이터에 접근하기 위해 승인이 필요합니다."
+		"웹 클리퍼가 데이터에 접근하려면 인증이 필요합니다."
+	],
+	"The web clipper service cannot be enabled in this instance of Joplin.": [
+		"이 Joplin 인스턴스에서는 웹 클리퍼 서비스를 활성화할 수 없습니다."
 	],
 	"The web clipper service is enabled and set to auto-start.": [
-		"웹 수집기 서비스가 활성화되었고 자동으로 시작하도록 설정되었습니다."
+		"웹 클리퍼 서비스가 활성화되어 있으며 자동 시작으로 설정되어 있습니다."
 	],
 	"The web clipper service is not enabled.": [
-		"웹 수집기 서비스가 비활성화 되었습니다."
+		"웹 클리퍼 서비스가 활성화되어 있지 않습니다."
 	],
 	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
-		"%s의 WebDAV 구현은 Joplin과 호환되지 않으므로 더 이상 지원되지 않습니다. 다른 동기화 방법을 사용해 보세요."
+		"%s의 WebDAV 구현은 Joplin과 호환되지 않아 더 이상 지원되지 않습니다. 다른 동기화 방식을 사용하세요."
 	],
 	"Theme": [
 		"테마"
 	],
+	"Themes, notebook sort order": [
+		"테마, 노트북 정렬 순서"
+	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
-		"노트가 없습니다. (+) 버튼을 클릭하여 새로 만드세요."
+		"현재 노트가 없습니다. (+) 버튼을 클릭하여 만드세요."
+	],
+	"There are no notes in the trash folder.": [
+		"휴지통 폴더에 노트가 없습니다."
 	],
 	"There are unsaved changes.": [
-		"저장되지 않은 변경사항이 있습니다."
+		"저장되지 않은 변경 사항이 있습니다."
 	],
 	"There is no data to export.": [
 		"내보낼 데이터가 없습니다."
 	],
 	"There was a [conflict](%s) on the attachment below.\n\n%s": [
-		"아래의 첨부 파일에서 [충돌](%s)이 발생했습니다.\n\n%s"
+		"아래 첨부 파일에 [충돌](%s)이 있었습니다.\n\n%s"
 	],
 	"There was an error downloading this attachment:": [
-		"첨부 파일을 내려받는 중에 오류가 발생했습니다:"
+		"이 첨부 파일을 다운로드하는 중 오류가 발생했습니다:"
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
-		""
+		"이 항목들은 동기화에 실패했지만 \"무시됨\"으로 표시되었습니다. 동기화 경고는 표시되지 않지만 여전히 동기화되지 않습니다. 무시를 해제하려면 \"다시 시도\"를 클릭하세요."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
-		"해당 항목들은 기기에 남아 있지만 동기화 대상에 업로드되지는 않을 것입니다. 이런 항목을 찾길 원하신다면 제목 또는 ID로 검색하세요. (상단 괄호 안에 표시되어 있습니다)"
+		"이 항목들은 장치에 남아 있지만 동기화 대상에 업로드되지 않습니다. 이 항목들을 찾으려면 제목이나 ID(위의 괄호 안에 표시됨)로 검색하세요."
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
-		"이 플러그인들은 마크다운 렌더러에 부가적인 기능들을 추가합니다. 일부 기능들은 표준 마크다운에서 지원하지 않기 때문에 Jpolin에서만 동작할 수도 있음을 참고하세요. 추가로, 일부 기능들은 위지윅 편집기에 *호환되지 않습니다*. 편집기에서 이 플러그인을 사용하는 노트를 열게 된다면, 플러그인의 편집 내용이 유실될 수도 있습니다. 아래에 어떤 플러그인들이 위지윅 편집기와의 호환되는지 표시됩니다."
+		"이 플러그인들은 Markdown 렌더러에 추가 기능을 제공합니다. 이 기능들은 유용할 수 있지만 표준 Markdown이 아니므로 대부분 Joplin에서만 작동합니다. 또한 일부는 WYSIWYG 편집기와 *호환되지 않습니다*. 이러한 플러그인을 사용하는 노트를 WYSIWYG 편집기에서 열면 플러그인 서식이 사라집니다. 아래에 각 플러그인의 WYSIWYG 편집기 호환 여부가 표시되어 있습니다."
 	],
 	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
-		"다른 사용자가 귀하와 노트북을 공유할 수 있으며, 귀하와 귀하 모두 노트북에서 공동 작업을 할 수 있습니다. 그러나 \"%s\" 기능이 없으면 다른 사람과 노트북을 공유할 수 없습니다."
+		"다른 사용자가 노트북을 공유하면 함께 공동 작업할 수 있습니다. 단, \"%s\" 기능이 없으면 다른 사람에게 노트북을 공유할 수는 없습니다."
 	],
 	"This attachment does not have OCR data (Status: %s)": [
-		""
+		"이 첨부 파일에는 OCR 데이터가 없습니다(상태: %s)"
 	],
 	"This attachment is not downloaded or not decrypted yet": [
-		"이 첨부 파일은 아직 내려받기 또는 복호화되지 않았습니다"
+		"이 첨부 파일은 아직 다운로드되지 않았거나 복호화되지 않았습니다"
 	],
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
-		"이 인증 토큰은 서드파티 애플리케이션에서 Joplin에 접근할 때만 필요합니다."
+		"이 인증 토큰은 타사 애플리케이션이 Joplin에 접근할 수 있도록 할 때만 필요합니다."
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
 	],
 	"This drawing may have unsaved changes.": [
-		"이 그림에는 저장되지 않은 변경사항이 있을 수 있습니다."
+		"이 그림에 저장되지 않은 변경 사항이 있을 수 있습니다."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
-		""
+		"이 기능은 기본적으로 비활성화되어 있으며, '손글씨 인식 사용' 옵션을 켜서 직접 활성화해야 합니다."
 	],
 	"This feature is only available for PDF files.": [
-		""
+		"이 기능은 PDF 파일에서만 사용할 수 있습니다."
 	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
-		""
+		"이 기능은 Joplin Cloud 및 Joplin Server에서만 사용할 수 있습니다."
+	],
+	"This file could not be opened: %s": [
+		"이 파일을 열 수 없습니다: %s"
 	],
 	"This image type is not supported by the recognition system.": [
-		""
+		"이 이미지 유형은 인식 시스템에서 지원되지 않습니다."
 	],
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
-		"노트에 링크된 첨부 파일을 보여주는 고급 도구입니다. 여기에서 보여지는 항목을 삭제할 경우, 나중에 복원할 수 없으므로 주의하시기 바랍니다."
+		"노트에 연결된 첨부 파일을 보여 주는 고급 도구입니다. 삭제한 첨부 파일은 나중에 복원할 수 없으므로 주의하세요."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"이 Joplin Server Business 인스턴스는 사용자 %d명에 대해서만 라이선스가 부여되었습니다."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"이 링크된 항목은 삭제되었습니다."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
 		"다음 노트를 삭제할 수 없습니다: %s"
 	],
 	"This note could not be duplicated: %s": [
-		"다음 노트를 복사할 수 없습니다: %s"
+		"다음 노트를 복제할 수 없습니다: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"다음 노트를 이동할 수 없습니다: %s"
 	],
 	"This note does not have geolocation information.": [
-		"이 노트는 위치 정보를 포함하고 있지 않습니다."
+		"이 노트에는 위치 정보가 없습니다."
 	],
 	"This note has been modified:": [
-		"노트가 변경되었습니다:"
+		"이 노트가 수정되었습니다:"
 	],
 	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
-		"비어있는 노트입니다. \"%s\" 항목을 선택해서 편집기를 전환하고 노트를 편집하세요."
+		"이 노트에는 내용이 없습니다. \"%s\"을(를) 클릭하여 편집기를 전환하고 노트를 편집하세요."
 	],
 	"This note has no history": [
-		"이 노트의 변경 내역이 없습니다"
+		"이 노트에는 기록이 없습니다"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"이 노트를 저장하는 중입니다. 잠시 후 다시 시도하세요."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"이 노트는 암호화되어 있어 AI 채팅에서 사용할 수 없습니다."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+		"이 노트는 HTML 형식입니다. 더 쉽게 편집하려면 Markdown으로 변환하세요."
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
 		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
-		""
+		"이 노트북에는 Windows 전용 파일이 포함되어 있습니다. 최대 호환성을 위해 Windows에서 노트북을 가져오는 것을 고려하세요."
 	],
 	"This plugin doesn't support %s.": [
-		""
+		"이 플러그인은 %s을(를) 지원하지 않습니다."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"이 제공자는 데이터를 기기 외부로 전송합니다. 설정 → AI에서 \"원격 AI 제공자 허용\"을 켜세요."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
-		"서식 있는 텍스트 편집기에는 몇가지의 제약 사항들이 있으며, 사용하기 전에 이러한 제약 사항들을 미리 알고 있는 것이 좋습니다."
+		"이 서식 있는 텍스트 편집기에는 여러 제한 사항이 있으므로 사용하기 전에 알아 두는 것이 좋습니다."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"이 섹션은 별도의 화면에서 열리며 섹션 제목으로 검색됩니다."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
-		"이 서비스는 브라우저 확장 기능이 Joplin과 연결하도록 해줍니다. 서비스를 활성화시 방화벽에서 Joplin에게 특정 포트 접근을 허가할 것인지 물어볼 수 있습니다."
+		"이 서비스를 통해 브라우저 확장 프로그램이 Joplin과 통신할 수 있습니다. 활성화하면 방화벽에서 Joplin이 특정 포트를 수신하도록 허용할지 물을 수 있습니다."
 	],
 	"This subfolder of the trash has no notes.": [
+		"휴지통의 이 하위 폴더에는 노트가 없습니다."
+	],
+	"This version has a known security issue.": [
 		""
 	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"이 화이트보드를 불러올 수 없습니다"
+	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
-		"Joplin을 백그라운드에서 구동합니다. 노트가 정기적으로 동기화되어 충돌 횟수를 줄일 수 있기 때문에 이 옵션을 활성화하는 것을 추천합니다."
+		"Joplin이 백그라운드에서 실행되도록 허용합니다. 노트가 지속적으로 동기화되어 충돌이 줄어들도록 이 설정을 활성화하는 것이 좋습니다."
 	],
 	"This will open a new screen. Save your current changes?": [
-		"새로운 화면으로 전환됩니다. 현재 화면의 변경 사항들을 저장하시겠습니까?"
+		"새 화면이 열립니다. 현재 변경 사항을 저장하시겠습니까?"
 	],
 	"This will permanently delete all items in the trash. Continue?": [
-		"휴지통에 있는 모든 항목이 영구적으로 삭제됩니다. 계속하시겠습니까?"
+		"휴지통의 모든 항목이 영구적으로 삭제됩니다. 계속하시겠습니까?"
 	],
 	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
-		"컬렉션에서 노트북이 제거되고 더 이상 접근할 수 없습니다. 계속하시겠어요?"
+		"컬렉션에서 이 노트북이 제거되며 더 이상 내용에 접근할 수 없습니다. 계속하시겠습니까?"
 	],
 	"Time format": [
 		"시간 형식"
@@ -3863,65 +5324,95 @@
 	"Title": [
 		"제목"
 	],
+	"Title (A-Z)": [
+		"제목(가-하)"
+	],
+	"Title (Z-A)": [
+		"제목(하-가)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"복구 코드에 접근하려면 인증 코드 또는 비밀번호를 입력하세요."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
-		"Joplin을 Dropbox와 동기화하려면 다음 절차를 따라주세요:"
+		"Joplin이 Dropbox와 동기화할 수 있도록 아래 단계를 따르세요:"
 	],
 	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
-		"Joplin을 Joplin Cloud와 동기화하려면 다음 URL을 사용하여 로그인하십시오:"
+		"Joplin이 Joplin Cloud와 동기화할 수 있도록 다음 URL로 로그인하세요:"
+	],
+	"To allow Joplin to synchronise with your account, please follow these steps:": [
+		"Joplin이 계정과 동기화할 수 있도록 다음 단계를 따르세요:"
 	],
 	"To continue, please enter your master password below.": [
-		"계속하려면 아래에 마스터 비밀번호를 입력해주세요."
+		"계속하려면 아래에 마스터 비밀번호를 입력하세요."
 	],
 	"To create a new tag, type the name and press enter.": [
-		""
+		"새 태그를 만들려면 이름을 입력하고 Enter 키를 누르세요."
 	],
 	"To delete a tag, untag the associated notes.": [
-		"태그를 삭제하려면 먼저 연결된 노트의 태그를 해제해주세요."
+		"태그를 삭제하려면 연결된 노트에서 태그를 해제하세요."
 	],
 	"To delete: %d": [
-		"삭제됨 : %d"
+		"삭제 예정: %d"
 	],
 	"To enter command line mode, press \":\"": [
-		"명령줄 모드로 진입하시려면 \":\"를 눌러주세요."
+		"명령줄 모드로 들어가려면 \":\"를 누르세요"
 	],
 	"To exit command line mode, press ESCAPE": [
-		"명령줄 모드를 종료하시려면 ESC를 눌러주세요"
+		"명령줄 모드를 종료하려면 ESC 키를 누르세요"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
 	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
-		"노트들을 수동으로 정렬하려면 정렬 옵션이 \"%s\"로 변경되어야만 합니다.(\"%s\" > \"%s\" 메뉴)"
+		"노트를 수동으로 정렬하려면 정렬 순서를 \"%s\"(으)로 변경해야 합니다(메뉴: \"%s\" > \"%s\")"
 	],
 	"To maximise/minimise the console, press \"tc\".": [
-		"콘솔을 최대화/최소화 하려면 \"tc\"를 눌러주세요."
+		"콘솔을 최대화/최소화하려면 \"tc\"를 누르세요."
 	],
 	"To move from one pane to another, press Tab or Shift+Tab.": [
-		"한 패널에서 다른 패널로 옮기려면 Tab키 또는 Shift+Tab 키를 누르세요."
+		"창 사이를 이동하려면 Tab 또는 Shift+Tab을 누르세요."
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
-		"항목들을 다시 복호화하라면 `e2ee decrypt --retry-failed-items`를 실행합니다"
+		"이 항목들의 복호화를 다시 시도하려면 `e2ee decrypt --retry-failed-items`를 실행하세요"
+	],
+	"To switch the profile, the app is going to restart.": [
+		"프로필을 전환하기 위해 앱이 다시 시작됩니다."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
-		"앱이 정상적으로 작동하기 위해서는 다음 권한이 있어야 합니다. '설정 > 애플리케이션 > Joplin > 권한'에서 허가해주세요"
+		"앱이 올바르게 작동하려면 다음 권한이 필요합니다. 휴대폰 설정의 앱 > Joplin > 권한에서 활성화하세요"
 	],
 	"to-do": [
-		"목록"
+		"할 일"
 	],
 	"To-do": [
-		"목록"
+		"할 일"
 	],
 	"to-do: %s": [
-		"목록: %s"
+		"할 일: %s"
+	],
+	"Toggle AI Chat": [
+		"AI 채팅 전환"
+	],
+	"Toggle all notebooks": [
+		"모든 노트북 전환"
 	],
 	"Toggle comment": [
 		"주석 전환"
 	],
 	"Toggle development tools": [
-		"개발자 도구 띄우기"
+		"개발자 도구 전환"
 	],
 	"Toggle editor layout": [
-		"편집기 배치 형태 전환"
+		"편집기 레이아웃 전환"
+	],
+	"Toggle editor plugin": [
+		"편집기 플러그인 전환"
+	],
+	"Toggle editor tab key navigation": [
+		"편집기 Tab 키 탐색 전환"
 	],
 	"Toggle editors": [
 		"편집기 전환"
@@ -3929,35 +5420,47 @@
 	"Toggle external editing": [
 		"외부 편집 전환"
 	],
+	"Toggle menu bar": [
+		"메뉴 표시줄 전환"
+	],
 	"Toggle note history, keep notes for": [
-		"노트 히스토리 전환, 다음과 같이 노트 변경 이력을 유지"
+		"노트 기록 사용, 노트 보관 기간"
 	],
 	"Toggle note list": [
 		"노트 목록 전환"
 	],
 	"Toggle own sort order": [
-		"자체 정렬 순서 전환"
+		"사용자 지정 정렬 순서 전환"
+	],
+	"Toggle plugin editor": [
+		"플러그인 편집기 전환"
 	],
 	"Toggle safe mode": [
-		"호안전 모드 전환"
+		"안전 모드 전환"
 	],
 	"Toggle sidebar": [
-		"사이드바 표시 전환"
+		"사이드바 전환"
 	],
 	"Toggle sort order field": [
-		"정렬 순서 항목 전환"
+		"정렬 기준 필드 전환"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"화이트보드 / Markdown 보기 전환"
 	],
 	"Token has been copied to the clipboard!": [
-		"토큰이 클립보드로 복사되었습니다!"
+		"토큰이 클립보드에 복사되었습니다!"
+	],
+	"Tool not found: %s": [
+		"도구를 찾을 수 없습니다: %s"
+	],
+	"Toolbar": [
+		"도구 모음"
 	],
 	"Tools": [
 		"도구"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"AI에 제공할 도구 및 서비스입니다. AI 에이전트는 노트 채팅 패널이나 Joplin의 MCP 서버(활성화된 경우)를 통해 이 도구를 사용할 수 있습니다."
 	],
 	"Total Size": [
 		"총 크기"
@@ -3972,124 +5475,169 @@
 		"다시 시도"
 	],
 	"TYPE": [
-		""
+		"유형"
 	],
 	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
-		"명령어에 관한 정보는 `help [command]`를 입력하시면 찾으실 수 있습니다. 'help all'을 입력하시면 완전한 명령어 용법에 대한 정보를 보실 수 있습니다."
+		"명령에 대한 자세한 정보를 보려면 `help [command]`를 입력하고, 전체 사용법을 보려면 `help all`을 입력하세요."
 	],
 	"Type `joplin help` for usage information.": [
-		"사용법에 대한 정보를 알고 싶으시다면 `joplin help`를 입력해주세요."
+		"사용법 정보를 보려면 `joplin help`를 입력하세요."
 	],
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
-		"노트 제목이나 내용의 일부를 입력하여 바로 이동하세요. 혹은 #으로 시작하는 태그 이름이나 @로 시작하는 노트북 이름을 입력하거나, :을 입력하여 명령을 검색하세요."
+		"이동하려는 노트의 제목이나 내용 일부를 입력하세요. 또는 #과 태그 이름, @과 노트북 이름을 입력하세요. 명령을 검색하려면 :를 입력하세요."
+	],
+	"Type a note title to search for it.": [
+		"검색할 노트 제목을 입력하세요."
 	],
 	"Type: %s.": [
-		"형태: %s."
+		"유형: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"글꼴, 맞춤법 검사, 레이아웃"
 	],
 	"Unable to access the recording file.": [
-		""
+		"녹음 파일에 접근할 수 없습니다."
 	],
 	"Unable to edit resource of type %s": [
-		"유형 %s 의 리소스를 편집할 수 없습니다"
+		"%s 유형의 리소스는 편집할 수 없습니다"
 	],
 	"Unable to share log data. Reason: %s": [
 		"로그 데이터를 공유할 수 없습니다. 이유: %s"
 	],
+	"Unable to share note data. Reason: %s": [
+		"노트 데이터를 공유할 수 없습니다. 이유: %s"
+	],
 	"Unavailable on this platform": [
-		""
+		"이 플랫폼에서는 사용할 수 없음"
 	],
 	"Unchecked": [
-		""
+		"선택 해제됨"
 	],
 	"Uncompleted to-dos on top": [
-		"완료되지 않은 목록을 맨 위에"
+		"미완료 할 일을 맨 위에 표시"
 	],
 	"Undo": [
 		"실행 취소"
 	],
 	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
-		"애플리케이션을 삭제했다가 다시 설치합니다. 데스크톱 애플리케이션에서 모든 노트를 JEX로 내보내 백업을 먼저 만드세요."
+		"애플리케이션을 제거한 후 다시 설치하세요. 먼저 데스크톱 애플리케이션에서 모든 노트를 JEX로 내보내 백업해 두세요."
 	],
 	"Unknown": [
 		"알 수 없음"
+	],
+	"Unknown file type": [
+		"알 수 없는 파일 유형"
 	],
 	"Unknown flag: %s": [
 		"알 수 없는 플래그: %s"
 	],
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
-		"알 수 없는 항목 유형을 내려받았습니다 - Joplin을 최신 버전으로 업그레이드 해주세요"
+		"알 수 없는 항목 유형이 다운로드되었습니다. Joplin을 최신 버전으로 업그레이드하세요"
+	],
+	"Unknown platform": [
+		"알 수 없는 플랫폼"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
+	"Unknown size": [
+		"알 수 없는 크기"
 	],
 	"Unlock": [
-		""
+		"잠금 해제"
 	],
 	"Unordered list": [
-		"정렬되지 않은 목록"
+		"순서 없는 목록"
+	],
+	"Unpublish": [
+		"게시 취소"
+	],
+	"Unpublish \"%s\"": [
+		"\"%s\" 게시 취소"
 	],
 	"Unpublish note": [
-		"노트 발행 취소"
+		"노트 게시 취소"
+	],
+	"Unpublish notebook": [
+		"노트북 게시 취소"
 	],
 	"Unpublishes a note from Joplin Server or Joplin Cloud": [
-		""
+		"Joplin Server 또는 Joplin Cloud에서 노트 게시를 취소합니다"
 	],
 	"Unshare": [
 		"공유 해제"
 	],
 	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
-		""
+		"노트북 \"%s\"의 공유를 해제하시겠습니까? 다른 사용자가 노트북에 접근할 수 없게 될 수 있습니다."
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
-		"이 노트북의 공유를 해제하시겠어요? 공유 수신자들은 더 이상 해당 노트북에 접근할 수 없게 됩니다."
+		"이 노트북의 공유를 해제하시겠습니까? 받는 사람은 더 이상 내용에 접근할 수 없습니다."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"지원되지 않는 파일 확장자입니다. 필요한 확장자: %s"
 	],
 	"Unsupported image type: %s": [
-		"지원하지 않는 이미지 형식: %s"
+		"지원되지 않는 이미지 유형: %s"
 	],
 	"Unsupported link or message: %s": [
-		"지원하지 않는 링크 또는 메시지: %s"
+		"지원되지 않는 링크 또는 메시지: %s"
+	],
+	"Unsupported link or message: %s.\nError: %s": [
+		"지원되지 않는 링크 또는 메시지: %s.\n오류: %s"
 	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"지원되지 않는 공개 키 형식입니다. Joplin이 최신 버전으로 업데이트되었는지 확인한 후 다시 시도하세요."
 	],
 	"Untitled": [
 		"제목 없음"
 	],
-	"Untitled whiteboard": [
-		""
-	],
 	"Update": [
 		"업데이트"
 	],
+	"Update available": [
+		"업데이트 사용 가능"
+	],
 	"Update it from Google Play": [
-		""
+		"Google Play에서 업데이트"
+	],
+	"Update it from the App Store": [
+		"App Store에서 업데이트"
+	],
+	"Update later": [
+		"나중에 업데이트"
 	],
 	"Update profile": [
-		"프로파일 업데이트"
+		"프로필 업데이트"
 	],
 	"Update total sizes": [
-		"전체 용량 업데이트"
+		"총 크기 업데이트"
 	],
 	"Updated": [
-		"갱신됨"
+		"업데이트됨"
+	],
+	"Updated %s block": [
+		"%s 블록 업데이트됨"
 	],
 	"updated date": [
 		"수정 날짜"
 	],
 	"Updated local items: %d.": [
-		"로컬 항목 업데이트됨: %d."
+		"업데이트된 로컬 항목: %d."
+	],
+	"Updated note": [
+		"업데이트된 노트"
 	],
 	"Updated remote items: %d.": [
-		"원격 항목 업데이트됨: %d."
+		"업데이트된 원격 항목: %d."
 	],
 	"Updated: ": [
-		"업데이트됨: "
+		"수정일: "
 	],
 	"Updated: %d.": [
-		"갱신됨: %d."
+		"업데이트됨: %d."
 	],
 	"Updated: %s": [
-		"업데이트됨: %s"
+		"수정일: %s"
 	],
 	"Updating...": [
 		"업데이트 중..."
@@ -4097,47 +5645,65 @@
 	"Upgrade": [
 		"업그레이드"
 	],
+	"Upgrade key": [
+		"키 업그레이드"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"동기화 대상을 최신 버전으로 업그레이드합니다."
 	],
 	"Upgrade to 100 GB": [
+		"100 GB로 업그레이드"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
+	],
+	"Upload photo": [
+		"사진 업로드"
 	],
 	"URL": [
 		"URL"
 	],
 	"Usage: %s": [
-		"사용량: %s"
+		"사용법: %s"
 	],
 	"Use biometrics to secure access to the app": [
-		"생체 인식을 사용하여 앱에 대한 액세스 보호"
+		"생체 인증으로 앱 접근 보호"
 	],
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
-		"긴 목록 포맷을 사용합니다. 포맷은 ID, NOTE_COUNT (노트북에 해당), DATE, TODO_CHECKED (목록에 해당), TITLE 입니다"
+		"긴 목록 형식을 사용합니다. 형식: ID, NOTE_COUNT(노트북), DATE, TODO_CHECKED(할 일), TITLE"
+	],
+	"Use own sort order": [
+		"사용자 지정 정렬 순서 사용"
 	],
 	"Use spell checker": [
 		"맞춤법 검사기 사용"
 	],
 	"Use the arrows and page up/down to scroll the lists and text areas (including this console).": [
-		"화살표 키와 Page Up/Down 키를 눌러 목록이나 텍스트 영역을 스크롤 하세요 (현재 콘솔 포함)."
+		"화살표 키와 Page Up/Down 키로 목록과 텍스트 영역(이 콘솔 포함)을 스크롤하세요."
 	],
 	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
-		"레이아웃 항목을 옮기려면 화살표를 사용하세요. \"ESC\"키를 눌러 종료합니다."
+		"화살표 키로 레이아웃 항목을 이동하세요. 종료하려면 \"Esc\" 키를 누르세요."
 	],
-	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
-		"검색에 오류가 있는 경우, 이를 이용하여 검색 색인을 다시 만들 수 있습니다. 이는 노트의 수에 따라 시간이 오래 걸릴수 있습니다."
+	"Use the legacy Markdown editor": [
+		"기존 Markdown 편집기 사용"
 	],
-	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
-		"생체 인식을 사용하여 애플리케이션에 대한 액세스를 보호하세요. 나중에 설정에서 언제든지 설정할 수 있습니다."
-	],
-	"Used": [
+	"Use this title": [
 		""
 	],
+	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
+		"검색에 문제가 있을 때 검색 색인을 다시 만드는 데 사용하세요. 노트 수에 따라 시간이 오래 걸릴 수 있습니다."
+	],
+	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
+		"생체 인증으로 애플리케이션 접근을 보호하세요. 나중에 설정에서 언제든지 설정할 수 있습니다."
+	],
+	"Used": [
+		"사용됨"
+	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
-		"마크다운 편집기에서 대부분의 텍스트에 사용할 글꼴입니다. 찾지 못한 경우 일반적으로 균형잡힌 (가변폭) 글꼴이 사용됩니다."
+		"Markdown 편집기의 대부분 텍스트에 사용됩니다. 찾을 수 없으면 일반 비례(가변폭) 글꼴이 사용됩니다."
 	],
 	"Used where a fixed width font is needed to lay out text legibly (e.g. tables, checkboxes, code). If not found, a generic monospace (fixed width) font is used.": [
-		"텍스트를 읽기 쉽게 폭이 변경될 글꼴을 선택합니다 (표, 체크박스, 코드 등). 글꼴을 찾지 못할 경우, 기본 모노스페이스 (폭이 변경된) 글꼴이 사용됩니다."
+		"텍스트를 읽기 쉽게 배치하기 위해 고정폭 글꼴이 필요한 곳(예: 표, 체크박스, 코드)에 사용됩니다. 찾을 수 없으면 일반 고정폭 글꼴이 사용됩니다."
 	],
 	"User deletions": [
 		"사용자 삭제"
@@ -4149,9 +5715,12 @@
 		"유효함"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"이 플랫폼에서는 벡터 검색을 사용할 수 없습니다"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"이 플랫폼에서는 벡터 검색을 사용할 수 없습니다(sqlite-vec 확장이 로드되지 않음)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
@@ -4160,44 +5729,71 @@
 	"View": [
 		"보기"
 	],
+	"View mode": [
+		"보기 모드"
+	],
 	"View OCR text": [
-		""
+		"OCR 텍스트 보기"
 	],
 	"View on map": [
-		"지도에 표시"
+		"지도에서 보기"
 	],
 	"View them now": [
-		"지금 나타내기"
+		"지금 보기"
 	],
 	"Viewer": [
 		"뷰어"
+	],
+	"Viewer and Rich Text Editor font family": [
+		"뷰어 및 서식 있는 텍스트 편집기 글꼴 패밀리"
+	],
+	"Viewer font size": [
+		"뷰어 글꼴 크기"
+	],
+	"Viewing": [
+		"보는 중"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
 	],
 	"Voice recorder": [
-		""
+		"음성 녹음기"
 	],
 	"Voice typing language files (URL)": [
 		"음성 입력 언어 파일(URL)"
 	],
 	"Voice typing...": [
-		"음성 입력 중..."
+		"음성 입력..."
+	],
+	"Voice typing: Glossary": [
+		"음성 입력: 용어집"
 	],
 	"Waiting for authorisation...": [
-		"승인을 기다리는 중..."
+		"인증 대기 중..."
+	],
+	"Waiting: Notebook %s from %s": [
+		"대기 중: 노트북 %s (보낸 사람: %s)"
 	],
 	"Warning": [
 		"경고"
 	],
+	"Warning:": [
+		"경고:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
-		"경고: 성능상의 문제로 모든 리소스를 표시하지 않습니다 (제한: %s)."
+		"경고: 성능상의 이유로 일부 리소스만 표시됩니다(제한: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
-		""
+		"문제가 있는 플러그인을 신고하고 제거하는 시스템이 있습니다."
 	],
 	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
-		""
+		"신뢰할 수 있는 Joplin 커뮤니티 구성원이 개발한 플러그인은 \"추천\"으로 표시됩니다."
 	],
 	"Web Clipper": [
 		"웹 클리퍼"
@@ -4206,7 +5802,7 @@
 		"WebDAV"
 	],
 	"WebDAV password": [
-		"WebDAV 암호"
+		"WebDAV 비밀번호"
 	],
 	"WebDAV URL": [
 		"WebDAV URL"
@@ -4215,46 +5811,64 @@
 		"WebDAV 사용자 이름"
 	],
 	"Website and documentation": [
-		"웹사이트 및 참고 문서"
+		"웹사이트 및 문서"
 	],
 	"WebView package: %s": [
-		""
+		"WebView 패키지: %s"
+	],
+	"WebView version: %s": [
+		"WebView 버전: %s"
 	],
 	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
-		"Joplin에 오신 것을 환영합니다!\n\n`:help shortcuts`를 입력하면 키보드 단축키 목록을 확인할 수 있습니다. `:help`를 입력하시면 사용 방법을 확인하실 수 있습니다.\n\n예를 들어 새 노트북을 만들려면 `mb`를, 새 노트를 만들려면 `mn`을 입력해보세요."
+		"Joplin에 오신 것을 환영합니다!\n\n키보드 단축키 목록을 보려면 `:help shortcuts`를, 사용법 정보를 보려면 `:help`를 입력하세요.\n\n예를 들어 노트북을 만들려면 `mb`를, 노트를 만들려면 `mn`을 누르세요."
 	],
 	"Welcome!": [
 		"환영합니다!"
+	],
+	"What are plugins?": [
+		"플러그인이란?"
 	],
 	"When creating a new note:": [
 		"새 노트를 만들 때:"
 	],
 	"When creating a new to-do:": [
-		"새 목록을 만들 때:"
+		"새 할 일을 만들 때:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"활성화하면 플러그인과 기본 제공 기능이 AI 모델을 사용하여 텍스트를 생성하거나 분석할 수 있습니다."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
-		""
+		"활성화하면 노트의 이미지를 더 높은 품질의 서버 측 인식 서비스로 변환하도록 요청합니다. 데스크톱 앱과 동기화되어 있어야 합니다."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"활성화하면 편집기에서 표가 대화형 위젯으로 렌더링됩니다. 표를 원시 Markdown으로 편집하려면 비활성화하세요."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
-		"이 기능을 활성화하면 애플리케이션이 첨부파일을 스캔하고 첨부파일에서 텍스트를 추출합니다. 이렇게 하면 첨부 파일에 있는 텍스트를 검색할 수 있습니다."
+		"활성화하면 애플리케이션이 첨부 파일을 스캔하여 텍스트를 추출합니다. 이를 통해 첨부 파일 속 텍스트를 검색할 수 있습니다."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"창이 응답하지 않습니다."
 	],
 	"Words": [
-		"단어"
+		"단어 수"
 	],
 	"y": [
-		"예"
+		"y"
 	],
 	"Y": [
-		"예"
+		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"예"
@@ -4263,18 +5877,24 @@
 		"예"
 	],
 	"You are about to attach a large image (%dx%d pixels). Would you like to resize it down to %d pixels before attaching it?": [
-		"크기가 큰 이미지(%dx%d 픽셀)를 첨부하려고 합니다. 첨부하기 전에 크기를 %d 픽셀로 줄이시겠습니까?"
+		"큰 이미지(%dx%d 픽셀)를 첨부하려고 합니다. 첨부하기 전에 %d 픽셀로 크기를 줄이시겠습니까?"
 	],
 	"You are logged in into Joplin Cloud, you can leave this screen now.": [
-		"Joplin Cloud에 로그인되어 있으므로 지금 이 화면을 종료해도 됩니다."
+		"Joplin Cloud에 로그인되었습니다. 이제 이 화면을 나가도 됩니다."
 	],
 	"You are now logged into your account.": [
-		""
+		"계정에 로그인되었습니다."
 	],
 	"You are now using the latest version of the Markdown editor.": [
-		""
+		"이제 최신 버전의 Markdown 편집기를 사용하고 있습니다."
 	],
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
+		"Apple Silicon 프로세서에서 Intel 버전의 Joplin을 실행하고 있습니다. 더 나은 성능을 위해 Apple Silicon 버전을 다운로드하세요."
+	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Joplin Cloud를 사용하여 노트를 동기화할 수 있으며, 노트 게시나 다른 사람과의 노트북 공동 작업 등 Joplin 전용 기능도 사용할 수 있습니다."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
 		""
 	],
 	"You currently have no notebooks.": [
@@ -4284,43 +5904,52 @@
 		"설치된 플러그인이 없습니다."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"저장되지 않은 태그 변경 사항이 있습니다. 버리시겠습니까?"
 	],
 	"You may also type `status` for more information.": [
-		"자세한 내용을 확인하기 위해 status를 입력할 수도 있습니다."
+		"자세한 정보를 보려면 `status`를 입력할 수도 있습니다."
 	],
 	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
-		"아래 도구를 사용하여 데이터를 다시 암호화할 수 있습니다. 일부 노트가 오래된 암호화 방법으로 암호화된 것을 알고 있는 경우가 이에 해당합니다."
+		"예를 들어 일부 노트가 오래된 암호화 방식으로 암호화되어 있다면 아래 도구를 사용하여 데이터를 다시 암호화할 수 있습니다."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"요청이 실행되는 동안 노트를 전환하여 편집 내용이 적용되지 않았습니다. 다시 시도하세요."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
-		"Joplin 클라우드에 연결할 수 없습니다. 자격을 확인하고 다시 시도해주세요.오류:"
+		"Joplin Cloud에 연결할 수 없습니다. 자격 증명을 확인한 후 다시 시도하세요. 오류:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
 	],
 	"Your account doesn't have access to this feature": [
-		""
+		"계정에 이 기능에 대한 접근 권한이 없습니다"
 	],
 	"Your choice: ": [
-		"선택한 항목: "
+		"선택: "
 	],
 	"Your data is going to be re-encrypted and synced again.": [
-		"데이터가 재 암호화 되고, 다시 동기화 될 것입니다."
+		"데이터가 다시 암호화되고 다시 동기화됩니다."
 	],
 	"Your Joplin Cloud credentials are invalid, please login.": [
-		""
+		"Joplin Cloud 자격 증명이 올바르지 않습니다. 로그인하세요."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"마스터 비밀번호는 민감한 정보를 보호하는 데 사용됩니다. 특히 종단 간 암호화(E2EE)가 활성화되어 있을 때 노트를 암호화하거나, E2EE를 사용하는 사람과 노트를 공유하고 암호화하는 데 사용됩니다."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"노트가 구성된 AI 제공자(%s)에게 전송됩니다."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
-		"일부 데이터를 복호화하라면 암호가 필요합니다."
+		"일부 데이터를 복호화하려면 비밀번호가 필요합니다."
 	],
 	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
-		"일부 데이터를 복호화하려면 암호가 필요합니다. `:e2ee decrypt` 를 입력하여 설정합니다."
+		"일부 데이터를 복호화하려면 비밀번호가 필요합니다. 설정하려면 `:e2ee decrypt`를 입력하세요."
 	],
 	"Your version: %s": [
 		"현재 버전: %s"
@@ -4332,6 +5961,6 @@
 		"축소"
 	],
 	"— now viewing: %s —": [
-		""
+		"— 현재 보는 중: %s —"
 	]
 }

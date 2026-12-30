@@ -42,7 +42,7 @@ describe('services_PluginService', () => {
 		const service = newPluginService();
 		await service.loadAndRunPlugins([`${testPluginDir}/simple`], {});
 
-		expect(() => service.pluginById('org.joplinapp.plugins.Simple')).not.toThrowError();
+		expect(() => service.pluginById('org.joplinapp.plugins.Simple')).not.toThrow();
 
 		const allFolders = await Folder.all();
 		expect(allFolders.length).toBe(1);
@@ -57,13 +57,13 @@ describe('services_PluginService', () => {
 	it('should load and run a simple plugin and handle trailing slash', (async () => {
 		const service = newPluginService();
 		await service.loadAndRunPlugins([`${testPluginDir}/simple/`], {});
-		expect(() => service.pluginById('org.joplinapp.plugins.Simple')).not.toThrowError();
+		expect(() => service.pluginById('org.joplinapp.plugins.Simple')).not.toThrow();
 	}));
 
 	it('should load and run a plugin that uses external packages', (async () => {
 		const service = newPluginService();
 		await service.loadAndRunPlugins([`${testPluginDir}/withExternalModules`], {});
-		expect(() => service.pluginById('org.joplinapp.plugins.ExternalModuleDemo')).not.toThrowError();
+		expect(() => service.pluginById('org.joplinapp.plugins.ExternalModuleDemo')).not.toThrow();
 
 		const allFolders = await Folder.all();
 		expect(allFolders.length).toBe(1);

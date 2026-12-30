@@ -6,6 +6,18 @@
 		"",
 		""
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
 	"%d day": [
 		"%d dag",
 		"%d dagen"
@@ -26,6 +38,18 @@
 		"%d uur",
 		"%d uur"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -35,6 +59,10 @@
 	"%d minute": [
 		"%d minuut",
 		"%d minuten"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d notitie komt overeen met dit patroon. Verwijderen?",
@@ -71,6 +99,9 @@
 	"%s - Copy": [
 		"%s - Kopiëren"
 	],
+	"%s - Preview": [
+		""
+	],
 	"%s / %s": [
 		"%s / %s"
 	],
@@ -95,6 +126,10 @@
 	"%s from %s": [
 		"%s van %s"
 	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		""
+	],
 	"%s input / %s output tokens used.": [
 		""
 	],
@@ -109,6 +144,13 @@
 	],
 	"%s tab opened": [
 		"%s tab geopend"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -174,6 +216,9 @@
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
 		"(Je kan deze prompt uitschakelen in de opties)"
 	],
@@ -209,6 +254,9 @@
 	],
 	"A new update (%s) is available": [
 		"Een nieuwe update (%s) is beschikbaar"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
 		""
@@ -391,6 +439,12 @@
 	"Allow listing tags": [
 		""
 	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
 	"Allow reading images": [
 		""
 	],
@@ -398,6 +452,12 @@
 		""
 	],
 	"Allow semantic search of notes": [
+		""
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
 		""
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
@@ -462,6 +522,9 @@
 	],
 	"Apply": [
 		"Toepassen"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Weet je zeker dat je de standaard werkbalkindeling wilt herstellen?\nDit kan niet ongedaan worden gemaakt."
@@ -547,9 +610,6 @@
 	"Auto": [
 		"Auto"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
 		"Voeg uitgeschakelde account automatisch toe voor verwijdering"
 	],
@@ -567,6 +627,9 @@
 	],
 	"Automatically delete notes in the trash after a number of days": [
 		"Automatisch notities uit de prullenbak verwijderen na een aantal dagen"
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
 	],
 	"Automatically switch theme to match system theme": [
 		"Automatisch omschakelen thema op basis van systeemthema"
@@ -591,6 +654,9 @@
 	],
 	"Block code": [
 		"Codeblok"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Vet"
@@ -694,6 +760,9 @@
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Kan een gecodeerd notitieboek niet delen met %s van de ontvanger omdat deze geen end-to-end-codering heeft ingeschakeld. Ze kunnen dit doen via het scherm Configuratie > Encryptie."
 	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
 	"Case sensitive": [
 		"Hoofdlettergevoelig"
 	],
@@ -711,6 +780,9 @@
 	],
 	"Change shortcut for \"%s\"": [
 		"Sneltoets voor \"%s\" wijzigen"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Karakters"
@@ -733,6 +805,9 @@
 	"Check synchronisation configuration": [
 		"Synchronisatieconfiguratie controleren"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Selectievakje"
 	],
@@ -741,6 +816,9 @@
 	],
 	"Checked": [
 		"Aangevinkt"
+	],
+	"Checking...": [
+		"Controleren..."
 	],
 	"Checking... Please wait.": [
 		"Controleren... Even geduld."
@@ -919,11 +997,11 @@
 	"Conflicts (attachments)": [
 		"Conflicten (bijlagen)"
 	],
-	"Connect to Joplin Cloud": [
-		"Verbinding maken met Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Verbinden met de account van jouw organisatie"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Samengevoegde rekening"
@@ -1010,6 +1088,9 @@
 	],
 	"Could not convert notes to Markdown: %s": [
 		"Kon de notities niet omzetten naar Markdown: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"Kon geen notities exporteren: %s"
@@ -1148,6 +1229,9 @@
 	],
 	"Dark": [
 		"Donker"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"Dashboard"
@@ -1569,6 +1653,9 @@
 	"Enable encryption": [
 		"Encryptie inschakelen"
 	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
 	"Enable external embeds (e.g. YouTube Videos)": [
 		""
 	],
@@ -1662,14 +1749,17 @@
 	"Encrypted items cannot be modified": [
 		"Versleutelde items kunnen niet worden bewerkt"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Encryptie"
 	],
 	"Encryption Config": [
 		"Encryptie-configuratie"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Gebruikte encryptie: %s"
@@ -1707,7 +1797,10 @@
 	"Enter the code:": [
 		"Code invoeren:"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
+	"Enter the note lock password the backup was created with": [
+		""
+	],
+	"Enter your password to unlock your notes for this session.": [
 		""
 	],
 	"Entering selection mode": [
@@ -1782,6 +1875,9 @@
 	"Export deletion log": [
 		"Verwijderingslogboek exporteren"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Exporteer profiel"
 	],
@@ -1824,6 +1920,21 @@
 	"Failed to create accessible document: %s": [
 		""
 	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
+		""
+	],
 	"Fatal error:": [
 		"Fatale fout:"
 	],
@@ -1853,6 +1964,18 @@
 	],
 	"Find: ": [
 		"Zoeken: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Beëindigt de opname"
@@ -1884,11 +2007,23 @@
 	"Follow link": [
 		"Link volgen"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Alleen voor debugging: exporteer uw profiel naar een externe SD-kaart."
 	],
 	"For example \"%s\"": [
 		"Bijvoorbeeld \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Ga voor meer informatie over het aanpassen van sneltoetsen naar %s"
@@ -1916,6 +2051,9 @@
 	],
 	"Full name": [
 		"Volledige naam"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"Algemeen"
@@ -2014,6 +2152,9 @@
 	"Hide password": [
 		"Wachtwoord verbergen"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Waarschuwing verbergen"
 	],
@@ -2025,6 +2166,9 @@
 	],
 	"Horizontal Rule": [
 		"Horizontale regel"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML-map"
@@ -2050,7 +2194,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Als een afbeelding als bijlage op een aparte regel staat en gevolgd wordt door een lege regel, wordt deze net onder de Markdown-bron weergegeven."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		""
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2107,8 +2263,14 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"In de mode “Handmatig” worden bijlagen alleen gedownload als u hen aanklikt. In “Auto” worden ze gedownload zodra u de notitie opent. In “Altijd” worden bijlagen altijd gedownload, of u de notitie nu opent of niet."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"In elke opdracht kan middels een titel of ID worden verwezen naar een notitie of notitieboek. Dit kan ook met de sneltoetsen `$n` of `$b` voor respectievelijk de huidige geselecteerde notitie of het notitieboek. `$c` kan worden gebruikt om te verwijzen naar het huidige geselecteerde item."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Om dit te kunnen doen moet uw volledige dataset opnieuw worden versleuteld en gesynchroniseerd, daarom kan dit het best 's nachts uit te voeren.\n\nVolg deze instructies om te starten:\n\n1. Synchroniseer al uw apparaten\n2. Klik \"%s\".\n3. Laat dit volledig afronden. Zolang dit loopt, vermijdt u het wijzigen van enige notitie op uw andere apparaten om conflicten te voorkomen.\n4. Zodra synchronisatie op dit apparaat is afgerond, synchroniseert u al uw andere apparaten en laat dit volledig afronden."
@@ -2139,6 +2301,9 @@
 	],
 	"Incomplete to-do": [
 		"Incomplete taken tonen"
+	],
+	"Incorrect public key.": [
+		""
 	],
 	"Increase indent level": [
 		"Vergroot het niveau van de inspringing"
@@ -2317,6 +2482,9 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin ondersteunt het opslaan van de locatie waar notities worden opgeslagen of gemaakt. Wil je dit inschakelen? Dit kan op elk moment in de instellingen worden veranderd."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Webclipper stelt u in staat om webpagina's en schermafbeeldingen van uw browser op te slaan in Joplin."
 	],
@@ -2326,11 +2494,20 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Joplin's eigen synchronisatieservice. Geeft ook toegang tot Joplin-specifieke functies zoals het publiceren van notities of samenwerken aan notitieboeken met anderen."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
 	"Keep note history for": [
 		"Bewaar geschiedenis van notities voor"
 	],
 	"Keep notes in the trash for": [
 		"Bewaar notities in prullenbak voor"
+	],
+	"Key changed. Click to re-verify": [
+		""
 	],
 	"Keyboard Mode": [
 		"Toetsenbordmodus"
@@ -2445,10 +2622,13 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Het vergrendelbestand wordt al vastgehouden. Als u zeker weet dat er geen synchronisatie plaatsvindt, kunt u uw bestand verwijderen in \"%s\" en de actie hervatten."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
+		""
+	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
 		""
 	],
 	"Log": [
@@ -2478,6 +2658,9 @@
 	"Make a donation": [
 		"Doneren"
 	],
+	"Manage": [
+		""
+	],
 	"Manage master password": [
 		"Beheer hoofdwachtwoord"
 	],
@@ -2504,9 +2687,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Profielen beheren. Je kunt profielen hernoemen of verwijderen. Het actieve profiel kan niet worden verwijderd."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Beheert de E2EE-configuratie. Opdrachten zijn: `enable`, `disable`, `decrypt`, `status`, `decrypt-file` en `target-status`."
 	],
 	"Manual": [
 		"Handmatig"
@@ -2573,6 +2753,9 @@
 	],
 	"Medium": [
 		"Medium"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Minimaliseer"
@@ -2761,6 +2944,9 @@
 	"No plugins are installed.": [
 		"Geen plug-ins geïnstalleerd."
 	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
 	"No resources!": [
 		"Geen resources!"
 	],
@@ -2869,7 +3055,7 @@
 	"Note list style": [
 		"Notitielijststijl"
 	],
-	"Note lock password, auto lock": [
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
 	],
 	"Note not published: %s": [
@@ -2902,6 +3088,9 @@
 	"Notebook list growth factor": [
 		"Notitieboeklijst groeifactor"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Notitieboek: %s"
 	],
@@ -2922,6 +3111,9 @@
 	],
 	"Notes can only be created within a notebook.": [
 		"Notities kunnen alleen worden gecreëerd in een notitieboek."
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
 	],
 	"Notifications": [
 		"Notificaties"
@@ -2964,6 +3156,9 @@
 	],
 	"One of your master keys use an obsolete encryption method.": [
 		"Een of meer hoofdsleutels gebruikt een verouderde verslehtelmethode."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Eén of meerdere items zijn momenteel versleuteld. Hiervoor moet u mogelijk een hoofdwachtwoord opgeven. Dit kunt u doen door `e2ee decrypt` te typen. Als u het wachtwoord al hebt opgegeven, worden de versleutelde items op de achtergrond ontsleuteld en zijn ze binnenkort beschikbaar."
@@ -3097,6 +3292,9 @@
 	"Path:": [
 		"Pad:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"PDF-bestand"
 	],
@@ -3137,6 +3335,12 @@
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
 		""
 	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
 		"Houd er rekening mee dat als het een groot notitieboek is, het enkele minuten kan duren voordat alle notities op het apparaat van de ontvanger worden weergegeven."
 	],
@@ -3172,6 +3376,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Wacht tot alle bijlagen zijn gedownload en versleuteld. Je mag ook overschakelen naar %s om de notitie te wijzigen."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Even geduld terwijl we de loginpagina van je organisatie laden..."
@@ -3241,6 +3454,9 @@
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Druk op de sneltoetsen en dan op ENTER. Of, druk op backspace om de sneltoets te wissen."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
 		"Druk om het decryptie-wachtwoord in te stellen."
@@ -3317,8 +3533,20 @@
 	"Proxy URL": [
 		"Proxy URL"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Publieke-prive sleutel paar:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Publiceer notitie"
@@ -3341,8 +3569,30 @@
 	"Published at URL: %s": [
 		"Gepubliceerd op URL: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Publiceert de notitie naar de Joplin Server of de Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"QR-Code"
@@ -3356,8 +3606,14 @@
 	"Re-download model": [
 		"Model opnieuw downloaden"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Data opnieuw versleutelen"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Opnieuw versleutelen"
@@ -3433,6 +3689,9 @@
 	],
 	"Rejecting share...": [
 		"Delen afwijzen..."
+	],
+	"Reload": [
+		""
 	],
 	"Remove": [
 		"Verwijderen"
@@ -3512,10 +3771,7 @@
 	"Reports": [
 		"Rapporten"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
 		""
 	],
 	"Reset AI token usage counters?": [
@@ -3581,6 +3837,12 @@
 	"Reverses the sorting order.": [
 		"Keert de sorteervolgorde om."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
 	"Revision:": [
 		"Revisie:"
 	],
@@ -3619,6 +3881,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"De veilige modus is momenteel actief. Notitieweergave en alle plug-ins zijn tijdelijk uitgeschakeld."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Opslaan"
@@ -3806,6 +4074,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Sneltoetsen zijn niet beschikbaar in CLI-modus."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Toon geavanceerde opties"
 	],
@@ -3845,6 +4116,9 @@
 	"Show sort order buttons": [
 		"Sorteervolgordeknoppen weergeven"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Systeemvakpictogram tonen"
 	],
@@ -3872,10 +4146,16 @@
 	"Sign up to Joplin Cloud": [
 		"Aanmelden bij Joplin Cloud"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Grootte"
 	],
 	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3902,6 +4182,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Sommige bijlagen moeten worden gedownload. Stel de bijlage-downloadmodus in op 'altijd' en probeer het opnieuw."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Sommige items kunnen niet worden ontsleuteled."
 	],
@@ -3913,6 +4199,12 @@
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Sommige items kunnen niet worden gesynchroniseerd. Probeer ze eerst te synchroniseren."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
 	],
 	"Something went wrong.": [
 		""
@@ -4124,6 +4416,9 @@
 	"Synchronisation is already in progress.": [
 		"Synchronisatie is al bezig."
 	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
 	"Synchronisation Status": [
 		"Synchronisatiestatus"
 	],
@@ -4132,6 +4427,24 @@
 	],
 	"Synchronisation target: %s (%s)": [
 		"Synchronisatiedoel: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
 	],
 	"Synchronise": [
 		"Synchroniseren"
@@ -4223,6 +4536,9 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"De opdracht \"%s\" is alleen beschikbaar in GUI-modus"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Het standaard admin-wachtwoord is onveilig en is niet gewijzigd! [Nu wijzigen] (% s)"
 	],
@@ -4254,6 +4570,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Het Joplin-team heeft deze plug-in doorgelicht en voldoet aan onze normen voor beveiliging en prestaties."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"De sleutels met deze ID's worden gebruikt om sommige van uw items te versleutelen, maar de toepassing heeft er momenteel geen toegang toe. Het is waarschijnlijk dat ze uiteindelijk via synchronisatie zullen worden gedownload."
 	],
@@ -4275,7 +4594,13 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"De hoofdsleutels met deze ID's worden gebruikt om sommige items te versleutelen, maar de applicatie heeft momenteel geen toegang tot deze items. Waarschijnlijk worden ze uiteindelijk gedownload via synchronisatie."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		""
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
@@ -4287,14 +4612,34 @@
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"De notitie “%s” is succesvol hersteld naar notitieboek “%s”."
 	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"De notitie is omgezet naar Markdown en de originele notitie is naar de prullenbak verplaatst",
-		"De notities zijn omgezet naar Markdown en de originele notities zijn naar de prullenbak verplaatst"
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		""
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4306,6 +4651,9 @@
 	],
 	"The notebook could not be saved: %s": [
 		"Het notitieboek kan niet worden opgeslagen: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"De notities zijn geïmporteerd: %s"
@@ -4322,8 +4670,17 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		""
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"De ontvanger kon niet worden verwijderd ui de lijst. Probeer heb opnieuw.\n\nDe fout was: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Het synchronisatiedoel kan om de volgende reden niet worden gewijzigd: %s\n\nAls het probleem niet kan worden opgelost, moet je misschien eerst je gegevens wissen door deze instructies te volgen:\n\n%s"
@@ -4333,6 +4690,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Het synchronisatiedoel moet worden bijgewerkt. Druk op deze banner om door te gaan."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Het synchronisatiewachtwoord ontbreekt."
@@ -4382,11 +4745,23 @@
 	"There was an error downloading this attachment:": [
 		"Er is iets misgegaan tijdens het downloaden van deze bijlage:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Deze items konden niet worden gesynchroniseerd, maar zijn gemarkeerd als 'genegeerd'. Ze zullen de synchronisatiemelding niet veroorzaken, maar zijn nog steeds niet gesynchroniseerd. Om het negeren ongedaan te maken, klik op 'opnieuw proberen'."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"Deze items blijven op het apparaat, maar worden niet geüpload naar het synchronisatiedoel. Als u deze items wilt vinden, moet u zoeken naar de titel of ID ervan (welke hierboven tussen haakjes wordt getoond)."
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		"Deze plugins verbeteren de Markdown verwerker met aanvullende mogelijkheden. Merk op dat deze mogelijkheden nuttig kunnen zijn, maar geen standaard Markdown zijn en de meeste ervan alleen in Joplin zullen werken. Bovendien zijn sommige *incompatibel* met de WUZIWUK editor. Als u een notitie opent die van een van deze plugins in die editor gebruikt, verliest u de opmaak van de plugin. Hieronder wordt aangegeven welke plugins als dan niet compatibel zijn met de WUZIWUK editor."
@@ -4403,6 +4778,27 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Dit autorisatie-token is alleen nodig om applicaties van derden toegang te geven tot Joplin."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Deze tekening kan onopgeslagen wijzigingen hebben."
 	],
@@ -4418,11 +4814,29 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Dit is een geavanceerd hulpmiddel om de bijlagen te tonen die zijn gekoppeld aan uw notities. Wees voorzichtig deze te verwijderen, omdat ze naderhand niet kunnen worden hersteld."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"",
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4433,9 +4847,15 @@
 		"Dit notitieboek kan niet worden gekopieerd: %s",
 		"Deze notitieboeken kunnen niet worden gekopieerd: %s"
 	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
 	"This note could not be moved: %s": [
 		"Dit notitieboek kan niet worden verplaatst: %s",
 		"Deze notitieboeken kunnen niet worden verplaatst: %s"
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		""
 	],
 	"This note does not have geolocation information.": [
 		"Deze notitie bevat geen geolocatie-informatie."
@@ -4455,11 +4875,17 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		""
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
-	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Deze notitie is in HTML-formaat. Converteer het naar Markdown om het eenvoudiger te bewerken."
+	],
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
 		""
@@ -4481,6 +4907,12 @@
 	],
 	"This subfolder of the trash has no notes.": [
 		"Deze submap van de prullenbak heeft geen notities."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Dit zal Joplin toestaan in de achtergrond te werken. Het is aanbevolen deze instelling in te schakelen, zodat uw notities constant worden gesynchroniseerd, waardoor het aantal conflicten wordt beperkt."
@@ -4533,6 +4965,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Druk op Esc om de opdrachtregelmodus af te sluiten"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Om de notities handmatig te sorteren moet de sorteervolgorde worden gewijzigd naar \"%s\" in het menu \"%s\" > \"%s\""
 	],
@@ -4544,6 +4979,9 @@
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Om deze items opnieuw te decrypten. Voer 'e2ee decrypt --retry-failed-items' uit"
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"De app heeft de volgende machtigingen nodig om goed te kunnen werken. Schakel ze in bij uw telefooninstellingen via Apps > Joplin > Machtigingen"
@@ -4695,6 +5133,9 @@
 	"Unknown platform": [
 		"Onbekend platform"
 	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
 	"Unlock": [
 		""
 	],
@@ -4733,9 +5174,6 @@
 	],
 	"Untitled": [
 		"Naamloos"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Bijgewerkt"
@@ -4788,6 +5226,9 @@
 	"Upgrade to 100 GB": [
 		""
 	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
 	"Upload photo": [
 		"Foto uploaden"
 	],
@@ -4814,6 +5255,9 @@
 	],
 	"Use the legacy Markdown editor": [
 		"Klassieke Markdown-editor gebruiken"
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Gebruik dit om de zoekindex opnieuw op te bouwen als er een probleem is met zoeken: Het kan lang duren afhankelijk van het aantal notities."
@@ -4845,6 +5289,9 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		""
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		"Valideer je identiteit"
 	],
@@ -4868,6 +5315,9 @@
 	],
 	"Viewer font size": [
 		"Lettergrootte van viewer"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4895,6 +5345,9 @@
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Waarschuwing: niet alle resources getoond om redenen van performance (limiet: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"We hebben een systeem om problematische plugins te melden en te verwijderen."
@@ -4953,6 +5406,15 @@
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"Wanneer ingeschakeld, zal de applicatie je bijlagen scannen en de tekst eruit halen. Dit stelt je in staat om naar tekst in deze bijlagen te zoeken."
 	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
 	"Window unresponsive.": [
 		"Venster reageert niet."
 	],
@@ -4964,6 +5426,9 @@
 	],
 	"Y": [
 		"J"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"ja"
@@ -4986,6 +5451,9 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Je gebruikt de Intel-versie van Joplin op een Apple Silicon-processor. Download de Apple Silicon-versie voor betere prestaties."
 	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Je hebt nog geen notitieboeken."
 	],
@@ -5007,6 +5475,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Je kon geen verbinding maken met Joplin Cloud. Controleer je gegevens en probeer het opnieuw. Fout:"
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		"Je account heeft geen toegang tot deze functie"
 	],
@@ -5023,6 +5494,12 @@
 		""
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [

@@ -1,5 +1,43 @@
 # Joplin Server Changelog
 
+## [server-v3.8.1](https://github.com/laurent22/joplin/releases/tag/server-v3.8.1) - 2026-12-22T17:15:09Z
+
+- Improved: Add option to disable email/password login on the API (#17069) (#16969 by [@Rygaa](https://github.com/Rygaa))
+- Improved: App details are lost when the owner is not logged in before authorising the app (#17158 by [@Rygaa](https://github.com/Rygaa))
+- Improved: Change expected share-related warning to info level (727ff5d)
+- Improved: Delete disabled accounts oldest first and at a faster rate (37b7d70)
+- Improved: Delete every copy of an item when an account has several items for the same Joplin ID (#17129)
+- Improved: Do not log an error when an item created by a concurrent request is saved as an update (17773ae)
+- Improved: Do not process all changes again when the last processed change has been deleted (#17410)
+- Improved: Do not warn about shared items refused because of a name conflict (#17196)
+- Improved: Email the user when a new app or browser signs in to their account (#17159 by [@Rygaa](https://github.com/Rygaa))
+- Improved: Encourage users to enable MFA (#16971) (#16968 by [@Rygaa](https://github.com/Rygaa))
+- Improved: Improve performance of loading info.json and other files that cannot be shared (#17412)
+- Improved: Log missing share on item update as info instead of warning (92f68b1)
+- Improved: Long email overflows the admin users page (#17282) (#17232 by [@Rygaa](https://github.com/Rygaa))
+- Improved: Merge duplicate items inside a share (#17132)
+- Improved: Only let the recipient accept or reject a share invitation (a6bffeb)
+- Improved: Only render notes through the note_id parameter of a published note (43e2042)
+- Improved: Use the same item consistently when an account has several items for the same Joplin ID (#17128)
+- Fixed: Fix 500 error when loading an encrypted published note (#17366 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix error when an item is uploaded twice at the same time (4563991)
+- Fixed: Fix leaving a share can delete items in the share for all members (#17360 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
+- Fixed: Fix password reset token being accepted more than once by concurrent requests (#17192)
+
+## [server-v3.7.6](https://github.com/laurent22/joplin/releases/tag/server-v3.7.6) - 2026-11-16T11:06:16Z
+
+- Improved: Remove incorrect warning from log (7aeed5a)
+- Security: Do not return the message of unexpected errors, such as database errors, to clients, and escape request text in logged error messages (c934c17)
+- Security: Only accept a delta limit from 1 to 1000 (4360b81)
+- Security: Only return non-sensitive fields when listing users (e454395)
+- Security: Send at most one alert per hour when the recovery codes are viewed (926f9bf)
+
+## [server-v3.7.5](https://github.com/laurent22/joplin/releases/tag/server-v3.7.5) - 2026-11-11T19:32:46Z
+
+- Improved: Reduce database load of the orphaned items task (#17061)
+- Security: Check the token on the account confirmation page when confirm_email=0 (dfe4a24)
+- Security: Do not reveal the owner's user ID on public share API (fbf73e5)
+
 ## [server-v3.7.4](https://github.com/laurent22/joplin/releases/tag/server-v3.7.4) - 2026-11-05T08:18:56Z
 
 - New: Add a check that does not count to the per-account limiter (738590a)

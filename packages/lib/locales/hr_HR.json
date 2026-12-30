@@ -3,9 +3,29 @@
 		"„%s” ne sadrži potrebno svojstvo „%s”."
 	],
 	"%d card": [
+		"%d kartica",
+		"%d kartice",
+		"%d kartica"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		"",
 		"",
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		"",
+		""
+	],
+	"%d connection": [
+		"%d veza",
+		"%d veze",
+		"%d veza"
 	],
 	"%d day": [
 		"%d dan",
@@ -13,10 +33,10 @@
 		"%d dana"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"%d uređivanja su primijenjena, %d se nisu mogle automatski postaviti."
 	],
 	"%d edit(s) applied.": [
-		""
+		"%d uređivanje(a) su primijenjena."
 	],
 	"%d GB": [
 		"%d GB"
@@ -29,6 +49,16 @@
 		"%d sata",
 		"%d sati"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -36,9 +66,19 @@
 		"%d MB po bilješci ili privitku"
 	],
 	"%d minute": [
-		"%d minunta",
-		"%d minunte",
-		"%d minunta"
+		"%d minuta",
+		"%d minute",
+		"%d minuta"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"%d bilješka u bilježnici",
+		"%d bilješke u bilježnici",
+		"%d bilježaka u bilježnici"
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d bilješka se poklapa s ovim uzorkom. Želiš li je izbrisati?",
@@ -54,13 +94,16 @@
 		"%d slika snimljeno"
 	],
 	"%d sections found": [
-		""
+		"%d odjeljka pronađeno"
 	],
 	"%s": [
 		"%s"
 	],
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
 		"Nije bilo moguće prenijeti %s (%s): %s"
@@ -71,11 +114,17 @@
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
 	"%s (pre-release)": [
 		"%s (predizdanje)"
 	],
 	"%s - Copy": [
 		"%s – Kopija"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -90,7 +139,7 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s dodano u alatnu traku"
 	],
 	"%s cannot be greater than %s": [
 		"%s ne može biti veći od %s"
@@ -101,20 +150,39 @@
 	"%s from %s": [
 		"%s od %s"
 	],
-	"%s input / %s output tokens used.": [
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		"",
 		""
+	],
+	"%s input / %s output tokens used.": [
+		"%s ulazni / %s izlazni korišteni tokeni."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"%s nije optimiran za sinkronizaciju mnogih malih datoteka, stoga će početna sinkronizacija biti spora."
 	],
+	"%s moved down": [
+		"%s pomaknuto prema dolje"
+	],
 	"%s moved up": [
-		""
+		"%s pomaknuto prema gore"
 	],
 	"%s must be a valid whole number": [
 		"%s mora biti ispravan cijeli broj"
 	],
+	"%s removed from toolbar": [
+		"%s uklonjeno iz alatne trake"
+	],
 	"%s tab opened": [
 		"%s kartica otvorena"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -160,11 +228,14 @@
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(Prekinuto)"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(prazno – dvostruki klik za uređivanje)"
 	],
 	"(empty)": [
-		""
+		"(prazno)"
 	],
 	"(In plugin: %s)": [
 		"(U dodatku: %s)"
@@ -172,20 +243,35 @@
 	"(level %d)": [
 		"(razina %d)"
 	],
+	"(no message)": [
+		"(nema poruku)"
+	],
+	"(no title)": [
+		"(nema naslov)"
+	],
 	"(None)": [
 		"(Ništa)"
 	],
 	"(Read-only)": [
 		"(samo-za-čitanje)"
 	],
+	"(untitled)": [
+		"(bez naslova)"
+	],
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
 	],
 	"(You may disable this prompt in the options)": [
 		"(Ovaj upit možeš deaktivirati u opcijama)"
 	],
 	"+ Group": [
-		""
+		"+ Grupa"
+	],
+	"+ Text": [
+		"+ Tekst"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- Kamera: za snimanje slike i prilaganje slike bilješci."
@@ -196,11 +282,16 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- Spremište: za prilaganje datoteka bilješkama i aktiviranje sinkronizacije datotečnog sustava."
 	],
+	"1 day": [
+		"1 dan",
+		"%d dana",
+		"%d dana"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"14-dnevno besplatno probno razdoblje. Otkaži bilo kada tijekom probnog razdoblja i nećeš morati ništa platiti."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
-		"Naredba za oznaku <tag-command> može biti „add”, „remove”, „list” ili „notetags” za dodavanje ili uklanjanje oznake [tag] u bilješci [note], za popis bilježaka povezanih s oznakom [tag] ili za popis oznaka povezanih s bilješkom [note]. Naredba `tag list` može se koristiti za popis svih oznaka (koristi -l za dugačku opciju)."
+		"Naredba za oznaku <tag-command> može biti „add”, „remove”, „list” ili „notetags” za dodavanje ili uklanjanje oznake [tag] u bilješci [note], za popis bilježaka povezanih s oznakom [tag] ili za popis oznaka povezanih s bilješkom [note]. Naredba `tag list` se može koristiti za popis svih oznaka (koristi -l za dugačku opciju)."
 	],
 	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
 		"Naredba za zadatak <todo-command> može biti „toggle” ili „clear”. Koristi „toggle” za prebacivanje zadanog zadatka između završenog i nezavršenog stanja (ako je cilj uobičajena bilješka, pretvorit će se u zadatak). Koristi „clear” za pretvaranje zadatka u uobičajenu bilješku."
@@ -212,13 +303,16 @@
 		"Kratki opis slike:"
 	],
 	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
-		"Popis riječi odvojenih zarezima. Može se koristiti za neobične riječi, kako bi se glasovnom tipkanju pomoglo da ih ispravno napiše."
+		"Popis riječi odvojenih zarezima. Može se koristiti za neobične riječi, kako bi se tipkanju putem glasa pomoglo da se ispravno napišu."
 	],
 	"A new update (%s) is available": [
 		"Dostupna je nova verzija (%s)"
 	],
-	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"Tipkovni prečac za cijeli sustav koji uključuje/isključuje Joplin prozor. Radi čak i kada Joplin nije fokusiran. Primjer: CommandOrControl+Shift+J. Ostavi prazno za deaktiviranje."
 	],
 	"A3": [
 		"A3"
@@ -230,7 +324,7 @@
 		"A5"
 	],
 	"ABC musical notation: Options": [
-		""
+		"ABC glazbena notacija: Opcije"
 	],
 	"About": [
 		"Informacije"
@@ -245,7 +339,7 @@
 		"Pokretač prečaca „%s” nije ispravan."
 	],
 	"Accelerator \"%s\" is used for \"%s\" and \"%s\" commands. This may lead to unexpected behaviour.": [
-		"Pokretač prečaca „%s” koristi se za naredbe „%s” i „%s”. Može prouzročiti neočekivano ponašanje."
+		"Pokretač prečaca „%s” se koristi za naredbe „%s” i „%s”. Može prouzročiti neočekivano ponašanje."
 	],
 	"Accept": [
 		"Prihvati"
@@ -266,13 +360,13 @@
 		"Pristup odbijen: Ponovo upiši svoju lozinku i/ili korisničko ime"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"Pristupi svojim bilješkama iz bilo kojeg web preglednika na %s."
 	],
 	"Accessible": [
-		""
+		"Pristupačno"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"Način pristupa štedi dodatne informacije, omogućujući izradu pristupačnih PDF-ova. Povećava veličinu baze podataka za otprilike 10 do 20 KB po stranici."
 	],
 	"Account": [
 		"Račun"
@@ -295,8 +389,11 @@
 	"Actual Size": [
 		"Stvarna veličina"
 	],
+	"Add a group": [
+		"Dodaj grupu"
+	],
 	"Add a text card": [
-		""
+		"Dodaj tekstualnu karticu"
 	],
 	"Add body": [
 		"Dodaj sadržaj"
@@ -308,7 +405,7 @@
 		"Dodaj novu"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Dodaj bilješku na bijelu ploču …"
 	],
 	"Add or remove tags:": [
 		"Dodaj ili ukloni oznake:"
@@ -332,12 +429,17 @@
 		"Dodaj bilješci"
 	],
 	"Added %d word": [
-		"",
-		"",
-		""
+		"Dodana je %d riječ",
+		"Dodane su %d riječi",
+		"Dodano je %d riječ"
 	],
 	"Added new: %s": [
 		"Novo dodana: %s"
+	],
+	"Added tag: %s": [
+		"Dodana oznaka: %s",
+		"Dodane oznake: %s",
+		"Dodane oznake: %s"
 	],
 	"Adds tag": [
 		"Dodaje oznaku"
@@ -358,19 +460,22 @@
 		"Napredni alati"
 	],
 	"AI": [
-		""
+		"UI"
 	],
 	"AI Chat": [
-		""
+		"UI chat"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"Funkcije umjetne inteligencije su deaktivirane. Aktiviraj ih u „Postavke → UI”."
+	],
+	"AI is disabled": [
+		"Umjetna inteligencija je deaktivirana"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"Umjetna inteligencija radi u načinu smanjene kvalitete – mjesečni iznos je premašen. Krediti se obnavljaju na tekućoj 30-dnevnoj osnovi ili možeš"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"Korištenje umjetne inteligencije je premašilo tvoj mjesečni iznos – odgovori koriste model smanjene kvalitete. Krediti se obnavljaju na tekućoj 30-dnevnoj osnovi. Kupi više kredite na %s."
 	],
 	"all": [
 		"sve"
@@ -379,13 +484,13 @@
 		"Svi podaci, uključujući bilješke, bilježnice i oznake će se trajno izbrisati."
 	],
 	"All item sync failures have been marked as \"ignored\".": [
-		"Sve greške sinkronizacije elemenata su označene kao „zanemareno“."
+		"Sve greške sinkronizacije elemenata su označene kao „zanemareno”."
 	],
 	"All notes": [
 		"Sve bilješke"
 	],
 	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
-		""
+		"Sve bilješke koje su povezane s ovom oznakom će ostati, ali će se oznaka ukloniti iz svih bilježaka."
 	],
 	"All potential ports are in use - please report the issue at %s": [
 		"Svi mogući priključci se koriste – prijavi problem na %s"
@@ -393,29 +498,62 @@
 	"All shared folders:": [
 		"Sve dijeljene mape:"
 	],
+	"Allow creating notebooks": [
+		"Dopusti stvaranje bilježnica"
+	],
+	"Allow creating notes": [
+		"Dopusti stvaranje bilježaka"
+	],
 	"Allow editing tags on notes": [
-		""
+		"Dopusti uređivanje oznaka na bilješkama"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"Dopusti uređivanje trenutačne bilješke (samo chat ploča)"
+	],
+	"Allow listing notebooks": [
+		"Dopusti popisivanje bilježnica"
 	],
 	"Allow listing tags": [
+		"Dopusti popisivanje oznaka"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"Dopusti čitanje slika"
+	],
+	"Allow reading notes": [
+		"Dopusti čitanje bilježaka"
 	],
 	"Allow remote AI providers": [
-		""
+		"Dopusti eksterne pružatelje UI-ja"
+	],
+	"Allow searching notes": [
+		"Dopusti pretraživanje bilježaka"
 	],
 	"Allow semantic search of notes": [
+		"Dopusti semantičko pretraživanje bilježaka"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"Dopusti odbacivanje nota"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Dopusti aktualiziranje bilježaka"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
 		"Dozvoljava otklanjanje grešaka dodataka za mobitel. Detalje pogledaj u %s."
 	],
 	"Already have an account? Log in": [
-		""
+		"Već imaš račun? Prijavi se"
 	],
 	"Also displays unset and hidden config variables.": [
 		"Također prikazuje nepostavljene i skrivene varijable konfiguracije."
@@ -439,7 +577,7 @@
 		"Uvijek promijeni veličinu"
 	],
 	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
-		"Nejednoznačna bilježnica „%s”. Umjesto toga koristi ID bilježnice – pritisni „ti” za prikaz kratkog ID-a bilježnice ili koristi $b za aktualno odabranu bilježnicu"
+		"Nejednoznačna bilježnica „%s”. Umjesto toga koristi ID bilježnice – pritisni „ti” za prikaz kratkog ID-a bilježnice ili koristi $b za trenutačno odabranu bilježnicu"
 	],
 	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
 		"Nejednoznačna bilježnica „%s”. Umjesto toga koristi kratki ID bilježnice – pritisni „ti” za prikaz kratkog ID-a bilježnice"
@@ -457,28 +595,34 @@
 		"Razina Android API-ja: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
-		"Svaki e-mail poslan na ovu adresu će se pretvoriti u bilješku i dodati u tvoju zbirku. Bilješka će se spremiti u bilježnicu „Dolazna pošta”"
+		"Svaki e-mail koji je poslan na ovu adresu će se pretvoriti u bilješku i dodat će se u tvoju zbirku. Bilješka će se spremiti u bilježnicu „Dolazna pošta”"
 	],
 	"API key": [
-		""
+		"API ključ"
 	],
 	"Appearance": [
 		"Izgled"
 	],
 	"Application": [
-		"Program"
+		"Aplikacija"
+	],
+	"Applications": [
+		"Aplikacije"
 	],
 	"Apply": [
 		"Primijeni"
 	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
-		"Stvarno želiš vratiti standardni raspored alatne trake?\nTo je nepovratna radnja."
+		"Stvarno želiš obnoviti standardni raspored alatne trake?\nTo je nepovratna radnja."
 	],
 	"Are you sure you want to delete all history for this note? This cannot be undone.": [
-		"Stvarno želiš izbrisati svu povijest za ovu bilješku? Ovo je nepovratna radnja."
+		"Stvarno želiš izbrisati svu povijest za ovu bilješku? To je nepovratna radnja."
 	],
 	"Are you sure you want to renew the authorisation token?": [
 		"Stvarno želiš obnoviti ključ autorizacije?"
@@ -492,14 +636,17 @@
 	"Aritim Dark": [
 		"Aritim tamna"
 	],
+	"Arrow at source": [
+		"Strelica pri izvoru"
+	],
 	"Arrow at target": [
-		""
+		"Strelica pri cilju"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"Pitaj o ovoj bilješci ili zatraži promjenu …"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"Pitaj o ovoj bilješci ili zatraži promjene. Najprije odaberi tekst u uređivaču za ograničavanje zahtjeva na taj odabir."
 	],
 	"Associated tags:": [
 		"Povezane oznake:"
@@ -532,22 +679,28 @@
 		"Konflikt s privitkom: „%s”"
 	],
 	"Attachment download behaviour": [
-		"Ponašanje pri preuzimanju privitaka"
+		"Ponašanje pri preuzimanju privitka"
+	],
+	"Attachment: %s. Size: %s": [
+		"Privitak: %s. Veličina: %s"
 	],
 	"Attachments": [
-		"Privici"
+		"Prilozi"
 	],
 	"Attachments that could not be downloaded": [
-		"Privici koji se nisu mogli preuzeti"
+		"Prilozi koji se nisu mogli preuzeti"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"Oprez: Nakon resetiranja lozinke više neće biti moguće dešifrirati podatke šifrirane s tvojom trenutačnom lozinkom. Sve šifrirane dijeljene bilježnice se također neće moći dijeliti, stoga zamoli vlasnika da ih ponovo s tobom dijeli."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"Oprez: Ako promijeniš ovo mjesto, pazi da kopiraš sav svoj sadržaj na njega prije sinkronizacije, jer će se inače sve datoteke ukloniti! Saznaj više na ČPP stranici: %s"
 	],
 	"Authentication was not completed (did not receive an authentication token).": [
 		"Autentifikacija nije završena (nije dobiven ključ autentifikacije)."
+	],
+	"Authorisation required": [
+		"Potrebna je autorizacija"
 	],
 	"Authorisation token:": [
 		"Ključ autorizacije:"
@@ -557,9 +710,6 @@
 	],
 	"Auto": [
 		"Automatski"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"Automatski dodaj deaktivirane račune za brisanje"
@@ -579,17 +729,23 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"Automatski izbriši bilješke u smeću nakon određenog broja dana"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"Automatski promijeni temu na temu sustava"
+	],
+	"Available": [
+		"Dostupno"
 	],
 	"Back": [
 		"Natrag"
 	],
 	"Back to %s": [
-		""
+		"Natrag na %s"
 	],
 	"Base URL": [
-		""
+		"Osnovni URL"
 	],
 	"Basic": [
 		"Osnovno"
@@ -597,10 +753,16 @@
 	"Beta": [
 		"Beta"
 	],
+	"Bidirectional": [
+		"Dvosmjerno"
+	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"Naplaćuje se godišnje (%s po korisniku godišnje)."
 	],
 	"Block code": [
+		"Blok s kodom"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
 		""
 	],
 	"Bold": [
@@ -619,7 +781,7 @@
 		"Popis s predznakom"
 	],
 	"buy more credits": [
-		""
+		"kupi više kredita"
 	],
 	"by %s": [
 		"od %s"
@@ -646,7 +808,7 @@
 		"Prekida se sinkronizacija u pozadini … Pričekaj."
 	],
 	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
-		"Prekidanjem će se snimka odbaciti. Ovaj se postupak ne može poništiti. Stvarno želiš nastaviti?"
+		"Prekidanjem će se snimka odbaciti. To je nepovratna radnja. Stvarno želiš nastaviti?"
 	],
 	"Cancelling...": [
 		"Prekida se …"
@@ -657,11 +819,20 @@
 	"Cannot access %s": [
 		"Nije moguće pristupiti %s"
 	],
+	"Cannot change a locked note": [
+		"Nije moguće promijeniti zaključanu bilješku"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"Nije moguće promijeniti zaključanu bilješku kada je sesija zaključana"
 	],
 	"Cannot change encrypted item": [
-		"Nije moguće promijeniti šifrirani element"
+		"Nije moguće promijeniti šifriranu stavku"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Nije moguće konvertirati zaključanu bilješku: „%s”"
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"Nije moguće konvertirati stavku koja je samo-za-čitanje: „%s”"
 	],
 	"Cannot copy note to \"%s\" notebook": [
 		"Nije moguće kopirati bilješku u bilježnicu „%s”"
@@ -699,26 +870,41 @@
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
 		"Nije moguće spremiti %s „%s” jer bi se prekoračila ukupna dozvoljena veličina (%s) za ovaj račun"
 	],
+	"Cannot share": [
+		"Nije moguće dijeliti"
+	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Nije moguće dijeliti šifriranu bilježnicu s primaocem %s jer sveobuhvatno šifriranje nije aktivirano. To se može riješiti putem Konfiguracija > Šifriranje."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"Razlikuje velika i mala slova"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"Određeno Markdown formatiranje se sada standardno prikazuje u uređivaču. Na primjer, **podebljano** će se pojaviti kao stvarni podebljani tekst. Ovo ponašanje može promijeniti u odjeljku „Uređivač” u postavkama."
 	],
 	"Change application layout": [
-		"Promijeni raspored programa"
+		"Promijeni raspored aplikacije"
 	],
 	"Change language": [
 		"Promijeni jezik"
+	],
+	"Change master password": [
+		"Promijeni glavnu lozinku"
+	],
+	"Change note lock password": [
+		"Promijeni lozinku lokota bilježaka"
 	],
 	"Change ratio": [
 		"Promijeni omjer"
 	],
 	"Change shortcut for \"%s\"": [
-		"Promijeni prečac za „%s“"
+		"Promijeni prečac za „%s”"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Broj znakova"
@@ -726,8 +912,11 @@
 	"Characters excluding spaces": [
 		"Broj znakova bez razmaka"
 	],
+	"Chat message": [
+		"Poruka u chatu"
+	],
 	"Chat provider": [
-		""
+		"Pružatelj chata"
 	],
 	"Check": [
 		"Označi"
@@ -735,14 +924,23 @@
 	"Check elements to display in the toolbar": [
 		"Označi elemente za prikaz u alatnoj traci"
 	],
+	"Check for updates": [
+		"Traži nove verzije"
+	],
 	"Check for updates...": [
 		"Traži nove verzije …"
 	],
 	"Check synchronisation configuration": [
 		"Provjeri konfiguraciju sinkronizacije"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Označivo polje"
+	],
+	"Checkbox completion": [
+		"Dovršenost označivih polja"
 	],
 	"Checkbox list": [
 		"Popis s označivim poljima"
@@ -754,7 +952,7 @@
 		"Provjeravanje … Pričekaj."
 	],
 	"Chinese/Japanese/Korean characters": [
-		""
+		"Kineski/japanski/korejski znakovi"
 	],
 	"Choose an option": [
 		"Odaberi jednu opciju"
@@ -763,25 +961,25 @@
 		"Chrome web-trgovina"
 	],
 	"Clear": [
-		"Poništi"
+		"Izbriši"
 	],
 	"Clear alarm": [
-		"Poništi upozorenje"
+		"Izbriši upozorenje"
 	],
 	"Clear search": [
 		"Izbriši pretragu"
 	],
 	"Clears the console output.": [
-		""
+		"Briše rezultat na konzoli."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
 		"Za obnavljanje bilješke pritisni „%s”. Kopirat će se u bilježnicu „%s”. Trenutačna verzija bilješke neće se zamijeniti niti promijeniti."
 	],
 	"Click \"start\" to attach a new voice memo to the note.": [
-		"Pritisni „start“ za prilaganje nove glasovne bilješke bilješci."
+		"Pritisni „start” za prilaganje nove glasovne bilješke bilješci."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"Klikni ikonu oka u alatnoj traci za prijelaz na Markdown uređivač i ručno ispravljanje JSON-a."
 	],
 	"Click to add tags...": [
 		"Pritisni za dodavanje oznaka …"
@@ -805,7 +1003,7 @@
 		"Zatvori bočni izbornik"
 	],
 	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
-		"Zatvori program, zatim izbriši svoj profil u „%s“ i ponovo pokreni program. Prije toga najprije izradi sigurnosnu kopiju izvozom svih tvojih bilježaka kao JEX."
+		"Zatvori aplikaciju, zatim izbriši svoj profil u „%s” i ponovo pokreni aplikaciju. Prije toga najprije izradi sigurnosnu kopiju izvozom svih tvojih bilježaka kao JEX."
 	],
 	"Close Window": [
 		"Zatvori prozor"
@@ -856,7 +1054,7 @@
 		"Naredba"
 	],
 	"COMMAND": [
-		""
+		"NAREDBA"
 	],
 	"Command palette": [
 		"Paleta naredbi"
@@ -897,14 +1095,17 @@
 	"Configuration": [
 		"Konfiguracija"
 	],
+	"Configured keyboard shortcuts:": [
+		"Konfigurirani tipkovni prečaci:"
+	],
 	"Configures the size of scrollbars used in the app.": [
-		"Konfigurira veličinu kliznih traka koje se koriste u programu."
+		"Konfigurira veličinu kliznih traka koje se koriste u aplikaciji."
 	],
 	"Confirm": [
 		"Potvrdi"
 	],
 	"Confirm credentials": [
-		""
+		"Potvrdi podatke za prijavu"
 	],
 	"Confirm password cannot be empty": [
 		"Lozinka potvrde ne smije biti prazna"
@@ -924,11 +1125,11 @@
 	"Conflicts (attachments)": [
 		"Konflikti (privici)"
 	],
-	"Connect to Joplin Cloud": [
-		"Poveži se na Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Poveži se s tvojim računom organizacije"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Konsolidirana naplata"
@@ -947,6 +1148,9 @@
 	"Continue": [
 		"Nastavi"
 	],
+	"Continue?": [
+		"Nastaviti?"
+	],
 	"Control character": [
 		"Kontrolni znak"
 	],
@@ -954,7 +1158,10 @@
 		"Pretvori"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"Pretvori ovu karticu u Joplinovu bilješku"
+	],
+	"Convert to Markdown": [
+		"Pretvori u Markdown"
 	],
 	"Convert to note": [
 		"Pretvori u bilješku"
@@ -964,6 +1171,9 @@
 	],
 	"Converting speech to text...": [
 		"Pretvaranje govora u tekst …"
+	],
+	"Copies a Markdown link to this attachment": [
+		"Kopira Markdown poveznicu na ovaj privitak"
 	],
 	"Copy": [
 		"Kopiraj"
@@ -1004,13 +1214,19 @@
 		"Kopiraj podatke verzije"
 	],
 	"Could not authorise application:\n\n%s\n\nPlease try again.": [
-		"Neuspjelo autoriziranje programa:\n\n%s\n\nPokušaj ponovo."
+		"Neuspjelo autoriziranje aplikacije:\n\n%s\n\nPokušaj ponovo."
 	],
 	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
 		"Neuspjelo povezivanje s Joplin poslužiteljem. Provjeri opcije sinkronizacije u prozoru konfiguracije. Potpuna greška glasi:\n\n%s"
 	],
 	"Could not connect to plugin repository.": [
 		"Neuspjelo povezivanje s repozitorijem dodataka."
+	],
+	"Could not convert notes to Markdown: %s": [
+		"Nije bilo moguće pretvoriti bilješke u Markdown: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"Neuspio izvoz bilježaka: %s"
@@ -1043,7 +1259,7 @@
 		"Stvori bilježnicu"
 	],
 	"Create accessible document": [
-		""
+		"Stvori pristupačan dokument"
 	],
 	"Create new notebook": [
 		"Stvori novu bilježnicu"
@@ -1060,6 +1276,9 @@
 	"Create user": [
 		"Stvori korisnika"
 	],
+	"Create whiteboard": [
+		"Stvori bijelu ploču"
+	],
 	"Created": [
 		"Stvoreno"
 	],
@@ -1067,13 +1286,19 @@
 		"datum stvaranja"
 	],
 	"Created local items: %d.": [
-		"Stvoreni lokalni elementi: %d."
+		"Stvorene lokalne stavke: %d."
 	],
 	"Created locally": [
 		"Stvoreno lokalno"
 	],
+	"Created note: %s": [
+		"Stvorena bilješka: %s"
+	],
+	"Created notebook: %s": [
+		"Stvorena bilježnica: %s"
+	],
 	"Created remote items: %d.": [
-		"Stvoreni eksterni elementi: %d."
+		"Stvorene eksterne stavke: %d."
 	],
 	"Created: ": [
 		"Stvoreno: "
@@ -1103,7 +1328,7 @@
 		"Stvaranje novog zadatka …"
 	],
 	"Creating note \"%s\"...": [
-		"Stvara se bilješka „%s“ …"
+		"Stvara se bilješka „%s” …"
 	],
 	"Creating note.": [
 		"Stvara se bilješka."
@@ -1150,6 +1375,9 @@
 	"Dark": [
 		"Tamna"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		"Pregledna ploča"
 	],
@@ -1166,13 +1394,13 @@
 		"Smanji razinu uvlake"
 	],
 	"Decrypted items: %d": [
-		"Dešifrirani elementi: %d"
+		"Dešifrirane stavke: %d"
 	],
 	"Decrypted items: %s / %s": [
-		"Dešifrirani elementi: %s / %s"
+		"Dešifrirane stavke: %s / %s"
 	],
 	"Decrypting items: %d/%d": [
-		"Dešifrirani elementi: %d/%d"
+		"Dešifrirane stavke: %d/%d"
 	],
 	"Default": [
 		"Standardno"
@@ -1181,13 +1409,16 @@
 		"Standardni naslov koji se koristi za dokumente koji su stvoreni sa skenerom."
 	],
 	"Default view / edit state": [
-		""
+		"Standardni prikaz / stanje uređivanja"
 	],
 	"Default: %s": [
 		"Standardno: %s"
 	],
 	"Delete": [
 		"Izbriši"
+	],
+	"Delete attachment": [
+		"Izbriši privitak"
 	],
 	"Delete attachment \"%s\"?": [
 		"Izbrisati privitak „%s”?"
@@ -1222,11 +1453,17 @@
 	"Delete profile \"%s\"": [
 		"Izbriši profil „%s”"
 	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"Izbrisati profil „%s”? \n\nSvi podaci, uključujući bilješke, bilježnice i oznake će se trajno izbrisati."
+	],
 	"Delete row": [
 		"Izbriši redak"
 	],
 	"Delete selected notes": [
 		"Izbriši odabrane bilješke"
+	],
+	"Delete tag \"%s\"?": [
+		"Izbrisati oznaku „%s”?"
 	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
 		"Izbrisati bilježnicu „Dolazna pošta”?\n\nAko izbrišeš bilježnicu dolazne pošte, sva e-pošta koja je nedavno poslana na nju će se možda izgubiti."
@@ -1241,10 +1478,13 @@
 		"Izbrisano"
 	],
 	"Deleted local items: %d.": [
-		"Izbrisani lokalni elementi: %d."
+		"Izbrisane lokalne stavke: %d."
+	],
+	"Deleted note": [
+		"Izbrisana bilješka"
 	],
 	"Deleted remote items: %d.": [
-		"Izbrisani eksterni elementi: %d."
+		"Izbrisane eksterne stavke: %d."
 	],
 	"Deletes notes permanently, skipping the trash.": [
 		"Zauvijek briše bilješke, preskakajući smeće."
@@ -1260,6 +1500,9 @@
 	],
 	"Deletes the notes without asking for confirmation.": [
 		"Briše bilješke bez traženja potvrde."
+	],
+	"Deletes this attachment": [
+		"Briše ovaj privitak"
 	],
 	"Deletion log": [
 		"Dnevnik brisanja"
@@ -1288,11 +1531,17 @@
 	"Disable": [
 		"Deaktiviraj"
 	],
+	"Disable %s": [
+		"Deaktiviraj %s"
+	],
 	"Disable encryption": [
 		"Dektiviraj šifriranje"
 	],
+	"Disable it": [
+		"Deaktiviraj ga"
+	],
 	"Disable safe mode and restart": [
-		"Deaktiviraj sigurni modus i pokreni program ponovo"
+		"Deaktiviraj sigurni modus i pokreni aplikaciju ponovo"
 	],
 	"Disable synchronisation": [
 		"Deaktiviraj sinkronizaciju"
@@ -1325,7 +1574,7 @@
 		"Prikazuje samo određen broj <num> bilježaka."
 	],
 	"Displays only the items of the specific type(s). Can be `n` for notes, `t` for to-dos, or `nt` for notes and to-dos (eg. `-tt` would display only the to-dos, while `-tnt` would display notes and to-dos.": [
-		"Prikazuje samo elemente određene vrste. Može biti `n` za bilješke,`t` za zadatke ili `nt` za bilješke i zadatke (npr.`-tt` prikazuje samo zadatke, `-ttd` prikazuje bilješke i zadatke)."
+		"Prikazuje samo stavke određenih vrsta. Može biti `n` za bilješke,`t` za zadatke ili `nt` za bilješke i zadatke (npr.`-tt` prikazuje samo zadatke, `-ttd` prikazuje bilješke i zadatke)."
 	],
 	"Displays summary about the notes and notebooks.": [
 		"Prikazuje sažetak o bilješkama i bilježnicama."
@@ -1334,7 +1583,7 @@
 		"Prikazuje potpune podatke o bilješci."
 	],
 	"Displays the configured keyboard shortcuts.": [
-		""
+		"Prikazuje konfigurirane tipkovne prečace."
 	],
 	"Displays the given note.": [
 		"Prikazuje zadanu bilješku."
@@ -1367,7 +1616,10 @@
 		"Nemoj dozvoliti primaocu dijeljenja da piše u dijeljenu bilježnicu. Vrijedi samo za podnaredbu `add`."
 	],
 	"Don't have an account yet?": [
-		""
+		"Još nemaš račun?"
+	],
+	"Don't show again": [
+		"Nemoj više prikazivati"
 	],
 	"Don't show this message again": [
 		"Ovu poruku više nemoj prikazati"
@@ -1379,7 +1631,7 @@
 		"Gotovo"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"Dodirni dvaput za otvaranje ovog dodatka. Dugački dodir za rasklapanje ili sklapanje detalja."
 	],
 	"Download": [
 		"Preuzmi"
@@ -1388,10 +1640,10 @@
 		"Preuzmi i instaliraj odgovarajuće proširenje za tvoj preglednik:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"Preuzmi ga s GitHub Releases"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Preuzmi ga s Joplin Android repozitorija"
 	],
 	"Download it now": [
 		"Preuzmi sada"
@@ -1409,16 +1661,19 @@
 		"Preuzimanje"
 	],
 	"Downloading %s language files...": [
-		"Preuzimanje %s jezičnih datoteka …"
+		"Preuzimanje jezičnih datoteka za %s …"
 	],
 	"Downloading resources...": [
 		"Preuzimanje resursa …"
+	],
+	"Downloading…": [
+		"Preuzimanje …"
 	],
 	"Dracula": [
 		"Drakula"
 	],
 	"Drag to move group": [
-		""
+		"Povuci za pomicanje grupe"
 	],
 	"Draw picture": [
 		"Crtaj slike"
@@ -1468,6 +1723,9 @@
 	"Edit link": [
 		"Uredi poveznicu"
 	],
+	"Edit mode": [
+		"Modus uređivanja"
+	],
 	"Edit note.": [
 		"Uredi bilješku."
 	],
@@ -1479,6 +1737,12 @@
 	],
 	"Edit profile configuration...": [
 		"Uredi konfiguraciju profila …"
+	],
+	"Edit tag": [
+		"Edit tag"
+	],
+	"Editing": [
+		"Editing"
 	],
 	"Editor": [
 		"Uređivač"
@@ -1526,7 +1790,7 @@
 		"E-mailovi"
 	],
 	"Embedding index": [
-		""
+		"Ugrađivanje indeksa"
 	],
 	"emphasised text": [
 		"istaknuti tekst"
@@ -1536,6 +1800,9 @@
 	],
 	"Enable": [
 		"Aktiviraj"
+	],
+	"Enable %s": [
+		"Aktiviraj %s"
 	],
 	"Enable ++insert++ syntax": [
 		"Aktiviraj sintaksu za umetanje ++insert++"
@@ -1549,6 +1816,12 @@
 	"Enable abbreviation syntax": [
 		"Aktiviraj sintaksu za kratice"
 	],
+	"Enable ABC musical notation support": [
+		"Aktiviraj podršku za ABC glazbenu notaciju"
+	],
+	"Enable AI features": [
+		"Aktiviraj UI funkcije"
+	],
 	"Enable audio player": [
 		"Aktiviraj audio-player"
 	],
@@ -1561,8 +1834,11 @@
 	"Enable encryption": [
 		"Aktiviraj šifriranje"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"Aktiviraj eksterne ugradnje (npr. YouTube videa)"
 	],
 	"Enable file:// URLs for images and videos": [
 		"Aktiviraj file:// URL-ove za slike i videa"
@@ -1587,6 +1863,9 @@
 	],
 	"Enable math expressions": [
 		"Aktiviraj matematičke izraze"
+	],
+	"Enable MCP server": [
+		"Aktiviraj MCP server"
 	],
 	"Enable Mermaid diagrams support": [
 		"Aktiviraj podršku za Mermaid dijagrame"
@@ -1643,7 +1922,7 @@
 		"Omogućuje zamjenu Markdown uzorka u uređivaču formatiranog teksta. Na primjer, kada je aktivirano, upisivanjem **bold** stvara podebljani tekst."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"Omogućuje standardne operacije uređivanja bilježaka s otvorenim chat pločom umjetne inteligencije. Kada je isključeno, chat ploča i dalje može čitati otvorenu bilješku. Ne odnosi se na MCP."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
 		"Aktiviranje šifriranja znači, da će se *sve* tvoje bilješke i privici ponovo sinkronizirati i poslati šifrirano u cilj sinkronizacije."
@@ -1652,16 +1931,16 @@
 		"Šifrirano"
 	],
 	"Encrypted items cannot be modified": [
-		"Šifrirani elementi se ne mogu promijeniti"
-	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
+		"Šifrirane stavke se ne mogu promijeniti"
 	],
 	"Encryption": [
 		"Šifriranje"
 	],
 	"Encryption Config": [
 		"Konfiguracija šifriranja"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Šifriranje je: %s"
@@ -1670,7 +1949,7 @@
 		"Ključevi šifriranja"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"Šifriranje je postavljeno ranije, ali su svi ključevi deaktivirani. Za nastavljanje koristi desktop aplikaciju za aktiviranje ključa."
 	],
 	"Encryption:": [
 		"Šifriranje:"
@@ -1679,13 +1958,16 @@
 		"Sveobuhvatno šifriranje"
 	],
 	"Ends voice typing": [
-		"Završava glasovno tipkanje"
+		"Završava tipkanje putem glasa"
 	],
 	"Enter code here": [
 		"Ovdje upiši kod"
 	],
 	"Enter master password:": [
 		"Upiši glavnu lozinku:"
+	],
+	"Enter new password": [
+		"Upiši novu lozinku"
 	],
 	"Enter notebook title": [
 		"Upiši naslov bilježnice"
@@ -1698,9 +1980,6 @@
 	],
 	"Enter the code:": [
 		"Upiši kod:"
-	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
 	],
 	"Entering selection mode": [
 		"Ulazak u modus odabira"
@@ -1721,7 +2000,7 @@
 		"Greška. Provjeri točnost URL-a, korisničko imena, lozinke itd. kao i dostupnost cilja sinkronizacije. Prijavljena greška bila je:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"Greška. Test za pružatelja UI-ja nije uspio:"
 	],
 	"Error: %s": [
 		"Greška: %s"
@@ -1742,7 +2021,7 @@
 		"Evernote datoteke izvoza (direktorij, kao Markdown)"
 	],
 	"Exits the application.": [
-		"Zatvara program."
+		"Zatvara aplikaciju."
 	],
 	"Expand %s": [
 		"Rasklopi %s"
@@ -1774,6 +2053,9 @@
 	"Export deletion log": [
 		"Izvezi dnevnik brisanja"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Izvezi profil"
 	],
@@ -1799,13 +2081,13 @@
 		"Izvozi samo zadanu bilježnicu."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Izlaže Joplinove bilješke eksternim UI aplikacijama (Claude Desktop, Kursor itd.) putem Model Context Protocola. Zahtijeva da Web Clipper usluga radi. Povezani UI alati mogu čitati sadržaj tvojih bilježaka; bilo koji tekst koji dohvate može se poslati eksternom LLM pružatelju kojeg ti alati koriste."
 	],
 	"Fail-safe": [
 		"Sigurnosni mehanizam"
 	],
 	"Fail-safe: Do not wipe out local data when sync target is empty (often the result of a misconfiguration or bug)": [
-		"Sigurnosni mehanizam: Ne briši lokalne podatke kad je cilj sinkronizacije prazan (često se radi o krivoj konfiguraciji ili o programskoj grešci)"
+		"Sigurnosni mehanizam: Ne briši lokalne podatke kad je cilj sinkronizacije prazan (često se radi o krivoj konfiguraciji ili o grešci aplikacije)"
 	],
 	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
 		"Sigurnosni mehanizam: Sinkronizacija je prekinuta kako bi se spriječilo gubljenje podataka jer je cilj sinkronizacije prazan ili oštećen. Za mijenjanje ovog ponašanja, aktiviraj sigurnosni mehanizam u postavkama sinkronizacije."
@@ -1814,6 +2096,9 @@
 		"Povezivanje s tvojim računom nije uspjelo. Pokušaj ponovo."
 	],
 	"Failed to create accessible document: %s": [
+		"Stvaranje pristupačnog dokumenta nije uspjelo: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1823,7 +2108,7 @@
 		"Oznake funkcija"
 	],
 	"Fetched items: %d/%d.": [
-		"Dohvaćeni elementi: %d/%d."
+		"Dohvaćene stavke: %d/%d."
 	],
 	"Fetching resources: %d/%d": [
 		"Dohvaćanje resursa: %d/%d"
@@ -1838,13 +2123,25 @@
 		"Filtar"
 	],
 	"Filtered by section [%s]": [
-		""
+		"Filtrirano po odjeljku [%s]"
 	],
 	"Find": [
 		"Pronađi"
 	],
 	"Find: ": [
 		"Pronađi: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Završava snimanje"
@@ -1859,7 +2156,7 @@
 		"Ispravljanje popisa rezultata pretrage …"
 	],
 	"Flip": [
-		""
+		"Preokreni"
 	],
 	"Focus": [
 		"Fokusiraj"
@@ -1871,16 +2168,28 @@
 		"Fokusiraj naslov"
 	],
 	"Folder \"%s\" is shared with:": [
-		"Mapa „%s“ se dijeli sa:"
+		"Mapa „%s” se dijeli sa:"
 	],
 	"Follow link": [
 		"Prati poveznicu"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
 	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Samo za otklanjanje grešaka: izvezi tvoj profil na vanjsku SD karticu."
 	],
 	"For example \"%s\"": [
 		"Na primjer „%s”"
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Za informacije o prilagođavanju prečaca pogledaj %s"
@@ -1893,6 +2202,9 @@
 	],
 	"Force path style": [
 		"Prisili stil putanje"
+	],
+	"Forgot password?": [
+		"Zaboravio/la si lozinku?"
 	],
 	"Forward": [
 		"Naprijed"
@@ -1909,6 +2221,9 @@
 	"Full name": [
 		"Ime i prezime"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"Opće"
 	],
@@ -1919,6 +2234,9 @@
 		"Generiranje poveznice …",
 		"Generiranje poveznica …",
 		"Generiranje poveznica …"
+	],
+	"Geolocation, image resize": [
+		"Geolokacija, mijenjanje veličine slike"
 	],
 	"Get a quote": [
 		"Zatraži ponudu"
@@ -1933,7 +2251,7 @@
 		"Nabavlja ili postavlja vrijednost konfiguracije. Ako vrijednost [value] nije zadana, prikazat će vrijednost imena [name]. Ako ime [name] niti vrijednost [value] nisu zadani, ispisat će trenutačnu konfiguraciju."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Globalni prečac za prikazivanje/skrivanje Joplina"
 	],
 	"Glossary:": [
 		"Glosar:"
@@ -1945,7 +2263,7 @@
 		"Idi natrag"
 	],
 	"Go to end of note": [
-		""
+		"Idi na kraj bilješke"
 	],
 	"Go to Joplin Cloud profile": [
 		"Idi na Joplin Cloud profil"
@@ -1957,7 +2275,7 @@
 		"Idi na URL izvora"
 	],
 	"Go to start of note": [
-		""
+		"Idi na početak bilješke"
 	],
 	"Goto Anything...": [
 		"Idi na …"
@@ -1966,10 +2284,10 @@
 		"Odobri autorizaciju"
 	],
 	"Group": [
-		""
+		"Grupa"
 	],
 	"Have you authorised the application login in the above URL?": [
-		"Jesi li autorizirao/la prijavu program u gore navedenom URL-u?"
+		"Jesi li autorizirao/la prijavu u aplikaciju u gore navedenom URL-u?"
 	],
 	"Header %d": [
 		"Zaglavlje %d"
@@ -2007,6 +2325,9 @@
 	"Hide password": [
 		"Sakrij lozinku"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Skriva upozorenje"
 	],
@@ -2018,6 +2339,9 @@
 	],
 	"Horizontal Rule": [
 		"Vodoravna crta"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML mapa"
@@ -2041,13 +2365,25 @@
 		"Bez aktivnosti"
 	],
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
-		"Ako se privitak slike nalazi u zasebnom retku, i nakon nje slijedi prazan redak, prikazat će se odmah ispod Markdown izvora."
+		"Ako se privitak slike nalazi u zasebnom retku i ako nakon nje slijedi prazan redak, on će se prikazati direktno ispod njegovog Markdown izvora."
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
 	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Ako je aktivirano, otvaranje HTML bilješke prikazuje upit za pretvaranje bilješke u Markdown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
-		"Ako si već autorizirao/la, pričekaj da se program sinkronizira s Joplin Cloud."
+		"Ako si već autorizirao/la, pričekaj da se aplikacija sinkronizira s Joplin Cloud."
 	],
 	"Ignore": [
 		"Zanemari"
@@ -2065,19 +2401,34 @@
 		"Uvezi"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"Uvezi bilješku iz tekstualne datoteke (%s). Bilješka će se uvesti u bilježnicu „%s”."
 	],
 	"Import and Export": [
 		"Uvoz i izvoz"
 	],
+	"Import anyway": [
+		"Svejedno uvezi"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"Uvoz nije uspio. Provjeri je li je odabrana %s datoteka. \nDetalji: %s"
+	],
 	"Import from JEX": [
-		"Uvoz iz JEX datoteke"
+		"Uvezi iz JEX datoteke"
+	],
+	"Import from text file": [
+		"Uvezi iz tekstualne datoteke"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
 		"Uvezi bilješke iz JEX (Joplin Export) datoteke."
 	],
 	"Import or export your data": [
 		"Uvezi ili izvezi tvoje podatke"
+	],
+	"Import...": [
+		"Uvezi …"
+	],
+	"Imported Notes": [
+		"Uvezene bilješke"
 	],
 	"Imported successfully!": [
 		"Uspješno uvezeno!"
@@ -2097,14 +2448,32 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"„Ručno”: privici se preuzimaju samo kad ih pritisneš. „Automatski”: privici se preuzimaju kad otvoriš bilješku. „Uvijek”: preuzimaju se svi privici, bez obzira na to je li bilješku otvoriš ili ne."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
-		"U bilo kojoj naredbi, na bilješku ili bilježnicu može se uputiti pomoću naslova ili ID oznake ili pomoću prečaca `$n` ili `$b` za trenutačno odabranu bilješku ili bilježnicu. `$c` se može koristiti za upućivanje na trenutačno odabrani element."
+		"U bilo kojoj naredbi, na bilješku ili bilježnicu se može uputiti pomoću naslova ili ID oznake ili pomoću prečaca `$n` ili `$b` za trenutačno odabranu bilješku ili bilježnicu. `$c` se može koristiti za upućivanje na trenutačno odabranu stavku."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Da bi se to obavilo, svi tvoji skupovi podataka moraju se šifrirati i sinkronizirati, stoga pokreni postupak preko noći.\n\nPokreni na sljedeći način:\n\n1. Sinkroniziraj sve tvoje uređaje.\n2. Pritisni „%s”.\n3. Pričekaj da postupak završi. Dok radi, nemoj mijenjati bilješke na drugim uređajima kako bi se izbjegli konflikti.\n4. Kad sinkronizacija završi na ovom uređaju, sinkroniziraj sve ostale uređaje i pričekaj da sinkronizacija tih uređaja završi.\n\nVažno: ovo moraš pokrenuti samo JEDNOM na jednom uređaju."
 	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"Za sinkronizaciju nadogradi aplikaciju na verziju %s"
+	],
 	"In order to synchronise, please upgrade your application to version %s+": [
-		"Za sinkronizaciju nadogradi program na verziju %s+"
+		"Za sinkronizaciju nadogradi aplikacij na verziju %s+"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"Za sinkronizaciju nadogradi aplikaciju na verziju %s. Joplin nije uspio provjeriti informacije nove verzije."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"Za sinkronizaciju nadogradi aplikaciju na verziju %s: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"Za sinkronizaciju nadogradi aplikaciju na verziju %s: %s ili je aktualiziraj putem upravljača paketa"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"Za korištenje sinkronizacije datotečnog sustava, potrebna je tvoja dozvola za pisanje u vanjsko spremište."
@@ -2130,6 +2499,9 @@
 	"Incomplete to-do": [
 		"Nepotpuni zadatak"
 	],
+	"Incorrect public key.": [
+		""
+	],
 	"Increase indent level": [
 		"Povećaj razinu uvlake"
 	],
@@ -2140,13 +2512,19 @@
 		"Uvuci više"
 	],
 	"Index notes for AI search": [
-		""
+		"Indeksiraj bilješke za UI pretraživanje"
+	],
+	"Indexed notes:": [
+		"Indeksirane bilješke:"
 	],
 	"Indexer:": [
-		""
+		"Indeksator:"
+	],
+	"Indexing is disabled": [
+		"Indeksiranje je deaktivirano"
 	],
 	"Indexing…": [
-		""
+		"Indeksiranje …"
 	],
 	"Info": [
 		"Informacije"
@@ -2160,17 +2538,23 @@
 	"Insert": [
 		"Umetni"
 	],
+	"Insert column left": [
+		"Umetni stupac lijevo"
+	],
 	"Insert column right": [
-		""
+		"Umetni stupac desno"
 	],
 	"Insert Hyperlink": [
 		"Umetni poveznicu"
 	],
 	"Insert row above": [
-		""
+		"Umetni redak iznad"
 	],
 	"Insert row below": [
-		""
+		"Umetni redak ispod"
+	],
+	"Insert table": [
+		"Umetni tablicu"
 	],
 	"Insert time": [
 		"Umetni vrijeme"
@@ -2212,7 +2596,10 @@
 		"Neispravna lozinka"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"Neispravna lozinka. Pokušaj ponovo. Ako se ne sjećaš lozinke, morat ćeš je resetirati."
+	],
+	"Invalid plugin manifest: %s": [
+		"Neispravan manifest dodatka: %s"
 	],
 	"iOS version: %s": [
 		"iOS verzija: %s"
@@ -2221,22 +2608,25 @@
 		"Kurziv"
 	],
 	"Item \"%s\" could not be downloaded: %s": [
-		"Nije bilo moguće preuzeti element „%s”: %s"
+		"Nije bilo moguće preuzeti stavku „%s”: %s"
+	],
+	"Item upload has been disabled.": [
+		"Učitavanje stavke je deaktivirano."
 	],
 	"Item upload will be disabled in %s.": [
-		""
+		"Učitavanje stavke će se deaktivirati u %s."
 	],
 	"Items": [
-		"Elementi"
+		"Stavke"
 	],
 	"Items that cannot be decrypted": [
-		"Elementi koji se ne mogu dešifrirati"
+		"Stavke koje se ne mogu dešifrirati"
 	],
 	"Items that cannot be synchronised": [
-		"Elementi koji se ne mogu sinkronizirati"
+		"Stavke koje ne mogu sinkronizirati"
 	],
 	"Items with error: %s": [
-		"Elementi s greškom: %s"
+		"Stavke s greškom: %s"
 	],
 	"Join us on %s": [
 		"Pridruži nam se na %s"
@@ -2247,8 +2637,11 @@
 	"Joplin Cloud": [
 		"Joplin Cloud"
 	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
+	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud AI zahtijeva Joplin Cloud sinkronizaciju. Odaberi jednog drugog pružatelja ili obnovi Joplin Cloud sinkronizaciju."
 	],
 	"Joplin Cloud Login": [
 		"Joplin Cloud prijava"
@@ -2266,7 +2659,7 @@
 		"Joplin datoteka izvoza"
 	],
 	"Joplin failed to decrypt these items multiple times, possibly because they are corrupted or too large. These items will remain on the device but Joplin will no longer attempt to decrypt them.": [
-		"Joplin nije uspio višestruko dešifrirati ove elemente jer su vjerojatno oštećeni ili preveliki. Ti će elementi ostati na uređaju, ali ih Joplin više neće pokušati dešifrirati."
+		"Joplin nije uspio višestruko dešifrirati ove stavke jer su vjerojatno oštećene ili prevelike. Te će stavke ostati na uređaju, ali ih Joplin više neće pokušati dešifrirati."
 	],
 	"Joplin Forum": [
 		"Joplin forum"
@@ -2278,7 +2671,7 @@
 		"Joplin Mobile"
 	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin treba tvoju dozvolu za pristup tvom %s računu i za sinkronizaciju podataka s njim."
 	],
 	"Joplin Server": [
 		"Joplin Server"
@@ -2307,6 +2700,12 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin podržava spremanje mjesta na kojoj se bilješke spremaju ili stvaraju. Želiš li to aktivirati? To možeš promijeniti u bilo kojem trenutku u postavkama."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Joplin web aplikacija"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Web Clipper omogućuje spremanje web-stranica i slika ekrana iz tvog preglednika u Joplin."
 	],
@@ -2316,11 +2715,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Joplinova vlastita usluga sinkronizacije. Također daje pristup Joplinskim funkcijama kao što su objavljivanje bilježaka ili suradnja na bilježnicama s drugima."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Zadrži ga aktiviranim"
+	],
 	"Keep note history for": [
 		"Zadrži povijest bilježaka za"
 	],
 	"Keep notes in the trash for": [
 		"Zadrži bilješke u smeću za"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Nadogradnja ključa"
 	],
 	"Keyboard Mode": [
 		"Modus tipkovnice"
@@ -2335,7 +2749,7 @@
 		"Podržani privjesak ključeva: %s"
 	],
 	"KEYS": [
-		""
+		"KLJUČEVI"
 	],
 	"Keys that need upgrading": [
 		"Ključevi koji se moraju nadograditi"
@@ -2357,6 +2771,9 @@
 	],
 	"Last error: %s": [
 		"Zadnja greška: %s"
+	],
+	"Last used": [
+		"Zadnje korišteno"
 	],
 	"Later": [
 		"Kasnije"
@@ -2416,19 +2833,28 @@
 	"Link text": [
 		"Tekst poveznice"
 	],
+	"Link to note": [
+		"Poveznica za bilješku"
+	],
 	"Link to note...": [
 		"Poveznica na bilješku …"
+	],
+	"Linked item": [
+		"Povezana stavka"
 	],
 	"Links": [
 		"Poveznice"
 	],
 	"List item": [
-		"Element popisa"
+		"Stavka popisa"
 	],
 	"Loaded": [
 		"Učitano"
 	],
 	"Loading...": [
+		"Učitavanje …"
+	],
+	"Loading…": [
 		"Učitavanje …"
 	],
 	"Location": [
@@ -2437,11 +2863,14 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Datoteka zaključavanja već postoji. Ako znaš da se ne obavlja sinkronizacija, datoteku zaključavanja na „%s” možeš izbrisati i nastaviti s operacijom."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Zaključana bilješka"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"Zaključane bilješke se ne mogu otvoriti u eksternom uređivaču"
 	],
 	"Log": [
 		"Dnevnik"
@@ -2470,6 +2899,12 @@
 	"Make a donation": [
 		"Doniraj"
 	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Upravljaj mogućnostima"
+	],
 	"Manage master password": [
 		"Upravjaj glavnom lozinkom"
 	],
@@ -2479,6 +2914,9 @@
 	"Manage multiple users": [
 		"Upravljaj korisnicima"
 	],
+	"Manage password": [
+		"Upravljaj lozinkom"
+	],
 	"Manage profiles": [
 		"Upravljaj profilima"
 	],
@@ -2486,7 +2924,7 @@
 		"Upravljaj dijeljenim bilježnicama"
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"Upravljaj licencom ovog servera putem [pregledne ploče administratora](%s)."
 	],
 	"Manage toolbar options": [
 		"Upravljaj opcijama alatne trake"
@@ -2495,10 +2933,7 @@
 		"Upravljaj dodacima"
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
-		""
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Upravlja E2EE konfiguracijom. Naredbe su `enable` (aktiviraj), `disable` (deaktiviraj), `decrypt` (dešifriraj), `status` (stanje), `decrypt-file` (dešifriraj datoteku) i `target-status` (stanje cilja)."
+		"Upravljaj svojim profilima. Profile možeš preimenovati ili izbrisati. Aktivni profil ne može se izbrisati."
 	],
 	"Manual": [
 		"Ručno"
@@ -2514,6 +2949,9 @@
 	],
 	"Markdown editor: Highlight active line": [
 		"Markdown uređivač: Istakni aktivni redak"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Markdown uređivač: Interaktivno uređivanje tablica"
 	],
 	"Markdown editor: Render images": [
 		"Markdown uređivač: Prikazivanje slika"
@@ -2536,6 +2974,9 @@
 	"Master password": [
 		"Glavna lozinka"
 	],
+	"Master password status:": [
+		"Status glavne lozinke:"
+	],
 	"Master password:": [
 		"Glavna lozinka:"
 	],
@@ -2549,7 +2990,7 @@
 		"Maksimalan broj istovremenih veza"
 	],
 	"Max Item Size": [
-		"Maksimalna veličina elementa"
+		"Maksimalna veličina stavke"
 	],
 	"Max note or attachment size": [
 		"Maksimalna veličina bilješke ili privitka"
@@ -2558,13 +2999,16 @@
 		"Maksimalna ukupna veličina"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP zahtijeva uslugu Web Clipper. Aktiviraj je u Postavke → Web Clipper."
 	],
 	"Media player, math, diagrams, table of contents": [
 		"Media player, matematika, dijagrami, sadržaj"
 	],
 	"Medium": [
 		"Srednja"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Smanji"
@@ -2591,10 +3035,10 @@
 		"Podaci mobitela – automatska sinkronizacija je deaktivirana"
 	],
 	"Model": [
-		""
+		"Model"
 	],
 	"Model:": [
-		""
+		"Model:"
 	],
 	"More info": [
 		"Daljnje informacije"
@@ -2613,17 +3057,38 @@
 		"Premjestiti %d bilješke u bilježnicu „%s”?",
 		"Premjestiti %d bilježaka u bilježnicu „%s”?"
 	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"Premjestiti %d bilježnice u smeće? \n\nSve bilješke i podbilježnice unutar tih bilježnica će se također premjestiti u smeće."
+	],
+	"Move %s down": [
+		"Premjesti %s prema dolje"
+	],
+	"Move %s up": [
+		"Premjesti %s prema gore"
+	],
+	"Move column left": [
+		"Premjesti stupac ulijevo"
+	],
+	"Move column right": [
+		"Premjesti stupac udesno"
+	],
 	"Move down": [
-		"Pomakni dolje"
+		"Premjesti prema dolje"
 	],
 	"Move left": [
-		"Pomakni lijevo"
+		"Premjesti ulijevo"
 	],
 	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
 		"Premjestiti bilježnicu „%s” u smeće?\n\nSve bilješke i podbilježnice u ovoj bilježnici će se također premjestiti u smeće."
 	],
 	"Move right": [
-		"Pomakni desno"
+		"Premjesti udesno"
+	],
+	"Move row down": [
+		"Premjesti redak prema dolje"
+	],
+	"Move row up": [
+		"Premjesti redak prema gore"
 	],
 	"Move to notebook": [
 		"Premjesti u bilježnicu"
@@ -2635,10 +3100,10 @@
 		"Premjesti u bilježnicu:"
 	],
 	"Move up": [
-		"Pomakni gore"
+		"Premjesti prema gore"
 	],
 	"Moves the given <item> to [notebook]": [
-		"Premješta zadani element <item> u bilježnicu [notebook]"
+		"Premješta zadanu stavku <item> u bilježnicu [notebook]"
 	],
 	"n": [
 		"n"
@@ -2655,11 +3120,14 @@
 	"New drawing": [
 		"Novi crtež"
 	],
+	"New group": [
+		"Nova grupa"
+	],
 	"New invitations": [
 		"Nove pozivnice"
 	],
 	"New model available\nA new voice typing model is available. Do you want to download it?": [
-		"Dostupan je novi model\nDostupan je novi model glasovnog tipkanja. Želiš li ga preuzeti?"
+		"Dostupan je novi model\nDostupan je novi model tipkanja glasom. Želiš li ga preuzeti?"
 	],
 	"New note": [
 		"Nova bilješka"
@@ -2676,6 +3144,9 @@
 	"New notebook title": [
 		"Naslov nove bilježnice"
 	],
+	"New password": [
+		"Nova lozinka"
+	],
 	"New photo": [
 		"Nova slika"
 	],
@@ -2686,7 +3157,7 @@
 		"Nova podbilježnica"
 	],
 	"New text card": [
-		""
+		"Nova tekstualna kartica"
 	],
 	"New to-do": [
 		"Novi zadatak"
@@ -2725,16 +3196,25 @@
 		"Nema aktivne bilježnice."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"Još nije zabilježeno nijedno korištenje UI-ja."
 	],
 	"No arrow": [
-		""
+		"Bez strelice"
+	],
+	"No attachments match your search.": [
+		"Nijedan privitak ne odgovara tvojoj pretrazi."
+	],
+	"No attachments!": [
+		"Bez privitaka!"
 	],
 	"No colour": [
-		""
+		"Bez boje"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"Nije instaliran nijedan model ugrađivanja. On se automatski preuzima pri prvom korištenju – provjeri Postavke → UI za napredak."
+	],
+	"No matching results": [
+		"Nema odgovarajućih rezultata"
 	],
 	"No new invitations": [
 		"Nema novih pozivnica"
@@ -2750,6 +3230,9 @@
 	],
 	"No plugins are installed.": [
 		"Nema instaliranih dodataka."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
 	],
 	"No resources!": [
 		"Nema resursa!"
@@ -2773,16 +3256,16 @@
 		"Bez oznaka"
 	],
 	"No text editor is defined. Please set it using `config editor <editor-path>`": [
-		"Program za uređivanje teksta nije određen. Postavi ga pomoću `config editor <editor-path>` (gdje je editor-path putanja do programa)"
+		"Aplikacija za uređivanje teksta nije određena. Postavi je pomoću `config editor <editor-path>` (gdje je editor-path putanja do aplikacije)"
 	],
 	"No updates available": [
 		"Nema novih verzija"
 	],
 	"No URL for SAML authentication set.": [
-		""
+		"URL za SAML autentifikaciju nije postavljen."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"Nijedna važeća bilježnica nije dostupna. Stvori ili odaberi bilježnicu i pokušaj ponovo."
 	],
 	"None": [
 		"Ništa"
@@ -2791,7 +3274,7 @@
 		"Nord"
 	],
 	"Normal": [
-		""
+		"Normalno"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
 		"Nije autentificirano s %s. Upiši sve nedostajuće podatke za prijavu."
@@ -2807,6 +3290,18 @@
 	],
 	"Not now": [
 		"Ne sada"
+	],
+	"Not published": [
+		"Nije objavljeno"
+	],
+	"Not set": [
+		"Nije postavljeno"
+	],
+	"Not started": [
+		"Nije započeto"
+	],
+	"Not Used": [
+		"Nije korišteno"
 	],
 	"note": [
 		"bilješka"
@@ -2845,7 +3340,7 @@
 		"Povijest bilješke je izbrisana."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"Napomena: indeksiranje je isključeno u „Postavke → UI”."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"Bilješka nije zadatak: „%s”"
@@ -2859,8 +3354,17 @@
 	"Note list style": [
 		"Stil popisa bilježaka"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"Lokot bilješke"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"Lozinka za lokot bilješke"
+	],
+	"Note lock password:": [
+		"Lozinka za lokot bilješke:"
 	],
 	"Note not published: %s": [
 		"Bilješka nije objavljena: %s"
@@ -2892,6 +3396,9 @@
 	"Notebook list growth factor": [
 		"Faktor povećanja popisa bilježnice"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Bilježnica: %s"
 	],
@@ -2920,28 +3427,31 @@
 		"Numerirani popis"
 	],
 	"Obsidian Vault": [
-		""
+		"Obsidian trezor"
 	],
 	"OCR has been queued. Please wait for it to complete and then try again.": [
-		""
+		"OCR je stavljen u red čekanja. Pričekaj da se završi i pokušaj ponovo."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"OCR nije gotov. Pričekaj da OCR završi prije stvaranja pristupačnog dokumenta."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"Za generiranje pristupačnog dokumenta OCR mora raditi. To može potrajati. Želiš li nastaviti?"
 	],
 	"OCR: Clear cache and re-download language data files": [
 		"OCR: Isprazni predmemoriju i ponovo preuzmi datoteke jezičnih podataka"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Aktiviraj optičko prepoznavanje znakova"
 	],
 	"OCR: Language data URL or path": [
 		"OCR: URL podataka jezika ili putanja"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: Modus obrade PDF-ova"
 	],
 	"OCR: Search in extracted content": [
-		"OCR: Tra#i u izdvojenom sadržaju"
+		"OCR: Traži u izdvojenom sadržaju"
 	],
 	"OK": [
 		"U redu"
@@ -2958,8 +3468,11 @@
 	"One of your master keys use an obsolete encryption method.": [
 		"Jedan od tvojih glavnih ključeva koristi zastarjelu metodu šifriranja."
 	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
-		"Jedan ili više elemenata trenutačno su šifrirani i možda ćeš morati upisati glavnu lozinku. Upiši `e2ee decrypt` (obostrano dešifriranje). Ako si već upisao/la lozinku, šifrirani se elementi dešifriraju u pozadini i uskoro će biti dostupni."
+		"Jedan ili više elemenata trenutačno su šifrirani i možda ćeš morati upisati glavnu lozinku. Upiši `e2ee decrypt` (obostrano dešifriranje). Ako si već upisao/la lozinku, šifrirane se stavke dešifriraju u pozadini i uskoro će biti dostupne."
 	],
 	"One or more master keys need a password.": [
 		"Jedan ili više javnih ključeva trebaju lozinku."
@@ -2974,7 +3487,7 @@
 		"OneNote bilježnica"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"Uradi ovo samo ako zaboraviš trenutačnu lozinku. Stvorit će se nova lozinka, a bilješke koje su zaključane sa starom lozinkom će zauvijek postati nečitljive."
 	],
 	"Only one note can be printed at a time.": [
 		"Ispisati se može samo jedna bilješka najednom."
@@ -2984,6 +3497,9 @@
 	],
 	"Open %s": [
 		"Otvori %s"
+	],
+	"Open a note to start chatting.": [
+		"Otvori bilješku za početak razgovora."
 	],
 	"Open in external editor": [
 		"Otvori u vanjskom uređivaču"
@@ -3001,13 +3517,13 @@
 		"Otvori preglednik PDF datoteka"
 	],
 	"Open primary app instance...": [
-		"Otvori primarnu instancu programa …"
+		"Otvori primarnu instancu aplikacije …"
 	],
 	"Open profile directory": [
 		"Otvori mapu profila"
 	],
 	"Open secondary app instance...": [
-		"Otvori sekundarnu instancu programa …"
+		"Otvori sekundarnu instancu aplikacije …"
 	],
 	"Open settings": [
 		"Otvori postavke"
@@ -3019,10 +3535,13 @@
 		"Otvori programčić za sinkronizaciju …"
 	],
 	"Open-source licences": [
-		""
+		"Licence otvorenog koda"
 	],
 	"Open...": [
 		"Otvori …"
+	],
+	"OpenAI-compatible": [
+		"OpenAI kompatibilan"
 	],
 	"Opening section %s": [
 		"Uvodni odjeljak %s"
@@ -3043,7 +3562,7 @@
 		"Opcije"
 	],
 	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
-		""
+		"Opcije koje se trebaju koristiti prilikom iscrtavanja ABC koda. Mora biti JSON5 objekt. Cijeli popis opcija dostupan je na: %s"
 	],
 	"Ordered list": [
 		"Poredan popis"
@@ -3052,7 +3571,10 @@
 		"Drugo"
 	],
 	"Other applications...": [
-		"Drugi programi …"
+		"Druge aplikacije …"
+	],
+	"Other sync options": [
+		"Druge opcije sinkronizacije"
 	],
 	"Output format: %s": [
 		"Format rezultata: %s"
@@ -3075,8 +3597,14 @@
 	"Password cannot be empty": [
 		"Lozinka ne smije biti prazna"
 	],
+	"Password setup": [
+		"Postavljanje lozinke"
+	],
 	"Password:": [
 		"Lozinka:"
+	],
+	"Passwords do not match": [
+		"Lozinke se ne poklapaju"
 	],
 	"Passwords do not match!": [
 		"Lozinke se ne poklapaju!"
@@ -3084,11 +3612,17 @@
 	"Paste": [
 		"Umetni"
 	],
+	"Paste as Markdown": [
+		"Zalijepi kao Markdown"
+	],
 	"Paste as text": [
 		"Umetni kao tekst"
 	],
 	"Path:": [
 		"Putanja:"
+	],
+	"PDF": [
+		""
 	],
 	"PDF File": [
 		"PDF datoteka"
@@ -3103,7 +3637,7 @@
 		"Zauvijek izbrisati bilješku „%s”?"
 	],
 	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
-		"Zauvijek izbrisati bilježnicu „%s“?\n\nSve bilješke i podbilježnice u ovoj bilježnici će se također zauvijek izbrisati."
+		"Zauvijek izbrisati bilježnicu „%s”?\n\nSve bilješke i podbilježnice u ovoj bilježnici će se također zauvijek izbrisati."
 	],
 	"Permanently delete this note?": [
 		"Zauvijek izbrisati ovu bilješku?",
@@ -3123,19 +3657,22 @@
 		"Potvrdi da želiš ponovo šifrirati tvoju cijelu bazu podataka."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"Deaktiviraj korisnike u [preglednoj ploči administratora](%s) kako bi se broj korisnika smanjio na ovom serveru unutar dopuštenog ograničenja."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
 		"Upiši lozinku u donji popis glavnih ključeva prije nadograđivanja ključa."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Zapamti svoju lozinku. Ne može se obnoviti u slučaju da je izgubiš, a svi podaci koji su s njom šifrirani će biti nedostupni."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
 		"Imaj na umu, da ako je bilježnica velika, pojavljivanje svih bilježaka na uređaju primaoca može potrajati nekoliko minuta."
 	],
 	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
-		"Otvori sljedeći URL u pregledniku za autentificiranje programa. Program će stvoriti mapu u „Aplikacije/Joplin” dozvolama za čitanje i pisanje. Program neće moći pristupiti datotekama izvan ove mape niti bilo kojim drugim osobnim podacima. Nikoji podaci se neće dijeliti s drugima."
+		"Otvori sljedeći URL u pregledniku za autentificiranje aplikacije. Aplikacija će stvoriti mapu u „Aplikacije/Joplin” te će čitati i pisati samo u nju. Aplikacija neće moći pristupiti datotekama izvan ove mape niti bilo kojim drugim osobnim podacima. Nikoji podaci se neće dijeliti s drugima."
 	],
 	"Please provide the recipient email": [
 		"Navedi e-mail adresu primaoca"
@@ -3159,13 +3696,22 @@
 		"Odaberi bilježnicu u koju se bilješke trebaju uvesti."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"Aktualiziraj licencni ključ u [preglednoj ploči administratora](%s)."
 	],
 	"Please upgrade Joplin to version %s or later to use this plugin.": [
 		"Za korištenje ovog dodatka, nadogradi Joplin na verziju %s ili noviju."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Pričekaj da se svi privici preuzmu i dešifriraju. Za uređivanje bilješke možeš prijeći i na %s."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Pričekaj dok učitavamo stranicu za prijavu tvoje organizacije …"
@@ -3228,13 +3774,16 @@
 		"Očuvaj boje prilikom lijepljenja teksta u uređivaču formatiranog teksta"
 	],
 	"Press Ctrl+D or type \"exit\" to exit the application": [
-		"Zatvori program pomoću prečaca Ctrl+D ili upiši „exit”"
+		"Zatvori aplikaciju pomoću prečaca Ctrl+D ili upiši „exit”"
 	],
 	"Press the shortcut": [
 		"Pritisni prečac"
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Pritisni prečac i zatim pritisni ENTER. Ili pritisni BACKSPACE za brisanje prečaca."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
 		"Pritisni za postavljanje lozinke za dešifriranje."
@@ -3264,7 +3813,7 @@
 		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
 		"Obradi neuspjela plaćanja pretplata"
@@ -3287,6 +3836,9 @@
 	"Profile name": [
 		"Ime profila"
 	],
+	"Profile name cannot be empty": [
+		"Ime profila ne smije biti prazno"
+	],
 	"Profile name:": [
 		"Ime profila:"
 	],
@@ -3295,6 +3847,9 @@
 	],
 	"Profiles": [
 		"Profili"
+	],
+	"Promote to note": [
+		"Promoviraj u bilješku"
 	],
 	"Properties": [
 		"Svojstva"
@@ -3308,17 +3863,38 @@
 	"Proxy URL": [
 		"URL proxija"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Javno-privatan par ključa:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Objavi bilješku"
 	],
 	"Publish note \"%s\" (in notebook \"%s\")?": [
-		"Objaviti bilješku „%s“ (u bilježnici „%s“)?"
+		"Objaviti bilješku „%s” (u bilježnici „%s”)?"
 	],
 	"Publish note...": [
 		"Objavi bilješku …"
+	],
+	"Publish notebook": [
+		"Objavi bilježnicu"
+	],
+	"Publish Notebook": [
+		"Objavi bilježnicu"
+	],
+	"Publish notebook...": [
+		"Objavi bilježnicu …"
 	],
 	"Publish Notes": [
 		"Objavi bilješke"
@@ -3329,26 +3905,58 @@
 	"Publish/unpublish": [
 		"Objavi/Poništi objavljivanje"
 	],
+	"Published": [
+		"Objavljeno"
+	],
 	"Published at URL: %s": [
 		"Objavljeno na URL-u: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Objavljuje bilješku na Joplin Server ili Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		"",
+		""
 	],
 	"QR Code": [
 		"QR kod"
 	],
 	"Quit": [
-		"Zatvori program"
+		"Zatvori aplikaciju"
 	],
 	"Quit anyway": [
-		""
+		"Svejedno zatvori"
 	],
 	"Re-download model": [
 		"Ponovo preuzmi model"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Ponovo šifriraj podatke"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Ponovno šifriranje"
@@ -3360,13 +3968,25 @@
 		"Ponovo učitaj lokalne podatke u izvor sinronizacije"
 	],
 	"Read all tags": [
-		""
+		"Čitaj sve oznake"
+	],
+	"Read image: %s": [
+		"Čitaj sliku: %s"
 	],
 	"Read more": [
-		"Čitaj dalje"
+		"Saznaj više"
 	],
 	"Read more about it": [
 		"Saznaj više"
+	],
+	"Read note": [
+		"Čitaj bilješku"
+	],
+	"Read note: %s": [
+		"Čitaj bilješku: %s"
+	],
+	"Read notebooks": [
+		"Čitaj bilježnice"
 	],
 	"Read time: %s min": [
 		"Vrijeme čitanja: %s min"
@@ -3375,7 +3995,7 @@
 		"Čitanje naredbi iz standardnog unosa moguće je samo u modusu sučelja naredbenog retka (CLI)"
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"Za čitanje ove bilješke potrebna je lozinka za lokot bilješke koja još nije postavljena na ovom uređaju."
 	],
 	"Recipient has accepted the invitation": [
 		"Primalac je prihvatio pozivnicu"
@@ -3425,8 +4045,14 @@
 	"Rejecting share...": [
 		"Odbijanje dijeljenja …"
 	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"Ukloni"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"Ukloniti %d oznake iz svih bilježaka? To je nepovratna radnja."
 	],
 	"Remove %s": [
 		"Ukloni %s"
@@ -3440,8 +4066,18 @@
 	"Remove this search from the sidebar?": [
 		"Ukloniti ovu pretragu iz bočne trake?"
 	],
+	"Removed %d word": [
+		"Uklonjena je %d riječ",
+		"Uklonjene su %s riječi",
+		"Uklonjeno je %s riječi"
+	],
 	"Removed %s from share.": [
-		"Ukloni %s iz dijeljenja."
+		"%s je uklonjenoiz dijeljenja."
+	],
+	"Removed tag: %s": [
+		"Uklonjena oznaka: %s",
+		"Uklonjene oznake: %s",
+		"Uklonjene oznake: %s"
 	],
 	"Rename": [
 		"Preimenuj"
@@ -3453,13 +4089,16 @@
 		"Preimenuj oznaku:"
 	],
 	"Renames the given <item> (note or notebook) to <name>.": [
-		"Preimenuje zadani element <item> (bilješka ili bilježnica) u <name>."
+		"Preimenuje zadanu stavku <item> (bilješka ili bilježnica) u <name>."
 	],
 	"Renders markup on all lines that don't include the cursor.": [
 		"Prikazuje formatirani tekst u svim redcima koji ne uključuju kursor."
 	],
 	"Renew token": [
 		"Obnovi ključ"
+	],
+	"Repeat password": [
+		"Ponovi lozinku"
 	],
 	"replace": [
 		"zamijeni"
@@ -3485,6 +4124,9 @@
 	"replaced match on line $": [
 		"zamijenjeno podudaranje u retku $"
 	],
+	"Replaced selection": [
+		"Zamijenjen odabir"
+	],
 	"Report an issue": [
 		"Prijavi problem"
 	],
@@ -3500,23 +4142,26 @@
 	"Reports": [
 		"Izvještaji"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
-		""
-	],
 	"Reset AI token usage counters?": [
-		""
+		"Resetirati brojače korištenja UI tokena?"
 	],
 	"Reset application layout": [
-		"Obnovi raspored programa"
+		"Obnovi raspored aplikacije"
 	],
 	"Reset master password": [
 		"Obnovi glavnu lozinku"
 	],
+	"Reset password": [
+		"Resetiraj lozinku"
+	],
+	"Reset token usage": [
+		"Resetiraj korištenja tokena"
+	],
 	"Resize large images:": [
 		"Promijeni veličinu velikih slika:"
+	],
+	"Resource not found": [
+		"Resurs nije pronađen"
 	],
 	"Resources: %d.": [
 		"Resursi: %d."
@@ -3543,10 +4188,10 @@
 		"Obnovi bilježnicu"
 	],
 	"Restore the items matching <pattern> from the trash.": [
-		"Obnovi elemente iz smeća koje se poklapaju sa <uzorak>."
+		"Obnovi stavke iz smeća koje se poklapaju s uzorkom <pattern>."
 	],
 	"Restored items": [
-		"Obnovljeni elementi"
+		"Obnovljene stavke"
 	],
 	"Restored Notes": [
 		"Obnovljene bilješke"
@@ -3563,11 +4208,23 @@
 	"Reveal file in folder": [
 		"Pokaži datoteku u mapi"
 	],
+	"Reveal in notebook": [
+		"Otkri u bilježnici"
+	],
+	"Reverse notebook sort order": [
+		"Obrnuti redoslijed razvrstavanja bilježnica"
+	],
 	"Reverse sort order": [
 		"Obrni redoslijed"
 	],
 	"Reverses the sorting order.": [
 		"Preokreće redoslijed."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
 	],
 	"Revision:": [
 		"Revizija:"
@@ -3582,7 +4239,7 @@
 		"Uređivač formatiranog teksta. Pritisni tipku Escape, zatim tipku tabulatora za uklanjanje fokusa."
 	],
 	"Run OCR": [
-		""
+		"Pokreni OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"Pokreće naredbe koje se nalaze u tekstualnoj datoteci. Naredbe se moraju zapisti pojedinačno u zasebne retke."
@@ -3608,11 +4265,17 @@
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Trenutačno je aktivan sigurni modus. Prikaz bilježaka i svi dodaci su privremeno deaktivirani."
 	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
+	],
 	"Save": [
 		"Spremi"
 	],
 	"Save alarm": [
-		"Spremi upozorenje"
+		"Spremi alarm"
 	],
 	"Save as %s": [
 		"Spremi kao %s"
@@ -3659,8 +4322,14 @@
 	"Search in current note": [
 		"Traži u trenutačnoj bilješci"
 	],
+	"Search notes, notebooks...": [
+		"Pretraži bilješke, bilježnice …"
+	],
 	"Search results": [
 		"Rezultati pretrage"
+	],
+	"Search settings...": [
+		"Postavke pretraživanja …"
 	],
 	"Search shown": [
 		"Pretraži prikazane"
@@ -3673,6 +4342,9 @@
 	],
 	"Search:": [
 		"Traži:"
+	],
+	"Searched for: %s": [
+		"Tražilo se: %s"
 	],
 	"Searches for the given <pattern> in all the notes.": [
 		"Pretražuje zadani uzorak <pattern> u svim bilješkama."
@@ -3708,7 +4380,7 @@
 		"Odaberi nadređenu bilježnicu"
 	],
 	"Select the type of file to be imported:": [
-		""
+		"Odaberi vrstu datoteke za uvoz:"
 	],
 	"Selected: %s": [
 		"Odabrano: %s"
@@ -3720,13 +4392,13 @@
 		"Odabire bilježnicu"
 	],
 	"Self-hosted": [
-		"Vlastiti hosting"
+		"Samostalni hosting"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"Samostalno hostane instance Joplin web aplikacije se ne mogu sinkronizirati s Joplin Cloudom. Otvoriti službenu web aplikaciju?"
 	],
 	"Send": [
-		""
+		"Pošalji"
 	],
 	"Send bug report": [
 		"Pošalji izvještaj o grešci"
@@ -3740,17 +4412,23 @@
 	"Server is running on port %d": [
 		"Poslužitelj se pokreće na priključku %d"
 	],
+	"Set": [
+		"Postavi"
+	],
 	"Set alarm": [
-		"Postavi upozorenje"
+		"Postavi alarm"
 	],
 	"Set alarm:": [
-		"Postavi upozorenje:"
+		"Postavi alarm:"
 	],
 	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
 		"Postavi na 0 kako bi zauzeo sav raspoloživi prostor. Preporučena širina je 600."
 	],
 	"Set the password": [
 		"Postavi lozinku"
+	],
+	"Set up note lock": [
+		"Postavi lokot za bilješke"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"Postavlja svojstvo imena <name> zadane bilješke <note> na zadanu vrijednost [value]. Moguća svojstva su:\n\n%s"
@@ -3792,7 +4470,10 @@
 		"Dijeljenje bilježnice …"
 	],
 	"Shortcuts are not available in CLI mode.": [
-		"Prečaci nisu dostupni u naredbenom retku."
+		"Prečaci nisu dostupni u modusu naredbenog retka."
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
 	],
 	"Show advanced": [
 		"Prikaži napredne"
@@ -3803,8 +4484,11 @@
 	"Show all": [
 		"Prikaži sve"
 	],
+	"Show all results": [
+		"Prikaži sve rezultate"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Prikaži tablicu dovršenosti označivih polja u popisu bilježaka"
 	],
 	"Show completed to-dos": [
 		"Prikaži završene zadatke"
@@ -3816,7 +4500,7 @@
 		"Prikaži deaktivirane ključeve"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"Prikaži Joplinovu ikonu za poveznice na bilješke"
 	],
 	"Show monospace fonts only.": [
 		"Prikaži samo fontove fiksne širine."
@@ -3833,14 +4517,17 @@
 	"Show sort order buttons": [
 		"Prikaži gumbe za određivanje redoslijeda"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
-		"Prikaži ikonu u programskoj traci"
+		"Prikaži ikonu u traci aplikacija"
 	],
 	"Show/hide the sidebar": [
 		"Prikaži/Sakrij bočnu traku"
 	],
 	"Showing all matching settings": [
-		""
+		"Prikaz svih podudarajućih postavki"
 	],
 	"Shows notes for tag": [
 		"Prikazuje bilješke za oznaku"
@@ -3860,17 +4547,26 @@
 	"Sign up to Joplin Cloud": [
 		"Registriraj se na Joplin Cloud"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Veličina"
 	],
+	"Size (largest first)": [
+		"Veličina (najprije najveća)"
+	],
 	"Size (smallest first)": [
+		"Veličina (najprije najmanja)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
 		"Preskoči ovu verziju"
 	],
 	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
-		"Preskočeni elementi: %d (koristi --retry-failed-items za ponovno dešifriranje)"
+		"Preskočene stavke: %d (koristi --retry-failed-items za ponovno dešifriranje)"
 	],
 	"Skipped: %d.": [
 		"Preskočeno: %d."
@@ -3888,28 +4584,46 @@
 		"Neki se privici nisu mogli preuzeti. Pokušaj ih ponovo preuzeti."
 	],
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
-		"Neki se privici moraju preuzeti. Postavi modus preuzimanja privitaka na „uvijek“ i pokušaj ponovo."
+		"Neki se privici moraju preuzeti. Postavi modus preuzimanja privitka na „uvijek” i pokušaj ponovo."
 	],
-	"Some items cannot be decrypted.": [
-		"Neki se elementi ne mogu dešifrirati."
-	],
-	"Some items cannot be synchronised.": [
-		"Neki se elementi ne mogu sinkronizirati."
-	],
-	"Some items cannot be synchronised. Press for more info.": [
-		"Neki se elementi ne mogu sinkronizirati. Pritisni za daljnje informacije."
-	],
-	"Some items could not be synchronised. Please try to synchronise them first.": [
-		"Neki se elementi nisu mogli sinkronizirati. Pokušaj ih najprije sinkronizirati."
-	],
-	"Something went wrong.": [
+	"Some changes may be uploaded without end-to-end encryption.": [
 		""
 	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
+	"Some items cannot be decrypted.": [
+		"Neke se stavke ne mogu dešifrirati."
+	],
+	"Some items cannot be synchronised.": [
+		"Neke se stavke ne mogu sinkronizirati."
+	],
+	"Some items cannot be synchronised. Press for more info.": [
+		"Neke se stavke ne mogu sinkronizirati. Pritisni za daljnje informacije."
+	],
+	"Some items could not be synchronised. Please try to synchronise them first.": [
+		"Neke se stavke nisu mogle sinkronizirati. Pokušaj ih najprije sinkronizirati."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"Dogodila se greška."
+	],
 	"Sort \"%s\" in ascending order": [
-		"Razvrstaj „%s“ uzlaznim redoslijedom"
+		"Razvrstaj „%s” uzlaznim redom"
 	],
 	"Sort \"%s\" in descending order": [
-		"Razvrstaj „%s“ silaznim redoslijedom"
+		"Razvrstaj „%s“ silaznim redom"
+	],
+	"Sort by size": [
+		"Razvrstaj po veličini"
+	],
+	"Sort by title": [
+		"Razvrstaj po imenu"
 	],
 	"Sort notebooks by": [
 		"Razvrstaj bilježnice po"
@@ -3921,7 +4635,7 @@
 		"Razvrstaj odabrane retke"
 	],
 	"Sorts the item by <field> (eg. title, updated_time, created_time).": [
-		"Razrstava element na osnovi polja <field>, npr. naslov (title), vrijeme aktualiziranja (updated_time), vrijeme stvaranja (created_time)."
+		"Razrstava stavke na osnovi polja <field>, npr. naslov (title), vrijeme aktualiziranja (updated_time), vrijeme stvaranja (created_time)."
 	],
 	"Source": [
 		"Izvor"
@@ -3936,7 +4650,7 @@
 		"Izvor: "
 	],
 	"SPACE": [
-		""
+		"RAZMAK"
 	],
 	"Spacer": [
 		"Razmak"
@@ -3951,7 +4665,10 @@
 		"Podijeljeni prikaz"
 	],
 	"Start application minimised in the tray icon": [
-		"Pokreni program u sklopljenom stanju u programskoj traci"
+		"Pokreni aplikaciju u sklopljenom stanju u traci aplikacija"
+	],
+	"Start free trial": [
+		"Započni besplatno probno razdoblje"
 	],
 	"Start recording": [
 		"Počni snimati"
@@ -3987,7 +4704,7 @@
 		"Prvi korak: Aktiviraj Clipper uslugu"
 	],
 	"Step 1: Open this URL in your browser to authorise the application:": [
-		"Prvi korak: Autoriziraj program otvaranjem ovog URL-a u pregledniku:"
+		"Prvi korak: Autoriziraj aplikaciju otvaranjem ovog URL-a u pregledniku:"
 	],
 	"Step 2: Enter the code provided by Dropbox:": [
 		"Drugi korak: Upiši Dropboxov kod:"
@@ -3998,8 +4715,14 @@
 	"Stop": [
 		"Prekini"
 	],
+	"Stop editing": [
+		"Prestani uređivati"
+	],
 	"Stop external editing": [
 		"Prekini vanjsko uređivanje"
+	],
+	"Stop generating": [
+		"Prestani generirati"
 	],
 	"Storage space": [
 		"Memorija"
@@ -4023,7 +4746,7 @@
 		"Uspjeh! Čini se da je konfiguracija sinkronizacije ispravna."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"Uspjeh! Pružatelj UI-ja je odgovorio:"
 	],
 	"Suggestions": [
 		"Prijedlozi"
@@ -4038,7 +4761,7 @@
 		"Zamijeni s retkom iznad"
 	],
 	"Swap source and target": [
-		""
+		"Zamijeni izvor i cilj"
 	],
 	"Switch between note and to-do type": [
 		"Promijeni u bilješku ili zadatak"
@@ -4070,23 +4793,32 @@
 	"Switch to to-do type": [
 		"Promijeni u zadatak"
 	],
+	"Switched notes: %s": [
+		"Zamijenjene bilješke: %s"
+	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"Prebacuje na bilježnicu [notebook] – sve daljnje operacije će se izvoditi u ovoj bilježnici."
 	],
 	"Sync as many devices as you want": [
 		"Sinkroniziraj koliko god uređaja želiš"
 	],
+	"Sync report": [
+		"Izvještaj o sinkronizaciji"
+	],
 	"Sync Status": [
 		"Stanje sinkronizacije"
 	],
 	"Sync status (synced items / total items)": [
-		"Stanje sinkronizacije (sinkronizirani elementi/ukupni broj elemenata)"
+		"Stanje sinkronizacije (sinkronizirane stavke / ukupni broj stavki)"
 	],
 	"Sync target must be upgraded! Run `%s` to proceed.": [
 		"Cilj sinkronizacije se mora nadograditi! Nastavi, pokretanjem `%s`."
 	],
 	"Sync Target Upgrade": [
 		"Nadogradnja cilja sinkronizacije"
+	],
+	"Sync target: %s": [
+		"Cilj sinkronizacije: %s"
 	],
 	"Sync to provided target (defaults to sync.target config value)": [
 		"Sinkroniziraj sa zadanim ciljem (koristi standardnu sync.target vrijednost konfiguracije)"
@@ -4098,7 +4830,7 @@
 		"Sinkroniziraj svoje bilješke"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Sinkroniziraj svoje bilješke s Joplin Cloudom za pristup bilješkama na svim uređajima. Dostupne su i druge opcije sinkronizacije."
 	],
 	"Sync, encryption, proxy": [
 		"Sinkronizacija, šifriranje, proxy"
@@ -4106,11 +4838,17 @@
 	"Synchronisation": [
 		"Sinkronizacija"
 	],
+	"Synchronisation error": [
+		"Greška u sinkronizaciji"
+	],
 	"Synchronisation interval": [
 		"Interval sinkronizacije"
 	],
 	"Synchronisation is already in progress.": [
 		"Sinkronizacija je već u tijeku."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"Stanje sinkronizacije"
@@ -4121,17 +4859,38 @@
 	"Synchronisation target: %s (%s)": [
 		"Cilj sinkronizacije: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"Sinkroniziraj"
 	],
 	"Synchronise only over WiFi connection": [
 		"Sinkroniziraj samo putem WiFi veze"
 	],
+	"Synchronise with Joplin Cloud": [
+		"Sinkroniziraj s Joplin Cloudom"
+	],
 	"Synchronises with remote storage.": [
 		"Sinkronizira s eksternim spremištem."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"Sinkroniziranje preostalih promjena, pričekaj …"
 	],
 	"Synchronising...": [
 		"Sinkroniziranje …"
@@ -4145,8 +4904,26 @@
 	"Tab moves focus": [
 		"Tabulator premješta fokus"
 	],
+	"Table": [
+		"Tablica"
+	],
+	"Table: Add column": [
+		"Tablica: Dodaj stupac"
+	],
+	"Table: Add row": [
+		"Tablica: Dodaj redak"
+	],
+	"Table: Delete column": [
+		"Tablica: Izbriši stupac"
+	],
+	"Table: Delete row": [
+		"Tablica: Izbriši redak"
+	],
 	"Tabloid": [
 		"Tabloid"
+	],
+	"Tag: %s": [
+		"Oznaka: %s"
 	],
 	"Tagged: %d.": [
 		"Označeno: %d."
@@ -4155,7 +4932,7 @@
 		"Oznake"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"Oznake se ne mogu mijenjati za zaključane bilješke dok je sesija zaključana"
 	],
 	"Take photo": [
 		"Snimi sliku"
@@ -4172,6 +4949,9 @@
 	"Teams": [
 		"Timovi"
 	],
+	"Test AI configuration": [
+		"Test UI konfiguracije"
+	],
 	"Text document": [
 		"Tekstualni dokument"
 	],
@@ -4182,28 +4962,34 @@
 		"Aktivni profil se ne može izbrisati. Prebaci se na jedan drugi profil i pokušaj ponovo."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"API ključ nedostaje. Postavi ga u „Postavke → UI”."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
-		"Program će se sada zatvoriti. Za završavanje postupka ponovo pokreni program."
+		"Aplikacija će se sada zatvoriti. Za završavanje postupka ponovo pokreni aplikaciju."
 	],
 	"The application has been authorised - you may now close this browser tab.": [
-		"Program je autoriziran – sada možeš zatvoriti karticu preglednika."
+		"Aplikacija je autoriziran – sada možeš zatvoriti karticu preglednika."
 	],
 	"The application has been authorised!": [
-		"Program je autoriziran!"
+		"Aplikacija je autorizirana!"
 	],
 	"The application has been successfully authorised.": [
-		"Program je uspješno autoriziran."
+		"Aplikacija je uspješno autorizirana."
 	],
 	"The application must be restarted for these changes to take effect.": [
-		"Za primjenu promjena se program mora ponovo pokrenuti."
+		"Za primjenu promjena ponovo pokreni aplikaciju."
 	],
 	"The attachments will no longer be watched when you switch to a different note.": [
 		"Privici se više neće pratiti kad se prebaciš na jednu drugu bilješku."
 	],
 	"The command \"%s\" is only available in GUI mode": [
 		"Naredba „%s” dostupna je samo u modusu korisničkog grafičkog sučelja"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"Standardna administratorska lozinka nije promijenjena! [Promijeni je sada] (%s)"
 	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Standardna administratorska lozinka nije sigurna i nije promijenjena! [Promijeni je sada](%s)"
@@ -4214,11 +5000,14 @@
 	"The default encryption method has been changed, you should re-encrypt your data.": [
 		"Standardna metoda šifriranja je promijenjena. Preporučujemo da ponovo šifriraš tvoje podatke."
 	],
+	"The default profile has been reset.": [
+		"Standardni profil je resetiran."
+	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
-		"Naredba za uređivača teksta (može sadržati argumente) koji će se koristiti za otvaranje bilješke. Ako se ne zada, program će pokušati automatski otkriti standardni uređivač."
+		"Naredba za uređivača teksta (može sadržati argumente) koji će se koristiti za otvaranje bilješke. Ako se ne zada, aplikacija će pokušati automatski otkriti standardni uređivač."
 	],
 	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
-		"Faktorom se određuje povećanje ili smanjenje elementa, kako bi se smjestio u raspoloživ prostor kontejnera u odnosu na ostale elemente. To znači, da će element s faktorom 2 zauzeti dvostruko više prostora od elementa s faktorom 1. Za prikaz promjena ponovo pokreni program."
+		"Faktorom se određuje povećanje ili smanjenje stavke kako bi se smjestila u raspoloživ prostor kontejnera u odnosu na ostale stavke. To znači da će stavka s faktorom 2 zauzeti dvostruko više prostora nego stavka s faktorom 1. Za prikaz promjena ponovo pokreni aplikaciju."
 	],
 	"The following attachment matches your search query:": [
 		"Sljedeći privitak odgovara tvojoj pretrazi:",
@@ -4237,43 +5026,70 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Joplin tim je provjerio ovaj dodatak i on zadovoljava naše standarde za sigurnost i performansu."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
-		"Ključevi s ovim ID-ovima koriste se za šifriranje nekih tvojih elemenata, ali program im trenutačno ne može pristupiti. Vjerojatno će se na kraju preuzeti putem sinkronizacije."
+		"Ključevi s ovim ID-ovima koriste se za šifriranje nekih tvojih elemenata, ali aplikacija im trenutačno ne može pristupiti. Vjerojatno će se na kraju preuzeti putem sinkronizacije."
 	],
 	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
 		"Čini se da je starija verzija Markdown uređivača prestala raditi zbog nekompatibilnosti s dodatkom. Preporučujemo koristiti novi uređivač."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"Licenca za ovaj server se nije uspjela osvježiti."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"Licencni ključ za ovu Joplin Server Business instancu je istekao i treba ga obnoviti."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"Licencni ključ za ovu Joplin Server Business instancu je istekao ili je nevažeći. Učitavanje stavki je deaktivirano dok se licenca ne obnovi."
 	],
 	"The master key has been upgraded successfully!": [
 		"Glavni ključ je uspješno nadograđen!"
 	],
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
-		"Glavni ključevi s tim ID-ovima koriste se za šifriranje nekih tvojih elemenata, ali program im trenutačno ne može pristupiti. Vjerojatno će se na kraju preuzeti putem sinkronizacije."
+		"Glavni ključevi s tim ID-ovima koriste se za šifriranje nekih tvojih elemenata, ali aplikacija im trenutačno ne može pristupiti. Vjerojatno će se na kraju preuzeti putem sinkronizacije."
+	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
 	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"MCP server je deaktiviran. Aktiviraj ga u „Postavke → MCP”."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"Identifikator modela koji se treba koristiti, na primjer gpt-4o-mini ili claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"Ime modela nedostaje. Postavi ga u „Postavke → UI”."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Bilješka „%s” je uspješno obnovljena u bilježnicu „%s”."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"Bilješka se promijenila dok je zahtjev trajao; izmjene nisu primijenjene. Pokušaj ponovo."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
 		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"Stanje lokota bilješke se ne može mijenjati putem naredbenog retka"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4287,32 +5103,50 @@
 	"The notebook could not be saved: %s": [
 		"Bilježnica se ne može spremiti: %s"
 	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
 	"The notes have been imported: %s": [
 		"Bilješke su uvezene: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"OpenAI kompatibilna API adresa. Na primjer, https://api.openai.com/v1 ili http://localhost:11434/v1 za Ollama."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"Pružatelj koji je kompatibilan s OpenAI-jem treba osnovni URL. Postavi ga u „Postavke → UI”."
 	],
 	"The possible commands are:": [
 		"Moguće naredbe su:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"Pružatelj je vratio prazan odgovor. Provjeri završava li osnovni URL s /v1 te da je model učitan."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Primalac se ne može ukloniti s popisa. Pokušaj ponovo.\n\nGreška je bila: „% s”"
 	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
+	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Cilj sinkronizacije se ne može promijeniti iz sljedećeg razloga: %s\n\nAko se problem ne može riješiti, možda ćeš najprije morati izbrisati tvoje podatke, slijedeći ove upute:\n\n%s"
 	],
 	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
-		"Da bi Joplin mogao sinkronizirati, najprije se mora nadograditi cilj sinkronizacije. Postupak može potrajati nekoliko minuta, a nakon toga se program mora ponovo pokrenuti. Za nastavljanje pritisni poveznicu."
+		"Da bi Joplin mogao sinkronizirati, najprije nadogradi cilj sinkronizacije. Postupak može potrajati nekoliko minuta, a nakon toga se aplikacija mora ponovo pokrenuti. Za nastavljanje pritisni poveznicu."
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Cilj sinkronizacije se mora nadograditi. Nastavi pritiskom na ovaj naslov."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Nedostaje lozinka za sinkronizaciju."
@@ -4324,10 +5158,10 @@
 		"Cilj za sinkronizaciju. Svaki cilj sinkronizacije može imati dodatne parametre koji se zovu `sync.NUM.NAME` (niže dolje dokumentirani)."
 	],
 	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
-		"Web klijent ne podržava prihvaćanje šifriranih dijeljenih bilježnica. Prebaci se na program za desktop ili mobitel prije prihvaćanja dijeljenja.\n\nGreška: „%s“"
+		"Web klijent ne podržava prihvaćanje šifriranih dijeljenih bilježnica. Prebaci se na aplikaciju za desktop ili mobitel prije prihvaćanja dijeljenja.\n\nGreška: „%s“"
 	],
 	"The Web Clipper needs your authorisation to access your data.": [
-		"Web Clipper treba tvoju autorizaciju za pristup podacima."
+		"Web Clipper treba tvoju autorizaciju za pristup tvojim podacima."
 	],
 	"The web clipper service cannot be enabled in this instance of Joplin.": [
 		"Web Clipper usluga se ne može aktiviranati u ovoj Joplin instanci."
@@ -4343,6 +5177,9 @@
 	],
 	"Theme": [
 		"Tema"
+	],
+	"Themes, notebook sort order": [
+		"Teme, redoslijed bilježnica"
 	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"Trenutačno nema bilježaka. Stvori bilješku pritiskom na gumb (+)."
@@ -4362,11 +5199,20 @@
 	"There was an error downloading this attachment:": [
 		"Došlo je do greške prilikom preuzimanja ovog privitka:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
-		"Ovie se elementi nisu uspjeli sinkronizirati, ali su označeni kao „zanemareno“. Neće prouzročiti pojavljivanje upozorenja o sinkronizaciji, ali se i dalje ne sinkroniziraju. Za ukidanje zanemarivanja, klikni „Pokušaj ponovo“."
+		"Ove se stavke nisu uspjele sinkronizirati, ali su označene kao „zanemareno“. Neće prouzročiti pojavljivanje upozorenja o sinkronizaciji, ali se i dalje ne sinkroniziraju. Za ukidanje zanemarivanja klikni „Pokušaj ponovo“."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
-		"Ovi će elementi ostati na uređaju, ali se neće prenijeti na cilj sinkronizacije. Za pronalaženje ovih elemenata, traži naslov ili ID (gore prikazan u zagradama)."
+		"Ove će stavke ostati na uređaju, ali se neće prenijeti na cilj sinkronizacije. Za pronalaženje ovih stavki, traži naslov ili ID (gore prikazan u zagradama)."
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		"Ovi dodaci proširuju mogućnosti Markdown označivanja s dodatnim funkcijama. Imaj na umu da, iako ove funkcije mogu biti korisne, one nisu dio standardnog Markdown označavanja i stoga će većina njih raditi samo u Joplinu. Uz to, neki od njih su *nekompatibilni* s WYSIWYG uređivačem. Ako u tom uređivaču otvoriš bilješku koja koristi jedan od ovih dodataka, izgubit ćeš formatiranje dodatka. Kompatibilnost dodataka s WYSIWYG uređivačem je naznačena dolje."
@@ -4381,7 +5227,25 @@
 		"Ovaj privitak još nije preuzet ili dešifriran"
 	],
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
-		"Ovaj ključ za autorizaciju je potreban samo za dozvoljavanje drugim programima da pristupe Joplinu."
+		"Ovaj token autorizacije je potreban samo za dozvoljavanje drugim aplikacijama da pristupe Joplinu."
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
 	],
 	"This drawing may have unsaved changes.": [
 		"Ovaj crtež možda sadrži nespremljene promjene."
@@ -4389,8 +5253,14 @@
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
 		"Ova je funkcija standardno deaktivirana. Moraš je ručno aktivirati uključivanjem opcije „Aktiviraj rukom pisanu transkripciju“."
 	],
+	"This feature is only available for PDF files.": [
+		"Ova je funkcija dostupna samo za PDF datoteke."
+	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
 		"Ova je funkcija dostupna samo na Joplin Cloudu i Joplin Serveru."
+	],
+	"This file could not be opened: %s": [
+		"Ova se datoteka nije mogla otvoriti: %s"
 	],
 	"This image type is not supported by the recognition system.": [
 		"Sustav za prepoznavanje ne podržava ovu vrstu slike."
@@ -4398,12 +5268,33 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Ovo je napredni alat za prikaz privitaka koji su povezani s tvojim bilješkama. Pazi što brišeš, jer se nakon brisanja ne mogu obnoviti."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
-		"",
-		"",
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"Ova je Joplin Server Business instanca licencirana samo za %d korisnika.",
+		"Ova je Joplin Server Business instanca licencirana samo za %d korisnika.",
+		"Ova je Joplin Server Business instanca licencirana samo za %d korisnika."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Ova je povezana stavka izbrisana."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4415,6 +5306,9 @@
 		"Nije bilo moguće duplicirati ovu bilješku: %s",
 		"Nije bilo moguće duplicirati ove bilješke: %s",
 		"Nije bilo moguće duplicirati ove bilješke: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"Nije bilo moguće premjestiti ovu bilješku: %s",
@@ -4428,43 +5322,55 @@
 		"Ova je blješka promijenjena:"
 	],
 	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
-		"Ova bilješka nema sadržaj. Pritisni „%s” za prebacivanje na uređivač i uredi bilješku."
+		"Ova bilješka nema sadržaj. Pritisni „%s” za uključivanje uređivača i uredi bilješku."
 	],
 	"This note has no history": [
 		"Ova bilješka nema povijest"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"Ova se bilješka trenutačno sprema. Pokušaj ponovo za trenutak."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"Ova je bilješka šifrirana i ne može se koristiti s UI chatom."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Ova je bilješka u HTML formatu. Za jednostavnije uređivanje pretvori je u Markdown format."
 	],
-	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
 		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"Ova bilježnica sadrži datoteke koje su specifične za Windows. Za maksimalnu kompatibilnost, razmisli o uvozu bilježnice iz Windowsa."
 	],
 	"This plugin doesn't support %s.": [
 		"Ovaj dodatak ne podržava %s."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"Ovaj pružatelj šalje podatke s tvog uređaja. Uključi „Dopusti eksterne pružatelje UI-ja” u „Postavke → UI”."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
 		"Ovaj uređivač formatiranog teksta ima poneka ograničenja i bilo bi dobro poznati ih prije upotrebe."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"Ovaj se odjeljak otvara na vlastitom ekranu i usklađen je s naslovom odjeljka."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
 		"Ova usluga omogućuje komunikaciju proširenja preglednika s Joplinom. Kad je aktiviraš, možda ćeš u vatrozidu morati dozvoliti Joplinu pristup određenom priključku."
 	],
 	"This subfolder of the trash has no notes.": [
 		"Ova podmapa smeća nema bilježaka."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Ova se bijela ploča nije mogla učitati"
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Ovo će omogućiti Joplinu da radi u pozadini. Preporučujemo aktivirati ovu postavku. Time se bilješke neprestano sinkroniziraju, što smanjuje broj konflikata."
@@ -4473,10 +5379,10 @@
 		"Ovo će otvoriti novi prozor. Želiš li spremiti tvoje trenutačne promjene?"
 	],
 	"This will permanently delete all items in the trash. Continue?": [
-		"Ovo će zauvijek izbrisati sve elemente u smeću. Nastaviti?"
+		"Ovo će zauvijek izbrisati sve stavke u smeću. Nastaviti?"
 	],
 	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
-		"Ovime će se ukloniti bilježnica iz tvoje zbirke i više nećeš imati pristup sadržaju bilježnice. Želiš li nastaviti?"
+		"Ovo će ukloniti bilježnicu iz tvoje zbirke i više nećeš imati pristup sadržaju bilježnice. Želiš li nastaviti?"
 	],
 	"Time format": [
 		"Format vremena"
@@ -4487,8 +5393,14 @@
 	"Title": [
 		"Naslov"
 	],
+	"Title (A-Z)": [
+		"Naslov (A-Z)"
+	],
+	"Title (Z-A)": [
+		"Naslov (Z-A)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"Za pristup svojim kodovima za oporavak unesi autentifikacijski kod ili svoju lozinku."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
 		"Za sinkronizaciju Joplina s Dropboxom slijedi sljedeće korake:"
@@ -4512,10 +5424,13 @@
 		"Za brisanje: %d"
 	],
 	"To enter command line mode, press \":\"": [
-		"Za otvaranje naredbenog retka, pritisni tipku dvotočke (:)"
+		"Za otvaranje naredbenog retka pritisni tipku dvotočke (:)"
 	],
 	"To exit command line mode, press ESCAPE": [
-		"Za zatvaranje naredbenog retka, pritisni tipku ESCAPE"
+		"Za zatvaranje naredbenog retka pritisni tipku ESCAPE"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
 	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Za ručno razvrstavanje bilježaka, redoslijed se mora promijeniti u „%s” u izborniku „%s” > „%s”"
@@ -4529,8 +5444,14 @@
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Za ponovno dešifriranje ovih elemenata, pokreni `e2ee decrypt --retry-failed-items`"
 	],
+	"To switch the profile, the app is going to restart.": [
+		"Za prebacivanje na jedan drugi profil će se aplikacija ponovo pokrenuti."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
-		"Za ispravan rad programa potrebne su sljedeće dozvole. Aktiviraj ih u postavkama mobitela, u Aplikacije > Joplin > Dozvole"
+		"Za ispravan rad aplikacije potrebne su sljedeće dozvole. Aktiviraj ih u postavkama mobitela, u Aplikacije > Joplin > Dozvole"
 	],
 	"to-do": [
 		"zadatak"
@@ -4541,6 +5462,9 @@
 	"to-do: %s": [
 		"zadatak: %s"
 	],
+	"Toggle AI Chat": [
+		"Uključi/Isključi UI chat"
+	],
 	"Toggle all notebooks": [
 		"Uključi/Isključi sve bilježnice"
 	],
@@ -4548,7 +5472,7 @@
 		"Uključi/Isključi komentar"
 	],
 	"Toggle development tools": [
-		"Uključi/isključi alate za razvoj"
+		"Uključi/Isključi alate za razvoj"
 	],
 	"Toggle editor layout": [
 		"Uključi/Isključi raspored uređivača"
@@ -4590,10 +5514,13 @@
 		"Uključi/Isključi polje redoslijeda"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"Uključi/Isključi bijelu ploču / Markdown prikaz"
 	],
 	"Token has been copied to the clipboard!": [
 		"Ključ je kopiran u međuspremnik!"
+	],
+	"Tool not found: %s": [
+		"Alat nije pronađen: %s"
 	],
 	"Toolbar": [
 		"Alatna traka"
@@ -4602,7 +5529,7 @@
 		"Alati"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"Alati i usluge koji su dostupni umjetnoj inteligenciji. UI agenti mogu koristiti ove alate putem chat ploče s bilješkama ili Joplinovim MCP serverom (ako je aktiviran)."
 	],
 	"Total Size": [
 		"Ukupna veličina"
@@ -4617,7 +5544,7 @@
 		"Pokušaj ponovo"
 	],
 	"TYPE": [
-		""
+		"VRSTA"
 	],
 	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
 		"Upiši `help [command]` za više informacija o naredbi ili `help all` za sve informacije o korištenju naredbi."
@@ -4626,7 +5553,7 @@
 		"Za informacije o korištenju upiši `joplin help`."
 	],
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
-		"Prijeđi na bilješku upisom naslova bilješke ili dijela sadržaja bilješke. Alternativno koristi znak „#” s imenom oznake ili „@” s imenom bilježnice. Traži naredbe pomoću „:”."
+		"Prijeđi na bilješku upisom naslova bilješke ili dijela sadržaja bilješke. Alternativno koristi znak „#” s imenom oznake ili „@” s imenom bilježnice. Ili traži naredbe pomoću dvotočke (:)."
 	],
 	"Type a note title to search for it.": [
 		"Upiši naslov bilješke da bi je tražio/la."
@@ -4635,10 +5562,10 @@
 		"Vrsta: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"Tipografija, provjera pravopisa, raspored"
 	],
 	"Unable to access the recording file.": [
-		""
+		"Nije moguće pristupiti datoteci snimanja."
 	],
 	"Unable to edit resource of type %s": [
 		"Nije moguće urediti resurs vrste %s"
@@ -4650,7 +5577,7 @@
 		"Nije moguće dijeliti podatke bilješke. Razlog: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"Nije dostupno na ovoj platformi"
 	],
 	"Unchecked": [
 		"Neoznačeno"
@@ -4662,7 +5589,7 @@
 		"Poništi"
 	],
 	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
-		"Deinstaliraj i ponovo instaliraj program. Najprije izradi sigurnosnu kopiju izvozom svih tvojih bilježaka kao JEX iz programa za desktop."
+		"Deinstaliraj i ponovo instaliraj aplikaciju. Najprije izradi sigurnosnu kopiju izvozom svih tvojih bilježaka kao JEX iz desktop aplikacije."
 	],
 	"Unknown": [
 		"Nepoznato"
@@ -4674,13 +5601,19 @@
 		"Nepoznata zastavica: %s"
 	],
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
-		"Preuzeta je nepoznata vrsta elementa – nadogradi Joplin na najnoviju verziju"
+		"Preuzeta je nepoznata vrsta stavki – nadogradi Joplin na najnoviju verziju"
 	],
 	"Unknown platform": [
 		"Nepoznata platforma"
 	],
-	"Unlock": [
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"Nepoznata veličina"
+	],
+	"Unlock": [
+		"Otključaj"
 	],
 	"Unordered list": [
 		"Neporedan popis"
@@ -4694,6 +5627,12 @@
 	"Unpublish note": [
 		"Poništi objavljivanje bilješke"
 	],
+	"Unpublish notebook": [
+		"Poništi objavljivanje bilješke"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Uklanja objavu bilješke s Joplin Servera ili Joplin Clouda"
+	],
 	"Unshare": [
 		"Prestani dijeliti"
 	],
@@ -4702,6 +5641,9 @@
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"Prestati dijeliti ovu bilježnicu? Primalac više neće imati pristup sadržaju bilježnice."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Nepodržan sufiks datoteke. Očekivan: %s"
 	],
 	"Unsupported image type: %s": [
 		"Nepodržana vrsta slike: %s"
@@ -4713,22 +5655,22 @@
 		"Nepodržana poveznica ili poruka: %s.\nGreška: %s"
 	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"Nepodržani format javnog ključa. Provjeri je li Joplin aktualiziran na najnoviju verziju i pokušaj ponovo."
 	],
 	"Untitled": [
 		"Bez naslova"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Aktualiziraj"
 	],
 	"Update available": [
-		"Postoji nova verzija"
+		"Dostupna je nova verzija"
 	],
 	"Update it from Google Play": [
-		""
+		"Aktualiziraj iz Google Playa"
+	],
+	"Update it from the App Store": [
+		"Aktualiziraj iz App Storea"
 	],
 	"Update later": [
 		"Aktualiziraj kasnije"
@@ -4742,14 +5684,20 @@
 	"Updated": [
 		"Aktualizirano"
 	],
+	"Updated %s block": [
+		"Aktualiziran %s blok"
+	],
 	"updated date": [
 		"datum aktualiziranja"
 	],
 	"Updated local items: %d.": [
-		"Aktualizirani lokalni elementi: %d."
+		"Aktualizirane lokalne stavke: %d."
+	],
+	"Updated note": [
+		"Aktualizirana bilješka"
 	],
 	"Updated remote items: %d.": [
-		"Aktualizirani eksterni elementi: %d."
+		"Aktualizirane eksterne stavke: %d."
 	],
 	"Updated: ": [
 		"Aktualizirano: "
@@ -4766,10 +5714,16 @@
 	"Upgrade": [
 		"Nadogradi"
 	],
+	"Upgrade key": [
+		"Nadogradi ključ"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"Nadogradi cilj sinkronizacije na najnoviju verziju."
 	],
 	"Upgrade to 100 GB": [
+		"Nadogradi na 100 GB"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
 	],
 	"Upload photo": [
@@ -4782,10 +5736,13 @@
 		"Korištenje: %s"
 	],
 	"Use biometrics to secure access to the app": [
-		"Koristi biometrijske podatke za osiguravanje pristupa programu"
+		"Koristi biometrijske podatke za osiguravanje pristupa aplikaciji"
 	],
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"Koristi format proširenog popisa. Format je ID, NOTE_COUNT (broj bilježaka, za bilježnicu), DATE (datum), TODO_CHECKED (provjereni zadaci, za zadatke), TITLE (naslov)"
+	],
+	"Use own sort order": [
+		"Koristi vlastiti redoslijed razvrstavanja"
 	],
 	"Use spell checker": [
 		"Koristi provjeru pravopisa"
@@ -4799,20 +5756,23 @@
 	"Use the legacy Markdown editor": [
 		"Koristi stari Markdown uređivač"
 	],
+	"Use this title": [
+		""
+	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Koristi ovo za ponovnu izgradnju popisa rezultata pretrage, ako postoji problem s pretragom. Ovisno o broju bilježaka, može potrajati."
 	],
 	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
-		"Koristi svoje biometrijske podatke za osiguravanje pristupa tvom programu. To možeš postaviti i kasnije u postavkama."
+		"Koristi svoje biometrijske podatke za osiguravanje pristupa tvojoj aplikaciji. To možeš postaviti i kasnije u postavkama."
 	],
 	"Used": [
-		""
+		"Korišteno"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
 		"Koristi se za većinu teksta u markdown uređivaču. Ako se ne pronađe, koristi se generički font proporcijalne širine."
 	],
 	"Used where a fixed width font is needed to lay out text legibly (e.g. tables, checkboxes, code). If not found, a generic monospace (fixed width) font is used.": [
-		"Koristi se za tekst fiksne širine (npr. tablice, označiva polja, programski kod). Ako se ne pronađe, koristi se generički font fiksne širine."
+		"Koristi se za tekst fiksne širine (npr. tablice, označiva polja, programerski kod). Ako se ne pronađe, koristi se generički font fiksne širine."
 	],
 	"User deletions": [
 		"Brisanja korisnika"
@@ -4824,9 +5784,12 @@
 		"Ispravno"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"Vektorsko pretraživanje nije dostupno na ovoj platformi"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"Vektorsko pretraživanje nije dostupno na ovoj platformi (sqlite-vec proširenje nije učitano)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
@@ -4834,6 +5797,9 @@
 	],
 	"View": [
 		"Prikaz"
+	],
+	"View mode": [
+		"Modus prikaza"
 	],
 	"View OCR text": [
 		"Prikaži OCR tekst"
@@ -4845,13 +5811,19 @@
 		"Prikaži ih sada"
 	],
 	"Viewer": [
-		"Preglednik"
+		"Prikazivač"
 	],
 	"Viewer and Rich Text Editor font family": [
-		"Obitelj fontova preglednika i uređivača formatiranog teksta"
+		"Obitelj fontova prikazivača i uređivača formatiranog teksta"
 	],
 	"Viewer font size": [
-		"Veličina fonta preglednika"
+		"Veličina fonta prikazivača"
+	],
+	"Viewing": [
+		"Prikazivanje"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4877,8 +5849,14 @@
 	"Warning": [
 		"Upozorenje"
 	],
+	"Warning:": [
+		"Upozorenje:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Upozorenje: za brže izvođenje se ne prikazuju svi resursi (ograničenje: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Imamo sustav za prijavljivanje i uklanjanje problematičnih dodataka."
@@ -4926,16 +5904,25 @@
 		"Prilikom stvaranja novog zadatka:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Kada je aktivirano, dodaci i ugrađene funkcije mogu koristiti UI modele za generiranje ili analizu teksta."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
 		"Kada je aktivirano, traži da se slike u bilješci transkribiraju kvalitetnijom uslugom transkripcije na serveru. Zahtijeva sinkronizaciju s kopijom desktop aplikacije."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Kada je aktivirano, tablice se prikazuju kao interaktivni widget u uređivaču. Deaktiviraj ovo ako želiš uređivati tablice kao običan Markdown."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
-		"Kada je aktivirano, program će pregledati tvoje privitke i iz njih izdvojiti tekst. To omogućuje pretraživanje teksta u tim privicima."
+		"Kada je aktivirano, aplikacija će pregledati tvoje privitke i iz njih izdvojiti tekst. To omogućuje pretraživanje teksta u tim privicima."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"Prozor ne reagira."
@@ -4948,6 +5935,9 @@
 	],
 	"Y": [
 		"D"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"da"
@@ -4968,7 +5958,13 @@
 		"Sada koristiš najnoviju verziju Markdown uređivača."
 	],
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
-		"Koristiš Intelovu verziju Joplina na Apple Silicon procesoru. Preuzmi Apple Silicon verziju za bolju performansu."
+		"Pokrećeš Intelovu verziju Joplina na Apple Silicon procesoru. Preuzmi Apple Silicon verziju za bolju performansu."
+	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Možeš sinkronizirati svoje bilješke pomoću Joplin Clouda, koji također omogućuje pristup specifičnim Joplinovim funkcijama, poput objavljivanja bilježaka ili suradnje na bilježnicama s drugima."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
 	],
 	"You currently have no notebooks.": [
 		"Trenutačno nemaš bilježnica."
@@ -4977,19 +5973,22 @@
 		"Nemaš nijedan instalirani dodatak."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"Imaš nespremljene promjene u oznaci. Želiš li ih odbaciti?"
 	],
 	"You may also type `status` for more information.": [
-		"Za daljnje informacije upiši `status`."
+		"Za daljnje informacije također možeš upisati `status`."
 	],
 	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
 		"Za ponovno šifriranje tvojih podataka koristi dolje navedeni alat, na primjer kad znaš da su neke tvoje bilješke šifrirane zastarjelom metodom šifriranja."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"Mijenjao/la si bilješke dok je zahtjev trajao; izmjene nisu primijenjene. Pokušaj ponovo."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
-		"Neuspjelo povezivanje na Joplin Cloud. Provjeri tvoje podatke prijave i pokušaj ponovo. Greška:"
+		"Neuspjelo povezivanje na Joplin Cloud. Provjeri svoje podatke za prijavu i pokušaj ponovo. Greška:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
 	],
 	"Your account doesn't have access to this feature": [
 		"Tvoj račun nema pristup ovoj funkciji"
@@ -5001,19 +6000,25 @@
 		"Tvoji će se podaci ponovo šifrirati i sinkronizirati."
 	],
 	"Your Joplin Cloud credentials are invalid, please login.": [
-		"Tvoji podaci prijave za Joplin Cloud su neispravni, prijavi se."
+		"Tvoji podaci za prijavu za Joplin Cloud su neispravni, prijavi se."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"Tvoja se glavna lozinka koristi za zaštitu osjetljivih informacija. Posebno se koristi za šifriranje tvojih bilježaka kada je end-to-end šifriranje (E2EE) aktivirano ili za dijeljenje i šifriranje bilježaka s nekim tko ima aktivirano E2EE šifriranje."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"Tvoja će se bilješka poslati konfiguriranom pružatelju UI-ja (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
-		"Tvoja lozinka je potrebna za dešifriranje nekih tvojih podataka."
+		"Tvoja je lozinka potrebna za dešifriranje nekih tvojih podataka."
 	],
 	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
-		"Tvoja lozinka je potrebna za dešifriranje nekih tvojih podataka. Za postavljanje utipkaj `:e2ee decrypt`."
+		"Tvoja je lozinka potrebna za dešifriranje nekih tvojih podataka. Za postavljanje, utipkaj `:e2ee decrypt`."
 	],
 	"Your version: %s": [
 		"Tvoja verzija: %s"
@@ -5025,6 +6030,6 @@
 		"Umanji prikaz"
 	],
 	"— now viewing: %s —": [
-		""
+		"– sada se prikazuje: %s –"
 	]
 }

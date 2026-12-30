@@ -403,6 +403,15 @@ export interface EditorUpdateEvent {
 }
 export type UpdateCallback = (event: EditorUpdateEvent)=> Promise<void>;
 
+export interface EditorInsertTextEvent {
+	/**
+	 * The text to insert, in Markdown format. If your editor edits another format, such as HTML,
+	 * it should convert it, as the built-in Rich Text editor does.
+	 */
+	text: string;
+}
+export type InsertTextCallback = (event: EditorInsertTextEvent)=> Promise<void>;
+
 
 export interface ActivationCheckEvent {
 	handle: ViewHandle;

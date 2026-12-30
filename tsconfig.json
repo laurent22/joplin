@@ -1,6 +1,11 @@
 {
     "compilerOptions": {
 		"module": "commonjs",
+		// TS 6 deprecated node10 resolution. Several deps (sharp, @replit/codemirror-vim, @codemirror/language-data) have
+		// an `exports` map with no types for `require`, so we resolve via `types`/`main` as node10 did.
+		"moduleResolution": "bundler",
+		"resolvePackageJsonExports": false,
+		"noUncheckedSideEffectImports": false,
 		"target": "es2017",
 		"esModuleInterop": true,
 		//"lib": ["es2015", "es2020.string", "dom", "dom.iterable"],

@@ -7,7 +7,7 @@ import bridge from '../services/bridge';
 import restart from '../services/restart';
 import invitationRespond from '@joplin/lib/services/share/invitationRespond';
 import { _ } from '@joplin/lib/locale';
-import { ShareInvitation } from '@joplin/lib/services/share/reducer';
+import { ShareInvitation, StateShare } from '@joplin/lib/services/share/reducer';
 import { MasterKeyEntity } from '@joplin/lib/services/e2ee/types';
 import useAsyncEffect from '@joplin/lib/hooks/useAsyncEffect';
 import { useEffect, useRef, useState } from 'react';
@@ -15,7 +15,7 @@ import Logger from '@joplin/utils/Logger';
 import { AppState } from '../app.reducer';
 import { localSyncInfoFromState } from '@joplin/lib/services/synchronizer/syncInfoUtils';
 import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
-import { showMissingMasterKeyMessage, showUnknownKeyFormatBanner } from '@joplin/lib/services/e2ee/utils';
+import { resolveE2eeEnabledStateConflict, showMissingMasterKeyMessage, showUnknownKeyFormatBanner } from '@joplin/lib/services/e2ee/utils';
 import { noteLockKeyConflictFromState } from '@joplin/lib/services/synchronizer/syncInfoUtils';
 import { NoteLockMigrationStatus } from '@joplin/lib/reducer';
 import { confirmAndSkipNoteLockKeyMigration, notMigratedMessage, withSkippedCount } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
@@ -24,6 +24,10 @@ import { isJoplinOAuthSyncTarget, openSyncSettings } from '@joplin/lib/services/
 import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
 import NavService from '@joplin/lib/services/NavService';
 import { connect } from 'react-redux';
+import { onAllowUnencryptedUploads, onKeepHeldBackChanges, plaintextUploadBannerMessage, PlaintextUploadHeldBackCauses } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
+import { reg } from '@joplin/lib/registry';
+import { dismissPluginSecurityNotice, openPluginSecurityNoticeIssues, pluginSecurityNoticeMessage } from '@joplin/lib/services/plugins/pluginSecurityIssues';
+import { PluginSecurityNotice } from '@joplin/lib/services/plugins/utils/securityIssues';
 
 const logger = Logger.create('WarningBanner');
 
@@ -38,16 +42,22 @@ interface Props {
 	processingShareInvitationResponse: boolean;
 	shareInvitations: ShareInvitation[];
 	hasDisabledSyncItems: boolean;
+	plaintextUploadHeldBackItemIds: string[];
+	plaintextUploadHeldBackCauses: PlaintextUploadHeldBackCauses;
 	showUnknownKeyFormatMessage: boolean;
 	showMissingMasterKeyMessage: boolean;
+	noteLockBulkChangeRunning: boolean;
 	showNoteLockKeyConflictMessage: boolean;
 	noteLockMigrationStatus: NoteLockMigrationStatus|null;
 	mustUpgradeAppMessage: string;
 	syncTargetAppMinVersion: string;
+	mustFixPpk: boolean;
 	shouldSwitchToAppleSiliconVersion: boolean;
 	showInvalidJoplinServerCredential: boolean;
 	syncTargetName: string;
-
+	showReEnableEncryptionBanner: boolean;
+	pluginSecurityNotice: PluginSecurityNotice;
+	pluginSecurityNoticeNeedsRestart: boolean;
 	onShow: ()=> void;
 	onHide: ()=> void;
 	height: number;
@@ -144,14 +154,19 @@ const WarningBanner: React.FC<Props> = props => {
 		await restart();
 	};
 
+	const onRestart = async () => {
+		await Setting.saveAll();
+		await restart();
+	};
+
 	const onDisableSafeModeAndRestart = async () => {
 		Setting.setValue('isSafeMode', false);
 		await Setting.saveAll();
 		await restart();
 	};
 
-	const onInvitationRespond = async (shareUserId: string, folderId: string, masterKey: MasterKeyEntity, accept: boolean) => {
-		await invitationRespond(shareUserId, folderId, masterKey, accept);
+	const onInvitationRespond = async (shareUserId: string, share: StateShare, masterKey: MasterKeyEntity, accept: boolean) => {
+		await invitationRespond(shareUserId, share, masterKey, accept);
 	};
 
 	const showShareInvitationNotification = () => {
@@ -169,15 +184,25 @@ const WarningBanner: React.FC<Props> = props => {
 			_('Disable safe mode and restart'),
 			onDisableSafeModeAndRestart,
 		);
+	} else if (Object.keys(props.pluginSecurityNotice).length) {
+		const message = pluginSecurityNoticeMessage(props.pluginSecurityNotice, props.pluginSecurityNoticeNeedsRestart);
+		const onDetails = () => openPluginSecurityNoticeIssues(props.pluginSecurityNotice);
+		if (props.pluginSecurityNoticeNeedsRestart) {
+			msg = renderNotificationMessage(message, _('Details'), onDetails, _('Restart now'), onRestart);
+		} else {
+			msg = renderNotificationMessage(message, _('Details'), onDetails, _('Dismiss'), dismissPluginSecurityNotice);
+		}
 	} else if (props.hasMissingSyncCredentials) {
 		msg = renderNotificationMessage(
 			_('The synchronisation password is missing.'),
 			_('Set the password'),
 			onViewSyncSettingsScreen,
 		);
+	} else if (props.noteLockBulkChangeRunning) {
+		msg = renderNotificationMessage(_('Applying note lock changes. Please wait…'));
 	} else if (props.noteLockMigrationStatus?.running) {
 		msg = renderNotificationMessage(_('Re-encrypting your locked notes with the synced key. Migration is in progress...'));
-	} else if (props.noteLockMigrationStatus?.failed || props.noteLockMigrationStatus?.awaitingDecryption) {
+	} else if (props.noteLockMigrationStatus?.failed || props.noteLockMigrationStatus?.awaitingDecryption || props.noteLockMigrationStatus?.failedRevisions) {
 		msg = renderNotificationMessage(
 			notMigratedMessage(props.noteLockMigrationStatus),
 			_('Retry'),
@@ -202,6 +227,32 @@ const WarningBanner: React.FC<Props> = props => {
 			_('The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.'),
 			_('Restart and upgrade'),
 			onRestartAndUpgrade,
+		);
+	} else if (props.showReEnableEncryptionBanner) {
+		const resolveE2eeConflict = async (reEnable: boolean) => {
+			await resolveE2eeEnabledStateConflict(EncryptionService.instance(), reEnable, props.dispatch);
+			void reg.scheduleSync(0);
+		};
+		msg = renderNotificationMessage(
+			_('Encryption has been disabled on the sync target.'),
+			_('Keep encryption enabled'),
+			() => resolveE2eeConflict(true),
+			_('Disable encryption'),
+			() => resolveE2eeConflict(false),
+		);
+	} else if (props.mustFixPpk) {
+		msg = renderNotificationMessage(
+			_('Unable to sync: Invalid public-private key pair.'),
+			_('More info'),
+			onViewEncryptionConfigScreen,
+		);
+	} else if (props.plaintextUploadHeldBackItemIds.length) {
+		msg = renderNotificationMessage(
+			plaintextUploadBannerMessage(props.plaintextUploadHeldBackItemIds.length, props.plaintextUploadHeldBackCauses),
+			_('Allow on this device'),
+			() => void onAllowUnencryptedUploads(props.plaintextUploadHeldBackCauses),
+			_('Don\'t upload'),
+			() => void onKeepHeldBackChanges(props.plaintextUploadHeldBackItemIds, props.plaintextUploadHeldBackCauses, props.dispatch),
 		);
 	} else if (props.hasDisabledEncryptionItems) {
 		msg = renderNotificationMessage(
@@ -228,9 +279,9 @@ const WarningBanner: React.FC<Props> = props => {
 		msg = renderNotificationMessage(
 			_('%s (%s) would like to share a notebook with you.', sharer.full_name, sharer.email),
 			_('Accept'),
-			() => onInvitationRespond(invitation.id, invitation.share.folder_id, invitation.master_key, true),
+			() => onInvitationRespond(invitation.id, invitation.share, invitation.master_key, true),
 			_('Reject'),
-			() => onInvitationRespond(invitation.id, invitation.share.folder_id, invitation.master_key, false),
+			() => onInvitationRespond(invitation.id, invitation.share, invitation.master_key, false),
 		);
 	} else if (props.hasDisabledSyncItems) {
 		msg = renderNotificationMessage(
@@ -342,6 +393,8 @@ const mapStateToProps = (state: AppState) => {
 
 	return {
 		hasDisabledSyncItems: state.hasDisabledSyncItems,
+		plaintextUploadHeldBackItemIds: state.plaintextUploadHeldBackItemIds,
+		plaintextUploadHeldBackCauses: state.plaintextUploadHeldBackCauses,
 		hasDisabledEncryptionItems: state.hasDisabledEncryptionItems,
 		showMissingMasterKeyMessage: showMissingMasterKeyMessage(syncInfo, state.notLoadedMasterKeys),
 		showUnknownKeyFormatMessage: showUnknownKeyFormatBanner(syncInfo),
@@ -354,11 +407,16 @@ const mapStateToProps = (state: AppState) => {
 		shareInvitations: state.shareService.shareInvitations,
 		processingShareInvitationResponse: state.shareService.processingShareInvitationResponse,
 		isSafeMode: state.settings.isSafeMode,
+		noteLockBulkChangeRunning: state.noteLockBulkChangeRunning,
 		mustUpgradeAppMessage: state.mustUpgradeAppMessage,
+		mustFixPpk: state.mustFixPpk,
 		syncTargetAppMinVersion: state.mustUpgradeAppMinVersion,
 		showInvalidJoplinServerCredential: isJoplinOAuthSyncTarget(state.settings['sync.target']) && state.mustAuthenticate,
 		syncTargetName: SyncTargetRegistry.idToLabelOrEmpty(state.settings['sync.target']),
+		showReEnableEncryptionBanner: syncInfo.e2ee && state.mustResolveE2eeEnabledConflict,
 		shouldSwitchToAppleSiliconVersion: shim.isAppleSilicon() && shim.isMac() && process.arch !== 'arm64',
+		pluginSecurityNotice: state.settings['plugins.securityNotice'] ?? {},
+		pluginSecurityNoticeNeedsRestart: Object.keys(state.settings['plugins.securityNotice'] ?? {}).some(id => !!state.pluginService.plugins[id]),
 	};
 };
 

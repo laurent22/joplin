@@ -9,6 +9,6 @@ describe("WritableStream", () => {
         stream.write(Buffer.from([0xac]));
         stream.end();
 
-        expect(ontext).toBeCalledWith("€");
+        expect(ontext).toHaveBeenCalledWith("€");
     });
 });

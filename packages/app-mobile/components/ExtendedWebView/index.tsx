@@ -50,6 +50,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 
 	const baseDirectory = props.baseDirectory ?? Setting.value('resourceDir');
 	const baseUrl = `file://${baseDirectory}`;
+	const readAccessUrl = `file://${props.readAccessDirectory ?? baseDirectory}`;
 
 	useEffect(() => {
 		let cancelled = false;
@@ -130,7 +131,7 @@ const ExtendedWebView = (props: Props, ref: Ref<WebViewControl>) => {
 			source={source ? source : { uri: undefined }}
 			setSupportMultipleWindows={true}
 			hideKeyboardAccessoryView={true}
-			allowingReadAccessToURL={baseUrl}
+			allowingReadAccessToURL={readAccessUrl}
 			originWhitelist={['file://*', 'about:srcdoc', './*', 'http://*', 'https://*']}
 			mixedContentMode={props.mixedContentMode}
 			allowFileAccess={true}

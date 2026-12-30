@@ -1,60 +1,122 @@
 {
 	"\"%s\" is missing the required \"%s\" property.": [
-		""
+		"Al \"%s\" mankas la bezonata eco \"%s\"."
 	],
 	"%d card": [
+		"%d karto",
+		"%d kartoj"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
 		"",
 		""
 	],
 	"%d connection": [
+		"%d konekto",
+		"%d konektoj"
+	],
+	"%d day": [
+		"%d tago",
+		"%d tagoj"
+	],
+	"%d edit(s) applied, %d could not be placed automatically.": [
+		"%d redakto(j) aplikita(j), %d ne povis esti aŭtomate lokita(j)."
+	],
+	"%d edit(s) applied.": [
+		"%d redakto(j) aplikita(j)."
+	],
+	"%d GB": [
+		"%d GB"
+	],
+	"%d GB storage space": [
+		"%d GB da stoka spaco"
+	],
+	"%d hour": [
+		"%d horo",
+		"%d horoj"
+	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
 		"",
 		""
 	],
-	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
-	],
-	"%d edit(s) applied.": [
-		""
-	],
-	"%d GB": [
-		""
-	],
-	"%d GB storage space": [
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
 		""
 	],
 	"%d MB": [
-		""
+		"%d MB"
 	],
-	"%d note matches this pattern. Delete it?": [
+	"%d MB per note or attachment": [
+		"%d MB por noto aŭ aldonaĵo"
+	],
+	"%d minute": [
+		"%d minuto",
+		"%d minutoj"
+	],
+	"%d note history version of a locked note could not be migrated.": [
 		"",
 		""
 	],
+	"%d note in notebook": [
+		"%d noto en notlibro",
+		"%d notoj en notlibro"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"%d noto kongruas kun ĉi tiu ŝablono. Ĉu forigi ĝin?",
+		"%d notoj kongruas kun ĉi tiu ŝablono. Ĉu forigi ilin?"
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"%d noto estos definitive forigita. Ĉu daŭrigi?",
+		"%d notoj estos definitive forigitaj. Ĉu daŭrigi?"
+	],
 	"%d photo(s) taken": [
-		""
+		"%d foto(j) farita(j)"
 	],
 	"%d sections found": [
-		""
+		"%d sekcioj trovitaj"
 	],
 	"%s": [
-		""
+		"%s"
+	],
+	"%s %s (%s, %s)": [
+		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
-		""
+		"%s (%s) ne povis esti alŝutita: %s"
 	],
 	"%s (%s) would like to share a notebook with you.": [
-		""
+		"%s (%s) volas kunhavigi notlibron kun vi."
+	],
+	"%s (%s): %s": [
+		"%s (%s): %s"
 	],
 	"%s (Beta)": [
-		""
+		"%s (Beta)"
 	],
 	"%s (pre-release)": [
 		"%s (antaŭeldono)"
 	],
 	"%s - Copy": [
-		"%s - Kopii"
+		"%s - Kopio"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
-		""
+		"%s / %s"
+	],
+	"%s / %s / %s": [
+		"%s / %s / %s"
 	],
 	"%s = %s": [
 		"%s = %s"
@@ -63,31 +125,64 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s aldonita al ilobreto"
+	],
+	"%s cannot be greater than %s": [
+		"%s ne povas esti pli granda ol %s"
 	],
 	"%s cannot be less than %s": [
+		"%s ne povas esti malpli granda ol %s"
+	],
+	"%s from %s": [
+		"%s el %s"
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
 		""
 	],
 	"%s input / %s output tokens used.": [
-		""
+		"%s enigaj / %s eligaj ĵetonoj uzitaj."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
-		""
+		"%s ne estas optimumigita por sinkronigi multajn malgrandajn dosierojn, do via komenca sinkronigo estos malrapida."
+	],
+	"%s moved down": [
+		"%s movita malsupren"
 	],
 	"%s moved up": [
-		""
+		"%s movita supren"
 	],
 	"%s must be a valid whole number": [
-		""
+		"%s devas esti valida entjero"
+	],
+	"%s removed from toolbar": [
+		"%s forigita de ilobreto"
 	],
 	"%s tab opened": [
+		"%s langeto malfermita"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
 		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
+	],
+	"%s: %d": [
+		"%s: %d"
+	],
+	"%s: %d note": [
+		"%s: %d noto",
+		"%s: %d notoj"
 	],
 	"%s: %d/%d": [
 		"%s: %d/%d"
 	],
 	"%s: %s": [
 		"%s: %s"
+	],
+	"%s: Missing password.": [
+		"%s: Pasvorto mankas."
 	],
 	"&Edit": [
 		"&Redakti"
@@ -96,79 +191,110 @@
 		"&Dosiero"
 	],
 	"&Go": [
-		""
+		"&Iri"
 	],
 	"&Help": [
 		"&Helpo"
+	],
+	"&Note": [
+		"&Noto"
 	],
 	"&Tools": [
 		"&Ilaro"
 	],
 	"&View": [
-		"&Monti"
+		"&Vido"
+	],
+	"&Window": [
+		"&Fenestro"
 	],
 	"(%s)": [
-		""
+		"(%s)"
+	],
+	"(Cancelled)": [
+		"(Nuligita)"
 	],
 	"(empty — double-click to edit)": [
-		""
+		"(malplena — duoble alklaku por redakti)"
 	],
 	"(empty)": [
-		""
+		"(malplena)"
 	],
 	"(In plugin: %s)": [
-		""
+		"(En kromprogramo: %s)"
 	],
 	"(level %d)": [
-		""
+		"(nivelo %d)"
+	],
+	"(no message)": [
+		"(neniu mesaĝo)"
+	],
+	"(no title)": [
+		"(sen titolo)"
 	],
 	"(None)": [
-		""
+		"(Neniu)"
 	],
 	"(Read-only)": [
-		""
+		"(Nurlegebla)"
+	],
+	"(untitled)": [
+		"(sentitola)"
 	],
 	"(wysiwyg: %s)": [
+		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
 		""
 	],
 	"(You may disable this prompt in the options)": [
-		""
+		"(Vi povas malŝalti ĉi tiun demandon en la opcioj)"
 	],
 	"+ Group": [
-		""
+		"+ Grupo"
 	],
 	"+ Text": [
-		""
+		"+ Teksto"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
-		""
+		"- Fotilo: por permesi foti kaj alkroĉi la bildon al noto."
 	],
 	"- Location: to allow attaching geo-location information to a note.": [
-		""
+		"- Loko: por permesi alkroĉi geolokajn informojn al noto."
 	],
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
-		""
+		"- Stokado: por permesi alkroĉi dosierojn al notoj kaj ebligi sinkronigon de la dosiersistemo."
+	],
+	"1 day": [
+		"%d tago",
+		"%d tagoj"
 	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"14-taga senpaga provperiodo. Nuligu iam ajn dum la provperiodo kaj vi ne devos pagi."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
-		""
+		"<tag-command> povas esti \"add\", \"remove\", \"list\" aŭ \"notetags\" por atribui aŭ forigi [tag] de [note], por listigi notojn asociitajn kun [tag], aŭ por listigi etikedojn asociitajn kun [note]. La komando `tag list` povas esti uzata por listigi ĉiujn etikedojn (uzu -l por la longa opcio)."
 	],
 	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
-		""
+		"<todo-command> povas esti aŭ \"toggle\" aŭ \"clear\". Uzu \"toggle\" por ŝanĝi la donitan taskon inter plenumita kaj neplenumita stato (se la celo estas ordinara noto, ĝi estos konvertita al tasko). Uzu \"clear\" por rekonverti la taskon al ordinara noto."
 	],
 	"[None]": [
-		""
+		"[Neniu]"
 	],
 	"A brief description of the image:": [
-		""
+		"Mallonga priskribo de la bildo:"
 	],
 	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
+		"Perkome disigita listo de vortoj. Ĝi povas esti uzata por nekutimaj vortoj, por helpi voĉtajpadon ĝuste literumi ilin."
+	],
+	"A new update (%s) is available": [
+		"Nova ĝisdatigo (%s) estas disponebla"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
-		""
+		"Tutsistema klavkombino kiu ŝaltas aŭ kaŝas la fenestron de Joplin. Ĝi funkcias eĉ kiam Joplin ne estas fokusita. Ekzemplo: CommandOrControl+Shift+J. Lasu malplena por malŝalti."
 	],
 	"A3": [
 		"A3"
@@ -180,240 +306,336 @@
 		"A5"
 	],
 	"ABC musical notation: Options": [
-		""
+		"ABC-muziknotacio: Opcioj"
 	],
 	"About": [
-		""
+		"Pri"
 	],
 	"About Joplin": [
 		"Pri Joplin"
 	],
 	"accelerator": [
-		""
+		"klavkombino"
 	],
 	"Accelerator \"%s\" is not valid.": [
-		""
+		"Klavkombino \"%s\" ne validas."
 	],
 	"Accelerator \"%s\" is used for \"%s\" and \"%s\" commands. This may lead to unexpected behaviour.": [
-		""
+		"Klavkombino \"%s\" estas uzata por la komandoj \"%s\" kaj \"%s\". Tio povas kaŭzi neatenditan konduton."
 	],
 	"Accept": [
-		""
+		"Akcepti"
 	],
 	"Accepted invitations": [
-		""
+		"Akceptitaj invitoj"
+	],
+	"Accepted: Notebook %s from %s": [
+		"Akceptita: notlibro %s de %s"
 	],
 	"Accepting share...": [
-		""
+		"Akceptante kunhavigon..."
 	],
 	"Access denied: Please check your username and password": [
-		""
+		"Aliro rifuzita: Bonvolu kontroli vian uzantnomon kaj pasvorton"
 	],
 	"Access denied: Please re-enter your password and/or username": [
-		""
+		"Aliro rifuzita: Bonvolu reenigi vian pasvorton kaj/aŭ uzantnomon"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"Aliru viajn notojn per ajna retumilo ĉe %s."
 	],
 	"Accessible": [
-		""
+		"Alirebla"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"Alirebla reĝimo konservas pliajn informojn, ebligante krei alireblajn PDF-ojn. Ĝi pliigas la datumbazan grandecon je proksimume 10–20 KB por paĝo."
 	],
 	"Account": [
-		""
+		"Konto"
+	],
+	"Account information": [
+		"Kontinformoj"
 	],
 	"Account type": [
-		""
+		"Kontotipo"
+	],
+	"Action": [
+		"Ago"
+	],
+	"Actions": [
+		"Agoj"
 	],
 	"Active": [
 		"Aktiva"
 	],
 	"Actual Size": [
-		""
+		"Fakta grandeco"
+	],
+	"Add a group": [
+		"Aldoni grupon"
 	],
 	"Add a text card": [
-		""
+		"Aldoni tekstkarton"
 	],
 	"Add body": [
 		"Aldoni korpon"
 	],
 	"Add column": [
-		""
+		"Aldoni kolumnon"
+	],
+	"Add new": [
+		"Aldoni novan"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Aldoni noton al blanktabulo..."
 	],
 	"Add or remove tags:": [
 		"Aldoni aŭ forigi etikedojn:"
 	],
 	"Add recipient:": [
-		""
+		"Aldoni ricevonton:"
+	],
+	"Add row": [
+		"Aldoni vicon"
+	],
+	"Add tags:": [
+		"Aldoni etikedojn:"
 	],
 	"Add title": [
 		"Aldoni titolon"
 	],
 	"Add to dictionary": [
-		""
+		"Aldoni al vortaro"
+	],
+	"Add to note": [
+		"Aldoni al noto"
 	],
 	"Added %d word": [
-		"",
-		""
+		"Aldonis %d vorton",
+		"Aldonis %d vortojn"
+	],
+	"Added new: %s": [
+		"Aldonis novan: %s"
 	],
 	"Added tag: %s": [
-		"",
-		""
+		"Aldonis etikedon: %s",
+		"Aldonis etikedojn: %s"
 	],
 	"Adds tag": [
-		""
+		"Aldonas etikedon"
 	],
 	"Admin": [
-		""
+		"Administranto"
 	],
 	"Admin dashboard": [
-		""
+		"Administra panelo"
 	],
 	"Advanced options": [
 		"Altnivelaj opcioj"
 	],
+	"Advanced settings": [
+		"Altnivelaj agordoj"
+	],
+	"Advanced tools": [
+		"Altnivelaj iloj"
+	],
 	"AI": [
-		""
+		"AI"
 	],
 	"AI Chat": [
-		""
+		"AI-babilejo"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"AI-funkcioj estas malŝaltitaj. Ŝaltu ilin en Agordoj → AI."
+	],
+	"AI is disabled": [
+		"AI estas malŝaltita"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"AI funkcias en reduktkvalita reĝimo — la monata kvoto estas superita. Kreditoj repleniĝas laŭ ruliĝanta 30-taga periodo, aŭ vi povas"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"AI-uzado superis vian monatan kvoton — respondoj uzas reduktkvalitan modelon. Kreditoj repleniĝas laŭ ruliĝanta 30-taga periodo. Aĉetu pli ĉe %s."
 	],
 	"all": [
-		""
+		"ĉiuj"
 	],
 	"All data, including notes, notebooks and tags will be permanently deleted.": [
-		""
+		"Ĉiuj datumoj, inkluzive notojn, notlibrojn kaj etikedojn, estos definitive forigitaj."
 	],
 	"All item sync failures have been marked as \"ignored\".": [
-		""
+		"Ĉiuj sinkronigaj malsukcesoj de eroj estas markitaj kiel \"ignorataj\"."
 	],
 	"All notes": [
 		"Ĉiuj notoj"
 	],
 	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
-		""
+		"Ĉiuj notoj asociitaj kun ĉi tiu etikedo restos, sed la etikedo estos forigita de ĉiuj notoj."
 	],
 	"All potential ports are in use - please report the issue at %s": [
-		""
+		"Ĉiuj eblaj pordoj estas uzataj — bonvolu raporti la problemon ĉe %s"
 	],
 	"All shared folders:": [
-		""
+		"Ĉiuj kunhavigitaj dosierujoj:"
+	],
+	"Allow creating notebooks": [
+		"Permesi kreadon de notlibroj"
+	],
+	"Allow creating notes": [
+		"Permesi kreadon de notoj"
 	],
 	"Allow editing tags on notes": [
-		""
+		"Permesi redaktadon de etikedoj en notoj"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"Permesi redaktadon de la nuna noto (nur en babileja panelo)"
+	],
+	"Allow listing notebooks": [
+		"Permesi listigi notlibrojn"
 	],
 	"Allow listing tags": [
+		"Permesi listigi etikedojn"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"Permesi legi bildojn"
+	],
+	"Allow reading notes": [
+		"Permesi legi notojn"
 	],
 	"Allow remote AI providers": [
-		""
+		"Permesi forajn AI-provizantojn"
+	],
+	"Allow searching notes": [
+		"Permesi serĉi notojn"
 	],
 	"Allow semantic search of notes": [
+		"Permesi semantikan serĉon de notoj"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"Permesi movi notojn al rubujo"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Permesi ĝisdatigi notojn"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
-		""
+		"Permesas sencimigi porteblajn kromprogramojn. Vidu %s por detaloj."
 	],
 	"Already have an account? Log in": [
-		""
+		"Ĉu vi jam havas konton? Ensalutu"
 	],
 	"Also displays unset and hidden config variables.": [
-		""
+		"Ankaŭ montras neagorditajn kaj kaŝitajn agordajn variablojn."
+	],
+	"Also publish linked notes": [
+		"Ankaŭ publikigi ligitajn notojn"
+	],
+	"Alternative instance ID: %s": [
+		"Alternativa instanca ID: %s"
 	],
 	"Always": [
 		"Ĉiam"
 	],
+	"Always ask": [
+		"Ĉiam demandi"
+	],
 	"Always open %s files without asking.": [
-		""
+		"Ĉiam malfermi %s-dosierojn sen demandi."
+	],
+	"Always resize": [
+		"Ĉiam regrandigi"
 	],
 	"Ambiguous notebook \"%s\". Please use notebook id instead - press \"ti\" to see the short notebook id or use $b for current selected notebook": [
-		""
+		"Ambigua notlibro \"%s\". Bonvolu uzi la notlibran ID anstataŭe — premu \"ti\" por vidi la mallongan notlibran ID aŭ uzu $b por la nun elektita notlibro"
 	],
 	"Ambiguous notebook \"%s\". Please use short notebook id instead - press \"ti\" to see the short notebook id": [
-		""
+		"Ambigua notlibro \"%s\". Bonvolu uzi la mallongan notlibran ID anstataŭe — premu \"ti\" por vidi la mallongan notlibran ID"
 	],
 	"An autosaved drawing was found. Attach a copy of it to the note?": [
-		""
+		"Aŭtomate konservita desegnaĵo estis trovita. Ĉu alkroĉi kopion de ĝi al la noto?"
 	],
 	"An error occurred: %s": [
-		""
+		"Okazis eraro: %s"
 	],
 	"An update is available, do you want to download it now?": [
-		""
+		"Ĝisdatigo estas disponebla. Ĉu vi volas elŝuti ĝin nun?"
 	],
 	"Android API level: %d": [
-		""
+		"Android-API-nivelo: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
-		""
+		"Ĉiu retpoŝto sendita al ĉi tiu adreso estos konvertita al noto kaj aldonita al via kolekto. La noto estos konservita en la notlibro Enirkesto"
 	],
 	"API key": [
-		""
+		"API-ŝlosilo"
 	],
 	"Appearance": [
-		""
+		"Aspekto"
 	],
 	"Application": [
 		"Aplikaĵo"
 	],
+	"Applications": [
+		"Aplikaĵoj"
+	],
 	"Apply": [
 		"Apliki"
 	],
-	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+	"Applying note lock changes. Please wait…": [
 		""
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		"Ĉu vi certas, ke vi volas restarigi la defaŭltan ilobretan aranĝon?\nTio ne povas esti malfarita."
 	],
 	"Are you sure you want to delete all history for this note? This cannot be undone.": [
-		""
+		"Ĉu vi certas, ke vi volas forigi la tutan historion de ĉi tiu noto? Tio ne povas esti malfarita."
 	],
 	"Are you sure you want to renew the authorisation token?": [
-		""
+		"Ĉu vi certas, ke vi volas renovigi la rajtigan ĵetonon?"
 	],
 	"Are you sure you want to return to the default layout? The current layout configuration will be lost.": [
-		""
+		"Ĉu vi certas, ke vi volas reveni al la defaŭlta aranĝo? La nuna aranĝa agordo estos perdita."
 	],
 	"Arguments:": [
-		""
+		"Argumentoj:"
 	],
 	"Aritim Dark": [
-		""
+		"Aritim Dark"
+	],
+	"Arrow at source": [
+		"Sago ĉe fonto"
 	],
 	"Arrow at target": [
-		""
+		"Sago ĉe celo"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"Demandu pri ĉi tiu noto aŭ petu ŝanĝon…"
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"Demandu pri ĉi tiu noto aŭ petu ŝanĝojn. Unue elektu tekston en la redaktilo por limigi la peton al tiu elekto."
 	],
 	"Associated tags:": [
-		""
+		"Asociitaj etikedoj:"
 	],
 	"At present, Joplin Web can only be open in one tab at a time. Please close the other instance of Joplin.": [
-		""
+		"Nuntempe Joplin Web povas esti malfermita nur en unu langeto samtempe. Bonvolu fermi la alian ekzempleron de Joplin."
+	],
+	"Attach": [
+		"Alkroĉi"
 	],
 	"Attach file": [
 		"Aldoni dosieron"
@@ -425,118 +647,148 @@
 		"Aldoni..."
 	],
 	"Attaches the given file to the note.": [
-		""
+		"Alkroĉas la donitan dosieron al la noto."
+	],
+	"attachment": [
+		"aldonaĵo"
+	],
+	"Attachment": [
+		"Aldonaĵo"
+	],
+	"Attachment conflict: \"%s\"": [
+		"Konflikto de aldonaĵo: \"%s\""
 	],
 	"Attachment download behaviour": [
-		""
+		"Konduto de elŝutado de aldonaĵoj"
+	],
+	"Attachment: %s. Size: %s": [
+		"Aldonaĵo: %s. Grandeco: %s"
+	],
+	"Attachments": [
+		"Aldonaĵoj"
 	],
 	"Attachments that could not be downloaded": [
-		""
+		"Aldonaĵoj kiuj ne povis esti elŝutitaj"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"Atentu: Post restarigo de via pasvorto ne plu eblos malĉifri datumojn ĉifritajn per via nuna pasvorto. Ĉiuj ĉifritaj kunhavigitaj notlibroj ankaŭ ĉesos esti kunhavigitaj, do bonvolu peti la posedanton de la notlibro kunhavigi ĝin kun vi denove."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
-		""
+		"Atentu: Se vi ŝanĝas ĉi tiun lokon, certigu ke vi kopias vian tutan enhavon tien antaŭ sinkronigo, alie ĉiuj dosieroj estos forigitaj! Vidu la Oftajn Demandojn por pliaj detaloj: %s"
 	],
 	"Authentication was not completed (did not receive an authentication token).": [
-		""
+		"Aŭtentigo ne estis kompletigita (aŭtentiga ĵetono ne estis ricevita)."
 	],
 	"Authorisation required": [
-		""
+		"Rajtigo bezonata"
 	],
 	"Authorisation token:": [
-		""
+		"Rajtiga ĵetono:"
 	],
 	"Authorise": [
-		""
+		"Rajtigi"
 	],
 	"Auto": [
 		"Aŭtomata"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
-		""
+		"Aŭtomate aldoni malŝaltitajn kontojn por forigo"
 	],
 	"Auto-format Markdown in the Rich Text Editor": [
-		""
+		"Aŭtomate formati Markdown-on en la Riĉteksta Redaktilo"
 	],
 	"Auto-pair braces, parentheses, quotations, etc.": [
-		""
+		"Aŭtomate parigi krampojn, rondajn krampojn, citilojn ktp."
 	],
 	"Autocomplete Markdown and HTML": [
-		""
+		"Aŭtomate kompletigi Markdown-on kaj HTML-on"
+	],
+	"Automatically check for updates": [
+		"Aŭtomate kontroli ĝisdatigojn"
 	],
 	"Automatically delete notes in the trash after a number of days": [
+		"Aŭtomate forigi notojn el la rubujo post certa nombro da tagoj"
+	],
+	"Automatically merge non-conflicting note changes": [
 		""
 	],
 	"Automatically switch theme to match system theme": [
-		""
+		"Aŭtomate ŝanĝi etoson por kongrui kun la sistema etoso"
+	],
+	"Available": [
+		"Disponebla"
 	],
 	"Back": [
 		"Reen"
 	],
 	"Back to %s": [
-		""
+		"Reen al %s"
 	],
 	"Base URL": [
-		""
+		"Baza URL"
 	],
 	"Basic": [
-		""
+		"Baza"
 	],
 	"Beta": [
-		""
+		"Beta"
 	],
 	"Bidirectional": [
-		""
+		"Dudirekta"
 	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"Fakturata ĉiujare (%s por uzanto jare respektive)."
 	],
 	"Block code": [
+		"Bloka kodo"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
 		""
 	],
 	"Bold": [
 		"Grasa"
 	],
 	"Browse all plugins": [
-		""
+		"Foliumi ĉiujn kromprogramojn"
 	],
 	"Browse...": [
-		"Esplori..."
+		"Foliumi..."
 	],
 	"Built-in": [
-		""
+		"Enkonstruita"
 	],
 	"Bulleted List": [
-		""
+		"Bula listo"
 	],
 	"buy more credits": [
-		""
+		"aĉeti pli da kreditoj"
 	],
 	"by %s": [
-		""
+		"de %s"
 	],
 	"by word": [
-		""
+		"laŭ vorto"
 	],
 	"Camera": [
-		""
+		"Fotilo"
+	],
+	"Can Share": [
+		"Povas kunhavigi"
 	],
 	"Can view": [
-		""
+		"Povas vidi"
 	],
 	"Can view and edit": [
-		""
+		"Povas vidi kaj redakti"
 	],
 	"Cancel": [
 		"Nuligi"
 	],
+	"Cancelling background synchronisation... Please wait.": [
+		"Nuligante fonan sinkronigon... Bonvolu atendi."
+	],
 	"Cancelling will discard the recording. This cannot be undone. Are you sure you want to proceed?": [
-		""
+		"Nuligo forĵetos la registraĵon. Tio ne povas esti malfarita. Ĉu vi certas, ke vi volas daŭrigi?"
 	],
 	"Cancelling...": [
 		"Nuligante..."
@@ -547,194 +799,305 @@
 	"Cannot access %s": [
 		"Ne eblas atingi %s"
 	],
+	"Cannot change a locked note": [
+		"Ne eblas ŝanĝi ŝlositan noton"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"Ne eblas ŝanĝi ŝlositan noton dum la seanco estas ŝlosita"
 	],
 	"Cannot change encrypted item": [
-		""
+		"Ne eblas ŝanĝi ĉifritan eron"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Ne eblas konverti ŝlositan noton: \"%s\""
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"Ne eblas konverti nurlegeblan eron: \"%s\""
 	],
 	"Cannot copy note to \"%s\" notebook": [
-		""
+		"Ne eblas kopii noton al notlibro \"%s\""
+	],
+	"Cannot create a new note: %s": [
+		"Ne eblas krei novan noton: %s"
 	],
 	"Cannot find \"%s\".": [
 		"Ne eblas trovi \"%s\"."
 	],
+	"Cannot find: \"%s\"": [
+		"Ne eblas trovi: \"%s\""
+	],
 	"Cannot initialise synchroniser.": [
-		""
+		"Ne eblas pravalorizi sinkronigilon."
 	],
 	"Cannot load \"%s\" module for format \"%s\" and output \"%s\"": [
-		""
+		"Ne eblas ŝargi modulon \"%s\" por formato \"%s\" kaj eligo \"%s\""
 	],
 	"Cannot load \"%s\" module for format \"%s\" and target \"%s\"": [
-		""
+		"Ne eblas ŝargi modulon \"%s\" por formato \"%s\" kaj celo \"%s\""
+	],
+	"Cannot move note to \"%s\" notebook": [
+		"Ne eblas movi noton al notlibro \"%s\""
 	],
 	"Cannot move notebook to this location": [
-		""
+		"Ne eblas movi notlibron al ĉi tiu loko"
 	],
 	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
-		""
+		"Ne eblas refreŝigi la ĵetonon: aŭtentigaj datumoj mankas. Rekomenci la sinkronigon eble solvos la problemon."
 	],
 	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
-		""
+		"Ne eblas konservi %s \"%s\", ĉar ĝi estas pli granda ol la permesita limo (%s)"
 	],
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
-		""
+		"Ne eblas konservi %s \"%s\", ĉar tio superus la totalan permesitan grandecon (%s) por ĉi tiu konto"
+	],
+	"Cannot share": [
+		"Ne eblas kunhavigi"
 	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
+		"Ne eblas kunhavigi ĉifritan notlibron kun ricevonto %s, ĉar tiu ne ŝaltis ĉifradon de fino al fino. Tion eblas fari en la ekrano Agordo > Ĉifrado."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
 		""
 	],
 	"Case sensitive": [
-		""
+		"Usklecodistinga"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"Iuj Markdown-formatoj nun estas defaŭlte bildigitaj en la redaktilo. Ekzemple, **grasa** aperos kiel efektive grasa teksto. Vi povas ŝanĝi ĉi tiun konduton en la sekcio \"Redaktilo\" de Agordoj."
 	],
 	"Change application layout": [
-		""
+		"Ŝanĝi aplikaĵan aranĝon"
+	],
+	"Change language": [
+		"Ŝanĝi lingvon"
+	],
+	"Change master password": [
+		"Ŝanĝi ĉefan pasvorton"
+	],
+	"Change note lock password": [
+		"Ŝanĝi pasvorton de notŝloso"
+	],
+	"Change ratio": [
+		"Ŝanĝi proporcion"
 	],
 	"Change shortcut for \"%s\"": [
+		"Ŝanĝi klavkombinon por \"%s\""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
 		""
 	],
 	"Characters": [
-		""
+		"Signoj"
 	],
 	"Characters excluding spaces": [
-		""
+		"Signoj sen spacoj"
+	],
+	"Chat message": [
+		"Babileja mesaĝo"
 	],
 	"Chat provider": [
-		""
+		"Babileja provizanto"
+	],
+	"Check": [
+		"Kontroli"
 	],
 	"Check elements to display in the toolbar": [
-		""
+		"Marku elementojn montrendajn en la ilobreto"
+	],
+	"Check for updates": [
+		"Kontroli ĝisdatigojn"
 	],
 	"Check for updates...": [
-		"Kontrolu ĝisdatigojn..."
+		"Kontroli ĝisdatigojn..."
 	],
 	"Check synchronisation configuration": [
+		"Kontroli sinkronigan agordon"
+	],
+	"Check the fingerprint before sharing.": [
 		""
 	],
 	"Checkbox": [
 		"Markobutono"
 	],
+	"Checkbox completion": [
+		"Kompletigo de markobutono"
+	],
+	"Checkbox list": [
+		"Markobutona listo"
+	],
+	"Checked": [
+		"Markita"
+	],
+	"Checking...": [
+		"Nuligante..."
+	],
 	"Checking... Please wait.": [
 		"Kontrolante... Atendu."
 	],
 	"Chinese/Japanese/Korean characters": [
-		""
+		"Ĉinaj/japanaj/koreaj signoj"
 	],
 	"Choose an option": [
 		"Elekti opcion"
 	],
 	"Chrome Web Store": [
-		""
+		"Chrome Web Store"
 	],
 	"Clear": [
-		"Klariĝi"
+		"Vakigi"
 	],
 	"Clear alarm": [
 		"Forigi alarmon"
 	],
+	"Clear search": [
+		"Vakigi serĉon"
+	],
 	"Clears the console output.": [
-		""
+		"Vakigas la konzolan eligon."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
-		""
+		"Alklaku \"%s\" por restaŭri la noton. Ĝi estos kopiita en la notlibron nomatan \"%s\". La nuna versio de la noto ne estos anstataŭigita aŭ modifita."
 	],
 	"Click \"start\" to attach a new voice memo to the note.": [
-		""
+		"Alklaku \"start\" por alkroĉi novan voĉregistron al la noto."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"Alklaku la okulikonon en la ilobreto por ŝanĝi al la Markdown-redaktilo kaj permane ripari la JSON-on."
+	],
+	"Click to add tags...": [
+		"Alklaku por aldoni etikedojn..."
+	],
+	"Client ID: %s": [
+		"Klienta ID: %s"
 	],
 	"close": [
-		""
+		"fermi"
 	],
 	"Close": [
-		""
+		"Fermi"
+	],
+	"Close dialog": [
+		"Fermi dialogon"
+	],
+	"Close dropdown": [
+		"Fermi falmenuon"
 	],
 	"Close side menu": [
-		""
+		"Fermi flankan menuon"
 	],
 	"Close the application, then delete your profile in \"%s\", and start the application again. Make sure you create a backup first by exporting all your notes as JEX.": [
-		""
+		"Fermu la aplikaĵon, poste forigu vian profilon en \"%s\" kaj restartigu la aplikaĵon. Certigu, ke vi unue kreas sekurkopion eksportante ĉiujn viajn notojn kiel JEX."
 	],
 	"Close Window": [
-		"Fermi Fenestron"
+		"Fermi fenestron"
 	],
 	"Closing session...": [
-		""
+		"Fermante seancon..."
 	],
 	"Cmd-click to open": [
-		""
+		"Cmd-alklaku por malfermi"
 	],
 	"Cmd-click to open: %s": [
-		""
+		"Cmd-alklaku por malfermi: %s"
 	],
 	"Code": [
 		"Kodo"
 	],
 	"Code Block": [
-		""
+		"Kodbloko"
+	],
+	"Code View": [
+		"Kodvido"
+	],
+	"Collaborate on a notebook with others": [
+		"Kunlabori pri notlibro kun aliaj"
+	],
+	"Collaborate on notebooks with others": [
+		"Kunlabori pri notlibroj kun aliaj"
+	],
+	"Collapse all notebooks": [
+		"Maletendi ĉiujn notlibrojn"
+	],
+	"Collapse title": [
+		"Maletendi titolon"
 	],
 	"Collapsed": [
-		""
+		"Maletendita"
 	],
 	"Coming alarms": [
-		""
+		"Venontaj alarmoj"
 	],
 	"Comma-separated list of paths to directories to load the certificates from, or path to individual cert files. For example: /my/cert_dir, /other/custom.pem. Note that if you make changes to the TLS settings, you must save your changes before clicking on \"Check synchronisation configuration\".": [
-		""
+		"Perkome disigita listo de vojoj al dosierujoj el kiuj ŝargi la atestilojn, aŭ vojo al unuopaj atestildosieroj. Ekzemple: /my/cert_dir, /other/custom.pem. Notu, ke se vi ŝanĝas la TLS-agordojn, vi devas konservi viajn ŝanĝojn antaŭ alklaki \"Kontroli sinkronigan agordon\"."
 	],
 	"command": [
-		""
+		"komando"
 	],
 	"Command": [
-		""
+		"Komando"
 	],
 	"COMMAND": [
-		""
+		"KOMANDO"
 	],
 	"Command palette": [
-		""
+		"Komanda paletro"
 	],
 	"Command palette...": [
-		""
+		"Komanda paletro..."
 	],
 	"Commands: `add`, `remove`, `list`, `delete`, `accept`, `leave`, and `reject`.": [
-		""
+		"Komandoj: `add`, `remove`, `list`, `delete`, `accept`, `leave` kaj `reject`."
+	],
+	"Compact": [
+		"Kompakta"
+	],
+	"Complete": [
+		"Kompletigi"
+	],
+	"Complete to-do": [
+		"Plenumi taskon"
+	],
+	"Completed": [
+		"Kompletigita"
 	],
 	"Completed decryption.": [
-		""
+		"Malĉifrado kompletigita."
 	],
 	"Completed with warnings:\n%s": [
-		""
+		"Kompletigita kun avertoj:\n%s"
+	],
+	"Completed: %s (%s)": [
+		"Kompletigita: %s (%s)"
 	],
 	"completion date": [
-		""
+		"kompletiga dato"
 	],
 	"Compress old changes": [
-		""
+		"Densigi malnovajn ŝanĝojn"
 	],
 	"Configuration": [
 		"Agordoj"
 	],
 	"Configured keyboard shortcuts:": [
-		""
+		"Agorditaj klavkombinoj:"
 	],
 	"Configures the size of scrollbars used in the app.": [
-		""
+		"Agordas la grandecon de rulumskaloj uzataj en la aplikaĵo."
 	],
 	"Confirm": [
 		"Konfirmi"
 	],
 	"Confirm credentials": [
-		""
+		"Konfirmi legitimilojn"
 	],
 	"Confirm password cannot be empty": [
-		"Konfimi pasvorton ne eblas esti malplena"
+		"La konfirma pasvorto ne povas esti malplena"
 	],
 	"Confirm password:": [
 		"Konfirmi pasvorton:"
+	],
+	"Confirmation": [
+		"Konfirmo"
 	],
 	"Conflicted: %d": [
 		"Konfliktita: %d"
@@ -742,23 +1105,45 @@
 	"Conflicts": [
 		"Konfliktoj"
 	],
+	"Conflicts (attachments)": [
+		"Konfliktoj (aldonaĵoj)"
+	],
 	"Connect using your organisation account": [
+		"Konekti per via organiza konto"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
 		""
 	],
 	"Consolidated billing": [
-		""
+		"Unuigita fakturado"
+	],
+	"Contains %d note": [
+		"Enhavas %d noton",
+		"Enhavas %d notojn"
+	],
+	"Content provided by %s": [
+		"Enhavo liverita de %s"
+	],
+	"Content provided by: %s": [
+		"Enhavo liverita de: %s"
 	],
 	"Continue": [
-		""
+		"Daŭrigi"
 	],
 	"Continue?": [
-		""
+		"Ĉu daŭrigi?"
 	],
 	"Control character": [
-		""
+		"Stirsigno"
+	],
+	"Convert it": [
+		"Konverti ĝin"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"Konverti ĉi tiun karton al Joplin-noto"
+	],
+	"Convert to Markdown": [
+		"Konverti al Markdown"
 	],
 	"Convert to note": [
 		"Konverti al noto"
@@ -766,77 +1151,147 @@
 	"Convert to todo": [
 		"Konverti al tasko"
 	],
+	"Converting speech to text...": [
+		"Konvertante parolon al teksto..."
+	],
 	"Copies a Markdown link to this attachment": [
-		""
+		"Kopias Markdown-ligilon al ĉi tiu aldonaĵo"
 	],
 	"Copy": [
 		"Kopii"
 	],
 	"Copy dev mode command to clipboard": [
-		""
+		"Kopii komandon de programista reĝimo al tondujo"
+	],
+	"Copy external link": [
+		"Kopii eksteran ligilon"
+	],
+	"Copy image": [
+		"Kopii bildon"
 	],
 	"Copy Link Address": [
-		""
+		"Kopii ligiladreson"
+	],
+	"Copy link to website": [
+		"Kopii ligilon al retejo"
 	],
 	"Copy Markdown link": [
-		""
+		"Kopii Markdown-ligilon"
 	],
 	"Copy path to clipboard": [
-		""
+		"Kopii vojon al tondujo"
+	],
+	"Copy Shareable Link": [
+		"Kopii kunhavigeblan ligilon",
+		"Kopii kunhavigeblajn ligilojn"
 	],
 	"Copy to clipboard": [
-		""
+		"Kopii al tondujo"
 	],
 	"Copy token": [
 		"Kopii ĵetonon"
 	],
+	"Copy version info": [
+		"Kopii versiinformojn"
+	],
 	"Could not authorise application:\n\n%s\n\nPlease try again.": [
-		""
+		"Ne eblis rajtigi la aplikaĵon:\n\n%s\n\nBonvolu reprovi."
 	],
 	"Could not connect to Joplin Server. Please check the Synchronisation options in the config screen. Full error was:\n\n%s": [
-		""
+		"Ne eblis konekti al Joplin Server. Bonvolu kontroli la Sinkronigajn opciojn en la agorda ekrano. La plena eraro estis:\n\n%s"
 	],
 	"Could not connect to plugin repository.": [
+		"Ne eblis konekti al la deponejo de kromprogramoj."
+	],
+	"Could not convert notes to Markdown: %s": [
+		"Ne eblis konverti notojn al Markdown: %s"
+	],
+	"Could not delete conversation.": [
 		""
 	],
 	"Could not export notes: %s": [
-		""
+		"Ne eblis eksporti notojn: %s"
 	],
 	"Could not install plugin: %s": [
-		""
+		"Ne eblis instali kromprogramon: %s"
 	],
 	"Could not respond to the invitation. Please try again, or check with the notebook owner if they are still sharing it.\n\nThe error was: \"%s\"": [
-		""
+		"Ne eblis respondi al la invito. Bonvolu reprovi aŭ kontroli kun la posedanto de la notlibro, ĉu ĝi ankoraŭ estas kunhavigata.\n\nLa eraro estis: \"%s\""
+	],
+	"Could not switch profile: %s": [
+		"Ne eblis ŝanĝi profilon: %s"
 	],
 	"Could not upgrade master key: %s": [
-		""
+		"Ne eblis ĝisdatigi ĉefan ŝlosilon: %s"
 	],
 	"Could not verify the share status of this notebook - aborting. Please try again when you are connected to the internet.": [
-		""
+		"Ne eblis kontroli la kunhavigan staton de ĉi tiu notlibro — ĉesigante. Bonvolu reprovi kiam vi estas konektita al Interreto."
+	],
+	"Could not verify your identity: %s": [
+		"Ne eblis kontroli vian identecon: %s"
+	],
+	"Create": [
+		"Krei"
+	],
+	"Create a new notebook under a parent notebook.": [
+		"Krei novan notlibron sub gepatra notlibro."
 	],
 	"Create a notebook": [
 		"Krei notlibron"
 	],
 	"Create accessible document": [
-		""
+		"Krei alireblan dokumenton"
+	],
+	"Create new notebook": [
+		"Krei novan notlibron"
+	],
+	"Create new profile...": [
+		"Krei novan profilon..."
+	],
+	"Create note": [
+		"Krei noton"
+	],
+	"Create notebook": [
+		"Krei notlibron"
+	],
+	"Create user": [
+		"Krei uzanton"
+	],
+	"Create whiteboard": [
+		"Krei blanktabulon"
 	],
 	"Created": [
 		"Kreita"
 	],
 	"created date": [
-		"dato kreita"
+		"kreodato"
 	],
 	"Created local items: %d.": [
-		""
+		"Kreitaj lokaj eroj: %d."
+	],
+	"Created locally": [
+		"Kreita loke"
+	],
+	"Created note: %s": [
+		"Kreita noto: %s"
+	],
+	"Created notebook: %s": [
+		"Kreita notlibro: %s"
 	],
 	"Created remote items: %d.": [
-		""
+		"Kreitaj foraj eroj: %d."
+	],
+	"Created: ": [
+		"Kreita: "
 	],
 	"Created: %d.": [
 		"Kreita: %d."
 	],
 	"Created: %s": [
 		"Kreita: %s"
+	],
+	"Creates a new note with an attachment of type %s": [
+		"Kreas novan noton kun aldonaĵo de tipo %s"
 	],
 	"Creates a new note.": [
 		"Kreas novan noton."
@@ -847,38 +1302,53 @@
 	"Creates a new to-do.": [
 		"Kreas novan taskon."
 	],
+	"Creating new note...": [
+		"Kreante novan noton..."
+	],
+	"Creating new to-do...": [
+		"Kreante novan taskon..."
+	],
+	"Creating note \"%s\"...": [
+		"Kreante noton \"%s\"..."
+	],
+	"Creating note.": [
+		"Kreante noton."
+	],
 	"Creating report...": [
-		""
+		"Kreante raporton..."
 	],
 	"Ctrl-click to open": [
-		""
+		"Ctrl-alklaku por malfermi"
 	],
 	"Ctrl-click to open: %s": [
-		""
+		"Ctrl-alklaku por malfermi: %s"
 	],
 	"current match": [
-		""
+		"nuna kongruo"
+	],
+	"Current password": [
+		"Nuna pasvorto"
 	],
 	"Current version is up-to-date.": [
-		""
+		"La nuna versio estas ĝisdata."
 	],
 	"custom order": [
-		""
+		"propra ordo"
 	],
 	"Custom order": [
-		""
+		"Propra ordo"
 	],
 	"Custom stylesheet for Joplin-wide app styles": [
-		""
+		"Propra stilfolio por tutaplikaj stiloj de Joplin"
 	],
 	"Custom stylesheet for rendered Markdown": [
-		""
+		"Propra stilfolio por bildigita Markdown"
 	],
 	"Custom TLS certificates": [
-		""
+		"Propraj TLS-atestiloj"
 	],
 	"Customise the note publishing banner": [
-		""
+		"Agordi la rubandon de notpublikigo"
 	],
 	"Cut": [
 		"Eltondi"
@@ -886,35 +1356,41 @@
 	"Dark": [
 		"Malhela"
 	],
-	"Dashboard": [
+	"Darker highlights show the words that differ.": [
 		""
+	],
+	"Dashboard": [
+		"Panelo"
 	],
 	"Date": [
-		""
+		"Dato"
 	],
 	"Date format": [
-		"Data formato"
+		"Datoformo"
 	],
 	"days": [
 		"tagoj"
 	],
 	"Decrease indent level": [
-		""
+		"Malpliigi enŝovnivelon"
 	],
 	"Decrypted items: %d": [
-		""
+		"Malĉifritaj eroj: %d"
 	],
 	"Decrypted items: %s / %s": [
-		""
+		"Malĉifritaj eroj: %s / %s"
 	],
 	"Decrypting items: %d/%d": [
-		""
+		"Malĉifrante erojn: %d/%d"
+	],
+	"Default": [
+		"Defaŭlta"
 	],
 	"Default title to use for documents created by the scanner.": [
-		""
+		"Defaŭlta titolo uzenda por dokumentoj kreitaj de la skanilo."
 	],
 	"Default view / edit state": [
-		""
+		"Defaŭlta stato de vido / redakto"
 	],
 	"Default: %s": [
 		"Defaŭlto: %s"
@@ -922,194 +1398,314 @@
 	"Delete": [
 		"Forigi"
 	],
+	"Delete attachment": [
+		"Forigi aldonaĵon"
+	],
+	"Delete attachment \"%s\"?": [
+		"Ĉu forigi aldonaĵon \"%s\"?"
+	],
+	"Delete column": [
+		"Forigi kolumnon"
+	],
 	"Delete expired sessions": [
-		""
+		"Forigi eksvalidiĝintajn seancojn"
+	],
+	"Delete expired tokens": [
+		"Forigi eksvalidiĝintajn ĵetonojn"
+	],
+	"Delete history": [
+		"Forigi historion"
+	],
+	"Delete line": [
+		"Forigi linion"
 	],
 	"Delete local data and re-download from sync target": [
-		""
+		"Forigi lokajn datumojn kaj reelŝuti de sinkroniga celo"
+	],
+	"Delete note": [
+		"Forigi noton"
+	],
+	"Delete notebook": [
+		"Forigi notlibron"
+	],
+	"Delete plugin \"%s\"?": [
+		"Ĉu forigi kromprogramon \"%s\"?"
+	],
+	"Delete profile \"%s\"": [
+		"Forigi profilon \"%s\""
+	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"Ĉu forigi profilon \"%s\"?\n\nĈiuj datumoj, inkluzive notojn, notlibrojn kaj etikedojn, estos definitive forigitaj."
+	],
+	"Delete row": [
+		"Forigi vicon"
+	],
+	"Delete selected notes": [
+		"Forigi elektitajn notojn"
+	],
+	"Delete tag \"%s\"?": [
+		"Ĉu forigi etikedon \"%s\"?"
 	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
-		""
+		"Ĉu forigi la notlibron Enirkesto?\n\nSe vi forigas la enirkestan notlibron, retpoŝtoj ĵus senditaj al ĝi eble perdiĝos."
 	],
 	"Delete this invitation? The recipient will no longer have access to this shared notebook.": [
-		""
+		"Ĉu forigi ĉi tiun inviton? La ricevonto ne plu havos aliron al ĉi tiu kunhavigita notlibro."
+	],
+	"Delete this profile?": [
+		"Ĉu forigi ĉi tiun profilon?"
+	],
+	"Deleted": [
+		"Forigita"
 	],
 	"Deleted local items: %d.": [
-		""
+		"Forigitaj lokaj eroj: %d."
+	],
+	"Deleted note": [
+		"Forigita noto"
 	],
 	"Deleted remote items: %d.": [
-		""
+		"Forigitaj foraj eroj: %d."
 	],
 	"Deletes notes permanently, skipping the trash.": [
-		""
+		"Definitive forigas notojn, preterlasante la rubujon."
 	],
 	"Deletes the given notebook.": [
-		""
+		"Forigas la donitan notlibron."
 	],
 	"Deletes the notebook without asking for confirmation.": [
-		"Forigi la notlibron sen peti konfirmon."
+		"Forigas la notlibron sen peti konfirmon."
 	],
 	"Deletes the notes matching <note-pattern>.": [
-		""
+		"Forigas la notojn kongruantajn kun <note-pattern>."
 	],
 	"Deletes the notes without asking for confirmation.": [
-		""
+		"Forigas la notojn sen peti konfirmon."
+	],
+	"Deletes this attachment": [
+		"Forigas ĉi tiun aldonaĵon"
+	],
+	"Deletion log": [
+		"Foriga protokolo"
+	],
+	"Deselect": [
+		"Malelekti"
+	],
+	"Destination format: %s": [
+		"Cela formato: %s"
 	],
 	"Detailed": [
-		""
+		"Detala"
 	],
 	"Dev": [
-		""
+		"Programista"
 	],
 	"Device: %s": [
-		""
+		"Aparato: %s"
 	],
 	"Directory": [
 		"Dosierujo"
 	],
 	"Directory to synchronise with (absolute path)": [
-		""
+		"Dosierujo kun kiu sinkronigi (absoluta vojo)"
+	],
+	"Disable": [
+		"Malŝalti"
+	],
+	"Disable %s": [
+		"Malŝalti %s"
 	],
 	"Disable encryption": [
-		""
+		"Malŝalti ĉifradon"
+	],
+	"Disable it": [
+		"Malŝalti ĝin"
 	],
 	"Disable safe mode and restart": [
-		""
+		"Malŝalti sekuran reĝimon kaj restartigi"
+	],
+	"Disable synchronisation": [
+		"Malŝalti sinkronigon"
 	],
 	"Disable Web Clipper Service": [
-		""
+		"Malŝalti la servon Web Clipper"
 	],
 	"Disabled": [
-		"Malebligita"
+		"Malŝaltita"
+	],
+	"Disabled keys": [
+		"Malŝaltitaj klavoj"
 	],
 	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
-		""
+		"Malŝalti ĉifradon signifas, ke *ĉiuj* viaj notoj kaj aldonaĵoj estos resinkronigitaj kaj senditaj neĉifrite al la sinkroniga celo. Ĉu vi volas daŭrigi?"
 	],
 	"Discard": [
-		""
+		"Forĵeti"
 	],
 	"Discard changes": [
-		""
+		"Forĵeti ŝanĝojn"
 	],
 	"Dismiss": [
-		""
+		"Fermi"
 	],
 	"Displays a geolocation URL for the note.": [
-		""
+		"Montras geolokan URL-on por la noto."
 	],
 	"Displays only the first top <num> notes.": [
-		""
+		"Montras nur la unuajn <num> notojn."
 	],
 	"Displays only the items of the specific type(s). Can be `n` for notes, `t` for to-dos, or `nt` for notes and to-dos (eg. `-tt` would display only the to-dos, while `-tnt` would display notes and to-dos.": [
-		""
+		"Montras nur erojn de la specifa(j) tipo(j). Povas esti `n` por notoj, `t` por taskoj, aŭ `nt` por notoj kaj taskoj (ekz. `-tt` montrus nur la taskojn, dum `-tnt` montrus notojn kaj taskojn."
 	],
 	"Displays summary about the notes and notebooks.": [
-		""
+		"Montras resumon pri la notoj kaj notlibroj."
 	],
 	"Displays the complete information about note.": [
-		""
+		"Montras la kompletajn informojn pri noto."
 	],
 	"Displays the configured keyboard shortcuts.": [
-		""
+		"Montras la agorditajn klavkombinojn."
 	],
 	"Displays the given note.": [
-		""
+		"Montras la donitan noton."
 	],
 	"Displays the notes in the current notebook. Use `ls /` to display the list of notebooks.": [
-		""
+		"Montras la notojn en la nuna notlibro. Uzu `ls /` por montri la liston de notlibroj."
 	],
 	"Displays usage information.": [
-		""
+		"Montras uzinformojn."
 	],
 	"Displays version information": [
-		""
+		"Montras versiinformojn"
+	],
+	"Do it now": [
+		"Fari ĝin nun"
 	],
 	"Do not ask for confirmation.": [
 		"Ne demandi pri konfirmo."
 	],
+	"Do not ask for user confirmation.": [
+		"Ne peti konfirmon de la uzanto."
+	],
 	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
-		""
+		"Ne perdu la pasvorton, ĉar pro sekurecaj kialoj ĉi tio estos la *nura* maniero malĉifri la datumojn! Por ŝalti ĉifradon, bonvolu enigi vian pasvorton sube."
 	],
 	"Document scanner: Title template": [
-		""
+		"Dokumentskanilo: titola ŝablono"
 	],
 	"Don't allow the share recipient to write to the shared notebook. Valid only for the `add` subcommand.": [
-		""
+		"Ne permesi al la ricevonto de la kunhavigo skribi en la kunhavigitan notlibron. Validas nur por la subkomando `add`."
 	],
 	"Don't have an account yet?": [
-		""
+		"Ĉu vi ankoraŭ ne havas konton?"
 	],
 	"Don't show again": [
-		""
+		"Ne montri denove"
 	],
 	"Don't show this message again": [
-		""
+		"Ne montri ĉi tiun mesaĝon denove"
+	],
+	"Donate, website": [
+		"Donaci, retejo"
 	],
 	"Done": [
-		""
+		"Farita"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"Duoble frapetu por malfermi ĉi tiun aldonaĵon. Longe premu por etendi aŭ kolapsigi detalojn."
+	],
+	"Download": [
+		"Elŝuti"
 	],
 	"Download and install the relevant extension for your browser:": [
-		""
+		"Elŝutu kaj instalu la koncernan etendaĵon por via retumilo:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"Elŝutu ĝin de GitHub Releases"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Elŝutu ĝin de la Joplin-Android-deponejo"
+	],
+	"Download it now": [
+		"Elŝuti ĝin nun"
 	],
 	"Downloaded": [
-		""
+		"Elŝutita"
 	],
 	"Downloaded and decrypted": [
-		""
+		"Elŝutita kaj malĉifrita"
 	],
 	"Downloaded and encrypted": [
-		""
+		"Elŝutita kaj ĉifrita"
+	],
+	"Downloading": [
+		"Elŝutante"
+	],
+	"Downloading %s language files...": [
+		"Elŝutante %s-lingvajn dosierojn..."
 	],
 	"Downloading resources...": [
 		"Elŝutante risurcojn..."
 	],
+	"Downloading…": [
+		"Elŝutante…"
+	],
 	"Dracula": [
-		"Drakula"
+		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"Trenu por movi grupon"
 	],
 	"Draw picture": [
-		""
+		"Desegni bildon"
 	],
 	"Drawing": [
-		""
+		"Desegnaĵo"
 	],
 	"Drop notes or files here": [
-		""
+		"Faligu notojn aŭ dosierojn ĉi tien"
 	],
 	"Dropbox": [
 		"Dropbox"
 	],
 	"Dropbox Login": [
-		"Dropbox-salutnomo"
+		"Ensaluto al Dropbox"
 	],
 	"Due": [
-		""
+		"Limdato"
+	],
+	"due date": [
+		"limdato"
 	],
 	"Duplicate": [
 		"Duobligi"
 	],
+	"Duplicate line": [
+		"Duobligi linion"
+	],
+	"Duplicate selected notes": [
+		"Duobligi elektitajn notojn"
+	],
 	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
-		""
+		"Duobligas la notojn kongruantajn kun <note> al [notebook]. Se neniu notlibro estas specifita, la noto estas duobligita en la nuna notlibro."
+	],
+	"Duration: %s": [
+		"Daŭro: %s"
 	],
 	"Edit": [
 		"Redakti"
 	],
 	"Edit as Markdown": [
-		""
+		"Redakti kiel Markdown"
 	],
 	"Edit as Rich Text": [
-		""
+		"Redakti kiel riĉan tekston"
+	],
+	"Edit link": [
+		"Redakti ligilon"
+	],
+	"Edit mode": [
+		"Redakta reĝimo"
 	],
 	"Edit note.": [
 		"Redakti noton."
@@ -1117,185 +1713,236 @@
 	"Edit notebook": [
 		"Redakti notlibron"
 	],
+	"Edit profile": [
+		"Redakti profilon"
+	],
 	"Edit profile configuration...": [
-		""
+		"Redakti profilan agordon..."
+	],
+	"Edit tag": [
+		"Redakti etikedon"
+	],
+	"Editing": [
+		"Redaktado"
+	],
+	"Editor": [
+		"Redaktilo"
+	],
+	"Editor actions": [
+		"Redaktilaj agoj"
 	],
 	"Editor font": [
-		""
+		"Redaktila tiparo"
 	],
 	"Editor font family": [
-		""
+		"Tipara familio de redaktilo"
 	],
 	"Editor font size": [
-		""
+		"Tipara grandeco de redaktilo"
 	],
 	"Editor maximum width": [
-		""
+		"Maksimuma larĝo de redaktilo"
 	],
 	"Editor monospace font family": [
-		""
+		"Monospaca tipara familio de redaktilo"
+	],
+	"Editor: %s": [
+		"Redaktilo: %s"
 	],
 	"Either \"text\" or \"json\"": [
 		"Aŭ \"teksto\" aŭ \"json\""
 	],
 	"Emacs": [
-		""
+		"Emacs"
 	],
 	"Email": [
-		""
+		"Retpoŝto"
+	],
+	"Email to note": [
+		"Retpoŝto al noto"
 	],
 	"Email to Note": [
-		""
+		"Retpoŝto al noto"
 	],
 	"Email To Note, login information": [
-		""
+		"Retpoŝto al noto, ensalutinformoj"
 	],
 	"Emails": [
-		""
+		"Retpoŝtoj"
 	],
 	"Embedding index": [
-		""
+		"Enkorpiga indekso"
 	],
 	"emphasised text": [
-		""
+		"emfazita teksto"
 	],
 	"Empty trash": [
-		""
+		"Malplenigi rubujon"
 	],
 	"Enable": [
-		"Ebligi"
+		"Ŝalti"
+	],
+	"Enable %s": [
+		"Ŝalti %s"
 	],
 	"Enable ++insert++ syntax": [
-		""
+		"Ŝalti sintakson ++insert++"
 	],
 	"Enable ==mark== syntax": [
-		""
+		"Ŝalti sintakson ==mark=="
 	],
 	"Enable ^sup^ syntax": [
-		""
+		"Ŝalti sintakson ^sup^"
 	],
 	"Enable abbreviation syntax": [
-		""
+		"Ŝalti mallongigan sintakson"
+	],
+	"Enable ABC musical notation support": [
+		"Ŝalti subtenon por ABC-muziknotacio"
+	],
+	"Enable AI features": [
+		"Ŝalti AI-funkciojn"
 	],
 	"Enable audio player": [
-		""
+		"Ŝalti sonludilon"
 	],
 	"Enable biometrics authentication?": [
-		""
+		"Ĉu ŝalti biometrian aŭtentigon?"
 	],
 	"Enable deflist syntax": [
-		""
+		"Ŝalti difinlistan sintakson"
 	],
 	"Enable encryption": [
+		"Ŝalti ĉifradon"
+	],
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
 	],
 	"Enable external embeds (e.g. YouTube Videos)": [
-		""
+		"Ŝalti eksterajn enkorpigojn (ekz. YouTube-videojn)"
 	],
 	"Enable file:// URLs for images and videos": [
-		""
+		"Permesi file://-URL-ojn por bildoj kaj videoj"
 	],
 	"Enable footnotes": [
-		"Ebligi piednotojn"
+		"Ŝalti piednotojn"
 	],
 	"Enable Fountain syntax support": [
-		""
+		"Ŝalti subtenon por Fountain-sintakso"
 	],
 	"Enable handwritten transcription": [
-		""
+		"Ŝalti manskriban transskribon"
 	],
 	"Enable HTML-to-Markdown conversion banner": [
-		""
+		"Ŝalti rubandon pri konvertado de HTML al Markdown"
+	],
+	"Enable Linkify": [
+		"Ŝalti Linkify"
 	],
 	"Enable markdown emoji": [
-		""
+		"Ŝalti Markdown-emojiojn"
 	],
 	"Enable math expressions": [
-		""
+		"Ŝalti matematikajn esprimojn"
 	],
 	"Enable MCP server": [
-		""
+		"Ŝalti MCP-servilon"
 	],
 	"Enable Mermaid diagrams support": [
-		""
+		"Ŝalti subtenon por Mermaid-diagramoj"
 	],
 	"Enable multimarkdown table extension": [
-		""
+		"Ŝalti la plurtabelan Markdown-etendaĵon"
 	],
 	"Enable note history": [
-		"Ebligi notan historion"
+		"Ŝalti nothistorion"
 	],
 	"Enable or disable plugins": [
-		""
+		"Ŝalti aŭ malŝalti kromprogramojn"
 	],
 	"Enable PDF viewer": [
-		""
+		"Ŝalti PDF-legilon"
+	],
+	"Enable plugin support": [
+		"Ŝalti subtenon por kromprogramoj"
 	],
 	"Enable soft breaks": [
-		""
+		"Ŝalti molajn linisaltojn"
 	],
 	"Enable spell checking in Markdown editor": [
-		""
+		"Ŝalti literumkontrolon en la Markdown-redaktilo"
 	],
 	"Enable spellcheck in the text editor": [
-		""
+		"Ŝalti literumkontrolon en la tekstredaktilo"
 	],
 	"Enable table of contents extension": [
-		""
+		"Ŝalti enhavtabelan etendaĵon"
 	],
 	"Enable the Markdown toolbar": [
-		""
+		"Ŝalti la Markdown-ilobreton"
 	],
 	"Enable typographer support": [
-		""
+		"Ŝalti tipografian subtenon"
 	],
 	"Enable video player": [
-		""
+		"Ŝalti videoludilon"
 	],
 	"Enable Web Clipper Service": [
-		""
+		"Ŝalti la servon Web Clipper"
 	],
 	"Enable ~sub~ syntax": [
-		""
+		"Ŝalti sintakson ~sub~"
 	],
 	"Enabled": [
-		"Ebligita"
+		"Ŝaltita"
 	],
 	"Enables Markdown list continuation, auto-closing HTML tags, and other markup autocompletions.": [
-		""
+		"Ŝaltas daŭrigon de Markdown-listoj, aŭtomatan fermon de HTML-etikedoj kaj aliajn aŭtomatajn kompletigojn de marklingvo."
 	],
 	"Enables Markdown pattern replacement in the Rich Text Editor. For example, when enabled, typing **bold** creates bold text.": [
-		""
+		"Ŝaltas anstataŭigon de Markdown-ŝablonoj en la Riĉteksta Redaktilo. Ekzemple, kiam ŝaltita, tajpi **grasa** kreas grasan tekston."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"Ŝaltas la defaŭltajn redaktajn operaciojn por notoj kun malfermita AI-babileja panelo. Kiam malŝaltita, la babileja panelo ankoraŭ povas legi la malfermitan noton. Ne validas por MCP."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
-		""
+		"Ŝalti ĉifradon signifas, ke *ĉiuj* viaj notoj kaj aldonaĵoj estos resinkronigitaj kaj senditaj ĉifrite al la sinkroniga celo."
 	],
 	"Encrypted": [
 		"Ĉifrita"
 	],
 	"Encrypted items cannot be modified": [
-		""
-	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
+		"Ĉifritaj eroj ne povas esti modifitaj"
 	],
 	"Encryption": [
 		"Ĉifrado"
 	],
 	"Encryption Config": [
+		"Ĉifrada agordo"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
 		""
 	],
 	"Encryption is: %s": [
-		""
+		"Ĉifrado estas: %s"
+	],
+	"Encryption keys": [
+		"Ĉifradaj ŝlosiloj"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"Ĉifrado antaŭe estis agordita, sed ĉiuj ŝlosiloj estis malŝaltitaj. Por daŭrigi, bonvolu uzi la labortablan aplikaĵon por ŝalti ŝlosilon."
+	],
+	"Encryption:": [
+		"Ĉifrado:"
+	],
+	"End-to-end encryption": [
+		"Ĉifrado de fino al fino"
 	],
 	"Ends voice typing": [
-		""
+		"Finas voĉtajpadon"
 	],
 	"Enter code here": [
 		"Entajpu kodon ĉi tie"
@@ -1303,104 +1950,152 @@
 	"Enter master password:": [
 		"Entajpu ĉefan pasvorton:"
 	],
-	"Enter notebook title": [
-		"Entajpu notlibron titolon"
+	"Enter new password": [
+		"Enigi novan pasvorton"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+	"Enter notebook title": [
+		"Entajpu titolon de notlibro"
+	],
+	"Enter password": [
+		"Enigi pasvorton"
+	],
+	"Enter the code": [
+		"Enigi la kodon"
+	],
+	"Enter the code:": [
+		"Enigu la kodon:"
 	],
 	"Entering selection mode": [
-		""
+		"Enirante elektan reĝimon"
 	],
 	"Enum": [
-		""
+		"Enum"
+	],
+	"Error": [
+		"Eraro"
 	],
 	"Error opening note in editor: %s": [
-		""
+		"Eraro dum malfermo de noto en redaktilo: %s"
 	],
 	"Error starting camera: %s": [
-		""
+		"Eraro dum startigo de fotilo: %s"
 	],
 	"Error. Please check that URL, username, password, etc. are correct and that the sync target is accessible. The reported error was:": [
-		""
+		"Eraro. Bonvolu kontroli, ke URL, uzantnomo, pasvorto ktp. estas ĝustaj kaj ke la sinkroniga celo estas alirebla. La raportita eraro estis:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"Eraro. La testo de la AI-provizanto malsukcesis:"
+	],
+	"Error: %s": [
+		"Eraro: %s"
 	],
 	"Errors only": [
 		"Nur eraroj"
 	],
 	"Evernote Export File (as HTML)": [
-		""
+		"Evernote-eksportdosiero (kiel HTML)"
 	],
 	"Evernote Export File (as Markdown)": [
-		""
+		"Evernote-eksportdosiero (kiel Markdown)"
 	],
 	"Evernote Export Files (Directory, as HTML)": [
-		""
+		"Evernote-eksportdosieroj (dosierujo, kiel HTML)"
 	],
 	"Evernote Export Files (Directory, as Markdown)": [
-		""
+		"Evernote-eksportdosieroj (dosierujo, kiel Markdown)"
 	],
 	"Exits the application.": [
-		"Eliri la aplikaĵon."
+		"Eliras el la aplikaĵo."
 	],
 	"Expand %s": [
-		""
+		"Etendi %s"
+	],
+	"Expand all notebooks": [
+		"Etendi ĉiujn notlibrojn"
+	],
+	"Expand title": [
+		"Etendi titolon"
 	],
 	"Expanded": [
-		""
+		"Etendita"
 	],
 	"Export": [
 		"Eksporti"
 	],
+	"Export all": [
+		"Eksporti ĉion"
+	],
+	"Export all notes as JEX": [
+		"Eksporti ĉiujn notojn kiel JEX"
+	],
 	"Export debug report": [
-		""
+		"Eksporti sencimigan raporton"
 	],
 	"Export Debug Report": [
+		"Eksporti sencimigan raporton"
+	],
+	"Export deletion log": [
+		"Eksporti forigan protokolon"
+	],
+	"Export partially completed: %d of %d notes failed.": [
 		""
+	],
+	"Export profile": [
+		"Eksporti profilon"
 	],
 	"Exported successfully!": [
-		""
+		"Sukcese eksportita!"
+	],
+	"Exporting profile...": [
+		"Eksportante profilon..."
 	],
 	"Exporting to \"%s\" as \"%s\" format. Please wait...": [
-		""
+		"Eksportante al \"%s\" en formato \"%s\". Bonvolu atendi..."
+	],
+	"Exporting...": [
+		"Eksportante..."
 	],
 	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
-		""
+		"Eksportas Joplin-datumojn al la donita vojo. Defaŭlte ĝi eksportos la kompletan datumbazon, inkluzive notlibrojn, notojn, etikedojn kaj risurcojn."
 	],
 	"Exports only the given note.": [
-		""
+		"Eksportas nur la donitan noton."
+	],
+	"Exports only the given notebook.": [
+		"Eksportas nur la donitan notlibron."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Disponigas Joplin-notojn al eksteraj AI-aplikaĵoj (Claude Desktop, Cursor ktp.) per la Model Context Protocol. La servo Web Clipper devas funkcii. Konektitaj AI-iloj povas legi la enhavon de viaj notoj; ĉiu teksto kiun ili ricevas povas esti sendita al la ekstera LLM-provizanto uzata de tiuj iloj."
 	],
 	"Fail-safe": [
-		""
+		"Sekurilo"
 	],
 	"Fail-safe: Do not wipe out local data when sync target is empty (often the result of a misconfiguration or bug)": [
-		""
+		"Sekurilo: Ne forviŝi lokajn datumojn kiam la sinkroniga celo estas malplena (ofte pro misa agordo aŭ programeraro)"
 	],
 	"Fail-safe: Sync was interrupted to prevent data loss, because the sync target is empty or damaged. To override this behaviour disable the fail-safe in the sync settings.": [
-		""
+		"Sekurilo: Sinkronigo estis interrompita por malhelpi datumperdon, ĉar la sinkroniga celo estas malplena aŭ difektita. Por superregi ĉi tiun konduton, malŝaltu la sekurilon en la sinkronigaj agordoj."
 	],
 	"Failed to connect to your account. Please try again.": [
-		""
+		"Malsukcesis konekti al via konto. Bonvolu reprovi."
 	],
 	"Failed to create accessible document: %s": [
+		"Malsukcesis krei alireblan dokumenton: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
 		"Neriparebla eraro:"
 	],
 	"Feature flags": [
-		""
+		"Funkciaj flagoj"
 	],
 	"Fetched items: %d/%d.": [
-		""
+		"Prenitaj eroj: %d/%d."
 	],
 	"Fetching resources: %d/%d": [
-		""
+		"Prenante risurcojn: %d/%d"
 	],
 	"File": [
 		"Dosiero"
@@ -1408,23 +2103,44 @@
 	"File system": [
 		"Dosiera sistemo"
 	],
+	"Filter": [
+		"Filtrilo"
+	],
 	"Filtered by section [%s]": [
+		"Filtrita laŭ sekcio [%s]"
+	],
+	"Find": [
+		"Trovi"
+	],
+	"Find: ": [
+		"Trovi: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
 		""
 	],
 	"Finishes recording": [
-		""
+		"Finas registradon"
 	],
 	"Firefox Extension": [
-		""
+		"Firefox-etendaĵo"
 	],
 	"Fix search index": [
-		""
+		"Ripari serĉindekson"
 	],
 	"Fixing search index...": [
-		""
+		"Riparante serĉindekson..."
 	],
 	"Flip": [
-		""
+		"Renversi"
 	],
 	"Focus": [
 		"Fokusi"
@@ -1436,136 +2152,194 @@
 		"Fokusi titolon"
 	],
 	"Folder \"%s\" is shared with:": [
-		""
+		"Dosierujo \"%s\" estas kunhavigita kun:"
 	],
 	"Follow link": [
+		"Sekvi ligilon"
+	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
 		""
 	],
 	"For debugging purpose only: export your profile to an external SD card.": [
-		""
+		"Nur por sencimigado: eksportu vian profilon al ekstera SD-karto."
 	],
 	"For example \"%s\"": [
+		"Ekzemple \"%s\""
+	],
+	"For full security, review the key before sharing.": [
 		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
-		""
+		"Por informoj pri kiel personecigi la klavkombinojn, bonvolu viziti %s"
 	],
 	"For more information about End-To-End Encryption (E2EE) and advice on how to enable it please check the documentation:": [
-		""
+		"Por pliaj informoj pri ĉifrado de fino al fino (E2EE) kaj konsiloj pri kiel ŝalti ĝin, bonvolu legi la dokumentaron:"
 	],
 	"For the list of keyboard shortcuts and config options, type `help keymap`": [
-		""
+		"Por la listo de klavkombinoj kaj agordaj opcioj, tajpu `help keymap`"
 	],
 	"Force path style": [
-		""
+		"Devigi vojstilon"
+	],
+	"Forgot password?": [
+		"Ĉu vi forgesis la pasvorton?"
 	],
 	"Forward": [
-		""
+		"Antaŭen"
 	],
 	"Found: %d.": [
 		"Trovita: %d."
 	],
 	"FTS enabled: %d": [
-		"FTS ebligita: %d"
+		"FTS ŝaltita: %d"
 	],
 	"Full changelog": [
-		""
+		"Plena ŝanĝoprotokolo"
 	],
 	"Full name": [
+		"Plena nomo"
+	],
+	"Full public key: %s": [
 		""
 	],
 	"General": [
 		"Ĝenerala"
 	],
+	"Generated": [
+		"Generita"
+	],
+	"Generating link...": [
+		"Generante ligilon...",
+		"Generante ligilojn..."
+	],
 	"Geolocation, image resize": [
-		""
+		"Geoloko, regrandigo de bildoj"
 	],
 	"Get a quote": [
-		""
+		"Peti prezoferton"
 	],
 	"Get it now:": [
 		"Akiri ĝin nun:"
 	],
 	"Get pre-releases when checking for updates": [
-		""
+		"Ricevi antaŭeldonojn dum kontrolo de ĝisdatigoj"
 	],
 	"Gets or sets a config value. If [value] is not provided, it will show the value of [name]. If neither [name] nor [value] is provided, it will list the current configuration.": [
-		""
+		"Ricevas aŭ agordas agordan valoron. Se [value] ne estas donita, ĝi montros la valoron de [name]. Se nek [name] nek [value] estas donita, ĝi listigos la nunan agordon."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Tutsistema klavkombino por montri/kaŝi Joplin"
 	],
 	"Glossary:": [
-		""
+		"Glosaro:"
 	],
 	"go": [
-		""
+		"iri"
 	],
 	"Go back": [
-		""
+		"Reiri"
 	],
 	"Go to end of note": [
-		""
+		"Iri al fino de noto"
+	],
+	"Go to Joplin Cloud profile": [
+		"Iri al profilo de Joplin Cloud"
 	],
 	"Go to line": [
-		""
+		"Iri al linio"
 	],
 	"Go to source URL": [
 		"Iri al URL-fonto"
 	],
 	"Go to start of note": [
-		""
+		"Iri al komenco de noto"
 	],
 	"Goto Anything...": [
-		""
+		"Iri al io ajn..."
 	],
 	"Grant authorisation": [
-		""
+		"Doni rajtigon"
 	],
 	"Group": [
-		""
+		"Grupo"
 	],
 	"Have you authorised the application login in the above URL?": [
-		""
+		"Ĉu vi rajtigis la aplikaĵan ensaluton ĉe la supra URL?"
 	],
 	"Header %d": [
-		""
+		"Titolo %d"
 	],
 	"Heading": [
-		""
+		"Titolo"
+	],
+	"Help": [
+		"Helpo"
 	],
 	"Here's what we do to make plugins safer:": [
-		""
+		"Jen kion ni faras por plisekurigi kromprogramojn:"
+	],
+	"Hermes enabled: %d": [
+		"Hermes ŝaltita: %d"
 	],
 	"Hide %s": [
 		"Kaŝi %s"
 	],
 	"Hide advanced": [
-		""
+		"Kaŝi altnivelajn"
+	],
+	"Hide disabled": [
+		"Kaŝi malŝaltitajn"
 	],
 	"Hide disabled keys": [
-		""
+		"Kaŝi malŝaltitajn klavojn"
+	],
+	"Hide Joplin": [
+		"Kaŝi Joplin"
 	],
 	"Hide keyboard": [
+		"Kaŝi klavaron"
+	],
+	"Hide password": [
+		"Kaŝi pasvorton"
+	],
+	"Hide the AI Chat button": [
 		""
+	],
+	"Hides warning": [
+		"Kaŝas averton"
 	],
 	"Highlight": [
-		""
+		"Elstarigi"
 	],
 	"Home": [
-		""
+		"Hejmo"
 	],
 	"Horizontal Rule": [
+		"Horizontala linio"
+	],
+	"How conflict resolution works": [
 		""
 	],
+	"HTML Directory": [
+		"HTML-dosierujo"
+	],
 	"HTML document": [
-		""
+		"HTML-dokumento"
+	],
+	"HTML File": [
+		"HTML-dosiero"
 	],
 	"Hyperlink": [
 		"Hiperligilo"
 	],
 	"Icon": [
-		""
+		"Ikono"
 	],
 	"ID": [
 		"Identigilo"
@@ -1574,265 +2348,397 @@
 		"Senokupa"
 	],
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
+		"Se bilda aldonaĵo estas sur propra linio kaj sekvata de malplena linio, ĝi estos montrata tuj sub sia Markdown-fonto."
+	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
 		""
 	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Se ŝaltita, malfermi HTML-noton montras demandon por konverti la noton al Markdown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
-		""
+		"Se vi jam rajtigis, bonvolu atendi ĝis la aplikaĵo sinkroniĝos kun Joplin Cloud."
 	],
 	"Ignore": [
-		""
+		"Ignori"
 	],
 	"Ignore TLS certificate errors": [
-		""
+		"Ignori erarojn de TLS-atestilo"
 	],
 	"Ignored items that cannot be synchronised": [
-		""
+		"Ignoritaj eroj kiuj ne povas esti sinkronigitaj"
 	],
 	"Images": [
-		""
+		"Bildoj"
 	],
 	"Import": [
 		"Importi"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"Importi noton el tekstdosiero (%s). La noto estos importita en notlibron '%s'."
 	],
 	"Import and Export": [
-		""
+		"Importo kaj eksporto"
+	],
+	"Import anyway": [
+		"Importi tamen"
 	],
 	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
-		""
+		"Importo malsukcesis. Certigu, ke %s-dosiero estis elektita.\nDetaloj: %s"
 	],
 	"Import from JEX": [
-		""
+		"Importi el JEX"
+	],
+	"Import from text file": [
+		"Importi el tekstdosiero"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
-		""
+		"Importi notojn el JEX-dosiero (Joplin Export)."
+	],
+	"Import or export your data": [
+		"Importi aŭ eksporti viajn datumojn"
+	],
+	"Import...": [
+		"Importi..."
+	],
+	"Imported Notes": [
+		"Importitaj notoj"
 	],
 	"Imported successfully!": [
-		""
+		"Sukcese importita!"
 	],
 	"Importing from \"%s\" as \"%s\" format. Please wait...": [
-		""
+		"Importante el \"%s\" kiel formato \"%s\". Bonvolu atendi..."
 	],
 	"Importing notes...": [
 		"Importante notojn..."
 	],
+	"Importing...": [
+		"Importante..."
+	],
 	"Imports data into Joplin.": [
-		""
+		"Importas datumojn en Joplin."
 	],
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
+		"En reĝimo \"Mana\", aldonaĵoj estas elŝutataj nur kiam vi alklakas ilin. En \"Aŭtomata\", ili estas elŝutataj kiam vi malfermas la noton. En \"Ĉiam\", ĉiuj aldonaĵoj estas elŝutataj ĉu vi malfermas la noton aŭ ne."
+	],
+	"In a notebook shared without encryption": [
 		""
 	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
+		"En ajna komando, noto aŭ notlibro povas esti referencita per titolo aŭ ID, aŭ per la mallongigoj `$n` aŭ `$b` por respektive la nun elektita noto aŭ notlibro. `$c` povas esti uzata por referenci la nun elektitan eron."
+	],
+	"In notebook %s, shared without encryption": [
 		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
-		""
+		"Por fari tion, via tuta datumaro devos esti ĉifrita kaj sinkronigita, do plej bone estas lasi ĝin funkcii dum la nokto.\n\nPor komenci, bonvolu sekvi ĉi tiujn instrukciojn:\n\n1. Sinkronigu ĉiujn viajn aparatojn.\n2. Alklaku \"%s\".\n3. Lasu ĝin finiĝi. Dum ĝi funkcias, evitu ŝanĝi notojn en viaj aliaj aparatoj por eviti konfliktojn.\n4. Kiam sinkronigo finiĝis en ĉi tiu aparato, sinkronigu ĉiujn aliajn aparatojn kaj lasu ĝin finiĝi.\n\nGrave: vi bezonas fari ĉi tion nur UNUFOJE en unu aparato."
 	],
 	"In order to synchronise, Please upgrade your application to version %s": [
-		""
+		"Por sinkronigi, bonvolu ĝisdatigi vian aplikaĵon al versio %s"
 	],
 	"In order to synchronise, please upgrade your application to version %s+": [
-		""
+		"Por sinkronigi, bonvolu ĝisdatigi vian aplikaĵon al versio %s+"
 	],
 	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
-		""
+		"Por sinkronigi, bonvolu ĝisdatigi vian aplikaĵon al versio %s. Joplin ne povis kontroli ĝisdatigajn informojn."
 	],
 	"In order to synchronise, Please upgrade your application to version %s: %s": [
-		""
+		"Por sinkronigi, bonvolu ĝisdatigi vian aplikaĵon al versio %s: %s"
 	],
 	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
-		""
+		"Por sinkronigi, bonvolu ĝisdatigi vian aplikaĵon al versio %s: %s aŭ ĝisdatigi ĝin per via pakaĵadministrilo"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
-		""
+		"Por uzi dosiersisteman sinkronigon, via permeso skribi al ekstera stokado estas bezonata."
 	],
 	"In order to use the web clipper, you need to do the following:": [
-		""
+		"Por uzi la retan tondilon, vi devas fari jenon:"
 	],
 	"In progress": [
-		"Farante"
+		"En progreso"
 	],
 	"In: %s": [
 		"En: %s"
 	],
 	"Incoming shares:": [
-		""
+		"Alvenantaj kunhavigoj:"
 	],
 	"Incompatible": [
+		"Nekongrua"
+	],
+	"Incomplete": [
+		"Nekompleta"
+	],
+	"Incomplete to-do": [
+		"Neplenumita tasko"
+	],
+	"Incorrect public key.": [
 		""
 	],
 	"Increase indent level": [
-		""
+		"Pliigi enŝovnivelon"
 	],
 	"Indent less": [
-		""
+		"Malpli enŝovi"
 	],
 	"Indent more": [
-		""
+		"Pli enŝovi"
 	],
 	"Index notes for AI search": [
-		""
+		"Indeksi notojn por AI-serĉo"
 	],
 	"Indexed notes:": [
-		""
+		"Indeksitaj notoj:"
 	],
 	"Indexer:": [
-		""
+		"Indeksilo:"
+	],
+	"Indexing is disabled": [
+		"Indeksado estas malŝaltita"
 	],
 	"Indexing…": [
-		""
+		"Indeksante…"
 	],
 	"Info": [
-		""
+		"Informo"
+	],
+	"Information": [
+		"Informoj"
 	],
 	"Inline Code": [
-		""
+		"Enlinia kodo"
 	],
 	"Insert": [
-		""
+		"Enmeti"
 	],
 	"Insert column left": [
-		""
+		"Enmeti kolumnon maldekstre"
 	],
 	"Insert column right": [
-		""
+		"Enmeti kolumnon dekstre"
+	],
+	"Insert Hyperlink": [
+		"Enmeti hiperligilon"
 	],
 	"Insert row above": [
-		""
+		"Enmeti vicon supre"
 	],
 	"Insert row below": [
-		""
+		"Enmeti vicon sube"
 	],
 	"Insert table": [
-		""
+		"Enmeti tabelon"
 	],
 	"Insert time": [
-		""
+		"Enmeti horon"
 	],
 	"Install": [
-		""
+		"Instali"
 	],
 	"Install from file": [
-		""
+		"Instali el dosiero"
 	],
 	"Installed": [
-		""
+		"Instalita"
+	],
+	"Installed (%d):": [
+		"Instalita (%d):"
+	],
+	"Installing...": [
+		"Instalante..."
+	],
+	"Invalid": [
+		"Nevalida"
+	],
+	"Invalid %s: %s.": [
+		"Nevalida %s: %s."
 	],
 	"Invalid answer: %s": [
-		"Malvalida respondo: %s"
+		"Nevalida respondo: %s"
 	],
 	"Invalid command: \"%s\"": [
-		"Malvalida komando: \"%s\""
+		"Nevalida komando: \"%s\""
 	],
 	"Invalid format. E.g.: 48.8581372, 2.2926735": [
-		""
+		"Nevalida formato. Ekz.: 48.8581372, 2.2926735"
 	],
 	"Invalid option value: \"%s\". Possible values are: %s.": [
-		""
+		"Nevalida opcia valoro: \"%s\". Eblaj valoroj estas: %s."
+	],
+	"Invalid password": [
+		"Nevalida pasvorto"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"Nevalida pasvorto. Bonvolu reprovi. Se vi forgesis vian pasvorton, vi devos restarigi ĝin."
+	],
+	"Invalid plugin manifest: %s": [
+		"Nevalida kromprograma manifesto: %s"
+	],
+	"iOS version: %s": [
+		"iOS-versio: %s"
 	],
 	"Italic": [
 		"Kursiva"
 	],
 	"Item \"%s\" could not be downloaded: %s": [
-		""
+		"Ero \"%s\" ne povis esti elŝutita: %s"
+	],
+	"Item upload has been disabled.": [
+		"Alŝutado de eroj estas malŝaltita."
 	],
 	"Item upload will be disabled in %s.": [
-		""
+		"Alŝutado de eroj estos malŝaltita post %s."
 	],
 	"Items": [
-		""
+		"Eroj"
 	],
 	"Items that cannot be decrypted": [
-		""
+		"Eroj kiuj ne povas esti malĉifritaj"
 	],
 	"Items that cannot be synchronised": [
-		""
+		"Eroj kiuj ne povas esti sinkronigitaj"
+	],
+	"Items with error: %s": [
+		"Eroj kun eraro: %s"
 	],
 	"Join us on %s": [
-		""
+		"Aliĝu al ni ĉe %s"
 	],
 	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
-		""
+		"Joplin povas sinkronigi viajn notojn per diversaj provizantoj. Elektu unu el la suba listo."
+	],
+	"Joplin Cloud": [
+		"Joplin Cloud"
+	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
 	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud AI bezonas sinkronigon kun Joplin Cloud. Elektu alian provizanton aŭ restarigu sinkronigon kun Joplin Cloud."
+	],
+	"Joplin Cloud Login": [
+		"Ensaluto al Joplin Cloud"
+	],
+	"Joplin Desktop": [
+		"Joplin por labortablo"
 	],
 	"Joplin doesn't recognise the %s extension. Opening this file could be dangerous. What would you like to do?": [
-		""
+		"Joplin ne rekonas la etendaĵon %s. Malfermi ĉi tiun dosieron povus esti danĝere. Kion vi volas fari?"
 	],
 	"Joplin Export Directory": [
-		""
+		"Joplin-eksporta dosierujo"
 	],
 	"Joplin Export File": [
-		""
+		"Joplin-eksporta dosiero"
 	],
 	"Joplin failed to decrypt these items multiple times, possibly because they are corrupted or too large. These items will remain on the device but Joplin will no longer attempt to decrypt them.": [
-		""
+		"Joplin plurfoje malsukcesis malĉifri ĉi tiujn erojn, eble ĉar ili estas difektitaj aŭ tro grandaj. Ĉi tiuj eroj restos en la aparato, sed Joplin ne plu provos malĉifri ilin."
 	],
 	"Joplin Forum": [
 		"Joplin-forumo"
 	],
 	"Joplin is already running.": [
-		""
+		"Joplin jam funkcias."
+	],
+	"Joplin Mobile": [
+		"Joplin por porteblaj aparatoj"
 	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin bezonas vian permeson aliri vian %s-konton kaj sinkronigi datumojn kun ĝi."
+	],
+	"Joplin Server": [
+		"Joplin Server"
+	],
+	"Joplin Server (SAML)": [
+		"Joplin Server (SAML)"
+	],
+	"Joplin Server Business": [
+		"Joplin Server Business"
+	],
+	"Joplin Server email": [
+		"Retpoŝto de Joplin Server"
+	],
+	"Joplin Server Login": [
+		"Ensaluto al Joplin Server"
+	],
+	"Joplin Server password": [
+		"Pasvorto de Joplin Server"
 	],
 	"Joplin Server URL": [
-		""
+		"URL de Joplin Server"
 	],
 	"Joplin SSO Authentication": [
-		""
+		"Joplin SSO-aŭtentigo"
 	],
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
+		"Joplin subtenas konservi la lokon ĉe kiu notoj estas konservitaj aŭ kreitaj. Ĉu vi volas ŝalti tion? Tion eblas ŝanĝi iam ajn en la agordoj."
+	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
 		""
 	],
+	"Joplin Web App": [
+		"Joplin Web App"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
-		""
+		"Joplin Web Clipper permesas konservi retpaĝojn kaj ekrankopiojn el via retumilo en Joplin."
 	],
 	"Joplin website": [
 		"Joplin-retejo"
 	],
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"La propra sinkroniga servo de Joplin. Ĝi ankaŭ donas aliron al Joplin-specifaj funkcioj, kiel publikigi notojn aŭ kunlabori pri notlibroj kun aliaj."
+	],
+	"Keep both": [
 		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Lasi ĝin ŝaltita"
 	],
 	"Keep note history for": [
-		""
+		"Konservi nothistorion dum"
 	],
 	"Keep notes in the trash for": [
+		"Konservi notojn en rubujo dum"
+	],
+	"Key changed. Click to re-verify": [
 		""
 	],
 	"Key upgrade": [
-		""
+		"Ŝlosila ĝisdatigo"
 	],
 	"Keyboard Mode": [
-		""
+		"Klavara reĝimo"
 	],
 	"Keyboard Shortcut": [
-		""
+		"Klavkombino"
 	],
 	"Keyboard Shortcuts": [
-		""
+		"Klavkombinoj"
 	],
 	"Keychain Supported: %s": [
-		""
+		"Ŝlosilĉeno subtenata: %s"
 	],
 	"KEYS": [
-		""
+		"ŜLOSILOJ"
 	],
 	"Keys that need upgrading": [
-		""
+		"Ŝlosiloj kiuj bezonas ĝisdatigon"
 	],
 	"Label": [
-		""
+		"Surskribo"
 	],
 	"Landscape": [
 		"Horizontala"
@@ -1840,72 +2746,121 @@
 	"Language": [
 		"Lingvo"
 	],
+	"Language, date format": [
+		"Lingvo, datoformo"
+	],
 	"Large": [
-		""
+		"Granda"
 	],
 	"Last error: %s": [
 		"Lasta eraro: %s"
 	],
+	"Last used": [
+		"Laste uzita"
+	],
 	"Later": [
-		""
+		"Poste"
 	],
 	"Latitude": [
-		""
+		"Latitudo"
 	],
 	"Layout": [
-		"Aspektigo"
+		"Aranĝo"
 	],
 	"Layout button sequence": [
-		""
+		"Sinsekvo de aranĝbutonoj"
 	],
 	"Learn more": [
-		""
+		"Lerni pli"
 	],
 	"Leave it blank to download the language files from the default website": [
-		""
+		"Lasu malplena por elŝuti la lingvajn dosierojn de la defaŭlta retejo"
+	],
+	"Leave notebook": [
+		"Forlasi notlibron"
+	],
+	"Leave notebook...": [
+		"Forlasi notlibron..."
 	],
 	"Legal": [
-		"Laŭleĝa"
+		"Legal"
 	],
 	"Letter": [
-		"Letero"
+		"Letter"
 	],
 	"Light": [
 		"Hela"
 	],
 	"Like any software you install, plugins can potentially cause security issues or data loss.": [
-		""
+		"Kiel ĉiu programaro kiun vi instalas, kromprogramoj povas kaŭzi sekurecajn problemojn aŭ datumperdon."
 	],
 	"Lines": [
-		""
+		"Linioj"
+	],
+	"Link": [
+		"Ligilo"
+	],
+	"Link created!": [
+		"Ligilo kreita!",
+		"Ligiloj kreitaj!"
+	],
+	"Link description": [
+		"Ligila priskribo"
 	],
 	"Link has been copied to clipboard!": [
-		"",
-		""
+		"Ligilo estas kopiita al la tondujo!",
+		"Ligiloj estas kopiitaj al la tondujo!"
+	],
+	"Link text": [
+		"Ligila teksto"
+	],
+	"Link to note": [
+		"Ligilo al noto"
+	],
+	"Link to note...": [
+		"Ligilo al noto..."
+	],
+	"Linked item": [
+		"Ligita ero"
+	],
+	"Links": [
+		"Ligiloj"
 	],
 	"List item": [
-		""
+		"Listero"
 	],
 	"Loaded": [
-		""
+		"Ŝargita"
+	],
+	"Loading...": [
+		"Ŝargante..."
+	],
+	"Loading…": [
+		"Ŝargante…"
 	],
 	"Location": [
 		"Loko"
 	],
-	"Lock encrypted notes": [
-		""
-	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
-		""
+		"Ŝlosdosiero jam estas tenata. Se vi scias, ke neniu sinkronigo okazas, vi povas forigi la ŝlosdosieron ĉe \"%s\" kaj rekomenci la operacion."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Ŝlosita noto"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"Ŝlositaj notoj ne povas esti malfermitaj en ekstera redaktilo"
 	],
 	"Log": [
 		"Protokolo"
+	],
+	"Log in with your web browser": [
+		"Ensaluti per via retumilo"
+	],
+	"Login to Joplin Cloud.": [
+		"Ensaluti al Joplin Cloud."
 	],
 	"Login with Dropbox": [
 		"Ensaluti per Dropbox"
@@ -1914,130 +2869,221 @@
 		"Ensaluti per OneDrive"
 	],
 	"Logout": [
-		""
+		"Elsaluti"
 	],
 	"Logs, profiles, sync status": [
-		""
+		"Protokoloj, profiloj, sinkroniga stato"
 	],
 	"Longitude": [
-		""
+		"Longitudo"
 	],
 	"Make a donation": [
+		"Donaci"
+	],
+	"Manage": [
 		""
+	],
+	"Manage capabilities": [
+		"Administri kapablojn"
+	],
+	"Manage master password": [
+		"Administri ĉefan pasvorton"
+	],
+	"Manage master password...": [
+		"Administri ĉefan pasvorton..."
+	],
+	"Manage multiple users": [
+		"Administri plurajn uzantojn"
+	],
+	"Manage password": [
+		"Administri pasvorton"
+	],
+	"Manage profiles": [
+		"Administri profilojn"
+	],
+	"Manage shared notebooks": [
+		"Administri kunhavigitajn notlibrojn"
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"Administru la permesilon de ĉi tiu servilo el la [administra panelo](%s)."
+	],
+	"Manage toolbar options": [
+		"Administri ilobretajn opciojn"
 	],
 	"Manage your plugins": [
-		""
+		"Administri viajn kromprogramojn"
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
-		""
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		""
+		"Administru viajn profilojn. Vi povas alinomi aŭ forigi profilojn. La aktiva profilo ne povas esti forigita."
 	],
 	"Manual": [
-		""
+		"Mana"
 	],
 	"Markdown": [
-		""
+		"Markdown"
 	],
 	"Markdown + Front Matter": [
-		""
+		"Markdown + Front Matter"
+	],
+	"Markdown editor": [
+		"Markdown-redaktilo"
+	],
+	"Markdown editor: Highlight active line": [
+		"Markdown-redaktilo: elstarigi aktivan linion"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Markdown-redaktilo: interaga tabelredaktado"
+	],
+	"Markdown editor: Render images": [
+		"Markdown-redaktilo: montri bildojn"
 	],
 	"Markdown editor: Render markup in editor": [
-		""
+		"Markdown-redaktilo: Bildigi marklingvon en redaktilo"
 	],
 	"Marks a to-do as done.": [
-		"Marki taskon kiel farita."
+		"Markas taskon kiel plenumitan."
 	],
 	"Marks a to-do as non-completed.": [
-		""
+		"Markas taskon kiel neplenumitan."
 	],
 	"Markup": [
-		"Markado"
+		"Marklingvo"
 	],
 	"Master Key %s": [
-		"Ĉefa Klavo %s"
+		"Ĉefa ŝlosilo %s"
+	],
+	"Master password": [
+		"Ĉefa pasvorto"
+	],
+	"Master password status:": [
+		"Stato de ĉefa pasvorto:"
+	],
+	"Master password:": [
+		"Ĉefa pasvorto:"
 	],
 	"match case": [
-		""
+		"kongruigi usklecon"
 	],
 	"Math": [
-		""
+		"Matematiko"
 	],
 	"Max concurrent connections": [
-		""
+		"Maksimumaj samtempaj konektoj"
 	],
 	"Max Item Size": [
-		""
+		"Maksimuma ergrandeco"
+	],
+	"Max note or attachment size": [
+		"Maksimuma grandeco de noto aŭ aldonaĵo"
+	],
+	"Max Total Size": [
+		"Maksimuma totala grandeco"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP bezonas la servon Web Clipper. Ŝaltu ĝin en Agordoj → Web Clipper."
 	],
 	"Media player, math, diagrams, table of contents": [
-		""
+		"Plurmedia ludilo, matematiko, diagramoj, enhavtabelo"
 	],
 	"Medium": [
+		"Meza"
+	],
+	"Migrate": [
 		""
 	],
 	"Minimise": [
-		""
+		"Minimumigi"
 	],
 	"Missing camera permission": [
-		""
+		"Mankas permeso por fotilo"
 	],
 	"Missing keys": [
-		""
+		"Mankantaj ŝlosiloj"
 	],
 	"Missing Master Keys": [
-		""
+		"Mankantaj ĉefaj ŝlosiloj"
 	],
 	"Missing permission to record audio.": [
-		""
+		"Mankas bezonata permeso registri sonon."
 	],
 	"Missing required argument: %s": [
-		""
+		"Mankas bezonata argumento: %s"
 	],
 	"Missing required flag value: %s": [
-		""
+		"Mankas bezonata valoro de flago: %s"
 	],
 	"Mobile data - auto-sync disabled": [
-		""
+		"Poŝtelefonaj datumoj — aŭtomata sinkronigo malŝaltita"
 	],
 	"Model": [
-		""
+		"Modelo"
 	],
 	"Model:": [
-		""
+		"Modelo:"
+	],
+	"More info": [
+		"Pliaj informoj"
 	],
 	"More information": [
 		"Pli da informoj"
 	],
 	"More than one item match \"%s\". Please narrow down your query.": [
-		""
+		"Pli ol unu ero kongruas kun \"%s\". Bonvolu malvastigi vian serĉon."
 	],
 	"Most plugins have source code available for review on the plugin website.": [
-		""
+		"La fontkodo de plej multaj kromprogramoj estas disponebla por kontrolo en la retejo de la kromprogramo."
+	],
+	"Move %d note to notebook \"%s\"?": [
+		"Ĉu movi %d noton al notlibro \"%s\"?",
+		"Ĉu movi %d notojn al notlibro \"%s\"?"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"Ĉu movi %d notlibrojn al la rubujo?\n\nĈiuj notoj kaj subnotlibroj ene de ĉi tiuj notlibroj ankaŭ estos movitaj al la rubujo."
+	],
+	"Move %s down": [
+		"Movi %s malsupren"
+	],
+	"Move %s up": [
+		"Movi %s supren"
 	],
 	"Move column left": [
-		""
+		"Movi kolumnon maldekstren"
 	],
 	"Move column right": [
-		""
+		"Movi kolumnon dekstren"
+	],
+	"Move down": [
+		"Movi malsupren"
 	],
 	"Move left": [
-		""
+		"Movi maldekstren"
+	],
+	"Move notebook \"%s\" to the trash?\n\nAll notes and sub-notebooks within this notebook will also be moved to the trash.": [
+		"Ĉu movi notlibron \"%s\" al la rubujo?\n\nĈiuj notoj kaj subnotlibroj ene de ĉi tiu notlibro ankaŭ estos movitaj al la rubujo."
 	],
 	"Move right": [
-		""
+		"Movi dekstren"
+	],
+	"Move row down": [
+		"Movi vicon malsupren"
+	],
+	"Move row up": [
+		"Movi vicon supren"
+	],
+	"Move to notebook": [
+		"Movi al notlibro"
 	],
 	"Move to notebook...": [
 		"Movi al notlibro..."
 	],
+	"Move to notebook:": [
+		"Movi al notlibro:"
+	],
 	"Move up": [
-		""
+		"Movi supren"
+	],
+	"Moves the given <item> to [notebook]": [
+		"Movas la donitan <item> al [notebook]"
 	],
 	"n": [
 		"n"
@@ -2046,10 +3092,22 @@
 		"N"
 	],
 	"Never resize": [
-		""
+		"Neniam regrandigi"
+	],
+	"New attachment": [
+		"Nova aldonaĵo"
+	],
+	"New drawing": [
+		"Nova desegnaĵo"
+	],
+	"New group": [
+		"Nova grupo"
+	],
+	"New invitations": [
+		"Novaj invitoj"
 	],
 	"New model available\nA new voice typing model is available. Do you want to download it?": [
-		""
+		"Nova modelo disponebla\nNova modelo por voĉtajpado estas disponebla. Ĉu vi volas elŝuti ĝin?"
 	],
 	"New note": [
 		"Nova noto"
@@ -2063,11 +3121,23 @@
 	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
 		"Nova notlibro \"%s\" estos kreita kaj dosiero \"%s\" estos importita al ĝi"
 	],
+	"New notebook title": [
+		"Nova titolo de notlibro"
+	],
+	"New password": [
+		"Nova pasvorto"
+	],
+	"New photo": [
+		"Nova foto"
+	],
+	"New profile": [
+		"Nova profilo"
+	],
 	"New sub-notebook": [
 		"Nova subnotlibro"
 	],
 	"New text card": [
-		""
+		"Nova tekstkarto"
 	],
 	"New to-do": [
 		"Nova tasko"
@@ -2076,22 +3146,28 @@
 		"Nova versio: %s"
 	],
 	"next": [
-		""
+		"sekva"
+	],
+	"Next": [
+		"Sekva"
 	],
 	"Next match": [
-		""
+		"Sekva kongruo"
 	],
 	"Nextcloud": [
 		"Nextcloud"
 	],
 	"Nextcloud password": [
-		"Nextcloud-pasvorton"
+		"Nextcloud-pasvorto"
 	],
 	"Nextcloud username": [
 		"Nextcloud-salutnomo"
 	],
 	"Nextcloud WebDAV URL": [
 		"Nextcloud-WebDAV-URL"
+	],
+	"no": [
+		"ne"
 	],
 	"No": [
 		"Ne"
@@ -2100,25 +3176,31 @@
 		"Ne estas aktiva notlibro."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"Ankoraŭ neniu AI-uzado registrita."
 	],
 	"No arrow": [
-		""
+		"Neniu sago"
 	],
 	"No attachments match your search.": [
-		""
+		"Neniuj aldonaĵoj kongruas kun via serĉo."
+	],
+	"No attachments!": [
+		"Neniuj aldonaĵoj!"
 	],
 	"No colour": [
-		""
+		"Neniu koloro"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"Neniu enkorpiga modelo estas instalita. Ĝi estas aŭtomate elŝutata je la unua uzo — kontrolu Agordoj → AI por progreso."
+	],
+	"No matching results": [
+		"Neniuj kongruaj rezultoj"
 	],
 	"No new invitations": [
-		""
+		"Neniuj novaj invitoj"
 	],
 	"No notebook has been specified.": [
-		""
+		"Neniu notlibro estas specifita."
 	],
 	"No notebook selected.": [
 		"Neniu notlibro elektita."
@@ -2127,100 +3209,190 @@
 		"Neniu noto ĉi tie. Por krei noton, alklaku \"Nova noto\"."
 	],
 	"No plugins are installed.": [
+		"Neniuj kromprogramoj estas instalitaj."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
 		""
 	],
 	"No resources!": [
-		""
+		"Neniuj risurcoj!"
 	],
 	"No results": [
-		""
+		"Neniuj rezultoj"
+	],
+	"No revision selected": [
+		"Neniu revizio elektita"
+	],
+	"No such command: %s": [
+		"Ne ekzistas tia komando: %s"
 	],
 	"No suggestions": [
-		""
+		"Neniuj sugestoj"
+	],
+	"No tab selected": [
+		"Neniu langeto elektita"
+	],
+	"No tags": [
+		"Neniuj etikedoj"
 	],
 	"No text editor is defined. Please set it using `config editor <editor-path>`": [
-		""
+		"Neniu tekstredaktilo estas difinita. Bonvolu agordi ĝin per `config editor <editor-path>`"
+	],
+	"No updates available": [
+		"Neniuj ĝisdatigoj disponeblaj"
 	],
 	"No URL for SAML authentication set.": [
-		""
+		"Neniu URL por SAML-aŭtentigo estas agordita."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"Neniu valida notlibro estas disponebla. Bonvolu krei aŭ elekti notlibron kaj reprovi."
 	],
 	"None": [
-		""
+		"Neniu"
 	],
 	"Nord": [
-		""
+		"Nord"
 	],
 	"Normal": [
-		""
+		"Normala"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
-		""
+		"Ne aŭtentigita ĉe %s. Bonvolu doni ĉiujn mankantajn legitimilojn."
 	],
 	"Not checked": [
-		""
+		"Ne kontrolita"
 	],
 	"Not downloaded": [
-		""
+		"Ne elŝutita"
 	],
 	"Not generated": [
-		""
+		"Ne generita"
+	],
+	"Not now": [
+		"Ne nun"
+	],
+	"Not published": [
+		"Ne publikigita"
 	],
 	"Not set": [
-		""
+		"Ne agordita"
+	],
+	"Not started": [
+		"Ne komencita"
 	],
 	"Not Used": [
-		""
+		"Ne uzata"
 	],
 	"note": [
 		"noto"
 	],
 	"Note": [
-		"Notoj"
+		"Noto"
 	],
 	"Note area growth factor": [
-		""
+		"Kreskfaktoro de nota areo"
+	],
+	"Note attachments": [
+		"Notaj aldonaĵoj"
+	],
+	"Note attachments...": [
+		"Notaj aldonaĵoj..."
+	],
+	"Note body": [
+		"Enhavo de noto"
 	],
 	"Note does not exist: \"%s\". Create it?": [
 		"Noto ne ekzistas: \"%s\". Ĉu krei ĝin?"
 	],
+	"Note editor": [
+		"Notredaktilo"
+	],
+	"Note has been saved.": [
+		"Noto estas konservita."
+	],
+	"Note history": [
+		"Nothistorio"
+	],
 	"Note History": [
-		"Nota Historio"
+		"Nothistorio"
+	],
+	"Note history has been deleted.": [
+		"Nothistorio estas forigita."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"Indeksado de notoj estas malŝaltita en Agordoj → AI."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"Noto ne estas tasko: \"%s\""
 	],
+	"Note list": [
+		"Notlisto"
+	],
 	"Note list growth factor": [
+		"Kreskfaktoro de notlisto"
+	],
+	"Note list style": [
+		"Stilo de notlisto"
+	],
+	"Note lock": [
+		"Notŝloso"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
 	],
-	"Note lock password, auto lock": [
-		""
+	"Note lock password": [
+		"Pasvorto de notŝloso"
+	],
+	"Note lock password:": [
+		"Pasvorto de notŝloso:"
+	],
+	"Note not published: %s": [
+		"Noto ne publikigita: %s"
+	],
+	"Note preview": [
+		"Antaŭrigardo de noto"
 	],
 	"Note properties": [
 		"Notaj atributoj"
 	],
+	"Note title": [
+		"Titolo de noto"
+	],
+	"Note viewer": [
+		"Notmontrilo"
+	],
+	"Note&book": [
+		"Not&libro"
+	],
 	"Note: Does not work in all desktop environments.": [
-		""
+		"Noto: Ne funkcias en ĉiuj labortablaj medioj."
 	],
 	"Note: When a note is shared, it will no longer be encrypted on the server.": [
-		""
+		"Noto: Kiam noto estas kunhavigita, ĝi ne plu estos ĉifrita en la servilo."
+	],
+	"Notebook": [
+		"Notlibro"
 	],
 	"Notebook list growth factor": [
+		"Kreskfaktoro de notlibra listo"
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
 		""
 	],
 	"Notebook: %s": [
 		"Notlibro: %s"
 	],
+	"Notebook: %s (%s)": [
+		"Notlibro: %s (%s)"
+	],
 	"Notebooks": [
 		"Notlibroj"
 	],
 	"Notebooks cannot be named \"%s\", which is a reserved title.": [
-		""
+		"Notlibroj ne povas nomiĝi \"%s\", ĉar tio estas rezervita titolo."
+	],
+	"Notes": [
+		"Notoj"
 	],
 	"Notes and settings are stored in: %s": [
 		"Notoj kaj agordoj estas konservitaj en: %s"
@@ -2228,89 +3400,140 @@
 	"Notes can only be created within a notebook.": [
 		"Nur eblas krei notojn ene de notlibro."
 	],
+	"Notifications": [
+		"Sciigoj"
+	],
 	"Numbered List": [
-		""
+		"Numerita listo"
 	],
 	"Obsidian Vault": [
-		""
+		"Obsidian Vault"
 	],
 	"OCR has been queued. Please wait for it to complete and then try again.": [
-		""
+		"OCR estas metita en atendovicon. Bonvolu atendi ĝis ĝi finiĝos kaj poste reprovi."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"OCR ne estas kompleta. Bonvolu atendi ĝis OCR finiĝos antaŭ ol krei alireblan dokumenton."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"OCR devas ruliĝi por generi alireblan dokumenton. Tio eble daŭros momenton. Ĉu vi volas daŭrigi?"
 	],
 	"OCR: Clear cache and re-download language data files": [
-		""
+		"OCR: Vakigi kaŝmemoron kaj reelŝuti lingvajn datumdosierojn"
 	],
 	"OCR: Enable optical character recognition": [
-		""
+		"OCR: Ŝalti optikan signorekonon"
+	],
+	"OCR: Language data URL or path": [
+		"OCR: URL aŭ vojo de lingvaj datumoj"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: Reĝimo de PDF-prilaborado"
+	],
+	"OCR: Search in extracted content": [
+		"OCR: Serĉi en eltirita enhavo"
 	],
 	"OK": [
 		"Bone"
+	],
+	"OLED Dark": [
+		"OLED Dark"
 	],
 	"On %s: %s": [
 		"En %s: %s"
 	],
 	"on line": [
-		""
+		"sur linio"
 	],
 	"One of your master keys use an obsolete encryption method.": [
+		"Unu el viaj ĉefaj ŝlosiloj uzas malnoviĝintan ĉifradmetodon."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
 		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
-		""
+		"Unu aŭ pluraj eroj estas nun ĉifritaj kaj vi eble devos doni ĉefan pasvorton. Por fari tion, tajpu `e2ee decrypt`. Se vi jam donis la pasvorton, la ĉifritaj eroj estas malĉifriĝantaj fone kaj baldaŭ estos disponeblaj."
+	],
+	"One or more master keys need a password.": [
+		"Unu aŭ pluraj ĉefaj ŝlosiloj bezonas pasvorton."
 	],
 	"OneDrive": [
 		"OneDrive"
 	],
 	"OneDrive Login": [
-		"OneDrive-salutnomo"
+		"Ensaluto al OneDrive"
+	],
+	"OneNote Notebook": [
+		"OneNote-notlibro"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"Faru tion nur se vi forgesis vian nunan pasvorton. Nova pasvorto estos kreita, kaj ĉiuj notoj ŝlositaj per la malnova fariĝos definitive nelegeblaj."
 	],
 	"Only one note can be printed at a time.": [
-		""
+		"Nur unu noto povas esti presita samtempe."
+	],
+	"Open": [
+		"Malfermi"
 	],
 	"Open %s": [
 		"Malfermi %s"
 	],
+	"Open a note to start chatting.": [
+		"Malfermu noton por komenci babili."
+	],
+	"Open in external editor": [
+		"Malfermi en ekstera redaktilo"
+	],
 	"Open in new window": [
-		""
+		"Malfermi en nova fenestro"
+	],
+	"Open it": [
+		"Malfermi ĝin"
+	],
+	"Open log": [
+		"Malfermi protokolon"
 	],
 	"Open PDF viewer": [
-		""
+		"Malfermi PDF-legilon"
 	],
 	"Open primary app instance...": [
-		""
+		"Malfermi ĉefan ekzempleron de la aplikaĵo..."
 	],
 	"Open profile directory": [
-		""
+		"Malfermi profilan dosierujon"
 	],
 	"Open secondary app instance...": [
-		""
+		"Malfermi duarangan ekzempleron de la aplikaĵo..."
+	],
+	"Open settings": [
+		"Malfermi agordojn"
+	],
+	"Open Source": [
+		"Malfermkoda"
 	],
 	"Open Sync Wizard...": [
-		""
+		"Malfermi sinkronigan asistanton..."
 	],
 	"Open-source licences": [
-		""
+		"Malfermkodaj permesiloj"
 	],
 	"Open...": [
 		"Malfermi..."
 	],
 	"OpenAI-compatible": [
-		""
+		"Kongrua kun OpenAI"
 	],
 	"Opening section %s": [
-		""
+		"Malfermante sekcion %s"
+	],
+	"Opens dropdown": [
+		"Malfermas falmenuon"
+	],
+	"Opens note": [
+		"Malfermas noton"
+	],
+	"Opens notebook": [
+		"Malfermas notlibron"
 	],
 	"Operation cancelled": [
 		"Operacio nuligita"
@@ -2319,304 +3542,518 @@
 		"Opcioj"
 	],
 	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
-		""
+		"Opcioj uzendaj ĉiam dum bildigo de ABC-kodo. Ĝi devas esti JSON5-objekto. La plena listo de opcioj disponeblas ĉe: %s"
+	],
+	"Ordered list": [
+		"Numerita listo"
 	],
 	"Other": [
-		""
+		"Alia"
+	],
+	"Other applications...": [
+		"Aliaj aplikaĵoj..."
+	],
+	"Other sync options": [
+		"Aliaj sinkronigaj opcioj"
+	],
+	"Output format: %s": [
+		"Eliga formato: %s"
 	],
 	"Page orientation for PDF export": [
-		""
+		"Paĝorientiĝo por PDF-eksporto"
 	],
 	"Page size for PDF export": [
-		""
+		"Paĝgrandeco por PDF-eksporto"
 	],
 	"Panel \"%s\" is visible": [
-		""
+		"Panelo \"%s\" estas videbla"
 	],
 	"Panel %s is hidden": [
-		""
+		"Panelo %s estas kaŝita"
 	],
 	"Password": [
 		"Pasvorto"
 	],
 	"Password cannot be empty": [
-		"Pasvorto ne eblas esti malplena"
+		"Pasvorto ne povas esti malplena"
+	],
+	"Password setup": [
+		"Agordo de pasvorto"
 	],
 	"Password:": [
 		"Pasvorto:"
 	],
+	"Passwords do not match": [
+		"Pasvortoj ne kongruas"
+	],
 	"Passwords do not match!": [
-		"Pasvorto ne kongruas!"
+		"Pasvortoj ne kongruas!"
 	],
 	"Paste": [
 		"Alglui"
 	],
+	"Paste as Markdown": [
+		"Alglui kiel Markdown"
+	],
 	"Paste as text": [
-		""
+		"Alglui kiel tekston"
 	],
 	"Path:": [
+		"Vojo:"
+	],
+	"PDF": [
 		""
 	],
 	"PDF File": [
 		"PDF-dosiero"
 	],
 	"Per user. Minimum of 2 users.": [
-		""
+		"Por uzanto. Minimume 2 uzantoj."
+	],
+	"Permanently delete note": [
+		"Definitive forigi noton"
+	],
+	"Permanently delete note \"%s\"?": [
+		"Ĉu definitive forigi noton \"%s\"?"
+	],
+	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
+		"Ĉu definitive forigi notlibron \"%s\"?\n\nĈiuj notoj kaj subnotlibroj ene de ĉi tiu notlibro estos definitive forigitaj."
+	],
+	"Permanently delete this note?": [
+		"Ĉu definitive forigi %d noton?",
+		"Ĉu definitive forigi %d notojn?"
+	],
+	"Permanently deletes the notebook, skipping the trash.": [
+		"Definitive forigas la notlibron, preterlasante la rubujon."
 	],
 	"Photo %d": [
-		""
+		"Foto %d"
 	],
 	"Please click on \"%s\" to proceed, or set the passwords in the \"%s\" list below.": [
-		""
+		"Bonvolu alklaki \"%s\" por daŭrigi, aŭ agordu la pasvortojn en la suba listo \"%s\"."
 	],
 	"Please confirm that you would like to re-encrypt your complete database.": [
-		""
+		"Bonvolu konfirmi, ke vi volas reĉifri vian kompletan datumbazon."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"Bonvolu malŝalti uzantojn en la [administra panelo](%s) por redukti ĉi tiun servilon sub la limo."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
-		""
+		"Bonvolu enigi vian pasvorton en la suba listo de ĉefaj ŝlosiloj antaŭ ĝisdatigi la ŝlosilon."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Bonvolu certigi, ke vi memoras vian pasvorton. Ĝi ne povas esti reakirita se perdita, kaj ĉiuj datumoj ĉifritaj per ĝi fariĝos nealireblaj."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
-		""
+		"Bonvolu noti, ke se ĝi estas granda notlibro, eble daŭros kelkajn minutojn ĝis ĉiuj notoj aperos en la aparato de la ricevonto."
 	],
 	"Please open the following URL in your browser to authenticate the application. The application will create a directory in \"Apps/Joplin\" and will only read and write files in this directory. It will have no access to any files outside this directory nor to any other personal data. No data will be shared with any third party.": [
-		""
+		"Bonvolu malfermi la jenan URL-on en via retumilo por aŭtentigi la aplikaĵon. La aplikaĵo kreos dosierujon en \"Apps/Joplin\" kaj nur legos kaj skribos dosierojn en ĉi tiu dosierujo. Ĝi ne havos aliron al dosieroj ekster ĉi tiu dosierujo nek al aliaj personaj datumoj. Neniuj datumoj estos kunhavigitaj kun tria partio."
 	],
 	"Please provide the recipient email": [
-		""
+		"Bonvolu doni la retpoŝtadreson de la ricevonto"
 	],
 	"Please record your voice...": [
-		""
+		"Bonvolu registri vian voĉon..."
 	],
 	"Please select a notebook first.": [
-		"Bonvolu elekti noton unue."
+		"Bonvolu elekti notlibron unue."
+	],
+	"Please select the note or notebook to be deleted first.": [
+		"Bonvolu unue elekti la noton aŭ notlibron forigotan."
 	],
 	"Please select where the sync status should be exported to": [
-		""
+		"Bonvolu elekti kien eksporti la sinkronigan staton"
 	],
 	"Please specify import format for %s": [
-		""
+		"Bonvolu specifi importan formaton por %s"
 	],
 	"Please specify the notebook where the notes should be imported to.": [
-		""
+		"Bonvolu specifi la notlibron en kiun la notoj estu importitaj."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"Bonvolu ĝisdatigi la permesilŝlosilon el la [administra panelo](%s)."
 	],
 	"Please upgrade Joplin to version %s or later to use this plugin.": [
-		""
+		"Bonvolu ĝisdatigi Joplin al versio %s aŭ posta por uzi ĉi tiun kromprogramon."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
+		"Bonvolu atendi ĝis ĉiuj aldonaĵoj estas elŝutitaj kaj malĉifritaj. Vi ankaŭ povas ŝanĝi al %s por redakti la noton."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
 		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
-		""
+		"Bonvolu atendi dum ni ŝargas la ensalutpaĝon de via organizo..."
+	],
+	"Please wait...": [
+		"Bonvolu atendi..."
+	],
+	"Plugin message": [
+		"Kromprograma mesaĝo"
+	],
+	"Plugin panels": [
+		"Kromprogramaj paneloj"
 	],
 	"Plugin repository failed to load": [
-		""
+		"Ŝargado de kromprograma deponejo malsukcesis"
+	],
+	"Plugin search": [
+		"Serĉo de kromprogramoj"
+	],
+	"Plugin security": [
+		"Sekureco de kromprogramoj"
+	],
+	"Plugin tools": [
+		"Kromprogramaj iloj"
 	],
 	"Plugin WebView debugging": [
-		""
+		"Sencimigo de kromprograma WebView"
 	],
 	"Plugins": [
 		"Kromprogramoj"
 	],
 	"Plugins extend Joplin with features that are not present by default. Plugins can extend Joplin's editor, viewer, and more.": [
-		""
+		"Kromprogramoj etendas Joplin per funkcioj, kiuj defaŭlte ne ĉeestas. Kromprogramoj povas etendi la redaktilon, montrilon kaj pli."
 	],
 	"Portrait": [
 		"Vertikala"
 	],
 	"Possible keys/values:": [
-		"Eblaj valoroj/klavoj:"
+		"Eblaj klavoj/valoroj:"
 	],
 	"Possible values: %s.": [
 		"Eblaj valoroj: %s."
 	],
 	"Prefer JSON output.": [
-		""
+		"Preferi JSON-eligon."
+	],
+	"Preferences": [
+		"Preferoj"
 	],
 	"Preferences...": [
 		"Preferoj..."
 	],
 	"Preferred dark theme": [
-		""
+		"Preferata malhela etoso"
 	],
 	"Preferred light theme": [
-		""
+		"Preferata hela etoso"
 	],
 	"Preserve colours when pasting text in Rich Text Editor": [
-		""
+		"Konservi kolorojn dum algluado de teksto en la Riĉteksta Redaktilo"
 	],
 	"Press Ctrl+D or type \"exit\" to exit the application": [
-		""
+		"Premu Ctrl+D aŭ tajpu \"exit\" por eliri la aplikaĵon"
 	],
 	"Press the shortcut": [
-		""
+		"Premu la klavkombinon"
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
+		"Premu la klavkombinon kaj poste ENTER. Aŭ premu BACKSPACE por vakigi la klavkombinon."
+	],
+	"Press to dismiss.": [
 		""
 	],
 	"Press to set the decryption password.": [
-		""
+		"Premu por agordi la malĉifran pasvorton."
 	],
 	"previous": [
-		""
+		"antaŭa"
 	],
 	"Previous match": [
-		""
+		"Antaŭa kongruo"
+	],
+	"Previous versions": [
+		"Antaŭaj versioj"
 	],
 	"Previous versions of this note": [
-		""
+		"Antaŭaj versioj de ĉi tiu noto"
 	],
 	"Print": [
-		""
+		"Presi"
 	],
 	"Priority support": [
-		""
+		"Prioritata subteno"
 	],
 	"Privacy Policy": [
-		""
+		"Privateca politiko"
 	],
 	"Pro": [
-		""
+		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
-		""
+		"Prilabori abonojn kun malsukcesa pago"
 	],
 	"Process oversized accounts": [
-		""
+		"Prilabori trograndajn kontojn"
 	],
 	"Process user deletions": [
-		""
+		"Prilabori forigojn de uzantoj"
 	],
 	"Processing": [
-		""
+		"Prilaborado"
 	],
 	"Processing photo...": [
-		""
+		"Prilaborante foton..."
 	],
 	"Profile": [
-		""
+		"Profilo"
+	],
+	"Profile name": [
+		"Profilnomo"
+	],
+	"Profile name cannot be empty": [
+		"Profilnomo ne povas esti malplena"
+	],
+	"Profile name:": [
+		"Profilnomo:"
+	],
+	"Profile Version: %s": [
+		"Profilversio: %s"
+	],
+	"Profiles": [
+		"Profiloj"
+	],
+	"Promote to note": [
+		"Konverti al noto"
 	],
 	"Properties": [
 		"Atributoj"
 	],
+	"Proxy enabled": [
+		"Prokurilo ŝaltita"
+	],
 	"Proxy timeout (seconds)": [
-		""
+		"Tempolimo de prokurilo (sekundoj)"
 	],
 	"Proxy URL": [
+		"URL de prokurilo"
+	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
 		""
 	],
 	"Public-private key pair:": [
+		"Publika-privata ŝlosilparo:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
 		""
+	],
+	"Publish Note": [
+		"Publikigi noton"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		"Ĉu publikigi noton \"%s\" (en notlibro \"%s\")?"
+	],
+	"Publish note...": [
+		"Publikigi noton..."
+	],
+	"Publish notebook": [
+		"Publikigi notlibron"
+	],
+	"Publish Notebook": [
+		"Publikigi notlibron"
+	],
+	"Publish notebook...": [
+		"Publikigi notlibron..."
 	],
 	"Publish Notes": [
-		""
+		"Publikigi notojn"
 	],
 	"Publish notes to the internet": [
-		""
+		"Publikigi notojn en Interreto"
 	],
 	"Publish/unpublish": [
-		""
+		"Publikigi/malpublikigi"
+	],
+	"Published": [
+		"Publikigita"
 	],
 	"Published at URL: %s": [
+		"Publikigita ĉe URL: %s"
+	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
 		""
 	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
+		"Publikigas noton al Joplin Server aŭ Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
 		""
+	],
+	"QR Code": [
+		"QR-kodo"
 	],
 	"Quit": [
 		"Eliri"
 	],
 	"Quit anyway": [
-		""
+		"Eliri tamen"
 	],
 	"Re-download model": [
+		"Reelŝuti modelon"
+	],
+	"Re-enabled E2EE. Sync to apply changes.": [
 		""
+	],
+	"Re-encrypt data": [
+		"Reĉifri datumojn"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
+	],
+	"Re-encryption": [
+		"Reĉifrado"
+	],
+	"Re-enter password": [
+		"Reenigi pasvorton"
 	],
 	"Re-upload local data to sync target": [
-		""
+		"Realŝuti lokajn datumojn al sinkroniga celo"
 	],
 	"Read all tags": [
-		""
+		"Legi ĉiujn etikedojn"
+	],
+	"Read image: %s": [
+		"Legi bildon: %s"
 	],
 	"Read more": [
-		""
+		"Legi pli"
 	],
 	"Read more about it": [
-		""
+		"Legi pli pri ĝi"
+	],
+	"Read note": [
+		"Legi noton"
+	],
+	"Read note: %s": [
+		"Legi noton: %s"
+	],
+	"Read notebooks": [
+		"Legi notlibrojn"
 	],
 	"Read time: %s min": [
-		""
+		"Legotempo: %s min"
 	],
 	"Reading commands from standard input is only available in CLI mode.": [
-		""
+		"Legi komandojn el norma enigo disponeblas nur en CLI-reĝimo."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"Legi ĉi tiun noton bezonas la pasvorton de notŝloso, kiu ankoraŭ ne estas agordita en ĉi tiu aparato."
 	],
 	"Recipient has accepted the invitation": [
-		""
+		"Ricevonto akceptis la inviton"
 	],
 	"Recipient has not yet accepted the invitation": [
-		""
+		"Ricevonto ankoraŭ ne akceptis la inviton"
 	],
 	"Recipient has rejected the invitation": [
-		""
+		"Ricevonto malakceptis la inviton"
 	],
 	"Recipients:": [
-		""
+		"Ricevontoj:"
 	],
 	"Recognise text:": [
-		""
+		"Rekoni tekston:"
 	],
 	"Recognize handwritten image": [
-		""
+		"Rekoni manskribitan bildon"
 	],
 	"Recommended": [
-		""
+		"Rekomendita"
 	],
 	"Recommended plugins": [
-		""
+		"Rekomenditaj kromprogramoj"
 	],
 	"Record audio": [
-		""
+		"Registri sonon"
 	],
 	"Recording": [
-		""
+		"Registrado"
+	],
+	"Recording...": [
+		"Registrante..."
 	],
 	"Redo": [
-		""
+		"Refari"
 	],
 	"Refresh": [
 		"Aktualigi"
 	],
 	"Regular expression": [
-		""
+		"Regula esprimo"
 	],
 	"Reject": [
-		""
+		"Malakcepti"
 	],
 	"Rejecting share...": [
+		"Malakceptante kunhavigon..."
+	],
+	"Reload": [
 		""
 	],
 	"Remove": [
 		"Forigi"
 	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"Ĉu forigi %d etikedojn de ĉiuj notoj? Tio ne povas esti malfarita."
+	],
+	"Remove %s": [
+		"Forigi %s"
+	],
+	"Remove %s from share": [
+		"Forigi %s el kunhavigo"
+	],
 	"Remove tag \"%s\" from all notes?": [
-		"Forigi etikedon \"%s\" el ĉiuj notoj?"
+		"Ĉu forigi etikedon \"%s\" el ĉiuj notoj?"
 	],
 	"Remove this search from the sidebar?": [
-		"Forigi tiun sercôn el la flankpanelo?"
+		"Ĉu forigi ĉi tiun serĉon el la flankbreto?"
+	],
+	"Removed %d word": [
+		"Forigis %d vorton",
+		"Forigis %d vortojn"
+	],
+	"Removed %s from share.": [
+		"Forigis %s el kunhavigo."
+	],
+	"Removed tag: %s": [
+		"Forigis etikedon: %s",
+		"Forigis etikedojn: %s"
 	],
 	"Rename": [
 		"Renomi"
@@ -2628,114 +4065,186 @@
 		"Renomi etikedon:"
 	],
 	"Renames the given <item> (note or notebook) to <name>.": [
-		""
+		"Alinomas la donitan <item> (noton aŭ notlibron) al <name>."
 	],
 	"Renders markup on all lines that don't include the cursor.": [
-		""
+		"Bildigas marklingvon en ĉiuj linioj kiuj ne enhavas la kursoron."
 	],
 	"Renew token": [
-		""
+		"Renovigi ĵetonon"
+	],
+	"Repeat password": [
+		"Ripeti pasvorton"
+	],
+	"replace": [
+		"anstataŭigi"
 	],
 	"Replace": [
-		""
+		"Anstataŭigi"
+	],
+	"replace all": [
+		"anstataŭigi ĉion"
+	],
+	"Replace all": [
+		"Anstataŭigi ĉion"
 	],
 	"Replace with...": [
-		""
+		"Anstataŭigi per..."
 	],
 	"Replace: ": [
-		""
+		"Anstataŭigi: "
 	],
 	"replaced $ matches": [
-		""
+		"anstataŭigitaj $ kongruoj"
 	],
 	"replaced match on line $": [
-		""
+		"anstataŭigita kongruo en linio $"
+	],
+	"Replaced selection": [
+		"Anstataŭigita elekto"
 	],
 	"Report an issue": [
-		""
+		"Raporti problemon"
 	],
 	"Report any issues concerning the plugin.": [
-		""
+		"Raporti ajnajn problemojn pri la kromprogramo."
 	],
 	"Report fraudulent plugin": [
-		""
+		"Raporti fraŭdan kromprogramon"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
+	"Report system": [
+		"Raportsistemo"
 	],
-	"Reset": [
-		""
+	"Reports": [
+		"Raportoj"
 	],
 	"Reset AI token usage counters?": [
-		""
+		"Ĉu restarigi la nombrilojn de AI-ĵetonuzado?"
+	],
+	"Reset application layout": [
+		"Restarigi aplikaĵan aranĝon"
+	],
+	"Reset master password": [
+		"Restarigi ĉefan pasvorton"
+	],
+	"Reset password": [
+		"Restarigi pasvorton"
 	],
 	"Reset token usage": [
-		""
+		"Restarigi ĵetonuzadon"
 	],
 	"Resize large images:": [
-		""
+		"Regrandigi grandajn bildojn:"
+	],
+	"Resource not found": [
+		"Risurco ne trovita"
 	],
 	"Resources: %d.": [
-		""
+		"Risurcoj: %d."
 	],
 	"Restart and upgrade": [
-		""
+		"Restartigi kaj ĝisdatigi"
+	],
+	"Restart in safe mode": [
+		"Restartigi en sekura reĝimo"
+	],
+	"Restart now": [
+		"Restartigi nun"
 	],
 	"Restore": [
 		"Restaŭri"
 	],
+	"Restore defaults": [
+		"Restarigi defaŭltojn"
+	],
+	"Restore note": [
+		"Restaŭri noton"
+	],
+	"Restore notebook": [
+		"Restaŭri notlibron"
+	],
 	"Restore the items matching <pattern> from the trash.": [
-		""
+		"Restarigas la erojn kongruantajn kun <pattern> el la rubujo."
+	],
+	"Restored items": [
+		"Restaŭritaj eroj"
 	],
 	"Restored Notes": [
-		"Restaŭritaj Notoj"
+		"Restaŭritaj notoj"
 	],
 	"Results (%d):": [
-		""
+		"Rezultoj (%d):"
 	],
 	"Retry": [
 		"Reprovi"
 	],
+	"Retry All": [
+		"Reprovi ĉiujn"
+	],
 	"Reveal file in folder": [
-		""
+		"Montri dosieron en dosierujo"
+	],
+	"Reveal in notebook": [
+		"Montri en notlibro"
+	],
+	"Reverse notebook sort order": [
+		"Inversigi ordon de notlibra ordigo"
 	],
 	"Reverse sort order": [
 		"Inversa ordiga ordo"
 	],
 	"Reverses the sorting order.": [
+		"Inversigas la ordigan ordon."
+	],
+	"Review key": [
 		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		"Revizio:"
+	],
+	"Revision: %s (%s)": [
+		"Revizio: %s (%s)"
 	],
 	"Rich Text": [
-		""
+		"Riĉa teksto"
 	],
 	"Rich Text editor. Press Escape then Tab to escape focus.": [
-		""
+		"Riĉteksta redaktilo. Premu Escape kaj poste Tab por forlasi la fokuson."
 	],
 	"Run OCR": [
-		""
+		"Ruli OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
-		""
+		"Rulas la komandojn enhavitajn en la tekstdosiero. Estu unu komando por linio."
 	],
 	"S3": [
-		""
+		"S3"
 	],
 	"S3 access key": [
-		""
+		"S3-alirŝlosilo"
 	],
 	"S3 bucket": [
-		""
+		"S3-ujo"
 	],
 	"S3 region": [
-		""
+		"S3-regiono"
 	],
 	"S3 secret key": [
-		""
+		"S3-sekreta ŝlosilo"
 	],
 	"S3 URL": [
-		""
+		"S3-URL"
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
+		"Sekura reĝimo estas nun aktiva. Notbildigo kaj ĉiuj kromprogramoj estas provizore malŝaltitaj."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
 		""
 	],
 	"Save": [
@@ -2744,29 +4253,65 @@
 	"Save alarm": [
 		"Konservi alarmon"
 	],
+	"Save as %s": [
+		"Konservi kiel %s"
+	],
 	"Save as...": [
 		"Konservi kiel..."
 	],
 	"Save changes": [
 		"Konservi la ŝanĝojn"
 	],
+	"Save changes?": [
+		"Ĉu konservi ŝanĝojn?"
+	],
 	"Save geo-location with notes": [
-		""
+		"Konservi geolokon kun notoj"
+	],
+	"Save geolocation?": [
+		"Ĉu konservi geolokon?"
+	],
+	"Scan notebook": [
+		"Skani notlibron"
 	],
 	"Scanned code": [
-		""
+		"Skanita kodo"
 	],
 	"Scrollbar size": [
-		""
+		"Grandeco de rulskalo"
 	],
 	"Search": [
 		"Serĉi"
 	],
+	"Search for plugins...": [
+		"Serĉi kromprogramojn..."
+	],
+	"Search for...": [
+		"Serĉi..."
+	],
+	"Search hidden": [
+		"Serĉo kaŝita"
+	],
 	"Search in all the notes": [
-		"Ŝerci en ĉiuj notoj"
+		"Serĉi en ĉiuj notoj"
 	],
 	"Search in current note": [
-		""
+		"Serĉi en nuna noto"
+	],
+	"Search notes, notebooks...": [
+		"Serĉi notojn, notlibrojn..."
+	],
+	"Search results": [
+		"Serĉrezultoj"
+	],
+	"Search settings...": [
+		"Serĉi agordojn..."
+	],
+	"Search shown": [
+		"Serĉo montrata"
+	],
+	"Search tags": [
+		"Serĉi etikedojn"
 	],
 	"Search...": [
 		"Serĉi..."
@@ -2774,173 +4319,287 @@
 	"Search:": [
 		"Serĉi:"
 	],
+	"Searched for: %s": [
+		"Serĉita: %s"
+	],
 	"Searches for the given <pattern> in all the notes.": [
-		""
+		"Serĉas la donitan <pattern> en ĉiuj notoj."
+	],
+	"See changelog": [
+		"Vidi ŝanĝoprotokolon"
 	],
 	"See the pre-release page for more details: %s": [
-		""
+		"Vidu la antaŭeldonan paĝon por pliaj detaloj: %s"
+	],
+	"Select": [
+		"Elekti"
+	],
+	"Select a revision...": [
+		"Elekti revizion..."
 	],
 	"Select all": [
 		"Elekti ĉiujn"
 	],
+	"Select emoji...": [
+		"Elekti emojion..."
+	],
+	"Select file...": [
+		"Elekti dosieron..."
+	],
+	"Select notebook": [
+		"Elekti notlibron"
+	],
 	"Select one of the other supported sync targets.": [
-		""
+		"Elektu unu el la aliaj subtenataj sinkronigaj celoj."
+	],
+	"Select parent notebook": [
+		"Elekti gepatran notlibron"
 	],
 	"Select the type of file to be imported:": [
-		""
+		"Elektu la tipon de dosiero importota:"
+	],
+	"Selected: %s": [
+		"Elektita: %s"
+	],
+	"Selection deleted": [
+		"Elekto forigita"
+	],
+	"Selects a notebook": [
+		"Elektas notlibron"
 	],
 	"Self-hosted": [
-		""
+		"Memgastigita"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"Memgastigitaj ekzempleroj de la Joplin-retaplikaĵo ne povas sinkronigi kun Joplin Cloud. Ĉu malfermi la oficialan retaplikaĵon?"
 	],
 	"Send": [
-		""
+		"Sendi"
 	],
 	"Send bug report": [
-		""
+		"Sendi erarraporton"
 	],
 	"Server is already running on port %d": [
-		""
+		"Servilo jam funkcias ĉe pordo %d"
 	],
 	"Server is not running.": [
-		""
+		"Servilo ne funkcias."
 	],
 	"Server is running on port %d": [
-		""
+		"Servilo funkcias ĉe pordo %d"
+	],
+	"Set": [
+		"Agordi"
+	],
+	"Set alarm": [
+		"Agordi alarmon"
 	],
 	"Set alarm:": [
-		""
+		"Agordi alarmon:"
 	],
 	"Set it to 0 to make it take the complete available space. Recommended width is 600.": [
-		""
+		"Agordu ĝin al 0 por ke ĝi uzu la tutan disponeblan spacon. Rekomendita larĝo estas 600."
 	],
 	"Set the password": [
 		"Elekti pasvorton"
 	],
+	"Set up note lock": [
+		"Agordi notŝloson"
+	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
-		""
+		"Agordas la econ <name> de la donita <note> al la donita [value]. Eblaj ecoj estas:\n\n%s"
 	],
 	"Settings": [
-		""
+		"Agordoj"
 	],
 	"Share": [
-		"Konigi"
+		"Kunhavigi"
 	],
 	"Share a copy of all notes in a file format that can be imported by Joplin on a computer.": [
-		""
+		"Kunhavigi kopion de ĉiuj notoj en dosierformato, kiu povas esti importita de Joplin en komputilo."
+	],
+	"Share a notebook with others": [
+		"Kunhavigi notlibron kun aliaj"
+	],
+	"Share from %s (%s)": [
+		"Kunhavigi de %s (%s)"
+	],
+	"Share Notebook": [
+		"Kunhavigi notlibron"
+	],
+	"Share notebook...": [
+		"Kunhavigi notlibron..."
 	],
 	"Share permissions": [
-		""
+		"Kunhavigaj permesoj"
+	],
+	"Shared": [
+		"Kunhavigita"
+	],
+	"Shares": [
+		"Kunhavigoj"
 	],
 	"Shares or unshares the specified [notebook] with [user]. Requires Joplin Cloud or Joplin Server.": [
-		""
+		"Kunhavigas aŭ ĉesigas kunhavigon de la specifita [notebook] kun [user]. Postulas Joplin Cloud aŭ Joplin Server."
+	],
+	"Sharing notebook...": [
+		"Kunhavigante notlibron..."
 	],
 	"Shortcuts are not available in CLI mode.": [
+		"Klavkombinoj ne disponeblas en CLI-reĝimo."
+	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
 		""
+	],
+	"Show advanced": [
+		"Montri altnivelajn"
+	],
+	"Show Advanced Settings": [
+		"Montri altnivelajn agordojn"
 	],
 	"Show all": [
 		"Montri ĉiujn"
 	],
+	"Show all results": [
+		"Montri ĉiujn rezultojn"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Montri diagramon de markobutona kompletigo en notlisto"
 	],
 	"Show completed to-dos": [
-		""
+		"Montri plenumitajn taskojn"
+	],
+	"Show disabled": [
+		"Montri malŝaltitajn"
+	],
+	"Show disabled keys": [
+		"Montri malŝaltitajn klavojn"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"Montri Joplin-ikonon por notligiloj"
 	],
 	"Show monospace fonts only.": [
-		""
+		"Montri nur monospacajn tiparojn."
 	],
 	"Show note counts": [
-		""
+		"Montri nombrojn de notoj"
+	],
+	"Show notebook options": [
+		"Montri notlibrajn opciojn"
+	],
+	"Show password": [
+		"Montri pasvorton"
 	],
 	"Show sort order buttons": [
+		"Montri butonojn de ordiga ordo"
+	],
+	"Show the AI Chat button in the note toolbar": [
 		""
 	],
 	"Show tray icon": [
-		""
+		"Montri sistempletan ikonon"
 	],
 	"Show/hide the sidebar": [
-		""
+		"Montri/kaŝi la flankbreton"
 	],
 	"Showing all matching settings": [
-		""
+		"Montrante ĉiujn kongruajn agordojn"
 	],
 	"Shows notes for tag": [
-		""
+		"Montras notojn por etikedo"
 	],
 	"Shrink large images before adding them to notes.": [
-		""
+		"Malgrandigi grandajn bildojn antaŭ aldoni ilin al notoj."
 	],
 	"Side menu closed": [
-		""
+		"Flanka menuo fermita"
 	],
 	"Side menu opened": [
-		""
+		"Flanka menuo malfermita"
 	],
 	"Sidebar": [
+		"Flankbreto"
+	],
+	"Sign up to Joplin Cloud": [
+		"Registriĝi ĉe Joplin Cloud"
+	],
+	"Signed in as:": [
 		""
 	],
 	"Size": [
-		""
+		"Grandeco"
 	],
 	"Size (largest first)": [
-		""
+		"Grandeco (plej granda unue)"
 	],
 	"Size (smallest first)": [
+		"Grandeco (plej malgranda unue)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
-		""
+		"Preterlasi ĉi tiun version"
 	],
 	"Skipped items: %d (use --retry-failed-items to retry decrypting them)": [
-		""
+		"Preterlasitaj eroj: %d (uzu --retry-failed-items por reprovi malĉifri ilin)"
 	],
 	"Skipped: %d.": [
-		""
+		"Preterlasitaj: %d."
 	],
 	"Small": [
-		""
+		"Malgranda"
 	],
 	"Solarised Dark": [
-		""
+		"Solarised Dark"
 	],
 	"Solarised Light": [
-		""
+		"Solarised Light"
 	],
 	"Some attachments could not be downloaded. Please try to download them again.": [
-		""
+		"Iuj aldonaĵoj ne povis esti elŝutitaj. Bonvolu provi elŝuti ilin denove."
 	],
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
+		"Iuj aldonaĵoj devas esti elŝutitaj. Agordu la elŝutan reĝimon de aldonaĵoj al \"Ĉiam\" kaj reprovu."
+	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
 		""
 	],
 	"Some items cannot be decrypted.": [
-		""
+		"Iuj eroj ne povas esti malĉifritaj."
 	],
 	"Some items cannot be synchronised.": [
-		""
+		"Iuj eroj ne povas esti sinkronigitaj."
 	],
 	"Some items cannot be synchronised. Press for more info.": [
-		""
+		"Iuj eroj ne povas esti sinkronigitaj. Premu por pliaj informoj."
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
+		"Iuj eroj ne povis esti sinkronigitaj. Bonvolu provi sinkronigi ilin unue."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
 		""
 	],
 	"Something went wrong.": [
-		""
+		"Io misfunkciis."
 	],
 	"Sort \"%s\" in ascending order": [
-		""
+		"Ordigi \"%s\" kreskante"
 	],
 	"Sort \"%s\" in descending order": [
-		""
+		"Ordigi \"%s\" malkreskante"
 	],
 	"Sort by size": [
-		""
+		"Ordigi laŭ grandeco"
+	],
+	"Sort by title": [
+		"Ordigi laŭ titolo"
 	],
 	"Sort notebooks by": [
 		"Ordigi notlibrojn laŭ"
@@ -2949,55 +4608,64 @@
 		"Ordigi notojn laŭ"
 	],
 	"Sort selected lines": [
-		""
+		"Ordigi elektitajn liniojn"
 	],
 	"Sorts the item by <field> (eg. title, updated_time, created_time).": [
-		""
+		"Ordigas la eron laŭ <field> (ekz. title, updated_time, created_time)."
 	],
 	"Source": [
 		"Fonto"
 	],
+	"Source code available": [
+		"Fontkodo disponebla"
+	],
 	"Source format: %s": [
-		"Fonta aranĝo: %s"
+		"Fonta formato: %s"
+	],
+	"Source: ": [
+		"Fonto: "
 	],
 	"SPACE": [
-		""
+		"SPACO"
 	],
 	"Spacer": [
-		""
+		"Spacilo"
 	],
 	"Specify the port that should be used by the API server. If not set, a default will be used.": [
-		""
+		"Specifu la pordon uzendan de la API-servilo. Se ne agordita, defaŭlta valoro estos uzata."
 	],
 	"Spell checker": [
-		""
+		"Literumkontrolilo"
 	],
 	"Split View": [
-		""
+		"Dividita vido"
 	],
 	"Start application minimised in the tray icon": [
-		""
+		"Startigi la aplikaĵon minimumigita en la sistema pleto"
 	],
 	"Start free trial": [
-		""
+		"Komenci senpagan provperiodon"
 	],
 	"Start recording": [
-		""
+		"Komenci registradon"
 	],
 	"Start, stop or check the API server. To specify on which port it should run, set the api.port config variable. Commands are (%s).": [
-		""
+		"Startigi, haltigi aŭ kontroli la API-servilon. Por specifi ĉe kiu pordo ĝi funkciu, agordu la variablon api.port. Komandoj estas (%s)."
 	],
 	"Starting decryption... Please wait as it may take several minutes depending on how much there is to decrypt.": [
-		""
+		"Komencante malĉifradon... Bonvolu atendi, ĉar ĝi povas daŭri plurajn minutojn depende de la kvanto malĉifrenda."
 	],
 	"Starting synchronisation...": [
-		""
+		"Komencante sinkronigon..."
 	],
 	"Starting to edit note. Close the editor to get back to the prompt.": [
-		""
+		"Komencante redakti noton. Fermu la redaktilon por reveni al la invito."
+	],
+	"Statistics": [
+		"Statistikoj"
 	],
 	"Statistics...": [
-		""
+		"Statistikoj..."
 	],
 	"Status": [
 		"Stato"
@@ -3006,655 +4674,1003 @@
 		"Stato: %s"
 	],
 	"Status: Started on port %d": [
-		""
+		"Stato: startigita ĉe pordo %d"
 	],
 	"Step 1: Enable the clipper service": [
-		""
+		"Paŝo 1: Ŝalti la tondilan servon"
 	],
 	"Step 1: Open this URL in your browser to authorise the application:": [
-		""
+		"Paŝo 1: Malfermu ĉi tiun URL-on en via retumilo por rajtigi la aplikaĵon:"
 	],
 	"Step 2: Enter the code provided by Dropbox:": [
-		""
+		"Paŝo 2: Enigu la kodon provizitan de Dropbox:"
 	],
 	"Step 2: Install the extension": [
-		""
+		"Paŝo 2: Instali la etendaĵon"
 	],
 	"Stop": [
-		""
+		"Halti"
 	],
 	"Stop editing": [
-		""
+		"Ĉesi redakti"
 	],
 	"Stop external editing": [
-		""
+		"Ĉesi eksteran redaktadon"
 	],
 	"Stop generating": [
-		""
+		"Ĉesi generadon"
 	],
 	"Storage space": [
-		""
+		"Stoka spaco"
 	],
 	"Strikethrough": [
-		""
+		"Trastreko"
 	],
 	"strong text": [
-		""
+		"grasa teksto"
 	],
 	"Submit": [
 		"Submeti"
 	],
 	"Subscript": [
-		""
+		"Suba indico"
 	],
 	"Success": [
-		""
+		"Sukceso"
 	],
 	"Success! Synchronisation configuration appears to be correct.": [
-		""
+		"Sukceso! La sinkroniga agordo ŝajnas esti ĝusta."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"Sukceso! La AI-provizanto respondis:"
 	],
 	"Suggestions": [
-		""
+		"Sugestoj"
 	],
 	"Superscript": [
-		""
+		"Supra indico"
 	],
 	"Swap line down": [
-		""
+		"Interŝanĝi linion malsupren"
 	],
 	"Swap line up": [
-		""
+		"Interŝanĝi linion supren"
 	],
 	"Swap source and target": [
-		""
+		"Interŝanĝi fonton kaj celon"
 	],
 	"Switch between note and to-do type": [
 		"Ŝalti inter nota kaj taska tipo"
 	],
+	"Switch profile": [
+		"Ŝanĝi profilon"
+	],
 	"Switch to back-facing camera": [
-		""
+		"Ŝanĝi al malantaŭa fotilo"
+	],
+	"Switch to front-facing camera": [
+		"Ŝanĝi al antaŭa fotilo"
 	],
 	"Switch to note type": [
-		"Ŝalti al nota tipo"
+		"Ŝanĝi al nota tipo"
+	],
+	"Switch to profile %d": [
+		"Ŝanĝi al profilo %d"
+	],
+	"Switch to the %s Editor": [
+		"Ŝanĝi al la %s-redaktilo"
+	],
+	"Switch to the legacy editor": [
+		"Ŝanĝi al la malnova redaktilo"
+	],
+	"Switch to the new editor": [
+		"Ŝanĝi al la nova redaktilo"
 	],
 	"Switch to to-do type": [
-		"Ŝalti al taska tipo"
+		"Ŝanĝi al taska tipo"
+	],
+	"Switched notes: %s": [
+		"Ŝanĝis notojn: %s"
 	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
-		""
+		"Ŝanĝas al [notebook] — ĉiuj pluaj operacioj okazos ene de ĉi tiu notlibro."
 	],
 	"Sync as many devices as you want": [
-		""
+		"Sinkronigu tiom da aparatoj kiom vi volas"
+	],
+	"Sync report": [
+		"Sinkroniga raporto"
 	],
 	"Sync Status": [
-		""
+		"Sinkroniga stato"
 	],
 	"Sync status (synced items / total items)": [
-		""
+		"Sinkroniga stato (sinkronigitaj eroj / totalaj eroj)"
 	],
 	"Sync target must be upgraded! Run `%s` to proceed.": [
-		""
+		"La sinkroniga celo devas esti ĝisdatigita! Rulu `%s` por daŭrigi."
 	],
 	"Sync Target Upgrade": [
-		""
+		"Ĝisdatigo de sinkroniga celo"
+	],
+	"Sync target: %s": [
+		"Sinkroniga celo: %s"
 	],
 	"Sync to provided target (defaults to sync.target config value)": [
-		""
+		"Sinkronigi al la donita celo (defaŭlte la valoro de sync.target en la agordo)"
+	],
+	"Sync Version: %s": [
+		"Sinkroniga versio: %s"
+	],
+	"Sync your notes": [
+		"Sinkronigi viajn notojn"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Sinkronigu viajn notojn kun Joplin Cloud por aliri ilin en ĉiuj viaj aparatoj. Aliaj sinkronigaj opcioj ankaŭ disponeblas."
 	],
 	"Sync, encryption, proxy": [
-		""
+		"Sinkronigo, ĉifrado, prokurilo"
+	],
+	"Synchronisation": [
+		"Sinkronigo"
+	],
+	"Synchronisation error": [
+		"Sinkroniga eraro"
 	],
 	"Synchronisation interval": [
-		""
+		"Sinkroniga intervalo"
 	],
 	"Synchronisation is already in progress.": [
+		"Sinkronigo jam okazas."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
 		""
 	],
 	"Synchronisation Status": [
-		""
+		"Sinkroniga stato"
 	],
 	"Synchronisation target": [
-		""
+		"Sinkroniga celo"
 	],
 	"Synchronisation target: %s (%s)": [
+		"Sinkroniga celo: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
 		""
 	],
 	"Synchronise": [
 		"Sinkronigi"
 	],
 	"Synchronise only over WiFi connection": [
-		""
+		"Sinkronigi nur per Wi-Fi-konekto"
+	],
+	"Synchronise with Joplin Cloud": [
+		"Sinkronigi kun Joplin Cloud"
 	],
 	"Synchronises with remote storage.": [
-		""
+		"Sinkronigas kun fora stokejo."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"Sinkronigante restantajn ŝanĝojn, bonvolu atendi..."
+	],
+	"Synchronising...": [
+		"Sinkronigante..."
+	],
+	"Synchronizing...": [
+		"Sinkronigante..."
 	],
 	"Tab indents": [
-		""
+		"Tabo enŝovas"
 	],
 	"Tab moves focus": [
-		""
+		"Tabo movas fokuson"
+	],
+	"Table": [
+		"Tabelo"
+	],
+	"Table: Add column": [
+		"Tabelo: aldoni kolumnon"
+	],
+	"Table: Add row": [
+		"Tabelo: aldoni vicon"
+	],
+	"Table: Delete column": [
+		"Tabelo: forigi kolumnon"
+	],
+	"Table: Delete row": [
+		"Tabelo: forigi vicon"
 	],
 	"Tabloid": [
-		""
+		"Tabloid"
+	],
+	"Tag: %s": [
+		"Etikedo: %s"
 	],
 	"Tagged: %d.": [
-		""
+		"Etikeditaj: %d."
 	],
 	"Tags": [
 		"Etikedoj"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"Etikedoj ne povas esti ŝanĝitaj por ŝlositaj notoj dum la seanco estas ŝlosita"
 	],
 	"Take photo": [
 		"Foti"
 	],
 	"Task \"%s\" failed with error: %s": [
-		""
+		"Tasko \"%s\" malsukcesis kun eraro: %s"
+	],
+	"Task list": [
+		"Taskolisto"
 	],
 	"Tasks": [
-		""
+		"Taskoj"
 	],
 	"Teams": [
-		""
+		"Teamoj"
+	],
+	"Test AI configuration": [
+		"Testi AI-agordon"
 	],
 	"Text document": [
-		""
+		"Tekstdokumento"
 	],
 	"Text editor command": [
-		""
+		"Komando de tekstredaktilo"
 	],
 	"The active profile cannot be deleted. Switch to a different profile and try again.": [
-		""
+		"La aktiva profilo ne povas esti forigita. Ŝanĝu al alia profilo kaj reprovu."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"La API-ŝlosilo mankas. Agordu ĝin en Agordoj → AI."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
-		""
+		"La aplikaĵo nun fermiĝos. Bonvolu relanĉi ĝin por kompletigi la procedon."
 	],
 	"The application has been authorised - you may now close this browser tab.": [
-		""
+		"La aplikaĵo estas rajtigita — vi nun povas fermi ĉi tiun retumilan langeton."
 	],
 	"The application has been authorised!": [
-		""
+		"La aplikaĵo estas rajtigita!"
 	],
 	"The application has been successfully authorised.": [
-		""
+		"La aplikaĵo estas sukcese rajtigita."
 	],
 	"The application must be restarted for these changes to take effect.": [
-		""
+		"La aplikaĵo devas esti restartigita por ke ĉi tiuj ŝanĝoj ekvalidu."
 	],
 	"The attachments will no longer be watched when you switch to a different note.": [
-		""
+		"La aldonaĵoj ne plu estos observataj kiam vi ŝanĝas al alia noto."
 	],
 	"The command \"%s\" is only available in GUI mode": [
+		"La komando \"%s\" disponeblas nur en GUI-reĝimo"
+	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
 		""
 	],
 	"The default admin password has not been changed! [Change it now](%s)": [
-		""
+		"La defaŭlta administra pasvorto ne estas ŝanĝita! [Ŝanĝu ĝin nun](%s)"
 	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
-		""
+		"La defaŭlta administra pasvorto estas nesekura kaj ne estas ŝanĝita! [Ŝanĝu ĝin nun](%s)"
 	],
 	"The default encryption method has been changed to a more secure one and it is recommended that you apply it to your data.": [
-		""
+		"La defaŭlta ĉifradmetodo estis ŝanĝita al pli sekura, kaj estas rekomendite apliki ĝin al viaj datumoj."
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
-		""
+		"La defaŭlta ĉifradmetodo estis ŝanĝita; vi devus reĉifri viajn datumojn."
 	],
 	"The default profile has been reset.": [
-		""
+		"La defaŭlta profilo estas restarigita."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
-		""
+		"La redaktila komando (povas inkluzivi argumentojn) uzota por malfermi noton. Se neniu estas donita, ĝi provos aŭtomate detekti la defaŭltan redaktilon."
 	],
 	"The factor property sets how the item will grow or shrink to fit the available space in its container with respect to the other items. Thus an item with a factor of 2 will take twice as much space as an item with a factor of 1.Restart app to see changes.": [
-		""
+		"La eco factor difinas kiel la ero kreskos aŭ ŝrumpos por adaptiĝi al la disponebla spaco en sia ujo rilate al la aliaj eroj. Tiel ero kun faktoro 2 okupos duoble pli da spaco ol ero kun faktoro 1. Restartigu la aplikaĵon por vidi ŝanĝojn."
 	],
 	"The following attachment matches your search query:": [
-		"",
-		""
+		"La sekva aldonaĵo kongruas kun via serĉpeto:",
+		"La sekvaj aldonaĵoj kongruas kun via serĉpeto:"
 	],
 	"The following attachments are being watched for changes:": [
-		""
+		"La sekvaj aldonaĵoj estas observataj pri ŝanĝoj:"
 	],
 	"The following keys use an out-dated encryption algorithm and it is recommended to upgrade them. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
-		""
+		"La sekvaj ŝlosiloj uzas malnoviĝintan ĉifradalgoritmon kaj estas rekomendite ĝisdatigi ilin. La ĝisdatigita ŝlosilo ankoraŭ povos malĉifri kaj ĉifri viajn datumojn kiel kutime."
 	],
 	"The following plugins may not support the current markdown editor:": [
-		""
+		"La sekvaj kromprogramoj eble ne subtenas la nunan Markdown-redaktilon:"
 	],
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
+		"La Joplin-teamo kontrolis ĉi tiun kromprogramon kaj ĝi plenumas niajn normojn pri sekureco kaj rendimento."
+	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
 		""
 	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
-		""
+		"La ŝlosiloj kun ĉi tiuj ID-oj estas uzataj por ĉifri kelkajn el viaj eroj, sed la aplikaĵo nuntempe ne havas aliron al ili. Verŝajne ili poste estos elŝutitaj per sinkronigo."
 	],
 	"The legacy Markdown editor appears to have crashed due to an incompatibility with a plugin. We recommend using the new editor.": [
-		""
+		"La malnova Markdown-redaktilo ŝajne paneis pro nekongruo kun kromprogramo. Ni rekomendas uzi la novan redaktilon."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"La permesilo por ĉi tiu servilo ne povis esti renovigita."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"La permesilŝlosilo por ĉi tiu Joplin Server Business-ekzemplero eksvalidiĝis kaj devas esti renovigita."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"La permesilŝlosilo por ĉi tiu Joplin Server Business-ekzemplero eksvalidiĝis aŭ ne validas. Alŝutado de eroj estas malŝaltita ĝis la permesilo estos renovigita."
 	],
 	"The master key has been upgraded successfully!": [
-		""
+		"La ĉefa ŝlosilo estas sukcese ĝisdatigita!"
 	],
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
+		"La ĉefaj ŝlosiloj kun ĉi tiuj ID-oj estas uzataj por ĉifri kelkajn el viaj eroj, sed la aplikaĵo nuntempe ne havas aliron al ili. Verŝajne ili poste estos elŝutitaj per sinkronigo."
+	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
 		""
 	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"La MCP-servilo estas malŝaltita. Ŝaltu ĝin en Agordoj → MCP."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"La modelidentigilo uzenda, ekzemple gpt-4o-mini aŭ claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"La modelnomo mankas. Agordu ĝin en Agordoj → AI."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
-		""
+		"La noto \"%s\" estas sukcese restarigita al la notlibro \"%s\"."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"La noto ŝanĝiĝis dum la peto ruliĝis; redaktoj ne estis aplikitaj. Reprovu."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"",
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
 		""
 	],
-	"The note lock key uses an out-dated encryption algorithm and it is recommended to upgrade it. The upgraded key will still be able to decrypt and encrypt your data as usual.": [
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
 		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"La stato de notŝloso ne povas esti ŝanĝita de la komandlinio"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
-		"",
-		""
+		"La noto estas sukcese movita al la rubujo.",
+		"La notoj estas sukcese movitaj al la rubujo."
 	],
 	"The notebook and its content was successfully moved to the trash.": [
-		""
+		"La notlibro kaj ĝia enhavo estas sukcese movitaj al la rubujo."
 	],
 	"The notebook could not be saved: %s": [
+		"La notlibro ne povis esti konservita: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
 		""
 	],
 	"The notes have been imported: %s": [
 		"La notoj estis importitaj: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"La OpenAI-kongrua API-finpunkto. Ekzemple, https://api.openai.com/v1 aŭ http://localhost:11434/v1 por Ollama."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"La OpenAI-kongrua provizanto bezonas bazan URL-on. Agordu ĝin en Agordoj → AI."
 	],
 	"The possible commands are:": [
 		"Eblaj komandoj estas:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"La provizanto redonis malplenan respondon. Kontrolu, ke la baza URL finiĝas per /v1 kaj ke modelo estas ŝargita."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
+		"La ricevonto ne povis esti forigita el la listo. Bonvolu reprovi.\n\nLa eraro estis: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
 		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
-		""
+		"La sinkroniga celo ne povas esti ŝanĝita pro la jena kialo: %s\n\nSe la problemo ne povas esti solvita, vi eble devos unue forigi viajn datumojn sekvante ĉi tiujn instrukciojn:\n\n%s"
 	],
 	"The sync target needs to be upgraded before Joplin can sync. The operation may take a few minutes to complete and the app needs to be restarted. To proceed please click on the link.": [
-		""
+		"La sinkroniga celo devas esti ĝisdatigita antaŭ ol Joplin povas sinkronigi. La operacio povas daŭri kelkajn minutojn kaj la aplikaĵo devas esti restartigita. Por daŭrigi, bonvolu alklaki la ligilon."
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
+		"La sinkroniga celo devas esti ĝisdatigita. Premu ĉi tiun rubandon por daŭrigi."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
 		""
 	],
 	"The synchronisation password is missing.": [
-		""
+		"La sinkroniga pasvorto mankas."
 	],
 	"The tag \"%s\" already exists. Please choose a different name.": [
-		""
+		"La etikedo \"%s\" jam ekzistas. Bonvolu elekti alian nomon."
 	],
 	"The target to synchronise to. Each sync target may have additional parameters which are named as `sync.NUM.NAME` (all documented below).": [
-		""
+		"La celo al kiu sinkronigi. Ĉiu sinkroniga celo povas havi pliajn parametrojn nomitajn `sync.NUM.NAME` (ĉiuj dokumentitaj sube)."
 	],
 	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
-		""
+		"La retkliento ne subtenas akcepti ĉifritajn kunhavigitajn notlibrojn. Bonvolu ŝanĝi al la labortabla aŭ portebla aplikaĵo antaŭ ol akcepti la kunhavigon.\n\nEraro: \"%s\""
 	],
 	"The Web Clipper needs your authorisation to access your data.": [
-		""
+		"Web Clipper bezonas vian rajtigon por aliri viajn datumojn."
 	],
 	"The web clipper service cannot be enabled in this instance of Joplin.": [
-		""
+		"La servo Web Clipper ne povas esti ŝaltita en ĉi tiu ekzemplero de Joplin."
 	],
 	"The web clipper service is enabled and set to auto-start.": [
-		""
+		"La servo Web Clipper estas ŝaltita kaj agordita por aŭtomata starto."
 	],
 	"The web clipper service is not enabled.": [
-		""
+		"La servo Web Clipper ne estas ŝaltita."
 	],
 	"The WebDAV implementation of %s is incompatible with Joplin, and as such is no longer supported. Please use a different sync method.": [
-		""
+		"La WebDAV-efektivigo de %s estas nekongrua kun Joplin kaj tial ne plu estas subtenata. Bonvolu uzi alian sinkronigan metodon."
 	],
 	"Theme": [
-		"Temo"
+		"Etoso"
+	],
+	"Themes, notebook sort order": [
+		"Etosoj, ordiga ordo de notlibroj"
 	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
-		""
+		"Nuntempe ne estas notoj. Kreu unu alklakante la butonon (+)."
 	],
 	"There are no notes in the trash folder.": [
-		""
+		"Ne estas notoj en la rubujo."
 	],
 	"There are unsaved changes.": [
-		""
+		"Estas nekonservitaj ŝanĝoj."
 	],
 	"There is no data to export.": [
-		"Ne estas datumo por eksporti."
+		"Ne estas datumoj por eksporti."
 	],
 	"There was a [conflict](%s) on the attachment below.\n\n%s": [
-		""
+		"Okazis [konflikto](%s) ĉe la suba aldonaĵo.\n\n%s"
 	],
 	"There was an error downloading this attachment:": [
+		"Okazis eraro dum elŝuto de ĉi tiu aldonaĵo:"
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
 		""
 	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
-		""
+		"Ĉi tiuj eroj ne sukcesis sinkronigi, sed estas markitaj kiel \"ignorataj\". Ili ne kaŭzos la sinkronigan averton, sed ankoraŭ ne estas sinkronigitaj. Por ne plu ignori ilin, alklaku \"Reprovi\"."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
-		""
+		"Ĉi tiuj eroj restos en la aparato sed ne estos alŝutitaj al la sinkroniga celo. Por trovi ilin, serĉu aŭ la titolon aŭ la ID-on (montritan inter krampoj supre)."
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
-		""
+		"Ĉi tiuj kromprogramoj plibonigas la Markdown-bildigilon per pliaj funkcioj. Notu, ke kvankam ĉi tiuj funkcioj povas esti utilaj, ili ne estas norma Markdown kaj do plej multaj funkcios nur en Joplin. Krome, kelkaj el ili estas *nekongruaj* kun la WYSIWYG-redaktilo. Se vi malfermas noton kiu uzas unu el ĉi tiuj kromprogramoj en tiu redaktilo, vi perdos la kromprograman formatadon. Sube estas indikita kiuj kromprogramoj estas kongruaj aŭ nekongruaj kun la WYSIWYG-redaktilo."
 	],
 	"This allows another user to share a notebook with you, and you can then both collaborate on it. It does not however allow you to share a notebook with someone else, unless you have the feature \"%s\".": [
-		""
+		"Ĉi tio permesas al alia uzanto kunhavigi notlibron kun vi, kaj vi ambaŭ povas kunlabori pri ĝi. Tamen ĝi ne permesas al vi kunhavigi notlibron kun iu alia, krom se vi havas la funkcion \"%s\"."
 	],
 	"This attachment does not have OCR data (Status: %s)": [
-		""
+		"Ĉi tiu aldonaĵo ne havas OCR-datumojn (Stato: %s)"
 	],
 	"This attachment is not downloaded or not decrypted yet": [
-		""
+		"Ĉi tiu aldonaĵo ankoraŭ ne estas elŝutita aŭ malĉifrita"
 	],
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
+		"Ĉi tiu rajtiga ĵetono estas bezonata nur por permesi al triaj aplikaĵoj aliri Joplin."
+	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
 		""
 	],
 	"This drawing may have unsaved changes.": [
-		""
+		"Ĉi tiu desegnaĵo eble havas nekonservitajn ŝanĝojn."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
-		""
+		"Ĉi tiu funkcio estas defaŭlte malŝaltita; vi devas mane ŝalti ĝin per la opcio 'Ŝalti manskriban transskribon'."
 	],
 	"This feature is only available for PDF files.": [
-		""
+		"Ĉi tiu funkcio disponeblas nur por PDF-dosieroj."
 	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
-		""
+		"Ĉi tiu funkcio disponeblas nur en Joplin Cloud kaj Joplin Server."
+	],
+	"This file could not be opened: %s": [
+		"Ĉi tiu dosiero ne povis esti malfermita: %s"
 	],
 	"This image type is not supported by the recognition system.": [
-		""
+		"Ĉi tiu bildtipo ne estas subtenata de la rekona sistemo."
 	],
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
+		"Ĉi tio estas altnivela ilo por montri la aldonaĵojn ligitajn al viaj notoj. Bonvolu esti singarda kiam vi forigas unu el ili, ĉar poste ili ne povas esti restarigitaj."
+	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
-		"",
+		"Ĉi tiu Joplin Server Business-ekzemplero havas permesilon por nur %d uzanto.",
+		"Ĉi tiu Joplin Server Business-ekzemplero havas permesilon por nur %d uzantoj."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Ĉi tiu ligita ero estas forigita."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
-		"",
-		""
+		"Ĉi tiu noto ne povis esti forigita: %s",
+		"Ĉi tiuj notoj ne povis esti forigitaj: %s"
 	],
 	"This note could not be duplicated: %s": [
-		"",
+		"Ĉi tiu noto ne povis esti duobligita: %s",
+		"Ĉi tiuj notoj ne povis esti duobligitaj: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
 		""
 	],
+	"This note could not be moved: %s": [
+		"Ĉi tiu noto ne povis esti movita: %s",
+		"Ĉi tiuj notoj ne povis esti movitaj: %s"
+	],
 	"This note does not have geolocation information.": [
-		""
+		"Ĉi tiu noto ne havas geolokajn informojn."
 	],
 	"This note has been modified:": [
 		"Tiu noto estis ŝanĝita:"
 	],
 	"This note has no content. Click on \"%s\" to toggle the editor and edit the note.": [
-		""
+		"Ĉi tiu noto ne havas enhavon. Alklaku \"%s\" por montri aŭ kaŝi la redaktilon kaj redakti la noton."
 	],
 	"This note has no history": [
 		"Tiu noto ne havas historion"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"Ĉi tiu noto estas nun konservata. Bonvolu reprovi post momento."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"Ĉi tiu noto estas ĉifrita kaj ne povas esti uzata kun AI-babilejo."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
+		"Ĉi tiu noto estas en HTML-formato. Konvertu ĝin al Markdown por redakti ĝin pli facile."
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
 		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
-		""
+		"Ĉi tiu notlibro enhavas Vindoz-specifajn dosierojn. Por maksimuma kongrueco, konsideru importi la notlibron el Vindozo."
 	],
 	"This plugin doesn't support %s.": [
-		""
+		"Ĉi tiu kromprogramo ne subtenas %s."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"Ĉi tiu provizanto sendas datumojn for de via aparato. Ŝaltu \"Permesi forajn AI-provizantojn\" en Agordoj → AI."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
-		""
+		"Ĉi tiu Riĉteksta Redaktilo havas kelkajn limigojn, kaj estas rekomendinde koni ilin antaŭ ol uzi ĝin."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"Ĉi tiu sekcio malfermiĝas en propra ekrano kaj estas kongruigita laŭ sekciotitolo."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
-		""
+		"Ĉi tiu servo permesas al la retumila etendaĵo komuniki kun Joplin. Kiam vi ŝaltas ĝin, via fajroŝirmilo eble petos vin permesi al Joplin aŭskulti ĉe certa pordo."
 	],
 	"This subfolder of the trash has no notes.": [
+		"Ĉi tiu subdosierujo de la rubujo ne havas notojn."
+	],
+	"This version has a known security issue.": [
 		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Ĉi tiu blanktabulo ne povis esti ŝargita"
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
-		""
+		"Ĉi tio permesos al Joplin funkcii fone. Estas rekomendinde ŝalti ĉi tiun agordon por ke viaj notoj estu konstante sinkronigataj, tiel reduktante la nombron de konfliktoj."
 	],
 	"This will open a new screen. Save your current changes?": [
-		""
+		"Ĉi tio malfermos novan ekranon. Ĉu konservi viajn nunajn ŝanĝojn?"
 	],
 	"This will permanently delete all items in the trash. Continue?": [
-		""
+		"Ĉi tio definitive forigos ĉiujn erojn en la rubujo. Ĉu daŭrigi?"
 	],
 	"This will remove the notebook from your collection and you will no longer have access to its content. Do you wish to continue?": [
-		""
+		"Ĉi tio forigos la notlibron el via kolekto kaj vi ne plu havos aliron al ĝia enhavo. Ĉu vi volas daŭrigi?"
 	],
 	"Time format": [
-		"Tempa formato"
+		"Horoformo"
 	],
 	"title": [
 		"titolo"
 	],
+	"Title": [
+		"Titolo"
+	],
+	"Title (A-Z)": [
+		"Titolo (A–Z)"
+	],
+	"Title (Z-A)": [
+		"Titolo (Z–A)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"Por aliri viajn reakirajn kodojn, bonvolu enigi aŭtentigan kodon aŭ vian pasvorton."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
-		""
+		"Por permesi al Joplin sinkronigi kun Dropbox, bonvolu sekvi la paŝojn sube:"
 	],
 	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
-		""
+		"Por permesi al Joplin sinkronigi kun Joplin Cloud, bonvolu ensaluti per ĉi tiu URL:"
 	],
 	"To allow Joplin to synchronise with your account, please follow these steps:": [
-		""
+		"Por permesi al Joplin sinkronigi kun via konto, bonvolu sekvi ĉi tiujn paŝojn:"
+	],
+	"To continue, please enter your master password below.": [
+		"Por daŭrigi, bonvolu enigi vian ĉefan pasvorton sube."
 	],
 	"To create a new tag, type the name and press enter.": [
-		""
+		"Por krei novan etikedon, tajpu la nomon kaj premu Enter."
 	],
 	"To delete a tag, untag the associated notes.": [
-		""
+		"Por forigi etikedon, forigu ĝin de la asociitaj notoj."
 	],
 	"To delete: %d": [
-		"Forigi: %d"
+		"Forigotaj: %d"
 	],
 	"To enter command line mode, press \":\"": [
-		""
+		"Por eniri komandlinian reĝimon, premu \":\""
 	],
 	"To exit command line mode, press ESCAPE": [
+		"Por eliri komandlinian reĝimon, premu ESCAPE"
+	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
 		""
 	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
-		""
+		"Por mane ordigi la notojn, la ordiga ordo devas esti ŝanĝita al \"%s\" en la menuo \"%s\" > \"%s\""
 	],
 	"To maximise/minimise the console, press \"tc\".": [
-		""
+		"Por maksimumigi/minimumigi la konzolon, premu \"tc\"."
 	],
 	"To move from one pane to another, press Tab or Shift+Tab.": [
-		""
+		"Por moviĝi de unu panelo al alia, premu Tab aŭ Shift+Tab."
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
-		""
+		"Por reprovi malĉifradon de ĉi tiuj eroj, rulu `e2ee decrypt --retry-failed-items`"
 	],
 	"To switch the profile, the app is going to restart.": [
+		"Por ŝanĝi la profilon, la aplikaĵo restartiĝos."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
 		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
-		""
+		"Por funkcii ĝuste, la aplikaĵo bezonas la jenajn permesojn. Bonvolu ŝalti ilin en la agordoj de via telefono, ĉe Aplikaĵoj > Joplin > Permesoj"
 	],
 	"to-do": [
 		"tasko"
 	],
+	"To-do": [
+		"Tasko"
+	],
+	"to-do: %s": [
+		"tasko: %s"
+	],
+	"Toggle AI Chat": [
+		"Baskuligi AI-babilejon"
+	],
+	"Toggle all notebooks": [
+		"Baskuligi ĉiujn notlibrojn"
+	],
+	"Toggle comment": [
+		"Baskuligi komenton"
+	],
+	"Toggle development tools": [
+		"Baskuligi programistajn ilojn"
+	],
+	"Toggle editor layout": [
+		"Baskuligi redaktilan aranĝon"
+	],
+	"Toggle editor plugin": [
+		"Baskuligi redaktilan kromprogramon"
+	],
+	"Toggle editor tab key navigation": [
+		"Baskuligi navigadon per Tab-klavo en redaktilo"
+	],
+	"Toggle editors": [
+		"Baskuligi redaktilojn"
+	],
+	"Toggle external editing": [
+		"Baskuligi eksteran redaktadon"
+	],
+	"Toggle menu bar": [
+		"Baskuligi menubreton"
+	],
 	"Toggle note history, keep notes for": [
-		""
+		"Baskuligi nothistorion, konservi notojn dum"
+	],
+	"Toggle note list": [
+		"Baskuligi notliston"
+	],
+	"Toggle own sort order": [
+		"Baskuligi propran ordigan ordon"
+	],
+	"Toggle plugin editor": [
+		"Baskuligi kromprograman redaktilon"
+	],
+	"Toggle safe mode": [
+		"Baskuligi sekuran reĝimon"
 	],
 	"Toggle sidebar": [
-		""
+		"Baskuligi flankbreton"
+	],
+	"Toggle sort order field": [
+		"Baskuligi kampon de ordiga ordo"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"Baskuligi inter blanktabula kaj Markdown-vido"
 	],
 	"Token has been copied to the clipboard!": [
-		""
+		"La ĵetono estas kopiita al la tondujo!"
+	],
+	"Tool not found: %s": [
+		"Ilo ne trovita: %s"
+	],
+	"Toolbar": [
+		"Ilobreto"
 	],
 	"Tools": [
 		"Ilaro"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"Iloj kaj servoj disponeblaj al AI. AI-agentoj povas uzi ĉi tiujn ilojn aŭ per la nota babileja panelo aŭ per la MCP-servilo de Joplin (se ŝaltita)."
 	],
 	"Total Size": [
-		""
+		"Totala grandeco"
 	],
 	"Total: %d/%d": [
 		"Totalo: %d/%d"
 	],
 	"Trash": [
-		""
+		"Rubujo"
 	],
 	"Try again": [
-		""
+		"Reprovi"
 	],
 	"TYPE": [
-		""
+		"TIPO"
 	],
 	"Type `help [command]` for more information about a command; or type `help all` for the complete usage information.": [
-		""
+		"Tajpu `help [command]` por pliaj informoj pri komando; aŭ tajpu `help all` por la kompletaj uzinformoj."
 	],
 	"Type `joplin help` for usage information.": [
-		""
+		"Tajpu `joplin help` por uzinformoj."
 	],
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
-		""
+		"Tajpu nottitolon aŭ parton de ĝia enhavo por salti al ĝi. Aŭ tajpu # sekvatan de etikednomo, aŭ @ sekvatan de notlibranomo. Aŭ tajpu : por serĉi komandojn."
+	],
+	"Type a note title to search for it.": [
+		"Tajpu nottitolon por serĉi ĝin."
 	],
 	"Type: %s.": [
 		"Tipo: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"Tipografio, literumkontrolo, aranĝo"
 	],
 	"Unable to access the recording file.": [
-		""
+		"Ne eblas aliri la registraĵan dosieron."
 	],
 	"Unable to edit resource of type %s": [
-		""
+		"Ne eblas redakti risurcon de tipo %s"
 	],
 	"Unable to share log data. Reason: %s": [
-		""
+		"Ne eblas kunhavigi protokolajn datumojn. Kialo: %s"
 	],
 	"Unable to share note data. Reason: %s": [
-		""
+		"Ne eblas kunhavigi notdatumojn. Kialo: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"Ne disponebla en ĉi tiu platformo"
 	],
 	"Unchecked": [
-		""
+		"Nemarkita"
 	],
 	"Uncompleted to-dos on top": [
-		""
+		"Neplenumitaj taskoj supre"
 	],
 	"Undo": [
-		""
+		"Malfari"
 	],
 	"Uninstall and reinstall the application. Make sure you create a backup first by exporting all your notes as JEX from the desktop application.": [
-		""
+		"Malinstalu kaj reinstalu la aplikaĵon. Certigu, ke vi unue kreas sekurkopion eksportante ĉiujn viajn notojn kiel JEX el la labortabla aplikaĵo."
+	],
+	"Unknown": [
+		"Nekonata"
+	],
+	"Unknown file type": [
+		"Nekonata dosiertipo"
 	],
 	"Unknown flag: %s": [
 		"Nekonata flago: %s"
 	],
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
+		"Nekonata ertipo elŝutita — bonvolu ĝisdatigi Joplin al la plej nova versio"
+	],
+	"Unknown platform": [
+		"Nekonata platformo"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"Nekonata grandeco"
 	],
 	"Unlock": [
-		""
+		"Malŝlosi"
+	],
+	"Unordered list": [
+		"Bula listo"
+	],
+	"Unpublish": [
+		"Malpublikigi"
+	],
+	"Unpublish \"%s\"": [
+		"Malpublikigi \"%s\""
+	],
+	"Unpublish note": [
+		"Malpublikigi noton"
+	],
+	"Unpublish notebook": [
+		"Malpublikigi notlibron"
 	],
 	"Unpublishes a note from Joplin Server or Joplin Cloud": [
-		""
+		"Malpublikigas noton de Joplin Server aŭ Joplin Cloud"
+	],
+	"Unshare": [
+		"Ĉesigi kunhavigon"
 	],
 	"Unshare notebook \"%s\"? This may cause other users to lose access to the notebook.": [
-		""
+		"Ĉu ĉesigi kunhavigon de notlibro \"%s\"? Tio povas kaŭzi, ke aliaj uzantoj perdos aliron al la notlibro."
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
-		""
+		"Ĉu ĉesigi kunhavigon de ĉi tiu notlibro? La ricevontoj ne plu havos aliron al ĝia enhavo."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Nesubtenata dosiersufikso. Atendita: %s"
 	],
 	"Unsupported image type: %s": [
 		"Nesubtenata bilda tipo: %s"
 	],
+	"Unsupported link or message: %s": [
+		"Nesubtenata ligilo aŭ mesaĝo: %s"
+	],
+	"Unsupported link or message: %s.\nError: %s": [
+		"Nesubtenata ligilo aŭ mesaĝo: %s.\nEraro: %s"
+	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"Nesubtenata formato de publika ŝlosilo. Bonvolu kontroli, ke Joplin estas ĝisdatigita al la plej nova versio kaj reprovu."
 	],
 	"Untitled": [
 		"Sen titolo"
 	],
-	"Untitled whiteboard": [
-		""
+	"Update": [
+		"Ĝisdatigi"
+	],
+	"Update available": [
+		"Ĝisdatigo disponebla"
 	],
 	"Update it from Google Play": [
-		""
+		"Ĝisdatigi ĝin de Google Play"
 	],
 	"Update it from the App Store": [
-		""
+		"Ĝisdatigi ĝin de la App Store"
+	],
+	"Update later": [
+		"Ĝisdatigi poste"
+	],
+	"Update profile": [
+		"Ĝisdatigi profilon"
+	],
+	"Update total sizes": [
+		"Ĝisdatigi totalajn grandojn"
 	],
 	"Updated": [
 		"Ĝisdatigita"
 	],
+	"Updated %s block": [
+		"Ĝisdatigita %s bloko"
+	],
 	"updated date": [
-		""
+		"ĝisdatigdato"
 	],
 	"Updated local items: %d.": [
-		""
+		"Ĝisdatigitaj lokaj eroj: %d."
+	],
+	"Updated note": [
+		"Ĝisdatigita noto"
 	],
 	"Updated remote items: %d.": [
-		""
+		"Ĝisdatigitaj foraj eroj: %d."
+	],
+	"Updated: ": [
+		"Ĝisdatigita: "
 	],
 	"Updated: %d.": [
 		"Ĝisdatigita: %d."
@@ -3662,74 +5678,101 @@
 	"Updated: %s": [
 		"Ĝisdatigita: %s"
 	],
+	"Updating...": [
+		"Ĝisdatigante..."
+	],
 	"Upgrade": [
-		""
+		"Ĝisdatigi"
 	],
 	"Upgrade key": [
-		""
+		"Ĝisdatigi ŝlosilon"
 	],
 	"Upgrade the sync target to the latest version.": [
-		""
+		"Ĝisdatigi la sinkronigan celon al la plej nova versio."
 	],
 	"Upgrade to 100 GB": [
+		"Ĝisdatigi al 100 GB"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
+	],
+	"Upload photo": [
+		"Alŝuti foton"
 	],
 	"URL": [
 		"URL"
 	],
 	"Usage: %s": [
-		"Konsumado: %s"
+		"Uzado: %s"
 	],
 	"Use biometrics to secure access to the app": [
-		""
+		"Uzi biometrion por sekurigi aliron al la aplikaĵo"
 	],
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
-		""
+		"Uzi longan listformaton. Formato estas ID, NOTE_COUNT (por notlibro), DATE, TODO_CHECKED (por taskoj), TITLE"
+	],
+	"Use own sort order": [
+		"Uzi propran ordigan ordon"
 	],
 	"Use spell checker": [
-		""
+		"Uzi literumkontrolilon"
 	],
 	"Use the arrows and page up/down to scroll the lists and text areas (including this console).": [
-		""
+		"Uzu la sagoklavojn kaj Page Up/Down por rulumi la listojn kaj tekstareojn (inkluzive ĉi tiun konzolon)."
 	],
 	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
-		""
+		"Uzu la sagoklavojn por movi la aranĝerojn. Premu \"Escape\" por eliri."
 	],
 	"Use the legacy Markdown editor": [
+		"Uzi la malnovan Markdown-redaktilon"
+	],
+	"Use this title": [
 		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
-		""
+		"Uzu ĉi tion por rekonstrui la serĉindekson se estas problemo pri serĉo. Ĝi povas daŭri longe depende de la nombro de notoj."
 	],
 	"Use your biometrics to secure access to your application. You can always set it up later in Settings.": [
-		""
+		"Uzu vian biometrion por sekurigi aliron al via aplikaĵo. Vi ĉiam povas agordi ĝin poste en Agordoj."
 	],
 	"Used": [
-		""
+		"Uzata"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
-		""
+		"Uzata por la plej granda parto de teksto en la Markdown-redaktilo. Se ĝi ne troviĝas, estas uzata ĝenerala proporcia (varilarĝa) tiparo."
 	],
 	"Used where a fixed width font is needed to lay out text legibly (e.g. tables, checkboxes, code). If not found, a generic monospace (fixed width) font is used.": [
-		""
+		"Uzata kie fiksa-larĝa tiparo estas bezonata por legeble aranĝi tekston (ekz. tabelojn, markobutonojn, kodon). Se ĝi ne troviĝas, estas uzata ĝenerala monospaca (fiksa-larĝa) tiparo."
 	],
 	"User deletions": [
-		""
+		"Forigoj de uzantoj"
 	],
 	"Users": [
-		""
+		"Uzantoj"
+	],
+	"Valid": [
+		"Valida"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"Vektora serĉo ne disponeblas en ĉi tiu platformo"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"Vektora serĉo ne disponeblas en ĉi tiu platformo (sqlite-vec-etendaĵo ne ŝargita)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
-		""
+		"Kontroli vian identecon"
+	],
+	"View": [
+		"Vido"
+	],
+	"View mode": [
+		"Vidreĝimo"
 	],
 	"View OCR text": [
-		""
+		"Vidi OCR-tekston"
 	],
 	"View on map": [
 		"Vidi en mapo"
@@ -3737,50 +5780,68 @@
 	"View them now": [
 		"Vidi ilin nun"
 	],
+	"Viewer": [
+		"Montrilo"
+	],
 	"Viewer and Rich Text Editor font family": [
-		""
+		"Tipara familio de Montrilo kaj Riĉteksta Redaktilo"
 	],
 	"Viewer font size": [
+		"Tipara grandeco de montrilo"
+	],
+	"Viewing": [
+		"Vidado"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
 		""
 	],
 	"Vim": [
-		""
+		"Vim"
 	],
 	"Voice recorder": [
-		""
+		"Voĉregistrilo"
 	],
 	"Voice typing language files (URL)": [
-		""
+		"Lingvaj dosieroj por voĉtajpado (URL)"
 	],
 	"Voice typing...": [
-		""
+		"Voĉtajpado..."
 	],
 	"Voice typing: Glossary": [
-		""
+		"Voĉtajpado: glosaro"
 	],
 	"Waiting for authorisation...": [
-		""
+		"Atendante rajtigon..."
+	],
+	"Waiting: Notebook %s from %s": [
+		"Atendante: notlibro %s de %s"
 	],
 	"Warning": [
 		"Averto"
 	],
+	"Warning:": [
+		"Averto:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
+		"Averto: ne ĉiuj risurcoj estas montritaj pro rendimentaj kialoj (limo: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
 		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
-		""
+		"Ni havas sistemon por raporti kaj forigi problemajn kromprogramojn."
 	],
 	"We mark plugins developed by trusted Joplin community members as \"recommended\".": [
-		""
+		"Ni markas kromprogramojn evoluigitajn de fidindaj membroj de la Joplin-komunumo kiel \"rekomenditaj\"."
 	],
 	"Web Clipper": [
-		""
+		"Web Clipper"
 	],
 	"WebDAV": [
 		"WebDAV"
 	],
 	"WebDAV password": [
-		"WebDAV-pasvorton"
+		"WebDAV-pasvorto"
 	],
 	"WebDAV URL": [
 		"WebDAV-URL"
@@ -3792,37 +5853,52 @@
 		"Retejo kaj dokumentado"
 	],
 	"WebView package: %s": [
-		""
+		"WebView-pakaĵo: %s"
+	],
+	"WebView version: %s": [
+		"WebView-versio: %s"
 	],
 	"Welcome to Joplin!\n\nType `:help shortcuts` for the list of keyboard shortcuts, or just `:help` for usage information.\n\nFor example, to create a notebook press `mb`; to create a note press `mn`.": [
-		""
+		"Bonvenon al Joplin!\n\nTajpu `:help shortcuts` por la listo de klavkombinoj, aŭ simple `:help` por uzinformoj.\n\nEkzemple, por krei notlibron premu `mb`; por krei noton premu `mn`."
 	],
 	"Welcome!": [
-		""
+		"Bonvenon!"
+	],
+	"What are plugins?": [
+		"Kio estas kromprogramoj?"
 	],
 	"When creating a new note:": [
-		""
+		"Kiam oni kreas novan noton:"
 	],
 	"When creating a new to-do:": [
-		""
+		"Kiam oni kreas novan taskon:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Kiam ŝaltita, kromprogramoj kaj enkonstruitaj funkcioj povas uzi AI-modelojn por generi aŭ analizi tekston."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
-		""
+		"Kiam ŝaltita, ĝi petas ke la bildoj en la noto estu transskribitaj per pli altkvalita servila transskriba servo. Postulas sinkronigon kun kopio de la labortabla aplikaĵo."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Kiam ŝaltita, tabeloj estas bildigitaj kiel interaga fenestraĵo en la redaktilo. Malŝaltu ĉi tion se vi preferas redakti tabelojn kiel krudan Markdown-on."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
+		"Kiam ŝaltita, la aplikaĵo skanos viajn aldonaĵojn kaj eltiros la tekston el ili. Tio permesos al vi serĉi tekston en ĉi tiuj aldonaĵoj."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
 		""
 	],
 	"Window unresponsive.": [
-		""
+		"Fenestro ne respondas."
 	],
 	"Words": [
-		""
+		"Vortoj"
 	],
 	"y": [
 		"j"
@@ -3830,79 +5906,100 @@
 	"Y": [
 		"J"
 	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
+	],
+	"yes": [
+		"jes"
+	],
 	"Yes": [
 		"Jes"
 	],
 	"You are about to attach a large image (%dx%d pixels). Would you like to resize it down to %d pixels before attaching it?": [
-		""
+		"Vi estas aldononta grandan bildon (%dx%d rastrumeroj). Ĉu vi volas malgrandigi ĝin al %d rastrumeroj antaŭ ol alkroĉi ĝin?"
 	],
 	"You are logged in into Joplin Cloud, you can leave this screen now.": [
-		""
+		"Vi estas ensalutinta al Joplin Cloud; vi nun povas forlasi ĉi tiun ekranon."
 	],
 	"You are now logged into your account.": [
-		""
+		"Vi nun estas ensalutinta al via konto."
 	],
 	"You are now using the latest version of the Markdown editor.": [
-		""
+		"Vi nun uzas la plej novan version de la Markdown-redaktilo."
 	],
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
-		""
+		"Vi rulas la Intel-version de Joplin sur procesoro Apple Silicon. Elŝutu la Apple Silicon-version por pli bona rendimento."
 	],
 	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Vi povas sinkronigi viajn notojn per Joplin Cloud, kiu ankaŭ donas aliron al Joplin-specifaj funkcioj kiel publikigi notojn aŭ kunlabori pri notlibroj kun aliaj."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
 		""
 	],
 	"You currently have no notebooks.": [
-		""
+		"Vi nuntempe ne havas notlibrojn."
 	],
 	"You do not have any installed plugin.": [
-		""
+		"Vi ne havas instalitajn kromprogramojn."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"Vi havas nekonservitajn ŝanĝojn de etikedoj. Ĉu forĵeti ilin?"
+	],
+	"You may also type `status` for more information.": [
+		"Vi ankaŭ povas tajpi `status` por pliaj informoj."
 	],
 	"You may use the tool below to re-encrypt your data, for example if you know that some of your notes are encrypted with an obsolete encryption method.": [
-		""
+		"Vi povas uzi la suban ilon por reĉifri viajn datumojn, ekzemple se vi scias, ke kelkaj el viaj notoj estas ĉifritaj per malnoviĝinta ĉifradmetodo."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"Vi ŝanĝis notojn dum la peto ruliĝis; redaktoj ne estis aplikitaj. Reprovu."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
+		"Vi ne povis konekti al Joplin Cloud. Bonvolu kontroli viajn legitimilojn kaj reprovi. Eraro:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
 		""
 	],
 	"Your account doesn't have access to this feature": [
-		""
+		"Via konto ne havas aliron al ĉi tiu funkcio"
 	],
 	"Your choice: ": [
 		"Via elekto: "
 	],
 	"Your data is going to be re-encrypted and synced again.": [
-		""
+		"Viaj datumoj estos reĉifritaj kaj sinkronigitaj denove."
 	],
 	"Your Joplin Cloud credentials are invalid, please login.": [
-		""
+		"Viaj legitimiloj de Joplin Cloud ne validas; bonvolu ensaluti."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"Via ĉefa pasvorto estas uzata por protekti sentemajn informojn. Precipe ĝi estas uzata por ĉifri viajn notojn kiam ĉifrado de fino al fino (E2EE) estas ŝaltita, aŭ por kunhavigi kaj ĉifri notojn kun iu kiu havas E2EE ŝaltitan."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"Via noto estos sendita al la agordita AI-provizanto (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
-		""
+		"Via pasvorto estas bezonata por malĉifri kelkajn el viaj datumoj."
 	],
 	"Your password is needed to decrypt some of your data. Type `:e2ee decrypt` to set it.": [
-		""
+		"Via pasvorto estas bezonata por malĉifri kelkajn el viaj datumoj. Tajpu `:e2ee decrypt` por agordi ĝin."
 	],
 	"Your version: %s": [
 		"Via versio: %s"
 	],
 	"Zoom In": [
-		""
+		"Zomi enen"
 	],
 	"Zoom Out": [
-		""
+		"Zomi eksteren"
 	],
 	"— now viewing: %s —": [
-		""
+		"— nun montrata: %s —"
 	]
 }

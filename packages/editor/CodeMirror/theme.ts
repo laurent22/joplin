@@ -25,7 +25,7 @@ import { EditorTheme } from '../types';
 // use '&.cm-focused' in the theme.
 //
 // [theme] should be a joplin theme (see @joplin/lib/theme)
-const createTheme = (theme: EditorTheme): Extension[] => {
+const createTheme = (theme: EditorTheme, plainText = false): Extension[] => {
 	// If the theme hasn't loaded yet, return nothing.
 	// (createTheme should be called again after the theme has loaded).
 	if (!theme) {
@@ -176,7 +176,7 @@ const createTheme = (theme: EditorTheme): Extension[] => {
 
 		// Allows editor content to be left-aligned with the toolbar.
 		// See https://github.com/laurent22/joplin/issues/11279
-		[`${editorNoGuttersSelector} .cm-line`]: {
+		[`${editorNoGuttersSelector} .cm-line:not(.cm-blockQuote)`]: {
 			// Note: This cannot be zero:
 			paddingLeft: `${linePaddingLeft}px`,
 		},
@@ -321,11 +321,15 @@ const createTheme = (theme: EditorTheme): Extension[] => {
 
 	return [
 		codeMirrorTheme,
-		syntaxHighlighting(highlightingStyle),
 
-		// If we haven't defined highlighting for tags, fall back
-		// to the default.
-		syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+		// Plain text shows the note as stored, so tokens are not coloured
+		...(plainText ? [] : [
+			syntaxHighlighting(highlightingStyle),
+
+			// If we haven't defined highlighting for tags, fall back
+			// to the default.
+			syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+		]),
 	];
 };
 

@@ -10,6 +10,24 @@ import collectionToPaginatedResults from '../utils/collectionToPaginatedResults'
 import defaultLoadOptions from '../utils/defaultLoadOptions';
 import Resource from '../../../models/Resource';
 import Note from '../../../models/Note';
+import { ResourceEntity } from '../../database/types';
+
+const loadResourceContent = async (resource: ResourceEntity) => {
+	const filePath = Resource.fullPath(resource);
+	const fileExists = await shim.fsDriver().exists(filePath);
+
+	const localState = await Resource.localState(resource);
+	// 2026-12: To match previous behavior, allow fetching resources with status=idle (which is blocked
+	// by Resource.readyStatus). Such resources *are* ready in some cases.
+	const hasFileFromPreviousFetch = fileExists && Resource.FETCH_STATUS_IDLE === localState.fetch_status;
+
+	const readyStatus = await Resource.readyStatus(resource);
+	if (readyStatus !== 'ok' && !hasFileFromPreviousFetch) throw new ErrorNotFound(`Resource not ready: ${readyStatus}`);
+	if (!fileExists) throw new ErrorNotFound('Missing resource blob');
+
+	const buffer = await shim.fsDriver().readFile(filePath, 'Buffer');
+	return buffer;
+};
 
 export default async function(request: Request, id: string = null, link: string = null) {
 	// fieldName: "data"
@@ -22,9 +40,7 @@ export default async function(request: Request, id: string = null, link: string 
 		if (link === 'file') {
 			const resource = await Resource.load(id);
 			if (!resource) throw new ErrorNotFound();
-
-			const filePath = Resource.fullPath(resource);
-			const buffer = await shim.fsDriver().readFile(filePath, 'Buffer');
+			const buffer = await loadResourceContent(resource);
 
 			const response = new ApiResponse();
 			response.type = 'attachment';

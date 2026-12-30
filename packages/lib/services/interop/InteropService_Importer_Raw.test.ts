@@ -7,6 +7,9 @@ import InteropService from './InteropService';
 import { ImportOptions } from './types';
 import { copyFile } from 'fs/promises';
 import Resource from '../../models/Resource';
+import MasterKey from '../../models/MasterKey';
+import Revision from '../../models/Revision';
+import { ModelType } from '../../BaseModel';
 
 interface FolderEntityWithChildren extends FolderEntity {
 	notes?: NoteEntity[];
@@ -236,6 +239,31 @@ describe('InteropService_Importer_Raw', () => {
 		expect(tree[1].notes[0].title).toBe('Note 1');
 		expect(tree[1].children[0].title).toBe('sub-notebook');
 		expect(tree[1].children[0].notes[0].title).toBe('Note 2');
+	});
+
+	test.each([
+		['master key', async () => {
+			const masterKey = await MasterKey.save({ content: 'original', encryption_method: 8, checksum: '', source_application: 'test' });
+			return {
+				raw: `id: ${masterKey.id}\ncreated_time: 2022-08-29T14:42:47.684Z\nupdated_time: 2022-08-29T14:42:47.684Z\nsource_application: test\nencryption_method: 8\nchecksum: \ncontent: modified\ntype_: ${ModelType.MasterKey}`,
+				checkUnchanged: async () => expect((await MasterKey.load(masterKey.id)).content).toBe('original'),
+			};
+		}],
+		['revision', async () => {
+			const note = await Note.save({ title: 'existing' });
+			return {
+				raw: `id: 0123456789abcdef0123456789abcdef\nparent_id: \nitem_type: ${ModelType.Note}\nitem_id: ${note.id}\nitem_updated_time: 1661784167684\ntitle_diff: \nbody_diff: \nmetadata_diff: {}\nencryption_applied: 0\ncreated_time: 2022-08-29T14:42:47.684Z\nupdated_time: 2022-08-29T14:42:47.684Z\ntype_: ${ModelType.Revision}`,
+				checkUnchanged: async () => expect(await Revision.countRevisions(ModelType.Note, note.id)).toBe(0),
+			};
+		}],
+	])('should not import a %s', async (_label, setup) => {
+		const { raw, checkUnchanged } = await setup();
+		await writeFile(makeFilePath(tempDir, raw), raw);
+
+		const result = await InteropService.instance().import({ path: tempDir, format: 'raw', destinationFolderId: '' });
+
+		await checkUnchanged();
+		expect(result.warnings).toEqual([expect.stringContaining('Skipped unsupported item')]);
 	});
 
 });

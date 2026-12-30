@@ -35,12 +35,17 @@ export default abstract class BaseChangeModel<ChangeEntity extends Change2|Chang
 			.first();
 	}
 
-	public async allFromId(id: string, limit: number = SqliteMaxVariableNum): Promise<ChangeEntity[]> {
-		const startChange: ChangeEntity = id ? await this.load(id) : null;
-		const query = this.db(this.tableName).select(...this.defaultFields);
-		if (startChange) void query.where('counter', '>', startChange.counter);
-		void query.limit(limit).orderBy('counter', 'asc');
-		return await query;
+	public async maxCounter(): Promise<number> {
+		const row = await this.db(this.tableName).max('counter', { as: 'counter' }).first();
+		return row?.counter ?? 0;
+	}
+
+	public async allFromCounter(counter: number, limit: number = SqliteMaxVariableNum): Promise<ChangeEntity[]> {
+		return await this.db(this.tableName)
+			.select(...this.defaultFields)
+			.where('counter', '>', counter)
+			.orderBy('counter', 'asc')
+			.limit(limit);
 	}
 
 	public abstract changesForUserQuery(userId: Uuid, fromCounter: number, limit: number, doCountQuery: boolean): Promise<ChangeEntity[]>;

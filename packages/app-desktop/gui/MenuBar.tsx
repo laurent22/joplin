@@ -37,7 +37,6 @@ import { chatAvailability } from '@joplin/lib/services/ai/availability';
 const logger = Logger.create('MenuBar');
 
 const packageInfo: PackageInfo = require('../packageInfo.js');
-import { clipboard } from 'electron';
 const Menu = bridge().Menu;
 
 const menuUtils = new MenuUtils(CommandService.instance());
@@ -571,7 +570,7 @@ function useMenu(props: Props) {
 				});
 
 				if (copyToClipboard === 0) {
-					clipboard.writeText(v.body);
+					void shim.clipboard.writeText(v.body);
 				}
 			}
 
@@ -874,9 +873,9 @@ function useMenu(props: Props) {
 						menuItemDic.convertNoteToMarkdown,
 						...(isNoteLockEnabled() ? [
 							separator(),
-							menuItemDic.enableNoteEncryption,
-							menuItemDic.disableNoteEncryption,
-							menuItemDic.lockEncryptedNotes,
+							menuItemDic.lockNote,
+							menuItemDic.removeNoteLock,
+							menuItemDic.relockAllNotes,
 						] : []),
 						separator(),
 						menuItemDic.showNoteProperties,

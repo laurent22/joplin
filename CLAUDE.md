@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Joplin Guidelines
 
 ## Quick Reference

@@ -13,7 +13,6 @@ import Note from '@joplin/lib/models/Note';
 import { _ } from '@joplin/lib/locale';
 import bridge from '../../../../../services/bridge';
 import shim from '@joplin/lib/shim';
-import { clipboard } from 'electron';
 import { reg } from '@joplin/lib/registry';
 import ErrorBoundary from '../../../../ErrorBoundary';
 import { SearchState, UserEventSource } from '@joplin/editor/types';
@@ -23,6 +22,8 @@ import useScrollHandler from '../utils/useScrollHandler';
 import Logger from '@joplin/utils/Logger';
 import useEditorCommands from './useEditorCommands';
 import CodeMirrorControl from '@joplin/editor/CodeMirror/CodeMirrorControl';
+import useConflictResolution from './utils/useConflictResolution';
+import { goToConflict } from '@joplin/editor/CodeMirror/extensions/conflictResolutionExtension';
 import useContextMenu from '../utils/useContextMenu';
 import useWebviewIpcMessage from '../utils/useWebviewIpcMessage';
 import Toolbar from '../Toolbar';
@@ -78,43 +79,73 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 	usePluginServiceRegistration(ref);
 
+	const { conflictContent, conflictRemoteUpdatedTime, conflictInstallFailed, conflictLoadCount, conflictPending } = useConflictResolution({
+		noteId: props.noteId,
+		inView: props.conflictIsInView,
+		contentMarkupLanguage: props.contentMarkupLanguage,
+		editorRef,
+		reloadCount: props.conflictReloadCount ?? 0,
+		noteLockSessionUnlocked: props.noteLockSessionUnlocked,
+		noteLockEnabled: props.noteLockEnabled,
+	});
+
+	const conflictContentRef = useRef(conflictContent);
+	conflictContentRef.current = conflictContent;
+	const conflictPendingRef = useRef(conflictPending);
+	conflictPendingRef.current = conflictPending;
+
+	const onConflictInstallFailed = props.onConflictInstallFailed;
+	useEffect(() => {
+		onConflictInstallFailed?.(conflictInstallFailed);
+	}, [conflictInstallFailed, onConflictInstallFailed]);
+
+	const onConflictMergeLoaded = props.onConflictMergeLoaded;
+	useEffect(() => {
+		onConflictMergeLoaded?.(conflictRemoteUpdatedTime);
+	}, [conflictRemoteUpdatedTime, onConflictMergeLoaded]);
+
 	const codeMirror_change = useCallback((newBody: string) => {
+		// Pending checks and unfinished merges must not enter the normal save queue.
+		if (conflictPendingRef.current || conflictContentRef.current !== null) return;
+
 		if (newBody !== props.content) {
 			props_onChangeRef.current({ changeId: null, content: newBody });
 		}
 	}, [props.content]);
 
-	const onEditorPaste = useCallback(async (event: Event|null = null) => {
+	const onEditorPaste = useCallback(async (event: ClipboardEvent|null = null) => {
 		const resourceMds = await getResourcesFromPasteEvent(event);
 		if (!resourceMds.length) return;
+		if (conflictPendingRef.current) return;
 		if (editorRef.current) {
 			editorRef.current.insertText(resourceMds.join('\n'), UserEventSource.Paste);
 		}
 	}, []);
 
-	const editorCutText = useCallback(() => {
+	const editorCutText = useCallback(async () => {
 		if (editorRef.current) {
-			editorRef.current.cutText(text => clipboard.writeText(text));
+			await editorRef.current.cutText(text => shim.clipboard.writeText(text));
 		}
 	}, []);
 
-	const editorCopyText = useCallback(() => {
+	const editorCopyText = useCallback(async () => {
 		if (editorRef.current) {
-			editorRef.current.copyText(text => clipboard.writeText(text));
+			await editorRef.current.copyText(text => shim.clipboard.writeText(text));
 		}
 	}, []);
 
 	const editorPasteText = useCallback(async () => {
 		if (editorRef.current) {
-			const pastedText = clipboard.readText();
+			const pastedText = await shim.clipboard.readText();
 			const resourceMd = plainTextLooksLikeAffinityImageData(pastedText) ? await getResourceFromClipboardImage() : null;
 			const modifiedMd = resourceMd || await Note.replaceResourceExternalToInternalLinks(pastedText, { useAbsolutePaths: true });
+			if (conflictPendingRef.current) return;
 			editorRef.current.insertText(modifiedMd, UserEventSource.Paste);
 		}
 	}, []);
 
-	const editorPaste = useCallback(() => {
-		const clipboardText = clipboard.readText();
+	const editorPaste = useCallback(async () => {
+		const clipboardText = await shim.clipboard.readText();
 
 		if (clipboardText) {
 			void editorPasteText();
@@ -131,13 +162,19 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 
 		editorCopyText, editorCutText, editorPaste,
 		editorContent: props.content,
+		resolvingConflict: conflictContent !== null,
 		visiblePanes: props.visiblePanes,
 		contentMarkupLanguage: props.contentMarkupLanguage,
 	});
 
 	useImperativeHandle(ref, () => {
 		return {
-			content: () => props.content,
+			content: () => (conflictContentRef.current !== null && editorRef.current)
+				? editorRef.current.editor.state.doc.toString()
+				: props.content,
+			goToConflict: (direction: 'previous'|'next') => {
+				if (editorRef.current) goToConflict(editorRef.current.editor, direction);
+			},
 			resetScroll: () => {
 				resetScroll();
 			},
@@ -355,20 +392,23 @@ const CodeMirror = (props: NoteBodyEditorProps, ref: ForwardedRef<NoteBodyEditor
 	initialCursorLocationRef.current = props.initialCursorLocation.markdown ?? 0;
 
 	useSyncEditorValue({
-		content: props.content,
+		// The editor holds the merge rather than the note body during a conflict
+		content: conflictContent ?? props.content,
 		visiblePanes: props.visiblePanes,
 		onMessage: props.onMessage,
 		editorRef,
 		noteId: props.noteId,
 		initialCursorLocationRef,
+		conflictLoadCount,
 	});
 
 	const settings = useEditorSettings({
 		baseTheme: styles.globalTheme,
 		contentMarkupLanguage: props.contentMarkupLanguage,
-		disabled: props.disabled,
+		disabled: props.disabled || conflictPending,
 		keyboardMode: props.keyboardMode,
 		tabMovesFocus: props.tabMovesFocus,
+		resolvingConflict: conflictContent !== null,
 	});
 
 	const renderEditor = () => {

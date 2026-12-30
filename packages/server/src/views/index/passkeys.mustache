@@ -1,0 +1,62 @@
+<h1 class="title">Passkeys</h1>
+
+{{> errorBanner}}
+
+<div class="block readable-block content">
+	<p>A passkey lets you log in to this website with your fingerprint, face or device PIN, instead of your password and authentication code.</p>
+	<p>Changing or resetting your password, or enabling multi-factor authentication, removes all your passkeys.</p>
+</div>
+
+{{#hasPasskeys}}
+	<form action="{{{postUrl}}}/delete" method="POST" class="block">
+		{{{csrfTag}}}
+		{{! Without this, pressing Enter in the password field would remove the first passkey }}
+		<button type="submit" disabled hidden></button>
+		<h2 class="title is-4">Your passkeys</h2>
+		<table class="table is-fullwidth">
+			<thead>
+				<tr>
+					<th>Name</th>
+					<th>Added</th>
+					<th>Last used</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				{{#passkeys}}
+					<tr>
+						<td>{{name}}</td>
+						<td>{{createdTime}}</td>
+						<td>{{lastUsedTime}}</td>
+						<td class="has-text-right"><a href="{{{renameUrl}}}" class="button is-small">Rename</a> <button name="id" value="{{id}}" class="button is-danger is-small">Remove</button></td>
+					</tr>
+				{{/passkeys}}
+			</tbody>
+		</table>
+		<div class="field">
+			<label class="label" for="remove_password">Current password</label>
+			<div class="control">
+				<input id="remove_password" class="input" type="password" name="password" autocomplete="current-password" required/>
+			</div>
+			<p class="help">Needed to remove a passkey.</p>
+		</div>
+	</form>
+{{/hasPasskeys}}
+
+<div class="notification is-danger is-hidden passkey-error"></div>
+
+<form action="{{{postUrl}}}" method="POST" id="passkey-registration-form" class="block" data-options-url="{{{postUrl}}}/registration_options">
+	{{{csrfTag}}}
+	<h2 class="title is-4">Add a passkey</h2>
+	<div class="field">
+		<label class="label" for="add_password">Current password</label>
+		<div class="control">
+			<input id="add_password" class="input" type="password" name="password" autocomplete="current-password" required/>
+		</div>
+	</div>
+	<button class="button is-primary" autocomplete="off">Add a passkey</button>
+</form>
+
+<script>
+	onDocumentReady(setupPasskeyRegistration);
+</script>

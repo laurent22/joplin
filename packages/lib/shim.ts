@@ -41,6 +41,7 @@ export interface FetchOptions {
 	body?: string;
 	agent?: unknown;
 	signal?: AbortSignal;
+	maxRetry?: number;
 	// Not supported on mobile
 	timeout?: number;
 }
@@ -92,6 +93,32 @@ export type SetClientCertificateOptions = {
 export interface HttpAgentOptions {
 	timeout?: number;
 	publicNetworkOnly?: boolean;
+}
+
+export interface ClipboardData {
+	text?: string;
+	html?: string;
+	image?: Blob;
+}
+
+export interface ClipboardReadOptions {
+	image?: boolean;
+	text?: boolean;
+	html?: boolean;
+}
+
+export interface ClipboardReadResult extends ClipboardData {
+	formats: string[];
+}
+
+export interface ClipboardApi {
+	read(_options: ClipboardReadOptions): Promise<ClipboardReadResult>;
+	write(_data: ClipboardData): Promise<void>;
+	readText(): Promise<string>;
+	readHTML(): Promise<string>;
+	availableFormats(): Promise<string[]>;
+	writeText(text: string): Promise<void>;
+	writeImage(image: Blob): Promise<void>;
 }
 
 let isTestingEnv_ = false;
@@ -212,6 +239,16 @@ const shim = {
 		if (shim.isFreeBSD()) return 'freebsd';
 		if (typeof process !== 'undefined' && process.platform) return process.platform;
 		throw new Error('Cannot determine platform');
+	},
+
+	getOsName: (platform: NodeJS.Platform | MobilePlatform) => {
+		if (platform === 'win32') return 'Windows';
+		if (platform === 'darwin') return 'macOS';
+		if (platform === 'linux') return 'Linux';
+		if (platform === 'android') return 'Android';
+		if (platform === 'ios') return 'iOS';
+		if (platform === 'web') return 'Web';
+		return '';
 	},
 
 	// Tells the computer CPU architecture. Which if different from the architecture the running
@@ -456,7 +493,7 @@ const shim = {
 		throw new Error('Not implemented: openOrCreateFile');
 	},
 
-	waitForFrame: (): void => {
+	waitForFrame: (): Promise<number> => {
 		throw new Error('Not implemented: waitForFrame');
 	},
 
@@ -541,6 +578,21 @@ const shim = {
 	clearTimeout: (_id: any): void => {
 		throw new Error('Not implemented');
 	},
+
+	// Platforms only need to implement read() and write().
+	clipboard: {
+		read: async (_options: ClipboardReadOptions): Promise<ClipboardReadResult> => {
+			throw new Error('Not implemented: clipboard.read');
+		},
+		write: async (_data: ClipboardData) => {
+			throw new Error('Not implemented: clipboard.write');
+		},
+		readText: async (): Promise<string> => (await shim.clipboard.read({ text: true })).text ?? '',
+		readHTML: async (): Promise<string> => (await shim.clipboard.read({ html: true })).html ?? '',
+		availableFormats: async (): Promise<string[]> => (await shim.clipboard.read({ })).formats,
+		writeText: (text: string): Promise<void> => shim.clipboard.write({ text }),
+		writeImage: (image: Blob): Promise<void> => shim.clipboard.write({ image }),
+	} as ClipboardApi,
 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- See clearTimeout
 	clearInterval: (_id: any): void => {

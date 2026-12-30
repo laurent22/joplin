@@ -115,11 +115,12 @@ describe('screens/NoteRevisionViewer', () => {
 
 		render(<WrappedRevisionViewerScreen noteId={note.id}/>);
 
-		const dropdown = screen.getByRole('button', { name: 'Select a revision...' });
-		fireEvent.press(dropdown);
+		// Pressed again until the revisions have loaded, as in 'selecting a revision should render its content'.
 		await waitFor(() => {
-			fireEvent.press(screen.getAllByRole('menuitem')[0]);
+			fireEvent.press(screen.getByRole('button', { name: 'Select a revision...' }));
+			expect(screen.getAllByRole('menuitem').length).toBeGreaterThan(0);
 		});
+		fireEvent.press(screen.getAllByRole('menuitem')[0]);
 
 		await waitFor(() => {
 			expect(screen.getByText('This note is locked. Enter your password to unlock your notes for this session.')).toBeVisible();
@@ -151,10 +152,11 @@ describe('screens/NoteRevisionViewer', () => {
 		// The dropdown's accessible name becomes the selected label, so it is found by its hint
 		const selectRevision = async (index: number, cipherText: string) => {
 			delete pending[cipherText];
-			fireEvent.press(screen.getByHintText('Revision: Opens dropdown'));
 			await waitFor(() => {
-				fireEvent.press(screen.getAllByRole('menuitem')[index]);
+				fireEvent.press(screen.getByHintText('Revision: Opens dropdown'));
+				expect(screen.getAllByRole('menuitem').length).toBeGreaterThan(index);
 			});
+			fireEvent.press(screen.getAllByRole('menuitem')[index]);
 			await waitFor(() => {
 				expect(pending[cipherText]).toBeTruthy();
 			});

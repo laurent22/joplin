@@ -8,6 +8,7 @@ import ResourceFetcher from '@joplin/lib/services/ResourceFetcher';
 import { reg } from '@joplin/lib/registry';
 import bridge from '../../../services/bridge';
 import { resolveContextMenuItemType } from './contextMenuUtils';
+import shim from '@joplin/lib/shim';
 
 export default function useMessageHandler(
 	scrollWhenReadyRef: RefObject<ScrollOptions|null>,
@@ -56,6 +57,7 @@ export default function useMessageHandler(
 				textToCopy: arg0.textToCopy,
 				linkToCopy: arg0.linkToCopy || null,
 				htmlToCopy: '',
+				clipboardAvailableFormats: await shim.clipboard.availableFormats(),
 				insertContent: () => { console.warn('insertContent() not implemented'); },
 				fireEditorEvent: () => { console.warn('fireEditorEvent() not implemented'); },
 				htmlToMd,

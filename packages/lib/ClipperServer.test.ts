@@ -1,4 +1,4 @@
-import { isAllowedPairingOrigin, isPairingPath } from './ClipperServer';
+import { isAllowedPairingOrigin, isPairingPath, redactRequestUrl } from './ClipperServer';
 
 describe('ClipperServer', () => {
 
@@ -37,5 +37,14 @@ describe('ClipperServer', () => {
 		['not a url', false],
 	])('should decide pairing origin %s -> %s', (origin, expected) => {
 		expect(isAllowedPairingOrigin(origin)).toBe(expected);
+	});
+
+	test.each([
+		['/notes?token=secret&fields=id,title', '/notes?token=***&fields=id,title'],
+		['/notes?fields=id&token=secret', '/notes?fields=id&token=***'],
+		['/notes?mytoken=abc', '/notes?mytoken=abc'],
+		['/mcp', '/mcp'],
+	])('should mask the token in logged URL %s', (requestUrl, expected) => {
+		expect(redactRequestUrl(requestUrl)).toBe(expected);
 	});
 });

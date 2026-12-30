@@ -1,6 +1,7 @@
 import { CommandRuntime, CommandDeclaration, CommandContext } from '@joplin/lib/services/CommandService';
 import InteropService from '@joplin/lib/services/interop/InteropService';
 import { ExportModuleOutputFormat, ExportOptions, FileSystemItem } from '@joplin/lib/services/interop/types';
+import { withBackupExportRunning } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
 import shim from '@joplin/lib/shim';
 
 export const declaration: CommandDeclaration = {
@@ -30,7 +31,7 @@ export const runtime = (): CommandRuntime => {
 				exportOptions.target = FileSystemItem.File;
 			}
 
-			return InteropService.instance().export(exportOptions);
+			return withBackupExportRunning(format, () => InteropService.instance().export(exportOptions));
 		},
 	};
 };

@@ -107,7 +107,7 @@ const enexXmlToHtml_ = (stream: any, resources: ResourceEntity[]): Promise<EnexX
 
 			if (tagName === 'en-media') {
 				const nodeAttributes = attributeToLowerCase(node);
-				const hash = nodeAttributes.hash;
+				const hash = nodeAttributes.hash?.toLowerCase();
 
 				let resource = null;
 				for (let i = 0; i < resources.length; i++) {

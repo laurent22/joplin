@@ -6,6 +6,18 @@
 		"",
 		""
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
 	"%d day": [
 		"%d päivä",
 		"%d päivää"
@@ -26,6 +38,18 @@
 		"%d tunti",
 		"%d tuntia"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d Mt"
 	],
@@ -35,6 +59,10 @@
 	"%d minute": [
 		"%d minuutti",
 		"%d minuuttia"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d muistiinpano vastaa tätä mallia. Poistetaanko se?",
@@ -71,6 +99,9 @@
 	"%s - Copy": [
 		"%s - Kopio"
 	],
+	"%s - Preview": [
+		""
+	],
 	"%s / %s": [
 		"%s / %s"
 	],
@@ -95,6 +126,10 @@
 	"%s from %s": [
 		"%s kohteesta %s"
 	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		""
+	],
 	"%s input / %s output tokens used.": [
 		""
 	],
@@ -109,6 +144,13 @@
 	],
 	"%s tab opened": [
 		"%s välilehti avattu"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -174,6 +216,9 @@
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
 	],
+	"(You can show it again from Settings → AI)": [
+		""
+	],
 	"(You may disable this prompt in the options)": [
 		"(Voit poistaa tämän kehotuksen käytöstä asetuksista)"
 	],
@@ -209,6 +254,9 @@
 	],
 	"A new update (%s) is available": [
 		"Uusi päivitys (%s) on saatavilla"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
 		""
@@ -391,6 +439,12 @@
 	"Allow listing tags": [
 		""
 	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
+		""
+	],
 	"Allow reading images": [
 		""
 	],
@@ -398,6 +452,12 @@
 		""
 	],
 	"Allow semantic search of notes": [
+		""
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
 		""
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
@@ -459,6 +519,9 @@
 	],
 	"Apply": [
 		"Käytä"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Haluatko varmasti palata oletus ulkoasuun? Toimintoa ei voi kumota."
@@ -544,9 +607,6 @@
 	"Auto": [
 		"Automaattinen"
 	],
-	"Auto lock when switching note": [
-		""
-	],
 	"Auto-add disabled accounts for deletion": [
 		"Lisää käytöstä poistetut tilit automaattisesti poistettavaksi"
 	],
@@ -564,6 +624,9 @@
 	],
 	"Automatically delete notes in the trash after a number of days": [
 		"Poista roskakorissa olevat muistiinpanot automaattisesti tietyn ajan kuluttua"
+	],
+	"Automatically merge non-conflicting note changes": [
+		""
 	],
 	"Automatically switch theme to match system theme": [
 		"Vaihda teema automaattisesti vastaamaan järjestelmän teemaa"
@@ -588,6 +651,9 @@
 	],
 	"Block code": [
 		"Koodilohko"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Lihavoitu"
@@ -691,6 +757,9 @@
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Salattua muistikirjaa ei voi jakaa vastaanottajan %s kanssa, koska hän ei ole ottanut päästä päähän -salausta käyttöön. Sen voi tehdä Asetukset> Salauksen määritys."
 	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
+	],
 	"Case sensitive": [
 		"Kirjainkoko"
 	],
@@ -708,6 +777,9 @@
 	],
 	"Change shortcut for \"%s\"": [
 		"Vaihda \"%s\":n pikanäppäin"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Merkit"
@@ -730,6 +802,9 @@
 	"Check synchronisation configuration": [
 		"Tarkista synkronointiasetukset"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Valintaruutu"
 	],
@@ -738,6 +813,9 @@
 	],
 	"Checked": [
 		"Valittu"
+	],
+	"Checking...": [
+		"Tarkistetaan..."
 	],
 	"Checking... Please wait.": [
 		"Tarkistetaan... Odota hetki."
@@ -916,11 +994,11 @@
 	"Conflicts (attachments)": [
 		"Ristiriidat (liitteet)"
 	],
-	"Connect to Joplin Cloud": [
-		"Yhdistä Joplin Cloudiin"
-	],
 	"Connect using your organisation account": [
 		"Kirjaudu organisaatiotilillä"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Yhdistetty laskutus"
@@ -1007,6 +1085,9 @@
 	],
 	"Could not convert notes to Markdown: %s": [
 		"Muistiinpanoja ei voitu muuntaa Markdown:iin: %s"
+	],
+	"Could not delete conversation.": [
+		""
 	],
 	"Could not export notes: %s": [
 		"Muistiinpanoja ei voitu viedä: %s"
@@ -1145,6 +1226,9 @@
 	],
 	"Dark": [
 		"Tumma"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"Koontinäyttö"
@@ -1566,6 +1650,9 @@
 	"Enable encryption": [
 		"Ota salaus käyttöön"
 	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
 	"Enable external embeds (e.g. YouTube Videos)": [
 		""
 	],
@@ -1659,14 +1746,14 @@
 	"Encrypted items cannot be modified": [
 		"Salattuja kohteita ei voi muokata"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Salaus"
 	],
 	"Encryption Config": [
 		"Salauksen määritys"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Salaus on: %s"
@@ -1704,7 +1791,10 @@
 	"Enter the code:": [
 		"Syötä koodi:"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
+	"Enter the note lock password the backup was created with": [
+		""
+	],
+	"Enter your password to unlock your notes for this session.": [
 		""
 	],
 	"Entering selection mode": [
@@ -1779,6 +1869,9 @@
 	"Export deletion log": [
 		"Vie poistoloki"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Vie profiili"
 	],
@@ -1821,6 +1914,21 @@
 	"Failed to create accessible document: %s": [
 		""
 	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
+		""
+	],
 	"Fatal error:": [
 		"Vakava virhe:"
 	],
@@ -1850,6 +1958,18 @@
 	],
 	"Find: ": [
 		"Etsi: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Päättää tallennuksen"
@@ -1881,11 +2001,23 @@
 	"Follow link": [
 		"Avaa linkki"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Vain virheenkorjausta varten: vie profiilisi ulkoiselle SD-kortille."
 	],
 	"For example \"%s\"": [
 		"Esimerkiksi \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Lisätietoja pikavalintojen mukauttamisesta on osoitteessa %s"
@@ -1913,6 +2045,9 @@
 	],
 	"Full name": [
 		"Koko nimi"
+	],
+	"Full public key: %s": [
+		""
 	],
 	"General": [
 		"Yleiset"
@@ -2011,6 +2146,9 @@
 	"Hide password": [
 		"Piilota salasana"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Piilottaa varoituksen"
 	],
@@ -2022,6 +2160,9 @@
 	],
 	"Horizontal Rule": [
 		"Vaakaviiva"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"HTML hakemisto"
@@ -2047,7 +2188,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Jos kuvaliite on omalla rivillään ja sen jälkeen on tyhjä rivi, se renderöidään suoraan sen Markdown-koodin alapuolelle."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		""
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2104,8 +2257,14 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"Manuaalisessa tilassa liitteet ladataan vain, kun napsautat niitä. \"Auto\" valinnassa ne ladataan, kun avaat muistiinpanon. \"Aina\" valinnassa kaikki liitteet ladataan riippumatta siitä, avaatko muistiinpanon vai et."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"Missä tahansa komennossa muistiinpanoon tai muistikirjaan voidaan viitata otsikon tai tunnuksen avulla tai käyttämällä pikakuvakkeita `$n` tai `$b` vastaavasti valitulle muistilappulle tai muistikirjalle. `$c` voidaan käyttää viittaamaan valittuun kohtaan."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Tätä varten koko tietojoukko on salattava ja synkronoitava, joten se on parasta suorittaa yön yli.\n\nAloita noudattamalla seuraavia ohjeita:\n\n1. Synkronoi kaikki laitteesi.\n2. Napsauta \"%s\".\n3. Anna sen ajaa loppuun. Kun se suoritetaan, vältä muiden laitteiden muistiinpanojen vaihtamista ristiriitojen välttämiseksi.\n4. Kun synkronointi on tehty tällä laitteella, synkronoi kaikki muut laitteesi ja anna sen suorittaa loppuun.\n\nTärkeää: sinun tarvitsee suorittaa tämä kerran vain yhdellä laitteella."
@@ -2136,6 +2295,9 @@
 	],
 	"Incomplete to-do": [
 		"Keskeneräinen tehtävä"
+	],
+	"Incorrect public key.": [
+		""
 	],
 	"Increase indent level": [
 		"Lisää sisennystä"
@@ -2314,6 +2476,9 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin tukee muistiinpanojen tallennus- tai luontipaikan tallentamista. Haluatko ottaa tämän käyttöön? Asetuksia voi muuttaa milloin tahansa."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Joplin Web Clipper mahdollistaa verkkosivujen ja kuvakaappausten tallentamisen selaimesta Jopliniin."
 	],
@@ -2323,11 +2488,20 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Joplinin oma synkronointipalvelu. Voit myös käyttää Joplin erityisominaisuuksia, kuten muistiinpanojen julkaisemista tai muistikirjojen yhteiskäyttöä muiden kanssa."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
 	"Keep note history for": [
 		"Säilytä muistiinpanohistoria"
 	],
 	"Keep notes in the trash for": [
 		"Säilytä muistiinpanoja roskakorissa"
+	],
+	"Key changed. Click to re-verify": [
+		""
 	],
 	"Keyboard Mode": [
 		"Näppäimistötila"
@@ -2442,10 +2616,13 @@
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Lukitustiedosto on jo pidossa. Jos tiedät, että synkronointia ei tapahdu, voit poistaa lukitustiedoston kohdasta \"%s\" ja jatkaa toimintaa."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
+		""
+	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
 		""
 	],
 	"Log": [
@@ -2475,6 +2652,9 @@
 	"Make a donation": [
 		"Tee lahjoitus"
 	],
+	"Manage": [
+		""
+	],
 	"Manage master password": [
 		"Pääsalasanan hallinta"
 	],
@@ -2501,9 +2681,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Hallitse profiilejasi. Voit uudelleennimetä tai poistaa profiileja. Aktiivista profiilia ei voi poistaa."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Hallitse E2EE määrityksiä. Komennot ovat `enable`, `disable`, `decrypt`, `status`, `decrypt-file` ja `target-status`."
 	],
 	"Manual": [
 		"Manuaalinen"
@@ -2570,6 +2747,9 @@
 	],
 	"Medium": [
 		"Keskikokoinen"
+	],
+	"Migrate": [
+		""
 	],
 	"Minimise": [
 		"Minimoi"
@@ -2758,6 +2938,9 @@
 	"No plugins are installed.": [
 		"Mitään laajennuksia ei ole asennettu."
 	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
 	"No resources!": [
 		"Ei resursseja!"
 	],
@@ -2866,7 +3049,7 @@
 	"Note list style": [
 		"Muistiinpanoluettelon tyyli"
 	],
-	"Note lock password, auto lock": [
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
 	],
 	"Note not published: %s": [
@@ -2899,6 +3082,9 @@
 	"Notebook list growth factor": [
 		"Muistikirjaluettelon kasvutekijä"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Muistikirja: %s"
 	],
@@ -2919,6 +3105,9 @@
 	],
 	"Notes can only be created within a notebook.": [
 		"Muistiinpanoja voi luoda vain muistikirjaan."
+	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
 	],
 	"Notifications": [
 		"Ilmoitukset"
@@ -2961,6 +3150,9 @@
 	],
 	"One of your master keys use an obsolete encryption method.": [
 		"Yksi pääavaimista käyttää vanhentunutta salaustapaa."
+	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
 	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Yksi tai useampi kohde on tällä hetkellä salattu, sinun on ehkä annettava pääsalasana. Voit tehdä niin kirjoittamalla `e2ee decrypt`. Jos olet jo antanut salasanan, salatut kohteet puretaan taustalla ja ne ovat pian saatavilla."
@@ -3094,6 +3286,9 @@
 	"Path:": [
 		"Polku:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"PDF tiedosto"
 	],
@@ -3134,6 +3329,12 @@
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
 		""
 	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
+		""
+	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
 		"Huomaa, että jos kyseessä on suuri muistikirja, voi kestää minuutteja, ennen kuin kaikki muistiinpanot näkyvät vastaanottajan laitteessa."
 	],
@@ -3169,6 +3370,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Odota, että kaikki liitteet ladataan ja puretaan. Voit myös vaihtaa kohtaan %s muokkaamaan muistiinpanoa."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Odota hetki, kun lataamme organisaatiosi kirjautumissivua..."
@@ -3238,6 +3448,9 @@
 	],
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Paina pikakuvaketta ja paina sitten ENTER-näppäintä. Voit myös tyhjentää pikakuvakkeen painamalla VÄLILYÖNTI-näppäintä."
+	],
+	"Press to dismiss.": [
+		""
 	],
 	"Press to set the decryption password.": [
 		"Aseta salauksen purkuun salasana painamalla tätä."
@@ -3314,8 +3527,20 @@
 	"Proxy URL": [
 		"Välityspalvelimen URL-osoite"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Julkinen ja yksityinen avainpari:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Julkaise muistiinpano"
@@ -3338,8 +3563,30 @@
 	"Published at URL: %s": [
 		"Julkaistu URL-osoitteessa: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Julkaisee muistiinpanon Joplin Serverille tai Joplin Cloudiin"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
 	],
 	"QR Code": [
 		"QR-koodi"
@@ -3353,8 +3600,14 @@
 	"Re-download model": [
 		"Uudelleenlataa malli"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Salaa tiedot uudelleen"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Uudelleen salaus"
@@ -3430,6 +3683,9 @@
 	],
 	"Rejecting share...": [
 		"Hylätään jako..."
+	],
+	"Reload": [
+		""
 	],
 	"Remove": [
 		"Poista"
@@ -3509,10 +3765,7 @@
 	"Reports": [
 		"Raportit"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
 		""
 	],
 	"Reset AI token usage counters?": [
@@ -3578,6 +3831,12 @@
 	"Reverses the sorting order.": [
 		"Kääntää lajittelujärjestyksen."
 	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
 	"Revision:": [
 		"Versio:"
 	],
@@ -3616,6 +3875,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Vikasietotila on tällä hetkellä aktiivinen. Muistiinpanojen renderöinti ja kaikki liitännäiset on väliaikaisesti poistettu käytöstä."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Tallenna"
@@ -3803,6 +4068,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Pikavalinnat eivät ole käytettävissä CLI tilassa."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Näytä edistyneet"
 	],
@@ -3842,6 +4110,9 @@
 	"Show sort order buttons": [
 		"Näytä lajittelujärjestyspainikkeet"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Näytä kuvake tehtäväpalkissa"
 	],
@@ -3869,10 +4140,16 @@
 	"Sign up to Joplin Cloud": [
 		"Rekisteröidy Joplin Cloud:iin"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Koko"
 	],
 	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3899,6 +4176,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Jotkin liitteet täytyy ladata. Aseta liitteiden lataustilaksi \"aina\" ja yritä uudelleen."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Joidenkin kohteiden salausta ei voida purkaa."
 	],
@@ -3910,6 +4193,12 @@
 	],
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Joitakin kohteita ei voitu synkronoida. Yritä synkronoida ne ensin."
+	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
 	],
 	"Something went wrong.": [
 		""
@@ -4121,6 +4410,9 @@
 	"Synchronisation is already in progress.": [
 		"Synkronointi on jo käynnissä."
 	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
+	],
 	"Synchronisation Status": [
 		"Synkronoinnin tila"
 	],
@@ -4129,6 +4421,24 @@
 	],
 	"Synchronisation target: %s (%s)": [
 		"Synkronoinnin kohde: %s (%s)"
+	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
 	],
 	"Synchronise": [
 		"Synkronoi"
@@ -4220,6 +4530,9 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"Komento \"%s\" on käytettävissä vain graafisessa tilassa"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Järjestelmänvalvojan oletussalasana on turvaton, eikä sitä ole muutettu [Vaihda se nyt](%s)"
 	],
@@ -4251,6 +4564,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Joplin tiimi on käynyt läpi tämän laajennuksen ja se täyttää turvallisuus- ja suorituskykystandardimme."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Näillä tunnuksilla varustettuja avaimia käytetään joidenkin kohteiden salaamiseen, mutta sovelluksella ei tällä hetkellä ole pääsyä niihin. On todennäköistä, että ne lopulta ladataan synkronoinnin avulla."
 	],
@@ -4272,7 +4588,13 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Näillä tunnuksilla varustettuja pääavaimia käytetään joidenkin kohteiden salaamiseen, mutta sovelluksella ei tällä hetkellä ole pääsyä niihin. On todennäköistä, että ne lopulta ladataan synkronoinnin avulla."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		""
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
@@ -4284,14 +4606,34 @@
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Muistiinpano \"%s\" on palautettu muistikirjaan \"%s\"."
 	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"Muistiinpano on muunnettu Markdown-muotoon ja alkuperäinen muistiinpano on siirretty roskakoriin",
-		"Muistiinpanot ovat muunnettu Markdown-muotoon ja alkuperäiset muistiinpanot ovat siirretty roskakoriin"
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		""
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4303,6 +4645,9 @@
 	],
 	"The notebook could not be saved: %s": [
 		"Muistikirjaa ei voitu tallentaa: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"Muistiinpanot on tuotu: %s"
@@ -4319,8 +4664,17 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		""
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Vastaanottajaa ei voitu poistaa luettelosta. Yritä uudelleen.\n\nVirhe oli: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Synkronointikohdetta ei voida muuttaa seuraavasta syystä: %s\n\nJos ongelmaa ei voida ratkaista, sinun on ehkä ensin tyhjennettävä tietosi seuraamalla näitä ohjeita:\n\n%s"
@@ -4330,6 +4684,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Synkronointikohde on päivitettävä. Jatka painamalla tätä banneria."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Synkronoinnin salasana puuttuu."
@@ -4379,11 +4739,23 @@
 	"There was an error downloading this attachment:": [
 		"Tämän liitteen lataamisessa tapahtui virhe:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Näiden kohteiden synkronointi epäonnistui, mutta ne on merkitty ohitetuiksi. Ne eivät aiheuta synkronointivaroitusta, mutta niitä ei silti synkronoida. Voit poistaa ohituksen napsauttamalla \"yritä uudelleen\"."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"Nämä kohteet pysyvät laitteessa, mutta niitä ei ladata synkronointikohteeseen. Löytääksesi nämä kohteet, etsi joko otsikko tai tunnus (joka näkyy edellä olevissa hakasulkeissa)."
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		"Nämä laajennukset parantavat Markdown renderöijää lisäominaisuuksilla. Huomaa, että vaikka nämä ominaisuudet voivat olla hyödyllisiä, ne eivät ole tavallisia markdown ja siksi suurin osa niistä toimii vain Joplinissa. Lisäksi jotkut niistä ovat *yhteensopimattomia* WYSIWYG editorin kanssa. Jos avaat viestin, joka käyttää jotakin näistä laajennuksia editorissa, menetät laajennuksen muotoilun. Alla on ilmoitettu, mitkä laajennukset ovat yhteensopivia tai eivät ole yhteensopivia WYSIWYG editorin kanssa."
@@ -4400,6 +4772,27 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Tätä valtuutustunnusta tarvitaan vain, jotta kolmannen osapuolen sovellukset voivat käyttää Joplinia."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Tässä piirroksessa saattaa olla tallentamattomia muutoksia."
 	],
@@ -4415,11 +4808,29 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Tämä on kehittynyt työkalu muistiinpanoihin linkitettyjen liitteiden näyttämiseen. Ole varovainen, kun poistat yhden niistä, koska niitä ei voi palauttaa jälkeenpäin."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"",
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4430,9 +4841,15 @@
 		"Tätä muistiinpanoa ei voitu kopioida: %s",
 		"Näitä muistiinpanoja ei voitu kopioida: %s"
 	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
 	"This note could not be moved: %s": [
 		"Tätä muistiinpanoa ei voitu siirtää: %s",
 		"Näitä muistiinpanoja ei voitu siirtää: %s"
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		""
 	],
 	"This note does not have geolocation information.": [
 		"Tässä muistiinpanossa ei ole sijaintitietoja."
@@ -4452,11 +4869,17 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		""
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
-	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Tämä muistiinpano on HTML-muodossa. Muunna se Markdown-muotoon muokataksesi sitä helpommin."
+	],
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
 		""
@@ -4478,6 +4901,12 @@
 	],
 	"This subfolder of the trash has no notes.": [
 		"Tässä roskakorin alikansiossa ei ole muistiinpanoja."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Antaa Joplinille mahdollisuuden toimia taustalla. On suositeltavaa ottaa tämä asetus käyttöön, jotta muistiinpanoja synkronoidaan jatkuvasti, näin vähennetään ristiriitojen määrää."
@@ -4530,6 +4959,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Poistu komentorivitilasta painamalla ESCAPE"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Jos haluat lajitella muistiinpanot manuaalisesti, lajittelujärjestys on muutettava \"%s\" valikossa \"%s\" > \"%s\""
 	],
@@ -4541,6 +4973,9 @@
 	],
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Yritä uudelleen purkaa nämä kohteet. Suorita `e2ee decrypt --retry-failed-items`"
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
 	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"Toimiakseen oikein sovellus tarvitsee seuraavat käyttöoikeudet. Ota ne käyttöön puhelimesi asetuksissa, valitsemalla Sovellukset> Joplin> Luvat (käyttöoikeudet)"
@@ -4692,6 +5127,9 @@
 	"Unknown platform": [
 		"Tuntematon laite"
 	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
 	"Unlock": [
 		""
 	],
@@ -4730,9 +5168,6 @@
 	],
 	"Untitled": [
 		"Nimetön"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Päivitä"
@@ -4785,6 +5220,9 @@
 	"Upgrade to 100 GB": [
 		""
 	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
 	"Upload photo": [
 		"Lataa valokuva"
 	],
@@ -4811,6 +5249,9 @@
 	],
 	"Use the legacy Markdown editor": [
 		"Käytä perinteistä Markdown-editoria"
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Tämän avulla voit muodostaa hakuindeksin uudelleen, jos haussa on ongelma. Se voi kestää kauan muistiinpanojen määrästä riippuen."
@@ -4842,6 +5283,9 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		""
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		"Vahvista henkilöllisyytesi"
 	],
@@ -4865,6 +5309,9 @@
 	],
 	"Viewer font size": [
 		"Editorin fonttikoko"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4892,6 +5339,9 @@
 	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Varoitus: kaikkia resursseja ei näytetä suorituskyvyn vuoksi (raja: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Meillä on järjestelmä ongelmallisten lisäosien raportointiin ja poistamiseen."
@@ -4950,6 +5400,15 @@
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"Kun tämä on käytössä, sovellus skannaa liitteesi ja poimii tekstin niistä. Näin voit hakea tekstiä näistä liitteistä."
 	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
+	],
 	"Window unresponsive.": [
 		"Ikkuna ei vastaa."
 	],
@@ -4961,6 +5420,9 @@
 	],
 	"Y": [
 		"K"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"kyllä"
@@ -4983,6 +5445,9 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Käytät Joplinin Intel-versiota Apple Silicon-prosessorilla. Lataa Apple Silicon-versio paremman suorituskyvyn saavuttamiseksi."
 	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Sinulla ei ole muistikirjoja."
 	],
@@ -5004,6 +5469,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Joplin Cloud tilisi määrittämisessä tapahtui virhe. Tarkista käyttäjätunnuksesi ja yritä uudelleen. Virhe oli:"
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		"Sinun käyttäjälläsi ei ole oikeutta tähän ominaisuuteen"
 	],
@@ -5020,6 +5488,12 @@
 		""
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [

@@ -1,6 +1,6 @@
 import HtmlToMd from '@joplin/lib/HtmlToMd';
 import HtmlUtils from '@joplin/lib/htmlUtils';
-import { clipboard } from 'electron';
+import shim from '@joplin/lib/shim';
 
 interface ClipboardData {
 	text: string;
@@ -84,6 +84,6 @@ export function htmlToClipboardData(html: string): ClipboardData {
 	};
 }
 
-export function copyHtmlToClipboard(copiedHtml: string): void {
-	clipboard.write(htmlToClipboardData(copiedHtml));
+export async function copyHtmlToClipboard(copiedHtml: string) {
+	await shim.clipboard.write(htmlToClipboardData(copiedHtml));
 }

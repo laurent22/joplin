@@ -7,11 +7,17 @@ import config from '../../config';
 import defaultView from '../../utils/defaultView';
 import { View } from '../../services/MustacheService';
 import limiterLoginBruteForce from '../../utils/request/limiterLoginBruteForce';
-import { cookieSet } from '../../utils/cookies';
-import { adminDashboardUrl, applicationsConfirmUrl, homeUrl } from '../../utils/urlUtils';
+import { cookieDelete, cookieGet, cookieSet } from '../../utils/cookies';
+import { adminDashboardUrl, ApplicationClientDetails, applicationsConfirmUrl, homeUrl, loginUrl } from '../../utils/urlUtils';
 import { generateRedirectHtml } from '../../utils/saml';
-import { ErrorCode, ErrorForbidden, ErrorTooManyRequests } from '../../utils/errors';
+import { ErrorCode, ErrorForbidden, ErrorTooManyRequests, isUnexpectedError } from '../../utils/errors';
 import { checkNotCrossSiteRequest } from '../../utils/csrf';
+import { arePasskeysAvailable } from '../../utils/passkeys';
+import limiterPasskeyLoginOptions from '../../utils/request/limiterPasskeyLoginOptions';
+import { Session } from '../../services/database/types';
+import Logger from '@joplin/utils/Logger';
+
+const logger = Logger.create('index/login');
 
 type LoginViewContentOptions = {
 	showMfaCodeInput: boolean;
@@ -23,6 +29,9 @@ type LoginInputFields = {
 	password?: string;
 	mfaCode?: string;
 	applicationAuthId?: string;
+	applicationPlatform?: string;
+	applicationType?: string;
+	applicationVersion?: string;
 };
 
 function makeView(error: Error | null = null, fields?: LoginInputFields, viewContentOptions?: LoginViewContentOptions): View {
@@ -33,12 +42,17 @@ function makeView(error: Error | null = null, fields?: LoginInputFields, viewCon
 		email: fields?.email,
 		password: fields?.password,
 		applicationAuthId: fields?.applicationAuthId,
+		applicationPlatform: fields?.applicationPlatform,
+		applicationType: fields?.applicationType,
+		applicationVersion: fields?.applicationVersion,
 		// should only show mfa code input if recovery code is not active
 		showMfaCodeInput: viewContentOptions?.showRecoveryCodeInput ? false : viewContentOptions?.showMfaCodeInput,
 		showRecoveryCodeInput: viewContentOptions?.showRecoveryCodeInput,
 		samlEnabled: config().saml.enabled,
 		samlOrganizationName: config().saml.enabled && config().saml.organizationDisplayName ? config().saml.organizationDisplayName : undefined,
+		passkeysAvailable: arePasskeysAvailable(),
 	};
+	if (arePasskeysAvailable()) view.jsFiles.push('simplewebauthn', 'passkeys');
 	return view;
 }
 
@@ -63,10 +77,26 @@ const getApplicationAuthId = (query: Queries, fields: LoginInputFields): string 
 };
 
 
-const getRedirectUrl = (isAdmin: number, applicationAuthId?: string) => {
-	if (applicationAuthId) return applicationsConfirmUrl(applicationAuthId);
+const getRedirectUrl = (isAdmin: number, applicationAuthId?: string, client?: ApplicationClientDetails) => {
+	if (applicationAuthId) return applicationsConfirmUrl(applicationAuthId, client);
 	if (isAdmin) return adminDashboardUrl();
 	return homeUrl();
+};
+
+const finishLogin = async (ctx: AppContext, session: Session, fields: LoginInputFields) => {
+	cookieSet(ctx, 'sessionId', session.id);
+	try {
+		await ctx.joplin.models.user().sendNewSignInEmail(session.user_id, { client: 'Website', ip: userIp(ctx) });
+	} catch (error) {
+		logger.error('Could not send the sign-in email:', error);
+	}
+	const owner = await ctx.joplin.models.user().load(session.user_id, { fields: ['id', 'is_admin'] });
+
+	return redirect(ctx, getRedirectUrl(owner.is_admin, fields.applicationAuthId, {
+		platform: fields.applicationPlatform,
+		type: fields.applicationType,
+		version: fields.applicationVersion,
+	}));
 };
 
 router.get('login', async (_path: SubPath, ctx: AppContext, fields: LoginInputFields = {}, options: LoginViewContentOptions) => {
@@ -75,9 +105,16 @@ router.get('login', async (_path: SubPath, ctx: AppContext, fields: LoginInputFi
 		showRecoveryCodeInput: !!ctx.query?.showRecoveryCodeInput,
 	};
 	fields.applicationAuthId = getApplicationAuthId(ctx.query, fields);
+	fields.applicationPlatform = fields.applicationPlatform || ctx.query.platform as string;
+	fields.applicationType = fields.applicationType || ctx.query.type as string;
+	fields.applicationVersion = fields.applicationVersion || ctx.query.version as string;
 
 	if (ctx.joplin.owner) {
-		return redirect(ctx, getRedirectUrl(ctx.joplin.owner.is_admin, fields.applicationAuthId));
+		return redirect(ctx, getRedirectUrl(ctx.joplin.owner.is_admin, fields.applicationAuthId, {
+			platform: fields.applicationPlatform,
+			type: fields.applicationType,
+			version: fields.applicationVersion,
+		}));
 	}
 
 	return makeView(null, fields, viewContentOptions);
@@ -116,10 +153,7 @@ router.post('login', async (path: SubPath, ctx: AppContext) => {
 		const session = await ctx.joplin.models.session().authenticate(
 			body.fields.email, body.fields.password, ctx.joplin.services, body.fields.mfaCode, body.fields.recoveryCode,
 		);
-		cookieSet(ctx, 'sessionId', session.id);
-		const owner = await ctx.joplin.models.user().load(session.user_id, { fields: ['id', 'is_admin'] });
-
-		return redirect(ctx, getRedirectUrl(owner.is_admin, body.fields.applicationAuthId));
+		return await finishLogin(ctx, session, body.fields);
 	} catch (error) {
 		// Only raised once the password has been checked, so that the form does not reveal which accounts have MFA
 		if (error.code === ErrorCode.MfaCodeRequired) {
@@ -132,9 +166,56 @@ router.post('login', async (path: SubPath, ctx: AppContext) => {
 
 		return makeView(
 			error,
-			{ email: body.fields.email, password: body.fields.password, applicationAuthId: body.fields.applicationAuthId },
+			{
+				email: body.fields.email,
+				password: body.fields.password,
+				applicationAuthId: body.fields.applicationAuthId,
+				applicationPlatform: body.fields.applicationPlatform,
+				applicationType: body.fields.applicationType,
+				applicationVersion: body.fields.applicationVersion,
+			},
 			{ showMfaCodeInput: Boolean(body.fields.mfaCode) || (isBlocked && !body.fields.recoveryCode), showRecoveryCodeInput: Boolean(body.fields.recoveryCode) },
 		);
+	}
+});
+
+router.post('login/passkey_options', async (_path: SubPath, ctx: AppContext) => {
+	checkNotCrossSiteRequest(ctx);
+
+	try {
+		await limiterPasskeyLoginOptions(userIp(ctx));
+		const { options, challengeId } = await ctx.joplin.models.passkey().startLogin();
+		cookieSet(ctx, 'passkeyChallengeId', challengeId);
+		return { options };
+	} catch (error) {
+		if (isUnexpectedError(error)) throw error;
+		return { error: error.message };
+	}
+});
+
+// The address shown after a failed passkey login, which may then be opened again
+router.get('login/passkey', async (_path: SubPath, ctx: AppContext) => {
+	return redirect(ctx, loginUrl());
+});
+
+router.post('login/passkey', async (_path: SubPath, ctx: AppContext) => {
+	checkNotCrossSiteRequest(ctx);
+	await limiterLoginBruteForce(userIp(ctx));
+
+	const { fields } = await formParse(ctx.req);
+
+	try {
+		const session = await ctx.joplin.models.passkey().login(cookieGet(ctx, 'passkeyChallengeId'), fields.passkeyResponse);
+		cookieDelete(ctx, 'passkeyChallengeId');
+		return await finishLogin(ctx, session, fields);
+	} catch (error) {
+		if (isUnexpectedError(error)) throw error;
+		return makeView(error, {
+			applicationAuthId: fields.applicationAuthId,
+			applicationPlatform: fields.applicationPlatform,
+			applicationType: fields.applicationType,
+			applicationVersion: fields.applicationVersion,
+		});
 	}
 });
 

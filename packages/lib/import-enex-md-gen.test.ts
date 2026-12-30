@@ -4,7 +4,7 @@ import shim from './shim';
 import { readFile, stat } from 'fs/promises';
 import * as os from 'os';
 import { filename } from './path-utils';
-import { setupDatabaseAndSynchronizer, switchClient, expectNotThrow, supportDir, expectThrow } from './testing/test-utils';
+import { setupDatabaseAndSynchronizer, switchClient, expectNotThrow, supportDir, expectThrow, createTempDir } from './testing/test-utils';
 const { enexXmlToMd } = require('./import-enex-md-gen.js');
 import importEnex, { ImportOptions } from './import-enex';
 import Note from './models/Note';
@@ -255,5 +255,31 @@ describe('import-enex-md-gen', () => {
 		expect(empty).toContain('Test content');
 		expect(withContent).toContain('<div style="display: none;">');
 		expect(withContent).toContain('Important data');
+	});
+
+	test.each(['md', 'html'])('should match uppercase resource hashes (%s)', async (outputFormat) => {
+		const hash = 'ABCDEF0123456789ABCDEF0123456789';
+		const filePath = `${await createTempDir()}/test.enex`;
+		await shim.fsDriver().writeFile(filePath, `<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+	<note>
+		<title>n</title>
+		<content><![CDATA[<en-note><div>before</div><en-media hash="${hash}" type="text/plain"/><div>after</div></en-note>]]></content>
+		<resource>
+			<data encoding="base64">aGVsbG8=</data>
+			<mime>text/plain</mime>
+			<recognition><![CDATA[<recoIndex objID="${hash}"/>]]></recognition>
+		</resource>
+	</note>
+</en-export>`, 'utf8');
+
+		await importEnex('', filePath, { outputFormat });
+
+		const resource: ResourceEntity = (await Resource.all())[0];
+		const note: NoteEntity = (await Note.all())[0];
+		const resourceIndex = note.body.indexOf(`:/${resource.id}`);
+		expect(resource.id).toBe(hash.toLowerCase());
+		expect(resourceIndex).toBeGreaterThan(note.body.indexOf('before'));
+		expect(resourceIndex).toBeLessThan(note.body.indexOf('after'));
 	});
 });

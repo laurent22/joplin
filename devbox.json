@@ -9,15 +9,15 @@
     "vips.dev": {
       "platforms": ["aarch64-darwin"],
     },
-    "nodejs":     "24.12.0",
+    "nodejs":     "26.8.2",
     "pkg-config": "latest",
-    "python": "3.14.4",
+    "python": "3.14.7",
     "bat":    "latest",
     "electron": {
       "version":            "latest",
       "excluded_platforms": ["aarch64-darwin", "x86_64-darwin"],
     },
-    "git":    "2.53.0",
+    "git":    "2.54.0",
   },
   "shell": {
     "init_hook": [

@@ -96,6 +96,59 @@ fn convert_page_versions() {
     assert!(output_dir.join("Page versions").join("Test!.html").exists());
 }
 
+fn convert_page_history(section: &str) -> PathBuf {
+    let TestResources {
+        output_dir,
+        test_data_dir,
+    } = setup(section);
+    let test_data_dir = test_data_dir.join("page-history");
+
+    convert(
+        &test_data_dir
+            .join(format!("{section}.one"))
+            .to_string_lossy(),
+        &output_dir.to_string_lossy(),
+        &test_data_dir.to_string_lossy(),
+    )
+    .unwrap();
+    output_dir.join(section)
+}
+
+#[test]
+fn should_convert_the_current_version_of_simple_history() {
+    let section_dir = convert_page_history("SimpleHistory");
+    let content = fs::read_to_string(section_dir.join("Third text.html")).unwrap();
+    assert!(content.contains("Third text"));
+}
+
+#[test]
+fn should_convert_the_current_version_of_formatted_rich_text() {
+    let section_dir = convert_page_history("FormattedRichText");
+    let content = fs::read_to_string(section_dir.join("One hyperlink.html")).unwrap();
+    assert!(content.contains("href=\"www.google.com\""));
+}
+
+#[test]
+fn should_use_older_version_made_current_by_declaration() {
+    let section_dir = convert_page_history("ShouldUseOlderVersionMadeCurrentByDeclaration");
+    assert!(section_dir.join("OLD PDF.html").exists());
+    assert!(!section_dir.join("Printout.html").exists());
+}
+
+#[test]
+fn should_use_older_version_made_current_by_start_role() {
+    let section_dir = convert_page_history("ShouldUseOlderVersionMadeCurrentByStartRole");
+    assert!(section_dir.join("OLD PDF.html").exists());
+    assert!(!section_dir.join("Printout.html").exists());
+}
+
+#[test]
+fn should_ignore_middle_version_when_current_version_skips_it() {
+    let section_dir = convert_page_history("ShouldIgnoreMiddleVersionWhenCurrentVersionSkipsIt");
+    assert!(section_dir.join("OLD PDF.html").exists());
+    assert!(!section_dir.join("Printout.html").exists());
+}
+
 #[test]
 fn convert_ink() {
     let TestResources {

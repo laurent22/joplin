@@ -3,10 +3,8 @@ import * as addNoteToWhiteboard from './addNoteToWhiteboard';
 import * as addProfile from './addProfile';
 import * as commandPalette from './commandPalette';
 import * as deleteFolder from './deleteFolder';
-import * as disableNoteEncryption from './disableNoteEncryption';
 import * as duplicateNote from './duplicateNote';
 import * as editAlarm from './editAlarm';
-import * as enableNoteEncryption from './enableNoteEncryption';
 import * as exportPdf from './exportPdf';
 import * as globalRedo from './globalRedo';
 import * as globalUndo from './globalUndo';
@@ -14,7 +12,8 @@ import * as gotoAnything from './gotoAnything';
 import * as hideModalMessage from './hideModalMessage';
 import * as importFrom from './importFrom';
 import * as linkToNote from './linkToNote';
-import * as lockEncryptedNotes from './lockEncryptedNotes';
+import * as lockNote from './lockNote';
+import * as lockNotes from './lockNotes';
 import * as moveToFolder from './moveToFolder';
 import * as newFolder from './newFolder';
 import * as newNote from './newNote';
@@ -29,6 +28,9 @@ import * as openNote from './openNote';
 import * as openPdfViewer from './openPdfViewer';
 import * as openTag from './openTag';
 import * as print from './print';
+import * as relockAllNotes from './relockAllNotes';
+import * as removeNoteLock from './removeNoteLock';
+import * as removeNoteLockFromNotes from './removeNoteLockFromNotes';
 import * as renameFolder from './renameFolder';
 import * as renameTag from './renameTag';
 import * as resetLayout from './resetLayout';
@@ -64,10 +66,8 @@ const index: any[] = [
 	addProfile,
 	commandPalette,
 	deleteFolder,
-	disableNoteEncryption,
 	duplicateNote,
 	editAlarm,
-	enableNoteEncryption,
 	exportPdf,
 	globalRedo,
 	globalUndo,
@@ -75,7 +75,8 @@ const index: any[] = [
 	hideModalMessage,
 	importFrom,
 	linkToNote,
-	lockEncryptedNotes,
+	lockNote,
+	lockNotes,
 	moveToFolder,
 	newFolder,
 	newNote,
@@ -90,6 +91,9 @@ const index: any[] = [
 	openPdfViewer,
 	openTag,
 	print,
+	relockAllNotes,
+	removeNoteLock,
+	removeNoteLockFromNotes,
 	renameFolder,
 	renameTag,
 	resetLayout,

@@ -604,7 +604,7 @@ export default class BaseApplication {
 			if (store.getState().windowId !== newState.windowId) return result;
 			this.currentFolder_ = currentFolder;
 			refreshNotes = true;
-			refreshNotesUseSelectedNoteId = action.type === 'WINDOW_FOCUS';
+			refreshNotesUseSelectedNoteId = action.type === 'WINDOW_FOCUS' || action.type === 'WINDOW_CLOSE';
 		}
 
 		// Should refresh the notes when:
@@ -830,7 +830,8 @@ export default class BaseApplication {
 		await fs.mkdirp(tempDir, 0o755);
 		await fs.mkdirp(cacheDir, 0o755);
 
-		// Clean up any remaining watched files (they start with "edit-")
+		// Older versions put externally edited notes in the profile dir as "edit-<id>.md". They now
+		// go in the temp dir, which is cleared above.
 		await shim.fsDriver().removeAllThatStartWith(profileDir, 'edit-');
 
 		const extraFlags = await this.readFlagsFromFile(`${profileDir}/flags.txt`);

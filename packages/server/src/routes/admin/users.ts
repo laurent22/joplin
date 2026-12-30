@@ -185,6 +185,7 @@ router.get('admin/users', async (_path: SubPath, ctx: AppContext) => {
 					},
 					{
 						value: user.email,
+						classNames: ['email'],
 					},
 					{
 						value: accountTypeToString(user.account_type),

@@ -11,7 +11,8 @@ import defaultView from '../../utils/defaultView';
 import { AclAction } from '../../models/BaseModel';
 import { NotificationKey } from '../../models/NotificationModel';
 import { accountTypeOptions, accountTypeToString, getNextSubscriptionPlan } from '../../models/UserModel';
-import { confirmUrl, stripePortalUrl } from '../../utils/urlUtils';
+import { confirmUrl, stripePortalUrl, passkeysUrl } from '../../utils/urlUtils';
+import { canUserHavePasskeys } from '../../utils/passkeys';
 import { initStripe, updateCustomerEmail } from '../../utils/stripe';
 import { checkNotCrossSiteRequest, createCsrfTag } from '../../utils/csrf';
 import { formatDateTime } from '../../utils/time';
@@ -106,6 +107,12 @@ router.get('users/:id', async (path: SubPath, ctx: AppContext, formUser: User = 
 	view.content.isMFAFeatureEnabled = config().MFA_ENABLED;
 	view.content.hasMFAEnabled = getIsMFAEnabled(user);
 
+	view.content.passkeysAvailable = canUserHavePasskeys(user);
+	const passkeyCount = (await models.passkey().allByUserId(userId)).length;
+	view.content.passkeyCount = passkeyCount;
+	view.content.hasPasskeys = view.content.passkeysAvailable && !!passkeyCount;
+	view.content.passkeysUrl = passkeysUrl();
+
 	if (subscription) {
 		const lastPaymentAttempt = models.subscription().lastPaymentAttempt(subscription);
 
@@ -166,7 +173,12 @@ router.get('users/:id/confirm', async (path: SubPath, ctx: AppContext, error: Er
 		}
 	};
 
-	if (ctx.query.confirm_email !== '0') await models.user().processEmailConfirmation(userId, token, beforeChangingEmailHandler);
+	if (ctx.query.confirm_email !== '0') {
+		await models.user().processEmailConfirmation(userId, token, beforeChangingEmailHandler);
+	} else {
+		// Otherwise this page would reveal whether an account exists, and the email of an account without a password
+		await models.token().checkToken(userId, token, TokenPurpose.AccountConfirmation);
+	}
 
 	const user = await models.user().load(userId);
 	if (!user) throw new ErrorNotFound(`No such user: ${userId}`);

@@ -3,16 +3,28 @@
 		"\"%s\" kehilangan properti wajib ”%s”."
 	],
 	"%d card": [
+		"%d kartu"
+	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
 		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		""
+	],
+	"%d connection": [
+		"%d sambungan"
 	],
 	"%d day": [
 		"%d hari"
 	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
-		""
+		"%d penyuntingan diterapkan, %d tidak dapat diletakkan secara otomatis."
 	],
 	"%d edit(s) applied.": [
-		""
+		"%d penyuntingan diterapkan."
 	],
 	"%d GB": [
 		"%d GB"
@@ -23,6 +35,12 @@
 	"%d hour": [
 		"%d jam"
 	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
@@ -31,6 +49,12 @@
 	],
 	"%d minute": [
 		"%d menit"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		""
+	],
+	"%d note in notebook": [
+		"%d catatan pada buku catatan"
 	],
 	"%d note matches this pattern. Delete it?": [
 		"%d catatan cocok dengan pola ini. Hapus semuanya?"
@@ -42,13 +66,16 @@
 		"%d foto diambil"
 	],
 	"%d sections found": [
-		""
+		"%d bagian ditemukan"
 	],
 	"%s": [
 		"%s"
 	],
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
+	],
+	"%s (%s)": [
+		"%s (%s)"
 	],
 	"%s (%s) could not be uploaded: %s": [
 		"%s (%s) tidak dapat diunggah: %s"
@@ -59,11 +86,17 @@
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
 	"%s (pre-release)": [
 		"%s (prarilis)"
 	],
 	"%s - Copy": [
 		"%s - Salin"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -78,7 +111,7 @@
 		"%s = %s (%s)"
 	],
 	"%s added to toolbar": [
-		""
+		"%s ditambahkan ke bilah alat"
 	],
 	"%s cannot be greater than %s": [
 		"%s tidak boleh lebih besar dari %s"
@@ -89,20 +122,35 @@
 	"%s from %s": [
 		"%s dari %s"
 	],
-	"%s input / %s output tokens used.": [
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
 		""
+	],
+	"%s input / %s output tokens used.": [
+		"%s masukan / %s keluaran token digunakan."
 	],
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"%s tidak dioptimalkan untuk menyelaraskan banyak berkas kecil sehingga penyelarasan awal akan menjadi lambat."
 	],
+	"%s moved down": [
+		"%s dipindah ke bawah"
+	],
 	"%s moved up": [
-		""
+		"%s dipindah ke atas"
 	],
 	"%s must be a valid whole number": [
 		"%s harus berupa angka"
 	],
+	"%s removed from toolbar": [
+		"%s dihapus dari bilah alat."
+	],
 	"%s tab opened": [
 		"%s tab dibuka"
+	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		""
 	],
 	"%s: %d": [
 		"%s: %d"
@@ -146,11 +194,14 @@
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(Dibatalkan)"
+	],
 	"(empty — double-click to edit)": [
-		""
+		"(kosong — klik dua kali untuk menyunting)"
 	],
 	"(empty)": [
-		""
+		"(kosong)"
 	],
 	"(In plugin: %s)": [
 		"(Pada plugin: %s)"
@@ -158,20 +209,35 @@
 	"(level %d)": [
 		"(tingkat %d)"
 	],
+	"(no message)": [
+		"(tidak ada pesan)"
+	],
+	"(no title)": [
+		"(tidak ada judul)"
+	],
 	"(None)": [
 		"(Tidak ada)"
 	],
 	"(Read-only)": [
 		"(Hanya baca)"
 	],
+	"(untitled)": [
+		"(tanpa judul)"
+	],
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
 	],
 	"(You may disable this prompt in the options)": [
 		"(Anda dapat mematikan peringatan ini di pengaturan)"
 	],
 	"+ Group": [
-		""
+		"+ Kelompok"
+	],
+	"+ Text": [
+		"+ Teks"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- Kamera: untuk mengizinkan pengambilan gambar dan melampirkannya ke catatan."
@@ -182,8 +248,11 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- Penyimpanan: untuk mengizinkan melampirkan berkas ke catatan dan menyalakan penyelarasan berkas sistem."
 	],
+	"1 day": [
+		"1 hari"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
-		""
+		"Coba gratis selama 14 hari. Batalkan kapan saja selama masa percobaan dan Anda tidak akan ditagih biaya."
 	],
 	"<tag-command> can be \"add\", \"remove\", \"list\", or \"notetags\" to assign or remove [tag] from [note], to list notes associated with [tag], or to list tags associated with [note]. The command `tag list` can be used to list all the tags (use -l for long option).": [
 		"<tag-command> dapat berupa \"add\", \"remove\", \"list\", atau \"notetags\" untuk menunjuk atau menghapus [tag] dari [note], untuk menampilkan daftar catatan yang terkait dengan [tag], atau untuk menampilkan daftar label yang terkait dengan [note]. Perintah `tag list` dapat digunakan untuk menampilkan daftar semua label (gunakan -l untuk pilihan senarai)."
@@ -203,8 +272,11 @@
 	"A new update (%s) is available": [
 		"Pembaruan (%s) tersedia"
 	],
-	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
 		""
+	],
+	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
+		"Sebuah pintasan papan ketik tingkat sistem yang mengalihkan jendela Joplin. Dapat bekerja meskipun Joplin tidak sedang dalam fokus. Contoh: CommandOrControl+Shift+J. Biarkan kosong untuk mematikan."
 	],
 	"A3": [
 		"A3"
@@ -252,13 +324,13 @@
 		"Akses ditolak: Masukkan kembali kata sandi dan/atau nama pengguna Anda"
 	],
 	"Access your notes from any web browser at %s.": [
-		""
+		"Akses catatan Anda dari peramban web apapun pada %s."
 	],
 	"Accessible": [
-		""
+		"Mudah diakses"
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"Mode mudah diakses menyimpan informasi tambahan, menyalakan pembuatan PDF yang mudah diakses. Hal tersebut menambah ukuran basis data sekitar 10-20 KB per halaman."
 	],
 	"Account": [
 		"Akun"
@@ -281,8 +353,11 @@
 	"Actual Size": [
 		"Ukuran sebenarnya"
 	],
+	"Add a group": [
+		"Tambah kelompok"
+	],
 	"Add a text card": [
-		""
+		"Tambah kartu teks"
 	],
 	"Add body": [
 		"Tambahkan isi"
@@ -294,7 +369,7 @@
 		"Tambah baru"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Tambah catatan ke papan tulis..."
 	],
 	"Add or remove tags:": [
 		"Tambah atau hapus label:"
@@ -318,10 +393,13 @@
 		"Tambahkan ke catatan"
 	],
 	"Added %d word": [
-		""
+		"%d kata ditambahkan"
 	],
 	"Added new: %s": [
 		"Baru ditambahkan: %s"
+	],
+	"Added tag: %s": [
+		"Label ditambahkan: %s"
 	],
 	"Adds tag": [
 		"Menambahkan label"
@@ -342,19 +420,22 @@
 		"Perkakas lanjutan"
 	],
 	"AI": [
-		""
+		"AI"
 	],
 	"AI Chat": [
-		""
+		"Obrolan AI"
 	],
 	"AI features are disabled. Enable them in Settings → AI.": [
-		""
+		"Fitur AI dimatikan. Nyalakan di Pengaturan → AI."
+	],
+	"AI is disabled": [
+		"AI tidak menyala"
 	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
-		""
+		"AI sedang berjalan pada mode kualitas rendah — telah melebihi jatah bulanan. Kredit dipulihkan setiap 30 hari, atau Anda dapat melakukan"
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
-		""
+		"Penggunaan AI telah melebihi jatah bulanan Anda — tanggapan menggunakan model kualitas rendah. Kredit dipulihkan setiap 30 hari. Beli lebih banyak pada %s."
 	],
 	"all": [
 		"semua"
@@ -368,35 +449,71 @@
 	"All notes": [
 		"Semua catatan"
 	],
+	"All notes associated with this tag will remain, but the tag will be removed from all notes.": [
+		"Semua catatan yang terkait dengan label ini akan tetap disimpan, tetapi label akan dihapus dari semua catatan."
+	],
 	"All potential ports are in use - please report the issue at %s": [
 		"Semua porta yang memungkinkan sedang digunakan - silakan laporkan masalah ini di %s"
 	],
 	"All shared folders:": [
 		"Semua folder yang dibagikan:"
 	],
+	"Allow creating notebooks": [
+		"Izinkan membuat buku catatan"
+	],
+	"Allow creating notes": [
+		"Izinkan membuat catatan"
+	],
 	"Allow editing tags on notes": [
-		""
+		"Izinkan menyunting label pada catatan"
 	],
 	"Allow editing the current note (chat panel only)": [
-		""
+		"Izinkan penyuntingan pada catatan saat ini (hanya panel obrolan)"
+	],
+	"Allow listing notebooks": [
+		"Izinkan membuat daftar buku catatan"
 	],
 	"Allow listing tags": [
+		"Izinkan membuat daftar label"
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
-		""
+		"Izinkan membaca citra"
+	],
+	"Allow reading notes": [
+		"Izinkan membaca catatan"
 	],
 	"Allow remote AI providers": [
-		""
+		"Izinkan penyedia AI jarak jauh"
+	],
+	"Allow searching notes": [
+		"Izinkan mencari catatan"
 	],
 	"Allow semantic search of notes": [
+		"Izinkan pencarian semantik catatan"
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
 		""
+	],
+	"Allow trashing notes": [
+		"Izinkan membuang catatan"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Izinkan memperbarui catatan"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
 		"Bolehkan debug untuk plugin ponsel. Lihat %s untuk selengkapnya."
 	],
 	"Already have an account? Log in": [
-		""
+		"Sudah memiliki akun? Masuk"
 	],
 	"Also displays unset and hidden config variables.": [
 		"Tampilkan juga variabel pengaturan yang belum disetel dan yang tersembunyi."
@@ -438,13 +555,13 @@
 		"Tingkat Android API: %d"
 	],
 	"Anthropic": [
-		""
+		"Anthropic"
 	],
 	"Any email sent to this address will be converted into a note and added to your collection. The note will be saved into the Inbox notebook": [
-		"Sebarang email yang dikirim ke alamat ini akan diubah menjadi sebuah catatan dan ditambahkan ke dalam koleksi Anda. Catatan akan disimpan ke dalam buku catatan Kotak Masuk"
+		"Surel apapun yang dikirim ke alamat ini akan diubah menjadi sebuah catatan dan ditambahkan ke dalam koleksi Anda. Catatan akan disimpan ke dalam buku catatan Kotak Masuk"
 	],
 	"API key": [
-		""
+		"Kunci API"
 	],
 	"Appearance": [
 		"Penampilan"
@@ -452,8 +569,14 @@
 	"Application": [
 		"Aplikasi"
 	],
+	"Applications": [
+		"Aplikasi"
+	],
 	"Apply": [
 		"Terapkan"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
 	],
 	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
 		"Anda yakin bahwa Anda ingin memulihkan tata letak bilah alat bawaan?\nPerubahan ini tidak dapat dikembalikan."
@@ -473,14 +596,17 @@
 	"Aritim Dark": [
 		"Aritim Dark"
 	],
+	"Arrow at source": [
+		"Tanda panah pada sumber"
+	],
 	"Arrow at target": [
-		""
+		"Tanda panah pada sasaran"
 	],
 	"Ask about this note, or request a change…": [
-		""
+		"Tanyakan tentang catatan ini, atau minta perubahan..."
 	],
 	"Ask about this note, or request changes. Select text in the editor first to scope the request to that selection.": [
-		""
+		"Tanyakan tentang catatan ini, atau minta perubahan. Pilih teks pada penyunting terlebih dahulu untuk membatasi permintaan pada pilihan tersebut."
 	],
 	"Associated tags:": [
 		"Label terkait:"
@@ -515,6 +641,9 @@
 	"Attachment download behaviour": [
 		"Perilaku pengunduhan lampiran"
 	],
+	"Attachment: %s. Size: %s": [
+		"Lampiran: %s. Ukuran: %s"
+	],
 	"Attachments": [
 		"Lampiran"
 	],
@@ -522,7 +651,7 @@
 		"Lampiran yang tidak dapat diunduh"
 	],
 	"Attention: After resetting your password it will no longer be possible to decrypt any data encrypted with your current password. All encrypted shared notebooks will also be unshared, so please ask the notebook owner to share it again with you.": [
-		""
+		"Perhatian: Setelah mengatur ulang kata sandi Anda, tidak akan mungkin lagi dapat mendekripsi data apapun yang terenkripsi dengan kata sandi Anda saat ini. Semua buku catatan terenkripsi yang telah dibagikan juga akan batal dibagikan, mintalah pemilik buku catatan untuk membagikannya kembali dengan Anda."
 	],
 	"Attention: If you change this location, make sure you copy all your content to it before syncing, otherwise all files will be removed! See the FAQ for more details: %s": [
 		"Perhatian: Jika Anda mengubah lokasi ini, pastikan Anda menyalin semua isi catatan Anda ke lokasi baru sebelum melakukan penyelarasan, jika tidak, semua berkas akan dihapus! Lihat FAQ untuk rincian lebih lanjut: %s"
@@ -530,17 +659,17 @@
 	"Authentication was not completed (did not receive an authentication token).": [
 		"Otentikasi tidak selesai (tidak menerima token otentikasi)."
 	],
+	"Authorisation required": [
+		"Diperlukan otorisasi"
+	],
 	"Authorisation token:": [
 		"Token otorisasi:"
 	],
 	"Authorise": [
-		"Otorisasikan"
+		"Beri izin"
 	],
 	"Auto": [
 		"Otomatis"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"Tambahkan otomatis akun non-aktif untuk dihapus"
@@ -560,17 +689,23 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"Hapus catatan secara otomatis di tempat sampah setelah beberapa hari"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"Alihkan tema agar sesuai dengan tema sistem secara otomatis"
+	],
+	"Available": [
+		"Tersedia"
 	],
 	"Back": [
 		"Kembali"
 	],
 	"Back to %s": [
-		""
+		"Kembali ke %s"
 	],
 	"Base URL": [
-		""
+		"URL utama"
 	],
 	"Basic": [
 		"Dasar"
@@ -578,11 +713,17 @@
 	"Beta": [
 		"Beta"
 	],
+	"Bidirectional": [
+		"Dua arah"
+	],
 	"Billed annually (%s per user per year respectively).": [
-		""
+		"Ditagih tahunan (Masing-masing %s tiap pengguna tiap tahun)."
 	],
 	"Block code": [
 		"Blok kode"
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
+		""
 	],
 	"Bold": [
 		"Tebal"
@@ -600,7 +741,7 @@
 		"Daftar berpoin"
 	],
 	"buy more credits": [
-		""
+		"beli lebih banyak kredit"
 	],
 	"by %s": [
 		"oleh %s"
@@ -638,11 +779,17 @@
 	"Cannot access %s": [
 		"Tidak dapat mengakses %s"
 	],
+	"Cannot change a locked note": [
+		"Tidak dapat mengubah catatan yang terkunci"
+	],
 	"Cannot change a locked note while the session is locked": [
-		""
+		"Tidak dapat mengubah catatan yang terkunci ketika sesi sedang dikunci"
 	],
 	"Cannot change encrypted item": [
 		"Tidak dapat mengubah benda yang terenkripsi"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Tidak dapat mengubah catatan yang terkunci: \"%s\""
 	],
 	"Cannot convert read-only item: \"%s\"": [
 		"Tidak dapat mengubah benda hanya-baca: \"%s\""
@@ -675,7 +822,7 @@
 		"Tidak dapat memindahkan buku catatan ke lokasi ini"
 	],
 	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
-		"Tidak dapat menyegarkan token: data otentikasi hilang. Memulai penyelarasan kembali mungkin dapat memperbaiki masalah."
+		"Tidak dapat menyegarkan token: data otentikasi tidak ditemukan. Memulai penyelarasan kembali mungkin dapat memperbaiki masalah."
 	],
 	"Cannot save %s \"%s\" because it is larger than the allowed limit (%s)": [
 		"Tidak dapat menyimpan %s \"%s\" karena lebih besar dari batas yang diizinkan (%s)"
@@ -683,14 +830,20 @@
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
 		"Tidak dapat menyimpan %s \"%s\" karena akan melebihi batas total ukuran yang diizinkan (%s) untuk akun ini"
 	],
+	"Cannot share": [
+		"Tidak dapat membagikan"
+	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Tidak dapat membagikan buku catatan terenkripsi dengan penerima %s karena mereka belum menyalakan enkripsi ujung-ke-ujung. Mereka dapat melakukannya dari layar Pengaturan > Enkripsi."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"Pertimbangkan huruf kapital"
 	],
 	"Certain Markdown formatting is now rendered in the editor by default. For example, **bold** will appear as actual bold text. You can change this behaviour in the \"Editor\" section of Settings.": [
-		""
+		"Pemformatan Markdown tertentu sekarang ditampilkan pada penyunting secara bawaan. Misalnya, **bold** akan tampil sebagai teks tebal. Anda dapat mengubah perilaku ini pada bagian \"Penyunting\" di Pengaturan."
 	],
 	"Change application layout": [
 		"Ubah tata letak aplikasi"
@@ -698,11 +851,20 @@
 	"Change language": [
 		"Ubah bahasa"
 	],
+	"Change master password": [
+		"Ubah kata sandi utama"
+	],
+	"Change note lock password": [
+		"Ubah kata sandi kunci catatan"
+	],
 	"Change ratio": [
 		"Ubah perbandingan"
 	],
 	"Change shortcut for \"%s\"": [
 		"Ubah pintasan untuk “%s”"
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Karakter"
@@ -710,8 +872,11 @@
 	"Characters excluding spaces": [
 		"Semua karakter kecuali spasi"
 	],
+	"Chat message": [
+		"Pesan obrolan"
+	],
 	"Chat provider": [
-		""
+		"Penyedia obrolan"
 	],
 	"Check": [
 		"Periksa"
@@ -719,20 +884,32 @@
 	"Check elements to display in the toolbar": [
 		"Periksa elemen untuk ditampilkan di bilah alat"
 	],
+	"Check for updates": [
+		"Periksa pembaruan"
+	],
 	"Check for updates...": [
 		"Periksa pembaruan..."
 	],
 	"Check synchronisation configuration": [
 		"Periksa pengaturan penyelarasan"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Kotak centang"
+	],
+	"Checkbox completion": [
+		"Penyelesaian kotak centang"
 	],
 	"Checkbox list": [
 		"Daftar kotak centang"
 	],
 	"Checked": [
 		"Telah diperiksa"
+	],
+	"Checking...": [
+		"Memeriksa..."
 	],
 	"Checking... Please wait.": [
 		"Sedang memeriksa… Mohon tunggu."
@@ -756,7 +933,7 @@
 		"Bersihkan pencarian"
 	],
 	"Clears the console output.": [
-		""
+		"Bersihkan keluaran konsol."
 	],
 	"Click \"%s\" to restore the note. It will be copied in the notebook named \"%s\". The current version of the note will not be replaced or modified.": [
 		"Tekan \"%s\" untuk memulihkan catatan. Catatan akan disalin dalam buku catatan bernama \"%s\". Versi saat ini dari catatan tidak akan diganti atau diubah."
@@ -765,7 +942,7 @@
 		"Tekan “start” untuk melampirkan sebuah catatan suara baru ke dalam catatan."
 	],
 	"Click the eye icon in the toolbar to switch to the Markdown editor and fix the JSON manually.": [
-		""
+		"Klik ikon mata pada bilah alat untuk berpindah ke penyunting Markdown dan memperbaiki JSON secara manual."
 	],
 	"Click to add tags...": [
 		"Tekan untuk menambahkan label..."
@@ -891,7 +1068,7 @@
 		"Konfirmasi"
 	],
 	"Confirm credentials": [
-		""
+		"Memeriksa tanda pengenal"
 	],
 	"Confirm password cannot be empty": [
 		"Konfirmasi kata sandi tidak boleh kosong"
@@ -911,11 +1088,11 @@
 	"Conflicts (attachments)": [
 		"Perbedaan (lampiran)"
 	],
-	"Connect to Joplin Cloud": [
-		"Sambungkan ke Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Sambungkan menggunakan akun organisasi Anda"
+	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
 	],
 	"Consolidated billing": [
 		"Penagihan gabungan"
@@ -932,6 +1109,9 @@
 	"Continue": [
 		"Lanjutkan"
 	],
+	"Continue?": [
+		"Lanjutkan?"
+	],
 	"Control character": [
 		"Karakter kendali"
 	],
@@ -939,7 +1119,7 @@
 		"Ubah"
 	],
 	"Convert this card into a Joplin note": [
-		""
+		"Ubah kartu ini menjadi sebuah catatan Joplin"
 	],
 	"Convert to Markdown": [
 		"Ubah ke Markdown"
@@ -952,6 +1132,9 @@
 	],
 	"Converting speech to text...": [
 		"Mengubah percakapan menjadi teks…"
+	],
+	"Copies a Markdown link to this attachment": [
+		"Salin sebuah tautan Markdown ke lampiran ini"
 	],
 	"Copy": [
 		"Salin"
@@ -1001,6 +1184,9 @@
 	"Could not convert notes to Markdown: %s": [
 		"Tidak dapat mengubah catatan ke Markdown: %s"
 	],
+	"Could not delete conversation.": [
+		""
+	],
 	"Could not export notes: %s": [
 		"Tidak dapat mengekspor catatan: %s"
 	],
@@ -1032,7 +1218,7 @@
 		"Buat buku catatan"
 	],
 	"Create accessible document": [
-		""
+		"Buat dokumen yang mudah diakses"
 	],
 	"Create new notebook": [
 		"Buat buku catatan baru"
@@ -1049,6 +1235,9 @@
 	"Create user": [
 		"Buat pengguna"
 	],
+	"Create whiteboard": [
+		"Buat papan tulis"
+	],
 	"Created": [
 		"Dibuat"
 	],
@@ -1060,6 +1249,12 @@
 	],
 	"Created locally": [
 		"Dibuat di lokal"
+	],
+	"Created note: %s": [
+		"Catatan yang dibuat: %s"
+	],
+	"Created notebook: %s": [
+		"Buku catatan yang dibuat: %s"
 	],
 	"Created remote items: %d.": [
 		"Benda jarak jauh yang dibuat: %d."
@@ -1139,6 +1334,9 @@
 	"Dark": [
 		"Gelap"
 	],
+	"Darker highlights show the words that differ.": [
+		""
+	],
 	"Dashboard": [
 		"Dasbor"
 	],
@@ -1170,13 +1368,16 @@
 		"Judul bawaan untuk digunakan pada dokumen yang dibuat oleh pemindai."
 	],
 	"Default view / edit state": [
-		""
+		"Keadaan lihat / sunting bawaan"
 	],
 	"Default: %s": [
 		"Bawaan: %s"
 	],
 	"Delete": [
 		"Hapus"
+	],
+	"Delete attachment": [
+		"Hapus lampiran"
 	],
 	"Delete attachment \"%s\"?": [
 		"Hapus lampiran \"%s\"?"
@@ -1220,6 +1421,9 @@
 	"Delete selected notes": [
 		"Hapus catatan terpilih"
 	],
+	"Delete tag \"%s\"?": [
+		"Hapus label \"%s\"?"
+	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
 		"Hapus buku catatan Kotak Masuk?\n\nJika Anda menghapus buku catatan Kotak Masuk, sebarang email yang baru saja terkirim mungkin akan hilang."
 	],
@@ -1234,6 +1438,9 @@
 	],
 	"Deleted local items: %d.": [
 		"Benda lokal yang dihapus: %d."
+	],
+	"Deleted note": [
+		"Catatan yang telah dihapus"
 	],
 	"Deleted remote items: %d.": [
 		"Benda jarak jauh yang dihapus: %d."
@@ -1252,6 +1459,9 @@
 	],
 	"Deletes the notes without asking for confirmation.": [
 		"Menghapus catatan-catatan tanpa meminta persetujuan."
+	],
+	"Deletes this attachment": [
+		"Menghapus catatan ini"
 	],
 	"Deletion log": [
 		"Log penghapusan"
@@ -1280,8 +1490,14 @@
 	"Disable": [
 		"Matikan"
 	],
+	"Disable %s": [
+		"Matikan %s"
+	],
 	"Disable encryption": [
 		"Matikan enkripsi"
+	],
+	"Disable it": [
+		"Matikan"
 	],
 	"Disable safe mode and restart": [
 		"Matikan mode aman dan mulai ulang"
@@ -1359,7 +1575,10 @@
 		"Jangan izinkan penerima untuk membuat perubahan pada buku catatan yang dibagikan. Hanya berlaku untuk perintah `add`."
 	],
 	"Don't have an account yet?": [
-		""
+		"Belum memiliki akun?"
+	],
+	"Don't show again": [
+		"Jangan tampilkan lagi"
 	],
 	"Don't show this message again": [
 		"Jangan tampilkan pesan ini lagi"
@@ -1371,7 +1590,7 @@
 		"Selesai"
 	],
 	"Double tap to open this attachment. Long press to expand or collapse details.": [
-		""
+		"Ketuk dua kali untuk membuka lampiran ini. Tekan dan tahan untuk membuka atau melipat rincian."
 	],
 	"Download": [
 		"Unduh"
@@ -1380,10 +1599,10 @@
 		"Unduh dan pasang ekstensi yang berkaitan dengan peramban web Anda:"
 	],
 	"Download it from GitHub Releases": [
-		""
+		"Unduh dari GitHub Releases"
 	],
 	"Download it from the Joplin Android repository": [
-		""
+		"Unduh dari repositori Android Joplin"
 	],
 	"Download it now": [
 		"Unduh sekarang"
@@ -1406,14 +1625,17 @@
 	"Downloading resources...": [
 		"Sedang mengunduh sumber daya..."
 	],
+	"Downloading…": [
+		"Sedang mengunduh..."
+	],
 	"Dracula": [
 		"Dracula"
 	],
 	"Drag to move group": [
-		""
+		"Seret untuk memindahkan kelompok"
 	],
 	"Draw picture": [
-		"Membuat gambar"
+		"Buat gambar"
 	],
 	"Drawing": [
 		"Menggambar"
@@ -1460,6 +1682,9 @@
 	"Edit link": [
 		"Sunting tautan"
 	],
+	"Edit mode": [
+		"Mode sunting"
+	],
 	"Edit note.": [
 		"Sunting catatan."
 	],
@@ -1474,6 +1699,9 @@
 	],
 	"Edit tag": [
 		"Sunting label"
+	],
+	"Editing": [
+		"Menyunting"
 	],
 	"Editor": [
 		"Penyunting"
@@ -1521,7 +1749,7 @@
 		"Surel"
 	],
 	"Embedding index": [
-		""
+		"Indeks penyematan"
 	],
 	"emphasised text": [
 		"teks yang ditekankan"
@@ -1531,6 +1759,9 @@
 	],
 	"Enable": [
 		"Nyalakan"
+	],
+	"Enable %s": [
+		"Nyalakan %s"
 	],
 	"Enable ++insert++ syntax": [
 		"Nyalakan sintaksis ++insert++"
@@ -1547,6 +1778,9 @@
 	"Enable ABC musical notation support": [
 		"Nyalakan dukungan musikal ABC"
 	],
+	"Enable AI features": [
+		"Nyalakan fitur AI"
+	],
 	"Enable audio player": [
 		"Nyalakan pemutar audio"
 	],
@@ -1559,8 +1793,11 @@
 	"Enable encryption": [
 		"Nyalakan enkripsi"
 	],
-	"Enable external embeds (e.g. YouTube Videos)": [
+	"Enable encryption (\"%s\") to create a key pair.": [
 		""
+	],
+	"Enable external embeds (e.g. YouTube Videos)": [
+		"Nyalakan sematan eksternal (contoh: video YouTube)"
 	],
 	"Enable file:// URLs for images and videos": [
 		"Nyalakan URL file:// untuk gambar dan video"
@@ -1585,6 +1822,9 @@
 	],
 	"Enable math expressions": [
 		"Nyalakan ekspresi matematika"
+	],
+	"Enable MCP server": [
+		"Nyalakan peladen MCP"
 	],
 	"Enable Mermaid diagrams support": [
 		"Nyalakan dukungan diagram Mermaid"
@@ -1641,7 +1881,7 @@
 		"Menyalakan penggantian pola Markdown pada Penyunting Teks Kaya. Contohnya, ketika dinyalakan, mengetik **bold** menghasilkan teks tebal."
 	],
 	"Enables the default edit operations for notes with an open AI chat panel. When disabled, the chat panel can still read the open note. Does not apply to MCP.": [
-		""
+		"Menyalakan mode penyuntingan bawaan untuk catatan dengan sebuah panel obrolan AI. Ketika dimatikan, panel obrolan masih dapat membaca catatan yang terbuka. Tidak berlaku untuk MCP."
 	],
 	"Enabling encryption means *all* your notes and attachments are going to be re-synchronised and sent encrypted to the sync target.": [
 		"Menyalakan enkripsi berarti *semua* catatan dan lampiran Anda akan diselaraskan ulang dan dikirim dalam keadaan terenkripsi ke sasaran penyelarasan."
@@ -1652,14 +1892,14 @@
 	"Encrypted items cannot be modified": [
 		"Benda yang terenkripsi tidak bisa diubah"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Enkripsi"
 	],
 	"Encryption Config": [
 		"Pengaturan Enkripsi"
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Enkripsi adalah: %s"
@@ -1668,7 +1908,7 @@
 		"Kunci enkripsi"
 	],
 	"Encryption was setup previously, but all keys have been disabled. To continue, please use the desktop app to enable a key.": [
-		""
+		"Enkripsi telah diatur sebelumnya, tapi semua kunci telah dimatikan. Untuk melanjutkan, gunakan aplikasi destop untuk menyalakan sebuah kunci."
 	],
 	"Encryption:": [
 		"Enkripsi:"
@@ -1685,6 +1925,9 @@
 	"Enter master password:": [
 		"Masukkan kata sandi master:"
 	],
+	"Enter new password": [
+		"Masukkan kata sandi baru"
+	],
 	"Enter notebook title": [
 		"Masukkan judul buku catatan"
 	],
@@ -1696,9 +1939,6 @@
 	],
 	"Enter the code:": [
 		"Masukkan kode:"
-	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
-		""
 	],
 	"Entering selection mode": [
 		"Masuk ke mode pemilihan"
@@ -1719,7 +1959,7 @@
 		"Galat. Periksa bahwa URL, nama pengguna, kata sandi, dll. sudah benar dan sasaran penyelarasan dapat diakses. Galat yang dilaporkan adalah:"
 	],
 	"Error. The AI provider test failed:": [
-		""
+		"Terjadi galat. Pengujian penyedia AI gagal:"
 	],
 	"Error: %s": [
 		"Galat: %s"
@@ -1772,6 +2012,9 @@
 	"Export deletion log": [
 		"Ekspor log penghapusan"
 	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
+	],
 	"Export profile": [
 		"Ekspor profil"
 	],
@@ -1797,7 +2040,7 @@
 		"Hanya mengekspor buku catatan yang diberikan saja."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Memberi akses catatan Joplin ke aplikasi AI eksternal (Claude Destop, Cursor, dsb.) melalui Model Context Protocol. Memerlukan layanan Web Clipper dijalankan. Perangkat AI yang terhubung dapat membaca isi catatan Anda; teks apapun yang mereka terima mungkin akan dikirim ke penyedia LLM yang digunakan oleh perangkat tersebut."
 	],
 	"Fail-safe": [
 		"Gagal-aman"
@@ -1812,6 +2055,9 @@
 		"Gagal menyambungkan ke akun Anda. Silakan coba lagi."
 	],
 	"Failed to create accessible document: %s": [
+		"Gagal membuat dokumen yang mudah diakses: %s"
+	],
+	"Failed to open preview window": [
 		""
 	],
 	"Fatal error:": [
@@ -1836,13 +2082,25 @@
 		"Penyaring"
 	],
 	"Filtered by section [%s]": [
-		""
+		"Disaring berdasarkan bagian [%s]"
 	],
 	"Find": [
 		"Cari"
 	],
 	"Find: ": [
 		"Cari: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Selesai merekam"
@@ -1857,7 +2115,7 @@
 		"Memperbaiki indeks pencarian..."
 	],
 	"Flip": [
-		""
+		"Balikkan"
 	],
 	"Focus": [
 		"Fokus"
@@ -1874,11 +2132,23 @@
 	"Follow link": [
 		"Ikuti tautan"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Hanya untuk keperluan debugging: ekspor profil Anda ke kartu SD eksternal."
 	],
 	"For example \"%s\"": [
 		"Contoh “%s”"
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Untuk informasi tentang bagaimana cara mengubahsuai pintasan silakan kunjungi %s"
@@ -1891,6 +2161,9 @@
 	],
 	"Force path style": [
 		"Paksa gaya jalur"
+	],
+	"Forgot password?": [
+		"Lupa kata sandi?"
 	],
 	"Forward": [
 		"Teruskan"
@@ -1907,6 +2180,9 @@
 	"Full name": [
 		"Nama lengkap"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"Umum"
 	],
@@ -1915,6 +2191,9 @@
 	],
 	"Generating link...": [
 		"Membuat tautan…"
+	],
+	"Geolocation, image resize": [
+		"Geolokasi, pengatur ulang ukuran gambar"
 	],
 	"Get a quote": [
 		"Dapatkan penawaran"
@@ -1929,7 +2208,7 @@
 		"Mengambil atau menyetel sebuah nilai pengaturan. Jika [value] tidak tersedia, maka akan menampilkan nilai dari [name]. Jika tidak ada [name] atau [value] yang tersedia, maka akan menampilkan daftar pengaturan saat ini."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Pintasan global untuk menampilkan/menyembunyikan Joplin"
 	],
 	"Glossary:": [
 		"Glosarium:"
@@ -1941,7 +2220,7 @@
 		"Kembali"
 	],
 	"Go to end of note": [
-		""
+		"Pergi ke akhir catatan"
 	],
 	"Go to Joplin Cloud profile": [
 		"Pergi ke profil Joplin Cloud"
@@ -1953,7 +2232,7 @@
 		"Pergi ke URL sumber"
 	],
 	"Go to start of note": [
-		""
+		"Pergi ke awal catatan"
 	],
 	"Goto Anything...": [
 		"Pergi ke apa saja..."
@@ -1962,7 +2241,7 @@
 		"Berikan otorisasi"
 	],
 	"Group": [
-		""
+		"Kelompok"
 	],
 	"Have you authorised the application login in the above URL?": [
 		"Sudahkah Anda memberikan izin masuk aplikasi dari URL di atas?"
@@ -2003,6 +2282,9 @@
 	"Hide password": [
 		"Sembunyikan kata sandi"
 	],
+	"Hide the AI Chat button": [
+		""
+	],
 	"Hides warning": [
 		"Sembunyikan peringatan"
 	],
@@ -2014,6 +2296,9 @@
 	],
 	"Horizontal Rule": [
 		"Garis Mendatar"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"Folder HTML"
@@ -2039,7 +2324,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Jika sebuah lampiran foto berada pada barisnya sendiri dan diikuti oleh sebuah baris kosong, lampiran tersebut akan ditampilkan tepat di bawah sumber Markdownnya."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Jika dinyalakan, membuka sebuah catatan HTML menampikan sebuah sembulan untuk mengubah catatan ke Mardown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -2061,13 +2358,22 @@
 		"Impor"
 	],
 	"Import a note from a text file (%s). The note will be imported into notebook '%s'.": [
-		""
+		"Impor catatan dari berkas teks (%s). Catatan akan diimpor ke buku catatan '%s'."
 	],
 	"Import and Export": [
 		"Impor dan ekspor"
 	],
+	"Import anyway": [
+		"Tetap impor"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"Gagal mengimpor. Pastikan berkas %s telah dipilih.\nRincian: %s"
+	],
 	"Import from JEX": [
 		"Impor dari JEX"
+	],
+	"Import from text file": [
+		"Impor dari berkas teks"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
 		"Impor catatan dari sebuah berkas JEX (Joplin Export)."
@@ -2077,6 +2383,9 @@
 	],
 	"Import...": [
 		"Impor..."
+	],
+	"Imported Notes": [
+		"Catatan yang Diimpor"
 	],
 	"Imported successfully!": [
 		"Telah diimpor dengan sukses!"
@@ -2096,14 +2405,32 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"Dalam mode \"Manual\", lampiran diunduh hanya saat Anda mengekliknya. Dalam mode \"Otomatis\", lampiran diunduh saat Anda membuka catatan. Dalam mode \"Selalu\", semua lampiran diunduh baik Anda membuka catatan atau pun tidak."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"Dalam perintah apa pun, catatan atau buku catatan dapat dirujuk dengan judul atau ID, atau bisa juga dengan pintasan seperti `$n` atau `$b` untuk catatan atau buku catatan yang saat ini terpilih. `$c` dapat digunakan untuk merujuk pada benda yang saat ini terpilih."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Untuk melakukannya, seluruh data Anda harus dienkripsi and diselaraskan, lebih baik jika menjalankannya semalaman.\n\nUntuk memulai, silakan ikuti langkah-langkah berikut:\n\n1. Selaraskan semua perangkat Anda.\n2. Klik \"%s\".\n3. Biarkan proses berjalan sampai selesai. Saat proses berjalan, hindari mengubah catatan apa pun di perangkat Anda yang lain, untuk menghindari perbedaan.\n4. Ketika penyelarasan telah selesai pada perangkat ini, selaraskan semua perangkat Anda dan biarkan proses berjalan sampai selesai.\n\nPenting: Anda hanya perlu menjalankan ini SEKALI pada satu perangkat."
 	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"Untuk dapat menyelaraskan, tingkatkan aplikasi ke versi %s"
+	],
 	"In order to synchronise, please upgrade your application to version %s+": [
 		"Untuk dapat menyelaraskan, tingkatkan aplikasi ke versi %s+"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"Untuk dapat menyelaraskan, tingkatkan aplikasi ke versi %s. Joplin tidak dapat memeriksa informasi pembaruan."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"Untuk dapat menyelaraskan, tingkatkan aplikasi ke versi %s: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"Untuk dapat menyelaraskan, tingkatkan aplikasi ke versi %s: %s atau perbarui menggunakan pengelola paket Anda"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"Untuk dapat menggunakan penyelarasan berkas sistem, dibutuhkan izin dari Anda untuk menulis ke penyimpanan eksternal."
@@ -2129,6 +2456,9 @@
 	"Incomplete to-do": [
 		"Tugas yang tidak selesai"
 	],
+	"Incorrect public key.": [
+		""
+	],
 	"Increase indent level": [
 		"Naikkan tingkat indentasi"
 	],
@@ -2139,13 +2469,19 @@
 		"Tambah indentasi"
 	],
 	"Index notes for AI search": [
-		""
+		"Indeks catatan untuk pencarian AI"
+	],
+	"Indexed notes:": [
+		"Catatan yang diindeks:"
 	],
 	"Indexer:": [
-		""
+		"Pengindeks:"
+	],
+	"Indexing is disabled": [
+		"Pengindeksan dimatikan"
 	],
 	"Indexing…": [
-		""
+		"Mengideks..."
 	],
 	"Info": [
 		"Info"
@@ -2159,17 +2495,23 @@
 	"Insert": [
 		"Sisipkan"
 	],
+	"Insert column left": [
+		"Sisipkan kolom di kiri"
+	],
 	"Insert column right": [
-		""
+		"Sisipkan kolom di kanan"
 	],
 	"Insert Hyperlink": [
 		"Sisipkan Tautan"
 	],
 	"Insert row above": [
-		""
+		"Sisipkan baris di atas"
 	],
 	"Insert row below": [
-		""
+		"Sisipkan baris di bawah"
+	],
+	"Insert table": [
+		"Sisipkan tabel"
 	],
 	"Insert time": [
 		"Sisipkan waktu"
@@ -2211,7 +2553,10 @@
 		"Kata sandi tidak berlaku"
 	],
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
-		""
+		"Kata sandi salah. Silakan coba lagi. Jika Anda lupa kata sandi Anda, Anda perlu mengatur ulang kata sandi Anda."
+	],
+	"Invalid plugin manifest: %s": [
+		"Manifes plugin tidak valid: %s"
 	],
 	"iOS version: %s": [
 		"versi iOS: %s"
@@ -2222,8 +2567,11 @@
 	"Item \"%s\" could not be downloaded: %s": [
 		"Benda \"%s\" tidak dapat diunduh: %s"
 	],
+	"Item upload has been disabled.": [
+		"Unggah berkas telah dimatikan."
+	],
 	"Item upload will be disabled in %s.": [
-		""
+		"Unggah berkas akan dimatikan dalam %s."
 	],
 	"Items": [
 		"Benda"
@@ -2246,8 +2594,11 @@
 	"Joplin Cloud": [
 		"Joplin Cloud"
 	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
+	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
-		""
+		"Joplin Cloud AI memerlukan penyelarasan Joplin Cloud. Pilih penyedia lainnya atau pulihkan penyelarasan Joplin Cloud."
 	],
 	"Joplin Cloud Login": [
 		"Login Joplin Cloud"
@@ -2277,7 +2628,7 @@
 		"Joplin Mobile"
 	],
 	"Joplin needs your permission to access your %s account and to synchronise data with it.": [
-		""
+		"Joplin membutuhkan izin Anda untuk mengakses akun %s Anda dan menyelaraskan data dengannya."
 	],
 	"Joplin Server": [
 		"Server Joplin"
@@ -2306,6 +2657,12 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Joplin mendukung penyimpanan lokasi tempat di mana catatan disimpan atau dibuat. Apakah Anda ingin menyalakannya? Ini dapat diubah kapan saja di pengaturan."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Aplikasi Web Joplin"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Web Clipper Joplin memungkinkan untuk menyimpan halaman web dan tangkapan layar dari peramban web Anda ke Joplin."
 	],
@@ -2315,11 +2672,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Layanan penyelarasan milik Joplin. Juga memberikan akses kepada fitur khusus Joplin seperti menerbitkan catatan atau bekerja bersama pada buku catatan dengan orang lain."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Jaga agar tetap menyala"
+	],
 	"Keep note history for": [
 		"Simpan riwayat catatan untuk"
 	],
 	"Keep notes in the trash for": [
 		"Simpan catatan di tempat sampah untuk"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Kunci peningkatan"
 	],
 	"Keyboard Mode": [
 		"Mode Papan Ketik"
@@ -2356,6 +2728,9 @@
 	],
 	"Last error: %s": [
 		"Galat terakhir: %s"
+	],
+	"Last used": [
+		"Terakhir digunakan"
 	],
 	"Later": [
 		"Nanti"
@@ -2411,8 +2786,14 @@
 	"Link text": [
 		"Teks tautan"
 	],
+	"Link to note": [
+		"Tautan ke catatan"
+	],
 	"Link to note...": [
 		"Tautkan ke buku catatan..."
+	],
+	"Linked item": [
+		"Benda yang ditautkan"
 	],
 	"Links": [
 		"Tautan"
@@ -2426,17 +2807,23 @@
 	"Loading...": [
 		"Memuat…"
 	],
+	"Loading…": [
+		"Memuat…"
+	],
 	"Location": [
 		"Lokasi"
 	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Berkas kunci sedang ditahan. Jika Anda tahu bahwa tidak ada penyelarasan yang sedang berjalan, Anda dapat menghapus berkas kunci di \"%s\" dan melanjutkan kegiatan."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Catatan yang dikunci"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
-		""
+		"Catatan yang terkunci tidak dapat dibuka di penyunting eksternal"
 	],
 	"Log": [
 		"Log"
@@ -2465,6 +2852,12 @@
 	"Make a donation": [
 		"Berikan sumbangan"
 	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Kelola kemampuan"
+	],
 	"Manage master password": [
 		"Kelola kata sandi utama"
 	],
@@ -2474,6 +2867,9 @@
 	"Manage multiple users": [
 		"Kelola beberapa pengguna"
 	],
+	"Manage password": [
+		"Kelola kata sandi"
+	],
 	"Manage profiles": [
 		"Kelola profil"
 	],
@@ -2481,7 +2877,7 @@
 		"Kelola buku catatan yang dibagikan"
 	],
 	"Manage this server's license from the [admin dashboard](%s).": [
-		""
+		"Kelola lisensi peladen ini dari [dasbor admin](%s)."
 	],
 	"Manage toolbar options": [
 		"Kelola pilihan bilah alat"
@@ -2491,9 +2887,6 @@
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		"Kelola profil Anda. Anda dapat mengubah nama atau menghapus profil. Profil yang sedang aktif tidak dapat dihapus."
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Mengelola konfigurasi E2EE. Perintah yang tersedia yaitu `enable`, `disable`, `decrypt`, `status`, `decrypt-file` dan `target-status`."
 	],
 	"Manual": [
 		"Manual"
@@ -2509,6 +2902,9 @@
 	],
 	"Markdown editor: Highlight active line": [
 		"Penyunting Markdown: Sorot baris saat ini"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Penyunting Markdown: penyuntingan tabel interaktif"
 	],
 	"Markdown editor: Render images": [
 		"Penyunting Markdown: Tampilkan gambar"
@@ -2530,6 +2926,9 @@
 	],
 	"Master password": [
 		"Kata sandi utama"
+	],
+	"Master password status:": [
+		"Status kata sandi utama:"
 	],
 	"Master password:": [
 		"Kata sandi utama:"
@@ -2553,7 +2952,7 @@
 		"Jumlah ukuran maks"
 	],
 	"MCP requires the Web Clipper service. Enable it in Settings → Web Clipper.": [
-		""
+		"MCP membutuhkan layanan Web Clipper. Nyalakan di Pengaturan → Web Clipper."
 	],
 	"Media player, math, diagrams, table of contents": [
 		"Pemutar media, matematika, diagram, daftar isi"
@@ -2561,41 +2960,44 @@
 	"Medium": [
 		"Sedang"
 	],
+	"Migrate": [
+		""
+	],
 	"Minimise": [
 		"Kecilkan"
 	],
 	"Missing camera permission": [
-		"Kehilangan izin kamera"
+		"Izin kamera tidak ditemukan"
 	],
 	"Missing keys": [
 		"Kunci yang hilang"
 	],
 	"Missing Master Keys": [
-		"Kehilangan Kunci Utama"
+		"Kunci Utama tidak ditemukan"
 	],
 	"Missing permission to record audio.": [
-		"Kehilangan izin untuk merekam suara."
+		"Izin untuk merekam suara tidak ditemukan."
 	],
 	"Missing required argument: %s": [
-		"Argumen yang dibutuhkan hilang: %s"
+		"Tidak dapat menemukan argumen yang dibutuhkan: %s"
 	],
 	"Missing required flag value: %s": [
-		"Nilai tanda yang dibutuhkan hilang: %s"
+		"Tidak dapat menemukan nilai tanda yang dibutuhkan: %s"
 	],
 	"Mobile data - auto-sync disabled": [
 		"Data seluler - penyelarasan otomatis dimatikan"
 	],
 	"Model": [
-		""
+		"Model"
 	],
 	"Model:": [
-		""
+		"Model:"
 	],
 	"More info": [
-		"Info lebih lengkap"
+		"Info lebih banyak"
 	],
 	"More information": [
-		"Informasi lebih lengkap"
+		"Informasi lebih banyak"
 	],
 	"More than one item match \"%s\". Please narrow down your query.": [
 		"Lebih dari satu benda cocok dengan \"%s\". Silakan persempit pencarian Anda."
@@ -2609,6 +3011,18 @@
 	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
 		"Pindahkan %d buku catatan ke tempat sampah?\n\nSemua catatan dan sub-buku catatan dalam buku catatan ini juga akan dipindahkan ke tempat sampah."
 	],
+	"Move %s down": [
+		"Pindah %s ke bawah"
+	],
+	"Move %s up": [
+		"Pindah %s ke atas"
+	],
+	"Move column left": [
+		"Pindah kolom ke kiri"
+	],
+	"Move column right": [
+		"Pindah kolom ke kanan"
+	],
 	"Move down": [
 		"Pindah ke bawah"
 	],
@@ -2620,6 +3034,12 @@
 	],
 	"Move right": [
 		"Pindah ke kanan"
+	],
+	"Move row down": [
+		"Pindah baris ke bawah"
+	],
+	"Move row up": [
+		"Pindah baris ke atas"
 	],
 	"Move to notebook": [
 		"Pindahkan ke buku catatan"
@@ -2651,6 +3071,9 @@
 	"New drawing": [
 		"Gambar baru"
 	],
+	"New group": [
+		"Kelompok baru"
+	],
 	"New invitations": [
 		"Undangan baru"
 	],
@@ -2672,6 +3095,9 @@
 	"New notebook title": [
 		"Judul buku catatan baru"
 	],
+	"New password": [
+		"Kata sandi baru"
+	],
 	"New photo": [
 		"Foto baru"
 	],
@@ -2682,7 +3108,7 @@
 		"Sub-buku catatan baru"
 	],
 	"New text card": [
-		""
+		"Kartu teks baru"
 	],
 	"New to-do": [
 		"Tugas baru"
@@ -2721,16 +3147,25 @@
 		"Tidak ada buku catatan yang aktif."
 	],
 	"No AI usage recorded yet.": [
-		""
+		"Belum ada rekaman penggunaan AI."
 	],
 	"No arrow": [
-		""
+		"Tanpa tanda panah"
+	],
+	"No attachments match your search.": [
+		"Tidak ada lampiran yang cocok dengan pencarian Anda."
+	],
+	"No attachments!": [
+		"Tidak ada lampiran!"
 	],
 	"No colour": [
-		""
+		"Tanpa warna"
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
-		""
+		"Tidak ada penyematan model yang terpasang. Hal tersebut diunduh secara otomatis pada penggunaan pertama — periksa Pengaturan → AI untuk melihat kemajuannya."
+	],
+	"No matching results": [
+		"Tidak ada hasil yang cocok"
 	],
 	"No new invitations": [
 		"Tidak ada undangan baru"
@@ -2746,6 +3181,9 @@
 	],
 	"No plugins are installed.": [
 		"Tidak ada plugin yang terpasang."
+	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
 	],
 	"No resources!": [
 		"Tidak ada sumber daya!"
@@ -2778,7 +3216,7 @@
 		"Tidak ada URL untuk otentikasi SAML yang ditetapkan."
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
-		""
+		"Tidak ada buku catatan valid yang tersedia. Buat atau pilih buku catatan dan coba lagi."
 	],
 	"None": [
 		"Tidak ada"
@@ -2787,10 +3225,10 @@
 		"Nord"
 	],
 	"Normal": [
-		""
+		"Normal"
 	],
 	"Not authenticated with %s. Please provide any missing credentials.": [
-		"Tidak dapat dilakukan otentikasi dengan %s. Harap sediakan semua kredensial yang hilang."
+		"Tidak terotentikasi dengan %s. Harap sediakan kredensial apapun yang terlewatkan."
 	],
 	"Not checked": [
 		"Tidak diperiksa"
@@ -2803,6 +3241,18 @@
 	],
 	"Not now": [
 		"Tidak sekarang"
+	],
+	"Not published": [
+		"Tidak diterbitkan"
+	],
+	"Not set": [
+		"Tidak diatur"
+	],
+	"Not started": [
+		"Tidak dimulai"
+	],
+	"Not Used": [
+		"Tidak digunakan"
 	],
 	"note": [
 		"catatan"
@@ -2841,7 +3291,7 @@
 		"Riwayat catatan telah dihapus."
 	],
 	"Note indexing is turned off in Settings → AI.": [
-		""
+		"Pengindeksan catatan dimatikan pada Pengaturan → AI."
 	],
 	"Note is not a to-do: \"%s\"": [
 		"Catatan bukan sebuah tugas: \"%s\""
@@ -2855,8 +3305,17 @@
 	"Note list style": [
 		"Gaya daftar catatan"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"Kunci catatan"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"Kata sandi kunci catatan"
+	],
+	"Note lock password:": [
+		"Kata sandi kunci catatan:"
 	],
 	"Note not published: %s": [
 		"Catatan yang tidak diterbitkan: %s"
@@ -2888,6 +3347,9 @@
 	"Notebook list growth factor": [
 		"Faktor pertumbuhan daftar buku catatan"
 	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
+	],
 	"Notebook: %s": [
 		"Buku catatan: %s"
 	],
@@ -2916,22 +3378,28 @@
 		"Daftar bernomor"
 	],
 	"Obsidian Vault": [
-		""
+		"Brankas Obsidian"
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"OCR telah dijadwalkan. Mohon tunggu hingga selesai kemudian coba lagi."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
-		""
+		"OCR tidak selesai. Mohon tunggu hingga OCR selesai sebelum membuat dokumen yang mudah diakses."
 	],
 	"OCR needs to run to generate an accessible document. This may take a moment. Would you like to continue?": [
-		""
+		"OCR perlu dijalankan untuk menghasilkan dokumen yang mudah diakses. Ini mungkin membutuhkan beberapa waktu. Anda ingin melanjutkan?"
 	],
 	"OCR: Clear cache and re-download language data files": [
 		"OCR: Bersihkan cache dan unduh ulang berkas-berkas data bahasa"
+	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Nyalakan pengenalan karakter optik"
 	],
 	"OCR: Language data URL or path": [
 		"OCR: Jalur atau URL data bahasa"
 	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: mode pengolahan PDF"
 	],
 	"OCR: Search in extracted content": [
 		"OCR: Cari di isi yang diambil"
@@ -2951,6 +3419,9 @@
 	"One of your master keys use an obsolete encryption method.": [
 		"Salah satu kunci utama Anda menggunakan metode enkripsi yang usang."
 	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Satu benda atau lebih saat ini terenkripsi dan Anda mungkin perlu memberikan kata sandi utama. Untuk melakukannya, silakan ketik `e2ee decrypt`. Jika Anda telah memberikan kata sandi, maka benda-benda yang terenkripsi sedang didekripsi di latar belakang dan akan segera tersedia."
 	],
@@ -2967,7 +3438,7 @@
 		"Buku Catatan OneNote"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
-		""
+		"Hanya lakukan hal ini jika Anda lupa kata sandi Anda. Sebuah kata sandi akan dibuat, dan catatan apapun yang dikunci dengan kata sandi yang lama akan menjadi tidak dapat dibaca selamanya."
 	],
 	"Only one note can be printed at a time.": [
 		"Hanya satu catatan yang dapat dicetak dalam satu waktu."
@@ -2977,6 +3448,9 @@
 	],
 	"Open %s": [
 		"Buka %s"
+	],
+	"Open a note to start chatting.": [
+		"Buka catatan untuk mulai mengobrol."
 	],
 	"Open in external editor": [
 		"Buka di penyunting eksternal"
@@ -3017,6 +3491,9 @@
 	"Open...": [
 		"Buka..."
 	],
+	"OpenAI-compatible": [
+		"Kompatibel dengan OpenAI"
+	],
 	"Opening section %s": [
 		"Membuka bagian %s"
 	],
@@ -3047,6 +3524,9 @@
 	"Other applications...": [
 		"Aplikasi lain..."
 	],
+	"Other sync options": [
+		"Pilihan penyelarasan lainnya"
+	],
 	"Output format: %s": [
 		"Format keluaran: %s"
 	],
@@ -3068,8 +3548,14 @@
 	"Password cannot be empty": [
 		"Kata sandi tidak boleh kosong"
 	],
+	"Password setup": [
+		"Pengaturan kata sandi"
+	],
 	"Password:": [
 		"Kata sandi:"
+	],
+	"Passwords do not match": [
+		"Kata sandi tidak cocok"
 	],
 	"Passwords do not match!": [
 		"Kata sandi tidak cocok!"
@@ -3077,11 +3563,17 @@
 	"Paste": [
 		"Tempel"
 	],
+	"Paste as Markdown": [
+		"Tempel sebagai Markdown"
+	],
 	"Paste as text": [
 		"Tempel sebagai teks"
 	],
 	"Path:": [
 		"Jalur:"
+	],
+	"PDF": [
+		""
 	],
 	"PDF File": [
 		"Berkas PDF"
@@ -3114,12 +3606,15 @@
 		"Silakan setujui bahwa Anda ingin mengenkripsi ulang seluruh basis data Anda."
 	],
 	"Please disable users from the [admin dashboard](%s) to bring this server under the limit.": [
-		""
+		"Matikan pengguna dari [dasbor admin](%s) untuk membuat peladen ini ke bawah batas."
 	],
 	"Please enter your password in the master key list below before upgrading the key.": [
 		"Silakan masukkan kata sandi Anda di daftar kunci utama di bawah ini sebelum meningkatkan kunci."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		"Pastikan Anda mengingat kata sandi Anda. Ini tidak dapat dipulihkan jika hilang, dan data apapun yang dienkripsi dengannya akan menjadi tidak dapat diakses."
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
@@ -3150,13 +3645,22 @@
 		"Silakan tentukan di buku catatan mana catatan akan diimpor."
 	],
 	"Please update the license key from the [admin dashboard](%s).": [
-		""
+		"Perbarui kunci lisensi dari [dasbor admin](%s)."
 	],
 	"Please upgrade Joplin to version %s or later to use this plugin.": [
 		"Silakan tingkatkan Joplin ke versi %s atau lebih baru untuk menggunakan plugin ini."
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Silakan tunggu sampai semua lampiran telah diunduh dan didekripsi. Anda juga bisa beralih ke %s untuk menyunting catatan."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Silakan tunggu sementara kami memuat halaman masuk organisasi Anda..."
@@ -3227,6 +3731,9 @@
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Tekan pintasan kemudian tekan ENTER. Atau, tekan BACKSPACE untuk menghapus pintasan."
 	],
+	"Press to dismiss.": [
+		""
+	],
 	"Press to set the decryption password.": [
 		"Tekan untuk mengatur kata sandi dekripsi."
 	],
@@ -3255,7 +3762,7 @@
 		"Pro"
 	],
 	"Pro 100 GB": [
-		""
+		"Pro 100 GB"
 	],
 	"Process failed payment subscriptions": [
 		"Memproses pembayaran langganan yang gagal"
@@ -3290,6 +3797,9 @@
 	"Profiles": [
 		"Profil"
 	],
+	"Promote to note": [
+		"Tingkatkan ke catatan"
+	],
 	"Properties": [
 		"Properti"
 	],
@@ -3302,8 +3812,20 @@
 	"Proxy URL": [
 		"URL proxy"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Pasangan kunci publik-privat:"
+	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
 	],
 	"Publish Note": [
 		"Terbitkan catatan"
@@ -3314,6 +3836,15 @@
 	"Publish note...": [
 		"Menerbitkan catatan…"
 	],
+	"Publish notebook": [
+		"Terbitkan buku catatan"
+	],
+	"Publish Notebook": [
+		"Terbitkan Buku Catatan"
+	],
+	"Publish notebook...": [
+		"Menerbitkan buku catatan…"
+	],
 	"Publish Notes": [
 		"Terbitkan Catatan"
 	],
@@ -3323,11 +3854,35 @@
 	"Publish/unpublish": [
 		"Terbitkan/Batal terbitkan"
 	],
+	"Published": [
+		"Diterbitkan"
+	],
 	"Published at URL: %s": [
 		"Diterbitkan pada URL: %s"
 	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Menerbitkan sebuah catatan ke Joplin Server atau Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		""
 	],
 	"QR Code": [
 		"Kode QR"
@@ -3336,13 +3891,19 @@
 		"Keluar"
 	],
 	"Quit anyway": [
-		""
+		"Tetap keluar"
 	],
 	"Re-download model": [
 		"Unduh ulang model"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Enkripsi ulang data"
+	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
 	],
 	"Re-encryption": [
 		"Enkripsi ulang"
@@ -3354,13 +3915,25 @@
 		"Unggah ulang data lokal ke sasaran penyelerasan"
 	],
 	"Read all tags": [
-		""
+		"Baca semua label"
+	],
+	"Read image: %s": [
+		"Baca citra: %s"
 	],
 	"Read more": [
 		"Baca selebihnya"
 	],
 	"Read more about it": [
 		"Baca lebih lanjut"
+	],
+	"Read note": [
+		"Baca catatan"
+	],
+	"Read note: %s": [
+		"Baca catatan: %s"
+	],
+	"Read notebooks": [
+		"Baca buku catatan"
 	],
 	"Read time: %s min": [
 		"Waktu baca: %s menit"
@@ -3369,7 +3942,7 @@
 		"Membaca perintah dari masukan standar hanya tersedia pada mode CLI."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
-		""
+		"Membaca catatan ini memerlukan kata sandi kunci catatan, yang mana belum diatur pada perangkat ini."
 	],
 	"Recipient has accepted the invitation": [
 		"Penerima telah menerima undangan"
@@ -3419,6 +3992,9 @@
 	"Rejecting share...": [
 		"Menolak pembagian..."
 	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"Hapus"
 	],
@@ -3437,8 +4013,14 @@
 	"Remove this search from the sidebar?": [
 		"Hapus pencarian ini dari bilah samping?"
 	],
+	"Removed %d word": [
+		"Hapus kata %s"
+	],
 	"Removed %s from share.": [
 		"Telah menghapus %s dari berbagi."
+	],
+	"Removed tag: %s": [
+		"Label yang dihapus: %s"
 	],
 	"Rename": [
 		"Ganti nama"
@@ -3457,6 +4039,9 @@
 	],
 	"Renew token": [
 		"Perbarui token"
+	],
+	"Repeat password": [
+		"Masukkan ulang kata sandi"
 	],
 	"replace": [
 		"ganti"
@@ -3482,6 +4067,9 @@
 	"replaced match on line $": [
 		"telah mengganti kecocokan pada baris $"
 	],
+	"Replaced selection": [
+		"Pilihan yang diganti"
+	],
 	"Report an issue": [
 		"Laporkan masalah"
 	],
@@ -3497,14 +4085,8 @@
 	"Reports": [
 		"Laporan"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
-		""
-	],
 	"Reset AI token usage counters?": [
-		""
+		"Atur ulang penghitungan penggunaan token AI?"
 	],
 	"Reset application layout": [
 		"Atur ulang tata letak aplikasi"
@@ -3512,8 +4094,17 @@
 	"Reset master password": [
 		"Atur ulang kata sandi utama"
 	],
+	"Reset password": [
+		"Atur ulang kata sandi"
+	],
+	"Reset token usage": [
+		"Atur ulang penggunaan token"
+	],
 	"Resize large images:": [
 		"Ubah ukuran gambar besar:"
+	],
+	"Resource not found": [
+		"Sumber tidak ditemukan"
 	],
 	"Resources: %d.": [
 		"Sumber daya: %d."
@@ -3560,11 +4151,23 @@
 	"Reveal file in folder": [
 		"Buka berkas di dalam folder"
 	],
+	"Reveal in notebook": [
+		"Buka di buku catatan"
+	],
+	"Reverse notebook sort order": [
+		"Balikkan urutan buku catatan"
+	],
 	"Reverse sort order": [
 		"Balikkan urutan"
 	],
 	"Reverses the sorting order.": [
 		"Membalikkan urutan."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
 	],
 	"Revision:": [
 		"Perubahan:"
@@ -3579,7 +4182,7 @@
 		"Penyunting Teks Kaya. Tekan Escape kemudian Tab untuk melepaskan sorotan."
 	],
 	"Run OCR": [
-		""
+		"Jalankan OCR"
 	],
 	"Runs the commands contained in the text file. There should be one command per line.": [
 		"Menjalankan perintah yang terkandung dalam berkas teks. Hanya ada satu perintah per baris."
@@ -3604,6 +4207,12 @@
 	],
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Mode aman sedang menyala. Penampilan catatan dan semua plugin dimatikan sementara."
+	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
 	],
 	"Save": [
 		"Simpan"
@@ -3656,8 +4265,14 @@
 	"Search in current note": [
 		"Cari di catatan sekarang"
 	],
+	"Search notes, notebooks...": [
+		"Cari catatan, buku catatan…"
+	],
 	"Search results": [
 		"Hasil pencarian"
+	],
+	"Search settings...": [
+		"Pengaturan pencarian"
 	],
 	"Search shown": [
 		"Pencarian ditampilkan"
@@ -3670,6 +4285,9 @@
 	],
 	"Search:": [
 		"Pencarian:"
+	],
+	"Searched for: %s": [
+		"Pencarian: %s"
 	],
 	"Searches for the given <pattern> in all the notes.": [
 		"Pencarian untuk <pattern> yang diberikan di semua catatan."
@@ -3720,10 +4338,10 @@
 		"Hosting sendiri"
 	],
 	"Self-hosted instances of the Joplin web app cannot sync with Joplin Cloud. Open the official web app?": [
-		""
+		"Instansi yang dihosting mandiri dari aplikasi web Joplin tidak dapat menyelaraskan dengan Joplin Cloud. Buka aplikasi web resmi?"
 	],
 	"Send": [
-		""
+		"Kirim"
 	],
 	"Send bug report": [
 		"Kirim laporan bug"
@@ -3737,6 +4355,9 @@
 	"Server is running on port %d": [
 		"Server berjalan pada port %d"
 	],
+	"Set": [
+		"Atur"
+	],
 	"Set alarm": [
 		"Atur alarm"
 	],
@@ -3748,6 +4369,9 @@
 	],
 	"Set the password": [
 		"Atur kata sandi"
+	],
+	"Set up note lock": [
+		"Atur kunci catatan"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"Menyetel properti <name> dari <note> yang diberikan menjadi [value] yang diberikan. Properti yang mungkin adalah:\n\n%s"
@@ -3791,6 +4415,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Pintasan tidak tersedia dalam mode CLI."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Tampilkan lanjutan"
 	],
@@ -3800,8 +4427,11 @@
 	"Show all": [
 		"Tampilkan semua"
 	],
+	"Show all results": [
+		"Tampilkan semua hasil"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Tampilkan bagan penyelesaian kotak centang pada daftar catatan"
 	],
 	"Show completed to-dos": [
 		"Tampilkan tugas yang sudah selesai"
@@ -3813,7 +4443,7 @@
 		"Tampilkan kunci yang dimatikan"
 	],
 	"Show Joplin icon for note links": [
-		""
+		"Tampilkan ikon Joplin pada tautan catatan"
 	],
 	"Show monospace fonts only.": [
 		"Tampilkan hanya font lebar-tetap."
@@ -3830,6 +4460,9 @@
 	"Show sort order buttons": [
 		"Tampilkan tombol untuk mengurutkan"
 	],
+	"Show the AI Chat button in the note toolbar": [
+		""
+	],
 	"Show tray icon": [
 		"Tampilkan baki ikon"
 	],
@@ -3837,7 +4470,7 @@
 		"Tampilkan/sembunyikan bilah samping"
 	],
 	"Showing all matching settings": [
-		""
+		"Menampilkan semua pengaturan yang cocok"
 	],
 	"Shows notes for tag": [
 		"Tampilkan catatan untuk label"
@@ -3857,10 +4490,19 @@
 	"Sign up to Joplin Cloud": [
 		"Daftar ke Joplin Cloud"
 	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Ukuran"
 	],
+	"Size (largest first)": [
+		"Ukuran (paling besar dulu)"
+	],
 	"Size (smallest first)": [
+		"Ukuran (paling kecil dulu)"
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3887,6 +4529,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Beberapa lampiran perlu diunduh. Atur mode unduh lampiran ke “selalu” dan coba kembali."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Beberapa benda tidak dapat didekripsi."
 	],
@@ -3899,14 +4547,26 @@
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Beberapa benda tidak dapat diselaraskan. Cobalah untuk menyelaraskannya terlebih dahulu."
 	],
-	"Something went wrong.": [
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
 		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
+	"Something went wrong.": [
+		"Ada yang salah."
 	],
 	"Sort \"%s\" in ascending order": [
 		"Urutkan “%s” dalam urutan menaik"
 	],
 	"Sort \"%s\" in descending order": [
 		"Urutkan “%s” dalam urutan menurun"
+	],
+	"Sort by size": [
+		"Urutkan berdasarkan ukuran"
+	],
+	"Sort by title": [
+		"Urutkan berdasarkan judul"
 	],
 	"Sort notebooks by": [
 		"Urutkan buku catatan berdasarkan"
@@ -3949,6 +4609,9 @@
 	],
 	"Start application minimised in the tray icon": [
 		"Mulai aplikasi dalam keadaan disembunyikan dalam baki ikon"
+	],
+	"Start free trial": [
+		"Mulai coba gratis"
 	],
 	"Start recording": [
 		"Mulai merekam"
@@ -3995,8 +4658,14 @@
 	"Stop": [
 		"Hentikan"
 	],
+	"Stop editing": [
+		"Berhenti menyunting"
+	],
 	"Stop external editing": [
 		"Hentikan penyuntingan eksternal"
+	],
+	"Stop generating": [
+		"Berhenti menghasilkan"
 	],
 	"Storage space": [
 		"Ruang penyimpanan"
@@ -4020,7 +4689,7 @@
 		"Berhasil! Pengaturan penyelarasan sepertinya sudah benar."
 	],
 	"Success! The AI provider responded:": [
-		""
+		"Berhasil! Penyedia AI menanggapi:"
 	],
 	"Suggestions": [
 		"Saran"
@@ -4035,7 +4704,7 @@
 		"Tukar baris ke atas"
 	],
 	"Swap source and target": [
-		""
+		"Tukar sumber dan sasaran"
 	],
 	"Switch between note and to-do type": [
 		"Beralih jenis antara catatan dan tugas"
@@ -4067,11 +4736,17 @@
 	"Switch to to-do type": [
 		"Beralih ke jenis tugas"
 	],
+	"Switched notes: %s": [
+		"Catatan yang dialihkan: %s"
+	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"Beralih ke [notebook] - semua kegiatan selanjutnya akan terjadi dalam buku catatan ini."
 	],
 	"Sync as many devices as you want": [
 		"Selaraskan ke banyak perangkat sebanyak yang Anda mau"
+	],
+	"Sync report": [
+		"Selaraskan laporan"
 	],
 	"Sync Status": [
 		"Status penyelarasan"
@@ -4085,6 +4760,9 @@
 	"Sync Target Upgrade": [
 		"Tingkatkan Sasaran Penyelarasan"
 	],
+	"Sync target: %s": [
+		"Sasaran penyelarasan: %s"
+	],
 	"Sync to provided target (defaults to sync.target config value)": [
 		"Selaraskan ke sasaran yang disediakan (nilai bawaannya adalah nilai di pengaturan sync.target)"
 	],
@@ -4095,7 +4773,7 @@
 		"Selaraskan catatan Anda"
 	],
 	"Sync your notes with Joplin Cloud to access them on all your devices. Other sync options are also available.": [
-		""
+		"Selaraskan catatan Anda dengan Joplin Cloud untuk mengakses mereka di semua perangkat Anda. Pilihan penyelarasan lainnya juga tersedia."
 	],
 	"Sync, encryption, proxy": [
 		"Selaraskan, enkripsi, proksi"
@@ -4103,11 +4781,17 @@
 	"Synchronisation": [
 		"Penyelarasan"
 	],
+	"Synchronisation error": [
+		"Galat penyelarasan"
+	],
 	"Synchronisation interval": [
 		"Selang waktu penyelarasan"
 	],
 	"Synchronisation is already in progress.": [
 		"Penyelarasan sedang berlangsung."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"Status Penyelarasan"
@@ -4118,17 +4802,38 @@
 	"Synchronisation target: %s (%s)": [
 		"Sasaran penyelarasan: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"Selaraskan"
 	],
 	"Synchronise only over WiFi connection": [
 		"Selaraskan hanya melalui sambungan WiFi"
 	],
+	"Synchronise with Joplin Cloud": [
+		"Selaraskan dengan Joplin Cloud"
+	],
 	"Synchronises with remote storage.": [
 		"Selaraskan dengan penyimpanan jarak jauh."
 	],
 	"Synchronising remaining changes, please wait...": [
-		""
+		"Menyelaraskan perubahan yang tersisa, mohon tunggu..."
 	],
 	"Synchronising...": [
 		"Sedang menyelaraskan…"
@@ -4145,6 +4850,18 @@
 	"Table": [
 		"Tabel"
 	],
+	"Table: Add column": [
+		"Tabel: Tambah kolom"
+	],
+	"Table: Add row": [
+		"Tabel: Tambah baris"
+	],
+	"Table: Delete column": [
+		"Tabel: Hapus kolom"
+	],
+	"Table: Delete row": [
+		"Tabel: Hapus baris"
+	],
 	"Tabloid": [
 		"Tabloid"
 	],
@@ -4158,7 +4875,7 @@
 		"Label"
 	],
 	"Tags cannot be changed for locked notes while the session is locked": [
-		""
+		"Label tidak dapat diganti untuk catatan yang terkunci ketika sesi sedang terkunci"
 	],
 	"Take photo": [
 		"Ambil foto"
@@ -4175,6 +4892,9 @@
 	"Teams": [
 		"Regu"
 	],
+	"Test AI configuration": [
+		"Uji pengaturan AI"
+	],
 	"Text document": [
 		"Dokumen teks"
 	],
@@ -4185,7 +4905,7 @@
 		"Profil yang aktif tidak dapat dihapus. Pindah ke profil yang berbeda dan coba kembali."
 	],
 	"The API key is missing. Set it in Settings → AI.": [
-		""
+		"Kunci API tidak ditemukan. Atur di Pengaturan → AI."
 	],
 	"The app is now going to close. Please relaunch it to complete the process.": [
 		"Aplikasi akan ditutup. Silakan luncurkan ulang untuk menyelesaikan prosesnya."
@@ -4208,6 +4928,12 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"Perintah \"%s\" hanya tersedia dalam mode GUI"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"Kata sandi bawaan admin belum diubah! [Ubah sekarang](%s)"
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Kata sandi bawaan admin tidak aman dan belum diubah! [Ubah sekarang](%s)"
 	],
@@ -4216,6 +4942,9 @@
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
 		"Metode enkripsi bawaan telah diubah, Anda harus mengenkripsi ulang data Anda."
+	],
+	"The default profile has been reset.": [
+		"Profil bawaan telah diatur ulang."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
 		"Perintah penyunting (dapat mengandung argumen) yang akan digunakan untuk membuka catatan. Jika tidak ada yang disediakan, ia akan mencoba cari otomatis penyunting bawaan."
@@ -4238,6 +4967,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Tim Joplin telah memeriksa plugin ini dan ia memenuhi standar kami untuk keamanan dan kinerja."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Kunci dengan ID berikut digunakan mengenkripsi beberapa benda Anda, namun saat ini aplikasi tidak memiliki akses ke benda-benda tersebut. Sepertinya mereka pada akhirnya akan diunduh melalui penyelarasan."
 	],
@@ -4245,13 +4977,13 @@
 		"Penyunting Markdown yang telah usang sepertinya telah bertabrakan yang disebabkan oleh ketidakcocokan dengan sebuah pengaya. Kami sarankan untuk menggunakan penyunting yang baru."
 	],
 	"The license for this server failed to refresh.": [
-		""
+		"Lisensi untuk peladen ini gagal untuk disegarkan."
 	],
 	"The license key for this Joplin Server Business instance has expired and needs to be renewed.": [
-		""
+		"Kunci lisensi untuk instans Joplin Server Business ini telah berakhir dan perlu diperbarui."
 	],
 	"The license key for this Joplin Server Business instance has expired or is invalid. Uploading items has been disabled until the license is renewed.": [
-		""
+		"Kunci lisensi untuk instans Joplin Server Business ini telah berakhir atau tidak valid. Pengunggahan benda-benda telah dimatikan hingga lisensi diperbarui."
 	],
 	"The master key has been upgraded successfully!": [
 		"Kunci utama telah berhasil ditingkatkan!"
@@ -4259,25 +4991,46 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Kunci utama dengan ID berikut digunakan mengenkripsi beberapa benda Anda, namun saat ini aplikasi tidak memiliki akses ke benda-benda tersebut. Sepertinya mereka pada akhirnya akan diunduh melalui."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		"Peladen MCP dimatikan. Nyalakan di Pengaturan → MCP."
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
-		""
+		"Pengenal model untuk digunakan, contohnya gpt-4o-mini atau claude-3-5-sonnet-latest."
 	],
 	"The model name is missing. Set it in Settings → AI.": [
-		""
+		"Nama model tidak ditemukan. Atur di Pengaturan → AI."
 	],
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Catatan \"%s\" telah berhasil dipulihkan ke buku catatan \"%s\"."
 	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
+		"Catatan telah berubah ketika permintaan sedang berjalan; perubahan tidak diterapkan. Coba lagi."
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
 		""
 	],
-	"The note has been converted to Markdown and the original note has been moved to the trash": [
-		"Catatan telah diubah ke Markdown dan catatan asli telah dipindahkan ke tong sampah"
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
 	],
 	"The note lock state cannot be changed from the command line": [
+		"Keadaan kunci catatan tidak dapat diubah melalui baris perintah"
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -4289,23 +5042,35 @@
 	"The notebook could not be saved: %s": [
 		"Buku catatan tidak dapat disimpan: %s"
 	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
+	],
 	"The notes have been imported: %s": [
 		"Catatan telah diimpor: %s"
 	],
 	"The OpenAI-compatible API endpoint. For example, https://api.openai.com/v1 or http://localhost:11434/v1 for Ollama.": [
-		""
+		"Alamat API yang kompatibel dengan OpenAI. Contoh, https://api.openai.com/v1 atau http://localhost:11434/v1 untuk Ollama."
 	],
 	"The OpenAI-compatible provider needs a base URL. Set it in Settings → AI.": [
-		""
+		"Penyedia yang kompatibel dengan OpenAI memerlukan URL utama. Atur di Pengaturan → AI."
 	],
 	"The possible commands are:": [
-		"Perintah yang mungkin adalah:"
+		"Perintah yang tersedia adalah:"
 	],
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
+		"Penyedia mengembalikan tanggapan kosong. Periksa bahwa URL urama berakhir dengan /v1 dan model telah dimuat."
+	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
 		""
 	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Penerima tidak dapat dihapus dari daftar. Silakan coba lagi.\n\nGalatnya adalah: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Sasaran penyelarasan tidak dapat diganti karena alasan berikut: %s\n\nJika masalah tidak dapat diselesaikan, Anda mungkin perlu membersihkan data terlebih dahulu dengan mengikuti langkah-langkah berikut:\n\n%s"
@@ -4316,8 +5081,14 @@
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Sasaran penyelarasan perlu ditingkatkan. Tekan tanda ini untuk melanjutkan."
 	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
+	],
 	"The synchronisation password is missing.": [
-		"Kata sandi penyelarasan hilang."
+		"Kata sandi penyelarasan tidak ditemukan."
 	],
 	"The tag \"%s\" already exists. Please choose a different name.": [
 		"Label \"%s\" sudah ada. Silakan pilih nama yang berbeda."
@@ -4346,6 +5117,9 @@
 	"Theme": [
 		"Tema"
 	],
+	"Themes, notebook sort order": [
+		"Tema, urutan pengurutan buku catatan"
+	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"Saat ini belum ada catatan. Buat satu dengan menekan tombol (+)."
 	],
@@ -4363,6 +5137,15 @@
 	],
 	"There was an error downloading this attachment:": [
 		"Terjadi galat saat mengunduh lampiran ini:"
+	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Benda-benda berikut gagal diselaraskan, tetapi telah ditandai sebagai “diabaikan”. Mereka tidak akan menyebabkan peringatan penyelarasan muncul, tetapi masih tidak diselaraskan. Untuk batal mengabaikan, tekan “ulangi”."
@@ -4385,14 +5168,38 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Token otorisasi ini hanya diperlukan untuk mengizinkan aplikasi pihak ketiga untuk mengakses Joplin."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Gambaran ini mungkin memiliki perubahan yang belum disimpan."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
 		"Fitur ini dimatikan secara bawaan, Anda perlu menyalakannya secara manual dengan menyalakan pilihan untuk 'Menyalakan transkripsi tulisan tangan'."
 	],
+	"This feature is only available for PDF files.": [
+		"Fitur ini hanya tersedia untuk berkas PDF."
+	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
 		"Fitur ini hanya tersedia pada Joplin Cloud dan Joplin Server."
+	],
+	"This file could not be opened: %s": [
+		"Berkas berikut tidak dapat dibuka: %s"
 	],
 	"This image type is not supported by the recognition system.": [
 		"Jenis gambar ini tidak didukung oleh sistem pengenalan."
@@ -4400,10 +5207,31 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Ini adalah perkakas lanjutan untuk menampilkan lampiran yang terhubung dengan catatan Anda. Harap berhati-hati saat menghapus salah satunya karena mereka tidak dapat dipulihkan setelahnya."
 	],
-	"This Joplin Server Business instance is only licensed for %d user.": [
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This Joplin Server Business instance is only licensed for %d user.": [
+		"Instans Joplin Server Business ini hanya dilisensikan untuk %d pengguna."
+	],
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Benda yang ditautkan telah dihapus."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -4411,6 +5239,9 @@
 	],
 	"This note could not be duplicated: %s": [
 		"Catatan berikut tidak dapat digandakan: %s"
+	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
 	],
 	"This note could not be moved: %s": [
 		"Catatan berikut tidak dapat dipindahkan: %s"
@@ -4428,37 +5259,49 @@
 		"Catatan ini tidak memiliki riwayat"
 	],
 	"This note is currently being saved. Please try again in a moment.": [
-		""
+		"Catatan ini sedang disimpan. Coba kembali beberapa saat lagi."
 	],
 	"This note is encrypted and cannot be used with AI Chat.": [
-		""
-	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
+		"Catatan ini dienkripsi dan tidak dapat digunakan dengan Obrolan AI."
 	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Catatan ini berada dalam format HTML. Ubah catatan ke Markdown untuk menyuntingnya dengan lebih mudah."
 	],
-	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
 		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
+	],
+	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
+		"Buku catatan ini berisi berkas khusus Windows. Untuk kompatibilitas maksimal, pertimbangkan untuk mengimpor buku catatan dari Windows."
 	],
 	"This plugin doesn't support %s.": [
 		"Plugin ini tidak mendukung %s."
 	],
 	"This provider sends data off your device. Turn on \"Allow remote AI providers\" in Settings → AI.": [
-		""
+		"Penyedia ini mengirim data keluar dari perangkat Anda. Nyalakan \"Izinkan penyedia AI jarak jauh\" di Pengaturan → AI."
 	],
 	"This Rich Text editor has a number of limitations and it is recommended to be aware of them before using it.": [
 		"Penyunting Rich Text ini memiliki beberapa batasan dan disarankan untuk menyadarinya sebelum menggunakannya."
 	],
 	"This section opens in its own screen and is matched by section title.": [
-		""
+		"Bagian ini membuka layarnya sendiri dan dicocokkan dengan judul bagian."
 	],
 	"This service allows the browser extension to communicate with Joplin. When enabling it your firewall may ask you to give permission to Joplin to listen to a particular port.": [
 		"Layanan ini mengizinkan ekstensi peramban untuk berkomunikasi dengan Joplin. Ketika menyalakannya firewall Anda mungkin akan meminta Anda untuk memberi izin kepada Joplin untuk mendengarkan port tertentu."
 	],
 	"This subfolder of the trash has no notes.": [
 		"Sub-folder dari sampah tidak memiliki catatan."
+	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Papan tulis berikut tidak dapat dimuat"
 	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Ini akan mengizinkan Joplin berjalan di latar belakang. Disarankan untuk menyalakan pengaturan ini agar catatan Anda terus diselaraskan, sehingga mengurangi jumlah perbedaan."
@@ -4481,8 +5324,14 @@
 	"Title": [
 		"Judul"
 	],
+	"Title (A-Z)": [
+		"Judul (A-Z)"
+	],
+	"Title (Z-A)": [
+		"Judul (Z-A)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
-		""
+		"Untuk mengakses kode pemulihan Anda masukkan kode otentikasi atau kata sandi Anda."
 	],
 	"To allow Joplin to synchronise with Dropbox, please follow the steps below:": [
 		"Untuk mengizinkan Joplin menyelaraskan dengan Dropbox, silakan ikuti langkah-langkah berikut:"
@@ -4511,6 +5360,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Untuk keluar dari mode baris perintah, tekan ESCAPE"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Untuk mengurutkan catatan secara manual, tata pengurutan harus diganti menjadi \"%s\" pada menu \"%s\" > \"%s\""
 	],
@@ -4523,6 +5375,12 @@
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Untuk mencoba ulang dekripsi dari benda-benda berikut. Ralankan `e2ee decrypt --retry-failed-items`"
 	],
+	"To switch the profile, the app is going to restart.": [
+		"Untuk beralih profil, aplikasi akan memulai ulang."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"Agar dapat bekerja dengan benar, aplikasi membutuhkan perizinan berikut. Silakan nyalakan mereka di pengaturan ponsel Anda, di Aplikasi > Joplin > Perizinan"
 	],
@@ -4534,6 +5392,9 @@
 	],
 	"to-do: %s": [
 		"tugas: %s"
+	],
+	"Toggle AI Chat": [
+		"Saklar Obrolan AI"
 	],
 	"Toggle all notebooks": [
 		"Saklar semua buku catatan"
@@ -4584,10 +5445,13 @@
 		"Saklar bidang tata urutan"
 	],
 	"Toggle whiteboard / Markdown view": [
-		""
+		"Saklar papan tulis / tampilan Markdown"
 	],
 	"Token has been copied to the clipboard!": [
 		"Token telah disalin ke papan klip!"
+	],
+	"Tool not found: %s": [
+		"Perangkat tidak ditemukan: %s"
 	],
 	"Toolbar": [
 		"Bilah alat"
@@ -4596,7 +5460,7 @@
 		"Perkakas"
 	],
 	"Tools and services to expose to AI. AI agents can use these tools either via the note chat panel or Joplin's MCP server (if enabled).": [
-		""
+		"Peralatan dan layanan untuk diekspos ke AI. Agen AI dapat menggunakan peralatan tersebut melalui panel obrolan catatan atau peladen MCP Joplin (jika dinyalakan)."
 	],
 	"Total Size": [
 		"Jumlah ukuran"
@@ -4629,10 +5493,10 @@
 		"Ketik: %s."
 	],
 	"Typography, spellcheck, layout": [
-		""
+		"Tipografi, pemeriksa ejaan, tata letak"
 	],
 	"Unable to access the recording file.": [
-		""
+		"Tidak dapat mengakses berkas rekaman."
 	],
 	"Unable to edit resource of type %s": [
 		"Tidak dapat menyunting sumber daya dari jenis %s"
@@ -4644,7 +5508,7 @@
 		"Tidak dapat membagikan data catatan. Alasan: %s"
 	],
 	"Unavailable on this platform": [
-		""
+		"Tidak tersedia pada platform ini"
 	],
 	"Unchecked": [
 		"Tidak diperiksa"
@@ -4673,8 +5537,14 @@
 	"Unknown platform": [
 		"Platform tidak diketahui"
 	],
-	"Unlock": [
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
 		""
+	],
+	"Unknown size": [
+		"Ukuran tidak diketahui"
+	],
+	"Unlock": [
+		"Buka kunci"
 	],
 	"Unordered list": [
 		"Daftar tidak berurutan"
@@ -4688,6 +5558,12 @@
 	"Unpublish note": [
 		"Batalkan penerbitan catatan"
 	],
+	"Unpublish notebook": [
+		"Batalkan penerbitan buku catatan"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Batalkan penerbitan catatan dari Joplin Server atau Joplin Cloud"
+	],
 	"Unshare": [
 		"Berhenti berbagi"
 	],
@@ -4696,6 +5572,9 @@
 	],
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"Berhenti membagikan buku catatan ini? Penerima tidak akan lagi memiliki akses ke isinya."
+	],
+	"Unsupported file extension. Expected: %s": [
+		"Jenis berkas tidak didukung. Mengharapkan: %s"
 	],
 	"Unsupported image type: %s": [
 		"Jenis gambar tidak didukung: %s"
@@ -4707,13 +5586,10 @@
 		"Tautan atau pesan tidak didukung: %s.\nGalat: %s"
 	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
-		""
+		"Format kunci publik tidak didukung. Periksa bahwa Joplin telah diperbarui ke versi terbaru dan coba lagi."
 	],
 	"Untitled": [
 		"Tanpa Judul"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Perbarui"
@@ -4722,7 +5598,10 @@
 		"Pembaruan tersedia"
 	],
 	"Update it from Google Play": [
-		""
+		"Perbarui melalui Google Play"
+	],
+	"Update it from the App Store": [
+		"Perbarui dari App Store"
 	],
 	"Update later": [
 		"Perbarui nanti"
@@ -4736,11 +5615,17 @@
 	"Updated": [
 		"Diperbarui"
 	],
+	"Updated %s block": [
+		"Telah memperbarui blok %s"
+	],
 	"updated date": [
 		"tanggal diperbarui"
 	],
 	"Updated local items: %d.": [
 		"Benda lokal yang diperbarui: %d."
+	],
+	"Updated note": [
+		"Catatan yang telah diperbarui"
 	],
 	"Updated remote items: %d.": [
 		"Benda jarak jauh yang diperbarui: %d."
@@ -4760,10 +5645,16 @@
 	"Upgrade": [
 		"Tingkatkan"
 	],
+	"Upgrade key": [
+		"Tingkatkan kunci"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"Tingkatkan sasaran penyelarasan ke versi terakhir."
 	],
 	"Upgrade to 100 GB": [
+		"Tingkatkan ke 100 GB"
+	],
+	"Upload changes to notebooks shared without encryption?": [
 		""
 	],
 	"Upload photo": [
@@ -4781,6 +5672,9 @@
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"Gunakan format daftar yang panjang. Formatnya adalah ID, NOTE_COUNT (untuk buku catatan), DATE, TODO_CHECKED (untuk tugas), TITLE"
 	],
+	"Use own sort order": [
+		"Gunakan aturan urutan sendiri"
+	],
 	"Use spell checker": [
 		"Gunakan pemeriksa ejaan"
 	],
@@ -4793,6 +5687,9 @@
 	"Use the legacy Markdown editor": [
 		"Gunakan penyunting Markdown lama"
 	],
+	"Use this title": [
+		""
+	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Gunakan ini untuk membangun ulang indeks pencarian jika ada masalah dengan pencarian. Ini mungkin butuh waktu lama tergantung pada jumlah catatan."
 	],
@@ -4800,7 +5697,7 @@
 		"Gunakan biometrik Anda untuk mengamankan akses ke aplikasi Anda. Anda selalu dapat mengaturnya nanti di Pengaturan."
 	],
 	"Used": [
-		""
+		"Digunakan"
 	],
 	"Used for most text in the markdown editor. If not found, a generic proportional (variable width) font is used.": [
 		"Digunakan pada sebagian besar teks di penyunting markdown. Jika tidak ditemukan, fonta generik proporsional (dengan lebar variabel) digunakan."
@@ -4818,9 +5715,12 @@
 		"Berlaku"
 	],
 	"Vector search is not available on this platform": [
-		""
+		"Pencarian vektor tidak tersedia pada platform ini"
 	],
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
+		"Pencarian vektor tidak tersedia pada platform ini (ekstensi sqlite-vec tidak termuat)."
+	],
+	"Verify public key": [
 		""
 	],
 	"Verify your identity": [
@@ -4828,6 +5728,9 @@
 	],
 	"View": [
 		"Tampilan"
+	],
+	"View mode": [
+		"Mode lihat"
 	],
 	"View OCR text": [
 		"Lihat teks OCR"
@@ -4846,6 +5749,12 @@
 	],
 	"Viewer font size": [
 		"Ukuran font pada penampil"
+	],
+	"Viewing": [
+		"Sedang melihat"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
 	],
 	"Vim": [
 		"Vim"
@@ -4871,8 +5780,14 @@
 	"Warning": [
 		"Peringatan"
 	],
+	"Warning:": [
+		"Peringatan:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Peringatan: tidak semua sumber daya ditampilkan karena alasan kinerja (batas: %s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Kami memiliki sebuah sistem untuk melaporkan dan menghapus plugin yang bermasalah."
@@ -4920,16 +5835,25 @@
 		"Ketika membuat tugas baru:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Jika dinyalakan, plugin dan fitur bawaan dapat menggunakan model AI untuk menghasilkan atau menganalisis teks."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
-		"Ketika dinyalakan, minta agar gambar pada catatan untuk ditranskripsi dengan sebuah layanan transkripsi pada server yang berkualitas lebih tinggi. Memerlukan penyelarasan dengan sebuah salinan dari aplikasi destop."
+		"Jika dinyalakan, minta agar gambar pada catatan untuk ditranskripsi dengan sebuah layanan transkripsi pada server yang berkualitas lebih tinggi. Memerlukan penyelarasan dengan sebuah salinan dari aplikasi destop."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Jika dinyalakan, tabel ditampilkan sebagai widget interaktif pada penyunting. Matikan ini jika Anda lebih suka menyunting tabel dengan Markdown asli."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
-		"Ketika dinyalakan, aplikasi akan memindai lampiran Anda dan mengambil teks darinya. Ini akan membuat Anda mampu mencari teks pada lampiran tersebut."
+		"Jika dinyalakan, aplikasi akan memindai lampiran Anda dan mengambil teks darinya. Ini akan membuat Anda mampu mencari teks pada lampiran tersebut."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"Jendela tetap."
@@ -4942,6 +5866,9 @@
 	],
 	"Y": [
 		"Y"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"ya"
@@ -4964,6 +5891,12 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Anda menjalankan versi Intel dari Joplin pada sebuah prosesor Apple Silicon. Untuk versi Apple Silicon untuk kinerja yang lebih baik."
 	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Anda dapat menyelaraskan catatan Anda menggunakan Joplin Cloud, yang juga memberikan akses ke fitur khusus Joplin seperti menerbitkan catatan atau berkolaborasi pada buku catatan dengan orang lain."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Saat ini tidak ada buku catatan."
 	],
@@ -4971,7 +5904,7 @@
 		"Anda tidak punya plugin yang terpasang."
 	],
 	"You have unsaved tag changes. Discard them?": [
-		""
+		"Anda memiliki perubahan label yang belum disimpan. Buang mereka?"
 	],
 	"You may also type `status` for more information.": [
 		"Anda juga dapat mengetik `status` untuk informasi lebih banyak."
@@ -4980,10 +5913,13 @@
 		"Anda dapat menggunakan perkakas di bawah ini untuk mengenkripsi ulang data, misalnya jika Anda tahu bahwa beberapa catatan Anda dienkripsi dengan metode enkripsi yang telah usang."
 	],
 	"You switched notes while the request was running; edits were not applied. Try again.": [
-		""
+		"Anda mengalihkan catatan ketika permintaan sedang berjalan; perubahan penyuntingan tidak diterapkan. Coba lagi."
 	],
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Anda tidak dapat terhubung ke Joplin Cloud. Silakan periksa kredensial Anda dan coba lagi. Galat:"
+	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
 	],
 	"Your account doesn't have access to this feature": [
 		"Akun Anda tidak memiliki akses ke fitur ini"
@@ -4998,9 +5934,15 @@
 		"Kredensial Joplin Cloud Anda tidak berlaku, silakan masuk."
 	],
 	"Your master password is used to protect sensitive information. In particular, it is used to encrypt your notes when end-to-end encryption (E2EE) is enabled, or to share and encrypt notes with someone who has E2EE enabled.": [
-		""
+		"Kata sandi utama Anda digunakan untuk melindungi informasi sensitif. Khususnya, digunakan untuk mengenkripsi catatan Anda ketika enkripsi ujung-ke-ujung (E2EE) dinyalakan, atau berbagi dan mengenkripsi catatan dengan seseorang yang menyalakan E2EE."
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		"Catatan Anda akan dikirim ke penyedia AI yang telah diatur (%s)."
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [
@@ -5019,6 +5961,6 @@
 		"Perkecil"
 	],
 	"— now viewing: %s —": [
-		""
+		"— sedang melihat: %s —"
 	]
 }

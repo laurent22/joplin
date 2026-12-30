@@ -3,7 +3,6 @@ import { DragEventHandler, MouseEventHandler, useCallback, useMemo, useRef } fro
 import { ItemClickListener, ItemDragListener, ListItem, ListItemType } from '../types';
 import TagItem from '../listItemComponents/TagItem';
 import { Dispatch } from 'redux';
-import { clipboard } from 'electron';
 import type { MenuItem as MenuItemType } from 'electron';
 import { getTrashFolderId } from '@joplin/lib/services/trash';
 import BaseModel, { ModelType } from '@joplin/lib/BaseModel';
@@ -32,6 +31,7 @@ import { focus } from '@joplin/lib/utils/focusHandler';
 import shim from '@joplin/lib/shim';
 import useOnItemClick from './useOnItemClick';
 import { ShareType, StateShare } from '@joplin/lib/services/share/reducer';
+import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
 
 const Menu = bridge().Menu;
 const MenuItem: typeof MenuItemType = bridge().MenuItem;
@@ -273,6 +273,12 @@ const useOnRenderItem = (props: Props) => {
 						checked: PerFolderSortOrderService.isSet(itemId),
 					}));
 				}
+
+				if (isNoteLockEnabled()) {
+					// Read-only notes are skipped, so the items stay enabled whatever the selected notes are.
+					menu.append(new MenuItem({ ...menuUtils.commandToStatefulMenuItem('lockNotes', { folderId: itemId }), label: _('Lock all notes'), enabled: true }));
+					menu.append(new MenuItem({ ...menuUtils.commandToStatefulMenuItem('removeNoteLockFromNotes', { folderId: itemId }), label: _('Remove lock from all notes'), enabled: true }));
+				}
 			}
 
 			if (itemType === BaseModel.TYPE_FOLDER && itemIds.length === 1) {
@@ -280,7 +286,7 @@ const useOnRenderItem = (props: Props) => {
 					new MenuItem({
 						label: _('Copy external link'),
 						click: () => {
-							clipboard.writeText(getFolderCallbackUrl(itemId));
+							void shim.clipboard.writeText(getFolderCallbackUrl(itemId));
 						},
 					}),
 				);
@@ -294,7 +300,7 @@ const useOnRenderItem = (props: Props) => {
 					new MenuItem({
 						label: _('Copy external link'),
 						click: () => {
-							clipboard.writeText(getTagCallbackUrl(itemId));
+							void shim.clipboard.writeText(getTagCallbackUrl(itemId));
 						},
 					}),
 				);

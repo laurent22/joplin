@@ -26,9 +26,9 @@ application_data:
 order: 0
 user_created_time: 2020-10-15T10:34:16.044Z
 user_updated_time: 2020-10-19T17:21:03.394Z
-encryption_cipher_text: 
-encryption_applied: 0
-markup_language: 1
+encryption_cipher_text: ${note.encryption_cipher_text || ''}
+encryption_applied: ${'encryption_applied' in note ? Number(note.encryption_applied) : 0}
+markup_language: ${'markup_language' in note ? Number(note.markup_language) : 1}
 is_shared: 1
 share_id: ${note.share_id || ''}
 conflict_original_id: 
@@ -78,8 +78,8 @@ updated_time: 2020-10-15T10:37:58.090Z
 user_created_time: 2020-10-15T10:37:58.090Z
 user_updated_time: 2020-10-15T10:37:58.090Z
 file_extension: ${resource.file_extension}
-encryption_cipher_text: 
-encryption_applied: 0
+encryption_cipher_text: ${resource.encryption_cipher_text || ''}
+encryption_applied: ${resource.encryption_applied || 0}
 encryption_blob_encrypted: 0
 size: ${resource.size}
 share_id: ${resource.share_id || ''}

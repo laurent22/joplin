@@ -40,6 +40,7 @@ import indexUsers from './index/users';
 import indexMFA from './index/mfa';
 import indexApplications from './index/applications';
 import indexRecoveryCodes from './index/recovery_codes';
+import indexPasskeys from './index/passkeys';
 
 import defaultRoute from './default';
 
@@ -72,6 +73,8 @@ const routes: Routers = {
 	'help': indexHelp,
 	'home': indexHome,
 	'items': indexItems,
+	'login/passkey_options': indexLogin,
+	'login/passkey': indexLogin,
 	'login': indexLogin,
 	'logout': indexLogout,
 	'notifications': indexNotifications,
@@ -87,6 +90,10 @@ const routes: Routers = {
 	'applications': indexApplications,
 	'recovery_codes/auth': indexRecoveryCodes,
 	'recovery_codes': indexRecoveryCodes,
+	'passkeys/registration_options': indexPasskeys,
+	'passkeys/rename': indexPasskeys,
+	'passkeys/delete': indexPasskeys,
+	'passkeys': indexPasskeys,
 
 	'': defaultRoute,
 };

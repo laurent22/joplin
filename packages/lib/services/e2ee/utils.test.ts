@@ -1,11 +1,13 @@
-import { afterAllCleanUp, setupDatabaseAndSynchronizer, switchClient, encryptionService, expectNotThrow, expectThrow, kvStore, msleep } from '../../testing/test-utils';
+import { afterAllCleanUp, setupDatabaseAndSynchronizer, switchClient, encryptionService, expectNotThrow, expectThrow, kvStore, msleep, runWithFakeTimers, loadEncryptionMasterKey } from '../../testing/test-utils';
 import MasterKey from '../../models/MasterKey';
-import { activeMasterKeySanityCheck, migrateMasterPassword, migratePpk, resetMasterPassword, showMissingMasterKeyMessage, showUnknownKeyFormatBanner, updateMasterPassword } from './utils';
+import { activeMasterKeySanityCheck, loadMasterKeysFromSettings, migrateMasterPassword, migratePpk, resetMasterPassword, resolveE2eeEnabledStateConflict, setupAndEnableEncryption, showMissingMasterKeyMessage, showUnknownKeyFormatBanner, updateMasterPassword } from './utils';
 import { localSyncInfo, masterKeyById, masterKeyEnabled, saveLocalSyncInfo, setActiveMasterKeyId, setMasterKeyEnabled, setPpk } from '../synchronizer/syncInfoUtils';
 import Setting from '../../models/Setting';
 import { generateKeyPair, generateKeyPairWithAlgorithm, getPpkAlgorithm, ppkPasswordIsValid, testing__setPpkMigrations_ } from './ppk/ppk';
 import { PublicKeyAlgorithm } from './types';
 import { EncryptionMethod } from './EncryptionService';
+import { Second } from '@joplin/utils/time';
+import shim from '../../shim';
 
 describe('e2ee/utils', () => {
 
@@ -158,6 +160,59 @@ describe('e2ee/utils', () => {
 		await expectThrow(async () => updateMasterPassword('wrong', masterPassword1));
 	});
 
+	it('should tell which key failed when the master password cannot be changed', async () => {
+		const masterPassword = '111111';
+		Setting.setValue('encryption.masterPassword', masterPassword);
+		setPpk(await generateKeyPair(encryptionService(), masterPassword));
+		const validKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword));
+		const otherPasswordKey = await MasterKey.save(await encryptionService().generateMasterKey('333333'));
+
+		await expect(updateMasterPassword(masterPassword, '222222')).rejects.toThrow(`Key ${otherPasswordKey.id} could not be reencrypted`);
+
+		expect(Setting.value('encryption.masterPassword')).toBe(masterPassword);
+		expect(await ppkPasswordIsValid(encryptionService(), localSyncInfo().ppk, masterPassword)).toBe(true);
+		expect(await encryptionService().checkMasterKeyPassword(await MasterKey.load(validKey.id), masterPassword)).toBe(true);
+	});
+
+	it('should decrypt lazily-loaded keys successfully after changing the master password', async () => {
+		const masterPassword1 = '111111';
+		const masterPassword2 = '222222';
+		Setting.setValue('encryption.masterPassword', masterPassword1);
+		const activeKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const unloadedKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+		const lazyLoadedKey = await MasterKey.save(await encryptionService().generateMasterKey(masterPassword1));
+
+		setActiveMasterKeyId(activeKey.id);
+		// Decrypts the active key and caches the inactive key for lazy-loading
+		await loadMasterKeysFromSettings(encryptionService());
+		// Simulate an initially-unloaded key being lazy-loaded later
+		await encryptionService().loadedMasterKey(lazyLoadedKey.id);
+
+		await msleep(1);
+		await updateMasterPassword(masterPassword1, masterPassword2);
+		await loadMasterKeysFromSettings(encryptionService());
+
+		// All keys should be loaded
+		const expectLoaded = async (keyId: string) => {
+			const updatedKey = await MasterKey.load(keyId);
+			expect(encryptionService().isMasterKeyLoaded(updatedKey)).toBe(true);
+		};
+		const expectDecrypts = async (keyId: string) => {
+			await expectNotThrow(async () => {
+				await encryptionService().loadedMasterKey(keyId);
+			});
+		};
+		const expectLoadsAndDecrypts = async (keyId: string) => {
+			await expectLoaded(keyId);
+			await expectDecrypts(keyId);
+		};
+
+		// Historically, the unloadedKey would fail to decrypt with "master key not loaded"
+		await expectLoadsAndDecrypts(activeKey.id);
+		await expectLoadsAndDecrypts(unloadedKey.id);
+		await expectLoadsAndDecrypts(lazyLoadedKey.id);
+	});
+
 	it('should set and verify master password when a data key exists', async () => {
 		const password = '111111';
 
@@ -249,4 +304,53 @@ describe('e2ee/utils', () => {
 		expect(syncInfo.activeMasterKeyId).toBe(mk1.id);
 	});
 
+	it.each([
+		{
+			label: 'should allow re-enabling remote E2EE',
+			reEnable: true,
+			expectedFinalE2eeState: true,
+		},
+		{
+			label: 'should allow disabling local E2EE',
+			reEnable: false,
+			acceptConfirmDialog: true,
+			expectedFinalE2eeState: false,
+		},
+		{
+			label: 'should allow the user to cancel disabling local E2EE',
+			reEnable: false,
+			acceptConfirmDialog: false,
+			expectedFinalE2eeState: true,
+		},
+	])('should resolve E2EE enabled state conflicts: $label', async ({ reEnable, acceptConfirmDialog, expectedFinalE2eeState }) => {
+		await setupAndEnableEncryption(encryptionService(), await loadEncryptionMasterKey());
+
+		await runWithFakeTimers(async () => {
+			const confirmDialogSpy = jest.spyOn(shim, 'showConfirmationDialog');
+			confirmDialogSpy.mockImplementationOnce(async () => !!acceptConfirmDialog);
+			try {
+				const initialE2eeTimestamp = localSyncInfo().keyTimestamp('e2ee');
+				jest.advanceTimersByTime(Second);
+
+				const mockDispatch = jest.fn();
+				await resolveE2eeEnabledStateConflict(
+					encryptionService(),
+					reEnable,
+					mockDispatch,
+				);
+
+				if (reEnable) {
+					// The e2ee key timestamp should be increased to force a re-upload of the
+					// e2ee enabled state:
+					const finalE2eeTimestamp = localSyncInfo().keyTimestamp('e2ee');
+					expect(finalE2eeTimestamp).toBeGreaterThan(initialE2eeTimestamp);
+				} else {
+					expect(confirmDialogSpy).toHaveBeenCalled();
+				}
+				expect(localSyncInfo().e2ee).toBe(expectedFinalE2eeState);
+			} finally {
+				confirmDialogSpy.mockRestore();
+			}
+		});
+	});
 });

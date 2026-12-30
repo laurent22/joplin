@@ -4,6 +4,9 @@ import BaseItem from './BaseItem';
 import Folder from './Folder';
 import Note from './Note';
 import ItemChange from './ItemChange';
+import Revision from './Revision';
+import { ModelType } from '../BaseModel';
+import { defaultState as defaultShareState, ShareType, ShareUserStatus, StateShare } from '../services/share/reducer';
 
 describe('BaseItem', () => {
 
@@ -143,6 +146,35 @@ https://joplinapp.org/ \\n
 		const noteAfter = await Note.unserialize(serialized);
 
 		expect(noteAfter).toEqual(noteBefore);
+	});
+
+	test.each([
+		{ label: 'is_shared: 1', isSharedLine: 'is_shared: 1', encrypted: true, expected: 0 },
+		{ label: 'an empty is_shared', isSharedLine: 'is_shared: ', encrypted: true, expected: 0 },
+		{ label: 'no is_shared line', isSharedLine: '', encrypted: true, expected: 0 },
+		{ label: 'is_shared: 1', isSharedLine: 'is_shared: 1', encrypted: false, expected: 1 },
+	])('should unserialize an item with $label (encrypted: $encrypted) to is_shared=$expected', async ({ isSharedLine, encrypted, expected }) => {
+		const folder = await Folder.save({ title: 'folder' });
+		const serialized = await Folder.serialize({
+			...folder,
+			is_shared: 1,
+			encryption_applied: encrypted ? 1 : 0,
+			encryption_cipher_text: encrypted ? 'ciphertext' : '',
+		});
+		const modified = serialized.replace(/^is_shared: 1\n?/m, isSharedLine ? `${isSharedLine}\n` : '');
+		expect(modified.includes('is_shared: 1')).toBe(isSharedLine === 'is_shared: 1');
+
+		expect((await Folder.unserialize(modified)).is_shared).toBe(expected);
+	});
+
+	it('should not add is_shared to encrypted items that do not have it', async () => {
+		const serialized = await Revision.serialize({
+			id: '00000000000000000000000000000001',
+			type_: ModelType.Revision,
+			encryption_applied: 1,
+			encryption_cipher_text: 'ciphertext',
+		});
+		expect('is_shared' in await Revision.unserialize(serialized)).toBe(false);
 	});
 
 	it('should not serialize the note title and body', async () => {
@@ -305,5 +337,44 @@ three line \\n no escape`)).toBe(0);
 		const out = await BaseItem.unserialize(serialized);
 		expect(out.id).toBe('00000000000000000000000000000001');
 		expect(out.file_extension).toBe('txt');
+	});
+
+	test('forceSyncAllForReEncryption should skip items in read-only and unencrypted shares', async () => {
+		const notes = [
+			await Note.save({ title: 'unshared' }),
+			await Note.save({ title: 'writable' }),
+			await Note.save({ title: 'read-only' }),
+			await Note.save({ title: 'unencrypted' }),
+		];
+		await synchronizerStart();
+		await Note.save({ id: notes[1].id, share_id: 'writable-share' });
+		await Note.save({ id: notes[2].id, share_id: 'read-only-share' });
+		await Note.save({ id: notes[3].id, share_id: 'unencrypted-share' });
+
+		const makeShare = (id: string, masterKeyId: string) => ({
+			id, type: ShareType.Folder, folder_id: '', note_id: '', master_key_id: masterKeyId,
+		});
+		const makeInvitation = (share: StateShare, canWrite: number) => ({
+			id: `invitation-${share.id}`, share, master_key: {}, status: ShareUserStatus.Accepted, can_read: 1, can_write: canWrite,
+		});
+		const writableShare = makeShare('writable-share', 'key1');
+		const readOnlyShare = makeShare('read-only-share', 'key2');
+		BaseItem.syncShareCache = {
+			...defaultShareState,
+			shares: [writableShare, readOnlyShare, makeShare('unencrypted-share', '')],
+			shareInvitations: [makeInvitation(writableShare, 1), makeInvitation(readOnlyShare, 0)],
+		};
+		try {
+			await BaseItem.forceSyncAllForReEncryption();
+		} finally {
+			BaseItem.syncShareCache = null;
+		}
+
+		const forcedTitles = [];
+		for (const note of notes) {
+			const syncItem = await BaseItem.syncItem(syncTargetId(), note.id, { fields: ['force_sync'] });
+			if (syncItem.force_sync) forcedTitles.push(note.title);
+		}
+		expect(forcedTitles).toEqual(['unshared', 'writable']);
 	});
 });

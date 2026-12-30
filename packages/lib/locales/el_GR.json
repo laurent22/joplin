@@ -6,6 +6,26 @@
 		"",
 		""
 	],
+	"%d change to a notebook shared without encryption wasn't uploaded.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it may be sent without encryption.": [
+		"",
+		""
+	],
+	"%d change wasn't uploaded because it would be sent without encryption.": [
+		"",
+		""
+	],
+	"%d connection": [
+		"%d σύνδεση",
+		"%d συνδέσεις"
+	],
+	"%d day": [
+		"%d ημέρα",
+		"%d ημέρες"
+	],
 	"%d edit(s) applied, %d could not be placed automatically.": [
 		""
 	],
@@ -18,11 +38,47 @@
 	"%d GB storage space": [
 		"%d GB αποθηκευτικού χώρου"
 	],
+	"%d hour": [
+		"%d ώρα",
+		"%d ώρες"
+	],
+	"%d locked item is still waiting to be decrypted and was not migrated yet.": [
+		"",
+		""
+	],
+	"%d locked item was skipped because it is locked with another key.": [
+		"",
+		""
+	],
+	"%d locked note could not be unlocked and was not exported.": [
+		"",
+		""
+	],
 	"%d MB": [
 		"%d MB"
 	],
 	"%d MB per note or attachment": [
 		"%d MB ανά σημείωση ή συνημμένο"
+	],
+	"%d minute": [
+		"%d λεπτό",
+		"%d λεπτά"
+	],
+	"%d note history version of a locked note could not be migrated.": [
+		"",
+		""
+	],
+	"%d note in notebook": [
+		"%d σημείωση στο σημειωματάριο",
+		"%d σημειώσεις στο σημειωματάριο"
+	],
+	"%d note matches this pattern. Delete it?": [
+		"%d σημείωση ταιριάζει. Θέλετε να διαγραφεί;",
+		"%d σημειώσεις ταιριάζουν. Θέλετε να διαγραφούν;"
+	],
+	"%d note will be permanently deleted. Continue?": [
+		"%d σημείωση θα διαγραφεί οριστικά. Να συνεχίσω;",
+		"%d σημειώσεις θα διαγραφούν οριστικά. Να συνεχίσω;"
 	],
 	"%d photo(s) taken": [
 		"%d φωτογραφία(ες) που ελήφθησαν"
@@ -36,6 +92,9 @@
 	"%s %s (%s, %s)": [
 		"%s %s (%s, %s)"
 	],
+	"%s (%s)": [
+		"%s (%s)"
+	],
 	"%s (%s) could not be uploaded: %s": [
 		"%s (%s) δεν μπορούν να μεταφορτωθούν: %s"
 	],
@@ -45,11 +104,17 @@
 	"%s (%s): %s": [
 		"%s (%s): %s"
 	],
+	"%s (Beta)": [
+		"%s (Beta)"
+	],
 	"%s (pre-release)": [
 		"%s (pre-release)"
 	],
 	"%s - Copy": [
 		"%s - Αντίγραφο"
+	],
+	"%s - Preview": [
+		""
 	],
 	"%s / %s": [
 		"%s / %s"
@@ -66,8 +131,18 @@
 	"%s added to toolbar": [
 		""
 	],
+	"%s cannot be greater than %s": [
+		"Το %s δεν μπορεί να είναι μεγαλύτερο από %s"
+	],
 	"%s cannot be less than %s": [
 		"%s δεν μπορεί να είναι μικρότερο από %s"
+	],
+	"%s from %s": [
+		"%s από %s"
+	],
+	"%s has been turned off because of a known security issue. You can turn it back on in the plugin settings.": [
+		"",
+		""
 	],
 	"%s input / %s output tokens used.": [
 		""
@@ -75,17 +150,34 @@
 	"%s is not optimised for synchronising many small files so your initial synchronisation will be slow.": [
 		"Το %s δεν έχει βελτιστοποιηθεί για συγχρονισμό πολλών μικρών αρχείων, επομένως ο αρχικός συγχρονισμός θα καθυστερήσει."
 	],
+	"%s moved down": [
+		"Το %s μετακινήθηκε προς τα κάτω"
+	],
 	"%s moved up": [
 		""
 	],
 	"%s must be a valid whole number": [
 		"%s πρέπει να είναι έγκυρος ακέραιος αριθμός"
 	],
+	"%s removed from toolbar": [
+		"Το %s αφαιρέθηκε από τη γραμμή εργαλείων"
+	],
 	"%s tab opened": [
 		"Ανοίχθηκε η καρτέλα %s"
 	],
+	"%s was shared with you without end-to-end encryption, so your changes to it can only be uploaded unencrypted.": [
+		""
+	],
+	"%s will be turned off when Joplin restarts, because of a known security issue.": [
+		"",
+		""
+	],
 	"%s: %d": [
 		"%s: %d"
+	],
+	"%s: %d note": [
+		"%s: %d σημείωση",
+		"%s: %d σημειώσεις"
 	],
 	"%s: %d/%d": [
 		"%s: %d/%d"
@@ -123,6 +215,9 @@
 	"(%s)": [
 		"(%s)"
 	],
+	"(Cancelled)": [
+		"(Ακυρώθηκε)"
+	],
 	"(empty — double-click to edit)": [
 		""
 	],
@@ -135,20 +230,35 @@
 	"(level %d)": [
 		"(επίπεδο %d)"
 	],
+	"(no message)": [
+		"(χωρίς μήνυμα)"
+	],
+	"(no title)": [
+		"(χωρίς τίτλο)"
+	],
 	"(None)": [
 		"(Κανένα)"
 	],
 	"(Read-only)": [
 		"(Μόνο για ανάγνωση)"
 	],
+	"(untitled)": [
+		"(χωρίς τίτλο)"
+	],
 	"(wysiwyg: %s)": [
 		"(wysiwyg: %s)"
+	],
+	"(You can show it again from Settings → AI)": [
+		""
 	],
 	"(You may disable this prompt in the options)": [
 		"(μπορείτε να απενεργοποιήσετε αυτό το παράθυρο διαλόγου στις ρυθμίσεις)"
 	],
 	"+ Group": [
 		""
+	],
+	"+ Text": [
+		"+ Κείμενο"
 	],
 	"- Camera: to allow taking a picture and attaching it to a note.": [
 		"- Κάμερα: για να μπορείτε να τραβήξετε μια φωτογραφία και να την επισυνάψετε σε μια σημείωση."
@@ -159,6 +269,10 @@
 	"- Storage: to allow attaching files to notes and to enable filesystem synchronisation.": [
 		"- Χώρος αποθήκευσης: για να επιτρέπεται η επισύναψη αρχείων στις σημειώσεις και ο συγχρονισμός αρχείων συστήματος."
 	],
+	"1 day": [
+		"1 ημέρα",
+		"%d ημέρες"
+	],
 	"14-day free trial. Cancel anytime during the trial and you won't be charged.": [
 		""
 	],
@@ -166,13 +280,22 @@
 		"<tag-command> μπορεί να είναι \"add\", \"remove\", \"list\" ή \"notetags\" για προσθήκη ή αφαίρεση [tag] στη [note], για λίστα σημειώσεων με τη συγκεκριμένη [tag] ή για λίστα ετικετών της συγκεκριμένης [note].τη συγκεκριμένη [tag] ή για λίστα ετικετών της συγκεκριμένης [note]. Η εντολή `tag list` μπορεί να χρησιμοποιηθεί για να πάρετε λίστα με όλες τις ετικέτες (χρησιμοποιήστε το -l για μακρά επιλογή)."
 	],
 	"<todo-command> can either be \"toggle\" or \"clear\". Use \"toggle\" to toggle the given to-do between completed and uncompleted state (If the target is a regular note it will be converted to a to-do). Use \"clear\" to convert the to-do back to a regular note.": [
-		"<todo-command> μπορεί να είναι \"toggle\" ή \"clear\". Χρησιμοποιήστε το \"toggle\" για εναλλαγή κατάστασης της συγκεκριμένης υπόμνησης μεταξύ ολοκληρωμένης και μη-ολοκληρωμένης (εάν  χρησιμοποιηθεί σε κανονική σημείωση, αυτή θα μετατραπεί σε υπόμνηση). Χρησιμοποιήστε το \"clear\" για να μετατρέψετε την υπόμνηση σε κανονική σημείωση."
+		"<todo-command> μπορεί να είναι \"toggle\" ή \"clear\". Χρησιμοποιήστε το \"toggle\" για εναλλαγή κατάστασης της συγκεκριμένης εργασίας μεταξύ ολοκληρωμένης και μη-ολοκληρωμένης (εάν χρησιμοποιηθεί σε κανονική σημείωση, αυτή θα μετατραπεί σε εργασία). Χρησιμοποιήστε το \"clear\" για να μετατρέψετε την εργασία σε κανονική σημείωση."
+	],
+	"[None]": [
+		"[Κανένα]"
 	],
 	"A brief description of the image:": [
 		"Σύντομη περιγραφή της εικόνας:"
 	],
 	"A comma-separated list of words. May be used for uncommon words, to help voice typing spell them correctly.": [
 		"Ένας κατάλογος λέξεων χωρισμένος με κόμμα. Μπορεί να χρησιμοποιηθεί για ασυνήθιστες λέξεις, για να βοηθήσει τη φωνητική πληκτρολόγηση να τις συλλαβίσει σωστά."
+	],
+	"A new update (%s) is available": [
+		"Υπάρχει νέα διαθέσιμη ενημέρωση (%s)"
+	],
+	"A note lock key is required to update these notes, but hasn't been set up yet on your profile. Would you like to set one up now?": [
+		""
 	],
 	"A system-wide keyboard shortcut that toggles the Joplin window. Works even when Joplin is not focused. Example: CommandOrControl+Shift+J. Leave empty to disable.": [
 		""
@@ -187,7 +310,7 @@
 		"A5"
 	],
 	"ABC musical notation: Options": [
-		""
+		"Μουσικός συμβολισμός ABC: Επιλογές"
 	],
 	"About": [
 		"Σχετικά"
@@ -210,6 +333,12 @@
 	"Accepted invitations": [
 		"Αποδεκτές προσκλήσεις"
 	],
+	"Accepted: Notebook %s from %s": [
+		"Έγινε αποδοχή: Σημειωματάριο %s από %s"
+	],
+	"Accepting share...": [
+		"Αποδοχή κοινοποίησης..."
+	],
 	"Access denied: Please check your username and password": [
 		"Απαγορεύεται η πρόσβαση: παρακαλώ ελέγξτε το όνομα χρήστη και τον κωδικό σας"
 	],
@@ -223,7 +352,7 @@
 		""
 	],
 	"Accessible mode saves additional information, enabling creation of accessible PDFs. It increases database size by approximately 10-20 KB per page.": [
-		""
+		"Η λειτουργία accessible, αποθηκεύει πρόσθετες πληροφορίες, επιτρέποντας την δημιουργία accessible αρχείων PDF. Αυξάνει το μέγεθος της βάσης δεδομένων περίπου κατά 10-20 KB ανά σελίδα."
 	],
 	"Account": [
 		"Λογαριασμός"
@@ -246,6 +375,9 @@
 	"Actual Size": [
 		"Πραγματικό μέγεθος"
 	],
+	"Add a group": [
+		"Προσθήκη ομάδας"
+	],
 	"Add a text card": [
 		""
 	],
@@ -259,7 +391,7 @@
 		"Προσθήκη νέου"
 	],
 	"Add note to whiteboard...": [
-		""
+		"Προσθήκη σημείωσης στον λευκό πίνακα..."
 	],
 	"Add or remove tags:": [
 		"Προσθήκη ή διαγραφή ετικετών:"
@@ -267,15 +399,31 @@
 	"Add recipient:": [
 		"Προσθήκη παραλήπτη:"
 	],
+	"Add row": [
+		"Προσθήκη γραμμής"
+	],
+	"Add tags:": [
+		"Προσθήκη ετικετών:"
+	],
 	"Add title": [
 		"Προσθήκη τίτλου"
 	],
 	"Add to dictionary": [
 		"Προσθήκη στο λεξικό"
 	],
+	"Add to note": [
+		"Προσθήκη στη σημείωση"
+	],
 	"Added %d word": [
 		"",
 		""
+	],
+	"Added new: %s": [
+		"Προστέθηκε νέο: %s"
+	],
+	"Added tag: %s": [
+		"Προστέθηκε ετικέτα: %s",
+		"Προστέθηκαν ετικέτες: %s"
 	],
 	"Adds tag": [
 		"Προσθέτει ετικέτα"
@@ -304,14 +452,20 @@
 	"AI features are disabled. Enable them in Settings → AI.": [
 		""
 	],
+	"AI is disabled": [
+		"Το AI είναι απενεργοποιημένο"
+	],
 	"AI is running in reduced-quality mode — monthly allowance exceeded. Credits replenish on a rolling 30-day basis, or you can": [
 		""
 	],
 	"AI usage has exceeded your monthly allowance — responses are using a reduced-quality model. Credits replenish on a rolling 30-day basis. Buy more at %s.": [
 		""
 	],
+	"all": [
+		"όλα"
+	],
 	"All data, including notes, notebooks and tags will be permanently deleted.": [
-		"Όλα τα δεδομένα, συμπεριλαμβανομένων των σημειώσεων, των σημειωματάριων και των ετικετών, θα διαγραφούν οριστικά."
+		"Όλα τα δεδομένα, συμπεριλαμβανομένων των σημειώσεων, των σημειωματαρίων και των ετικετών, θα διαγραφούν οριστικά."
 	],
 	"All item sync failures have been marked as \"ignored\".": [
 		"Όλες οι αποτυχημένες προσπάθειες συγχρονισμού στοιχείων έχουν σημανθεί ως «αγνοημένα»."
@@ -328,23 +482,56 @@
 	"All shared folders:": [
 		"Όλοι οι κοινόχρηστοι φάκελοι:"
 	],
+	"Allow creating notebooks": [
+		"Να επιτρέπεται η δημιουργία σημειωματαρίων"
+	],
+	"Allow creating notes": [
+		"Να επιτρέπεται η δημιουργία σημειώσεων"
+	],
 	"Allow editing tags on notes": [
 		""
 	],
 	"Allow editing the current note (chat panel only)": [
 		""
 	],
+	"Allow listing notebooks": [
+		"Να επιτρέπεται η εμφάνιση λίστας σημειωματαρίων"
+	],
 	"Allow listing tags": [
+		""
+	],
+	"Allow on this device": [
+		""
+	],
+	"Allow publishing with end-to-end encryption on?": [
 		""
 	],
 	"Allow reading images": [
 		""
 	],
+	"Allow reading notes": [
+		"Να επιτρέπεται η ανάγνωση σημειώσεων"
+	],
 	"Allow remote AI providers": [
 		""
 	],
+	"Allow searching notes": [
+		"Να επιτρέπεται η αναζήτηση σημειώσεων"
+	],
 	"Allow semantic search of notes": [
 		""
+	],
+	"Allow this on this device? You can turn it off in Settings > Synchronisation.": [
+		""
+	],
+	"Allow trashing notes": [
+		"Να επιτρέπεται η μεταφορά σημειώσεων στον κάδο απορριμμάτων"
+	],
+	"Allow unencrypted uploads when end-to-end encryption is on": [
+		""
+	],
+	"Allow updating notes": [
+		"Να επιτρέπεται η ενημέρωση σημειώσεων"
 	],
 	"Allows debugging mobile plugins. See %s for details.": [
 		"Επιτρέπει την αποσφαλμάτωση φορητών πρόσθετων. Δείτε %s για λεπτομέρειες."
@@ -357,6 +544,9 @@
 	],
 	"Also publish linked notes": [
 		"Δημοσίευση σημειώσεων στο διαδίκτυο"
+	],
+	"Alternative instance ID: %s": [
+		"Εναλλακτικό αναγνωριστικό εγκατάστασης: %s"
 	],
 	"Always": [
 		"Πάντα"
@@ -403,8 +593,20 @@
 	"Application": [
 		"Εφαρμογή"
 	],
+	"Applications": [
+		"Εφαρμογές"
+	],
 	"Apply": [
 		"Εφαρμογή"
+	],
+	"Applying note lock changes. Please wait…": [
+		""
+	],
+	"Are you sure that you want to restore the default toolbar layout?\nThis cannot be undone.": [
+		"Θέλετε σίγουρα να επαναφέρετε την προεπιλεγμένη διάταξη της γραμμής εργαλείων;\nΑυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+	],
+	"Are you sure you want to delete all history for this note? This cannot be undone.": [
+		"Θέλετε σίγουρα να διαγράψετε όλο το ιστορικό αυτής της σημείωσης; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
 	],
 	"Are you sure you want to renew the authorisation token?": [
 		"Είστε βέβαιοι ότι θέλετε να ανανεώσετε το διακριτικό εξουσιοδότησης;"
@@ -417,6 +619,9 @@
 	],
 	"Aritim Dark": [
 		"Aritim Dark"
+	],
+	"Arrow at source": [
+		"Βέλος στην αφετηρία"
 	],
 	"Arrow at target": [
 		""
@@ -451,11 +656,17 @@
 	"attachment": [
 		"συνημμένο"
 	],
+	"Attachment": [
+		"Συνημμένο"
+	],
 	"Attachment conflict: \"%s\"": [
 		"Διένεξη συνημμένου: \"%s\""
 	],
 	"Attachment download behaviour": [
 		"Συμπεριφορά λήψης συνημμένων"
+	],
+	"Attachment: %s. Size: %s": [
+		"Συνημμένο: %s. Μέγεθος: %s"
 	],
 	"Attachments": [
 		"Συνημμένα"
@@ -472,6 +683,9 @@
 	"Authentication was not completed (did not receive an authentication token).": [
 		"Ο έλεγχος ταυτότητας δεν ολοκληρώθηκε (δεν παρελήφθει κανένα authentication token)."
 	],
+	"Authorisation required": [
+		"Απαιτείται εξουσιοδότηση"
+	],
 	"Authorisation token:": [
 		"Token εξουσιοδότησης:"
 	],
@@ -480,9 +694,6 @@
 	],
 	"Auto": [
 		"Αυτόματα"
-	],
-	"Auto lock when switching note": [
-		""
 	],
 	"Auto-add disabled accounts for deletion": [
 		"Αυτόματη προσθήκη απενεργοποιημένων λογαριασμών για διαγραφή"
@@ -502,8 +713,14 @@
 	"Automatically delete notes in the trash after a number of days": [
 		"Αυτόματη διαγραφή σημειώσεων από τον κάδο ύστερα από μερικές ημέρες"
 	],
+	"Automatically merge non-conflicting note changes": [
+		""
+	],
 	"Automatically switch theme to match system theme": [
 		"Αυτόματη εναλλαγή θέματος ώστε να ταιριάζει με το θέμα συστήματος"
+	],
+	"Available": [
+		"Διαθέσιμο"
 	],
 	"Back": [
 		"Πίσω"
@@ -520,10 +737,19 @@
 	"Beta": [
 		"Beta"
 	],
+	"Bidirectional": [
+		"Αμφίδρομο"
+	],
 	"Billed annually (%s per user per year respectively).": [
 		""
 	],
 	"Block code": [
+		""
+	],
+	"Blockquote": [
+		""
+	],
+	"Blue section - content from the version which has been synced to your other device(s). If present, this content will be kept by default, and can be edited directly.": [
 		""
 	],
 	"Bold": [
@@ -580,11 +806,20 @@
 	"Cannot access %s": [
 		"Δεν είναι δυνατή η πρόσβαση στο %s"
 	],
+	"Cannot change a locked note": [
+		"Δεν είναι δυνατή η αλλαγή κλειδωμένης σημείωσης"
+	],
 	"Cannot change a locked note while the session is locked": [
 		""
 	],
 	"Cannot change encrypted item": [
 		"Δεν είναι δυνατή η τροποποίηση κρυπτογραφημένου στοιχείου"
+	],
+	"Cannot convert locked note: \"%s\"": [
+		"Δεν είναι δυνατή η μετατροπή κλειδωμένης σημείωσης: \"%s\""
+	],
+	"Cannot convert read-only item: \"%s\"": [
+		"Δεν είναι δυνατή η μετατροπή στοιχείου μόνο για ανάγνωση: \"%s\""
 	],
 	"Cannot copy note to \"%s\" notebook": [
 		"Δεν είναι δυνατή η αντιγραφή της σημείωσης στο σημειωματάριο \"%s\""
@@ -611,7 +846,7 @@
 		"Δεν είναι δυνατή η μετακίνηση της σημείωσης στο σημειωματάριο \"%s\""
 	],
 	"Cannot move notebook to this location": [
-		"Δεν είναι δυνατή η μετακίνηση του σημειωματάριου σε αυτήν τη θέση"
+		"Δεν είναι δυνατή η μετακίνηση του σημειωματαρίου σε αυτήν τη θέση"
 	],
 	"Cannot refresh token: authentication data is missing. Starting the synchronisation again may fix the problem.": [
 		"Δεν είναι δυνατή η ανανέωση του token: δεν υπάρχουν δεδομένα ελέγχου ταυτότητας. Η επανεκκίνηση του συγχρονισμού, μπορεί να διορθώσει το πρόβλημα."
@@ -622,8 +857,14 @@
 	"Cannot save %s \"%s\" because it would go over the total allowed size (%s) for this account": [
 		"Δεν είναι δυνατή η αποθήκευση του %s \"%s\" επειδή υπερβαίνει το συνολικό επιτρεπόμενο μέγεθος (%s) για αυτόν τον λογαριασμό"
 	],
+	"Cannot share": [
+		"Δεν είναι δυνατή η κοινοποίηση"
+	],
 	"Cannot share encrypted notebook with recipient %s because they have not enabled end-to-end encryption. They may do so from the screen Configuration > Encryption.": [
 		"Δεν είναι δυνατή η κοινή χρήση κρυπτογραφημένου σημειωματάριου με τον παραλήπτη %s επειδή δεν έχει ενεργοποιήσει την κρυπτογράφηση από άκρο σε άκρο. Μπορούν να το κάνουν από την οθόνη Διαμόρφωση > Κρυπτογράφηση."
+	],
+	"Cannot verify public key fingerprint: Recipient has not enabled end-to-end encryption.": [
+		""
 	],
 	"Case sensitive": [
 		"Case sensitive"
@@ -637,8 +878,20 @@
 	"Change language": [
 		"Αλλαγή γλώσσας"
 	],
+	"Change master password": [
+		"Αλλαγή κύριου κωδικού πρόσβασης"
+	],
+	"Change note lock password": [
+		"Αλλαγή κωδικού πρόσβασης κλειδώματος σημείωσης"
+	],
+	"Change ratio": [
+		"Αλλαγή αναλογίας"
+	],
 	"Change shortcut for \"%s\"": [
 		"Αλλαγή συντόμευσης για το \"%s\""
+	],
+	"Changes to published notes, and to notebooks shared without end-to-end encryption, will stay on this device, so other people won't see them. Later changes to the same notes will also stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
 	],
 	"Characters": [
 		"Χαρακτήρες"
@@ -646,11 +899,20 @@
 	"Characters excluding spaces": [
 		"Χαρακτήρες χωρίς τα κενά"
 	],
+	"Chat message": [
+		"Μήνυμα συνομιλίας"
+	],
 	"Chat provider": [
 		""
 	],
+	"Check": [
+		"Έλεγχος"
+	],
 	"Check elements to display in the toolbar": [
 		"Ελέγξτε τα στοιχεία που θα εμφανίζονται στη γραμμή εργαλείων"
+	],
+	"Check for updates": [
+		"Έλεγχος για ενημερώσεις"
 	],
 	"Check for updates...": [
 		"Ελεγχος για ενημερώσεις..."
@@ -658,11 +920,23 @@
 	"Check synchronisation configuration": [
 		"Ελέγχος ρυθμίσεων συγχρονισμού"
 	],
+	"Check the fingerprint before sharing.": [
+		""
+	],
 	"Checkbox": [
 		"Checkbox"
 	],
+	"Checkbox completion": [
+		"Ολοκλήρωση πλαισίων ελέγχου"
+	],
 	"Checkbox list": [
 		"Λίστα checkbox"
+	],
+	"Checked": [
+		"Ενεργοποιημένο"
+	],
+	"Checking...": [
+		"Έλεγχος..."
 	],
 	"Checking... Please wait.": [
 		"Πραγματοποιείται έλεγχος… Παρακαλώ περιμένετε."
@@ -703,8 +977,14 @@
 	"Client ID: %s": [
 		"Αναγνωριστικό προγράμματος-πελάτη: %s"
 	],
+	"close": [
+		"κλείσιμο"
+	],
 	"Close": [
 		"Κλείσιμο"
+	],
+	"Close dialog": [
+		"Κλείσιμο παραθύρου διαλόγου"
 	],
 	"Close dropdown": [
 		"Κλείσιμο πτυσσόμενου μενού"
@@ -742,6 +1022,15 @@
 	"Collaborate on notebooks with others": [
 		"Συνεργασία σε σημειωματάρια με άλλους"
 	],
+	"Collapse all notebooks": [
+		"Σύμπτυξη όλων των σημειωματαρίων"
+	],
+	"Collapse title": [
+		"Σύμπτυξη τίτλου"
+	],
+	"Collapsed": [
+		"Συμπτυγμένο"
+	],
 	"Coming alarms": [
 		"Προσεχείς ειδοποιήσεις"
 	],
@@ -769,6 +1058,12 @@
 	"Compact": [
 		"Συμπαγής"
 	],
+	"Complete": [
+		"Ολοκληρωμένο"
+	],
+	"Complete to-do": [
+		"Ολοκλήρωση εργασίας"
+	],
 	"Completed": [
 		"Ολοκληρώθηκε"
 	],
@@ -789,6 +1084,9 @@
 	],
 	"Configuration": [
 		"Ρυθμίσεις"
+	],
+	"Configured keyboard shortcuts:": [
+		"Ρυθμισμένες συντομεύσεις πληκτρολογίου:"
 	],
 	"Configures the size of scrollbars used in the app.": [
 		"Διαμορφώνει το μέγεθος των γραμμών κύλισης που χρησιμοποιούνται στην εφαρμογή."
@@ -817,14 +1115,18 @@
 	"Conflicts (attachments)": [
 		"Διενέξεις (συνημμένα)"
 	],
-	"Connect to Joplin Cloud": [
-		"Σύνδεση σε Joplin Cloud"
-	],
 	"Connect using your organisation account": [
 		"Συνδεθείτε χρησιμοποιώντας το λογαριασμό του οργανισμού σας"
 	],
+	"Connected successfully, but the model used its entire output budget on reasoning and returned no text.": [
+		""
+	],
 	"Consolidated billing": [
 		"Ενοποιημένη χρέωση"
+	],
+	"Contains %d note": [
+		"Περιέχει %d σημείωση",
+		"Περιέχει %d σημειώσεις"
 	],
 	"Content provided by %s": [
 		"Παρέχεται από %s"
@@ -835,17 +1137,32 @@
 	"Continue": [
 		"Συνέχεια"
 	],
+	"Continue?": [
+		"Συνέχεια;"
+	],
+	"Control character": [
+		"Χαρακτήρας ελέγχου"
+	],
+	"Convert it": [
+		"Μετατροπή"
+	],
 	"Convert this card into a Joplin note": [
 		""
+	],
+	"Convert to Markdown": [
+		"Μετατροπή σε Markdown"
 	],
 	"Convert to note": [
 		"Μετατροπή σε σημείωση"
 	],
 	"Convert to todo": [
-		"Μετατροπή σε υπόμνηση"
+		"Μετατροπή σε εργασία"
 	],
 	"Converting speech to text...": [
 		"Μετατροπή της ομιλίας σε κείμενο..."
+	],
+	"Copies a Markdown link to this attachment": [
+		"Αντιγράφει έναν σύνδεσμο Markdown σε αυτό το συνημμένο"
 	],
 	"Copy": [
 		"Αντιγραφή"
@@ -893,6 +1210,12 @@
 	"Could not connect to plugin repository.": [
 		"Δεν ήταν δυνατή η σύνδεση στο plugin repository."
 	],
+	"Could not convert notes to Markdown: %s": [
+		"Δεν ήταν δυνατή η μετατροπή των σημειώσεων σε Markdown: %s"
+	],
+	"Could not delete conversation.": [
+		""
+	],
 	"Could not export notes: %s": [
 		"Δεν ήταν δυνατή η εξαγωγή σημειώσεων: %s"
 	],
@@ -921,19 +1244,28 @@
 		"Δημιουργήστε ένα νέο σημειωματάριο κάτω από ένα γονικό σημειωματάριο."
 	],
 	"Create a notebook": [
-		"Δημιουργία σημειωματάριου"
+		"Δημιουργία σημειωματαρίου"
 	],
 	"Create accessible document": [
 		""
 	],
+	"Create new notebook": [
+		"Δημιουργία νέου σημειωματαρίου"
+	],
 	"Create new profile...": [
 		"Δημιουργία νέου προφίλ..."
+	],
+	"Create note": [
+		"Δημιουργία σημείωσης"
 	],
 	"Create notebook": [
 		"Δημιουργία σημειωματαρίου"
 	],
 	"Create user": [
 		"Δημιουργία χρήστη"
+	],
+	"Create whiteboard": [
+		"Δημιουργία λευκού πίνακα"
 	],
 	"Created": [
 		"Δημιουργήθηκε"
@@ -947,6 +1279,12 @@
 	"Created locally": [
 		"Δημιουργήθηκε τοπικά"
 	],
+	"Created note: %s": [
+		"Δημιουργήθηκε η σημείωση: %s"
+	],
+	"Created notebook: %s": [
+		"Δημιουργήθηκε το σημειωματάριο: %s"
+	],
 	"Created remote items: %d.": [
 		"Δημιουργημένα απομακρυσμένα στοιχεία: %d."
 	],
@@ -959,6 +1297,9 @@
 	"Created: %s": [
 		"Δημιουργήθηκε: %s"
 	],
+	"Creates a new note with an attachment of type %s": [
+		"Δημιουργεί μια νέα σημείωση με συνημμένο τύπου %s"
+	],
 	"Creates a new note.": [
 		"Δημιουργεί μία νέα σημείωση."
 	],
@@ -966,13 +1307,19 @@
 		"Δημιουργεί ένα νέο σημειωματάριο."
 	],
 	"Creates a new to-do.": [
-		"Δημιουργεί νέα υπόμνηση."
+		"Δημιουργεί νέα εργασία."
 	],
 	"Creating new note...": [
 		"Δημιουργία νέας σημείωσης..."
 	],
 	"Creating new to-do...": [
-		"Δημιουργία νέας υπόμνησης…"
+		"Δημιουργία νέας εργασίας…"
+	],
+	"Creating note \"%s\"...": [
+		"Δημιουργία σημείωσης \"%s\"..."
+	],
+	"Creating note.": [
+		"Δημιουργία σημείωσης."
 	],
 	"Creating report...": [
 		"Δημιουργία αναφοράς..."
@@ -982,6 +1329,12 @@
 	],
 	"Ctrl-click to open: %s": [
 		"Ctrl-κλικ για άνοιγμα: %s"
+	],
+	"current match": [
+		"τρέχουσα αντιστοίχιση"
+	],
+	"Current password": [
+		"Τρέχων κωδικός πρόσβασης"
 	],
 	"Current version is up-to-date.": [
 		"Η τρέχουσα έκδοση είναι ενημερωμένη."
@@ -1009,6 +1362,9 @@
 	],
 	"Dark": [
 		"Dark"
+	],
+	"Darker highlights show the words that differ.": [
+		""
 	],
 	"Dashboard": [
 		"Οθόνη Διαχείρισης"
@@ -1049,14 +1405,23 @@
 	"Delete": [
 		"Διαγραφή"
 	],
+	"Delete attachment": [
+		"Διαγραφή συνημμένου"
+	],
 	"Delete attachment \"%s\"?": [
 		"Διαγραφή συνημμένου \"%s\";"
+	],
+	"Delete column": [
+		"Διαγραφή στήλης"
 	],
 	"Delete expired sessions": [
 		"Διαγραφή ληγμένων συνεδριών"
 	],
 	"Delete expired tokens": [
 		"Διαγραφή των ληγμένων token"
+	],
+	"Delete history": [
+		"Διαγραφή ιστορικού"
 	],
 	"Delete line": [
 		"Διαγραφή γραμμής"
@@ -1068,16 +1433,25 @@
 		"Διαγραφή σημείωσης"
 	],
 	"Delete notebook": [
-		"Διαγραφή σημειωματάριου"
+		"Διαγραφή σημειωματαρίου"
 	],
 	"Delete plugin \"%s\"?": [
 		"Διαγραφή πρόσθετου \"%s\";"
 	],
 	"Delete profile \"%s\"": [
-		"Διαγραφή προφίλ \"%s\";"
+		"Διαγραφή προφίλ \"%s\""
+	],
+	"Delete profile \"%s\"?\n\nAll data, including notes, notebooks and tags will be permanently deleted.": [
+		"Διαγραφή προφίλ \"%s\";\n\nΌλα τα δεδομένα, συμπεριλαμβανομένων των σημειώσεων, των σημειωματαρίων και των ετικετών, θα διαγραφούν οριστικά."
+	],
+	"Delete row": [
+		"Διαγραφή γραμμής"
 	],
 	"Delete selected notes": [
 		"Διαγραφή επιλεγμένων σημειώσεων"
+	],
+	"Delete tag \"%s\"?": [
+		"Διαγραφή της ετικέτας \"%s\";"
 	],
 	"Delete the Inbox notebook?\n\nIf you delete the inbox notebook, any email that's recently been sent to it may be lost.": [
 		"Να διαγραφεί το σημειωματάριο εισερχομένων;\n\nΑν διαγράψετε το σημειωματάριο εισερχομένων, κάθε e-mail που εστάλη σε αυτό πρόσφατα ίσως χαθεί."
@@ -1093,6 +1467,9 @@
 	],
 	"Deleted local items: %d.": [
 		"Διαγραμμένα τοπικά στοιχεία: %d."
+	],
+	"Deleted note": [
+		"Διαγραμμένη σημείωση"
 	],
 	"Deleted remote items: %d.": [
 		"Διαγραμμένα απομακρυσμένα στοιχεία: %d."
@@ -1112,11 +1489,23 @@
 	"Deletes the notes without asking for confirmation.": [
 		"Διαγράφει τις σημειώσεις χωρίς να ζητηθεί επιβεβαίωση."
 	],
+	"Deletes this attachment": [
+		"Διαγράφει αυτό το συνημμένο"
+	],
+	"Deletion log": [
+		"Αρχείο καταγραφής διαγραφών"
+	],
+	"Deselect": [
+		"Αποεπιλογή"
+	],
 	"Destination format: %s": [
 		"Μορφή προορισμού: %s"
 	],
 	"Detailed": [
 		"Λεπτομερής"
+	],
+	"Dev": [
+		"Dev"
 	],
 	"Device: %s": [
 		"Συσκευή: %s"
@@ -1130,17 +1519,29 @@
 	"Disable": [
 		"Απενεργοποίηση"
 	],
+	"Disable %s": [
+		"Απενεργοποίηση %s"
+	],
 	"Disable encryption": [
 		"Απενεργοποίηση κρυπτογράφησης"
 	],
+	"Disable it": [
+		"Απενεργοποίηση"
+	],
 	"Disable safe mode and restart": [
 		"Απενεργοποίηση ασφαλούς λειτουργίας και επανεκκίνηση"
+	],
+	"Disable synchronisation": [
+		"Απενεργοποίηση συγχρονισμού"
 	],
 	"Disable Web Clipper Service": [
 		"Απενεργοποίηση υπηρεσίας Web Clipper"
 	],
 	"Disabled": [
-		"Απενεργοποιημένη"
+		"Απενεργοποιημένο"
+	],
+	"Disabled keys": [
+		"Απενεργοποιημένα κλειδιά"
 	],
 	"Disabling encryption means *all* your notes and attachments are going to be re-synchronised and sent unencrypted to the sync target. Do you wish to continue?": [
 		"Αν απενεργοποιήσετε την κρυπτογράφηση *όλες* οι σημειώσεις και τα συνημμένα σας πρόκειται να επανασυγχρονιστούν και να σταλούν χωρίς κρυπτογράφηση στον προορισμό συγχρονισμού. Θέλετε να συνεχίσετε;"
@@ -1190,6 +1591,9 @@
 	"Do not ask for confirmation.": [
 		"Χωρίς να ζητείται επιβεβαίωση."
 	],
+	"Do not ask for user confirmation.": [
+		"Να μη ζητείται επιβεβαίωση από τον χρήστη."
+	],
 	"Do not lose the password as, for security purposes, this will be the *only* way to decrypt the data! To enable encryption, please enter your password below.": [
 		"Μην χάσετε τον κωδικό πρόσβασης, καθώς, για λόγους ασφαλείας, αυτός θα είναι ο *μόνος* τρόπος αποκρυπτογράφησης των δεδομένων! Για να ενεργοποιήσετε την κρυπτογράφηση, εισαγάγετε τον κωδικό πρόσβασής σας παρακάτω."
 	],
@@ -1201,6 +1605,9 @@
 	],
 	"Don't have an account yet?": [
 		""
+	],
+	"Don't show again": [
+		"Να μην εμφανιστεί ξανά"
 	],
 	"Don't show this message again": [
 		"Μην εμφανίσετε ξανά αυτό το μήνυμα"
@@ -1226,6 +1633,9 @@
 	"Download it from the Joplin Android repository": [
 		""
 	],
+	"Download it now": [
+		"Λήψη τώρα"
+	],
 	"Downloaded": [
 		"Έχουν ληφθεί"
 	],
@@ -1243,6 +1653,9 @@
 	],
 	"Downloading resources...": [
 		"Λήψη πόρων…"
+	],
+	"Downloading…": [
+		"Γίνεται λήψη…"
 	],
 	"Dracula": [
 		"Dracula"
@@ -1281,16 +1694,25 @@
 		"Διπλασιασμός επιλεγμένων γραμμών"
 	],
 	"Duplicates the notes matching <note> to [notebook]. If no notebook is specified the note is duplicated in the current notebook.": [
-		"Αντιγράφει τις σημειώσεις που ταιριάζουν με τη  <note> στο [notebook]. Εάν δεν έχει οριστεί κανένα σημειωματάριο, η σημείωση αντιγράφεται στον τρέχον."
+		"Αντιγράφει τις σημειώσεις που ταιριάζουν με τη <note> στο [notebook]. Εάν δεν έχει οριστεί κανένα σημειωματάριο, η σημείωση αντιγράφεται στο τρέχον."
+	],
+	"Duration: %s": [
+		"Διάρκεια: %s"
 	],
 	"Edit": [
 		"Επεξεργασία"
+	],
+	"Edit as Markdown": [
+		"Επεξεργασία ως Markdown"
 	],
 	"Edit as Rich Text": [
 		"Επεξεργασία ως πλούσιο κείμενο"
 	],
 	"Edit link": [
 		"Επεξεργασία συνδέσμου"
+	],
+	"Edit mode": [
+		"Λειτουργία επεξεργασίας"
 	],
 	"Edit note.": [
 		"Eπεξεργασία σημείωσης."
@@ -1304,8 +1726,17 @@
 	"Edit profile configuration...": [
 		"Επεξεργασία ρυθμίσεων προφίλ…"
 	],
+	"Edit tag": [
+		"Επεξεργασία ετικέτας"
+	],
+	"Editing": [
+		"Επεξεργασία"
+	],
 	"Editor": [
 		"Επεξεργαστής κειμένου"
+	],
+	"Editor actions": [
+		"Ενέργειες επεξεργαστή κειμένου"
 	],
 	"Editor font": [
 		"Γραμματοσειρά επεξεργαστή κειμένου"
@@ -1358,6 +1789,9 @@
 	"Enable": [
 		"Ενεργοποίηση"
 	],
+	"Enable %s": [
+		"Ενεργοποίηση %s"
+	],
 	"Enable ++insert++ syntax": [
 		"Ενεργοποίηση ++insert++ syntax"
 	],
@@ -1369,6 +1803,12 @@
 	],
 	"Enable abbreviation syntax": [
 		"Ενεργοποίηση abbreviation syntax"
+	],
+	"Enable ABC musical notation support": [
+		"Ενεργοποίηση υποστήριξης μουσικής σημειογραφίας ABC"
+	],
+	"Enable AI features": [
+		"Ενεργοποίηση λειτουργιών AI"
 	],
 	"Enable audio player": [
 		"Ενεργοποίηση προγράμματος αναπαραγωγής ήχου"
@@ -1382,6 +1822,9 @@
 	"Enable encryption": [
 		"Ενεργοποίηση κρυπτογράφησης"
 	],
+	"Enable encryption (\"%s\") to create a key pair.": [
+		""
+	],
 	"Enable external embeds (e.g. YouTube Videos)": [
 		""
 	],
@@ -1394,6 +1837,12 @@
 	"Enable Fountain syntax support": [
 		"Ενεργοποίηση υποστήριξης Fountain syntax"
 	],
+	"Enable handwritten transcription": [
+		"Ενεργοποίηση αναγνώρισης χειρόγραφου κειμένου"
+	],
+	"Enable HTML-to-Markdown conversion banner": [
+		"Ενεργοποίηση banner μετατροπής HTML σε Markdown"
+	],
 	"Enable Linkify": [
 		"Ενεργοποίηση Linkify"
 	],
@@ -1402,6 +1851,9 @@
 	],
 	"Enable math expressions": [
 		"Ενεργοποίηση math expressions"
+	],
+	"Enable MCP server": [
+		"Ενεργοποίηση διακομιστή MCP"
 	],
 	"Enable Mermaid diagrams support": [
 		"Ενεργοποίηση υποστήριξης διαγραμμάτων Mermaid"
@@ -1423,6 +1875,9 @@
 	],
 	"Enable soft breaks": [
 		"Ενεργοποίηση soft breaks"
+	],
+	"Enable spell checking in Markdown editor": [
+		"Ενεργοποίηση του ορθογραφικού ελέγχου στον επεξεργαστή Markdown"
 	],
 	"Enable spellcheck in the text editor": [
 		"Ενεργοποίηση του ορθογραφικού ελέγχου στον επεξεργαστή κειμένου"
@@ -1466,14 +1921,17 @@
 	"Encrypted items cannot be modified": [
 		"Δεν είναι δυνατή η τροποποίηση κρυπτογραφημένων στοιχείων"
 	],
-	"Encrypting a note requires a note lock password, which has not yet been set. Set it up now?": [
-		""
-	],
 	"Encryption": [
 		"Κρυπτογράφηση"
 	],
 	"Encryption Config": [
 		"Ρυθμίσεις κρυπτογράφησης"
+	],
+	"Encryption has been disabled on the sync target.": [
+		""
+	],
+	"Encryption has been disabled remotely: Run either \"%s\" (to disable encryption) or \"%s\" (to keep encryption enabled)": [
+		""
 	],
 	"Encryption is: %s": [
 		"Η κρυπτογράφηση είναι: %s"
@@ -1490,20 +1948,38 @@
 	"End-to-end encryption": [
 		"Κρυπτογράφηση από άκρο σε άκρο"
 	],
+	"Ends voice typing": [
+		"Τερματίζει τη φωνητική πληκτρολόγηση"
+	],
 	"Enter code here": [
 		"Βάλτε τον κωδικό εδώ"
 	],
 	"Enter master password:": [
 		"Πληκτρολογήστε τον κωδικό πρόσβασης:"
 	],
+	"Enter new password": [
+		"Εισάγετε νέο κωδικό πρόσβασης"
+	],
 	"Enter notebook title": [
-		"Δώστε τον τίτλο του σημειωματάριου"
+		"Δώστε τον τίτλο του σημειωματαρίου"
 	],
 	"Enter password": [
 		"Εισάγετε κωδικό"
 	],
-	"Enter the note lock password to unlock encrypted notes for this session.": [
+	"Enter the code": [
+		"Εισάγετε τον κωδικό"
+	],
+	"Enter the code:": [
+		"Εισάγετε τον κωδικό:"
+	],
+	"Enter the note lock password the backup was created with": [
 		""
+	],
+	"Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"Entering selection mode": [
+		"Είσοδος σε λειτουργία επιλογής"
 	],
 	"Enum": [
 		"Enum"
@@ -1547,6 +2023,15 @@
 	"Expand %s": [
 		"Επέκταση %s"
 	],
+	"Expand all notebooks": [
+		"Ανάπτυξη όλων των σημειωματαρίων"
+	],
+	"Expand title": [
+		"Ανάπτυξη τίτλου"
+	],
+	"Expanded": [
+		"Ανεπτυγμένο"
+	],
 	"Export": [
 		"Εξαγωγή"
 	],
@@ -1561,6 +2046,12 @@
 	],
 	"Export Debug Report": [
 		"Εξαγωγή Aναφοράς Αποσφαλμάτωσης"
+	],
+	"Export deletion log": [
+		"Εξαγωγή αρχείου καταγραφής διαγραφών"
+	],
+	"Export partially completed: %d of %d notes failed.": [
+		""
 	],
 	"Export profile": [
 		"Εξαγωγή προφίλ"
@@ -1578,7 +2069,7 @@
 		"Γίνεται εξαγωγή..."
 	],
 	"Exports Joplin data to the given path. By default, it will export the complete database including notebooks, notes, tags and resources.": [
-		"Εξάγει τα δεδομένα του Joplin στη καθορισμένη διαδρομή. Από προεπιλογή, θα εξάγει την πλήρη βάση δεδομένων, συμπεριλαμβανομένων των σημειωματάριων, των σημειώσεων, των ετικετών και των πόρων."
+		"Εξάγει τα δεδομένα του Joplin στην καθορισμένη διαδρομή. Από προεπιλογή, θα εξάγει την πλήρη βάση δεδομένων, συμπεριλαμβανομένων των σημειωματαρίων, των σημειώσεων, των ετικετών και των πόρων."
 	],
 	"Exports only the given note.": [
 		"Εξάγει μόνο την καθορισμένη σημείωση."
@@ -1587,7 +2078,7 @@
 		"Εξάγει μόνο το καθορισμένο σημειωματάριο."
 	],
 	"Exposes Joplin notes to external AI applications (Claude Desktop, Cursor, etc.) via the Model Context Protocol. Requires the Web Clipper service to be running. Connected AI tools can read your note content; any text they retrieve may be sent to the external LLM provider those tools use.": [
-		""
+		"Καθιστά τις σημειώσεις του Joplin διαθέσιμες σε εξωτερικές εφαρμογές AI (Claude Desktop, Cursor, κλπ.) μέσω του Model Context Protocol. Απαιτεί να εκτελείται η υπηρεσία Web Clipper. Τα συνδεδεμένα εργαλεία AI μπορούν να διαβάζουν το περιεχόμενο των σημειώσεών σας. Όποιο κείμενο ανακτούν ενδέχεται να αποσταλεί στον εξωτερικό πάροχο του LLM που χρησιμοποιούν αυτά τα εργαλεία."
 	],
 	"Fail-safe": [
 		"Δικλείδα ασφαλείας"
@@ -1602,6 +2093,21 @@
 		"Απέτυχε η σύνδεση με το λογαριασμό σας. Προσπαθήστε ξανά."
 	],
 	"Failed to create accessible document: %s": [
+		""
+	],
+	"Failed to fetch public key: %s": [
+		""
+	],
+	"Failed to get public key fingerprint: %s": [
+		""
+	],
+	"Failed to open preview window": [
+		""
+	],
+	"Failed to reset key pair: %s": [
+		""
+	],
+	"Failed to save confirmation: %s": [
 		""
 	],
 	"Fatal error:": [
@@ -1628,8 +2134,23 @@
 	"Filtered by section [%s]": [
 		""
 	],
+	"Find": [
+		"Εύρεση"
+	],
 	"Find: ": [
 		"Εύρεση: "
+	],
+	"Fingerprint confirmed": [
+		""
+	],
+	"Fingerprint confirmed:": [
+		""
+	],
+	"Finish": [
+		""
+	],
+	"Finish resolving this conflict?": [
+		""
 	],
 	"Finishes recording": [
 		"Ολοκληρώνει την εγγραφή"
@@ -1661,11 +2182,23 @@
 	"Follow link": [
 		"Ακολουθήστε το σύνδεσμο"
 	],
+	"For \"share add\": Expected recipient public key fingerprint (default: accept any public key)": [
+		""
+	],
+	"For added security, check that this public key fingerprint matches what's shown in the recipient's app (in settings > encryption):": [
+		""
+	],
+	"For better security, your note lock protection can be upgraded to a newer method. Enter your password to upgrade it. Your notes will keep locking and unlocking as usual.": [
+		""
+	],
 	"For debugging purpose only: export your profile to an external SD card.": [
 		"Για τον εντοπισμό σφαλμάτων και μόνο: εξαγάγετε το προφίλ σας σε μια εξωτερική κάρτα SD."
 	],
 	"For example \"%s\"": [
 		"Για παράδειγμα \"%s\""
+	],
+	"For full security, review the key before sharing.": [
+		""
 	],
 	"For information on how to customise the shortcuts please visit %s": [
 		"Για πληροφορίες σχετικά με τον τρόπο προσαρμογής των συντομεύσεων, επισκεφτείτε το %s"
@@ -1678,6 +2211,9 @@
 	],
 	"Force path style": [
 		"Επιβολή path style"
+	],
+	"Forgot password?": [
+		"Ξεχάσατε τον κωδικό πρόσβασης;"
 	],
 	"Forward": [
 		"Μπροστά"
@@ -1694,6 +2230,9 @@
 	"Full name": [
 		"Ονοματεπώνυμο"
 	],
+	"Full public key: %s": [
+		""
+	],
 	"General": [
 		"Γενικά"
 	],
@@ -1703,6 +2242,9 @@
 	"Generating link...": [
 		"Δημιουργία συνδέσμου...",
 		"Δημιουργία νεου %s..."
+	],
+	"Geolocation, image resize": [
+		"Γεωγραφική θέση, αλλαγή μεγέθους εικόνας"
 	],
 	"Get a quote": [
 		"Αποκτήστε μια προσφορά"
@@ -1717,7 +2259,7 @@
 		"Αποκτά ή ορίζει την τιμή μιας παραμέτρου. Αν δεν υπάρχει [value], θα εμφανιστεί  το [name]. Εάν δεν υπάρχει ούτε [name] ούτε [value], θα εμφανιστεί η τρέχουσα παράμετρος."
 	],
 	"Global shortcut to show/hide Joplin": [
-		""
+		"Καθολική συντόμευση για εμφάνιση/απόκρυψη του Joplin"
 	],
 	"Glossary:": [
 		"Γλωσσάριο:"
@@ -1788,6 +2330,15 @@
 	"Hide keyboard": [
 		"Απόκρυψη πληκτρολογίου"
 	],
+	"Hide password": [
+		"Απόκρυψη κωδικού πρόσβασης"
+	],
+	"Hide the AI Chat button": [
+		""
+	],
+	"Hides warning": [
+		"Απόκρυψη προειδοποίησης"
+	],
 	"Highlight": [
 		"Επισήμανση"
 	],
@@ -1796,6 +2347,9 @@
 	],
 	"Horizontal Rule": [
 		"Οριζόντια Διαγράμμιση"
+	],
+	"How conflict resolution works": [
+		""
 	],
 	"HTML Directory": [
 		"Φάκελος HTML"
@@ -1821,7 +2375,19 @@
 	"If an image attachment is on its own line and followed by a blank line, it will be rendered just below its Markdown source.": [
 		"Εάν ένα συνημμένο εικόνας βρίσκεται σε δική του γραμμή και ακολουθείται από κενή γραμμή, θα αποδίδεται ακριβώς κάτω από την πηγή Markdown."
 	],
+	"If any files are reported missing, download all relevant attachments to this device and try again.": [
+		""
+	],
 	"If enabled, opening an HTML note displays a prompt to convert the note to Markdown.": [
+		"Αν είναι ενεργή αυτή η επιλογή, κατά το άνοιγμα μιας σημείωσης HTML εμφανίζεται προτροπή για τη μετατροπή της σε Markdown."
+	],
+	"If the fingerprint doesn't match what's shown in the recipient's settings, do not add them as a share recipient.": [
+		""
+	],
+	"If the title was changed, both versions of the title are shown side by side. The box on the right is the title that will be saved - edit it, or click the arrow to use the one on the left": [
+		""
+	],
+	"If you do not want to use the AI features, you may hide the toolbar button:": [
 		""
 	],
 	"If you have already authorised, please wait for the application to sync to Joplin Cloud.": [
@@ -1848,14 +2414,29 @@
 	"Import and Export": [
 		"Εισαγωγή και Εξαγωγή"
 	],
+	"Import anyway": [
+		"Εισαγωγή παρ' όλα αυτά"
+	],
+	"Import failed. Make sure a %s file was selected.\nDetails: %s": [
+		"Η εισαγωγή απέτυχε. Βεβαιωθείτε ότι επιλέχθηκε αρχείο %s.\nΛεπτομέρειες: %s"
+	],
 	"Import from JEX": [
 		"Εισαγωγή από JEX"
+	],
+	"Import from text file": [
+		"Εισαγωγή από αρχείο κειμένου"
 	],
 	"Import notes from a JEX (Joplin Export) file.": [
 		"Εισαγωγή σημειώσεων από ένα αρχείο JEX (Joplin Export)."
 	],
 	"Import or export your data": [
 		"Εισάγετε ή εξάγετε τα δεδομένα σας"
+	],
+	"Import...": [
+		"Εισαγωγή..."
+	],
+	"Imported Notes": [
+		"Εισαγμένες σημειώσεις"
 	],
 	"Imported successfully!": [
 		"Επιτυχής εισαγωγή!"
@@ -1875,14 +2456,32 @@
 	"In \"Manual\" mode, attachments are downloaded only when you click on them. In \"Auto\", they are downloaded when you open the note. In \"Always\", all the attachments are downloaded whether you open the note or not.": [
 		"Στη \"Χειροκίνητη\" λειτουργία, τα συνημμένα λαμβάνονται μόνο όταν κάνετε κλικ σε αυτά. Στην \"Αυτόματη\" λειτουργία, λαμβάνονται όταν ανοίγετε τη σημείωση. Στην λειτουργία \"Πάντα\", όλα τα συνημμένα λαμβάνονται είτε ανοίγετε τη σημείωση είτε όχι."
 	],
+	"In a notebook shared without encryption": [
+		""
+	],
 	"In any command, a note or notebook can be referred to by title or ID, or using the shortcuts `$n` or `$b` for, respectively, the currently selected note or notebook. `$c` can be used to refer to the currently selected item.": [
 		"Σε οποιαδήποτε εντολή, μπορείτε να αναφέρετε μια σημείωση ή ένα σημειωματάριο με τον τίτλο ή το αναγνωριστικό (ID) ή χρησιμοποιώντας τις συντομεύσεις `$n` ή `$b` αντίστοιχα. Η `$c` μπορεί να χρησιμοποιηθεί για αναφορά στο τρέχον επιλεγμένο στοιχείο."
+	],
+	"In notebook %s, shared without encryption": [
+		""
 	],
 	"In order to do so, your entire data set will have to be encrypted and synchronised, so it is best to run it overnight.\n\nTo start, please follow these instructions:\n\n1. Synchronise all your devices.\n2. Click \"%s\".\n3. Let it run to completion. While it runs, avoid changing any note on your other devices, to avoid conflicts.\n4. Once sync is done on this device, sync all your other devices and let it run to completion.\n\nImportant: you only need to run this ONCE on one device.": [
 		"Για να το κάνετε αυτό, ολόκληρο το σύνολο δεδομένων σας θα πρέπει να κρυπτογραφηθεί και να συγχρονιστεί, επομένως είναι καλύτερο να το εκτελέσετε κατά τη διάρκεια της νύχτας.\n\nΓια να ξεκινήσετε, ακολουθήστε τις παρακάτω οδηγίες:\n\n1. Συγχρονίστε όλες τις συσκευές σας.\n2. Κάντε κλικ στο κουμπί \"%s\".\n3. Αφήστε το να τρέξει μέχρι να ολοκληρωθεί. Κατά την εκτέλεσή του, αποφύγετε να αλλάξετε οποιαδήποτε σημείωση στις άλλες συσκευές σας, για να αποφύγετε διενέξεις.\n4. Μόλις ολοκληρωθεί ο συγχρονισμός σε αυτήν τη συσκευή, συγχρονίστε όλες τις άλλες συσκευές σας και αφήστε τον συγχρονισμό να ολοκληρωθεί.\n\nΣημαντικό: χρειάζεται να τρέξει ΜΟΝΟ μία φορά σε μια συσκευή."
 	],
+	"In order to synchronise, Please upgrade your application to version %s": [
+		"Για να γίνει συγχρονισμός, αναβαθμίστε την εφαρμογή σας στην έκδοση %s"
+	],
 	"In order to synchronise, please upgrade your application to version %s+": [
 		"Για να είναι δυνατός ο συγχρονισμός, παρακαλώ αναβαθμίστε την εφαρμογή στην έκδοση %s+"
+	],
+	"In order to synchronise, Please upgrade your application to version %s. Joplin could not check update information.": [
+		"Για να γίνει συγχρονισμός, αναβαθμίστε την εφαρμογή σας στην έκδοση %s. Το Joplin δεν μπόρεσε να ελέγξει τις πληροφορίες ενημέρωσης."
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s": [
+		"Για να γίνει συγχρονισμός, αναβαθμίστε την εφαρμογή σας στην έκδοση %s: %s"
+	],
+	"In order to synchronise, Please upgrade your application to version %s: %s or update it using your package manager": [
+		"Για να γίνει συγχρονισμός, αναβαθμίστε την εφαρμογή σας στην έκδοση %s: %s ή ενημερώστε την μέσω του διαχειριστή πακέτων σας"
 	],
 	"In order to use file system synchronisation your permission to write to external storage is required.": [
 		"Για να χρησιμοποιήσετε το συγχρονισμό του συστήματος αρχείων απαιτείται η άδειά σας για εγγραφή στον εξωτερικό χώρο αποθήκευσης."
@@ -1896,8 +2495,20 @@
 	"In: %s": [
 		"Στο: %s"
 	],
+	"Incoming shares:": [
+		"Εισερχόμενες κοινές χρήσεις:"
+	],
 	"Incompatible": [
 		"Ασύμβατο"
+	],
+	"Incomplete": [
+		"Ημιτελές"
+	],
+	"Incomplete to-do": [
+		"Ημιτελής εργασία"
+	],
+	"Incorrect public key.": [
+		""
 	],
 	"Increase indent level": [
 		"Αύξηση εσοχής"
@@ -1911,8 +2522,14 @@
 	"Index notes for AI search": [
 		""
 	],
+	"Indexed notes:": [
+		"Σημειώσεις με ευρετήριο:"
+	],
 	"Indexer:": [
 		""
+	],
+	"Indexing is disabled": [
+		"Το indexing είναι απενεργοποιημένο"
 	],
 	"Indexing…": [
 		""
@@ -1929,6 +2546,9 @@
 	"Insert": [
 		"Εισαγωγή"
 	],
+	"Insert column left": [
+		"Εισαγωγή στήλης αριστερά"
+	],
 	"Insert column right": [
 		""
 	],
@@ -1940,6 +2560,9 @@
 	],
 	"Insert row below": [
 		""
+	],
+	"Insert table": [
+		"Εισαγωγή πίνακα"
 	],
 	"Insert time": [
 		"Εισαγωγή ώρας"
@@ -1983,6 +2606,9 @@
 	"Invalid password. Please try again. If you have forgotten your password you will need to reset it.": [
 		""
 	],
+	"Invalid plugin manifest: %s": [
+		"Μη έγκυρο μανιφέστο πρόσθετου: %s"
+	],
 	"iOS version: %s": [
 		"έκδοση iOS: %s"
 	],
@@ -1991,6 +2617,9 @@
 	],
 	"Item \"%s\" could not be downloaded: %s": [
 		"Η λήψη του στοιχείου \"%s\" απέτυχε: %s"
+	],
+	"Item upload has been disabled.": [
+		"Η μεταφόρτωση στοιχείων έχει απενεργοποιηθεί."
 	],
 	"Item upload will be disabled in %s.": [
 		""
@@ -2004,11 +2633,20 @@
 	"Items that cannot be synchronised": [
 		"Στοιχεία που δεν είναι δυνατό να συγχρονιστούν"
 	],
+	"Items with error: %s": [
+		"Στοιχεία με σφάλμα: %s"
+	],
+	"Join us on %s": [
+		"Ακολουθήστε μας στο %s"
+	],
 	"Joplin can synchronise your notes using various providers. Select one from the list below.": [
 		"Το Joplin μπορεί να συγχρονίσει τις σημειώσεις σας χρησιμοποιώντας διάφορους παρόχους. Επιλέξτε έναν από τον παρακάτω κατάλογο."
 	],
 	"Joplin Cloud": [
 		"Joplin Cloud"
+	],
+	"Joplin Cloud AI (beta)": [
+		"Joplin Cloud AI (beta)"
 	],
 	"Joplin Cloud AI requires Joplin Cloud sync. Pick a different provider or restore Joplin Cloud sync.": [
 		""
@@ -2034,6 +2672,9 @@
 	"Joplin Forum": [
 		"Joplin φόρουμ"
 	],
+	"Joplin is already running.": [
+		"Το Joplin εκτελείται ήδη."
+	],
 	"Joplin Mobile": [
 		"Joplin Mobile"
 	],
@@ -2043,8 +2684,17 @@
 	"Joplin Server": [
 		"Joplin Server"
 	],
+	"Joplin Server (SAML)": [
+		"Joplin Server (SAML)"
+	],
+	"Joplin Server Business": [
+		"Joplin Server Business"
+	],
 	"Joplin Server email": [
 		"Joplin Server email"
+	],
+	"Joplin Server Login": [
+		"Σύνδεση στον Joplin Server"
 	],
 	"Joplin Server password": [
 		"Joplin Server password"
@@ -2058,6 +2708,12 @@
 	"Joplin supports saving the location at which notes are saved or created. Do you want to enable it? This can be changed at any time in settings.": [
 		"Το Joplin υποστηρίζει την αποθήκευση της θέσης στην οποία αποθηκεύονται ή δημιουργούνται οι σημειώσεις. Θέλετε να το ενεργοποιήσετε; Αυτό μπορεί να αλλάξει ανά πάσα στιγμή στις ρυθμίσεις."
 	],
+	"Joplin was restarted because the following plugins have been disabled by the Joplin team for security reasons: %s\n\nWe recommend uninstalling them.": [
+		""
+	],
+	"Joplin Web App": [
+		"Joplin Web App"
+	],
 	"Joplin Web Clipper allows saving web pages and screenshots from your browser to Joplin.": [
 		"Το Joplin Web Clipper επιτρέπει την αποθήκευση ιστοσελίδων και screenshots από το πρόγραμμα περιήγησης στο Joplin."
 	],
@@ -2067,11 +2723,26 @@
 	"Joplin's own sync service. Also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
 		"Η υπηρεσία συγχρονισμού του Joplin. Παρέχει επίσης πρόσβαση σε ειδικές λειτουργίες του Joplin, όπως η δημοσίευση σημειώσεων ή η συνεργασία σε σημειωματάρια με άλλους."
 	],
+	"Keep both": [
+		""
+	],
+	"Keep both versions as separate notes?": [
+		""
+	],
+	"Keep it enabled": [
+		"Να παραμείνει ενεργή"
+	],
 	"Keep note history for": [
 		"Διατήρηση ιστορικού σημειώσεων για"
 	],
 	"Keep notes in the trash for": [
 		"Διατήρηση σημειώσεων στον κάδο για"
+	],
+	"Key changed. Click to re-verify": [
+		""
+	],
+	"Key upgrade": [
+		"Αναβάθμιση κλειδιού"
 	],
 	"Keyboard Mode": [
 		"Λειτουργία πληκτρολογίου"
@@ -2108,6 +2779,9 @@
 	],
 	"Last error: %s": [
 		"Τελευταίο σφάλμα: %s"
+	],
+	"Last used": [
+		"Τελευταία χρήση"
 	],
 	"Later": [
 		"Αργότερα"
@@ -2151,6 +2825,10 @@
 	"Link": [
 		"Σύνδεσμος"
 	],
+	"Link created!": [
+		"Ο σύνδεσμος δημιουργήθηκε!",
+		"Οι σύνδεσμοι δημιουργήθηκαν!"
+	],
 	"Link description": [
 		"Περιγραφή συνδέσμου"
 	],
@@ -2161,6 +2839,18 @@
 	"Link text": [
 		"Κείμενο συνδέσμου"
 	],
+	"Link to note": [
+		"Σύνδεσμος προς σημείωση"
+	],
+	"Link to note...": [
+		"Εισαγωγή συνδέσμου σημείωσης..."
+	],
+	"Linked item": [
+		"Συνδεδεμένο στοιχείο"
+	],
+	"Links": [
+		"Σύνδεσμοι"
+	],
 	"List item": [
 		"Στοιχείο λίστας"
 	],
@@ -2170,20 +2860,32 @@
 	"Loading...": [
 		"Φόρτωση..."
 	],
+	"Loading…": [
+		"Φόρτωση…"
+	],
 	"Location": [
 		"Τοποθεσία"
 	],
 	"Lock file is already being hold. If you know that no synchronisation is taking place, you may delete the lock file at \"%s\" and resume the operation.": [
 		"Το αρχείο κλειδώματος έχει ήδη δημιουργηθεί. Αν γνωρίζετε ότι δεν πραγματοποιείται συγχρονισμός, μπορείτε να διαγράψετε το αρχείο κλειδώματος στο \"%s\" και να συνεχίσετε τη λειτουργία."
 	],
-	"Locked notes are encrypted on this device and can only be read after entering your note lock password. The password is required again after locking or restarting Joplin.": [
+	"Locked note": [
+		"Κλειδωμένη σημείωση"
+	],
+	"Locked notes are notes that are encrypted on the device and protected by your note lock password. They can only be read by unlocking them with this password, and the password is required again after relocking notes or restarting Joplin. To protect your privacy, locking a note also permanently deletes its note history.": [
 		""
 	],
 	"Locked notes cannot be opened in an external editor": [
 		""
 	],
+	"Locking a note requires the note lock password, which has not been set up yet. Set it up now?": [
+		""
+	],
 	"Log": [
 		"Log"
+	],
+	"Log in with your web browser": [
+		"Συνδεθείτε μέσω του προγράμματος περιήγησής σας"
 	],
 	"Login to Joplin Cloud.": [
 		"Σύνδεση σε Joplin Cloud."
@@ -2206,6 +2908,12 @@
 	"Make a donation": [
 		"Κάντε μια δωρεά"
 	],
+	"Manage": [
+		""
+	],
+	"Manage capabilities": [
+		"Διαχείριση δυνατοτήτων"
+	],
 	"Manage master password": [
 		"Διαχείριση κύριου κωδικού πρόσβασης"
 	],
@@ -2214,6 +2922,9 @@
 	],
 	"Manage multiple users": [
 		"Διαχείριση πολλαπλών χρηστών"
+	],
+	"Manage password": [
+		"Διαχείριση κωδικού πρόσβασης"
 	],
 	"Manage profiles": [
 		"Διαχείριση προφίλ"
@@ -2224,14 +2935,14 @@
 	"Manage this server's license from the [admin dashboard](%s).": [
 		""
 	],
+	"Manage toolbar options": [
+		"Διαχείριση επιλογών γραμμής εργαλείων"
+	],
 	"Manage your plugins": [
 		"Διαχείριση πρόσθετων"
 	],
 	"Manage your profiles. You can rename or delete profiles. The active profile cannot be deleted.": [
 		""
-	],
-	"Manages E2EE configuration. Commands are `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, and `target-status`.": [
-		"Διαχειρίζεται τη διαμόρφωση E2EE. Οι εντολές είναι `enable`, `disable`, `decrypt`, `status`, `decrypt-file`, και `target-status`."
 	],
 	"Manual": [
 		"Χειροκίνητα"
@@ -2242,14 +2953,26 @@
 	"Markdown + Front Matter": [
 		"Markdown + Front Matter"
 	],
+	"Markdown editor": [
+		"Επεξεργαστής Markdown"
+	],
+	"Markdown editor: Highlight active line": [
+		"Επεξεργαστής Markdown: Επισήμανση ενεργής γραμμής"
+	],
+	"Markdown editor: Interactive table editing": [
+		"Επεξεργαστής Markdown: Διαδραστική επεξεργασία πινάκων"
+	],
+	"Markdown editor: Render images": [
+		"Επεξεργαστής Markdown: Εμφάνιση εικόνων"
+	],
 	"Markdown editor: Render markup in editor": [
 		"Επεξεργαστής Markdown: Markup στον συντάκτη"
 	],
 	"Marks a to-do as done.": [
-		"Επισημαίνει μία υπόμνηση ως ολοκληρωμένη."
+		"Επισημαίνει μια εργασία ως ολοκληρωμένη."
 	],
 	"Marks a to-do as non-completed.": [
-		"Σήμανση μιας υπόμνησης ως μη ολοκληρωμένη."
+		"Επισημαίνει μια εργασία ως μη ολοκληρωμένη."
 	],
 	"Markup": [
 		"Markup"
@@ -2259,6 +2982,9 @@
 	],
 	"Master password": [
 		"Κύριος κωδικός πρόσβασης"
+	],
+	"Master password status:": [
+		"Κατάσταση κύριου κωδικού πρόσβασης:"
 	],
 	"Master password:": [
 		"Κύριος κωδικός πρόσβασης:"
@@ -2290,14 +3016,23 @@
 	"Medium": [
 		"Μεσαίο"
 	],
+	"Migrate": [
+		""
+	],
 	"Minimise": [
 		"Ελαχιστοποίηση"
+	],
+	"Missing camera permission": [
+		"Λείπει η άδεια χρήσης της κάμερας"
 	],
 	"Missing keys": [
 		"Απουσία κλειδιών"
 	],
 	"Missing Master Keys": [
 		"Απουσία Κύριων Κλειδιών"
+	],
+	"Missing permission to record audio.": [
+		"Λείπει η άδεια εγγραφής ήχου."
 	],
 	"Missing required argument: %s": [
 		"Λείπει το απαιτούμενο όρισμα: %s"
@@ -2326,6 +3061,28 @@
 	"Most plugins have source code available for review on the plugin website.": [
 		"Ο κώδικας των περισσότερων πρόσθετων είναι διαθέσιμος για έλεγχο στην ιστοσελίδα."
 	],
+	"Move %d note to notebook \"%s\"?": [
+		"Μετακίνηση %d σημείωσης στο σημειωματάριο \"%s\";",
+		"Μετακίνηση %d σημειώσεων στο σημειωματάριο \"%s\";"
+	],
+	"Move %d notebooks to the trash?\n\nAll notes and sub-notebooks within these notebooks will also be moved to the trash.": [
+		"Μετακίνηση %d σημειωματαρίων στον κάδο απορριμμάτων;\n\nΌλες οι σημειώσεις και τα υπο-σημειωματάρια μέσα σε αυτά τα σημειωματάρια θα μετακινηθούν επίσης στον κάδο απορριμμάτων."
+	],
+	"Move %s down": [
+		"Μετακίνηση του %s προς τα κάτω"
+	],
+	"Move %s up": [
+		"Μετακίνηση του %s προς τα πάνω"
+	],
+	"Move column left": [
+		"Μετακίνηση στήλης αριστερά"
+	],
+	"Move column right": [
+		"Μετακίνηση στήλης δεξιά"
+	],
+	"Move down": [
+		"Μετακίνηση προς τα κάτω"
+	],
 	"Move left": [
 		"Μετακίνηση προς τα αριστερά"
 	],
@@ -2334,6 +3091,12 @@
 	],
 	"Move right": [
 		"Μετακίνηση προς τα δεξιά"
+	],
+	"Move row down": [
+		"Μετακίνηση γραμμής προς τα κάτω"
+	],
+	"Move row up": [
+		"Μετακίνηση γραμμής προς τα πάνω"
 	],
 	"Move to notebook": [
 		"Μετακίνηση σε σημειωματάριο"
@@ -2359,8 +3122,20 @@
 	"Never resize": [
 		"Ποτέ προσαρμογή μεγέθους"
 	],
+	"New attachment": [
+		"Νέο συνημμένο"
+	],
+	"New drawing": [
+		"Νέο σχέδιο"
+	],
+	"New group": [
+		"Νέα ομάδα"
+	],
 	"New invitations": [
 		"Νέες προσκλήσεις"
+	],
+	"New model available\nA new voice typing model is available. Do you want to download it?": [
+		"Νέο μοντέλο διαθέσιμο\nΥπάρχει νέο διαθέσιμο μοντέλο φωνητικής πληκτρολόγησης. Θέλετε να το κατεβάσετε;"
 	],
 	"New note": [
 		"Νέα σημείωση"
@@ -2374,6 +3149,18 @@
 	"New notebook \"%s\" will be created and file \"%s\" will be imported into it": [
 		"Θα δημιουργηθεί νέο σημειωματάριο \"% s\" και θα εισαχθεί το αρχείο \"% s\""
 	],
+	"New notebook title": [
+		"Τίτλος νέου σημειωματαρίου"
+	],
+	"New password": [
+		"Νέος κωδικός πρόσβασης"
+	],
+	"New photo": [
+		"Νέα φωτογραφία"
+	],
+	"New profile": [
+		"Νέο προφίλ"
+	],
 	"New sub-notebook": [
 		"Νέο υπο-σημειωματάριο"
 	],
@@ -2381,13 +3168,16 @@
 		""
 	],
 	"New to-do": [
-		"Νέα υπόμνηση"
+		"Νέα εργασία"
 	],
 	"New version: %s": [
 		"Νέα έκδοση: %s"
 	],
 	"next": [
 		"επόμενο"
+	],
+	"Next": [
+		"Επόμενο"
 	],
 	"Next match": [
 		"Επόμενη αντιστοίχιση"
@@ -2419,11 +3209,20 @@
 	"No arrow": [
 		""
 	],
+	"No attachments match your search.": [
+		"Δεν υπάρχουν συνημμένα που να ταιριάζουν με την αναζήτησή σας."
+	],
+	"No attachments!": [
+		"Δεν υπάρχουν συνημμένα!"
+	],
 	"No colour": [
 		""
 	],
 	"No embedding model is installed. It is downloaded automatically on first use — check Settings → AI for progress.": [
 		""
+	],
+	"No matching results": [
+		"Δεν υπάρχουν αποτελέσματα που να ταιριάζουν"
 	],
 	"No new invitations": [
 		"Καμία πρόσκληση"
@@ -2440,11 +3239,17 @@
 	"No plugins are installed.": [
 		"Δεν υπάρχουν εγκατεστημένα πρόσθετα."
 	],
+	"No public key. Please ask \"%s\" to enable encryption in settings > encryption.": [
+		""
+	],
 	"No resources!": [
 		"Χωρίς πόρους!"
 	],
 	"No results": [
 		"Κανένα αποτέλεσμα"
+	],
+	"No revision selected": [
+		"Δεν έχει επιλεγεί αναθεώρηση"
 	],
 	"No such command: %s": [
 		"Δεν υπάρχει τέτοια εντολή: %s"
@@ -2455,14 +3260,23 @@
 	"No tab selected": [
 		"Δεν έχει επιλεγεί καρτέλα"
 	],
+	"No tags": [
+		"Χωρίς ετικέτες"
+	],
 	"No text editor is defined. Please set it using `config editor <editor-path>`": [
 		"Δεν έχει οριστεί πρόγραμμα επεξεργασίας κειμένου. Παρακαλώ ορίστε το χρησιμοποιώντας   `config editor <editor-path>`"
+	],
+	"No updates available": [
+		"Δεν υπάρχουν διαθέσιμες ενημερώσεις"
 	],
 	"No URL for SAML authentication set.": [
 		""
 	],
 	"No valid notebook is available. Please create or select a notebook and try again.": [
 		""
+	],
+	"None": [
+		"Κανένα"
 	],
 	"Nord": [
 		"Nord"
@@ -2484,6 +3298,18 @@
 	],
 	"Not now": [
 		"Αργότερα"
+	],
+	"Not published": [
+		"Μη δημοσιευμένο"
+	],
+	"Not set": [
+		"Δεν έχει οριστεί"
+	],
+	"Not started": [
+		"Δεν έχει ξεκινήσει"
+	],
+	"Not Used": [
+		"Δεν χρησιμοποιείται"
 	],
 	"note": [
 		"σημείωση"
@@ -2512,14 +3338,20 @@
 	"Note has been saved.": [
 		"Η σημείωση έχει αποθηκευτεί."
 	],
+	"Note history": [
+		"Ιστορικό σημείωσης"
+	],
 	"Note History": [
 		"Ιστορικό Σημείωσης"
+	],
+	"Note history has been deleted.": [
+		"Το ιστορικό της σημείωσης διαγράφηκε."
 	],
 	"Note indexing is turned off in Settings → AI.": [
 		""
 	],
 	"Note is not a to-do: \"%s\"": [
-		"Η σημείωση δεν είναι υπόμνηση: \"%s\""
+		"Η σημείωση δεν είναι εργασία: \"%s\""
 	],
 	"Note list": [
 		"Λίστα σημειώσεων"
@@ -2530,14 +3362,32 @@
 	"Note list style": [
 		"Στυλ λίστας σημειώσεων"
 	],
-	"Note lock password, auto lock": [
+	"Note lock": [
+		"Κλείδωμα σημείωσης"
+	],
+	"Note lock changes were cancelled because the note lock feature was disabled.": [
 		""
+	],
+	"Note lock password": [
+		"Κωδικός πρόσβασης κλειδώματος σημείωσης"
+	],
+	"Note lock password:": [
+		"Κωδικός πρόσβασης κλειδώματος σημείωσης:"
+	],
+	"Note not published: %s": [
+		"Η σημείωση δεν είναι δημοσιευμένη: %s"
+	],
+	"Note preview": [
+		"Προεπισκόπηση σημείωσης"
 	],
 	"Note properties": [
 		"Ιδιότητες σημείωσης"
 	],
 	"Note title": [
-		"Τίτλος σημειωματάριου"
+		"Τίτλος σημείωσης"
+	],
+	"Note viewer": [
+		"Προβολή σημείωσης"
 	],
 	"Note&book": [
 		"Note&book"
@@ -2549,10 +3399,13 @@
 		"Σημείωση: Όταν μια σημείωση είναι κοινόχρηστη, δεν θα κρυπτογραφείται πλέον στο διακομιστή."
 	],
 	"Notebook": [
-		"Σημειωματάριo"
+		"Σημειωματάριο"
 	],
 	"Notebook list growth factor": [
-		"Συντελεστής ανάπτυξης λίστας σημειωματάριων"
+		"Συντελεστής ανάπτυξης λίστας σημειωματαρίων"
+	],
+	"Notebook not found with ID \"%s\". Please check that the notebook still exists locally.": [
+		""
 	],
 	"Notebook: %s": [
 		"Σημειωματάριο: %s"
@@ -2564,7 +3417,7 @@
 		"Σημειωματάρια"
 	],
 	"Notebooks cannot be named \"%s\", which is a reserved title.": [
-		"Τα σημειωματάρια δεν μπορούν να ονομαστούν  \"%s\", που είναι δεσμευμένος τίτλος."
+		"Τα σημειωματάρια δεν μπορούν να ονομαστούν \"%s\", που είναι δεσμευμένος τίτλος."
 	],
 	"Notes": [
 		"Σημειώσεις"
@@ -2575,11 +3428,20 @@
 	"Notes can only be created within a notebook.": [
 		"Σημειώσεις μπορούν να δημιουργηθούν μόνο μέσα σε σημειωματάριο."
 	],
+	"Notes cannot be locked or unlocked while a note lock key migration is required.": [
+		""
+	],
+	"Notifications": [
+		"Ειδοποιήσεις"
+	],
 	"Numbered List": [
 		"Αριθμημένη λίστα"
 	],
 	"Obsidian Vault": [
 		""
+	],
+	"OCR has been queued. Please wait for it to complete and then try again.": [
+		"Το OCR μπήκε στην ουρά. Περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά."
 	],
 	"OCR is not complete. Please wait for OCR to finish before creating an accessible document.": [
 		""
@@ -2590,8 +3452,17 @@
 	"OCR: Clear cache and re-download language data files": [
 		"OCR: Εκκαθάριση προσωρινής μνήμης και εκ νέου λήψη αρχείων γλωσσικών δεδομένων"
 	],
+	"OCR: Enable optical character recognition": [
+		"OCR: Ενεργοποίηση οπτικής αναγνώρισης χαρακτήρων"
+	],
+	"OCR: Language data URL or path": [
+		"OCR: URL ή διαδρομή δεδομένων γλώσσας"
+	],
 	"OCR: PDF processing mode": [
-		""
+		"OCR: Λειτουργία επεξεργασίας PDF"
+	],
+	"OCR: Search in extracted content": [
+		"OCR: Αναζήτηση στο εξαγόμενο περιεχόμενο"
 	],
 	"OK": [
 		"Εντάξει"
@@ -2608,6 +3479,9 @@
 	"One of your master keys use an obsolete encryption method.": [
 		"Ένα από τα κύρια κλειδιά σας χρησιμοποιεί μια παλιά μέθοδο κρυπτογράφησης."
 	],
+	"One or more encryption keys are stored in an unknown format. Press for more info.": [
+		""
+	],
 	"One or more items are currently encrypted and you may need to supply a master password. To do so please type `e2ee decrypt`. If you have already supplied the password, the encrypted items are being decrypted in the background and will be available soon.": [
 		"Ένα ή περισσότερα στοιχεία είναι κρυπτογραφημένα και ίσως χρειαστεί να εισάγετε κωδικό πρόσβασης. Για να το κάνετε αυτό, πληκτρολογήστε `e2ee decrypt`. Αν έχετε ήδη εισάγει τον κωδικό πρόσβασης, τα κρυπτογραφημένα στοιχεία αποκρυπτογραφούνται στο παρασκήνιο και θα είναι σύντομα διαθέσιμα."
 	],
@@ -2619,6 +3493,9 @@
 	],
 	"OneDrive Login": [
 		"Σύνδεση OneDrive"
+	],
+	"OneNote Notebook": [
+		"Σημειωματάριο OneNote"
 	],
 	"Only do this if you've forgotten your current password. A new password will be created, and any notes locked with the old one will become permanently unreadable.": [
 		""
@@ -2632,11 +3509,20 @@
 	"Open %s": [
 		"Άνοιγμα %s"
 	],
+	"Open a note to start chatting.": [
+		"Ανοίξτε μια σημείωση για να ξεκινήσετε τη συνομιλία."
+	],
+	"Open in external editor": [
+		"Άνοιγμα σε εξωτερικό επεξεργαστή κειμένου"
+	],
 	"Open in new window": [
 		"Άνοιγμα σε νέο παράθυρο"
 	],
 	"Open it": [
 		"Ανοίξτε το"
+	],
+	"Open log": [
+		"Άνοιγμα αρχείου καταγραφής"
 	],
 	"Open PDF viewer": [
 		"Άνοιγμα προγράμματος προβολής PDF"
@@ -2650,6 +3536,9 @@
 	"Open secondary app instance...": [
 		"Άνοιγμα δευτερεύουσας εφαρμογής..."
 	],
+	"Open settings": [
+		"Άνοιγμα ρυθμίσεων"
+	],
 	"Open Source": [
 		"Άνοιγμα Προέλευσης"
 	],
@@ -2662,8 +3551,20 @@
 	"Open...": [
 		"Άνοιγμα..."
 	],
+	"OpenAI-compatible": [
+		"Συμβατό με OpenAI"
+	],
 	"Opening section %s": [
 		"Άνοιγμα ενότητας %s"
+	],
+	"Opens dropdown": [
+		"Ανοίγει το αναπτυσσόμενο μενού"
+	],
+	"Opens note": [
+		"Ανοίγει τη σημείωση"
+	],
+	"Opens notebook": [
+		"Ανοίγει σημειωματάριο"
 	],
 	"Operation cancelled": [
 		"Η λειτουργία ακυρώθηκε"
@@ -2672,7 +3573,7 @@
 		"Επιλογές"
 	],
 	"Options that should be used whenever rendering ABC code. It must be a JSON5 object. The full list of options is available at: %s": [
-		""
+		"Επιλογές που θα χρησιμοποιούνται σε κάθε απόδοση κώδικα ABC. Πρέπει να είναι αντικείμενο JSON5. Η πλήρης λίστα των επιλογών είναι διαθέσιμη στη διεύθυνση: %s"
 	],
 	"Ordered list": [
 		"Ταξινομημένη λίστα"
@@ -2682,6 +3583,9 @@
 	],
 	"Other applications...": [
 		"Άλλες εφαρμογές..."
+	],
+	"Other sync options": [
+		"Άλλες επιλογές συγχρονισμού"
 	],
 	"Output format: %s": [
 		"Μορφή εξόδου: %s"
@@ -2704,8 +3608,14 @@
 	"Password cannot be empty": [
 		"Ο κωδικός πρόσβασης δεν μπορεί να είναι κενός"
 	],
+	"Password setup": [
+		"Ρύθμιση κωδικού πρόσβασης"
+	],
 	"Password:": [
 		"Κωδικός:"
+	],
+	"Passwords do not match": [
+		"Οι κωδικοί πρόσβασης δεν ταιριάζουν"
 	],
 	"Passwords do not match!": [
 		"Ο κωδικός πρόσβασης δεν μπορεί να είναι κενός!"
@@ -2713,14 +3623,23 @@
 	"Paste": [
 		"Επικόλληση"
 	],
+	"Paste as Markdown": [
+		"Επικόλληση ως Markdown"
+	],
 	"Paste as text": [
 		"Επικόλληση ως κείμενο"
 	],
 	"Path:": [
 		"Διαδρομή:"
 	],
+	"PDF": [
+		""
+	],
 	"PDF File": [
 		"Αρχείο PDF"
+	],
+	"Per user. Minimum of 2 users.": [
+		"Ανά χρήστη. Τουλάχιστον 2 χρήστες."
 	],
 	"Permanently delete note": [
 		"Οριστική διαγραφή σημείωσης"
@@ -2730,6 +3649,10 @@
 	],
 	"Permanently delete notebook \"%s\"?\n\nAll notes and sub-notebooks within this notebook will be permanently deleted.": [
 		"Να διαγραφεί οριστικά το σημειωματάριο “%s”; \n\nΌλες οι σημειώσεις και τα υποσημειωματάρια θα διαγραφούν επίσης."
+	],
+	"Permanently delete this note?": [
+		"Να διαγραφεί οριστικά αυτή η σημείωση;",
+		"Να διαγραφούν οριστικά αυτές οι %d σημειώσεις;"
 	],
 	"Permanently deletes the notebook, skipping the trash.": [
 		"Διαγράφει οριστικά το σημειωματάριο, παρακάμπτοντας τον κάδο απορριμμάτων."
@@ -2750,6 +3673,12 @@
 		"Εισαγάγετε τον κωδικό πρόσβασής σας στη λίστα του master κλειδιού πριν αναβαθμίσετε το κλειδί."
 	],
 	"Please make sure you remember your password. It cannot be recovered if lost, and any data encrypted with it will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible.": [
+		""
+	],
+	"Please make sure you remember your password. It cannot be recovered if lost, and any locked notes will become inaccessible. If you have already set up the note lock password on another device, there is no need to set it again, as the information required to access your locked notes is updated when you set up sync.": [
 		""
 	],
 	"Please note that if it is a large notebook, it may take a few minutes for all the notes to show up on the recipient's device.": [
@@ -2787,6 +3716,15 @@
 	],
 	"Please wait for all attachments to be downloaded and decrypted. You may also switch to %s to edit the note.": [
 		"Παρακαλώ περιμένετε να γίνει λήψη και αποκρυπτογράφηση όλων των συνημμένων. Μπορείτε επίσης να μεταβείτε στο %s για να επεξεργαστείτε τη σημείωση."
+	],
+	"Please wait until the current export has finished.": [
+		""
+	],
+	"Please wait until the current import has finished.": [
+		""
+	],
+	"Please wait until the current note lock change has finished.": [
+		""
 	],
 	"Please wait while we load your organisation sign-in page...": [
 		"Παρακαλούμε περιμένετε μέχρι να φορτώσουμε τη σελίδα σύνδεσης του οργανισμού σας..."
@@ -2857,11 +3795,20 @@
 	"Press the shortcut and then press ENTER. Or, press BACKSPACE to clear the shortcut.": [
 		"Πατήστε τη συντόμευση και, στη συνέχεια, πατήστε το πλήκτρο ENTER. Εναλλακτικά, πατήστε το πλήκτρο BACKSPACE για να καταργήσετε τη συντόμευση."
 	],
+	"Press to dismiss.": [
+		""
+	],
 	"Press to set the decryption password.": [
 		"Πατήστε για να ορίσετε τον κωδικό αποκρυπτογράφησης."
 	],
+	"previous": [
+		"προηγούμενη"
+	],
 	"Previous match": [
 		"Προηγούμενη αντιστοίχιση"
+	],
+	"Previous versions": [
+		"Προηγούμενες εκδόσεις"
 	],
 	"Previous versions of this note": [
 		"Προηγούμενες εκδόσεις αυτής της σημείωσης"
@@ -2893,11 +3840,17 @@
 	"Processing": [
 		"Επεξεργασία"
 	],
+	"Processing photo...": [
+		"Επεξεργασία φωτογραφίας..."
+	],
 	"Profile": [
 		"Προφίλ"
 	],
 	"Profile name": [
 		"Όνομα προφίλ"
+	],
+	"Profile name cannot be empty": [
+		"Το όνομα προφίλ δεν μπορεί να είναι κενό"
 	],
 	"Profile name:": [
 		"Όνομα προφιλ:"
@@ -2907,6 +3860,9 @@
 	],
 	"Profiles": [
 		"Προφιλ"
+	],
+	"Promote to note": [
+		"Μετατροπή σε σημείωση"
 	],
 	"Properties": [
 		"Ιδιότητες"
@@ -2920,11 +3876,38 @@
 	"Proxy URL": [
 		"URL διακομιστή μεσολάβησης"
 	],
+	"Public key fingerprint mismatch. Was %s but expected %s.": [
+		""
+	],
+	"Public key fingerprint:": [
+		""
+	],
+	"Public key fingerprint: %s": [
+		""
+	],
 	"Public-private key pair:": [
 		"Ζεύγος δημόσιου-ιδιωτικού κλειδιού:"
 	],
+	"Public-private key pairs are used when sending and receiving share invitations.": [
+		""
+	],
+	"Publish Note": [
+		"Δημοσίευση σημείωσης"
+	],
+	"Publish note \"%s\" (in notebook \"%s\")?": [
+		"Δημοσίευση της σημείωσης \"%s\" (στο σημειωματάριο \"%s\");"
+	],
 	"Publish note...": [
 		"Δημοσίευση σημείωσης..."
+	],
+	"Publish notebook": [
+		"Δημοσίευση σημειωματαρίου"
+	],
+	"Publish Notebook": [
+		"Δημοσίευση Σημειωματαρίου"
+	],
+	"Publish notebook...": [
+		"Δημοσίευση σημειωματαρίου..."
 	],
 	"Publish Notes": [
 		"Δημοσίευση σημειώσεων"
@@ -2935,8 +3918,39 @@
 	"Publish/unpublish": [
 		"Δημοσίευση/αποδημοσίευση"
 	],
+	"Published": [
+		"Δημοσιευμένο"
+	],
+	"Published at URL: %s": [
+		"Δημοσιεύτηκε στη διεύθυνση URL: %s"
+	],
+	"Published attachment, not linked from a published note": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption, so that they can be viewed on the web.": [
+		""
+	],
+	"Published notes and their attachments are uploaded without encryption. Also needed to edit notebooks shared by users who don't use encryption.": [
+		""
+	],
+	"Published notes, and notebooks shared with you without end-to-end encryption, can only be uploaded unencrypted.": [
+		""
+	],
+	"Published, in a notebook that hasn't been decrypted yet": [
+		""
+	],
+	"Published, in a notebook that hasn't been downloaded yet": [
+		""
+	],
 	"Publishes a note to Joplin Server or Joplin Cloud": [
 		"Δημοσιεύει μια σημείωση στον Joplin Server ή στο Joplin Cloud"
+	],
+	"Publishing is turned off while end-to-end encryption is on: %d change wasn't uploaded.": [
+		"",
+		""
+	],
+	"QR Code": [
+		"Κωδικός QR"
 	],
 	"Quit": [
 		"Έξοδος"
@@ -2947,11 +3961,20 @@
 	"Re-download model": [
 		"Εκ νέου λήψη του μοντέλου"
 	],
+	"Re-enabled E2EE. Sync to apply changes.": [
+		""
+	],
 	"Re-encrypt data": [
 		"Επανακρυπτογράφηση δεδομένων"
 	],
+	"Re-encrypting your locked notes with the synced key. Migration is in progress...": [
+		""
+	],
 	"Re-encryption": [
 		"Επανα-κρυπτογράφηση"
+	],
+	"Re-enter password": [
+		"Εισάγετε ξανά τον κωδικό πρόσβασης"
 	],
 	"Re-upload local data to sync target": [
 		"Εκ νέου αποστολή τοπικών δεδομένων στον προορισμό για συγχρονισμό"
@@ -2959,11 +3982,29 @@
 	"Read all tags": [
 		""
 	],
+	"Read image: %s": [
+		"Ανάγνωση εικόνας: %s"
+	],
+	"Read more": [
+		"Διαβάστε περισσότερα"
+	],
 	"Read more about it": [
 		"Διαβάστε περισσότερα σχετικά με αυτό"
 	],
+	"Read note": [
+		"Ανάγνωση σημείωσης"
+	],
+	"Read note: %s": [
+		"Ανάγνωση σημείωσης: %s"
+	],
+	"Read notebooks": [
+		"Ανάγνωση σημειωματαρίων"
+	],
 	"Read time: %s min": [
 		"Χρόνος ανάγνωσης: %s min"
+	],
+	"Reading commands from standard input is only available in CLI mode.": [
+		"Η ανάγνωση εντολών από την τυπική είσοδο είναι διαθέσιμη μόνο σε λειτουργία CLI."
 	],
 	"Reading this note requires the note lock password, which has not been set up on this device yet.": [
 		""
@@ -2980,6 +4021,12 @@
 	"Recipients:": [
 		"Αποδέκτες:"
 	],
+	"Recognise text:": [
+		"Αναγνώριση κειμένου:"
+	],
+	"Recognize handwritten image": [
+		"Αναγνώριση εικόνας χειρογράφου"
+	],
 	"Recommended": [
 		"Προτεινόμενα"
 	],
@@ -2988,6 +4035,12 @@
 	],
 	"Record audio": [
 		"Εγγραφή ήχου"
+	],
+	"Recording": [
+		"Ηχογράφηση"
+	],
+	"Recording...": [
+		"Ηχογράφηση..."
 	],
 	"Redo": [
 		"Επανάληψη"
@@ -3001,8 +4054,23 @@
 	"Reject": [
 		"Απόρριψη"
 	],
+	"Rejecting share...": [
+		"Απόρριψη κοινοποίησης..."
+	],
+	"Reload": [
+		""
+	],
 	"Remove": [
 		"Κατάργηση"
+	],
+	"Remove %d tags from all notes? This cannot be undone.": [
+		"Αφαίρεση %d ετικετών από όλες τις σημειώσεις; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
+	],
+	"Remove %s": [
+		"Αφαίρεση %s"
+	],
+	"Remove %s from share": [
+		"Αφαίρεση του %s από την κοινή χρήση"
 	],
 	"Remove tag \"%s\" from all notes?": [
 		"Κατάργηση της ετικέτας \"%s\" από όλες τις σημειώσεις;"
@@ -3010,11 +4078,22 @@
 	"Remove this search from the sidebar?": [
 		"Κατάργηση αυτής της αναζήτησης από την πλευρική μπάρα;"
 	],
+	"Removed %d word": [
+		"Αφαιρέθηκε %d λέξη",
+		"Αφαιρέθηκαν %d λέξεις"
+	],
+	"Removed %s from share.": [
+		"Το %s αφαιρέθηκε από την κοινή χρήση."
+	],
+	"Removed tag: %s": [
+		"Αφαιρέθηκε η ετικέτα: %s",
+		"Αφαιρέθηκαν οι ετικέτες: %s"
+	],
 	"Rename": [
 		"Μετονομασία"
 	],
 	"Rename notebook:": [
-		"Μετονομασία σημειωματάριου:"
+		"Μετονομασία σημειωματαρίου:"
 	],
 	"Rename tag:": [
 		"Μετονομασία ετικέτας:"
@@ -3028,8 +4107,17 @@
 	"Renew token": [
 		"Ανανέωση token"
 	],
+	"Repeat password": [
+		"Επανάληψη κωδικού πρόσβασης"
+	],
+	"replace": [
+		"αντικατάσταση"
+	],
 	"Replace": [
 		"Αντικατάσταση"
+	],
+	"replace all": [
+		"αντικατάσταση όλων"
 	],
 	"Replace all": [
 		"Αντικατάσταση όλων"
@@ -3046,6 +4134,9 @@
 	"replaced match on line $": [
 		"αντικαταστάθηκε εύρημα στη γραμμή $"
 	],
+	"Replaced selection": [
+		"Η επιλογή αντικαταστάθηκε"
+	],
 	"Report an issue": [
 		"Αναφέρετε ένα πρόβλημα"
 	],
@@ -3061,10 +4152,7 @@
 	"Reports": [
 		"Αναφορές"
 	],
-	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only on-device providers can be used.": [
-		""
-	],
-	"Reset": [
+	"Required to use cloud-hosted AI models, including Joplin Cloud AI. When disabled, only providers on your own device or private network can be used.": [
 		""
 	],
 	"Reset AI token usage counters?": [
@@ -3076,8 +4164,17 @@
 	"Reset master password": [
 		"Επαναφορά κύριου κωδικού πρόσβασης"
 	],
+	"Reset password": [
+		"Επαναφορά κωδικού πρόσβασης"
+	],
+	"Reset token usage": [
+		"Επαναφορά μετρητή χρήσης token"
+	],
 	"Resize large images:": [
 		"Προσαρμογή μεγέθους μεγάλων εικόνων:"
+	],
+	"Resource not found": [
+		"Ο πόρος δεν βρέθηκε"
 	],
 	"Resources: %d.": [
 		"Πόροι: %d."
@@ -3093,6 +4190,9 @@
 	],
 	"Restore": [
 		"Επαναφορά"
+	],
+	"Restore defaults": [
+		"Επαναφορά προεπιλογών"
 	],
 	"Restore note": [
 		"Ανάκτηση σημείωσης"
@@ -3121,11 +4221,26 @@
 	"Reveal file in folder": [
 		"Αποκάλυψη αρχείου στο φάκελο"
 	],
+	"Reveal in notebook": [
+		"Εμφάνιση στο σημειωματάριο"
+	],
+	"Reverse notebook sort order": [
+		"Αντίστροφη σειρά ταξινόμησης σημειωματαρίων"
+	],
 	"Reverse sort order": [
 		"Αντίστροφη σειρά ταξινόμησης"
 	],
 	"Reverses the sorting order.": [
 		"Αντιστρέφει τη σειρά ταξινόμησης."
+	],
+	"Review key": [
+		""
+	],
+	"Review the highlighted changes below": [
+		""
+	],
+	"Revision:": [
+		"Αναθεώρηση:"
 	],
 	"Revision: %s (%s)": [
 		"Αναθεώρηση: %s (%s)"
@@ -3134,7 +4249,7 @@
 		"Πλούσιο κείμενο"
 	],
 	"Rich Text editor. Press Escape then Tab to escape focus.": [
-		"Επεξεργαστής πλούσιου κειμένου. Πατήστε Escape και στη συνέχεια Tab για να ξεφύγετε από την εστίαση."
+		"Επεξεργαστής Εμπλουτισμένου Κειμένου. Πατήστε Escape και στη συνέχεια Tab για να μετακινήσετε την εστίαση εκτός του επεξεργαστή."
 	],
 	"Run OCR": [
 		""
@@ -3163,6 +4278,12 @@
 	"Safe mode is currently active. Note rendering and all plugins are temporarily disabled.": [
 		"Η ασφαλής λειτουργία είναι ενεργή αυτήν τη στιγμή. Σημειώστε ότι η απόδοση και όλα τα πρόσθετα απενεργοποιούνται προσωρινά."
 	],
+	"Same key as last share": [
+		""
+	],
+	"Same key as last share:": [
+		""
+	],
 	"Save": [
 		"Αποθήκευση"
 	],
@@ -3183,6 +4304,12 @@
 	],
 	"Save geo-location with notes": [
 		"Αποθήκευση της γεωγραφικής τοποθεσίας μαζί με της σημειώσεις"
+	],
+	"Save geolocation?": [
+		"Αποθήκευση γεωγραφικής θέσης;"
+	],
+	"Scan notebook": [
+		"Σάρωση σημειωματαρίου"
 	],
 	"Scanned code": [
 		"Σάρωση κώδικα"
@@ -3208,8 +4335,20 @@
 	"Search in current note": [
 		"Αναζήτηση στην τρέχουσα σημείωση"
 	],
+	"Search notes, notebooks...": [
+		"Αναζήτηση σημειώσεων, σημειωματαρίων..."
+	],
+	"Search results": [
+		"Αποτελέσματα αναζήτησης"
+	],
+	"Search settings...": [
+		"Αναζήτηση ρυθμίσεων..."
+	],
 	"Search shown": [
 		"Αναζήτησή προβεβλημένων"
+	],
+	"Search tags": [
+		"Αναζήτηση ετικετών"
 	],
 	"Search...": [
 		"Αναζήτηση..."
@@ -3217,14 +4356,23 @@
 	"Search:": [
 		"Αναζήτησή:"
 	],
+	"Searched for: %s": [
+		"Έγινε αναζήτηση για: %s"
+	],
 	"Searches for the given <pattern> in all the notes.": [
 		"Αναζητά το καθορισμένο <pattern> σε όλες τις σημειώσεις."
+	],
+	"See changelog": [
+		"Προβολή ιστορικού αλλαγών"
 	],
 	"See the pre-release page for more details: %s": [
 		"Δείτε τη σελίδα προέκδοσης για περισσότερες λεπτομέρειες: %s"
 	],
 	"Select": [
 		"Επιλογή"
+	],
+	"Select a revision...": [
+		"Επιλέξτε αναθεώρηση..."
 	],
 	"Select all": [
 		"Επιλογή όλων"
@@ -3235,6 +4383,9 @@
 	"Select file...": [
 		"Επιλογή φακέλου..."
 	],
+	"Select notebook": [
+		"Επιλογή σημειωματαρίου"
+	],
 	"Select one of the other supported sync targets.": [
 		"Επιλέξτε έναν από τους άλλους υποστηριζόμενους στόχους συγχρονισμού."
 	],
@@ -3243,6 +4394,15 @@
 	],
 	"Select the type of file to be imported:": [
 		""
+	],
+	"Selected: %s": [
+		"Επιλέχθηκε: %s"
+	],
+	"Selection deleted": [
+		"Η επιλογή διαγράφηκε"
+	],
+	"Selects a notebook": [
+		"Επιλέγει ένα σημειωματάριο"
 	],
 	"Self-hosted": [
 		"Self-hosted"
@@ -3265,6 +4425,9 @@
 	"Server is running on port %d": [
 		"Ο διακομιστής εκτελείται στη θύρα %d"
 	],
+	"Set": [
+		"Έχει οριστεί"
+	],
 	"Set alarm": [
 		"Ορισμός ειδοποίησης"
 	],
@@ -3276,6 +4439,9 @@
 	],
 	"Set the password": [
 		"Ορισμός κωδικού πρόσβασης"
+	],
+	"Set up note lock": [
+		"Ρύθμιση κλειδώματος σημείωσης"
 	],
 	"Sets the property <name> of the given <note> to the given [value]. Possible properties are:\n\n%s": [
 		"Ορίζει την ιδιότητα <name> του καθορισμένου <note> στην καθορισμένη [value]. Πιθανές ιδιότητες είναι:\n\n%s"
@@ -3290,19 +4456,22 @@
 		"Μοιραστείτε ένα αντίγραφο όλων των σημειώσεων σε μία μορφή αρχείου που μπορεί να εισαχθεί στο Joplin σε έναν υπολογιστή."
 	],
 	"Share a notebook with others": [
-		"Κοινοποίηση σημειωματάριου σε άλλους"
+		"Κοινοποίηση σημειωματαρίου σε άλλους"
 	],
 	"Share from %s (%s)": [
 		"Κοινοποίηση από %s (%s)"
 	],
 	"Share Notebook": [
-		"Κοινοποίηση Σημειωματάριου"
+		"Κοινοποίηση Σημειωματαρίου"
 	],
 	"Share notebook...": [
-		"Κοινοποίηση σημειωματάριου..."
+		"Κοινοποίηση σημειωματαρίου..."
 	],
 	"Share permissions": [
 		"Κοινοποίηση αδειών"
+	],
+	"Shared": [
+		"Κοινόχρηστο"
 	],
 	"Shares": [
 		"Κοινοποιήσεις"
@@ -3316,6 +4485,9 @@
 	"Shortcuts are not available in CLI mode.": [
 		"Οι συντομεύσεις δεν είναι διαθέσιμες στη λειτουργία CLI."
 	],
+	"Show a view to review and merge the two versions of a conflicted note.": [
+		""
+	],
 	"Show advanced": [
 		"Εμφάνιση επιλογών για προχωρημένους"
 	],
@@ -3325,8 +4497,11 @@
 	"Show all": [
 		"Εμφάνιση όλων"
 	],
+	"Show all results": [
+		"Εμφάνιση όλων των αποτελεσμάτων"
+	],
 	"Show checkbox completion chart in note list": [
-		""
+		"Εμφάνιση γραφήματος ολοκληρωμένων checkbox στη λίστα σημειώσεων"
 	],
 	"Show completed to-dos": [
 		"Εμφάνιση ολοκληρωμένων υπομνήσεων"
@@ -3346,8 +4521,17 @@
 	"Show note counts": [
 		"Εμφάνιση πλήθους σημειώσεων"
 	],
+	"Show notebook options": [
+		"Εμφάνιση επιλογών σημειωματαρίου"
+	],
+	"Show password": [
+		"Εμφάνιση κωδικού πρόσβασης"
+	],
 	"Show sort order buttons": [
 		"Εμφάνιση κουμπιών σειράς ταξινόμησης"
+	],
+	"Show the AI Chat button in the note toolbar": [
+		""
 	],
 	"Show tray icon": [
 		"Εμφάνιση εικονιδίου στη γραμμή εργασιών"
@@ -3357,6 +4541,9 @@
 	],
 	"Showing all matching settings": [
 		""
+	],
+	"Shows notes for tag": [
+		"Εμφανίζει τις σημειώσεις της ετικέτας"
 	],
 	"Shrink large images before adding them to notes.": [
 		"Σμίκρυνση μεγάλων εικόνων πριν την εισαγωγή τους σε σημειώσεις."
@@ -3370,10 +4557,22 @@
 	"Sidebar": [
 		"Πλευρική μπάρα"
 	],
+	"Sign up to Joplin Cloud": [
+		"Εγγραφή στο Joplin Cloud"
+	],
+	"Signed in as:": [
+		""
+	],
 	"Size": [
 		"Μέγεθος"
 	],
+	"Size (largest first)": [
+		"Μέγεθος (το μεγαλύτερο πρώτα)"
+	],
 	"Size (smallest first)": [
+		""
+	],
+	"Skip": [
 		""
 	],
 	"Skip this version": [
@@ -3400,6 +4599,12 @@
 	"Some attachments need to be downloaded. Set the attachment download mode to \"always\" and try again.": [
 		"Απαιτείται η λήψη κάποιων συνημμένων. Επιλέξτε «πάντα» στη λειτουργία λήψης συνημμένων και προσπαθήστε ξανά."
 	],
+	"Some changes may be uploaded without end-to-end encryption.": [
+		""
+	],
+	"Some content may be missing from the note. Do you still want to share it?": [
+		""
+	],
 	"Some items cannot be decrypted.": [
 		"Ορισμένα στοιχεία δεν είναι δυνατό να αποκρυπτογραφηθούν."
 	],
@@ -3412,6 +4617,12 @@
 	"Some items could not be synchronised. Please try to synchronise them first.": [
 		"Ορισμένα στοιχεία δεν είναι δυνατό να συγχρονιστούν. Παρακαλώ αρχικά επιχειρήστε να τα συγχρονίσετε."
 	],
+	"Some notebooks were shared with you without end-to-end encryption, so your changes to them can only be uploaded unencrypted.": [
+		""
+	],
+	"Some notes are locked and this export format requires them to be unlocked. Would you like to export these notes unprotected, or export without these notes?": [
+		""
+	],
 	"Something went wrong.": [
 		""
 	],
@@ -3421,8 +4632,14 @@
 	"Sort \"%s\" in descending order": [
 		"Ταξινόμηση \"%s\" σε φθίνουσα σειρά"
 	],
+	"Sort by size": [
+		"Ταξινόμηση κατά μέγεθος"
+	],
+	"Sort by title": [
+		"Ταξινόμηση κατά τίτλο"
+	],
 	"Sort notebooks by": [
-		"Ταξινόμηση σημειωματάριων κατά"
+		"Ταξινόμηση σημειωματαρίων κατά"
 	],
 	"Sort notes by": [
 		"Ταξινόμηση σημειώσεων κατά"
@@ -3435,6 +4652,9 @@
 	],
 	"Source": [
 		"Πηγή"
+	],
+	"Source code available": [
+		"Ο πηγαίος κώδικας είναι διαθέσιμος"
 	],
 	"Source format: %s": [
 		"Μορφή προέλευσης: %s"
@@ -3459,6 +4679,9 @@
 	],
 	"Start application minimised in the tray icon": [
 		"Η εφαρμογή να ανοίγει ελαχιστοποιημένη στη γραμμή εργασιών"
+	],
+	"Start free trial": [
+		"Έναρξη δωρεάν δοκιμής"
 	],
 	"Start recording": [
 		"Έναρξη εγγραφής"
@@ -3505,8 +4728,14 @@
 	"Stop": [
 		"Διακοπή"
 	],
+	"Stop editing": [
+		"Διακοπή επεξεργασίας"
+	],
 	"Stop external editing": [
 		"Διακοπή εξωτερικής επεξεργασίας"
+	],
+	"Stop generating": [
+		"Διακοπή δημιουργίας"
 	],
 	"Storage space": [
 		"Χώρος αποθήκευσης"
@@ -3523,20 +4752,32 @@
 	"Subscript": [
 		"Δείκτης"
 	],
+	"Success": [
+		"Επιτυχία"
+	],
 	"Success! Synchronisation configuration appears to be correct.": [
 		"Επιτυχία! Οι ρυθμίσεις συγχρονισμού φαίνονται να είναι σωστές."
 	],
 	"Success! The AI provider responded:": [
 		""
 	],
+	"Suggestions": [
+		"Προτάσεις"
+	],
 	"Superscript": [
 		"Εκθέτης"
+	],
+	"Swap line down": [
+		"Μετακίνηση γραμμής προς τα κάτω"
+	],
+	"Swap line up": [
+		"Μετακίνηση γραμμής προς τα πάνω"
 	],
 	"Swap source and target": [
 		""
 	],
 	"Switch between note and to-do type": [
-		"Εναλλαγή μεταξύ σημείωσης και υπόμνησης"
+		"Εναλλαγή μεταξύ σημείωσης και εργασίας"
 	],
 	"Switch profile": [
 		"Αλλαγή προφίλ"
@@ -3544,20 +4785,38 @@
 	"Switch to back-facing camera": [
 		"Εναλλαγή στην κάμερα που βλέπει προς τα πίσω"
 	],
+	"Switch to front-facing camera": [
+		"Εναλλαγή στην μπροστινή κάμερα"
+	],
 	"Switch to note type": [
 		"Μετατροπή σε σημείωση"
 	],
 	"Switch to profile %d": [
 		"Αλλαγή στο προφίλ %d"
 	],
+	"Switch to the %s Editor": [
+		"Μετάβαση στον Επεξεργαστή %s"
+	],
+	"Switch to the legacy editor": [
+		"Μετάβαση στον παλαιό επεξεργαστή"
+	],
+	"Switch to the new editor": [
+		"Μετάβαση στον νέο επεξεργαστή"
+	],
 	"Switch to to-do type": [
-		"Μετατροπή σε υπόμνηση"
+		"Μετατροπή σε εργασία"
+	],
+	"Switched notes: %s": [
+		"Αλλαγή σημείωσης: %s"
 	],
 	"Switches to [notebook] - all further operations will happen within this notebook.": [
 		"Αλλάζει σε [notebook] - όλες οι περαιτέρω λειτουργίες θα πραγματοποιηθούν μέσα σε αυτό το σημειωματάριο."
 	],
 	"Sync as many devices as you want": [
 		"Συγχρονίστε όσες συσκευές επιθυμείτε"
+	],
+	"Sync report": [
+		"Αναφορά συγχρονισμού"
 	],
 	"Sync Status": [
 		"Κατάσταση Συγχρονισμού"
@@ -3570,6 +4829,9 @@
 	],
 	"Sync Target Upgrade": [
 		"Συγχρονισμός αναβάθμισης προορισμού"
+	],
+	"Sync target: %s": [
+		"Προορισμός συγχρονισμού: %s"
 	],
 	"Sync to provided target (defaults to sync.target config value)": [
 		"Συγχρονισμός με τον καθορισμένο προορισμό ((defaults to sync.target config value))"
@@ -3589,11 +4851,17 @@
 	"Synchronisation": [
 		"Συγχρονισμός"
 	],
+	"Synchronisation error": [
+		"Σφάλμα συγχρονισμού"
+	],
 	"Synchronisation interval": [
 		"Διάστημα συγχρονισμού"
 	],
 	"Synchronisation is already in progress.": [
 		"Ο συγχρονισμός είναι ήδη σε εξέλιξη."
+	],
+	"Synchronisation is stopped because the sync target uses a different note lock key to the one on your device.": [
+		""
 	],
 	"Synchronisation Status": [
 		"Κατάσταση Συγχρονισμού"
@@ -3604,11 +4872,32 @@
 	"Synchronisation target: %s (%s)": [
 		"Στόχος συγχρονισμού: %s (%s)"
 	],
+	"Synchronisation was stopped because a note lock key migration is required. Enable the note lock feature to migrate your locked notes.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key changed on this device during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target changed during the sync. Please synchronise again.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on the sync target has no sync migration ID.": [
+		""
+	],
+	"Synchronisation was stopped because the note lock key on this device has no sync migration ID. Please reset the note lock password.": [
+		""
+	],
+	"Synchronisation was stopped because the sync target uses a different note lock key to the one on your device. Your locked notes must be migrated to the synced key before synchronisation can continue.": [
+		""
+	],
 	"Synchronise": [
 		"Συγχρονισμός"
 	],
 	"Synchronise only over WiFi connection": [
 		"Συγχρονισμός μόνο μέσω σύνδεσης WiFi"
+	],
+	"Synchronise with Joplin Cloud": [
+		"Συγχρονισμός με το Joplin Cloud"
 	],
 	"Synchronises with remote storage.": [
 		"Συγχρονίζει με απομακρυσμένο αποθηκευτικό χώρο."
@@ -3628,8 +4917,26 @@
 	"Tab moves focus": [
 		"Η καρτέλα μετακινεί την εστίαση"
 	],
+	"Table": [
+		"Πίνακας"
+	],
+	"Table: Add column": [
+		"Πίνακας: Προσθήκη στήλης"
+	],
+	"Table: Add row": [
+		"Πίνακας: Προσθήκη γραμμής"
+	],
+	"Table: Delete column": [
+		"Πίνακας: Διαγραφή στήλης"
+	],
+	"Table: Delete row": [
+		"Πίνακας: Διαγραφή γραμμής"
+	],
 	"Tabloid": [
 		"Tabloid"
+	],
+	"Tag: %s": [
+		"Ετικέτα: %s"
 	],
 	"Tagged: %d.": [
 		"Με ετικέτα: %d."
@@ -3654,6 +4961,9 @@
 	],
 	"Teams": [
 		"Ομάδες"
+	],
+	"Test AI configuration": [
+		"Δοκιμή ρυθμίσεων AI"
 	],
 	"Text document": [
 		"Αρχείο κειμένου"
@@ -3688,6 +4998,12 @@
 	"The command \"%s\" is only available in GUI mode": [
 		"Η εντολή  \"%s\" είναι διαθέσιμη μόνο σε λειτουργία γραφικού περιβάλλοντος (GUI)"
 	],
+	"The conflict could not be resolved. The note may have been deleted or changed elsewhere.": [
+		""
+	],
+	"The default admin password has not been changed! [Change it now](%s)": [
+		"Ο προεπιλεγμένος κωδικός πρόσβασης διαχειριστή δεν έχει αλλάξει! [Αλλάξτε τον τώρα](%s)"
+	],
 	"The default admin password is insecure and has not been changed! [Change it now](%s)": [
 		"Ο προεπιλεγμένος κωδικός πρόσβασης διαχειριστή δεν είναι ασφαλής και δεν έχει αλλάξει! [Αλλάξτε τον τώρα](%s)"
 	],
@@ -3696,6 +5012,9 @@
 	],
 	"The default encryption method has been changed, you should re-encrypt your data.": [
 		"Η προεπιλεγμένη μέθοδος κρυπτογράφησης έχει αλλάξει, θα πρέπει να κρυπτογραφήσετε εκ νέου τα δεδομένα σας."
+	],
+	"The default profile has been reset.": [
+		"Έγινε επαναφορά του προεπιλεγμένου προφίλ."
 	],
 	"The editor command (may include arguments) that will be used to open a note. If none is provided it will try to auto-detect the default editor.": [
 		"Η εντολή του επεξεργαστή κειμένου (που μπορεί να περιλαμβάνει ορίσματα) θα χρησιμοποιηθεί για το άνοιγμα μιας σημείωσης. Εάν δεν δωθεί καμία, θα προσπαθήσει να ανιχνεύσει αυτόματα το προεπιλεγμένο πρόγραμμα επεξεργασίας."
@@ -3719,6 +5038,9 @@
 	"The Joplin team has vetted this plugin and it meets our standards for security and performance.": [
 		"Η ομάδα του Joplin έχει ελέγξει αυτό το πρόσθετο και πληροί τα πρότυπα ασφαλείας και επιδόσεων."
 	],
+	"The key pair format is not supported on this device. Click to regenerate it.": [
+		""
+	],
 	"The keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Τα κλειδιά με αυτά τα ID χρησιμοποιούνται για την κρυπτογράφηση ορισμένων από τα στοιχεία σας, ωστόσο η εφαρμογή δεν έχει επί του παρόντος πρόσβαση σε αυτά. Είναι πιθανό να μεταφορτωθούν τελικά μέσω συγχρονισμού."
 	],
@@ -3740,7 +5062,13 @@
 	"The master keys with these IDs are used to encrypt some of your items, however the application does not currently have access to them. It is likely they will eventually be downloaded via synchronisation.": [
 		"Τα κύρια κλειδιά με αυτά τα αναγνωριστικά (ID) χρησιμοποιούνται για την κρυπτογράφηση ορισμένων στοιχείων σας, ωστόσο η εφαρμογή δεν έχει - επί του παρόντος - πρόσβαση σε αυτά. Είναι πιθανό τελικά να ληφθούν μέσω συγχρονισμού."
 	],
+	"The master password cannot decrypt the private key. The key pair may have been replaced.": [
+		""
+	],
 	"The MCP server is disabled. Enable it in Settings → MCP.": [
+		""
+	],
+	"The migration of your locked notes has completed.": [
 		""
 	],
 	"The model identifier to use, for example gpt-4o-mini or claude-3-5-sonnet-latest.": [
@@ -3752,10 +5080,34 @@
 	"The note \"%s\" has been successfully restored to the notebook \"%s\".": [
 		"Η σημείωση \"%s\" έχει επαναφερθεί με επιτυχία στο σημειωματάριο \"%s\"."
 	],
+	"The note changed while finishing. Please try again.": [
+		""
+	],
 	"The note changed while the request was running; edits were not applied. Try again.": [
 		""
 	],
+	"The note lock cannot be changed while a migration is in progress.": [
+		""
+	],
+	"The note lock cannot be changed while your locked notes need to be migrated to the synced key.": [
+		""
+	],
+	"The note lock key migration was cancelled because the note lock feature was turned off.": [
+		""
+	],
+	"The note lock key on the sync target changed. Please try again.": [
+		""
+	],
+	"The note lock password cannot be reset while a note lock key migration is in progress.": [
+		""
+	],
 	"The note lock state cannot be changed from the command line": [
+		""
+	],
+	"The note this conflict belongs to is in the trash. Restore it to finish resolving the conflict.": [
+		""
+	],
+	"The note title \"%s\" was truncated to \"%s\" in the exported file name. Note ID: %s": [
 		""
 	],
 	"The note was successfully moved to the trash.": [
@@ -3767,6 +5119,9 @@
 	],
 	"The notebook could not be saved: %s": [
 		"Αυτό το σημειωματάριο δεν μπορεί να σωθεί: %s"
+	],
+	"The notebook title \"%s\" was truncated to \"%s\" in the exported folder name. Notebook ID: %s": [
+		""
 	],
 	"The notes have been imported: %s": [
 		"Οι σημειώσεις έχουν εισαχθεί: %s"
@@ -3783,8 +5138,17 @@
 	"The provider returned an empty response. Check that the base URL ends with /v1 and that a model is loaded.": [
 		""
 	],
+	"The public key fingerprint matches the last share invitation sent to \"%s\" from this device.": [
+		""
+	],
 	"The recipient could not be removed from the list. Please try again.\n\nThe error was: \"%s\"": [
 		"Ο παραλήπτης δεν μπόρεσε να διαγραφεί από τη λίστα. Προσπαθήστε ξανά.\n\nΤο σφάλμα ήταν: \"%s\""
+	],
+	"The resolved note was saved, but conflict cleanup did not complete. Check whether the conflict copy remains before trying again.": [
+		""
+	],
+	"The share key for \"%s\" has changed.": [
+		""
 	],
 	"The sync target cannot be changed for the following reason: %s\n\nIf the issue cannot be resolved, you may need to clear your data first by following these instructions:\n\n%s": [
 		"Ο στόχος συγχρονισμού δεν μπορεί να αλλάξει για τον εξής λόγο: %s\n\nΕάν το πρόβλημα είναι αδύνατον να επιλυθεί, ίσως χρειαστεί να διαγράψετε, αρχικά, τα δεδομένα σας ακολουθώντας τις οδηγίες:\n\n%s"
@@ -3794,6 +5158,12 @@
 	],
 	"The sync target needs to be upgraded. Press this banner to proceed.": [
 		"Ο προορισμός συγχρονισμού πρέπει να αναβαθμιστεί. Πατήστε αυτό το banner για να προχωρήσετε."
+	],
+	"The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.": [
+		""
+	],
+	"The sync target uses a different note lock key to the one on your device. Your locked notes must be re-encrypted with the synced key before synchronisation can continue. Locked notes cannot be read while they are being migrated.": [
+		""
 	],
 	"The synchronisation password is missing.": [
 		"Λείπει ο κωδικός συγχρονισμού."
@@ -3805,10 +5175,13 @@
 		"Ο προορισμός συγχρονισμού. Κάθε προορισμός συγχρονισμού μπορεί να έχει πρόσθετες παραμέτρους οι οποίες ονομάζονται ως `sync.NUM.NAME` (οι οποίες αναφέρονται παρακάτω)."
 	],
 	"The web client does not support accepting encrypted shared notebooks. Please switch to the desktop or mobile app before accepting the share.\n\nError: \"%s\"": [
-		"Το πρόγραμμα-πελάτης ιστού δεν υποστηρίζει την αποδοχή κρυπτογραφημένων κοινόχρηστων σημειωματάριων. Παρακαλούμε μεταβείτε στην εφαρμογή για υπολογιστές γραφείου ή για κινητά πριν αποδεχτείτε την κοινή χρήση.\n\nΣφάλμα: \"%s\""
+		"Το πρόγραμμα-πελάτης ιστού δεν υποστηρίζει την αποδοχή κρυπτογραφημένων κοινόχρηστων σημειωματαρίων. Παρακαλούμε μεταβείτε στην εφαρμογή για υπολογιστές γραφείου ή για κινητά πριν αποδεχτείτε την κοινή χρήση.\n\nΣφάλμα: \"%s\""
 	],
 	"The Web Clipper needs your authorisation to access your data.": [
 		"Το Web Clipper χρειάζεται την άδειά σας για να αποκτήσει πρόσβαση στα δεδομένα σας."
+	],
+	"The web clipper service cannot be enabled in this instance of Joplin.": [
+		"Η υπηρεσία Web Clipper δεν μπορεί να ενεργοποιηθεί σε αυτή την εγκατάσταση του Joplin."
 	],
 	"The web clipper service is enabled and set to auto-start.": [
 		"Η υπηρεσία web clipper είναι ενεργοποιημένη και έχει ρυθμιστεί να εκκινείται αυτόματα."
@@ -3821,6 +5194,9 @@
 	],
 	"Theme": [
 		"Θέμα"
+	],
+	"Themes, notebook sort order": [
+		"Θέματα, σειρά ταξινόμησης σημειωματαρίων"
 	],
 	"There are currently no notes. Create one by clicking on the (+) button.": [
 		"Δεν υπάρχουν προς το παρόν σημειώσεις. Δημιουργήστε μία κάνοντας κλικ στο κουμπί (+)."
@@ -3840,11 +5216,23 @@
 	"There was an error downloading this attachment:": [
 		"Παρουσιάστηκε σφάλμα κατά τη λήψη αυτού του συνημμένου:"
 	],
+	"These changes, and later changes to the same notes, will stay on this device, as they may have to be uploaded without end-to-end encryption. Other people won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. Other people in the shared notebook won't see them. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"These changes, and later changes to the same notes, will stay on this device. To upload them, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
 	"These items failed to sync, but have been marked as \"ignored\". They won't cause the sync warning to appear, but still aren't synced. To unignore, click \"retry\".": [
 		"Απέτυχε ο συγχρονισμός αυτών των στοιχείων, ωστόσο έχουν χαρακτηριστεί ως «αγνοημένα». Δεν πρόκειται να προκαλέσουν προειδοποιήσεις συγχρονισμού, αλλά θα εξακολουθήσουν να μη συγχρονίζονται. Πατήστε «Δοκιμή ξανά» για να αποχαρακτηριστούν."
 	],
 	"These items will remain on the device but will not be uploaded to the sync target. In order to find these items, either search for the title or the ID (which is displayed in brackets above).": [
 		"Αυτά τα στοιχεία θα παραμείνουν στη συσκευή, αλλά δεν θα μεταφορτωθούν στο στόχο συγχρονισμού. Για να βρείτε αυτά τα στοιχεία, αναζητήστε είτε τον τίτλο είτε το αναγνωριστικό (το οποίο εμφανίζεται στις παραπάνω παρενθέσεις)."
+	],
+	"These keys were most likely created by a newer version of Joplin. Please check that Joplin has been updated to the latest version.": [
+		""
 	],
 	"These plugins enhance the Markdown renderer with additional features. Please note that, while these features might be useful, they are not standard Markdown and thus most of them will only work in Joplin. Additionally, some of them are *incompatible* with the WYSIWYG editor. If you open a note that uses one of these plugins in that editor, you will lose the plugin formatting. It is indicated below which plugins are compatible or not with the WYSIWYG editor.": [
 		"Αυτά τα πρόσθετα βελτιώνουν τον Markdown renderer με πρόσθετες δυνατότητες. Λάβετε υπόψη ότι, παρόλο που αυτές οι δυνατότητες μπορεί να είναι χρήσιμες, δεν είναι τυπικές Markdown και επομένως οι περισσότερες από αυτές θα λειτουργούν μόνο στο Joplin. Επιπλέον, ορισμένα από αυτά είναι *ασύμβατα* με το πρόγραμμα επεξεργασίας WYSIWYG. Εάν ανοίξετε μια σημείωση που χρησιμοποιεί ένα από αυτά τα πρόσθετα σε αυτόν τον επεξεργαστή, θα χάσετε τη μορφοποίηση της προσθήκης. Υποδεικνύεται παρακάτω ποια πρόσθετα είναι συμβατά ή όχι με τον επεξεργαστή WYSIWYG."
@@ -3861,14 +5249,41 @@
 	"This authorisation token is only needed to allow third-party applications to access Joplin.": [
 		"Αυτό το token εξουσιοδότησης απαιτείται μόνο για να επιτρέπει σε εφαρμογές τρίτων να έχουν πρόσβαση στην Joplin."
 	],
+	"This backup contains notes locked with a different key. They must be updated now to use your current key, or they'll remain inaccessible and cannot be updated later. Would you like to update them?": [
+		""
+	],
+	"This cannot be done while a migration is in progress.": [
+		""
+	],
+	"This command can only be used to resolve E2EE enabled state conflicts. To enable encryption for the first time, use \"e2ee enable\".": [
+		""
+	],
+	"This conflict could not be loaded, so it cannot be saved. Reload the note and try again.": [
+		""
+	],
+	"This conflict could not be loaded, so your version is not shown. Reload the note to try again.": [
+		""
+	],
+	"This conflict note cannot be opened in an external editor.": [
+		""
+	],
+	"This device remembers a different key for \"%s\".": [
+		""
+	],
 	"This drawing may have unsaved changes.": [
 		"Ίσως υπάρχουν μη αποθηκευμένες αλλαγές στο συγκεκριμένο σχέδιο."
 	],
 	"This feature is disabled by default, you need to manually enable it by turning on the option to 'Enable handwritten transcription'.": [
 		"Αυτή η λειτουργία είναι απενεργοποιημένη από προεπιλογή, πρέπει να την ενεργοποιήσετε χειροκίνητα ενεργοποιώντας την επιλογή \"Ενεργοποίηση χειρόγραφης μεταγραφής\"."
 	],
+	"This feature is only available for PDF files.": [
+		"Αυτή η λειτουργία είναι διαθέσιμη μόνο για αρχεία PDF."
+	],
 	"This feature is only available on Joplin Cloud and Joplin Server.": [
 		"Αυτή η λειτουργία είναι διαθέσιμη μόνο στο Joplin Cloud και στον Joplin Server."
+	],
+	"This file could not be opened: %s": [
+		"Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου: %s"
 	],
 	"This image type is not supported by the recognition system.": [
 		"Αυτός ο τύπος εικόνας δεν υποστηρίζεται από το σύστημα αναγνώρισης."
@@ -3876,11 +5291,32 @@
 	"This is an advanced tool to show the attachments that are linked to your notes. Please be careful when deleting one of them as they cannot be restored afterwards.": [
 		"Πρόκειται για ένα προηγμένο εργαλείο που προβάλλει τα συνημμένα που συνδέονται με τις σημειώσεις σας. Να είστε προσεκτικοί κατά τη διαγραφή ενός από αυτά, καθώς δεν είναι δυνατή η επαναφορά τους."
 	],
+	"This is expected if the recipient recently updated Joplin or regenerated the key pair. Otherwise, someone else may be trying to receive the invitation.": [
+		""
+	],
 	"This Joplin Server Business instance is only licensed for %d user.": [
 		"",
 		""
 	],
-	"This note could not be decrypted. If it was encrypted prior to a password reset, the contents are no longer recoverable.": [
+	"This linked item cannot be displayed because the note is locked and could not be unlocked": [
+		""
+	],
+	"This linked item cannot be displayed because the note is locked. Unlock the session to view it": [
+		""
+	],
+	"This linked item has been deleted.": [
+		"Αυτό το συνδεδεμένο στοιχείο έχει διαγραφεί."
+	],
+	"This note cannot be read while a note lock key migration is in progress.": [
+		""
+	],
+	"This note cannot be updated, so the conflict was left as it is. It may be read-only, locked or encrypted.": [
+		""
+	],
+	"This note changed elsewhere while you were resolving it. Reload to see the latest changes.": [
+		""
+	],
+	"This note changed while you were resolving it. Reload to see the latest changes.": [
 		""
 	],
 	"This note could not be deleted: %s": [
@@ -3891,9 +5327,15 @@
 		"Αυτή η σημείωση δεν ήταν δυνατό να κλωνοποιηθεί: %s",
 		"Αυτό το σημειωματάριο δεν μπορεί να σωθεί: %s"
 	],
+	"This note could not be kept. It may have been deleted or changed elsewhere.": [
+		""
+	],
 	"This note could not be moved: %s": [
 		"Αυτή η σημείωση δεν ήταν δυνατόν να μετακινηθεί: %s",
 		"Αυτό το σημειωματάριο δεν μπορεί να σωθεί: %s"
+	],
+	"This note could not be unlocked. If it was locked prior to a password reset, the content is no longer recoverable.": [
+		""
 	],
 	"This note does not have geolocation information.": [
 		"Αυτή η σημείωση δεν διαθέτει πληροφορίες γεωγραφικής θέσης."
@@ -3913,11 +5355,17 @@
 	"This note is encrypted and cannot be used with AI Chat.": [
 		""
 	],
-	"This note is encrypted. Enter the note lock password to unlock encrypted notes for this session.": [
-		""
-	],
 	"This note is in HTML format. Convert it to Markdown to edit it more easily.": [
 		"Αυτό το σημείωμα είναι σε μορφή HTML. Μετατρέψτε την σε Markdown για να την επεξεργαστείτε πιο εύκολα."
+	],
+	"This note is locked. Enter your password to unlock your notes for this session.": [
+		""
+	],
+	"This note is read-only because it is locked and contained within a share. To enable editing, it must be moved outside of the share.": [
+		""
+	],
+	"This note may not be readable because it is contained within a share.": [
+		""
 	],
 	"This notebook contains Windows-specific files. For maximum compatibility, consider importing the notebook from Windows.": [
 		""
@@ -3940,6 +5388,15 @@
 	"This subfolder of the trash has no notes.": [
 		"Αυτός ο υποφάκελος του κάδου δεν περιέχει σημειώσεις."
 	],
+	"This version has a known security issue.": [
+		""
+	],
+	"This version of the plugin has been disabled by the Joplin team for security reasons.": [
+		""
+	],
+	"This whiteboard could not be loaded": [
+		"Δεν ήταν δυνατή η φόρτωση αυτού του λευκού πίνακα"
+	],
 	"This will allow Joplin to run in the background. It is recommended to enable this setting so that your notes are constantly being synchronised, thus reducing the number of conflicts.": [
 		"Αυτό θα επιτρέψει στο Joplin να τρέξει στο παρασκήνιο. Συνιστάται να ενεργοποιήσετε αυτήν τη ρύθμιση έτσι ώστε οι σημειώσεις σας να συγχρονίζονται συνεχώς, μειώνοντας έτσι τον αριθμό των διενέξεων."
 	],
@@ -3961,6 +5418,12 @@
 	"Title": [
 		"Τίτλος"
 	],
+	"Title (A-Z)": [
+		"Τίτλος (Α-Ω)"
+	],
+	"Title (Z-A)": [
+		"Τίτλος (Ω-Α)"
+	],
 	"To access your recovery codes please enter an authentication code or your password.": [
 		""
 	],
@@ -3969,6 +5432,9 @@
 	],
 	"To allow Joplin to synchronise with Joplin Cloud, please login using this URL:": [
 		"Για να επιτρέψετε στο Joplin να συγχρονιστεί με το Joplin Cloud, παρακαλώ συνδεθείτε στον ακόλουθο σύνδεσμο:"
+	],
+	"To allow Joplin to synchronise with your account, please follow these steps:": [
+		"Για να επιτρέψετε στο Joplin να συγχρονίζεται με τον λογαριασμό σας, ακολουθήστε αυτά τα βήματα:"
 	],
 	"To continue, please enter your master password below.": [
 		"Για να συνεχίσετε, παρακαλώ πληκτρολογήστε τον κύριο κωδικό πρόσβασης."
@@ -3988,6 +5454,9 @@
 	"To exit command line mode, press ESCAPE": [
 		"Για έξοδο από τη λειτουργία γραμμής εντολών, πατήστε ESCAPE"
 	],
+	"To keep both versions of the full note, click \"Keep both versions\" instead.": [
+		""
+	],
 	"To manually sort the notes, the sort order must be changed to \"%s\" in the menu \"%s\" > \"%s\"": [
 		"Για να ταξινομήσετε τις σημειώσεις χειροκίνητα, η σειρά ταξινόμησης πρέπει να αλλάξει σε \"%s\" στο μενού \"%s\" - \"%s\""
 	],
@@ -4000,17 +5469,29 @@
 	"To retry decryption of these items. Run `e2ee decrypt --retry-failed-items`": [
 		"Για να επαναλάβετε την αποκρυπτογράφηση αυτών των στοιχείων. Τρέξτε `e2ee decrypt --retry-failed-items`"
 	],
+	"To switch the profile, the app is going to restart.": [
+		"Για την αλλαγή προφίλ, η εφαρμογή θα επανεκκινηθεί."
+	],
+	"To upload them, run \"%s\". Only do this if you use published notes or unencrypted shared notebooks.": [
+		""
+	],
 	"To work correctly, the app needs the following permissions. Please enable them in your phone settings, in Apps > Joplin > Permissions": [
 		"Για να λειτουργήσει σωστά, η εφαρμογή χρειάζεται τα ακόλουθα δικαιώματα. Ενεργοποιήστε τα στις ρυθμίσεις του τηλεφώνου σας, στο Apps> Joplin> Permissions"
 	],
 	"to-do": [
-		"υπόμνηση"
+		"εργασία"
 	],
 	"To-do": [
-		"Υπόμνηση"
+		"Εργασία"
 	],
 	"to-do: %s": [
-		"υπόμνηση: %s"
+		"εργασία: %s"
+	],
+	"Toggle AI Chat": [
+		"Εναλλαγή Συνομιλίας AI"
+	],
+	"Toggle all notebooks": [
+		"Εναλλαγή όλων των σημειωματαρίων"
 	],
 	"Toggle comment": [
 		"Εναλλαγή σχολίου"
@@ -4020,6 +5501,12 @@
 	],
 	"Toggle editor layout": [
 		"Εναλλαγή διάταξης επεξεργαστή κειμένου"
+	],
+	"Toggle editor plugin": [
+		"Εναλλαγή πρόσθετου του επεξεργαστή κείμενου"
+	],
+	"Toggle editor tab key navigation": [
+		"Εναλλαγή πλοήγησης με το πλήκτρο Tab στον επεξεργαστή κειμένου"
 	],
 	"Toggle editors": [
 		"Εναλλαγή επεξεργαστή κειμένου"
@@ -4037,7 +5524,10 @@
 		"Εναλλαγή λίστας σημειώσεων"
 	],
 	"Toggle own sort order": [
-		"Εναλλαγή της δικής σας σειράς ταξινόμησης"
+		"Εναλλαγή δικής σας σειράς ταξινόμησης"
+	],
+	"Toggle plugin editor": [
+		"Εναλλαγή επεξεργαστή πρόσθετου"
 	],
 	"Toggle safe mode": [
 		"Εναλλαγή ασφαλούς λειτουργίας"
@@ -4053,6 +5543,12 @@
 	],
 	"Token has been copied to the clipboard!": [
 		"Το Token έχει αντιγραφεί στο πρόχειρο!"
+	],
+	"Tool not found: %s": [
+		"Το εργαλείο δεν βρέθηκε: %s"
+	],
+	"Toolbar": [
+		"Γραμμή εργαλείων"
 	],
 	"Tools": [
 		"Εργαλεία"
@@ -4084,6 +5580,9 @@
 	"Type a note title or part of its content to jump to it. Or type # followed by a tag name, or @ followed by a notebook name. Or type : to search for commands.": [
 		"Πληκτρολογήστε έναν τίτλο σημείωσης ή μέρος του περιεχομένου του για να μεταβείτε σε αυτόν. Ή πληκτρολογήστε # ακολουθούμενο από ένα όνομα ετικέτας ή @ ακολουθούμενο από ένα σημειωματάριο. Ή πληκτρολογίστε : για να ψάξετε για εντολές."
 	],
+	"Type a note title to search for it.": [
+		"Πληκτρολογήστε έναν τίτλο σημείωσης για να την αναζητήσετε."
+	],
 	"Type: %s.": [
 		"Τύπος: %s."
 	],
@@ -4098,6 +5597,9 @@
 	],
 	"Unable to share log data. Reason: %s": [
 		"Αδύνατη η κοινοποίηση δεδομένων αρχείου καταγραφής. Αιτία: %s"
+	],
+	"Unable to share note data. Reason: %s": [
+		"Δεν ήταν δυνατή η κοινοποίηση των δεδομένων της σημείωσης. Αιτία: %s"
 	],
 	"Unavailable on this platform": [
 		""
@@ -4126,14 +5628,35 @@
 	"Unknown item type downloaded - please upgrade Joplin to the latest version": [
 		"Ελήφθη άγνωστος τύπος στοιχείου - αναβαθμίστε το Joplin στην πιο πρόσφατη έκδοση"
 	],
+	"Unknown platform": [
+		"Άγνωστη πλατφόρμα"
+	],
+	"Unknown public key format. The key may have been created by a newer version of Joplin. Update Joplin or regenerate the key pair.": [
+		""
+	],
+	"Unknown size": [
+		"Άγνωστο μέγεθος"
+	],
 	"Unlock": [
 		""
 	],
 	"Unordered list": [
 		"Μη ταξινομημένη λίστα"
 	],
+	"Unpublish": [
+		"Αναίρεση δημοσίευσης"
+	],
+	"Unpublish \"%s\"": [
+		"Αναίρεση δημοσίευσης \"%s\""
+	],
 	"Unpublish note": [
 		"Αποδημοσίευση σημείωσης"
+	],
+	"Unpublish notebook": [
+		"Αναίρεση δημοσίευσης σημειωματαρίου"
+	],
+	"Unpublishes a note from Joplin Server or Joplin Cloud": [
+		"Αναιρεί τη δημοσίευση μιας σημείωσης από τον Joplin Server ή το Joplin Cloud"
 	],
 	"Unshare": [
 		"Κατάργηση κοινής χρήσης"
@@ -4144,20 +5667,23 @@
 	"Unshare this notebook? The recipients will no longer have access to its content.": [
 		"Διακόψτε την κοινή χρήση σε αυτό το σημειωματάριο; Οι παραλήπτες δεν θα έχουν πλέον πρόσβαση στο περιεχόμενό του."
 	],
+	"Unsupported file extension. Expected: %s": [
+		"Μη υποστηριζόμενη επέκταση αρχείου. Αναμενόμενη: %s"
+	],
 	"Unsupported image type: %s": [
 		"Μη υποστηριζόμενος τύπος εικόνας: %s"
 	],
 	"Unsupported link or message: %s": [
 		"Μη υποστηριζόμενος σύνδεσμος ή μήνυμα: %s"
 	],
+	"Unsupported link or message: %s.\nError: %s": [
+		"Μη υποστηριζόμενος σύνδεσμος ή μήνυμα: %s.\nΣφάλμα: %s"
+	],
 	"Unsupported public key format. Please check that Joplin is updated to the latest version and try again.": [
 		""
 	],
 	"Untitled": [
 		"Χωρίς τίτλο"
-	],
-	"Untitled whiteboard": [
-		""
 	],
 	"Update": [
 		"Ενημέρωση"
@@ -4168,6 +5694,12 @@
 	"Update it from Google Play": [
 		""
 	],
+	"Update it from the App Store": [
+		"Ενημερώστε το από το App Store"
+	],
+	"Update later": [
+		"Ενημέρωση αργότερα"
+	],
 	"Update profile": [
 		"Ενημέρωση προφίλ"
 	],
@@ -4177,11 +5709,17 @@
 	"Updated": [
 		"Ενημερώθηκε"
 	],
+	"Updated %s block": [
+		"Ενημερώθηκε το μπλοκ %s"
+	],
 	"updated date": [
 		"ημερομηνία ενημέρωσης"
 	],
 	"Updated local items: %d.": [
 		"Ενημερωμένα τοπικά στοιχεία: %d."
+	],
+	"Updated note": [
+		"Ενημέρωση σημείωσης"
 	],
 	"Updated remote items: %d.": [
 		"Ενημερωμένα απομακρυσμένα στοιχεία: %d."
@@ -4201,11 +5739,20 @@
 	"Upgrade": [
 		"Αναβάθμιση"
 	],
+	"Upgrade key": [
+		"Αναβάθμιση κλειδιού"
+	],
 	"Upgrade the sync target to the latest version.": [
 		"Αναβαθμίστε το στόχο συγχρονισμού στην πιο πρόσφατη έκδοση."
 	],
 	"Upgrade to 100 GB": [
 		""
+	],
+	"Upload changes to notebooks shared without encryption?": [
+		""
+	],
+	"Upload photo": [
+		"Μεταφόρτωση φωτογραφίας"
 	],
 	"URL": [
 		"URL"
@@ -4219,6 +5766,9 @@
 	"Use long list format. Format is ID, NOTE_COUNT (for notebook), DATE, TODO_CHECKED (for to-dos), TITLE": [
 		"Χρησιμοποιήστε τη μορφή μακράς λίστας. Η μορφή είναι ID, NOTE_COUNT (για σημειωματάριο), DATE, TODO_CHECKED (για υπομνήσεις), TITLE"
 	],
+	"Use own sort order": [
+		"Χρήση της δικής σας σειράς ταξινόμησης"
+	],
 	"Use spell checker": [
 		"Χρήση ορθογραφικού ελέγχου"
 	],
@@ -4227,6 +5777,12 @@
 	],
 	"Use the arrows to move the layout items. Press \"Escape\" to exit.": [
 		"Χρησιμοποιήστε τα βέλη για να μετακινήσετε τα στοιχεία διάταξης. Πατήστε \"Escape\" για έξοδο."
+	],
+	"Use the legacy Markdown editor": [
+		"Χρήση του παλαιού επεξεργαστή Markdown"
+	],
+	"Use this title": [
+		""
 	],
 	"Use this to rebuild the search index if there is a problem with search. It may take a long time depending on the number of notes.": [
 		"Χρησιμοποιήστε το για να ξαναφτιάξετε το ευρετήριο αναζήτησης, εάν υπάρχει πρόβλημα με την αναζήτηση. Μπορεί να χρειαστεί πολύς χρόνος ανάλογα με τον αριθμό των σημειώσεων."
@@ -4258,11 +5814,17 @@
 	"Vector search is unavailable on this platform (sqlite-vec extension not loaded).": [
 		""
 	],
+	"Verify public key": [
+		""
+	],
 	"Verify your identity": [
 		"Επαληθεύστε την ταυτότητα σας"
 	],
 	"View": [
 		"Προβολή"
+	],
+	"View mode": [
+		"Λειτουργία προβολής"
 	],
 	"View OCR text": [
 		"Προβολή κειμένου OCR"
@@ -4276,6 +5838,18 @@
 	"Viewer": [
 		"Παράθυρο προβολής"
 	],
+	"Viewer and Rich Text Editor font family": [
+		"Γραμματοσειρά προβολής σημείωσης και επεξεργαστή εμπλουτισμένου κειμένου"
+	],
+	"Viewer font size": [
+		"Μέγεθος γραμματοσειράς προβολής"
+	],
+	"Viewing": [
+		"Προβολή"
+	],
+	"Viewing a public key fingerprint requires a recent version of Joplin.": [
+		""
+	],
 	"Vim": [
 		"Vim"
 	],
@@ -4288,14 +5862,26 @@
 	"Voice typing...": [
 		"Φωνητική πληκτρολόγηση..."
 	],
+	"Voice typing: Glossary": [
+		"Φωνητική πληκτρολόγηση: Γλωσσάρι"
+	],
 	"Waiting for authorisation...": [
 		"Αναμονή εξουσιοδότησης…"
+	],
+	"Waiting: Notebook %s from %s": [
+		"Σε αναμονή: Σημειωματάριο %s από %s"
 	],
 	"Warning": [
 		"Προειδοποίηση"
 	],
+	"Warning:": [
+		"Προειδοποίηση:"
+	],
 	"Warning: not all resources shown for performance reasons (limit: %s).": [
 		"Προειδοποίηση: δεν εμφανίζονται όλοι οι πόροι για λόγους απόδοσης (όριο:% s)."
+	],
+	"Warning: Notes still locked with the current note lock key will become permanently unreadable. Before continuing, it is recommended to first export all notes on this device as a JEX backup, which can be imported again later if the correct password is used. Are you sure you want to continue without migrating the remaining notes?": [
+		""
 	],
 	"We have a system for reporting and removing problematic plugins.": [
 		"Διαθέτουμε μηχανισμό για αναφορά και αφαίρεση προβληματικών πρόσθετων."
@@ -4340,19 +5926,28 @@
 		"Κατά τη δημιουργία μιας νέας σημείωσης:"
 	],
 	"When creating a new to-do:": [
-		"Κατά τη δημιουργία νέας υπόμνησης:"
+		"Κατά τη δημιουργία νέας εργασίας:"
 	],
 	"When enabled, plugins and built-in features can use AI models to generate or analyse text.": [
-		""
+		"Όταν είναι ενεργή αυτή η επιλογή, τα πρόσθετα και οι ενσωματωμένες λειτουργίες μπορούν να χρησιμοποιούν μοντέλα AI για τη δημιουργία ή την ανάλυση κειμένου."
 	],
 	"When enabled, requests that the images in the note be transcribed with a higher-quality on-server transcription service. Requires sync with a copy of the desktop app.": [
 		"Όταν είναι ενεργοποιημένη, ζητά να μεταγραφούν οι εικόνες της σημείωσης με μια υπηρεσία μεταγραφής υψηλότερης ποιότητας στον διακομιστή. Απαιτεί συγχρονισμό με ένα αντίγραφο της εφαρμογής γραφείου."
 	],
 	"When enabled, tables are rendered as an interactive widget in the editor. Disable this if you prefer to edit tables as raw Markdown.": [
-		""
+		"Όταν είναι ενεργή αυτή η επιλογή, οι πίνακες εμφανίζονται ως διαδραστικό γραφικό στοιχείο στον επεξεργαστή. Απενεργοποιήστε την αν προτιμάτε να επεξεργάζεστε τους πίνακες ως απλό κώδικα Markdown."
 	],
 	"When enabled, the application will scan your attachments and extract the text from it. This will allow you to search for text in these attachments.": [
 		"Αν είναι ενεργοποιημένο, η εφαρμογή θα σαρώσει τα συνημμένα σας και θα εξάγει το κείμενο από αυτά. Έτσι, θα έχετε τη δυνατότητα να αναζητήσετε κείμενο μέσα στα συνημμένα."
+	],
+	"When sections remain, only blue sections are retained, while any remaining yellow sections which have not been accepted will be discarded upon completion. Click \"Finish\" to complete resolution.": [
+		""
+	],
+	"When the same note is edited on two devices, changes made to different lines are usually merged automatically. In rare cases, automatic merging may result in duplicated content or formatting changes": [
+		""
+	],
+	"Will be uploaded on the next sync": [
+		""
 	],
 	"Window unresponsive.": [
 		"Το παράθυρο δεν αποκρίνεται."
@@ -4365,6 +5960,9 @@
 	],
 	"Y": [
 		"Ν"
+	],
+	"Yellow section - content from your version on this device. Click \"Use my version\" to keep it.": [
+		""
 	],
 	"yes": [
 		"ναι"
@@ -4387,6 +5985,12 @@
 	"You are running the Intel version of Joplin on an Apple Silicon processor. Download the Apple Silicon one for better performance.": [
 		"Εκτελείτε την έκδοση Intel του Joplin σε επεξεργαστή Apple Silicon. Κατεβάστε την έκδοση Apple Silicon για καλύτερες επιδόσεις."
 	],
+	"You can synchronise your notes using Joplin Cloud, which also gives access to Joplin-specific features such as publishing notes or collaborating on notebooks with others.": [
+		"Μπορείτε να συγχρονίζετε τις σημειώσεις σας μέσω του Joplin Cloud, το οποίο δίνει επίσης πρόσβαση σε ειδικές λειτουργίες του Joplin, όπως η δημοσίευση σημειώσεων ή η συνεργασία με άλλους σε σημειωματάρια."
+	],
+	"You confirmed on this device that this fingerprint matches what's shown in %s's app.": [
+		""
+	],
 	"You currently have no notebooks.": [
 		"Αυτή τη στιγμή δεν υπάρχουν σημειωματάρια."
 	],
@@ -4408,6 +6012,9 @@
 	"You were unable to connect to Joplin Cloud. Please check your credentials and try again. Error:": [
 		"Υπήρξε σφάλμα στη ρύθμιση του λογαριασμού σας στο Joplin Cloud. Παρακαλούμε επαληθεύστε το email και τον κωδικό πρόσβασης και δοκιμάστε ξανά. Το σφάλμα ήταν:"
 	],
+	"You're reviewing changes between your copy of this note and the latest synced version. Some changes may have been merged automatically.": [
+		""
+	],
 	"Your account doesn't have access to this feature": [
 		"Ο λογαριασμός σας δεν διαθέτει πρόσβαση σε αυτήν την λειτουργία"
 	],
@@ -4424,6 +6031,12 @@
 		""
 	],
 	"Your note will be sent to the configured AI provider (%s).": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, enable \"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > Synchronisation.": [
+		""
+	],
+	"Your notes are protected by end-to-end encryption. To publish notes, run \"%s\".": [
 		""
 	],
 	"Your password is needed to decrypt some of your data.": [

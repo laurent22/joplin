@@ -4,7 +4,7 @@ import { reg } from '@joplin/lib/registry';
 import BasePlatformImplementation, { Joplin } from '@joplin/lib/services/plugins/BasePlatformImplementation';
 import { CreateFromPdfOptions, Implementation as ImagingImplementation } from '@joplin/lib/services/plugins/api/JoplinImaging';
 import { _ } from '@joplin/lib/locale';
-import shim from '@joplin/lib/shim';
+import shim, { ClipboardApi } from '@joplin/lib/shim';
 import Clipboard from '@react-native-clipboard/clipboard';
 
 
@@ -90,23 +90,43 @@ export default class PlatformImplementation extends BasePlatformImplementation {
 	}
 
 	public get clipboard() {
+		const baseApi = {
+			readHTML: () => { throw new Error('Not available on mobile'); },
+			writeImage: () => { throw new Error('Not available on mobile'); },
+		};
+
 		// Deny access to the clipboard on iOS, as per AppStore guidelines
 		// (as of March 2024).
 		if (shim.mobilePlatform() === 'ios') {
-			return {
-				readText: () => {
-					throw new Error('Not available on iOS');
-				},
-				writeText: () => {
-					throw new Error('Not available on iOS');
-				},
-				availableFormats: (): string[] => [],
+			const onUnavailable = () => {
+				throw new Error('Not available on iOS');
 			};
+			return {
+				...baseApi,
+				readText: onUnavailable,
+				writeText: onUnavailable,
+				read: onUnavailable,
+				write: onUnavailable,
+				availableFormats: async () => [],
+			} satisfies ClipboardApi;
 		}
+
 		return {
-			readText: () => Clipboard.getString(),
-			writeText: (text: string) => Clipboard.setString(text),
-			availableFormats: () => ['text/plain'],
-		};
+			...baseApi,
+			readText: async () => Clipboard.getString(),
+			writeText: async (text: string) => Clipboard.setString(text),
+			read: async () => {
+				return {
+					text: await Clipboard.getString(),
+					image: undefined,
+					formats: ['text/plain'],
+				};
+			},
+			write: async ({ text }) => {
+				if (text === undefined) throw new Error('Only text can be written on mobile');
+				return Clipboard.setString(text);
+			},
+			availableFormats: async () => ['text/plain'],
+		} satisfies ClipboardApi;
 	}
 }

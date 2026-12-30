@@ -2,10 +2,10 @@ import * as React from 'react';
 import { connect } from 'react-redux';
 import { AppState } from '../app.reducer';
 import { _ } from '@joplin/lib/locale';
-import { clipboard } from 'electron';
 import Button from './Button/Button';
 import { accountTypeToString } from '@joplin/lib/utils/joplinCloud/types';
 import bridge from '../services/bridge';
+import shim from '@joplin/lib/shim';
 
 type JoplinCloudConfigScreenProps = {
 	inboxEmail: string;
@@ -16,7 +16,7 @@ type JoplinCloudConfigScreenProps = {
 
 const JoplinCloudConfigScreen = (props: JoplinCloudConfigScreenProps) => {
 	const copyToClipboard = () => {
-		clipboard.writeText(props.inboxEmail);
+		void shim.clipboard.writeText(props.inboxEmail);
 	};
 
 	const isEmailToNoteAvailableInAccount = props.joplinCloudAccountType !== 1;

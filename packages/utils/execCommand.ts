@@ -12,6 +12,7 @@ interface ExecCommandOptions {
 	detached?: boolean;
 	// Number of times to retry the command if it fails. 0 (the default) means no retry.
 	retryCount?: number;
+	timeout?: number;
 }
 
 export default async (command: string | string[], options: ExecCommandOptions | null = null): Promise<string> => {
@@ -49,7 +50,7 @@ export default async (command: string | string[], options: ExecCommandOptions | 
 		const executableName = args[0];
 		args.splice(0, 1);
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Workaround for type definition conflicts. Expo currently overrides NodeJs.ProcessEnv, making NODE_ENV required. This changes the type of the "env" argument to execa.
-		const promise = execa(executableName, args, { env: options.env as any });
+		const promise = execa(executableName, args, { env: options.env as any, timeout: options.timeout });
 		if (options.showStdout && promise.stdout) promise.stdout.pipe(process.stdout);
 		if (options.showStderr && promise.stderr) promise.stderr.pipe(process.stderr);
 		const result = await promise;

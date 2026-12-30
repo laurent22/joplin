@@ -1,7 +1,7 @@
 import ElectronAppWrapper from './ElectronAppWrapper';
-import shim, { MessageBoxType } from '@joplin/lib/shim';
+import shim, { ClipboardData, ClipboardReadOptions, ClipboardReadResult, MessageBoxType } from '@joplin/lib/shim';
 import { _, setLocale } from '@joplin/lib/locale';
-import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut } from 'electron';
+import { BrowserWindow, nativeTheme, nativeImage, shell, dialog, MessageBoxSyncOptions, safeStorage, Menu, MenuItemConstructorOptions, MenuItem, BrowserWindowConstructorOptions, FileFilter, SaveDialogOptions, globalShortcut, clipboard, Data as ElectronClipboardData } from 'electron';
 import { dirname, toSystemSlashes } from '@joplin/lib/path-utils';
 import { fileUriToPath } from '@joplin/utils/url';
 import { urlDecode } from '@joplin/lib/string-utils';
@@ -34,6 +34,11 @@ type OnAllowedExtensionsChange = (newExtensions: string[])=> void;
 interface MessageDialogOptions extends Omit<MessageBoxSyncOptions, 'message'> {
 	message?: string;
 }
+
+// Blobs are lost over @electron/remote's IPC, but Uint8Arrays survive
+type BlobLike = { array: Uint8Array<ArrayBuffer>; type: string };
+type SerializedClipboardData = Omit<ClipboardData, 'image'> & { image?: BlobLike };
+type SerializedClipboardReadResult = Omit<ClipboardReadResult, 'image'> & { image?: BlobLike };
 
 export class Bridge {
 
@@ -694,6 +699,28 @@ export class Bridge {
 
 		getSelectedStorageBackend() {
 			return safeStorage.getSelectedStorageBackend();
+		},
+	};
+
+	public clipboardApi = {
+		write: async ({ text, html, image }: SerializedClipboardData) => {
+			const data: ElectronClipboardData = {};
+			if (text !== undefined) data.text = text;
+			if (html !== undefined) data.html = html;
+			if (image) data.image = nativeImage.createFromBuffer(Buffer.from(image.array));
+			if (!Object.keys(data).length) return;
+
+			clipboard.write(data);
+		},
+		read: async (options: ClipboardReadOptions) => {
+			const image = options.image ? clipboard.readImage() : null;
+			const result: SerializedClipboardReadResult = {
+				formats: clipboard.availableFormats(),
+				text: options.text ? clipboard.readText() : undefined,
+				html: options.html ? clipboard.readHTML() : undefined,
+				image: image && !image.isEmpty() ? { array: new Uint8Array(image.toPNG()), type: 'image/png' } : undefined,
+			};
+			return result;
 		},
 	};
 }

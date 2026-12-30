@@ -133,6 +133,48 @@ describe('shares.link', () => {
 		await expectHttpError(async () => getShareContent(share.id), ErrorForbidden.httpCode);
 	});
 
+	test('should not display an encrypted note', async () => {
+		const { session } = await createUserAndSession();
+
+		const noteItem = await createNote(session.id, {
+			title: 'Encrypted',
+			body: '',
+			// Encrypted notes have markup_language=0
+			markup_language: 0,
+
+			encryption_applied: 1,
+			encryption_cipher_text: 'JED01ciphertext',
+		});
+
+		const share = await postApi<Share>(session.id, 'shares', {
+			type: ShareType.Note,
+			note_id: noteItem.jop_id,
+		});
+
+		await expectHttpError(async () => await getShareContent(share.id), ErrorNotFound.httpCode);
+	});
+
+	test('should not serve an encrypted resource linked from a decrypted note', async () => {
+		const { session } = await createUserAndSession();
+
+		const resource = await createResource(session.id, {
+			id: '000000000000000000000000000000E1',
+			encryption_applied: 1,
+			encryption_cipher_text: 'JED01ciphertext',
+		}, 'JED01ciphertext');
+
+		const noteItem = await createNote(session.id, {
+			body: `[](:/${resource.jop_id})`,
+		});
+
+		const share = await postApi<Share>(session.id, 'shares', {
+			type: ShareType.Note,
+			note_id: noteItem.jop_id,
+		});
+
+		await expectHttpError(async () => getShareContent(share.id, { resource_id: resource.jop_id }), ErrorNotFound.httpCode);
+	});
+
 	test('should load plugins', async () => {
 		const { session } = await createUserAndSession();
 
@@ -247,6 +289,34 @@ describe('shares.link', () => {
 		await expectNotThrow(async () => getShareContent(share.id, { note_id: '00000000000000000000000000000001' }));
 		await expectHttpError(async () => getShareContent(share.id, { note_id: '000000000000000000000000000000C5' }), ErrorNotFound.httpCode);
 		await expectHttpError(async () => getShareContent(share.id, { note_id: '000000000000000000000000000000E2' }), ErrorNotFound.httpCode);
+	});
+
+	test('should not render a linked resource through note_id', async () => {
+		const { session } = await createUserAndSession();
+
+		const resource = await createResource(session.id, {
+			id: '000000000000000000000000000000E1',
+			title: '<img src=x onerror=alert(1)>',
+			mime: 'text/html',
+			file_extension: 'html',
+		}, '<script>alert(1)</script>');
+
+		const rootNote = await createNote(session.id, {
+			id: '00000000000000000000000000000001',
+			body: `[file](:/${resource.jop_id})`,
+		});
+
+		const share = await postApi<Share>(session.id, 'shares', {
+			type: ShareType.Note,
+			note_id: rootNote.jop_id,
+			recursive: 1,
+		});
+
+		await expectHttpError(async () => getShareContent(share.id, { note_id: resource.jop_id }), ErrorNotFound.httpCode);
+
+		const context = await getShareResponse(share.id, { resource_id: resource.jop_id });
+		expect(context.response.get('Content-Type')).toBe('application/octet-stream');
+		expect(context.response.get('Content-Security-Policy')).toContain('sandbox');
 	});
 
 	test('should stop serving a note published by a participant once they are removed from the shared notebook', async () => {
