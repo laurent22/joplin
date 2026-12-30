@@ -6,6 +6,7 @@ import { withWarningSilenced } from '@joplin/lib/testing/test-utils';
 import { createNanoForInboxEmail } from '@joplin/lib/uuid';
 import { ModelType } from '@joplin/lib/BaseModel';
 import { resourceBlobPath } from '../utils/joplinUtils';
+import UserItemModel from './UserItemModel';
 import StorageDriverDatabase from './items/storage/StorageDriverDatabase';
 import Logger, { LogLevel } from '@joplin/utils/Logger';
 
@@ -650,5 +651,33 @@ describe('ShareModel', () => {
 
 		expect(await models().keyValue().value('ShareService::latestProcessedChange')).toBe(allChanges.items[0].id);
 		expect(await models().keyValue().value('ShareService::latestProcessedCounter')).toBe(allChanges.counter);
+	});
+
+	test('should not try to add items to users who already have them when a user joins a share', async () => {
+		const { user: user1, session: session1 } = await createUserAndSession(1);
+		const { user: user2, session: session2 } = await createUserAndSession(2);
+		const { user: user3 } = await createUserAndSession(3);
+
+		const { share } = await shareFolderWithUser(session1.id, session2.id, '000000000000000000000000000000F1', [
+			{
+				id: '000000000000000000000000000000F1',
+				children: [{ id: '00000000000000000000000000000001' }],
+			},
+		]);
+		await models().share().updateSharedItems3();
+
+		await inviteUserToShare(share, session1.id, user3.email);
+
+		const addSpy = jest.spyOn(UserItemModel.prototype, 'add');
+		try {
+			await models().share().updateSharedItems3();
+			expect(addSpy).not.toHaveBeenCalled();
+		} finally {
+			addSpy.mockRestore();
+		}
+
+		for (const user of [user1, user2, user3]) {
+			expect(await models().userItem().byShareAndUserId(share.id, user.id)).toHaveLength(2);
+		}
 	});
 });

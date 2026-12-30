@@ -230,6 +230,16 @@ export default class ShareModel extends BaseModel<Share> {
 			}
 		};
 
+		// Users who already have the item are skipped because in PostgreSQL each insert that fails within the transaction
+		// holds a lock until the end of it. With many of them it fails with "out of shared memory".
+		const addMissingUserItems = async (shareUserIds: Uuid[], itemId: Uuid) => {
+			const userItems = await this.models().userItem().byItemIds([itemId]);
+			const existingUserIds = new Set(userItems.map(ui => ui.user_id));
+			for (const shareUserId of shareUserIds) {
+				if (!existingUserIds.has(shareUserId)) await addUserItem(shareUserId, itemId);
+			}
+		};
+
 		const removeUserItem = async (shareUserId: Uuid, itemId: Uuid) => {
 			try {
 				await this.models().userItem().remove(shareUserId, itemId);
@@ -267,12 +277,7 @@ export default class ShareModel extends BaseModel<Share> {
 			perfTimer.push('handleCreated');
 
 			const shareUserIds = await this.allShareUserIds(share);
-			for (const shareUserId of shareUserIds) {
-				const hasCreationEvent = changes.some(change => change.user_id === shareUserId);
-				if (hasCreationEvent) continue;
-
-				await addUserItem(shareUserId, item.id);
-			}
+			await addMissingUserItems(shareUserIds.filter(id => !changes.some(change => change.user_id === id)), item.id);
 
 			perfTimer.pop();
 		};
@@ -305,10 +310,7 @@ export default class ShareModel extends BaseModel<Share> {
 
 				if (share) {
 					const shareUserIds = await this.allShareUserIds(share);
-					for (const shareUserId of shareUserIds) {
-						if (shareUserId === change.user_id) continue;
-						await addUserItem(shareUserId, item.id);
-					}
+					await addMissingUserItems(shareUserIds.filter(id => id !== change.user_id), item.id);
 				}
 
 				// The owner losing access is expected when a recipient moves the item out of the share: handleDeleted then
