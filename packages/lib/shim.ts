@@ -42,8 +42,6 @@ export interface FetchOptions {
 	agent?: unknown;
 	signal?: AbortSignal;
 	maxRetry?: number;
-	// Not supported on mobile
-	timeout?: number;
 }
 
 interface AttachFileToNoteOptions {

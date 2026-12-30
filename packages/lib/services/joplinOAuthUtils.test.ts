@@ -1,12 +1,13 @@
 import Setting from '../models/Setting';
 import SyncTargetRegistry from '../SyncTargetRegistry';
 import { encryptionService, mockFetch, setupDatabase, switchClient, withWarningSilenced } from '../testing/test-utils';
-import { checkIfLoginWasSuccessful, completePendingAuthentication, fetchLoginUrl } from './joplinOAuthUtils';
+import { checkIfLoginWasSuccessful, completePendingAuthentication, fetchLoginUrl, isTemporaryLoginError } from './joplinOAuthUtils';
 import { reg } from '../registry';
 import SyncTargetJoplinServer from '../SyncTargetJoplinServer';
 import ShareService from './share/ShareService';
 import { createStore } from 'redux';
 import reducer, { defaultState } from '../reducer';
+import createLocalhostServer from '../testing/createLocalhostServer';
 import { ShareUserStatus } from './share/reducer';
 
 // Mocks a server that authorizes all logins and creates a new application for each
@@ -96,6 +97,35 @@ describe('joplinOAuthUtils', () => {
 			reset();
 		}
 		expect(Setting.value('sync.target')).toBe(syncTargetId);
+	});
+
+	it.each([
+		{ status: 429, temporary: true },
+		{ status: 503, temporary: true },
+		{ status: 400, temporary: false },
+		{ status: 404, temporary: false },
+		// 500 errors are used by Joplin Server for any error with an unknown code
+		{ status: 500, temporary: false },
+	])('should throw an error that indicates whether to keep polling (status: $status)', async ({ status, temporary }) => {
+		const { reset } = mockFetch(() => new Response('Test error', { status }));
+		let error;
+		try {
+			await checkIfLoginWasSuccessful({ apiBaseUrl: 'http://localhost:1235', applicationAuthId: 'test-id', syncTarget: 9 });
+		} catch (e) {
+			error = e;
+		} finally {
+			reset();
+		}
+
+		expect(error).toMatchObject({ code: status });
+		expect(isTemporaryLoginError(error)).toBe(temporary);
+	});
+
+	it('should stop waiting for an unresponsive server after the timeout', async () => {
+		await using server = await createLocalhostServer(() => { /* Never respond */ }, { https: false });
+		await expect(checkIfLoginWasSuccessful({
+			apiBaseUrl: server.baseUrl, applicationAuthId: 'test-id', syncTarget: 9, timeout: 50,
+		})).rejects.toThrow(/abort/i);
 	});
 
 	it('should replace the previous session when logging in again', async () => {

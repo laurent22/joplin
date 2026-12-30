@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { _ } from '@joplin/lib/locale';
 import { themeStyle } from '../global-style';
 import { AppState } from '../../utils/types';
-import { generateApplicationConfirmUrl, reducer, checkIfLoginWasSuccessful, saveApplicationAuthId, defaultState, assertIsJoplinOAuthSyncTarget, fetchLoginUrl, normalizeBaseUrl, generateAppId, isValidBaseUrl, openSyncSettings, failedToDetermineLoginUrlMessage } from '@joplin/lib/services/joplinOAuthUtils';
+import { generateApplicationConfirmUrl, reducer, checkIfLoginWasSuccessful, isTemporaryLoginError, saveApplicationAuthId, defaultState, assertIsJoplinOAuthSyncTarget, fetchLoginUrl, normalizeBaseUrl, generateAppId, isValidBaseUrl, openSyncSettings, failedToDetermineLoginUrlMessage } from '@joplin/lib/services/joplinOAuthUtils';
 import { Button } from 'react-native-paper';
 import createRootStyle from '../../utils/createRootStyle';
 import ScreenHeader from '../ScreenHeader';
@@ -109,6 +109,11 @@ const JoplinOAuthScreenComponent = (props: Props) => {
 					void reg.scheduleSync(0);
 				}
 			} catch (error) {
+				if (isTemporaryLoginError(error)) {
+					logger.warn('Could not check the login status. Trying again...', error);
+					return;
+				}
+
 				logger.error(error);
 				dispatch({ type: 'ERROR', payload: error.message });
 				clearInterval(interval);

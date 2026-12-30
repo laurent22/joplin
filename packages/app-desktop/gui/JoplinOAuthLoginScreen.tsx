@@ -4,7 +4,7 @@ import ButtonBar from './ConfigScreen/ButtonBar';
 import { _ } from '@joplin/lib/locale';
 import Button, { ButtonLevel } from './Button/Button';
 import { Dispatch } from 'redux';
-import { reducer, defaultState, generateApplicationConfirmUrl, checkIfLoginWasSuccessful, saveApplicationAuthId, isJoplinOAuthSyncTarget, assertIsJoplinOAuthSyncTarget, Action, fetchLoginUrl, normalizeBaseUrl, generateAppId, isValidBaseUrl, openSyncSettings, failedToDetermineLoginUrlMessage } from '@joplin/lib/services/joplinOAuthUtils';
+import { reducer, defaultState, generateApplicationConfirmUrl, checkIfLoginWasSuccessful, isTemporaryLoginError, saveApplicationAuthId, isJoplinOAuthSyncTarget, assertIsJoplinOAuthSyncTarget, Action, fetchLoginUrl, normalizeBaseUrl, generateAppId, isValidBaseUrl, openSyncSettings, failedToDetermineLoginUrlMessage } from '@joplin/lib/services/joplinOAuthUtils';
 import { AppState } from '../app.reducer';
 import Logger from '@joplin/utils/Logger';
 import { reg } from '@joplin/lib/registry';
@@ -54,6 +54,11 @@ const JoplinOAuthScreenComponent = (props: Props) => {
 					void reg.scheduleSync(0);
 				}
 			} catch (error) {
+				if (isTemporaryLoginError(error)) {
+					logger.warn('Could not check the login status. Trying again...', error);
+					return;
+				}
+
 				logger.error(error);
 				dispatch({ type: 'ERROR', payload: error.message });
 				clearInterval(interval);

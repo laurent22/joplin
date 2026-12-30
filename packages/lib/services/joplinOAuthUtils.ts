@@ -14,7 +14,7 @@ import { Second } from '@joplin/utils/time';
 import { substrWithEllipsis } from '../string-utils';
 import { PendingAuthData } from '../models/settings/builtInMetadata';
 import JoplinServerApi from '../JoplinServerApi';
-import JoplinError from '../JoplinError';
+import JoplinError, { JoplinErrorCode } from '../JoplinError';
 
 const logger = Logger.create('joplinCloudUtils');
 
@@ -210,6 +210,21 @@ interface CheckIfLoginWasSuccessfulOptions {
 	timeout?: number;
 }
 
+// Returns true if polling for a login should continue after "error". HTTP errors from
+// checkIfLoginWasSuccessful have the response's status as their code.
+export const isTemporaryLoginError = (error: Error & { code?: JoplinErrorCode }) => {
+	if (
+		error.code === 429 // rate limiting
+		// Don't retry all 500 errors: 500 errors usually won't be fixed after a single retry
+		|| error.code === 502 // bad gateway
+		|| error.code === 503 // temporarily unavailable
+		|| error.code === 504 // gateway timeout
+	) {
+		return true;
+	}
+	return false;
+};
+
 // We have isWaitingResponse inside the function to avoid any state from lingering
 // after an error occurs. E.g.: if the function would throw an error while isWaitingResponse
 // was set to true the next time we call the function the value would still be true.
@@ -223,27 +238,34 @@ export const checkIfLoginWasSuccessful = async ({ apiBaseUrl, applicationAuthId,
 		isWaitingResponse = true;
 
 		const applicationsUrl = `${normalizeBaseUrl(apiBaseUrl)}/api/application_auth/${applicationAuthId}`;
-		const response = await shim.fetch(applicationsUrl, {
-			headers: {
-				'X-JOPLIN-CUSTOM-API-KEY': syncTarget === 10 ? Setting.value('sync.10.apiKey') : '',
-				'User-Agent': getUserAgent(),
-			},
-			timeout,
-			maxRetry: 0,
-		});
-		if (response.status === 403) { // Not authorized yet
-			isWaitingResponse = false;
-			return undefined;
+		const abortController = new AbortController();
+		const timeoutId = timeout ? shim.setTimeout(() => abortController.abort(), timeout) : null;
+		let jsonBody;
+		try {
+			const response = await shim.fetch(applicationsUrl, {
+				headers: {
+					'X-JOPLIN-CUSTOM-API-KEY': syncTarget === 10 ? Setting.value('sync.10.apiKey') : '',
+					'User-Agent': getUserAgent(),
+				},
+				signal: abortController.signal,
+				maxRetry: 0,
+			});
+			if (response.status === 403) { // Not authorized yet
+				isWaitingResponse = false;
+				return undefined;
+			}
+
+			if (!response.ok) {
+				isWaitingResponse = false;
+				throw new JoplinError(`Connection check failed (${response.status}): ${await response.text()}`, response.status);
+			}
+
+			jsonBody = await response.json();
+		} finally {
+			if (timeoutId) shim.clearTimeout(timeoutId);
 		}
 
-		if (!response.ok) {
-			isWaitingResponse = false;
-			throw new Error(`Connection check failed (${response.status}): ${await response.text()}`);
-		}
-
-		const jsonBody = await response.json();
-
-		if (!response.ok || jsonBody.status !== 'finished') {
+		if (jsonBody.status !== 'finished') {
 			isWaitingResponse = false;
 			return undefined;
 		}
