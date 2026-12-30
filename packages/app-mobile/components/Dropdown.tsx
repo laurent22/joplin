@@ -3,6 +3,7 @@ import { TouchableOpacity, TouchableWithoutFeedback, Text, Modal, View, LayoutRe
 import { ReactElement, useCallback, useMemo, useRef, useState } from 'react';
 import { _ } from '@joplin/lib/locale';
 import useSafeAreaPadding from '../utils/hooks/useSafeAreaPadding';
+import { useAppLocked } from './biometrics/LockableContent';
 
 type ValueType = string;
 export interface DropdownListItem {
@@ -42,6 +43,7 @@ const Dropdown: React.FC<DropdownProps> = props => {
 	const headerRef = useRef<View|null>(null);
 	const [headerLayout, setHeaderSize] = useState<LayoutRectangle>({ x: 0, y: 0, width: 0, height: 0 });
 	const [listVisible, setListVisible] = useState(false);
+	const appLocked = useAppLocked();
 
 	const headerLayoutRef = useRef(headerLayout);
 	headerLayoutRef.current = headerLayout;
@@ -169,7 +171,7 @@ const Dropdown: React.FC<DropdownProps> = props => {
 			<Modal
 				transparent={true}
 				animationType='fade'
-				visible={listVisible}
+				visible={listVisible && !appLocked}
 				onRequestClose={onCloseList}
 				supportedOrientations={['landscape', 'portrait']}
 			>
