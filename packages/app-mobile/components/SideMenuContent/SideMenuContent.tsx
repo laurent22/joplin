@@ -282,7 +282,12 @@ const SideMenuContentComponent = (props: Props) => {
 				return 'auth';
 			}
 
-			reg.logger().error('Not authenticated with sync target - please check your credentials.');
+			const error = new Error(_('Not authenticated with sync target - please check your credentials.'));
+			props.dispatch({
+				type: 'SYNC_REPORT_UPDATE',
+				report: { errors: [error] },
+			});
+			reg.logger().error(error);
 			return 'error';
 		}
 
