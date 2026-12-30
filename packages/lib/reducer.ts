@@ -1110,11 +1110,18 @@ const reducer = produce((draft: Draft<State> = defaultState, action: any) => {
 			break;
 
 		case 'NOTE_SELECT_ALL_TOGGLE': {
-			const allSelected = draft.notes.every(n => draft.selectedNoteIds.includes(n.id));
+			// Without this "Select all" would also select the notes hidden by the type filter
+			const typeFilter = draft.settings['notes.typeFilter'];
+			const visibleNotes = draft.notes.filter(n => {
+				if (typeFilter === 'note') return !n.is_todo;
+				if (typeFilter === 'todo') return !!n.is_todo;
+				return true;
+			});
+			const allSelected = visibleNotes.every(n => draft.selectedNoteIds.includes(n.id));
 			if (allSelected) {
 				draft.selectedNoteIds = [];
 			} else {
-				draft.selectedNoteIds = draft.notes.map(n => n.id);
+				draft.selectedNoteIds = visibleNotes.map(n => n.id);
 			}
 			break;
 		}
