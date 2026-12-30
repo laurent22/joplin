@@ -13,6 +13,7 @@ import { SettingsMap } from '../components/shared/config/config-shared';
 import { Second } from '@joplin/utils/time';
 import { substrWithEllipsis } from '../string-utils';
 import { PendingAuthData } from '../models/settings/builtInMetadata';
+import JoplinServerApi from '../JoplinServerApi';
 
 const logger = Logger.create('joplinCloudUtils');
 
@@ -246,7 +247,9 @@ export const checkIfLoginWasSuccessful = async ({ apiBaseUrl, applicationAuthId,
 		Setting.setValue(`sync.${syncTarget}.pendingAuthData`, null);
 
 		const fileApi = await reg.syncTarget().fileApi();
-		await fileApi.driver().api().loadSession();
+		const api: JoplinServerApi = fileApi.driver().api();
+		await api.clearSession();
+		await api.loadSession();
 		eventManager.emit(EventName.SessionEstablished);
 
 		return { success: true };
