@@ -104,6 +104,7 @@ const folderCommandToMenuItem = (commandId: string, folderIds: string|string[]) 
 
 const useOnRenderItem = (props: Props) => {
 
+	const hadFocusRef = useRef(false);
 	const pluginsRef = useRef<PluginStates>(null);
 	pluginsRef.current = props.plugins;
 	const foldersRef = useRef<FolderEntity[]>(null);
@@ -417,11 +418,15 @@ const useOnRenderItem = (props: Props) => {
 			multipleItemsSelected: props.selectedIndexes.length > 1,
 		};
 
-		const sidebarContainsFocus = props.containerRef.current?.contains(document.activeElement);
+		const sidebarContainsFocus = !!props.containerRef.current?.contains(document.activeElement);
+		if (sidebarContainsFocus) {
+			hadFocusRef.current = true;
+		}
 		// Focus moves to <body> when the previously-focused element is removed
 		// from the DOM (e.g. scrolled out of the virtualized list). We still
-		// want to restore focus to the newly-selected item in that case.
-		const focusLostFromDom = document.activeElement === document.body;
+		// want to restore focus to the newly-selected item in that case,
+		// but not on initial startup before the sidebar has ever been focused.
+		const focusLostFromDom = hadFocusRef.current && document.activeElement === document.body;
 		const focusInList = document.hasFocus() && (sidebarContainsFocus || focusLostFromDom);
 		const anchorRef = (focusInList && primarySelected) ? focusListItem : noFocusListItem;
 

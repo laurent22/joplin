@@ -116,6 +116,10 @@ class ItemList<ItemType> extends React.Component<Props<ItemType>, State> {
 		}
 
 		const currentScroll = this.offsetScroll();
+		if (currentScroll === 0 && itemIndex <= this.firstVisibleIndex) {
+			return;
+		}
+
 		let scrollTop = currentScroll;
 		if (itemIndex <= this.firstVisibleIndex) {
 			scrollTop = this.props.itemHeight * itemIndex;
