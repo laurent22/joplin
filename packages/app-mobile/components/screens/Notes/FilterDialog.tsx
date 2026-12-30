@@ -313,6 +313,16 @@ const FilterDialog: React.FC<Props> = ({ themeId, visible, folderId, showOwnSort
 		}
 	};
 
+	const onOwnSortOrderChange = (value: boolean) => {
+		updateFilters({ ownSortOrder: value });
+
+		// Without this "Show" would also change the sort order of other folders
+		if (!value && PerFolderSortOrderService.isSet(folderId)) {
+			const shared = PerFolderSortOrderService.getShared();
+			updateFilters({ sortField: shared.field, sortReverse: shared.reverse });
+		}
+	};
+
 	const noteTypes = [
 		{ id: 'all', icon: 'ionicon documents-outline', label: _('All notes') },
 		{ id: 'note', icon: 'ionicon document-text-outline', label: _('Notes') },
@@ -392,7 +402,7 @@ const FilterDialog: React.FC<Props> = ({ themeId, visible, folderId, showOwnSort
 					label={_('Use own sort order')}
 					value={filters.ownSortOrder}
 					showDivider={true}
-					onChange={value => updateFilters({ ownSortOrder: value })}
+					onChange={onOwnSortOrderChange}
 				/>}
 			</View>
 		</ScrollView>
