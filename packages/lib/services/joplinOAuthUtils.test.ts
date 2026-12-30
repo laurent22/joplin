@@ -5,6 +5,9 @@ import { checkIfLoginWasSuccessful, completePendingAuthentication, fetchLoginUrl
 import { reg } from '../registry';
 import SyncTargetJoplinServer from '../SyncTargetJoplinServer';
 import ShareService from './share/ShareService';
+import { createStore } from 'redux';
+import reducer, { defaultState } from '../reducer';
+import { ShareUserStatus } from './share/reducer';
 
 // Mocks a server that authorizes all logins and creates a new application for each
 const mockLoginServer = () => {
@@ -18,6 +21,14 @@ const mockLoginServer = () => {
 		}
 		if (request.url.endsWith('/api/sessions')) {
 			return new Response(JSON.stringify({ id: `session-${loginCount}`, user_id: `user-${loginCount}` }));
+		}
+		if (request.url.endsWith('/api/share_users')) {
+			const invitation = {
+				id: `invitation-for-${request.headers.get('X-API-AUTH')}`,
+				status: ShareUserStatus.Waiting,
+				share: { id: 'test', user: { } },
+			};
+			return new Response(JSON.stringify({ items: [invitation] }));
 		}
 		return new Response('{ "items": [] }');
 	});
@@ -95,6 +106,25 @@ describe('joplinOAuthUtils', () => {
 
 			await logInToJoplinServer('http://localhost:1235');
 			expect(await joplinServerSessionId()).toBe('session-2');
+		} finally {
+			reset();
+		}
+	});
+
+	it('should load share invitations for the new account after logging in again', async () => {
+		const { reset } = mockLoginServer();
+		try {
+			const shareService = new ShareService();
+			const testReducer = (state = defaultState, action: unknown) => reducer(state, action);
+			shareService.initialize(createStore(testReducer), encryptionService());
+
+			await logInToJoplinServer('http://localhost:1235');
+			await shareService.refreshShareInvitations();
+			expect(shareService.shareInvitations.map(i => i.id)).toEqual(['invitation-for-session-1']);
+
+			await logInToJoplinServer('http://localhost:1235');
+			await shareService.refreshShareInvitations();
+			expect(shareService.shareInvitations.map(i => i.id)).toEqual(['invitation-for-session-2']);
 		} finally {
 			reset();
 		}

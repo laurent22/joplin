@@ -45,6 +45,11 @@ export interface Session {
 	user_id: string;
 }
 
+interface CachedSession {
+	data: Session;
+	baseUrl: string;
+	username: string;
+}
 
 class JoplinApiError extends JoplinError {
 	public retryAfterSeconds?: number;
@@ -52,8 +57,7 @@ class JoplinApiError extends JoplinError {
 
 export default class JoplinServerApi {
 	private options_: Options;
-	private session_: Session;
-	private sessionBaseUrl_: string;
+	private session_: CachedSession|null = null;
 	private debugRequests_ = false;
 	private debugRequestsShowPasswords_ = false;
 
@@ -92,32 +96,43 @@ export default class JoplinServerApi {
 		const optionSession = this.options_.session();
 
 		if (optionSession) {
-			this.session_ = optionSession;
+			this.session_ = { data: optionSession, baseUrl: this.baseUrl(), username: this.options_.username() };
 			return optionSession;
 		}
 
-		// The base URL and username can change at any time. Avoid sending a session to the wrong server.
-		if (this.session_ && this.sessionBaseUrl_ === this.baseUrl()) {
-			return this.session_;
+		// The base URL and username can change at any time.
+		// Avoid sending a session to the wrong server or using it for the wrong account.
+		if (this.session_ && this.session_.baseUrl === this.baseUrl() && this.session_.username === this.options_.username()) {
+			return this.session_.data;
 		}
 		this.session_ = null;
 
 		const clientInfo = await this.getClientInfo();
 
-		if (!this.options_.username() || !this.options_.password()) {
-			return null;
-		}
+		// This function isn't async to avoid race conditions. This is to help ensure that
+		// the session URL, username, and password are consistent.
+		const fetchSessionInfo = () => {
+			const username = this.options_.username();
+			if (!username || !this.options_.password()) {
+				return null;
+			}
 
-		try {
-			this.sessionBaseUrl_ = this.baseUrl();
-			this.session_ = await this.exec_('POST', 'api/sessions', null, {
-				email: this.options_.username(),
+			const baseUrl = this.baseUrl();
+			const dataPromise: Promise<Session> = this.exec_('POST', 'api/sessions', null, {
+				email: username,
 				password: this.options_.password(),
 				apiKey: this.options_.apiKey(),
 				...clientInfo,
 			});
+			return { metadata: { username, baseUrl }, dataPromise };
+		};
 
-			return this.session_;
+		const request = fetchSessionInfo();
+		if (!request) return null;
+		try {
+			this.session_ = { ...request.metadata, data: await request.dataPromise };
+
+			return this.session_.data;
 		} catch (error) {
 			logger.error('Could not acquire session:', error.details, '\n', error);
 			throw error;
@@ -130,7 +145,7 @@ export default class JoplinServerApi {
 	}
 
 	public get userId(): string {
-		return this.session_ ? this.session_.user_id : '';
+		return this.session_ ? this.session_.data.user_id : '';
 	}
 
 	public static connectionErrorMessage(error: Error | null) {
