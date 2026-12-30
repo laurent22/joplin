@@ -63,6 +63,14 @@ describe('joplinOAuthUtils', () => {
 			expectedLoginUrl: null,
 		},
 		{
+			label: 'should send a User-Agent with the request',
+			onFetch: (request: Request) => {
+				expect(request.headers.get('User-Agent')).toContain('Joplin');
+				return new Response('', { status: 404 });
+			},
+			expectedLoginUrl: null,
+		},
+		{
 			label: 'should return the normalized URI from the web_login_base_url route',
 			onFetch: (request: Request) => {
 				if (!request.url.endsWith('/api/web_login_base_url')) {

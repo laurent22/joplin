@@ -148,7 +148,11 @@ export const fetchLoginUrl = async (syncTargetId: number, apiBaseUrl: string) =>
 	if (syncTargetId === SyncTargetRegistry.nameToId('joplinCloud')) return Setting.value('sync.10.website');
 	if (!isHttpOrHttpsUrl(apiBaseUrl)) throw new Error(_('Invalid server URL. Must start with http:// or https://.'));
 
-	const response = await shim.fetch(`${normalizeBaseUrl(apiBaseUrl)}/api/web_login_base_url`);
+	const response = await shim.fetch(`${normalizeBaseUrl(apiBaseUrl)}/api/web_login_base_url`, {
+		headers: {
+			'User-Agent': getUserAgent(),
+		},
+	});
 	if (response.status === 404) {
 		// The web_login_base_url API doesn't exist on older Joplin Server versions
 		return null;
