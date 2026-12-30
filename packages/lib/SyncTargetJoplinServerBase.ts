@@ -5,8 +5,7 @@ import JoplinServerApi, { Session } from './JoplinServerApi';
 import BaseSyncTarget from './BaseSyncTarget';
 import { FileApi } from './file-api';
 import Logger from '@joplin/utils/Logger';
-import { isValidBaseUrl, normalizeBaseUrl } from './services/joplinOAuthUtils';
-import JoplinError from './JoplinError';
+import { assertAuthorizedForPath, isValidBaseUrl } from './services/joplinOAuthUtils';
 
 const staticLogger = Logger.create('SyncTargetJoplinServer');
 
@@ -25,17 +24,8 @@ export async function newFileApi(id: number, options: FileApiOptions) {
 		userContentBaseUrl: () => options.userContentPath(),
 		username: () => options.username(),
 		password: () => {
-			const password = options.password();
-			const authorizedPath = options.authorizedForPath();
-			const authorizedForAllPaths = authorizedPath === '*';
-
-			// Guard against the case where a user changes the server URL
-			// from a trusted server to a malicious/compromised server.
-			if (!authorizedForAllPaths && normalizeBaseUrl(authorizedPath) !== normalizeBaseUrl(options.path())) {
-				throw new JoplinError('Credentials were created with a different sync URL, please sign in again', 403);
-			}
-
-			return password;
+			assertAuthorizedForPath(options.authorizedForPath(), options.path());
+			return options.password();
 		},
 		apiKey: () => options.apiKey(),
 		session: (): Session => null,

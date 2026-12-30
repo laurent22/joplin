@@ -1,6 +1,7 @@
 import { Store } from 'redux';
 import { ModelType } from '../../BaseModel';
 import JoplinServerApi from '../../JoplinServerApi';
+import { assertAuthorizedForPath } from '../joplinOAuthUtils';
 import { _ } from '../../locale';
 import Logger from '@joplin/utils/Logger';
 import Folder from '../../models/Folder';
@@ -129,7 +130,13 @@ export default class ShareService {
 			baseUrl: () => Setting.value(`sync.${syncTargetId}.path`),
 			userContentBaseUrl: () => Setting.value(`sync.${syncTargetId}.userContentPath`),
 			username: () => Setting.value(`sync.${syncTargetId}.username`),
-			password: () => Setting.value(`sync.${syncTargetId}.password`),
+			password: () => {
+				assertAuthorizedForPath(
+					Setting.value(`sync.${syncTargetId}.authorizedForPath`),
+					Setting.value(`sync.${syncTargetId}.path`),
+				);
+				return Setting.value(`sync.${syncTargetId}.password`);
+			},
 			apiKey: () => Setting.value(`sync.${syncTargetId}.apiKey`),
 			session: () => {
 				if (syncTargetId === 11) {

@@ -53,6 +53,7 @@ class JoplinApiError extends JoplinError {
 export default class JoplinServerApi {
 	private options_: Options;
 	private session_: Session;
+	private sessionBaseUrl_: string;
 	private debugRequests_ = false;
 	private debugRequestsShowPasswords_ = false;
 
@@ -95,7 +96,11 @@ export default class JoplinServerApi {
 			return optionSession;
 		}
 
-		if (this.session_) return this.session_;
+		// The base URL and username can change at any time. Avoid sending a session to the wrong server.
+		if (this.session_ && this.sessionBaseUrl_ === this.baseUrl()) {
+			return this.session_;
+		}
+		this.session_ = null;
 
 		const clientInfo = await this.getClientInfo();
 
@@ -104,6 +109,7 @@ export default class JoplinServerApi {
 		}
 
 		try {
+			this.sessionBaseUrl_ = this.baseUrl();
 			this.session_ = await this.exec_('POST', 'api/sessions', null, {
 				email: this.options_.username(),
 				password: this.options_.password(),

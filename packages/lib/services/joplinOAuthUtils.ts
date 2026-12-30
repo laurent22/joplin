@@ -14,6 +14,7 @@ import { Second } from '@joplin/utils/time';
 import { substrWithEllipsis } from '../string-utils';
 import { PendingAuthData } from '../models/settings/builtInMetadata';
 import JoplinServerApi from '../JoplinServerApi';
+import JoplinError from '../JoplinError';
 
 const logger = Logger.create('joplinCloudUtils');
 
@@ -133,6 +134,15 @@ export const hasValidBaseUrl = (id: JoplinSyncTargetId, settings: SettingsMap|nu
 };
 
 export const isValidBaseUrl = (url: string) => isHttpOrHttpsUrl(url);
+
+// Guards against credentials being sent to the wrong server (e.g. after the user
+// changes the server URL).
+export const assertAuthorizedForPath = (authorizedForPath: string, path: string) => {
+	const authorizedForAllPaths = authorizedForPath === '*';
+	if (!authorizedForAllPaths && normalizeBaseUrl(authorizedForPath) !== normalizeBaseUrl(path)) {
+		throw new JoplinError('Credentials were created with a different sync URL, please sign in again', 403);
+	}
+};
 
 export const saveApplicationAuthId = async (applicationAuthId: string, syncTarget: JoplinSyncTargetId) => {
 	Setting.setValue(`sync.${syncTarget}.pendingAuthData`, {

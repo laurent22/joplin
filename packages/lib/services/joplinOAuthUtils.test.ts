@@ -1,12 +1,45 @@
 import Setting from '../models/Setting';
 import SyncTargetRegistry from '../SyncTargetRegistry';
-import { mockFetch, setupDatabase, switchClient, withWarningSilenced } from '../testing/test-utils';
-import { completePendingAuthentication, fetchLoginUrl } from './joplinOAuthUtils';
+import { encryptionService, mockFetch, setupDatabase, switchClient, withWarningSilenced } from '../testing/test-utils';
+import { checkIfLoginWasSuccessful, completePendingAuthentication, fetchLoginUrl } from './joplinOAuthUtils';
+import { reg } from '../registry';
+import SyncTargetJoplinServer from '../SyncTargetJoplinServer';
+import ShareService from './share/ShareService';
+
+// Mocks a server that authorizes all logins and creates a new application for each
+const mockLoginServer = () => {
+	let loginCount = 0;
+	const requestUrls: string[] = [];
+	const { reset } = mockFetch(request => {
+		requestUrls.push(request.url);
+		if (request.url.includes('/api/application_auth/')) {
+			loginCount++;
+			return new Response(JSON.stringify({ status: 'finished', id: `app-${loginCount}`, password: 'test' }));
+		}
+		if (request.url.endsWith('/api/sessions')) {
+			return new Response(JSON.stringify({ id: `session-${loginCount}`, user_id: `user-${loginCount}` }));
+		}
+		return new Response('{ "items": [] }');
+	});
+	return { requestUrls, reset };
+};
+
+const logInToJoplinServer = async (apiBaseUrl: string) => {
+	Setting.setValue('sync.9.path', apiBaseUrl);
+	const result = await checkIfLoginWasSuccessful({ apiBaseUrl, applicationAuthId: 'test-id', syncTarget: 9 });
+	expect(result).toEqual({ success: true });
+};
+
+const joplinServerSessionId = async () => {
+	const fileApi = await (reg.syncTarget(9) as SyncTargetJoplinServer).fileApi();
+	return fileApi.driver().api().sessionId();
+};
 
 describe('joplinOAuthUtils', () => {
 	beforeEach(async () => {
 		await setupDatabase(0);
 		await switchClient(0);
+		reg.resetSyncTarget(9); // Joplin Server
 	});
 
 	it('should refuse to complete pending authentication if the server URL has changed', async () => {
@@ -52,6 +85,38 @@ describe('joplinOAuthUtils', () => {
 			reset();
 		}
 		expect(Setting.value('sync.target')).toBe(syncTargetId);
+	});
+
+	it('should replace the previous session when logging in again', async () => {
+		const { reset } = mockLoginServer();
+		try {
+			await logInToJoplinServer('http://localhost:1235');
+			expect(await joplinServerSessionId()).toBe('session-1');
+
+			await logInToJoplinServer('http://localhost:1235');
+			expect(await joplinServerSessionId()).toBe('session-2');
+		} finally {
+			reset();
+		}
+	});
+
+	it('should not send a session or credentials to a different server after the URL changes', async () => {
+		const { requestUrls, reset } = mockLoginServer();
+		try {
+			await logInToJoplinServer('http://localhost:1235');
+			const shareService = new ShareService();
+			shareService.initialize(null, encryptionService());
+			await shareService.loadTeamUsers('test-team', '');
+			expect(requestUrls.some(url => url.startsWith('http://localhost:1235/api/teams/'))).toBe(true);
+
+			Setting.setValue('sync.9.path', 'http://localhost:9999');
+
+			expect(await reg.syncTarget(9).isAuthenticated()).toBe(false);
+			await expect(shareService.loadTeamUsers('test-team', '')).rejects.toThrow('Credentials were created with a different sync URL');
+			expect(requestUrls.filter(url => url.startsWith('http://localhost:9999'))).toEqual([]);
+		} finally {
+			reset();
+		}
 	});
 
 	it.each([
