@@ -25,6 +25,7 @@ interface KatexTrustContext {
 	command: string;
 	url?: string;
 	protocol?: string;
+	id?: string;
 }
 
 type KatexStrict = boolean | 'error' | 'warn' | 'ignore' | ((errorCode: string, errorMsg: string)=> 'error' | 'warn' | 'ignore');
@@ -38,9 +39,14 @@ interface KatexOptions {
 
 // KaTeX's `\href` and `\url` commands accept arbitrary URLs when trust is
 // `true`, including `file://` and UNC paths that bypass Joplin's link
-// allowlist. Restrict to the same schemes accepted by htmlUtils.isAcceptedUrl
-// for regular Markdown links. https://github.com/laurent22/joplin/security
+// allowlist. Restrict them to the same schemes accepted by
+// htmlUtils.isAcceptedUrl for regular Markdown links, and restrict `\htmlId`
+// to the same character set allowed for `#anchor` links (#8286, #17254).
+// https://github.com/laurent22/joplin/security
 const isTrustedKatexContext = (context: KatexTrustContext): boolean => {
+	if (context.command === '\\htmlId') {
+		return /^[a-zA-Z0-9-]+$/.test(context.id || '');
+	}
 	if (context.command !== '\\href' && context.command !== '\\url') return false;
 	const url = (context.url || '').toLowerCase();
 	return url.startsWith('https://')
