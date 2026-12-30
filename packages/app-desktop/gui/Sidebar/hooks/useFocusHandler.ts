@@ -32,6 +32,8 @@ const useScrollToSelectionHandler = (
 	const selectedIndexRef = useRef(selectedIndex);
 	selectedIndexRef.current = selectedIndex;
 
+	const isInitialMount = useRef(true);
+
 	useEffect(() => {
 		// Skip scrolling if the selected item hasn't actually changed. When a folder is
 		// expanded or collapsed the selected item's index may shift, but its key stays
@@ -42,6 +44,13 @@ const useScrollToSelectionHandler = (
 		lastSelectedItemKey.current = selectedItemKey;
 
 		if (!itemListRef.current || !selectedItemKey) return;
+
+		if (isInitialMount.current) {
+			isInitialMount.current = false;
+			if (selectedItemKey === 'all-notes') {
+				return;
+			}
+		}
 
 		const hasFocus = !!itemListRef.current.container.contains(document.activeElement);
 
