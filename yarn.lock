@@ -9056,8 +9056,8 @@ __metadata:
     events: "npm:3.3.0"
     expo: "patch:expo@npm%3A57.0.23#~/.yarn/patches/expo-npm-57.0.23-a2b19bd138.patch"
     expo-audio: "npm:57.0.5"
-    expo-camera: "npm:57.0.5"
-    expo-image-manipulator: "npm:57.0.17"
+    expo-camera: "npm:57.0.6"
+    expo-image-manipulator: "npm:57.0.20"
     expo-local-authentication: "npm:57.0.3"
     expo-print: "npm:57.0.2"
     expo-sqlite: "npm:57.0.3"
@@ -26707,9 +26707,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-camera@npm:57.0.5":
-  version: 57.0.5
-  resolution: "expo-camera@npm:57.0.5"
+"expo-camera@npm:57.0.6":
+  version: 57.0.6
+  resolution: "expo-camera@npm:57.0.6"
   dependencies:
     barcode-detector: "npm:^3.0.0"
   peerDependencies:
@@ -26720,7 +26720,7 @@ __metadata:
   peerDependenciesMeta:
     react-native-web:
       optional: true
-  checksum: 10/92a616d60056737dfce2c1445ec5fbde4de8819d35d742ea437ef5aaff2b40d956c2aa0430d8cac2baecb28704b741d4102f6968b198822fdae1283e6317317a
+  checksum: 10/26a9981241b30553ec10b3c96f912bf9f651f8fca495674b4797c189f3ce80569853da231101f307eb60ba7d25b07309af431f586ba6d8db97237a731af82ff8
   languageName: node
   linkType: hard
 
@@ -26768,14 +26768,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-image-manipulator@npm:57.0.17":
-  version: 57.0.17
-  resolution: "expo-image-manipulator@npm:57.0.17"
+"expo-image-manipulator@npm:57.0.20":
+  version: 57.0.20
+  resolution: "expo-image-manipulator@npm:57.0.20"
   dependencies:
     expo-image-loader: "npm:~57.0.1"
   peerDependencies:
     expo: "*"
-  checksum: 10/6d29d5c506fb9a01c36c54d3d394fb36402ec673e54988d12f8285a4a9187b3171c451033759a35c25ba7ab4465c80b70c502b19f5f62f3f48c9777c00dd44b4
+  checksum: 10/db91f844cde8bccac2b0f088de96b1ea0521cd7087661e442989921d0fa41d6f0781a8426c599abff6efb6117d37acb92414190f00a5482aa09e3423c439b59d
   languageName: node
   linkType: hard
 
