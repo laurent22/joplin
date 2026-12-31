@@ -545,6 +545,14 @@ describe('SearchEngine', () => {
 		expect((await engine.search('"- [ ]"', { searchType: SearchEngine.SEARCH_TYPE_FTS })).length).toBe(0);
 		expect((await engine.search('"- [ ]"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(1);
 		expect((await engine.search('"[ ]"', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(2);
+
+		await Note.save({ title: '(test abcd' });
+		await Note.save({ title: 'C++ abcd' });
+		await engine.syncTables();
+
+		expect((await engine.search('[', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(2);
+		expect((await engine.search('(test', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(1);
+		expect((await engine.search('C++', { searchType: SearchEngine.SEARCH_TYPE_BASIC })).length).toBe(1);
 	}));
 
 	it('should not mistake cyrillic "l" for latin "n"', (async () => {
