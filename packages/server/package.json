@@ -50,7 +50,7 @@
     "markdown-it": "13.0.2",
     "mustache": "4.2.0",
     "node-cron": "4.5.0",
-    "nodemailer": "6.10.1",
+    "nodemailer": "9.0.0",
     "nodemon": "3.1.14",
     "otplib": "12.0.1",
     "pg": "8.23.1",
