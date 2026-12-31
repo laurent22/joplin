@@ -141,6 +141,30 @@ describe('joplinOAuthUtils', () => {
 		}
 	});
 
+	it.each([
+		429, 503,
+	])('should complete the login if the credentials are saved but creating a session fails (status: %d)', async (status) => {
+		let sessionsAvailable = false;
+		const { reset } = mockFetch(request => {
+			if (request.url.includes('/api/application_auth/')) {
+				return new Response(JSON.stringify({ status: 'finished', id: 'app-id', password: 'test' }));
+			}
+			if (!sessionsAvailable) return new Response('Test error', { status });
+			return new Response(JSON.stringify({ id: 'session-id', user_id: 'user-id' }));
+		});
+		try {
+			await withWarningSilenced(/JoplinServerApi: |could not create a session/, async () => {
+				await logInToJoplinServer('http://localhost:1235');
+			});
+			expect(Setting.value('sync.9.username')).toBe('app-id');
+
+			sessionsAvailable = true;
+			expect(await joplinServerSessionId()).toBe('session-id');
+		} finally {
+			reset();
+		}
+	});
+
 	it('should load share invitations for the new account after logging in again', async () => {
 		const { reset } = mockLoginServer();
 		try {

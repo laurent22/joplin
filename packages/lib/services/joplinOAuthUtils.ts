@@ -281,8 +281,16 @@ export const checkIfLoginWasSuccessful = async ({ apiBaseUrl, applicationAuthId,
 		const fileApi = await reg.syncTarget().fileApi();
 		const api: JoplinServerApi = fileApi.driver().api();
 		await api.clearSession();
-		await api.loadSession();
-		eventManager.emit(EventName.SessionEstablished);
+		try {
+			await api.loadSession();
+			eventManager.emit(EventName.SessionEstablished);
+		} catch (error) {
+			// Even if loadSession fails, the login has completed and should be reported as successful.
+			// Returning failure would cause login to keep polling. This polling would never succeed,
+			// because the GET applicationsUrl already created the app record.
+			// (The session will be recreated on sync.)
+			logger.warn('Login succeeded, but could not create a session:', error);
+		}
 
 		return { success: true };
 	};
