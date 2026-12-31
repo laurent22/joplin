@@ -1,3 +1,4 @@
+import JoplinError from '../JoplinError';
 import Setting from '../models/Setting';
 import SyncTargetRegistry from '../SyncTargetRegistry';
 import { encryptionService, mockFetch, setupDatabase, switchClient, withWarningSilenced } from '../testing/test-utils';
@@ -118,6 +119,14 @@ describe('joplinOAuthUtils', () => {
 		}
 
 		expect(error).toMatchObject({ code: status });
+		expect(isTemporaryLoginError(error)).toBe(temporary);
+	});
+
+	it.each([
+		{ label: 'a refused connection', error: new JoplinError('connect ECONNREFUSED', 'ECONNREFUSED'), temporary: true },
+		{ label: 'a React Native network error', error: new TypeError('Network request failed'), temporary: true },
+		{ label: 'a cancelled request', error: new DOMException('This operation was aborted', 'AbortError'), temporary: false },
+	])('should only keep polling after temporary network errors ($label)', ({ error, temporary }) => {
 		expect(isTemporaryLoginError(error)).toBe(temporary);
 	});
 

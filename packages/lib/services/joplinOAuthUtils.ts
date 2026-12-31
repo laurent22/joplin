@@ -158,10 +158,10 @@ export const saveApplicationAuthId = async (applicationAuthId: string, syncTarge
 	await Setting.saveAll();
 };
 
-// Returns null when no login URL can be determined (e.g.)
+// Returns null when no login URL can be determined (e.g. old server version)
 export const fetchLoginUrl = async (syncTargetId: number, apiBaseUrl: string) => {
 	if (syncTargetId === SyncTargetRegistry.nameToId('joplinCloud')) return Setting.value('sync.10.website');
-	if (!isHttpOrHttpsUrl(apiBaseUrl)) throw new Error(_('Invalid server URL. Must start with http:// or https://.'));
+	if (!isValidBaseUrl(apiBaseUrl)) throw new Error(_('Invalid server URL. Must start with http:// or https://.'));
 
 	const response = await shim.fetch(`${normalizeBaseUrl(apiBaseUrl)}/api/web_login_base_url`, {
 		headers: {
@@ -223,6 +223,7 @@ export const isTemporaryLoginError = (error: Error & { code?: JoplinErrorCode })
 		|| error.code === 502 // bad gateway
 		|| error.code === 503 // temporarily unavailable
 		|| error.code === 504 // gateway timeout
+		|| shim.fetchRequestCanBeRetried(error) // network errors (e.g. connection refused)
 	) {
 		return true;
 	}
