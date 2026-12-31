@@ -1,6 +1,6 @@
 import Note from '../../models/Note';
 import { setUpSemanticSearch, tearDownSemanticSearch, updateSearchIndex } from '../../testing/ai/semanticSearch';
-import { setupDatabaseAndSynchronizer, switchClient } from '../../testing/test-utils';
+import { db, setupDatabaseAndSynchronizer, switchClient } from '../../testing/test-utils';
 import SearchEngine, { SearchType } from './SearchEngine';
 
 describe('SearchEngine.semantic', () => {
@@ -45,5 +45,28 @@ describe('SearchEngine.semantic', () => {
 
 		expect(await engine.search(testUuid)).toHaveLength(1);
 		expect(await engine.search(testUuid.replace(/.$/, 'a'))).toHaveLength(0);
+	});
+
+	test.each([
+		{
+			label: 'locked',
+			mutate: async (id: string) => db(1).exec('UPDATE notes SET is_locked = 1 WHERE id = ?', [id]),
+		},
+		{
+			label: 'trashed',
+			mutate: async (id: string) => db(1).exec('UPDATE notes SET deleted_time = ? WHERE id = ?', [Date.now(), id]),
+		},
+		{
+			label: 'conflict',
+			mutate: async (id: string) => db(1).exec('UPDATE notes SET is_conflict = 1 WHERE id = ?', [id]),
+		},
+	])('should exclude $label notes from semantic search even before re-indexing', async ({ mutate }) => {
+		const note = await Note.save({ title: 'test', body: 'letter letter letter' });
+
+		await updateSearchIndex();
+		await mutate(note.id);
+
+		const rows = await engine.search('letters letter letter', { searchType: SearchType.Semantic });
+		expect(rows).toHaveLength(0);
 	});
 });

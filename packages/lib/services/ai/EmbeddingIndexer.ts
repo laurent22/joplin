@@ -32,6 +32,10 @@ const startupDelay = 30 * Second;
 // Caps both the per-tick change-feed drain and the backfill top-up.
 const batchSize = 100;
 
+// Caps total notes inspected per initial-scan tick when skipping empty
+// notes so the scan finishes quickly without blocking the event loop.
+const maxInitialScanInspectedPerTick = 1000;
+
 // Background service that watches `item_changes`, chunks each modified note,
 // embeds the chunks via the active EmbeddingProvider, and stores them in
 // NoteEmbedding. Progress is durable via two settings: a cursor into
@@ -52,10 +56,11 @@ export default class EmbeddingIndexer {
 	private isRunningInBackground_ = false;
 	private maintenanceRunning_ = false;
 	private hasChangeBacklog_ = false;
-	// Notes that threw during this session's initial scan. Skipped for the
-	// remainder of the session so the scan can complete; reset on process
-	// restart so a fix to the underlying issue gets a fresh chance.
-	private initialScanFailures_ = new Set<string>();
+	// Cursor into notes.id for this session's initial scan. Reset on
+	// process restart or model change so transient failures get a fresh attempt.
+	private initialScanAfterNoteId_ = '';
+	private initialScanFailureCount_ = 0;
+	private initialScanCursorSnapped_ = false;
 
 	public async runInBackground() {
 		if (this.isRunningInBackground_) return;
@@ -77,6 +82,9 @@ export default class EmbeddingIndexer {
 	}
 
 	public async stopRunInBackground() {
+		this.initialScanAfterNoteId_ = '';
+		this.initialScanFailureCount_ = 0;
+		this.initialScanCursorSnapped_ = false;
 		if (!this.isRunningInBackground_) return;
 		logger.info('Stopping background indexer');
 		if (this.maintenanceTimer_) shim.clearTimeout(this.maintenanceTimer_);
@@ -195,7 +203,9 @@ export default class EmbeddingIndexer {
 		Setting.setValue('ai.embedding.lastProcessedChangeId', 0);
 		Setting.setValue('ai.embedding.lastIndexedModelId', provider.modelId);
 		Setting.setValue('ai.embedding.initialScanDone', false);
-		this.initialScanFailures_.clear();
+		this.initialScanAfterNoteId_ = '';
+		this.initialScanFailureCount_ = 0;
+		this.initialScanCursorSnapped_ = false;
 	}
 
 	private async processChangeBatch(provider: EmbeddingProvider): Promise<void> {
@@ -233,33 +243,46 @@ export default class EmbeddingIndexer {
 
 	// Walks the full notes table on first enable (or after a model swap).
 	// One batch per tick so the indexer stays responsive on big vaults.
-	// Per-note failures are remembered in-memory only — they get a fresh
-	// attempt on the next session, which is when a fix to the underlying
-	// issue would have been deployed.
+	// Empty notes advance the cursor without stalling the scan;
+	// per-note failures are skipped for this session and retried after restart.
 	private async runInitialScanBatch(provider: EmbeddingProvider): Promise<void> {
-		// Snap the change-feed cursor at the start of the scan, not the end —
+		// Snap the change-feed cursor once at the start of the scan, not the end —
 		// edits and deletes that happen during the scan are then picked up
 		// normally by the change feed instead of being lost.
-		if ((Setting.value('ai.embedding.lastProcessedChangeId') as number) === 0) {
+		if (!this.initialScanCursorSnapped_ && (Setting.value('ai.embedding.lastProcessedChangeId') as number) === 0) {
 			Setting.setValue('ai.embedding.lastProcessedChangeId', await ItemChange.lastChangeId());
+			this.initialScanCursorSnapped_ = true;
 		}
 
-		const excluded = Array.from(this.initialScanFailures_);
-		const noteIds = await NoteEmbedding.notYetIndexedNoteIds(batchSize, excluded);
+		let embeddedCount = 0;
+		let inspectedCount = 0;
 
-		if (!noteIds.length) {
-			Setting.setValue('ai.embedding.initialScanDone', true);
-			logger.info(`Initial scan complete (${this.initialScanFailures_.size} note(s) skipped after errors)`);
-			return;
-		}
+		while (embeddedCount < batchSize && inspectedCount < maxInitialScanInspectedPerTick) {
+			const fetchLimit = Math.min(batchSize - embeddedCount, maxInitialScanInspectedPerTick - inspectedCount);
+			const noteIds = await NoteEmbedding.notYetIndexedNoteIds(fetchLimit, this.initialScanAfterNoteId_);
 
-		logger.info(`Initial scan: indexing ${noteIds.length} note(s)`);
-		for (const noteId of noteIds) {
-			try {
-				await this.indexNote(noteId, provider);
-			} catch (error) {
-				this.initialScanFailures_.add(noteId);
-				logger.warn(`Initial scan failed for note ${noteId} (will retry next session):`, error);
+			if (!noteIds.length) {
+				await NoteEmbedding.deleteOrphanedOrIneligible();
+				Setting.setValue('ai.embedding.initialScanDone', true);
+				logger.info(`Initial scan complete (${this.initialScanFailureCount_} note(s) skipped after errors)`);
+				return;
+			}
+
+			logger.info(`Initial scan: indexing ${noteIds.length} note(s)`);
+			for (const noteId of noteIds) {
+				this.initialScanAfterNoteId_ = noteId;
+				inspectedCount++;
+				try {
+					if (await this.indexNote(noteId, provider)) {
+						embeddedCount++;
+					}
+				} catch (error) {
+					this.initialScanFailureCount_++;
+					logger.warn(`Initial scan failed for note ${noteId} (will retry next session):`, error);
+				}
+				if (embeddedCount >= batchSize || inspectedCount >= maxInitialScanInspectedPerTick) {
+					break;
+				}
 			}
 		}
 	}
@@ -268,14 +291,14 @@ export default class EmbeddingIndexer {
 		const note = await Note.load(noteId) as NoteEntity | null;
 		if (!note || note.is_locked || note.is_conflict || (note.deleted_time && note.deleted_time > 0)) {
 			await NoteEmbedding.deleteByNoteId(noteId);
-			return;
+			return false;
 		}
 
 		const body = (note.body ?? '').trim();
 		const title = (note.title ?? '').trim();
 		if (!body && !title) {
 			await NoteEmbedding.deleteByNoteId(noteId);
-			return;
+			return false;
 		}
 
 		const chunks = chunkText(body);
@@ -293,7 +316,7 @@ export default class EmbeddingIndexer {
 
 		if (chunks.length === 0) {
 			await NoteEmbedding.deleteByNoteId(noteId);
-			return;
+			return false;
 		}
 
 		const vectors = await provider.embed(chunks);
@@ -308,6 +331,7 @@ export default class EmbeddingIndexer {
 		}));
 
 		await NoteEmbedding.saveChunks(noteId, provider.modelId, payload);
+		return true;
 	}
 }
 

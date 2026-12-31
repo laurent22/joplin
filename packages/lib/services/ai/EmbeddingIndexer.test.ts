@@ -458,4 +458,65 @@ describe('EmbeddingIndexer', () => {
 		expect(status.notesIndexed).toBeGreaterThanOrEqual(1);
 		expect(status.notesIndexed).toBeLessThanOrEqual(2);
 	});
+
+	test.each([
+		{ label: 'empty note', title: '', body: '' },
+		{ label: 'whitespace-only note', title: '\t\n', body: '  \r\n\u00A0' },
+		{ label: 'bare item-id note', title: '', body: ':/0123456789abcdef0123456789abcdef' },
+		{ label: 'parenthesised item-id note', title: '', body: '(:/0123456789abcdef0123456789abcdef)' },
+	])('finishes initial scan and resumes change feed when vault contains a $label', async ({ title, body }) => {
+		if (skipIfNoVec()) return;
+		const folder = await Folder.save({ title: 'f' });
+		const blank = await Note.save({ title, body, parent_id: folder.id });
+		const secret = await Note.save({ title: 'Vault', body: 'secret banking details', parent_id: folder.id });
+		await waitForChangesSince(0, 2);
+
+		await EmbeddingIndexer.instance().maintenance();
+
+		expect(Setting.value('ai.embedding.initialScanDone')).toBe(true);
+		expect(await NoteEmbedding.countByNoteId(blank.id)).toBe(0);
+		expect(await NoteEmbedding.countByNoteId(secret.id)).toBeGreaterThan(0);
+
+		const cursorAfterScan = Setting.value('ai.embedding.lastProcessedChangeId') as number;
+		await Note.save({ id: secret.id, is_locked: 1 });
+		await waitForChangesSince(cursorAfterScan, 1);
+
+		await EmbeddingIndexer.instance().maintenance();
+		expect(await NoteEmbedding.countByNoteId(secret.id)).toBe(0);
+	});
+
+	it('does not starve valid notes behind more than one batch of empty notes', async () => {
+		if (skipIfNoVec()) return;
+		const folder = await Folder.save({ title: 'f' });
+		for (let i = 0; i < 105; i++) {
+			await Note.save({ id: `00000000000000000000000000000${String(i).padStart(3, '0')}`, title: '', body: '', parent_id: folder.id }, { isNew: true });
+		}
+		const valid = await Note.save({ id: 'ffffffffffffffffffffffffffffffff', title: 'Valid', body: 'real searchable content', parent_id: folder.id }, { isNew: true });
+
+		await EmbeddingIndexer.instance().maintenance();
+
+		expect(Setting.value('ai.embedding.initialScanDone')).toBe(true);
+		expect(await NoteEmbedding.countByNoteId(valid.id)).toBeGreaterThan(0);
+	});
+
+	it('purges stale embeddings when initial scan finishes even if item_changes started empty', async () => {
+		if (skipIfNoVec()) return;
+		const folder = await Folder.save({ title: 'f' });
+		const note = await Note.save({ title: 'Secret', body: 'sensitive content', parent_id: folder.id });
+		await NoteEmbedding.saveChunks(note.id, provider.modelId, [
+			{ chunkIndex: 0, chunkText: 'sensitive content', vector: (await provider.embed(['sensitive content']))[0] },
+		]);
+		await db(1).exec('DELETE FROM item_changes');
+		await db(1).exec('UPDATE notes SET is_locked = 1 WHERE id = ?', [note.id]);
+
+		// Status count must already exclude the locked note before maintenance runs.
+		const before = await EmbeddingIndexer.instance().getStatus();
+		expect(before.notesIndexed).toBe(0);
+		expect(before.totalNotes).toBe(0);
+
+		await EmbeddingIndexer.instance().maintenance();
+
+		expect(Setting.value('ai.embedding.initialScanDone')).toBe(true);
+		expect(await NoteEmbedding.countByNoteId(note.id)).toBe(0);
+	});
 });

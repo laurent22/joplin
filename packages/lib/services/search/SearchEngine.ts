@@ -705,10 +705,10 @@ export default class SearchEngine {
 
 			const item = await Note.load(
 				result.noteId,
-				{ fields: ['id', 'parent_id', 'title', 'user_updated_time', 'user_created_time', 'is_todo', 'todo_completed'] },
+				{ fields: ['id', 'parent_id', 'title', 'user_updated_time', 'user_created_time', 'is_todo', 'todo_completed', 'is_locked', 'is_conflict', 'deleted_time'] },
 			);
-			// Handle the case where the item was deleted after search started
-			if (!item) continue;
+			// Handle notes deleted, trashed, conflicted, or locked after search started
+			if (!item || item.is_locked || item.is_conflict || (item.deleted_time && item.deleted_time > 0)) continue;
 
 			row = {
 				id: item.id,

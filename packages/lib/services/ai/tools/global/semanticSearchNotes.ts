@@ -63,20 +63,23 @@ const tool = buildTool({
 
 		const noteIds = Array.from(new Set(hits.map(h => h.noteId)));
 		const notes = noteIds.length
-			? await Note.byIds(noteIds, { fields: ['id', 'title', 'parent_id'] })
+			? await Note.byIds(noteIds, { fields: ['id', 'title', 'parent_id', 'is_locked', 'is_conflict', 'deleted_time'] })
 			: [];
 		const noteById = new Map(notes.map(n => [n.id, n]));
 
-		const results = hits.map(h => {
+		const results = hits.flatMap(h => {
 			const note = noteById.get(h.noteId);
-			return {
+			if (!note || note.is_locked || note.is_conflict || (note.deleted_time && note.deleted_time > 0)) {
+				return [];
+			}
+			return [{
 				note_id: h.noteId,
-				title: note?.title ?? null,
-				notebook_id: note?.parent_id ?? null,
+				title: note.title ?? null,
+				notebook_id: note.parent_id ?? null,
 				chunk_index: h.chunkIndex,
 				chunk_text: h.chunkText,
 				score: Math.round(h.score * 1000) / 1000,
-			};
+			}];
 		});
 
 		return { results, total: results.length };

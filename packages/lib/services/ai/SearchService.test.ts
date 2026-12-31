@@ -333,4 +333,39 @@ describe('SearchService', () => {
 		const bestChunk = await SearchService.instance().bestMatchInResult(queryText, results[0]);
 		expect(bestChunk).toBe('yarn');
 	});
+
+	test.each([
+		{
+			label: 'locked',
+			mutate: async (id: string) => db(1).exec('UPDATE notes SET is_locked = 1 WHERE id = ?', [id]),
+		},
+		{
+			label: 'trashed',
+			mutate: async (id: string) => db(1).exec('UPDATE notes SET deleted_time = ? WHERE id = ?', [Date.now(), id]),
+		},
+		{
+			label: 'conflict',
+			mutate: async (id: string) => db(1).exec('UPDATE notes SET is_conflict = 1 WHERE id = ?', [id]),
+		},
+	])('excludes $label notes immediately from search and getEmbeddings before re-indexing', async ({ mutate }) => {
+		if (skipIfNoVec()) return;
+		const { catNote } = await seed();
+
+		await mutate(catNote.id);
+
+		const textHits = await SearchService.instance().search({
+			query: { text: 'cats kittens yarn' },
+			relevance: 'loose',
+		});
+		expect(textHits.some(h => h.noteId === catNote.id)).toBe(false);
+
+		const noteIdHits = await SearchService.instance().search({
+			query: { noteId: catNote.id },
+			relevance: 'loose',
+		});
+		expect(noteIdHits).toEqual([]);
+
+		const page = await SearchService.instance().getEmbeddings();
+		expect(page.chunks.some(c => c.noteId === catNote.id)).toBe(false);
+	});
 });
