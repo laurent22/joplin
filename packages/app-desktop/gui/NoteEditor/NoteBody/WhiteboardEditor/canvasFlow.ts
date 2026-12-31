@@ -43,7 +43,8 @@ export const canvasNodeToFlowNode = (n: CanvasNode): WhiteboardFlowNode => {
 		// Restrict drag/select initiation to the explicit handle and label so
 		// clicks elsewhere bubble through to the pane (panning) or to a card
 		// on top (interacting with it).
-		...(isGroup ? { dragHandle: '.whiteboard-group-handle' } : {}),
+		// Keep opaque group fills behind React Flow's default edge layer.
+		...(isGroup ? { dragHandle: '.whiteboard-group-handle', zIndex: -1 } : {}),
 	};
 };
 
