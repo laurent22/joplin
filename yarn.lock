@@ -9018,7 +9018,7 @@ __metadata:
     "@react-native-community/cli": "npm:20.2.0"
     "@react-native-community/cli-platform-android": "npm:20.2.0"
     "@react-native-community/cli-platform-ios": "npm:20.2.0"
-    "@react-native-community/datetimepicker": "npm:9.2.0"
+    "@react-native-community/datetimepicker": "npm:9.2.1"
     "@react-native-community/geolocation": "npm:3.4.0"
     "@react-native-community/netinfo": "npm:12.0.1"
     "@react-native-community/push-notification-ios": "npm:1.12.0"
@@ -11729,9 +11729,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native-community/datetimepicker@npm:9.2.0":
-  version: 9.2.0
-  resolution: "@react-native-community/datetimepicker@npm:9.2.0"
+"@react-native-community/datetimepicker@npm:9.2.1":
+  version: 9.2.1
+  resolution: "@react-native-community/datetimepicker@npm:9.2.1"
   dependencies:
     invariant: "npm:^2.2.4"
   peerDependencies:
@@ -11744,7 +11744,7 @@ __metadata:
       optional: true
     react-native-windows:
       optional: true
-  checksum: 10/ef0c8ed95a7b1efe1fa261e101bb5ca33621cda2695ec6c76c30cc76f6f35fb6f4e465807cf6eb681aeb91c77bf6c737e3d0328d2a01ee84a6f69ff6b43885af
+  checksum: 10/1f9eb2f05b19449bd246bb37a5b1fb43c5e2f29f3daa31dc622cebde17fc11e669c304db75bee1fae953d080f91b75cce3bc1a3bed5a3e98ad3e21698935df8f
   languageName: node
   linkType: hard
 
