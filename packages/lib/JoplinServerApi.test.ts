@@ -100,6 +100,35 @@ describe('JoplinServerApi', () => {
 		]);
 	});
 
+	test.each([
+		{ label: 'base URL', change: { baseUrl: 'https://b.example.com' } },
+		{ label: 'username', change: { username: 'user-b' } },
+	])('should not send a request if the $label changes while logging in', async ({ change }) => {
+		let options = { baseUrl: 'https://a.example.com', username: 'user-a' };
+		const api = new JoplinServerApi({
+			baseUrl: () => options.baseUrl,
+			userContentBaseUrl: () => '',
+			username: () => options.username,
+			password: () => 'password',
+			apiKey: () => '',
+			session: () => null,
+		});
+
+		const requestUrls: string[] = [];
+		const { reset } = mockFetch(request => {
+			requestUrls.push(request.url);
+			options = { ...options, ...change };
+			return new Response(JSON.stringify({ id: 'session-id', user_id: 'user-id' }));
+		});
+		try {
+			await expect(api.exec('GET', 'api/items')).rejects.toThrow('changed while logging in');
+		} finally {
+			reset();
+		}
+
+		expect(requestUrls).toEqual(['https://a.example.com/api/sessions']);
+	});
+
 	test('should not use the session for a previous username when logins overlap', async () => {
 		let username = 'user-a';
 		const api = new JoplinServerApi({
@@ -131,7 +160,7 @@ describe('JoplinServerApi', () => {
 		expect(await api.sessionId()).toBe('session-user-b');
 
 		finishFirstLogin();
-		await firstLogin;
+		await expect(firstLogin).rejects.toThrow('changed while logging in');
 		expect(await api.sessionId()).toBe('session-user-b');
 	});
 

@@ -92,6 +92,10 @@ export default class JoplinServerApi {
 		this.session_ = null;
 	}
 
+	private isForCurrentAccount_({ baseUrl, username }: Pick<CachedSession, 'baseUrl'|'username'>) {
+		return baseUrl === this.baseUrl() && username === this.options_.username();
+	}
+
 	private async session() {
 		const optionSession = this.options_.session();
 
@@ -102,7 +106,7 @@ export default class JoplinServerApi {
 
 		// The base URL and username can change at any time.
 		// Avoid sending a session to the wrong server or using it for the wrong account.
-		if (this.session_ && this.session_.baseUrl === this.baseUrl() && this.session_.username === this.options_.username()) {
+		if (this.session_ && this.isForCurrentAccount_(this.session_)) {
 			return this.session_.data;
 		}
 		this.session_ = null;
@@ -130,9 +134,13 @@ export default class JoplinServerApi {
 		const request = fetchSessionInfo();
 		if (!request) return null;
 		try {
-			this.session_ = { ...request.metadata, data: await request.dataPromise };
+			const session = { ...request.metadata, data: await request.dataPromise };
+			if (!this.isForCurrentAccount_(session)) {
+				throw new Error('The server URL or username changed while logging in');
+			}
+			this.session_ = session;
 
-			return this.session_.data;
+			return session.data;
 		} catch (error) {
 			logger.error('Could not acquire session:', error.details, '\n', error);
 			throw error;
