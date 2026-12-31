@@ -17,7 +17,7 @@ import KeyboardAvoidingView from './KeyboardAvoidingView';
 interface Props {
 	route: Route;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Each screen has different props (themeId, dispatch, navigation, visible, ...); typing the union would force a refactor of every screen
-	screens: Record<string, { screen: ComponentType<any>; props?: any }>;
+	screens: Record<string, { screen: ComponentType<any>; props?: unknown }>;
 	dispatch: Dispatch;
 	themeId: number;
 }
