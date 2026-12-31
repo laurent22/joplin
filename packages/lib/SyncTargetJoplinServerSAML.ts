@@ -3,10 +3,11 @@ import Setting from './models/Setting';
 import { _ } from './locale.js';
 import JoplinServerApi, { Session } from './JoplinServerApi';
 import { FileApi } from './file-api';
-import SyncTargetJoplinServer, { FileApiOptions } from './SyncTargetJoplinServer';
+import SyncTargetJoplinServer from './SyncTargetJoplinServer';
 import Logger from '@joplin/utils/Logger';
 import { getUserAgent } from './services/joplinOAuthUtils';
 import shim from './shim';
+import { FileApiOptions } from './SyncTargetJoplinServerBase';
 
 export async function newFileApi(id: number, options: FileApiOptions) {
 	const apiOptions = {
@@ -149,6 +150,8 @@ export default class SyncTargetJoplinServerSAML extends SyncTargetJoplinServer {
 			username: () => '',
 			password: () => '',
 			apiKey: () => Setting.value('sync.11.apiKey'),
+			// Matches behavior prior to reworking Joplin Server's default auth system
+			authorizedForPath: () => '*',
 		};
 	}
 

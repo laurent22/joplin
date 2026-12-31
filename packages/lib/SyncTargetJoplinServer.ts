@@ -6,14 +6,6 @@ import SyncTargetJoplinServerBase, { initFileApi } from './SyncTargetJoplinServe
 import { joplinServerRequiresPassword } from './models/settings/builtInMetadata';
 import { isValidBaseUrl } from './services/joplinOAuthUtils';
 
-export interface FileApiOptions {
-	path(): string;
-	userContentPath(): string;
-	username(): string;
-	password(): string;
-	apiKey(): string;
-}
-
 export default class SyncTargetJoplinServer extends SyncTargetJoplinServerBase {
 
 	public static id() {
