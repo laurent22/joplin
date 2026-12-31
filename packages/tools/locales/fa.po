@@ -2301,24 +2301,12 @@ msgid "Could not switch profile: %s"
 msgstr "امکان تغییر حساب‌کاربری وجود ندارد: %s"
 
 #: packages/lib/components/shared/config/useNoteLockMode.ts:11
-#, fuzzy
 msgid "Could not unlock. Please try again."
 msgstr "باز کردن قفل ممکن نشد. لطفاً دوباره تلاش کنید."
-"عدم احراز هویت برنامه:\n"
-"\n"
-" %s\n"
-"\n"
-"لطفا دوباره تلاش نمایید."
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1001
-#, fuzzy
 msgid "Could not update the note lock. Please try again."
 msgstr "به‌روزرسانی قفل یادداشت ممکن نشد. لطفاً دوباره تلاش کنید."
-"عدم احراز هویت برنامه:\n"
-"\n"
-" %s\n"
-"\n"
-"لطفا دوباره تلاش نمایید."
 
 #: packages/lib/components/EncryptionConfigScreen/utils.ts:257
 msgid "Could not upgrade master key: %s"
@@ -3582,11 +3570,8 @@ msgid "Enter your current note lock password"
 msgstr "مدیریت گذرواژه اصلی"
 
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:72
-#, fuzzy
 msgid "Enter your password to unlock your notes for this session."
 msgstr "برای باز کردن قفل یادداشت‌هایتان در این نشست، گذرواژه خود را وارد کنید."
-"رمز قفل یادداشت را وارد کنید تا یادداشت‌های رمزنگاری‌شده برای این نشست باز "
-"شوند."
 
 #: packages/app-mobile/components/NoteItem.tsx:188
 msgid "Entering selection mode"
