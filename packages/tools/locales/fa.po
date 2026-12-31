@@ -1307,7 +1307,7 @@ msgstr "حذف خودکار یادداشت‌ها در سطل زباله پس ا
 
 #: packages/lib/models/settings/builtInMetadata.ts:2428
 msgid "Automatically merge non-conflicting note changes"
-msgstr ""
+msgstr "ادغام خودکار تغییرات بدون تداخل یادداشت‌ها"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1080
 msgid "Automatically switch theme to match system theme"
@@ -2061,7 +2061,7 @@ msgstr "تائیدیه"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:111
 #, fuzzy
 msgid "Conflict note title"
-msgstr "عنوان دفترچه را وارد کنید"
+msgstr "عنوان یادداشت تداخل"
 
 #: packages/lib/services/ReportService.ts:388
 msgid "Conflicted: %d"
@@ -2510,7 +2510,7 @@ msgstr "تیره"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:97
 msgid "Darker highlights show the words that differ."
-msgstr ""
+msgstr "هایلایت‌های تیره‌تر واژه‌های متفاوت را نشان می‌دهند."
 
 #: packages/server/src/services/MustacheService.ts:117
 msgid "Dashboard"
@@ -3292,7 +3292,7 @@ msgstr "احراز هویت بیومتریک فعال شود؟"
 #: packages/lib/models/settings/builtInMetadata.ts:2503
 #, fuzzy
 msgid "Enable conflict resolution UI"
-msgstr "فعال‌سازی رمزنگاری"
+msgstr "فعال‌سازی رابط حل تداخل"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1591
 msgid "Enable deflist syntax"
@@ -3697,7 +3697,7 @@ msgstr "صدور حساب‌کاربری"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
 msgid "Export partially completed: %d of %d notes failed."
-msgstr ""
+msgstr "صدور به‌طور جزئی کامل شد: %d از %d یادداشت ناموفق بود."
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:16
 msgid "Export profile"
@@ -3879,7 +3879,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish resolving this conflict?"
-msgstr ""
+msgstr "حل این تداخل تمام شود؟"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:228
 msgid "Finishes recording"
@@ -4061,7 +4061,7 @@ msgstr ""
 
 #: packages/lib/models/settings/builtInMetadata.ts:1645
 msgid "Global shortcut to show/hide Joplin"
-msgstr ""
+msgstr "میان‌بر سراسری برای نمایش/پنهان‌کردن Joplin"
 
 #: packages/app-mobile/services/voiceTyping/whisper.ts:188
 msgid "Glossary:"
@@ -4077,7 +4077,7 @@ msgstr "برگشتن"
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:183
 msgid "Go to end of note"
-msgstr ""
+msgstr "رفتن به پایان یادداشت"
 
 #: packages/app-desktop/gui/JoplinCloudConfigScreen.tsx:44
 #: packages/app-mobile/components/screens/ConfigScreen/JoplinCloudConfig.tsx:59
@@ -4094,7 +4094,7 @@ msgstr "رفتن به آدرس منبع"
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:178
 msgid "Go to start of note"
-msgstr ""
+msgstr "رفتن به آغاز یادداشت"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/gotoAnything.ts:19
 #: packages/app-desktop/plugins/GotoAnything.tsx:828
@@ -4194,7 +4194,7 @@ msgstr "خط افقی"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:87
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:89
 msgid "How conflict resolution works"
-msgstr ""
+msgstr "حل تداخل چگونه کار می‌کند"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1453
 #, fuzzy
@@ -4578,7 +4578,7 @@ msgstr "درج زمان"
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:34
 #: packages/editor/CodeMirror/extensions/rendering/renderTables.ts:746
 msgid "Insert column right"
-msgstr ""
+msgstr "درج ستون در سمت راست"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v5/CodeMirror.tsx:195
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/useEditorCommands.ts:94
@@ -4588,12 +4588,12 @@ msgstr "درج پیوند برجسته"
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:31
 #: packages/editor/CodeMirror/extensions/rendering/renderTables.ts:743
 msgid "Insert row above"
-msgstr ""
+msgstr "درج ردیف در بالا"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:32
 #: packages/editor/CodeMirror/extensions/rendering/renderTables.ts:744
 msgid "Insert row below"
-msgstr ""
+msgstr "درج ردیف در پایین"
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:193
 #, fuzzy
@@ -4895,7 +4895,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both"
-msgstr ""
+msgstr "هر دو نگه داشته شوند"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:28
 #, fuzzy
@@ -4904,7 +4904,7 @@ msgstr "از این نسخه بگذرید"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both versions as separate notes?"
-msgstr ""
+msgstr "هر دو نسخه به‌صورت یادداشت‌های جدا نگه داشته شوند؟"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:226
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:221
@@ -5416,7 +5416,7 @@ msgstr "متوسط"
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:88
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:123
 msgid "Migrate"
-msgstr ""
+msgstr "مهاجرت"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:68
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:92
@@ -6683,16 +6683,16 @@ msgstr ""
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:178
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:69
 msgid "Please wait until the current export has finished."
-msgstr ""
+msgstr "لطفاً صبر کنید تا صدور فعلی تمام شود."
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:70
 msgid "Please wait until the current import has finished."
-msgstr ""
+msgstr "لطفاً صبر کنید تا وارد کردن فعلی تمام شود."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:77
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:176
 msgid "Please wait until the current note lock change has finished."
-msgstr ""
+msgstr "لطفاً صبر کنید تا تغییر فعلی قفل یادداشت تمام شود."
 
 #: packages/server/src/utils/saml.ts:102
 msgid "Please wait while we load your organisation sign-in page..."
@@ -7000,7 +7000,7 @@ msgstr "منتشر شده در آدرس: %s"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:188
 msgid "Published attachment, not linked from a published note"
-msgstr ""
+msgstr "پیوست منتشرشده، بدون پیوند از یادداشت منتشرشده"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:183
 #, fuzzy
@@ -7027,11 +7027,11 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:186
 msgid "Published, in a notebook that hasn't been decrypted yet"
-msgstr ""
+msgstr "منتشرشده، در دفترچه‌ای که هنوز رمزگشایی نشده است"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:187
 msgid "Published, in a notebook that hasn't been downloaded yet"
-msgstr ""
+msgstr "منتشرشده، در دفترچه‌ای که هنوز دانلود نشده است"
 
 #: packages/app-cli/app/command-publish.ts:28
 msgid "Publishes a note to Joplin Server or Joplin Cloud"
@@ -7538,7 +7538,7 @@ msgstr "بررسی کلید"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:77
 msgid "Review the highlighted changes below"
-msgstr ""
+msgstr "تغییرات هایلایت‌شدهٔ زیر را بررسی کنید"
 
 #: packages/app-mobile/components/screens/NoteRevisionViewer.tsx:255
 msgid "Revision:"
@@ -7973,7 +7973,7 @@ msgstr "میانبر‌ها در حالت خط فرمان (CLI) کار نمی‌
 
 #: packages/lib/models/settings/builtInMetadata.ts:2504
 msgid "Show a view to review and merge the two versions of a conflicted note."
-msgstr ""
+msgstr "نمایی برای بررسی و ادغام دو نسخهٔ یادداشت دارای تداخل نشان داده شود."
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:220
 msgid "Show advanced"
@@ -7994,7 +7994,7 @@ msgstr "بدون نتیجه"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1456
 msgid "Show checkbox completion chart in note list"
-msgstr ""
+msgstr "نمایش نمودار تکمیل چک‌باکس‌ها در فهرست یادداشت‌ها"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1141
 msgid "Show completed to-dos"
@@ -8010,7 +8010,7 @@ msgstr "نمایش کلیدهای غیرفعال"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2699
 msgid "Show Joplin icon for note links"
-msgstr ""
+msgstr "نمایش نماد Joplin برای پیوندهای یادداشت"
 
 #: packages/app-desktop/gui/ConfigScreen/controls/FontSearch.tsx:51
 msgid "Show monospace fonts only."
@@ -8046,7 +8046,7 @@ msgstr "نماش/پنهان نوار کناری"
 
 #: packages/app-desktop/gui/ConfigScreen/ConfigScreen.tsx:530
 msgid "Showing all matching settings"
-msgstr ""
+msgstr "نمایش همهٔ تنظیمات منطبق"
 
 #: packages/app-mobile/components/screens/tags.tsx:79
 msgid "Shows notes for tag"
@@ -8636,7 +8636,7 @@ msgstr "با فضای ذخیره‌سازی ریموت همگام‌سازی م�
 
 #: packages/app-desktop/gui/QuitSyncDialog.tsx:75
 msgid "Synchronising remaining changes, please wait..."
-msgstr ""
+msgstr "در حال همگام‌سازی تغییرات باقی‌مانده، لطفاً صبر کنید..."
 
 #: packages/app-cli/app/command-publish.ts:60
 #: packages/app-cli/app/command-unpublish.ts:46
@@ -8960,7 +8960,7 @@ msgstr "سرور MCP غیرفعال است. آن را در «تنظیمات → 
 #: packages/app-desktop/gui/WarningBanner.tsx:203
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "The migration of your locked notes has completed."
-msgstr ""
+msgstr "مهاجرت یادداشت‌های قفل‌شدهٔ شما کامل شد."
 
 #: packages/lib/models/settings/builtInMetadata.ts:791
 msgid ""
@@ -8979,7 +8979,7 @@ msgstr "یادداشت «%s» با موفقیت به دفترچه «%s» باز�
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:323
 msgid "The note changed while finishing. Please try again."
-msgstr ""
+msgstr "یادداشت هنگام اتمام کار تغییر کرد. لطفاً دوباره تلاش کنید."
 
 #: packages/lib/services/ai/noteChat.ts:348
 msgid ""
@@ -9001,7 +9001,7 @@ msgstr[1] "یادداشت به Markdown تبدیل شد و یادداشت اصل
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:28
 msgid "The note lock cannot be changed while a migration is in progress."
-msgstr ""
+msgstr "هنگام انجام مهاجرت، قفل یادداشت را نمی‌توان تغییر داد."
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:27
 msgid ""
@@ -9025,7 +9025,7 @@ msgstr ""
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:67
 msgid "The note lock key on the sync target changed. Please try again."
-msgstr ""
+msgstr "کلید قفل یادداشت در مقصد همگام‌سازی تغییر کرد. لطفاً دوباره تلاش کنید."
 
 #: packages/lib/services/noteLock/NoteLockSession.ts:55
 msgid ""
@@ -9035,7 +9035,7 @@ msgstr ""
 
 #: packages/app-cli/app/command-set.ts:40
 msgid "The note lock state cannot be changed from the command line"
-msgstr ""
+msgstr "وضعیت قفل یادداشت را نمی‌توان از خط فرمان تغییر داد"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:19
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:92
@@ -9376,7 +9376,7 @@ msgstr ""
 #: packages/lib/services/interop/InteropService.ts:384
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:163
 msgid "This cannot be done while a migration is in progress."
-msgstr ""
+msgstr "هنگام انجام مهاجرت نمی‌توان این کار را انجام داد."
 
 #: packages/app-cli/app/command-e2ee.ts:88
 msgid ""
@@ -9398,7 +9398,7 @@ msgstr ""
 
 #: packages/app-desktop/commands/startExternalEditing.ts:26
 msgid "This conflict note cannot be opened in an external editor."
-msgstr ""
+msgstr "این یادداشت تداخل را نمی‌توان در ویرایشگر خارجی باز کرد."
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:115
 msgid "This device remembers a different key for \"%s\"."
@@ -9561,11 +9561,11 @@ msgstr "این یادداشت هیچ تاریخچه ای ندارد"
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/removeNoteLock.ts:23
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/utils/setNotesLockState.ts:17
 msgid "This note is currently being saved. Please try again in a moment."
-msgstr ""
+msgstr "این یادداشت در حال ذخیره‌سازی است. لطفاً لحظه‌ای دیگر دوباره تلاش کنید."
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:470
 msgid "This note is encrypted and cannot be used with AI Chat."
-msgstr ""
+msgstr "این یادداشت رمزنگاری شده است و نمی‌توان از آن با گفت‌وگوی هوش مصنوعی استفاده کرد."
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:1025
 msgid ""
@@ -9596,7 +9596,7 @@ msgstr ""
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:103
 #: packages/app-mobile/components/screens/Note/Note.tsx:2308
 msgid "This note may not be readable because it is contained within a share."
-msgstr ""
+msgstr "ممکن است این یادداشت خوانا نباشد، چون در یک اشتراک قرار دارد."
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/importFrom.ts:127
 msgid ""
@@ -10649,7 +10649,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:198
 msgid "Will be uploaded on the next sync"
-msgstr ""
+msgstr "در همگام‌سازی بعدی بارگذاری می‌شود"
 
 #: packages/app-desktop/ElectronAppWrapper.ts:320
 msgid "Window unresponsive."
@@ -10754,7 +10754,7 @@ msgstr "شما هیچ افزونه ای نصب نکرده اید."
 
 #: packages/app-mobile/components/screens/NoteTagsDialog.tsx:63
 msgid "You have unsaved tag changes. Discard them?"
-msgstr ""
+msgstr "تغییرات ذخیره‌نشده در برچسب‌ها دارید. دور انداخته شوند؟"
 
 #: packages/app-cli/app/gui/NoteWidget.ts:58
 msgid "You may also type `status` for more information."
