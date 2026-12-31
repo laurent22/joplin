@@ -133,7 +133,11 @@ export const hasValidBaseUrl = (id: JoplinSyncTargetId, settings: SettingsMap|nu
 	return !!url && isValidBaseUrl(url);
 };
 
-export const isValidBaseUrl = (url: string) => isHttpOrHttpsUrl(url);
+export const isValidBaseUrl = (url: string) => {
+	// Normalize the URL to avoid breaking sync on legacy setups (from before
+	// this check existed).
+	return isHttpOrHttpsUrl(url.trim().toLowerCase());
+};
 
 // Guards against credentials being sent to the wrong server (e.g. after the user
 // changes the server URL).
