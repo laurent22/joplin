@@ -8932,7 +8932,7 @@ __metadata:
     "@types/react-redux": "npm:7.1.34"
     "@types/semver": "npm:7.8.0"
     "@types/styled-components": "npm:5.1.36"
-    "@xyflow/react": "npm:12.10.2"
+    "@xyflow/react": "npm:12.11.6"
     async-mutex: "npm:0.5.0"
     axios: "npm:1.20.0"
     codemirror: "npm:5.65.9"
@@ -17066,23 +17066,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@xyflow/react@npm:12.10.2":
-  version: 12.10.2
-  resolution: "@xyflow/react@npm:12.10.2"
+"@xyflow/react@npm:12.11.6":
+  version: 12.11.6
+  resolution: "@xyflow/react@npm:12.11.6"
   dependencies:
-    "@xyflow/system": "npm:0.0.76"
+    "@xyflow/system": "npm:0.0.82"
     classcat: "npm:^5.0.3"
     zustand: "npm:^4.4.0"
   peerDependencies:
+    "@types/react": ">=17"
+    "@types/react-dom": ">=17"
     react: ">=17"
     react-dom: ">=17"
-  checksum: 10/92f341f31d50ca1c4886811fca4c1e41e3ce1ebb4f8abf3e7a75af91228866af4ffab7c36d15937fdbd046a5662e4b2e6d6773ef9be977b95074a568bafb0fcf
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10/18c8fadfc97f8ac1282aa854319afb2e3f40a192ddcc222c561e1e4186cfe18ad09a50cd451241bf00b3cce660cfcc335c87b29d1bebee9e86eac2fba686d043
   languageName: node
   linkType: hard
 
-"@xyflow/system@npm:0.0.76":
-  version: 0.0.76
-  resolution: "@xyflow/system@npm:0.0.76"
+"@xyflow/system@npm:0.0.82":
+  version: 0.0.82
+  resolution: "@xyflow/system@npm:0.0.82"
   dependencies:
     "@types/d3-drag": "npm:^3.0.7"
     "@types/d3-interpolate": "npm:^3.0.4"
@@ -17093,7 +17100,7 @@ __metadata:
     d3-interpolate: "npm:^3.0.1"
     d3-selection: "npm:^3.0.0"
     d3-zoom: "npm:^3.0.0"
-  checksum: 10/6fada3ea584b41007a8f10160046665a940a4302b85f7ccbd2169bf1109a2e070ddbededd3f4f4e2479234e9bb0a500406c7718f6d4b5328575be59bc6655a84
+  checksum: 10/46069ce7be4b468652b09d8814498c5718d28a60e992d8e76478f01865c8ba6b23de0b44bb207018c1370971bacadb25cb658126d24d6c79a631553aceaac195
   languageName: node
   linkType: hard
 

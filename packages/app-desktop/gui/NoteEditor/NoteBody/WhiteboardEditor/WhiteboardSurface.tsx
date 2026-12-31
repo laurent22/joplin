@@ -12,6 +12,7 @@ import {
 	NodeTypes,
 	OnConnect,
 	OnEdgesChange,
+	OnNodeDrag,
 	OnNodesChange,
 	OnReconnect,
 	ReactFlow,
@@ -110,7 +111,7 @@ const InnerSurface = ({ canvas, onChange }: Props) => {
 	type Captive = { id: string; originX: number; originY: number };
 	const dragRef = useRef<{ groupId: string; originX: number; originY: number; captives: Captive[] } | null>(null);
 
-	const onNodeDragStart = useCallback((_e: React.MouseEvent, node: Node) => {
+	const onNodeDragStart: OnNodeDrag = useCallback((_event, node) => {
 		const dragged = flowNodes.find(n => n.id === node.id);
 		if (!dragged || dragged.data?.canvasNode?.type !== 'group') return;
 		const gx = dragged.position.x;
@@ -138,7 +139,7 @@ const InnerSurface = ({ canvas, onChange }: Props) => {
 		dragRef.current = { groupId: dragged.id, originX: gx, originY: gy, captives };
 	}, [flowNodes]);
 
-	const onNodeDrag = useCallback((_e: React.MouseEvent, node: Node) => {
+	const onNodeDrag: OnNodeDrag = useCallback((_event, node) => {
 		const ctx = dragRef.current;
 		if (!ctx || node.id !== ctx.groupId || !ctx.captives.length) return;
 		const dx = node.position.x - ctx.originX;
