@@ -58,7 +58,8 @@ const applyFilters = (folderId: string, previous: Filters, next: Filters) => {
 		PerFolderSortOrderService.set(folderId, next.ownSortOrder);
 	}
 
-	if (next.sortField !== previous.sortField || next.sortReverse !== previous.sortReverse) {
+	const current = currentFilters(folderId);
+	if (next.sortField !== current.sortField || next.sortReverse !== current.sortReverse) {
 		Setting.setValue('notes.sortOrder.field', next.sortField);
 		Setting.setValue('notes.sortOrder.reverse', next.sortReverse);
 		PerFolderSortOrderService.onSortOrderChange(folderId);
