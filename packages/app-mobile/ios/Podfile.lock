@@ -31,9 +31,9 @@ PODS:
     - ExpoModulesCore
   - ExpoAudio (57.0.5):
     - ExpoModulesCore
-  - ExpoCamera (57.0.5):
+  - ExpoCamera (57.0.6):
     - ExpoModulesCore
-  - ExpoCameraBarcodeScanning (57.0.5):
+  - ExpoCameraBarcodeScanning (57.0.6):
     - ExpoCamera
   - ExpoDomWebView (57.0.1):
     - ExpoModulesCore
@@ -41,7 +41,7 @@ PODS:
     - ExpoModulesCore
   - ExpoFont (57.0.4):
     - ExpoModulesCore
-  - ExpoImageManipulator (57.0.17):
+  - ExpoImageManipulator (57.0.20):
     - ExpoModulesCore
   - ExpoLocalAuthentication (57.0.3):
     - ExpoModulesCore
@@ -1697,7 +1697,7 @@ PODS:
     - Yoga
   - react-native-rsa-native (2.0.5):
     - React
-  - react-native-saf-x (3.8.0):
+  - react-native-saf-x (3.8.2):
     - React-Core
   - react-native-safe-area-context (5.9.1):
     - hermes-engine
@@ -2795,12 +2795,12 @@ SPEC CHECKSUMS:
   Expo: d06878ab7512dbcb2deec84c4d56f07af8a8b765
   ExpoAsset: b3999ffb3d4049b6c870708c60ea2209ace9f170
   ExpoAudio: edc9230b788be6f65238a53907d5c176b57a7ce0
-  ExpoCamera: c4c16b83b6db376e5a0e538fe2a04deafbb5b6d8
-  ExpoCameraBarcodeScanning: 69275ab8ecd76f338da22df825c59405bcf36472
+  ExpoCamera: d3d3c6c6ddca5088d4eed2df010c0f33e78bebd1
+  ExpoCameraBarcodeScanning: e20737140da28cfd614abccd86ef50b47f0f94b5
   ExpoDomWebView: beaec034e51bd028428b98bb1f2633ab79c6d095
   ExpoFileSystem: 28778f942725170102f7c6cf4dee05a526ddacd0
   ExpoFont: f8198a952ba2ff53c9b393b5269ea435f232cfc3
-  ExpoImageManipulator: 410f59a94cd6a9c28617096b64d2971c247f8605
+  ExpoImageManipulator: e795a8d623905815a335edda5c967a88e25b5539
   ExpoLocalAuthentication: 1e4aef156a3a1f953f8278b8d8309f6118919640
   ExpoLogBox: 80957303325cd4439137765c90a87d7f22aaf2ff
   ExpoModulesCore: 2cefa883a2f197f156c3f2ab2ea6e400af6381ed
@@ -2860,7 +2860,7 @@ SPEC CHECKSUMS:
   react-native-netinfo: 2f906d5d9a639090ed1c079135d6485a95f749f1
   react-native-quick-base64: 5c829c9016276132ac03c4d598c8d256b964e6ac
   react-native-rsa-native: a7931cdda1f73a8576a46d7f431378c5550f0c38
-  react-native-saf-x: 9f0735be5e61d6f1115da3c7c4ba15a81656c62f
+  react-native-saf-x: e7a67197c13e937ba75224dde316de23ab7cb603
   react-native-safe-area-context: 8368d1052ccc8fe8725adfb6a83498c8bdb48250
   react-native-vector-icons: 0045d5cce6204dded8ccc99c4570fddb925f3e6e
   react-native-vector-icons-fontawesome5: c0533dab7e7a5a76dd355371df19411f8ef7dcd4
