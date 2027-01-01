@@ -21,19 +21,21 @@
     "yeoman-generator"
   ],
   "engines": {
+    "node": ">=22.18",
     "npm": ">= 4.0.0"
   },
   "dependencies": {
     "chalk": "2.4.2",
     "slugify": "1.6.9",
-    "yeoman-generator": "5.10.0",
+    "yeoman-generator": "10.6.0",
     "yosay": "2.0.2"
   },
   "devDependencies": {
     "@joplin/lib": "~3.8",
     "@joplin/tools": "~3.8",
     "jest": "30.4.2",
-    "ts-node": "10.9.2"
+    "ts-node": "10.9.2",
+    "yeoman-environment": "8.12.0"
   },
   "repository": "https://github.com/laurent22/generator-joplin",
   "license": "AGPL-3.0-or-later",

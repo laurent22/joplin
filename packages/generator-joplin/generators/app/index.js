@@ -1,6 +1,12 @@
 'use strict';
 
-const Generator = require('yeoman-generator');
+// Checked before loading yeoman-generator, which fails with an unclear error on older versions
+const [nodeMajor, nodeMinor] = process.versions.node.split('.').map(Number);
+if (nodeMajor < 22 || (nodeMajor === 22 && nodeMinor < 18)) {
+	throw new Error(`The Joplin plugin generator requires Node.js 22.18 or later. Current version: ${process.versions.node}`);
+}
+
+const Generator = require('yeoman-generator').default;
 const chalk = require('chalk');
 const yosay = require('yosay');
 const { mergePackageKey, mergeIgnoreFile, packageNameFromPluginName } = require('./utils');
@@ -8,7 +14,9 @@ const { mergePackageKey, mergeIgnoreFile, packageNameFromPluginName } = require(
 module.exports = class extends Generator {
 
 	constructor(args, opts) {
-		super(args, opts);
+		// Existing plugins are updated using whatever version of yo is installed. The generator works
+		// with yo 4, so display a warning instead of failing the version check.
+		super(args, { ...opts, skipCheckEnv: true });
 
 		this.option('silent');
 		this.option('update');
@@ -131,38 +139,18 @@ module.exports = class extends Generator {
 			if (this.options.update && destFile === 'package.json' && this.fs.exists(destFilePath)) {
 				const destContent = this.fs.readJSON(destFilePath);
 
-				this.fs.copy(
-					this.templatePath(file),
-					destFilePath, {
-						process: (sourceBuffer) => {
-							const sourceContent = JSON.parse(sourceBuffer.toString());
-							const newContent = mergePackageKey(null, sourceContent, destContent);
-							return JSON.stringify(newContent, null, 2);
-						},
-					},
-				);
+				const sourceContent = this.fs.readJSON(this.templatePath(file));
+				const newContent = mergePackageKey(null, sourceContent, destContent);
+				this.fs.write(destFilePath, JSON.stringify(newContent, null, 2));
 			} else if (this.options.update && destFile === 'plugin.config.json' && this.fs.exists(destFilePath)) {
 				// Keep existing content for now. Maybe later we could merge the configs.
 			} else if (this.options.update && (destFile === '.gitignore' || destFile === '.npmignore') && this.fs.exists(destFilePath)) {
 				const destContent = this.fs.read(destFilePath);
 
-				this.fs.copy(
-					this.templatePath(file),
-					destFilePath, {
-						process: (sourceBuffer) => {
-							return mergeIgnoreFile(sourceBuffer.toString(), destContent);
-						},
-					},
-				);
+				const sourceContent = this.fs.read(this.templatePath(file));
+				this.fs.write(destFilePath, mergeIgnoreFile(sourceContent, destContent));
 			} else if (this.options.update) {
-				this.fs.copy(
-					this.templatePath(file),
-					destFilePath, {
-						process: (sourceBuffer) => {
-							return sourceBuffer.toString();
-						},
-					},
-				);
+				this.fs.copy(this.templatePath(file), destFilePath);
 			} else {
 				this.fs.copyTpl(
 					this.templatePath(file),
