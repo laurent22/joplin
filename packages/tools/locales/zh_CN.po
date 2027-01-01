@@ -99,7 +99,7 @@ msgstr "（兼容所见即所得编辑器：%s）"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:461
 msgid "(You can show it again from Settings → AI)"
-msgstr ""
+msgstr "（您可以在 设置 → AI 中重新显示）"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1072
 #: packages/lib/shim-init-node.ts:255
@@ -154,19 +154,19 @@ msgstr[0] "%d 张卡片"
 msgid "%d change to a notebook shared without encryption wasn't uploaded."
 msgid_plural ""
 "%d changes to notebooks shared without encryption weren't uploaded."
-msgstr[0] ""
+msgstr[0] "%d 项对未加密共享笔记本的更改未上传。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:369
 msgid "%d change wasn't uploaded because it may be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they may be sent without encryption."
-msgstr[0] ""
+msgstr[0] "%d 项更改因可能以未加密方式发送而未上传。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:376
 msgid "%d change wasn't uploaded because it would be sent without encryption."
 msgid_plural ""
 "%d changes weren't uploaded because they would be sent without encryption."
-msgstr[0] ""
+msgstr[0] "%d 项更改因将以未加密方式发送而未上传。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx:514
 msgid "%d connection"
@@ -213,13 +213,13 @@ msgid ""
 "%d locked item is still waiting to be decrypted and was not migrated yet."
 msgid_plural ""
 "%d locked items are still waiting to be decrypted and were not migrated yet."
-msgstr[0] ""
+msgstr[0] "%d 项已锁定条目仍在等待解密，尚未迁移。"
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:215
 msgid "%d locked item was skipped because it is locked with another key."
 msgid_plural ""
 "%d locked items were skipped because they are locked with another key."
-msgstr[0] ""
+msgstr[0] "%d 项已锁定条目因使用其他密钥锁定而跳过。"
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:201
 #, fuzzy
@@ -263,7 +263,7 @@ msgstr[0] "无法移动此笔记：%s"
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:202
 msgid "%d note history version of a locked note could not be migrated."
 msgid_plural "%d note history versions of locked notes could not be migrated."
-msgstr[0] ""
+msgstr[0] "%d 个锁定笔记的笔记历史版本无法迁移。"
 
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:98
 msgid "%d note in notebook"
@@ -299,7 +299,7 @@ msgstr "%s - 副本"
 
 #: packages/app-mobile/commands/util/showResource.ts:46
 msgid "%s - Preview"
-msgstr ""
+msgstr "%s - 预览"
 
 #: packages/lib/services/commands/ToolbarButtonUtils.ts:65
 msgid "%s (%s)"
@@ -376,7 +376,7 @@ msgid ""
 msgid_plural ""
 "These plugins have been turned off because of known security issues: %s. You "
 "can turn them back on in the plugin settings."
-msgstr[0] ""
+msgstr[0] "%s 已因已知安全问题被关闭。您可以在插件设置中重新开启。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:852
 msgid "%s input / %s output tokens used."
@@ -412,7 +412,7 @@ msgstr "%s 标签页已打开"
 msgid ""
 "%s was shared with you without end-to-end encryption, so your changes to it "
 "can only be uploaded unencrypted."
-msgstr ""
+msgstr "%s 在未启用端到端加密的情况下与您共享，因此您对其所做的更改只能以未加密方式上传。"
 
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:104
 msgid ""
@@ -421,7 +421,7 @@ msgid ""
 msgid_plural ""
 "These plugins will be turned off when Joplin restarts, because of known "
 "security issues: %s."
-msgstr[0] ""
+msgstr[0] "%s 将在 Joplin 重启后因已知安全问题被关闭。"
 
 #: packages/lib/services/ReportService.ts:344
 #: packages/lib/services/ReportService.ts:345
@@ -508,7 +508,7 @@ msgstr "发现新更新（%s）可用"
 msgid ""
 "A note lock key is required to update these notes, but hasn't been set up "
 "yet on your profile. Would you like to set one up now?"
-msgstr ""
+msgstr "更新这些笔记需要笔记锁定密钥，但您的配置档案尚未设置。是否现在设置？"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1646
 msgid ""
@@ -825,11 +825,11 @@ msgstr "允许列出标签"
 #: packages/app-desktop/gui/WarningBanner.tsx:240
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:103
 msgid "Allow on this device"
-msgstr ""
+msgstr "在此设备上允许"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:324
 msgid "Allow publishing with end-to-end encryption on?"
-msgstr ""
+msgstr "启用端到端加密时允许发布吗？"
 
 #: packages/lib/models/settings/builtInMetadata.ts:966
 msgid "Allow reading images"
@@ -854,7 +854,7 @@ msgstr "允许对笔记进行语义搜索"
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:301
 msgid ""
 "Allow this on this device? You can turn it off in Settings > Synchronisation."
-msgstr ""
+msgstr "在此设备上允许此操作吗？您可以在 设置 → 同步 中关闭。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1021
 msgid "Allow trashing notes"
@@ -862,7 +862,7 @@ msgstr "允许将笔记移入回收站"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1691
 msgid "Allow unencrypted uploads when end-to-end encryption is on"
-msgstr ""
+msgstr "在启用端到端加密时允许未加密上传"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:304
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:310
@@ -983,7 +983,7 @@ msgstr "应用"
 #: packages/app-desktop/gui/WarningBanner.tsx:190
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:234
 msgid "Applying note lock changes. Please wait…"
-msgstr ""
+msgstr "正在应用笔记锁定更改，请稍候……"
 
 #: packages/app-mobile/components/EditorToolbar/ToolbarEditorDialog.tsx:365
 msgid ""
@@ -1217,7 +1217,7 @@ msgstr "几天后自动删除回收站中的笔记"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2428
 msgid "Automatically merge non-conflicting note changes"
-msgstr ""
+msgstr "自动合并无冲突的笔记更改"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1080
 msgid "Automatically switch theme to match system theme"
@@ -1277,7 +1277,7 @@ msgid ""
 "Blue section - content from the version which has been synced to your other "
 "device(s). If present, this content will be kept by default, and can be "
 "edited directly."
-msgstr ""
+msgstr "蓝色部分 - 来自已同步到您其他设备的版本的内容。如果存在，该内容默认会被保留，并且可以直接编辑。"
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:72
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:80
@@ -1530,7 +1530,7 @@ msgstr ""
 msgid ""
 "Cannot verify public key fingerprint: Recipient has not enabled end-to-end "
 "encryption."
-msgstr ""
+msgstr "无法验证公钥指纹：接收方尚未启用端到端加密。"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:340
 msgid "Case sensitive"
@@ -1578,7 +1578,7 @@ msgid ""
 "changes to the same notes will also stay on this device. To upload them, "
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
-msgstr ""
+msgstr "对已发布笔记以及未启用端到端加密的共享笔记本的更改将保留在此设备上，其他人无法看到。之后对相同笔记的更改也会保留在此设备上。如需上传，请在 设置 → 同步 中启用“在启用端到端加密时允许未加密上传”。"
 
 #: packages/app-desktop/gui/NoteContentPropertiesDialog.tsx:114
 msgid "Characters"
@@ -1631,7 +1631,7 @@ msgstr "检查同步配置"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:118
 msgid "Check the fingerprint before sharing."
-msgstr ""
+msgstr "共享前请核对指纹。"
 
 #: packages/app-desktop/gui/NoteEditor/editorCommandDeclarations.ts:107
 msgid "Checkbox"
@@ -1976,7 +1976,7 @@ msgstr "使用您的组织账户连接"
 msgid ""
 "Connected successfully, but the model used its entire output budget on "
 "reasoning and returned no text."
-msgstr ""
+msgstr "连接成功，但模型将全部输出配额用于推理，未返回任何文本。"
 
 #: packages/lib/utils/joplinCloud/index.ts:377
 msgid "Consolidated billing"
@@ -2151,7 +2151,7 @@ msgstr "无法将笔记转换为 Markdown：%s"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:417
 msgid "Could not delete conversation."
-msgstr ""
+msgstr "无法删除对话。"
 
 #: packages/app-desktop/InteropServiceHelper.ts:315
 msgid "Could not export notes: %s"
@@ -2398,7 +2398,7 @@ msgstr "暗色"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:97
 msgid "Darker highlights show the words that differ."
-msgstr ""
+msgstr "深色高亮显示存在差异的字词。"
 
 #: packages/server/src/services/MustacheService.ts:117
 msgid "Dashboard"
@@ -3169,7 +3169,7 @@ msgstr "启用加密"
 
 #: packages/app-cli/app/command-e2ee.ts:192
 msgid "Enable encryption (\"%s\") to create a key pair."
-msgstr ""
+msgstr "启用加密（“%s”）以创建密钥对。"
 
 #: packages/app-cli/app/command-share.ts:82
 #, fuzzy
@@ -3335,13 +3335,13 @@ msgstr "加密配置"
 #: packages/app-desktop/gui/WarningBanner.tsx:225
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:218
 msgid "Encryption has been disabled on the sync target."
-msgstr ""
+msgstr "同步目标上的加密已被禁用。"
 
 #: packages/app-cli/app/command-sync.ts:252
 msgid ""
 "Encryption has been disabled remotely: Run either \"%s\" (to disable "
 "encryption) or \"%s\" (to keep encryption enabled)"
-msgstr ""
+msgstr "加密已在远端被禁用：请运行 “%s”（禁用加密）或 “%s”（保持加密启用）"
 
 #: packages/app-cli/app/command-e2ee.ts:148
 #: packages/app-mobile/components/screens/encryption-config.tsx:450
@@ -3551,7 +3551,7 @@ msgstr "导出配置档案"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:85
 msgid "Export partially completed: %d of %d notes failed."
-msgstr ""
+msgstr "导出部分完成：%d/%d 条笔记导出失败。"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:16
 msgid "Export profile"
@@ -3656,7 +3656,7 @@ msgstr "创建无障碍文档失败：%s"
 
 #: packages/app-mobile/commands/util/showResource.ts:39
 msgid "Failed to open preview window"
-msgstr ""
+msgstr "无法打开预览窗口"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:41
 #, fuzzy
@@ -3721,11 +3721,11 @@ msgstr "查找："
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:26
 msgid "Fingerprint confirmed"
-msgstr ""
+msgstr "指纹已确认"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:106
 msgid "Fingerprint confirmed:"
-msgstr ""
+msgstr "指纹已确认："
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:124
 #, fuzzy
@@ -3735,11 +3735,11 @@ msgstr "当前匹配"
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:29
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish"
-msgstr ""
+msgstr "完成"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:343
 msgid "Finish resolving this conflict?"
-msgstr ""
+msgstr "完成此冲突的解决吗？"
 
 #: packages/app-mobile/components/voiceTyping/AudioRecordingBanner.tsx:228
 msgid "Finishes recording"
@@ -3793,20 +3793,20 @@ msgstr "打开链接"
 msgid ""
 "For \"share add\": Expected recipient public key fingerprint (default: "
 "accept any public key)"
-msgstr ""
+msgstr "用于 “share add”：预期的接收方公钥指纹（默认：接受任意公钥）"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:96
 msgid ""
 "For added security, check that this public key fingerprint matches what's "
 "shown in the recipient's app (in settings > encryption):"
-msgstr ""
+msgstr "为提高安全性，请检查此公钥指纹是否与接收方应用中（设置 → 加密）显示的一致："
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:200
 msgid ""
 "For better security, your note lock protection can be upgraded to a newer "
 "method. Enter your password to upgrade it. Your notes will keep locking and "
 "unlocking as usual."
-msgstr ""
+msgstr "为提高安全性，您的笔记锁定保护可以升级到更新的方式。请输入密码进行升级，升级后笔记仍可正常锁定和解锁。"
 
 #: packages/app-mobile/components/screens/ConfigScreen/NoteExportSection/ExportProfileButton.tsx:38
 msgid "For debugging purpose only: export your profile to an external SD card."
@@ -3818,7 +3818,7 @@ msgstr "例如“%s”"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:245
 msgid "For full security, review the key before sharing."
-msgstr ""
+msgstr "为确保安全，请在共享前检查密钥。"
 
 #: packages/app-cli/app/command-help.ts:36
 msgid "For information on how to customise the shortcuts please visit %s"
@@ -3868,7 +3868,7 @@ msgstr "完整名称"
 
 #: packages/app-cli/app/command-e2ee.ts:186
 msgid "Full public key: %s"
-msgstr ""
+msgstr "完整公钥：%s"
 
 #: packages/lib/models/Setting.ts:1356
 #: packages/server/src/services/MustacheService.ts:114
@@ -4022,7 +4022,7 @@ msgstr "隐藏密码"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:458
 msgid "Hide the AI Chat button"
-msgstr ""
+msgstr "隐藏 AI 聊天按钮"
 
 #: packages/app-mobile/components/NoteEditor/WarningBanner.tsx:46
 msgid "Hides warning"
@@ -4044,7 +4044,7 @@ msgstr "水平分割线"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:87
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:89
 msgid "How conflict resolution works"
-msgstr ""
+msgstr "冲突解决如何工作"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1453
 #, fuzzy
@@ -4098,7 +4098,7 @@ msgstr ""
 msgid ""
 "If any files are reported missing, download all relevant attachments to this "
 "device and try again."
-msgstr ""
+msgstr "如果报告有任何文件缺失，请将所有相关附件下载到此设备后重试。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1192
 msgid ""
@@ -4110,19 +4110,19 @@ msgstr "启用后，打开 HTML 笔记时会显示将笔记转换为 Markdown �
 msgid ""
 "If the fingerprint doesn't match what's shown in the recipient's settings, "
 "do not add them as a share recipient."
-msgstr ""
+msgstr "如果指纹与接收方设置中显示的不一致，请勿将其添加为共享接收方。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:99
 msgid ""
 "If the title was changed, both versions of the title are shown side by side. "
 "The box on the right is the title that will be saved - edit it, or click the "
 "arrow to use the one on the left"
-msgstr ""
+msgstr "如果标题有更改，两个版本的标题会并排显示。右侧输入框中的是将要保存的标题——您可以直接编辑，或点击箭头采用左侧标题"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:455
 msgid ""
 "If you do not want to use the AI features, you may hide the toolbar button:"
-msgstr ""
+msgstr "如果您不想使用 AI 功能，可以隐藏工具栏按钮："
 
 #: packages/lib/services/joplinCloudUtils.ts:40
 msgid ""
@@ -4233,7 +4233,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In a notebook shared without encryption"
-msgstr ""
+msgstr "位于未加密共享的笔记本中"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:197
 #, fuzzy
@@ -4251,7 +4251,7 @@ msgstr ""
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:195
 msgid "In notebook %s, shared without encryption"
-msgstr ""
+msgstr "位于未加密共享的笔记本 %s 中"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:565
 msgid ""
@@ -4348,7 +4348,7 @@ msgstr "未完成的待办"
 
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:56
 msgid "Incorrect public key."
-msgstr ""
+msgstr "公钥不正确。"
 
 #: packages/app-mobile/components/NoteEditor/commandDeclarations.ts:138
 msgid "Increase indent level"
@@ -4686,6 +4686,9 @@ msgid ""
 "\n"
 "We recommend uninstalling them."
 msgstr ""
+"由于以下插件因安全原因被 Joplin 团队禁用，Joplin 已重启：%s\n"
+"\n"
+"我们建议您卸载这些插件。"
 
 #: packages/lib/utils/joplinCloud/index.ts:314
 msgid "Joplin Web App"
@@ -4712,7 +4715,7 @@ msgstr ""
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both"
-msgstr ""
+msgstr "保留两者"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:28
 #, fuzzy
@@ -4721,7 +4724,7 @@ msgstr "跳过该版本"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both versions as separate notes?"
-msgstr ""
+msgstr "将两个版本分别保留为独立笔记？"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:226
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:221
@@ -4743,7 +4746,7 @@ msgstr "将笔记移到回收站"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:30
 msgid "Key changed. Click to re-verify"
-msgstr ""
+msgstr "密钥已更改，点击重新验证"
 
 #: packages/app-cli/app/command-e2ee.ts:179
 #, fuzzy
@@ -4987,7 +4990,7 @@ msgid ""
 "password, and the password is required again after relocking notes or "
 "restarting Joplin. To protect your privacy, locking a note also permanently "
 "deletes its note history."
-msgstr ""
+msgstr "锁定笔记是在设备上加密并由您的笔记锁定密码保护的笔记。只有使用此密码解锁后才能阅读，重新锁定笔记或重启 Joplin 后需再次输入密码。为保护您的隐私，锁定笔记还会永久删除其笔记历史。"
 
 #: packages/app-desktop/commands/startExternalEditing.ts:25
 msgid "Locked notes cannot be opened in an external editor"
@@ -5044,7 +5047,7 @@ msgstr "捐助"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:325
 msgid "Manage"
-msgstr ""
+msgstr "管理"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:490
 msgid "Manage capabilities"
@@ -5214,7 +5217,7 @@ msgstr "中"
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:88
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:123
 msgid "Migrate"
-msgstr ""
+msgstr "迁移"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:68
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:92
@@ -5607,7 +5610,7 @@ msgstr "没有任何已安装的插件。"
 msgid ""
 "No public key. Please ask \"%s\" to enable encryption in settings > "
 "encryption."
-msgstr ""
+msgstr "无公钥。请让 “%s” 在 设置 → 加密 中启用加密。"
 
 #: packages/app-cli/app/command-e2ee.ts:158
 #, fuzzy
@@ -5806,7 +5809,7 @@ msgstr "笔记锁定"
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:61
 msgid ""
 "Note lock changes were cancelled because the note lock feature was disabled."
-msgstr ""
+msgstr "由于笔记锁定功能已禁用，笔记锁定更改已取消。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:82
 #: packages/app-desktop/gui/NoteLockUnlockDialog/Dialog.tsx:74
@@ -5887,7 +5890,7 @@ msgstr "笔记本列表增长系数"
 msgid ""
 "Notebook not found with ID \"%s\". Please check that the notebook still "
 "exists locally."
-msgstr ""
+msgstr "未找到 ID 为 “%s” 的笔记本。请检查该笔记本是否仍存在于本地。"
 
 #: packages/app-desktop/gui/NoteListHeader/utils/getColumnTitle.ts:6
 #: packages/app-desktop/gui/PublishFolderDialog.tsx:96
@@ -6035,7 +6038,7 @@ msgstr "一个或多个主密钥需要密码。"
 msgid ""
 "One or more encryption keys are stored in an unknown format. Press for more "
 "info."
-msgstr ""
+msgstr "一个或多个加密密钥以未知格式存储。点按查看更多信息。"
 
 #: packages/app-cli/app/gui/NoteWidget.ts:56
 msgid ""
@@ -6277,7 +6280,7 @@ msgstr "路径："
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1455
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:15
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/exportPdf.ts:39
@@ -6369,7 +6372,7 @@ msgid ""
 "the note lock password on another device, there is no need to set it again, "
 "as the information required to access your locked notes is updated when you "
 "set up sync."
-msgstr ""
+msgstr "请务必记住您的密码。如果丢失则无法恢复，所有已锁定的笔记都将无法访问。如果您已在其他设备上设置过笔记锁定密码，则无需重新设置，因为访问锁定笔记所需的信息会在设置同步时自动更新。"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:499
 msgid ""
@@ -6437,16 +6440,16 @@ msgstr "请等待至所有附件均被下载并解密。您也可以切换到 %s
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:178
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:69
 msgid "Please wait until the current export has finished."
-msgstr ""
+msgstr "请等待当前导出完成。"
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:70
 msgid "Please wait until the current import has finished."
-msgstr ""
+msgstr "请等待当前导入完成。"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:77
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:176
 msgid "Please wait until the current note lock change has finished."
-msgstr ""
+msgstr "请等待当前的笔记锁定更改完成。"
 
 #: packages/server/src/utils/saml.ts:102
 msgid "Please wait while we load your organisation sign-in page..."
@@ -6553,7 +6556,7 @@ msgstr "按下快捷键然后按下回车。或者，按下退格键以清除快
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "Press to dismiss."
-msgstr ""
+msgstr "点按关闭。"
 
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:155
 msgid "Press to set the decryption password."
@@ -6669,16 +6672,16 @@ msgstr "代理 URL"
 
 #: packages/app-cli/app/command-share.ts:93
 msgid "Public key fingerprint mismatch. Was %s but expected %s."
-msgstr ""
+msgstr "公钥指纹不匹配。实际为 %s，预期为 %s。"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:35
 #: packages/app-mobile/components/screens/encryption-config.tsx:532
 msgid "Public key fingerprint:"
-msgstr ""
+msgstr "公钥指纹："
 
 #: packages/app-cli/app/command-e2ee.ts:183
 msgid "Public key fingerprint: %s"
-msgstr ""
+msgstr "公钥指纹：%s"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/PpkValidityChecker.tsx:41
 #: packages/app-mobile/components/screens/encryption-config.tsx:542
@@ -6695,7 +6698,7 @@ msgstr "公-私钥对："
 msgid ""
 "Public-private key pairs are used when sending and receiving share "
 "invitations."
-msgstr ""
+msgstr "公-私钥对用于发送和接收共享邀请。"
 
 #: packages/app-mobile/components/screens/ShareNoteDialog.tsx:222
 msgid "Publish Note"
@@ -6746,7 +6749,7 @@ msgstr "笔记已发布于：%s"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:188
 msgid "Published attachment, not linked from a published note"
-msgstr ""
+msgstr "已发布的附件，未被已发布的笔记链接"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:183
 #, fuzzy
@@ -6757,27 +6760,27 @@ msgstr "发布笔记"
 msgid ""
 "Published notes and their attachments are uploaded without encryption, so "
 "that they can be viewed on the web."
-msgstr ""
+msgstr "已发布的笔记及其附件会以未加密方式上传，以便在网页上查看。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1692
 msgid ""
 "Published notes and their attachments are uploaded without encryption. Also "
 "needed to edit notebooks shared by users who don't use encryption."
-msgstr ""
+msgstr "已发布的笔记及其附件会以未加密方式上传。在编辑未启用加密的用户共享的笔记本时也需要启用此项。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:311
 msgid ""
 "Published notes, and notebooks shared with you without end-to-end "
 "encryption, can only be uploaded unencrypted."
-msgstr ""
+msgstr "已发布的笔记以及在未启用端到端加密情况下与您共享的笔记本，只能以未加密方式上传。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:186
 msgid "Published, in a notebook that hasn't been decrypted yet"
-msgstr ""
+msgstr "已发布，位于尚未解密的笔记本中"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:187
 msgid "Published, in a notebook that hasn't been downloaded yet"
-msgstr ""
+msgstr "已发布，位于尚未下载的笔记本中"
 
 #: packages/app-cli/app/command-publish.ts:28
 msgid "Publishes a note to Joplin Server or Joplin Cloud"
@@ -6790,7 +6793,7 @@ msgid ""
 msgid_plural ""
 "Publishing is turned off while end-to-end encryption is on: %d changes "
 "weren't uploaded."
-msgstr[0] ""
+msgstr[0] "启用端到端加密时已关闭发布：%d 项更改未上传。"
 
 #: packages/app-mobile/components/CameraView/ScannedBarcodes.tsx:79
 msgid "QR Code"
@@ -6813,7 +6816,7 @@ msgstr "重新下载模型"
 
 #: packages/app-cli/app/command-e2ee.ts:98
 msgid "Re-enabled E2EE. Sync to apply changes."
-msgstr ""
+msgstr "已重新启用 E2EE。请同步以应用更改。"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:561
 msgid "Re-encrypt data"
@@ -6824,7 +6827,7 @@ msgstr "重新加密数据"
 msgid ""
 "Re-encrypting your locked notes with the synced key. Migration is in "
 "progress..."
-msgstr ""
+msgstr "正在使用已同步的密钥重新加密您的锁定笔记。迁移正在进行中……"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:573
 msgid "Re-encryption"
@@ -6966,7 +6969,7 @@ msgstr "不接受共享……"
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:26
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:254
 msgid "Reload"
-msgstr ""
+msgstr "重新加载"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/relockAllNotes.ts:8
 #: packages/app-mobile/components/screens/Note/Note.tsx:1795
@@ -7267,11 +7270,11 @@ msgstr "倒序。"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:249
 msgid "Review key"
-msgstr ""
+msgstr "检查密钥"
 
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:77
 msgid "Review the highlighted changes below"
-msgstr ""
+msgstr "请检查下方高亮显示的更改"
 
 #: packages/app-mobile/components/screens/NoteRevisionViewer.tsx:255
 msgid "Revision:"
@@ -7332,11 +7335,11 @@ msgstr "安全模式当前已被激活。笔记渲染和所有的插件被临时
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:28
 msgid "Same key as last share"
-msgstr ""
+msgstr "与上次共享的密钥相同"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:110
 msgid "Same key as last share:"
-msgstr ""
+msgstr "与上次共享的密钥相同："
 
 #: packages/app-desktop/gui/ConfigScreen/controls/NoteLockSettings.tsx:122
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:200
@@ -7691,7 +7694,7 @@ msgstr "快捷键在 CLI 模式下不可用。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2504
 msgid "Show a view to review and merge the two versions of a conflicted note."
-msgstr ""
+msgstr "显示用于检查和合并冲突笔记两个版本的视图。"
 
 #: packages/app-mobile/components/NoteEditor/SearchPanel.tsx:220
 msgid "Show advanced"
@@ -7751,7 +7754,7 @@ msgstr "显示排序按钮"
 
 #: packages/lib/models/settings/builtInMetadata.ts:803
 msgid "Show the AI Chat button in the note toolbar"
-msgstr ""
+msgstr "在笔记工具栏中显示 AI 聊天按钮"
 
 #: packages/lib/models/settings/builtInMetadata.ts:1622
 msgid "Show tray icon"
@@ -7796,7 +7799,7 @@ msgstr "注册于 Joplin 云"
 
 #: packages/server/src/routes/index/applications.ts:35
 msgid "Signed in as:"
-msgstr ""
+msgstr "当前登录为："
 
 #: packages/app-desktop/gui/ResourceScreen.tsx:115
 msgid "Size"
@@ -7815,7 +7818,7 @@ msgstr "大小（最小的在前）"
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:190
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:124
 msgid "Skip"
-msgstr ""
+msgstr "跳过"
 
 #: packages/app-desktop/checkForUpdates.ts:116
 msgid "Skip this version"
@@ -7855,12 +7858,12 @@ msgstr "需要下载部分附件。将附件下载模式设置为“总是”并
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:305
 msgid "Some changes may be uploaded without end-to-end encryption."
-msgstr ""
+msgstr "部分更改可能在不启用端到端加密的情况下上传。"
 
 #: packages/app-mobile/components/screens/Note/Note.tsx:1381
 msgid ""
 "Some content may be missing from the note. Do you still want to share it?"
-msgstr ""
+msgstr "该笔记可能缺失部分内容。仍要共享吗？"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:247
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:181
@@ -7884,14 +7887,14 @@ msgstr "某些条目无法被同步。请先尝试同步它们。"
 msgid ""
 "Some notebooks were shared with you without end-to-end encryption, so your "
 "changes to them can only be uploaded unencrypted."
-msgstr ""
+msgstr "部分笔记本在未启用端到端加密的情况下与您共享，因此您对其所做的更改只能以未加密方式上传。"
 
 #: packages/app-desktop/InteropServiceHelper.ts:246
 msgid ""
 "Some notes are locked and this export format requires them to be unlocked. "
 "Would you like to export these notes unprotected, or export without these "
 "notes?"
-msgstr ""
+msgstr "部分笔记已锁定，且当前导出格式要求先解锁。您是要在无保护状态下导出这些笔记，还是跳过这些笔记进行导出？"
 
 #: packages/app-desktop/gui/ChatPanel/ChatPanel.tsx:372
 msgid "Something went wrong."
@@ -8255,7 +8258,7 @@ msgstr "同步已在进行。"
 msgid ""
 "Synchronisation is stopped because the sync target uses a different note "
 "lock key to the one on your device."
-msgstr ""
+msgstr "由于同步目标使用的笔记锁定密钥与本设备不同，同步已停止。"
 
 #: packages/app-desktop/gui/MenuBar.tsx:487
 #: packages/app-desktop/gui/Root.tsx:171
@@ -8274,38 +8277,38 @@ msgstr "同步目标：%s (%s)"
 msgid ""
 "Synchronisation was stopped because a note lock key migration is required. "
 "Enable the note lock feature to migrate your locked notes."
-msgstr ""
+msgstr "由于需要进行笔记锁定密钥迁移，同步已停止。请启用笔记锁定功能以迁移您的锁定笔记。"
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:802
 msgid ""
 "Synchronisation was stopped because the note lock key changed on this device "
 "during the sync. Please synchronise again."
-msgstr ""
+msgstr "由于同步期间本设备上的笔记锁定密钥发生变化，同步已停止。请重新同步。"
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:807
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target "
 "changed during the sync. Please synchronise again."
-msgstr ""
+msgstr "由于同步期间同步目标上的笔记锁定密钥发生变化，同步已停止。请重新同步。"
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:817
 msgid ""
 "Synchronisation was stopped because the note lock key on the sync target has "
 "no sync migration ID."
-msgstr ""
+msgstr "由于同步目标上的笔记锁定密钥没有同步迁移 ID，同步已停止。"
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:816
 msgid ""
 "Synchronisation was stopped because the note lock key on this device has no "
 "sync migration ID. Please reset the note lock password."
-msgstr ""
+msgstr "由于本设备上的笔记锁定密钥没有同步迁移 ID，同步已停止。请重置笔记锁定密码。"
 
 #: packages/lib/services/synchronizer/syncInfoUtils.ts:790
 msgid ""
 "Synchronisation was stopped because the sync target uses a different note "
 "lock key to the one on your device. Your locked notes must be migrated to "
 "the synced key before synchronisation can continue."
-msgstr ""
+msgstr "由于同步目标使用的笔记锁定密钥与本设备不同，同步已停止。必须先将您的锁定笔记迁移至已同步的密钥，同步才能继续。"
 
 #: packages/app-desktop/gui/Sidebar/Sidebar.tsx:33
 #: packages/app-mobile/components/SideMenuContent/SideMenuContent.tsx:408
@@ -8481,7 +8484,7 @@ msgstr "命令 “%s” 仅在 GUI 模式下可用"
 msgid ""
 "The conflict could not be resolved. The note may have been deleted or "
 "changed elsewhere."
-msgstr ""
+msgstr "无法解决冲突。该笔记可能已在别处被删除或更改。"
 
 #: packages/server/src/middleware/notificationHandler.ts:43
 msgid "The default admin password has not been changed! [Change it now](%s)"
@@ -8562,7 +8565,7 @@ msgstr "Joplin 团队已经核准了该插件，它符合我们对于安全和�
 #: packages/lib/components/shared/config/e2ee/usePpkValidityChecker.ts:60
 msgid ""
 "The key pair format is not supported on this device. Click to regenerate it."
-msgstr ""
+msgstr "此设备不支持该密钥对格式。点击以重新生成。"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:540
 msgid ""
@@ -8614,7 +8617,7 @@ msgstr ""
 msgid ""
 "The master password cannot decrypt the private key. The key pair may have "
 "been replaced."
-msgstr ""
+msgstr "主密码无法解密私钥。该密钥对可能已被替换。"
 
 #: packages/lib/services/ai/availability.ts:84
 msgid "The MCP server is disabled. Enable it in Settings → MCP."
@@ -8623,7 +8626,7 @@ msgstr "MCP 服务器已禁用。请在 设置 → MCP 中启用。"
 #: packages/app-desktop/gui/WarningBanner.tsx:203
 #: packages/app-mobile/components/ScreenHeader/WarningBanner.tsx:194
 msgid "The migration of your locked notes has completed."
-msgstr ""
+msgstr "您的锁定笔记迁移已完成。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:791
 msgid ""
@@ -8670,7 +8673,7 @@ msgstr "无法从命令行更改笔记锁定状态"
 msgid ""
 "The note lock cannot be changed while your locked notes need to be migrated "
 "to the synced key."
-msgstr ""
+msgstr "当您的锁定笔记需要迁移至已同步的密钥时，无法更改笔记锁定状态。"
 
 #: packages/lib/services/noteLock/bulkSetNoteLockState.ts:101
 #, fuzzy
@@ -8683,17 +8686,17 @@ msgstr[0] "无法移动此笔记：%s"
 msgid ""
 "The note lock key migration was cancelled because the note lock feature was "
 "turned off."
-msgstr ""
+msgstr "由于笔记锁定功能已关闭，笔记锁定密钥迁移已取消。"
 
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:67
 msgid "The note lock key on the sync target changed. Please try again."
-msgstr ""
+msgstr "同步目标上的笔记锁定密钥已更改。请重试。"
 
 #: packages/lib/services/noteLock/NoteLockSession.ts:55
 msgid ""
 "The note lock password cannot be reset while a note lock key migration is in "
 "progress."
-msgstr ""
+msgstr "笔记锁定密钥迁移进行期间无法重置笔记锁定密码。"
 
 #: packages/app-cli/app/command-set.ts:40
 msgid "The note lock state cannot be changed from the command line"
@@ -8704,13 +8707,13 @@ msgstr "无法从命令行更改笔记锁定状态"
 msgid ""
 "The note this conflict belongs to is in the trash. Restore it to finish "
 "resolving the conflict."
-msgstr ""
+msgstr "此冲突所属的笔记位于回收站中。请先还原它以完成冲突解决。"
 
 #: packages/lib/services/interop/InteropService_Exporter_Base.ts:60
 msgid ""
 "The note title \"%s\" was truncated to \"%s\" in the exported file name. "
 "Note ID: %s"
-msgstr ""
+msgstr "导出文件名时，笔记标题“%s”被截断为“%s”。笔记 ID：%s"
 
 #: packages/app-desktop/gui/TrashNotification/TrashNotification.tsx:45
 msgid "The note was successfully moved to the trash."
@@ -8734,7 +8737,7 @@ msgstr "无法保存笔记本：%s"
 msgid ""
 "The notebook title \"%s\" was truncated to \"%s\" in the exported folder "
 "name. Notebook ID: %s"
-msgstr ""
+msgstr "导出文件夹名时，笔记本标题“%s”被截断为“%s”。笔记本 ID：%s"
 
 #: packages/app-cli/app/command-import.ts:81
 #: packages/app-desktop/gui/ImportScreen.tsx:117
@@ -8769,7 +8772,7 @@ msgstr ""
 msgid ""
 "The public key fingerprint matches the last share invitation sent to \"%s\" "
 "from this device."
-msgstr ""
+msgstr "此公钥指纹与本设备上次发送给“%s”的共享邀请匹配。"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:354
 msgid ""
@@ -8790,11 +8793,11 @@ msgstr "此笔记正在保存。请稍后再试。"
 msgid ""
 "The resolved note was saved, but conflict cleanup did not complete. Check "
 "whether the conflict copy remains before trying again."
-msgstr ""
+msgstr "已解决的笔记已保存，但冲突清理未完成。请先检查冲突副本是否仍然存在，然后再重试。"
 
 #: packages/app-desktop/gui/ShareFolderDialog/ShareFolderDialog.tsx:242
 msgid "The share key for \"%s\" has changed."
-msgstr ""
+msgstr "“%s”的共享密钥已更改。"
 
 #: packages/lib/models/settings/settingValidations.ts:35
 msgid ""
@@ -8828,7 +8831,7 @@ msgstr "同步目标需要升级。点按这个横幅以继续。"
 msgid ""
 "The sync target uses a different note lock key to the one on your device. "
 "Press to migrate your locked notes."
-msgstr ""
+msgstr "同步目标使用的笔记锁定密钥与本设备不同。点按以迁移您的锁定笔记。"
 
 #: packages/app-desktop/gui/NoteLockMigrationDialog/Dialog.tsx:70
 #: packages/app-mobile/components/screens/NoteLockMigrationScreen.tsx:94
@@ -8837,7 +8840,7 @@ msgid ""
 "Your locked notes must be re-encrypted with the synced key before "
 "synchronisation can continue. Locked notes cannot be read while they are "
 "being migrated."
-msgstr ""
+msgstr "同步目标使用的笔记锁定密钥与本设备不同。必须先使用已同步的密钥重新加密您的锁定笔记，同步才能继续。迁移期间无法读取锁定笔记。"
 
 #: packages/app-desktop/gui/WarningBanner.tsx:185
 msgid "The synchronisation password is missing."
@@ -8934,7 +8937,7 @@ msgid ""
 "device, as they may have to be uploaded without end-to-end encryption. Other "
 "people won't see them. To upload them, enable \"Allow unencrypted uploads "
 "when end-to-end encryption is on\" in Settings > Synchronisation."
-msgstr ""
+msgstr "这些更改以及之后对相同笔记的更改将保留在此设备上，因为它们可能需要以未加密方式上传，其他人无法看到。如需上传，请在 设置 → 同步 中启用“在启用端到端加密时允许未加密上传”。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:344
 msgid ""
@@ -8942,14 +8945,14 @@ msgid ""
 "device. Other people in the shared notebook won't see them. To upload them, "
 "enable \"Allow unencrypted uploads when end-to-end encryption is on\" in "
 "Settings > Synchronisation."
-msgstr ""
+msgstr "这些更改以及之后对相同笔记的更改将保留在此设备上，共享笔记本中的其他人无法看到。如需上传，请在 设置 → 同步 中启用“在启用端到端加密时允许未加密上传”。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:346
 msgid ""
 "These changes, and later changes to the same notes, will stay on this "
 "device. To upload them, enable \"Allow unencrypted uploads when end-to-end "
 "encryption is on\" in Settings > Synchronisation."
-msgstr ""
+msgstr "这些更改以及之后对相同笔记的更改将保留在此设备上。如需上传，请在 设置 → 同步 中启用“在启用端到端加密时允许未加密上传”。"
 
 #: packages/lib/services/ReportService.ts:261
 msgid ""
@@ -9021,30 +9024,30 @@ msgid ""
 "This backup contains notes locked with a different key. They must be updated "
 "now to use your current key, or they'll remain inaccessible and cannot be "
 "updated later. Would you like to update them?"
-msgstr ""
+msgstr "此备份包含使用不同密钥锁定的笔记。必须立即将其更新为使用当前密钥，否则将始终无法访问且日后也无法再更新。是否立即更新？"
 
 #: packages/lib/services/interop/InteropService.ts:384
 #: packages/lib/services/noteLock/NoteLockKeyMigration.ts:163
 msgid "This cannot be done while a migration is in progress."
-msgstr ""
+msgstr "迁移进行期间无法执行此操作。"
 
 #: packages/app-cli/app/command-e2ee.ts:88
 msgid ""
 "This command can only be used to resolve E2EE enabled state conflicts. To "
 "enable encryption for the first time, use \"e2ee enable\"."
-msgstr ""
+msgstr "此命令仅用于解决 E2EE 启用状态冲突。如需首次启用加密，请使用 “e2ee enable”。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:309
 msgid ""
 "This conflict could not be loaded, so it cannot be saved. Reload the note "
 "and try again."
-msgstr ""
+msgstr "无法加载此冲突，因此无法保存。请重新加载笔记后重试。"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:18
 msgid ""
 "This conflict could not be loaded, so your version is not shown. Reload the "
 "note to try again."
-msgstr ""
+msgstr "无法加载此冲突，因此未显示您的版本。请重新加载笔记后重试。"
 
 #: packages/app-desktop/commands/startExternalEditing.ts:26
 #, fuzzy
@@ -9053,7 +9056,7 @@ msgstr "锁定笔记无法在外部编辑器中打开"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:115
 msgid "This device remembers a different key for \"%s\"."
-msgstr ""
+msgstr "本设备记录的“%s”密钥与当前不同。"
 
 #: packages/app-mobile/components/NoteEditor/ImageEditor/ImageEditor.tsx:45
 msgid "This drawing may have unsaved changes."
@@ -9094,7 +9097,7 @@ msgstr "这是用于展示已链接到笔记的附件的高级工具。需要小
 msgid ""
 "This is expected if the recipient recently updated Joplin or regenerated the "
 "key pair. Otherwise, someone else may be trying to receive the invitation."
-msgstr ""
+msgstr "如果接收方近期更新了 Joplin 或重新生成了密钥对，这属于正常情况；否则，可能有人正试图冒领该邀请。"
 
 #: packages/server/src/middleware/notificationHandler.ts:92
 msgid "This Joplin Server Business instance is only licensed for %d user."
@@ -9111,13 +9114,13 @@ msgstr "该笔记已被修改："
 msgid ""
 "This linked item cannot be displayed because the note is locked and could "
 "not be unlocked"
-msgstr ""
+msgstr "此链接条目无法显示，因为笔记已锁定且无法解锁"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:227
 msgid ""
 "This linked item cannot be displayed because the note is locked. Unlock the "
 "session to view it"
-msgstr ""
+msgstr "此链接条目无法显示，因为笔记已锁定。请解锁会话以查看"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx:257
 msgid "This linked item has been deleted."
@@ -9128,25 +9131,25 @@ msgstr "此链接的条目已被删除。"
 #: packages/lib/services/noteLock/NoteLockSession.ts:35
 msgid ""
 "This note cannot be read while a note lock key migration is in progress."
-msgstr ""
+msgstr "笔记锁定密钥迁移进行期间无法读取此笔记。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:367
 msgid ""
 "This note cannot be updated, so the conflict was left as it is. It may be "
 "read-only, locked or encrypted."
-msgstr ""
+msgstr "无法更新此笔记，因此冲突保持原状。它可能是只读、已锁定或已加密的。"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictBanner/ConflictBanner.tsx:20
 msgid ""
 "This note changed elsewhere while you were resolving it. Reload to see the "
 "latest changes."
-msgstr ""
+msgstr "您在解决冲突期间，此笔记已在别处发生更改。请重新加载以查看最新更改。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:253
 msgid ""
 "This note changed while you were resolving it. Reload to see the latest "
 "changes."
-msgstr ""
+msgstr "您在解决冲突期间，此笔记发生了更改。请重新加载以查看最新更改。"
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:274
 msgid "This note could not be deleted: %s"
@@ -9161,7 +9164,7 @@ msgstr[0] "无法创建此笔记的副本：%s"
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:283
 msgid ""
 "This note could not be kept. It may have been deleted or changed elsewhere."
-msgstr ""
+msgstr "无法保留此笔记。它可能已在别处被删除或更改。"
 
 #: packages/app-mobile/components/ScreenHeader/index.tsx:627
 msgid "This note could not be moved: %s"
@@ -9226,12 +9229,12 @@ msgstr "此笔记已加密。输入笔记锁定密码，以在本次会话中解
 msgid ""
 "This note is read-only because it is locked and contained within a share. To "
 "enable editing, it must be moved outside of the share."
-msgstr ""
+msgstr "此笔记因已锁定且位于共享中而为只读状态。如需编辑，请将其移出共享。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx:103
 #: packages/app-mobile/components/screens/Note/Note.tsx:2308
 msgid "This note may not be readable because it is contained within a share."
-msgstr ""
+msgstr "此笔记可能无法读取，因为它位于共享中。"
 
 #: packages/app-desktop/gui/WindowCommandsAndDialogs/commands/importFrom.ts:127
 msgid ""
@@ -9281,13 +9284,13 @@ msgstr "这个回收站中的子文件夹没有笔记。"
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:151
 #: packages/lib/services/plugins/pluginSecurityIssues.ts:159
 msgid "This version has a known security issue."
-msgstr ""
+msgstr "此版本存在已知安全问题。"
 
 #: packages/lib/services/plugins/PluginService.ts:611
 msgid ""
 "This version of the plugin has been disabled by the Joplin team for security "
 "reasons."
-msgstr ""
+msgstr "此版本的插件因安全原因已被 Joplin 团队禁用。"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardEditor.tsx:181
 msgid "This whiteboard could not be loaded"
@@ -9396,7 +9399,7 @@ msgstr "按 ESC 键退出命令行模式"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:102
 msgid ""
 "To keep both versions of the full note, click \"Keep both versions\" instead."
-msgstr ""
+msgstr "如需保留完整笔记的两个版本，请改为点击“保留两个版本”。"
 
 #: packages/app-desktop/gui/NoteList/utils/canManuallySortNotes.ts:10
 msgid ""
@@ -9425,7 +9428,7 @@ msgstr "切换配置档案后，应用程序将会自动关闭，您需要重新
 msgid ""
 "To upload them, run \"%s\". Only do this if you use published notes or "
 "unencrypted shared notebooks."
-msgstr ""
+msgstr "如需上传，请运行 “%s”。仅在您使用已发布笔记或未加密共享笔记本时执行此操作。"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:618
 msgid ""
@@ -9679,7 +9682,7 @@ msgstr "未知平台"
 msgid ""
 "Unknown public key format. The key may have been created by a newer version "
 "of Joplin. Update Joplin or regenerate the key pair."
-msgstr ""
+msgstr "未知的公钥格式。该密钥可能由较新版本的 Joplin 创建。请更新 Joplin 或重新生成密钥对。"
 
 #: packages/app-mobile/components/screens/ResourceScreen.tsx:42
 msgid "Unknown size"
@@ -9879,7 +9882,7 @@ msgstr "升级到 100 GB"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:319
 msgid "Upload changes to notebooks shared without encryption?"
-msgstr ""
+msgstr "上传对未加密共享笔记本的更改吗？"
 
 #: packages/app-mobile/components/CameraView/CameraView.web.tsx:45
 msgid "Upload photo"
@@ -9939,7 +9942,7 @@ msgstr "使用传统的 Markdown 编辑器"
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:119
 #: packages/app-desktop/gui/NoteEditor/NoteTitle/ConflictTitle.tsx:120
 msgid "Use this title"
-msgstr ""
+msgstr "使用此标题"
 
 #: packages/app-mobile/components/screens/ConfigScreen/ConfigScreen.tsx:571
 msgid ""
@@ -10001,7 +10004,7 @@ msgstr "此平台上不可使用向量搜索（未加载 sqlite-vec 扩展）。
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkWarningIcon.tsx:24
 msgid "Verify public key"
-msgstr ""
+msgstr "验证公钥"
 
 #: packages/app-mobile/components/biometrics/biometricAuthenticate.ts:9
 msgid "Verify your identity"
@@ -10050,7 +10053,7 @@ msgstr "查看中"
 
 #: packages/app-desktop/gui/ShareFolderDialog/PpkValidationDialog.tsx:102
 msgid "Viewing a public key fingerprint requires a recent version of Joplin."
-msgstr ""
+msgstr "查看公钥指纹需要较新版本的 Joplin。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2015
 msgid "Vim"
@@ -10110,7 +10113,7 @@ msgid ""
 "all notes on this device as a JEX backup, which can be imported again later "
 "if the correct password is used. Are you sure you want to continue without "
 "migrating the remaining notes?"
-msgstr ""
+msgstr "警告：仍使用当前笔记锁定密钥锁定的笔记将永久无法读取。继续前，建议先将此设备上的所有笔记导出为 JEX 备份，日后使用正确密码仍可重新导入。确定要在不迁移其余笔记的情况下继续吗？"
 
 #: packages/app-mobile/components/screens/ConfigScreen/plugins/EnablePluginSupportPage.tsx:116
 msgid "We have a system for reporting and removing problematic plugins."
@@ -10222,18 +10225,18 @@ msgid ""
 "When sections remain, only blue sections are retained, while any remaining "
 "yellow sections which have not been accepted will be discarded upon "
 "completion. Click \"Finish\" to complete resolution."
-msgstr ""
+msgstr "若仍有剩余部分，完成后将仅保留蓝色部分，所有尚未接受的黄色部分都将被丢弃。点击“完成”以完成解决。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:2429
 msgid ""
 "When the same note is edited on two devices, changes made to different lines "
 "are usually merged automatically. In rare cases, automatic merging may "
 "result in duplicated content or formatting changes"
-msgstr ""
+msgstr "当同一篇笔记在两台设备上编辑时，对不同行所做的更改通常会自动合并。极少数情况下，自动合并可能会导致内容重复或格式变化。"
 
 #: packages/lib/services/synchronizer/utils/plaintextUploadHeldBackItems.ts:198
 msgid "Will be uploaded on the next sync"
-msgstr ""
+msgstr "将在下次同步时上传"
 
 #: packages/app-desktop/ElectronAppWrapper.ts:320
 msgid "Window unresponsive."
@@ -10256,7 +10259,7 @@ msgstr "Y"
 msgid ""
 "Yellow section - content from your version on this device. Click \"Use my "
 "version\" to keep it."
-msgstr ""
+msgstr "黄色部分 - 来自您本机版本的内容。点击“使用我的版本”以保留。"
 
 #: packages/lib/models/settings/builtInMetadata.ts:97
 msgid "yes"
@@ -10324,7 +10327,7 @@ msgstr ""
 msgid ""
 "You confirmed on this device that this fingerprint matches what's shown in "
 "%s's app."
-msgstr ""
+msgstr "您已在此设备上确认此指纹与 %s 应用中显示的一致。"
 
 #: packages/app-mobile/components/NoteList.tsx:98
 msgid "You currently have no notebooks."
@@ -10366,7 +10369,7 @@ msgstr "无法连接到 Joplin 云。请检查您的凭据，然后重试。错�
 msgid ""
 "You're reviewing changes between your copy of this note and the latest "
 "synced version. Some changes may have been merged automatically."
-msgstr ""
+msgstr "您正在检查此笔记的本机副本与最新同步版本之间的更改。部分更改可能已自动合并。"
 
 #: packages/app-desktop/gui/JoplinCloudConfigScreen.tsx:55
 #: packages/app-mobile/components/screens/ConfigScreen/JoplinCloudConfig.tsx:70
@@ -10405,13 +10408,13 @@ msgid ""
 "Your notes are protected by end-to-end encryption. To publish notes, enable "
 "\"Allow unencrypted uploads when end-to-end encryption is on\" in Settings > "
 "Synchronisation."
-msgstr ""
+msgstr "您的笔记受端到端加密保护。如需发布笔记，请在 设置 → 同步 中启用“在启用端到端加密时允许未加密上传”。"
 
 #: packages/app-cli/app/command-publish.ts:48
 msgid ""
 "Your notes are protected by end-to-end encryption. To publish notes, run "
 "\"%s\"."
-msgstr ""
+msgstr "您的笔记受端到端加密保护。如需发布笔记，请运行 “%s”。"
 
 #: packages/app-desktop/gui/EncryptionConfigScreen/EncryptionConfigScreen.tsx:465
 msgid "Your password is needed to decrypt some of your data."
