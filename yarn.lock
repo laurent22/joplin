@@ -9529,7 +9529,7 @@ __metadata:
     mustache: "npm:4.2.0"
     node-cron: "npm:4.5.0"
     node-mocks-http: "npm:1.18.1"
-    nodemailer: "npm:9.0.0"
+    nodemailer: "npm:9.1.1"
     nodemon: "npm:3.1.14"
     otplib: "npm:12.0.1"
     pg: "npm:8.23.1"
@@ -38737,10 +38737,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:9.0.0":
-  version: 9.0.0
-  resolution: "nodemailer@npm:9.0.0"
-  checksum: 10/c72598e599c13e5c7d1c49e46eb6a448e615ea5abe4ba6a1c7fae1c42941689adecbdcd5b19dd6ff2d36758274832895086b0414cc6031f50a69d9e612895597
+"nodemailer@npm:9.1.1":
+  version: 9.1.1
+  resolution: "nodemailer@npm:9.1.1"
+  checksum: 10/d84fd16456a8b1e1f979e65f78f3963819ed0500aaf51544d5da04634ceb0364e5ad7c784793bf7dd7b0028d4bee1d48e5b316394c5c538dbda99f4fc5aa7502
   languageName: node
   linkType: hard
 
