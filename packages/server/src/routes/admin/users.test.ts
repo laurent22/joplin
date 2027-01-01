@@ -1,5 +1,5 @@
 import { mock as stripeMock, reset as resetStripe } from '../../utils/testing/mockStripe';
-import { User } from '../../services/database/types';
+import { User, UserFlagType } from '../../services/database/types';
 import routeHandler from '../../middleware/routeHandler';
 import { execRequest } from '../../utils/testing/apiUtils';
 import { beforeAllDb, afterAllTests, beforeEachDb, koaAppContext, createUserAndSession, models, checkContextError, expectHttpError, createSubscription } from '../../utils/testing/testUtils';
@@ -8,6 +8,9 @@ import { ErrorForbidden } from '../../utils/errors';
 import { AccountType } from '../../models/UserModel';
 import { findPrice, PricePeriod } from '@joplin/lib/utils/joplinCloud';
 import { stripeConfig } from '../../utils/stripe';
+import UserDeletionService from '../../services/UserDeletionService';
+import { Env } from '../../utils/types';
+import config from '../../config';
 
 async function postUser(sessionId: string, email: string, password: string = null, props: Record<string, unknown> = null): Promise<User> {
 	password = password === null ? uuidgen() : password;
@@ -231,6 +234,44 @@ describe('admin/users', () => {
 
 		// cannot delete own user
 		await expectHttpError(async () => execRequest(adminSession.id, 'POST', `admin/users/${admin.id}`, { disable_button: true }), ErrorForbidden.httpCode);
+		await expectHttpError(async () => execRequest(adminSession.id, 'POST', `admin/users/${admin.id}`, { schedule_deletion_button: true }), ErrorForbidden.httpCode);
+	});
+
+	test('should disable an account when scheduling its deletion, so that it gets deleted', async () => {
+		const { session: adminSession } = await createUserAndSession(1, true);
+		const { user, session } = await createUserAndSession(2);
+
+		await execRequest(adminSession.id, 'POST', `admin/users/${user.id}`, { schedule_deletion_button: true });
+
+		expect((await models().user().load(user.id)).enabled).toBe(0);
+		expect(await models().session().load(session.id)).toBeFalsy();
+
+		const service = new UserDeletionService(Env.Dev, models(), config());
+		await service.processDeletionJob(await models().userDeletion().byUserId(user.id), { sleepBetweenOperations: 0 });
+
+		expect(await models().user().load(user.id)).toBeFalsy();
+	});
+
+	test('should cancel the deletion of an account when restoring it', async () => {
+		const { session: adminSession } = await createUserAndSession(1, true);
+		const { user } = await createUserAndSession(2);
+
+		await execRequest(adminSession.id, 'POST', `admin/users/${user.id}`, { schedule_deletion_button: true });
+		await execRequest(adminSession.id, 'POST', `admin/users/${user.id}`, { restore_button: true });
+
+		expect((await models().user().load(user.id)).enabled).toBe(1);
+		expect(await models().userDeletion().count()).toBe(0);
+	});
+
+	test('should not manually disable an account that is already disabled when scheduling its deletion', async () => {
+		const { session: adminSession } = await createUserAndSession(1, true);
+		const { user } = await createUserAndSession(2);
+		await models().userFlag().add(user.id, UserFlagType.FailedPaymentFinal);
+
+		await execRequest(adminSession.id, 'POST', `admin/users/${user.id}`, { schedule_deletion_button: true });
+
+		expect(await models().userDeletion().count()).toBe(1);
+		expect(await models().userFlag().byUserId(user.id, UserFlagType.ManuallyDisabled)).toBeFalsy();
 	});
 
 	test('should delete all applications when changing password to enforce user login', async () => {

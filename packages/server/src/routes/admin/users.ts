@@ -10,6 +10,7 @@ import config from '../../config';
 import { View } from '../../services/MustacheService';
 import defaultView from '../../utils/defaultView';
 import { AclAction } from '../../models/BaseModel';
+import { Models } from '../../models/factory';
 import { AccountType, accountTypeOptions, accountTypeToString } from '../../models/UserModel';
 import { uuidgen } from '../../utils/uuid';
 import { formatMaxItemSize, formatMaxTotalSize, formatTotalSize, formatTotalSizePercent, yesOrNo } from '../../utils/strings';
@@ -330,6 +331,14 @@ interface FormFields {
 	recheck_invoice_button: string;
 }
 
+const disableUser = async (models: Models, userId: Uuid) => {
+	await models.userFlag().add(userId, UserFlagType.ManuallyDisabled);
+
+	// Otherwise the account keeps its open sessions and authorised apps
+	await models.session().deleteByUserId(userId);
+	await models.application().deleteByUserId(userId);
+};
+
 router.post('admin/users', async (path: SubPath, ctx: AppContext) => {
 	let user: User = {};
 	const owner = ctx.joplin.owner;
@@ -373,7 +382,12 @@ router.post('admin/users', async (path: SubPath, ctx: AppContext) => {
 		} else if (fields.disable_button || fields.restore_button) {
 			const user = await models.user().load(path.id);
 			await models.user().checkIfAllowed(owner, AclAction.Delete, user);
-			await models.userFlag().toggle(user.id, UserFlagType.ManuallyDisabled, !fields.restore_button);
+
+			if (fields.disable_button) {
+				await disableUser(models, user.id);
+			} else {
+				await models.userFlag().remove(user.id, UserFlagType.ManuallyDisabled);
+			}
 		} else if (fields.send_account_confirmation_email) {
 			const user = await models.user().load(path.id);
 			await models.user().save({ id: user.id, must_set_password: 1 });
@@ -392,6 +406,9 @@ router.post('admin/users', async (path: SubPath, ctx: AppContext) => {
 		} else if (fields.recheck_invoice_button) {
 			await recheckPaymentStatus(stripe, models, userId);
 		} else if (fields.schedule_deletion_button) {
+			const user = await models.user().load(userId);
+			await models.user().checkIfAllowed(owner, AclAction.Delete, user);
+
 			const deletionDate = Date.now() + 24 * Hour;
 
 			await models.userDeletion().add(userId, deletionDate, {
@@ -399,7 +416,10 @@ router.post('admin/users', async (path: SubPath, ctx: AppContext) => {
 				processData: true,
 			});
 
-			await models.notification().addInfo(owner.id, `User ${user.email} has been scheduled for deletion on ${formatDateTime(deletionDate)}. [View deletion list](${adminUserDeletionsUrl()})`);
+			// UserDeletionService doesn't delete enabled accounts
+			if (user.enabled) await disableUser(models, user.id);
+
+			await models.notification().addInfo(owner.id, `User ${user.email} has been disabled and scheduled for deletion on ${formatDateTime(deletionDate)}. [View deletion list](${adminUserDeletionsUrl()})`);
 		} else if (fields.delete_user_flags) {
 			const userFlagTypes: UserFlagType[] = [];
 			for (const key of Object.keys(fields)) {
