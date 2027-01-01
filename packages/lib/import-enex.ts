@@ -604,10 +604,9 @@ const parseNotes = async (parentFolderId: string, filePath: string, importOption
 					noteResource.hasData = true;
 
 					fs().appendFileSync(noteResource.dataFilePath, text);
-				} else {
-					const r = noteResource as unknown as Record<string, string>;
-					if (!(n in r)) r[n] = '';
-					r[n] += text;
+				} else if (n === 'mime') {
+					// Other elements must be ignored, or the file could set internal properties such as dataFilePath
+					noteResource.mime = (noteResource.mime ?? '') + text;
 				}
 			} else if (noteTask) {
 				if (n === 'title') {
