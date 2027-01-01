@@ -4718,9 +4718,8 @@ msgid "Keep both"
 msgstr "保留两者"
 
 #: packages/app-desktop/gui/NoteEditor/ConflictFooter/ConflictFooter.tsx:28
-#, fuzzy
 msgid "Keep both versions"
-msgstr "跳过该版本"
+msgstr "保留两个版本"
 
 #: packages/app-desktop/gui/NoteEditor/NoteEditor.tsx:273
 msgid "Keep both versions as separate notes?"
@@ -9913,9 +9912,8 @@ msgstr ""
 "办）, TITLE"
 
 #: packages/app-desktop/gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts:44
-#, fuzzy
 msgid "Use my version"
-msgstr "新版本：%s"
+msgstr "使用我的版本"
 
 #: packages/app-mobile/components/screens/Notes/Notes.tsx:113
 msgid "Use own sort order"
