@@ -1,5 +1,15 @@
 # Joplin Server Changelog
 
+## [server-v3.8.2](https://github.com/laurent22/joplin/releases/tag/server-v3.8.2) - 2027-01-01T11:59:07Z
+
+- New: Add support for logging in to the website with a passkey (#17466)
+- Improved: Add APP_BIND_ADDRESS to set the listening address (#17472)
+- Improved: Disable passkeys by default, and document them for Joplin Cloud only (c631261)
+- Improved: Name passkeys after the password manager that created them, and allow renaming them (11e19d1)
+- Fixed: Fix crash when a client aborts a file upload (#17433)
+- Fixed: Fix shared items not being processed after a user joins a large share (#17479)
+- Security: Prevent a user's name from changing the recipient of an email (dd271fe)
+
 ## [server-v3.8.1](https://github.com/laurent22/joplin/releases/tag/server-v3.8.1) - 2026-12-22T17:15:09Z
 
 - Improved: Add option to disable email/password login on the API (#17069) (#16969 by [@Rygaa](https://github.com/Rygaa))
