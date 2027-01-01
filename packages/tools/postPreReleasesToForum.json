@@ -285,6 +285,8 @@
 		"android-v3.8.4": true,
 		"ios-v13.7.9": true,
 		"v3.8.6": true,
-		"v3.7.27": true
+		"v3.7.27": true,
+		"v3.7.28": true,
+		"android-v3.7.16": true
 	}
 }
