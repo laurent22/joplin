@@ -146,16 +146,21 @@ export const runtime = (control: WindowControl): CommandRuntime => {
 			};
 
 			const service = InteropService.instance();
+			let keepModalOpen = false;
 			try {
 				const result = await service.import(importOptions);
 				// eslint-disable-next-line no-console
 				console.info('Import result: ', result);
+				if (result.warnings.length) {
+					keepModalOpen = true;
+					void CommandService.instance().execute('showModalMessage', [_('Completed with warnings:'), '', ...result.warnings].join('\n'), true);
+				}
 			} catch (error) {
 				logger.error(error);
 				bridge().showErrorMessageBox(error.message);
 			}
 
-			void CommandService.instance().execute('hideModalMessage');
+			if (!keepModalOpen) void CommandService.instance().execute('hideModalMessage');
 
 			if (errors.length) {
 				const response = bridge().showErrorMessageBox('There were some errors importing the notes - check the console for more details.\n\nPlease consider sending a bug report to the forum!', {
