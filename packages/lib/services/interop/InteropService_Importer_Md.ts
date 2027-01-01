@@ -19,9 +19,11 @@ import resolvePathWithinDir from '../../utils/resolvePathWithinDir';
 export default class InteropService_Importer_Md extends InteropService_Importer_Base {
 	protected importedNotes: Record<string, NoteEntity> = {};
 	private linkedFilesBaseDir_: string|null = null;
+	private skippedLinkedFiles_ = new Set<string>();
 
-	// When set, linked files outside this directory are not imported. Needed when the imported
-	// content is untrusted (e.g. generated from a OneNote file), to prevent path traversal.
+	// When set, linked files outside this directory are not imported, to prevent path traversal.
+	// Defaults to the source directory when importing a directory. It is not set when importing a
+	// single file, because it is expected to link to files in other directories.
 	public setLinkedFilesBaseDir(dir: string) {
 		this.linkedFilesBaseDir_ = dir;
 	}
@@ -41,6 +43,7 @@ export default class InteropService_Importer_Md extends InteropService_Importer_
 				parentFolderId = this.options_.destinationFolder.id;
 			}
 
+			this.linkedFilesBaseDir_ ??= sourcePath;
 			await this.importDirectory(sourcePath, parentFolderId);
 		} else {
 			if (!this.options_.destinationFolder) throw new Error(_('Please specify the notebook where the notes should be imported to.'));
@@ -60,6 +63,10 @@ export default class InteropService_Importer_Md extends InteropService_Importer_
 				body: updatedBody || note.body,
 			};
 			this.importedNotes[importedLocalPath] = await Note.save(updatedNote, { isNew: false, autoTimestamp: false });
+		}
+
+		for (const path of this.skippedLinkedFiles_) {
+			result.warnings.push(`Skipped linked file because it is outside the imported directory: ${path}`);
 		}
 
 		return result;
@@ -135,8 +142,7 @@ export default class InteropService_Importer_Md extends InteropService_Importer_
 				const linkPosix = toForwardSlashes(link);
 				const trimmedLink = this.trimAnchorLink(linkPosix);
 				const unresolvedPath = `${dirname(filePath)}/${trimmedLink}`;
-				const pathWithExtension = this.linkedFilesBaseDir_ ? resolvePathWithinDir(this.linkedFilesBaseDir_, unresolvedPath) : shim.fsDriver().resolve(unresolvedPath);
-				if (!pathWithExtension) continue;
+				const pathWithExtension = shim.fsDriver().resolve(unresolvedPath);
 
 				// This check also means that non-files, such as web URLs, will not be processed by
 				// the code below and simply inserted as links.
@@ -145,6 +151,11 @@ export default class InteropService_Importer_Md extends InteropService_Importer_
 				const stat = await shim.fsDriver().stat(pathWithExtension);
 				const isDir = stat ? stat.isDirectory() : false;
 				if (stat && !isDir) {
+					if (this.linkedFilesBaseDir_ && !resolvePathWithinDir(this.linkedFilesBaseDir_, unresolvedPath)) {
+						this.skippedLinkedFiles_.add(pathWithExtension);
+						continue;
+					}
+
 					const supportedFileExtension = this.metadata().fileExtensions;
 					const resolvedPath = shim.fsDriver().resolve(pathWithExtension);
 					let id = '';

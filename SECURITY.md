@@ -41,6 +41,10 @@ Note: we're mostly linking to Chrome's documentation since our reasoning for the
 
 No - users are allowed to link to files on their local computer. This was a feature that was implemented by popular request. There are measures in place to mitigate security risks such as a dialog to confirm whether a file with an unknown file extension should be opened.
 
+### Is importing the files linked from a Markdown file a security vulnerability?
+
+No. When you import a single Markdown or HTML file, the files it links to are imported as attachments or notes, including those in other directories (for example `../images/photo.jpg`). This is by design, so only import files that you trust. When you import a directory or an Obsidian vault, linked files outside that directory are skipped, but symbolic links inside it are followed.
+
 ### Is DLL sideloading a security vulnerability?
 
 No. This is an Electron issue and not one they will fix: https://github.com/electron/electron/issues/28384

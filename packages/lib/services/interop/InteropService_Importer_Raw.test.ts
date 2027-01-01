@@ -1,4 +1,5 @@
-import { writeFile, remove, mkdirp } from 'fs-extra';
+import { writeFile, remove, mkdirp, symlink, lstat, readFile } from 'fs-extra';
+import { basename, dirname } from 'path';
 import Folder from '../../models/Folder';
 import Note from '../../models/Note';
 import { createTempDir, setupDatabaseAndSynchronizer, supportDir, switchClient } from '../../testing/test-utils';
@@ -264,6 +265,54 @@ describe('InteropService_Importer_Raw', () => {
 
 		await checkUnchanged();
 		expect(result.warnings).toEqual([expect.stringContaining('Skipped unsupported item')]);
+	});
+
+	test.each([
+		['a linked file', async (resourcePath: string, outsidePath: string) => {
+			await symlink(outsidePath, resourcePath);
+		}],
+		['a file in a linked directory', async (resourcePath: string, outsidePath: string) => {
+			await remove(dirname(resourcePath));
+			await symlink(dirname(outsidePath), dirname(resourcePath));
+		}],
+	])('should not import a resource outside the imported directory from %s', async (_label, createLink) => {
+		const outsideDir = await createTempDir();
+		await createFiles();
+		const resourcePath = `${tempDir}/resources/${extractId(rawResource)}.jpg`;
+		await remove(resourcePath);
+		await writeFile(`${outsideDir}/${basename(resourcePath)}`, 'outside');
+		await createLink(resourcePath, `${outsideDir}/${basename(resourcePath)}`);
+
+		const result = await InteropService.instance().import({ path: tempDir, format: 'raw', destinationFolderId: '' });
+
+		expect(await Resource.all()).toHaveLength(0);
+		expect(await Note.loadByTitle('Note 1')).toBeTruthy();
+		expect(result.warnings).toEqual([expect.stringContaining('Skipped resource')]);
+	});
+
+	it('should copy the content of a resource that links to a file in the imported directory', async () => {
+		await createFiles();
+		const resourcePath = `${tempDir}/resources/${extractId(rawResource)}.jpg`;
+		await remove(resourcePath);
+		await writeFile(`${tempDir}/inside.jpg`, 'inside');
+		await symlink('../inside.jpg', resourcePath);
+
+		await InteropService.instance().import({ path: tempDir, format: 'raw', destinationFolderId: '' });
+
+		const importedPath = Resource.fullPath((await Resource.all())[0]);
+		expect((await lstat(importedPath)).isSymbolicLink()).toBe(false);
+		expect(await readFile(importedPath, 'utf8')).toBe('inside');
+	});
+
+	it('should not import an item without an ID', async () => {
+		await mkdirp(`${tempDir}/resources`);
+		await writeFile(`${tempDir}/resources/.hidden`, 'test');
+		await writeFile(`${tempDir}/0123456789abcdef0123456789abcdef.md`, 'file\n\nid: \nmime: text/plain\nfile_extension: hidden\nsize: 4\ncreated_time: 2022-08-29T14:42:47.684Z\nupdated_time: 2022-08-29T14:42:47.684Z\ntype_: 4');
+
+		const result = await InteropService.instance().import({ path: tempDir, format: 'raw', destinationFolderId: '' });
+
+		expect(await Resource.all()).toHaveLength(0);
+		expect(result.warnings).toEqual([expect.stringContaining('Missing item ID')]);
 	});
 
 });

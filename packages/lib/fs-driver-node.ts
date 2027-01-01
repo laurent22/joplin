@@ -202,8 +202,16 @@ export default class FsDriverNode extends FsDriverBase {
 		return md5File(path);
 	}
 
+	public async realPath(path: string) {
+		return fs.realpath(path);
+	}
+
 	public async tarExtract(options: TarOptions) {
-		await require('tar').extract(options);
+		await require('tar').extract({
+			...options,
+			// Links are never needed, and may point outside the directory the archive is extracted to
+			filter: (_path: string, entry: { type: string }) => !['SymbolicLink', 'Link'].includes(entry.type),
+		});
 	}
 
 	public async tarCreate(options: TarOptions, filePaths: string[]) {

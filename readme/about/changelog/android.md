@@ -1,5 +1,9 @@
 # Joplin Android Changelog
 
+## [android-v3.7.16](https://github.com/laurent22/joplin/releases/tag/android-v3.7.16) - 2027-01-01T19:17:57Z
+
+- Security: Do not allow notes to set the options of the table of contents plugin (6aea433)
+
 ## [android-v3.8.4](https://github.com/laurent22/joplin/releases/tag/android-v3.8.4) - 2026-12-18T11:11:50Z
 
 - New: Add support for changing the notebook icon (#17118 by [@mrjo118](https://github.com/mrjo118))

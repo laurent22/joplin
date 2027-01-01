@@ -403,3 +403,4 @@ webauthn
 RPID
 CBOR
 safetynet
+linkpath

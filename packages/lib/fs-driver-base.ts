@@ -266,6 +266,11 @@ export default class FsDriverBase {
 		};
 	}
 
+	// Resolves symbolic links, on the platforms that support them
+	public async realPath(path: string) {
+		return path;
+	}
+
 	public async tarExtract(_options: TarOptions) {
 		throw new Error('Not implemented: tarExtract');
 	}
