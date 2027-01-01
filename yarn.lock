@@ -9040,7 +9040,6 @@ __metadata:
     "@types/react": "npm:19.2.4"
     "@types/react-redux": "npm:7.1.34"
     "@types/serviceworker": "npm:0.0.202"
-    "@types/tar-stream": "npm:3.1.5"
     assert-browserify: "npm:2.0.0"
     babel-jest: "npm:30.4.1"
     babel-loader: "npm:9.1.3"
@@ -15486,15 +15485,6 @@ __metadata:
     "@types/react": "npm:*"
     csstype: "npm:^3.2.2"
   checksum: 10/fd9130e344c65992ce67accaf3af239573fa69434fc851ef956fafa1f1c03e8b007af8a2acf899ab4526bb42d326b7e07a64f9cd69a445715b6403617675cdd1
-  languageName: node
-  linkType: hard
-
-"@types/tar-stream@npm:3.1.5":
-  version: 3.1.5
-  resolution: "@types/tar-stream@npm:3.1.5"
-  dependencies:
-    "@types/node": "npm:*"
-  checksum: 10/cca447a4b1e4e85e33b1984b78ba220360d731b3dfc92663689f00426d229238361adf6e5e756f576657d68d0527ad5dd5421ee7b40e99e9af08ed8a897ed2cb
   languageName: node
   linkType: hard
 

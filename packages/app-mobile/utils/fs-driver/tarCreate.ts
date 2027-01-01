@@ -1,6 +1,5 @@
 import { pack as tarStreamPack } from 'tar-stream';
 import { resolve } from 'path';
-import { Buffer } from 'buffer';
 
 import Logger from '@joplin/utils/Logger';
 import { chunkSize } from './constants';
@@ -56,19 +55,12 @@ const tarCreate = async (options: TarCreateOptions, filePaths: string[]) => {
 			lastOffset = offset;
 			offset += part.byteLength;
 		}
-		entry.end();
+		entry.end(null);
 	}
 
 	pack.finalize();
 
-	// The streams used by tar-stream seem not to support a chunk size
-	// (it seems despite the typings provided).
-	let data: number[]|null = null;
-	while ((data = pack.read()) !== null) {
-		const buff = Buffer.from(data);
-		const base64Data = buff.toString('base64');
-		await fsDriver.appendFile(file, base64Data, 'base64');
-	}
+	await fsDriver.appendBinaryReadableToFile(file, pack);
 
 	if (errors.length) {
 		throw new Error(`tarCreate errors: ${errors.map(e => `Error: ${e}, stack: ${e?.stack}`)}`);

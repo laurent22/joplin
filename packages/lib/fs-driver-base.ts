@@ -34,6 +34,12 @@ export interface ZipEntry {
 // Node fs uses a number; react-native uses a number; web uses a custom object — keep this loose at the base.
 export type FileHandle = unknown;
 
+export interface BinaryReadable {
+	readonly destroyed: boolean;
+	read(): unknown;
+	on(event: 'readable'|'end'|'close'|'error', listener: (error?: Error)=> void): unknown;
+}
+
 export interface TarOptions {
 	strict?: boolean;
 	portable?: boolean;
@@ -166,13 +172,36 @@ export default class FsDriverBase {
 		return false;
 	}
 
-	public async appendBinaryReadableToFile(path: string, readable: { read(): number[]|null }) {
-		let data: number[]|null = null;
-		while ((data = readable.read()) !== null) {
-			const buff = Buffer.from(data);
-			const base64Data = buff.toString('base64');
-			await this.appendFile(path, base64Data, 'base64');
+	public async appendBinaryReadableToFile(path: string, readable: BinaryReadable) {
+		let ended = false;
+		let readableError: Error|null = null;
+		let onUpdate = () => {};
+
+		readable.on('readable', () => onUpdate());
+		readable.on('end', () => {
+			ended = true;
+			onUpdate();
+		});
+		readable.on('close', () => onUpdate());
+		readable.on('error', (error: Error) => {
+			readableError = error;
+			onUpdate();
+		});
+
+		while (!readableError) {
+			const data = readable.read();
+			if (data !== null) {
+				const base64Data = Buffer.from(data as Uint8Array).toString('base64');
+				await this.appendFile(path, base64Data, 'base64');
+			} else if (ended || readable.destroyed) {
+				break;
+			} else {
+				// A null result only means that nothing is buffered yet, not that the stream has ended.
+				await new Promise<void>(resolve => { onUpdate = resolve; });
+			}
 		}
+
+		if (readableError) throw readableError;
 	}
 
 	protected async readDirStatsHandleRecursion_(basePath: string, stat: Stat, output: Stat[], options: ReadDirStatsOptions): Promise<Stat[]> {

@@ -21,7 +21,7 @@ const tarExtract = async (options: TarExtractOptions) => {
 		throw new Error('tarExtract: Source file does not exist');
 	}
 
-	const extract = tarStreamExtract({ defaultEncoding: 'base64' });
+	const extract = tarStreamExtract();
 
 	extract.on('entry', async (header, stream, next) => {
 		const outPath = fsDriver.resolveRelativePathWithinDir(cwd, header.name);
@@ -84,7 +84,7 @@ const tarExtract = async (options: TarExtractOptions) => {
 		if (chunk !== null) {
 			extract.end(chunk);
 		} else {
-			extract.end();
+			extract.end(null);
 		}
 	} finally {
 		await fsDriver.close(fileHandle);
