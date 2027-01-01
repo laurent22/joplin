@@ -48,12 +48,12 @@
   "devDependencies": {
     "@types/jest": "30.0.0",
     "@types/node": "24.13.6",
-    "@typescript-eslint/eslint-plugin": "8.59.3",
-    "@typescript-eslint/parser": "8.59.3",
+    "@typescript-eslint/eslint-plugin": "8.69.0",
+    "@typescript-eslint/parser": "8.69.0",
     "coveralls": "3.1.1",
-    "eslint": "10.3.0",
+    "eslint": "10.9.1",
     "jest": "30.4.2",
-    "prettier": "3.9.4",
+    "prettier": "3.9.9",
     "ts-jest": "29.4.12",
     "typescript": "6.0.3"
   },
