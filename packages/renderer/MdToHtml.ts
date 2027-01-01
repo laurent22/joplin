@@ -71,7 +71,17 @@ const plugins: RendererPlugins = {
 	emoji: { module: require('markdown-it-emoji') },
 	insert: { module: require('markdown-it-ins') },
 	multitable: { module: require('markdown-it-multimd-table'), options: { multiline: true, rowspan: true, headerless: true } },
-	toc: { module: require('markdown-it-toc-done-right'), options: { listType: 'ul', slugify: slugify, uniqueSlugStartIndex: 2 } },
+	toc: {
+		module: require('markdown-it-toc-done-right'),
+		options: {
+			listType: 'ul',
+			slugify: slugify,
+			uniqueSlugStartIndex: 2,
+			// The default also accepts `$<toc{...}>`, which lets the note set the plugin options. It must stay disabled
+			// because "listType" is output as an unsanitised tag name.
+			placeholder: '(\\$\\{toc\\}|\\[\\[?_?toc_?\\]?\\])',
+		},
+	},
 	expand_tabs: { module: require('markdown-it-expand-tabs'), options: { tabWidth: 4 } },
 };
 

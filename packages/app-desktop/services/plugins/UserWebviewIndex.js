@@ -199,6 +199,8 @@
 
 		// respond to window.postMessage({})
 		window.addEventListener('message', ((event) => {
+			// Messages are always sent by the main window, which is the opener when this view is in a secondary window
+			if (!event.source || ![window.top, window.top.opener].includes(event.source)) return;
 			if (!event.data || event.data.target !== 'webview') return;
 
 			const callName = event.data.name;

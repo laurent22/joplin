@@ -20,7 +20,7 @@ import { WhiteboardNodeData } from '../canvasFlow';
 import useCheckboxToggle from '../useCheckboxToggle';
 import handlePositions from './handlePositions';
 import useCardWheel from './useCardWheel';
-import stripUnsafeStyles from './stripUnsafeStyles';
+import stripUnsafeHtml from './stripUnsafeHtml';
 
 const logger = Logger.create('WhiteboardFileNode');
 
@@ -125,7 +125,7 @@ const FileNode = ({ data, selected }: NodeProps<{ id: string; type: 'wbFile'; da
 				const result = await ctx.markupToHtml(MarkupLanguage.Markdown, resolved.body, {
 					resourceInfos: linkedResources,
 				});
-				if (!cancelled) setNoteHtml(stripUnsafeStyles(result?.html ?? ''));
+				if (!cancelled) setNoteHtml(stripUnsafeHtml(result?.html ?? ''));
 			} catch {
 				if (!cancelled) setNoteHtml('');
 			}
