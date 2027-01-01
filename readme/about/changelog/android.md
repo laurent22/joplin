@@ -1,5 +1,9 @@
 # Joplin Android Changelog
 
+## [android-v3.7.16](https://github.com/laurent22/joplin/releases/tag/android-v3.7.16) - 2027-01-01T19:17:57Z
+
+- Security: Do not allow notes to set the options of the table of contents plugin (6aea433)
+
 ## [android-v3.7.15](https://github.com/laurent22/joplin/releases/tag/android-v3.7.15) - 2026-12-18T10:00:22Z
 
 - Fixed: E2EE: Fix "master key not loaded" errors for share keys after changing the E2EE password (#17356 by [@personalizedrefrigerator](https://github.com/personalizedrefrigerator))
