@@ -32,7 +32,7 @@ No - users are allowed to link to files on their local computer. This was a feat
 
 ### Is importing the files linked from a Markdown file a security vulnerability?
 
-No. When you import a single Markdown or HTML file, the files it links to are imported as attachments or notes, including those in other directories (for example `../images/photo.jpg`). This is by design, so only import files that you trust. When you import a directory or an Obsidian vault, linked files outside that directory are skipped.
+No. When you import a single Markdown or HTML file, the files it links to are imported as attachments or notes, including those in other directories (for example `../images/photo.jpg`). This is by design, so only import files that you trust. When you import a directory or an Obsidian vault, linked files outside that directory are skipped, but symbolic links inside it are followed.
 
 ### Is DLL sideloading a security vulnerability?
 

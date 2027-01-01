@@ -15,6 +15,7 @@ import { ResourceEntity } from '../database/types';
 import { fileExtension } from '../../path-utils';
 import uuid from '../../uuid';
 import JoplinError from '../../JoplinError';
+import resolvePathWithinDir from '../../utils/resolvePathWithinDir';
 
 export default class InteropService_Importer_Raw extends InteropService_Importer_Base {
 	public async exec(result: ImportExportResult) {
@@ -123,7 +124,13 @@ export default class InteropService_Importer_Raw extends InteropService_Importer
 					const destPath = Resource.fullPath(item);
 
 					if (await shim.fsDriver().exists(sourceResourcePath)) {
-						await shim.fsDriver().copy(sourceResourcePath, destPath);
+						// Copy the link target, because copying a link would create a link in the profile
+						const realResourcePath = await shim.fsDriver().realPath(sourceResourcePath);
+						if (!resolvePathWithinDir(await shim.fsDriver().realPath(this.sourcePath_), realResourcePath)) {
+							result.warnings.push(sprintf('Skipped resource because it links to a file outside the imported directory: %s', sourceResourcePath));
+							continue;
+						}
+						await shim.fsDriver().copy(realResourcePath, destPath);
 					} else {
 						result.warnings.push(sprintf('Could not find resource file: %s', sourceResourcePath));
 					}
