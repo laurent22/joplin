@@ -14,6 +14,7 @@ import { Stat } from '../../fs-driver-base';
 import { ResourceEntity } from '../database/types';
 import { fileExtension } from '../../path-utils';
 import uuid from '../../uuid';
+import JoplinError from '../../JoplinError';
 
 export default class InteropService_Importer_Raw extends InteropService_Importer_Base {
 	public async exec(result: ImportExportResult) {
@@ -89,6 +90,9 @@ export default class InteropService_Importer_Raw extends InteropService_Importer
 				const ItemClass = BaseItem.itemClass(item);
 
 				delete item.type_;
+
+				// The ID is part of the resource path, and an empty one is not rejected by unserialize()
+				if (!item.id) throw new JoplinError('Missing item ID', 'malformedItem');
 
 				if (itemType === BaseModel.TYPE_NOTE) {
 					await setFolderToImportTo(item.parent_id);

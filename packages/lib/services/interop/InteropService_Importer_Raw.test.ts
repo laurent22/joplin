@@ -238,4 +238,15 @@ describe('InteropService_Importer_Raw', () => {
 		expect(tree[1].children[0].notes[0].title).toBe('Note 2');
 	});
 
+	it('should not import an item without an ID', async () => {
+		await mkdirp(`${tempDir}/resources`);
+		await writeFile(`${tempDir}/resources/.hidden`, 'test');
+		await writeFile(`${tempDir}/0123456789abcdef0123456789abcdef.md`, 'file\n\nid: \nmime: text/plain\nfile_extension: hidden\nsize: 4\ncreated_time: 2022-08-29T14:42:47.684Z\nupdated_time: 2022-08-29T14:42:47.684Z\ntype_: 4');
+
+		const result = await InteropService.instance().import({ path: tempDir, format: 'raw', destinationFolderId: '' });
+
+		expect(await Resource.all()).toHaveLength(0);
+		expect(result.warnings).toEqual([expect.stringContaining('Missing item ID')]);
+	});
+
 });

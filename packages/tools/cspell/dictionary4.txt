@@ -367,3 +367,4 @@ twodo
 Gemma
 instr
 unsynced
+linkpath
