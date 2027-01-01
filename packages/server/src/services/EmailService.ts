@@ -91,7 +91,7 @@ export default class EmailService extends BaseService {
 
 					const mailOptions: Mail.Options = {
 						from: this.formatNameAndEmail(sender.email, sender.name),
-						to: this.formatNameAndEmail(email.recipient_email, email.recipient_name),
+						to: { name: this.escapeEmailField(email.recipient_name), address: email.recipient_email },
 						subject: email.subject,
 						text: markdownBodyToPlainText(email.body),
 						html: markdownBodyToHtml(email.body),
