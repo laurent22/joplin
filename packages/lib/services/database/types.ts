@@ -240,6 +240,12 @@ export interface NoteEmbeddingsMetaEntity {
   'note_id'?: string;
   'type_'?: number;
 }
+export interface NoteLinkEntity {
+  'id'?: number;
+  'note_id'?: string;
+  'target_note_id'?: string;
+  'type_'?: number;
+}
 export interface NoteResourceEntity {
   'id'?: number | null;
   'is_associated'?: number;
@@ -765,6 +771,12 @@ export const databaseSchema: DatabaseTables = {
 		raw: { type: 'string' },
 		role: { type: 'string' },
 		text: { type: 'string' },
+		type_: { type: 'number' },
+	},
+	note_links: {
+		id: { type: 'number' },
+		note_id: { type: 'string' },
+		target_note_id: { type: 'string' },
 		type_: { type: 'number' },
 	},
 };

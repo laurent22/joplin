@@ -2239,6 +2239,7 @@ const builtInMetadata = (Setting: typeof SettingType) => {
 		'searchEngine.lastProcessedChangeId': { value: 0, type: SettingItemType.Int, public: false },
 		'revisionService.lastProcessedChangeId': { value: 0, type: SettingItemType.Int, public: false },
 
+		'resourceService.initialNoteLinkIndexingDone': { value: false, type: SettingItemType.Bool, public: false },
 		'searchEngine.initialIndexingDone': { value: false, type: SettingItemType.Bool, public: false },
 		'searchEngine.lastProcessedResource': { value: '', type: SettingItemType.String, public: false },
 

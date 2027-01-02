@@ -6,6 +6,7 @@ import type RevisionClass from './Revision';
 import ItemChange from './ItemChange';
 import Setting from './Setting';
 import shim from '../shim';
+import Database from '../database';
 import time from '../time';
 import markdownUtils from '../markdownUtils';
 import { FolderEntity, NoteEntity, SyncItemEntity } from '../services/database/types';
@@ -224,6 +225,25 @@ export default class Note extends BaseItem {
 
 	public static async linkedNoteIds(body: string) {
 		return this.linkedItemIdsByType(BaseModel.TYPE_NOTE, body);
+	}
+
+	public static async setLinkedNotes(noteId: string, body: string) {
+		const otherItemIds = (await this.linkedItems(body)).filter(item => item.type_ !== BaseModel.TYPE_NOTE).map(item => item.id);
+		// Keep missing IDs so we can find broken links
+		const targetNoteIds = pull(this.linkedItemIds(body), ...otherItemIds);
+		await this.db().transactionExecBatch([
+			{ sql: 'DELETE FROM note_links WHERE note_id = ?', params: [noteId] },
+			...targetNoteIds.map(id => Database.insertQuery('note_links', { note_id: noteId, target_note_id: id })),
+		]);
+	}
+
+	// Files and notebooks downloaded after the note were saved as missing notes
+	public static async removeLinksToOtherItems() {
+		await this.db().exec(`
+			DELETE FROM note_links
+			WHERE target_note_id IN (SELECT id FROM resources)
+			OR target_note_id IN (SELECT id FROM folders)
+		`);
 	}
 
 	public static async replaceResourceInternalToExternalLinks(body: string, options: { useAbsolutePaths?: boolean } = null) {

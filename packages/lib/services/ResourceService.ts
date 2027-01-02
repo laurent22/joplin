@@ -10,7 +10,7 @@ import SearchEngine from './search/SearchEngine';
 import ItemChangeUtils from './ItemChangeUtils';
 import time from '../time';
 import eventManager, { EventName } from '../eventManager';
-import { ItemChangeEntity } from './database/types';
+import { ItemChangeEntity, NoteEntity } from './database/types';
 import PerformanceLogger from '../PerformanceLogger';
 const { sprintf } = require('sprintf-js');
 
@@ -39,6 +39,14 @@ export default class ResourceService extends BaseService {
 
 		try {
 			await ItemChange.waitForAllSaved();
+
+			if (!Setting.value('resourceService.initialNoteLinkIndexingDone')) {
+				for (const noteId of await Note.allIds()) {
+					const note = await Note.load(noteId);
+					if (note) await Note.setLinkedNotes(note.id, this.readableBody(note));
+				}
+				Setting.setValue('resourceService.initialNoteLinkIndexingDone', true);
+			}
 
 			let foundNoteWithEncryption = false;
 
@@ -77,11 +85,7 @@ export default class ResourceService extends BaseService {
 						const note = noteById(change.item_id);
 
 						if (note) {
-							if (note.is_locked) {
-								// Recreate note links so setAssociatedResources can validate that each ID belongs to a resource.
-								const noteBody = Note.unserializeExtractedResourceIds(note.extracted_resource_ids).map(id => `[](:/${id})`).join(' ');
-								await this.setAssociatedResources(note.id, noteBody);
-							} else if (note.encryption_applied) {
+							if (note.encryption_applied && !note.is_locked) {
 								// If we hit an encrypted note, abort processing for now.
 								// Note will eventually get decrypted and processing can resume then.
 								// This is a limitation of the change tracking system - we cannot skip a change
@@ -89,13 +93,16 @@ export default class ResourceService extends BaseService {
 								foundNoteWithEncryption = true;
 								break;
 							} else {
-								await this.setAssociatedResources(note.id, note.body);
+								const noteBody = this.readableBody(note);
+								await this.setAssociatedResources(note.id, noteBody);
+								await Note.setLinkedNotes(note.id, noteBody);
 							}
 						} else {
 							this.logger().warn(`ResourceService::indexNoteResources: A change was recorded for a note that has been deleted: ${change.item_id}`);
 						}
 					} else if (change.type === ItemChange.TYPE_DELETE) {
 						await NoteResource.remove(change.item_id);
+						await Note.setLinkedNotes(change.item_id, '');
 					} else {
 						throw new Error(`Invalid change type: ${change.type}`);
 					}
@@ -109,6 +116,7 @@ export default class ResourceService extends BaseService {
 			await Setting.saveAll();
 
 			await NoteResource.addOrphanedResources();
+			await Note.removeLinksToOtherItems();
 
 			await ItemChangeUtils.deleteProcessedChanges();
 		} catch (error) {
@@ -121,6 +129,11 @@ export default class ResourceService extends BaseService {
 		eventManager.emit(EventName.NoteResourceIndexed);
 
 		this.logger().info('ResourceService::indexNoteResources: Completed');
+	}
+
+	private readableBody(note: NoteEntity) {
+		// The body of a locked note is encrypted so we use its extracted IDs
+		return note.is_locked ? Note.unserializeExtractedResourceIds(note.extracted_resource_ids).map(id => Note.markdownTag(id)).join(' ') : note.body;
 	}
 
 	public async setAssociatedResources(noteId: string, noteBody: string) {

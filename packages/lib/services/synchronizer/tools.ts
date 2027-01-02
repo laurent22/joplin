@@ -34,6 +34,7 @@ export async function clearLocalDataForRedownload(db: JoplinDatabase) {
 		{ sql: 'DELETE FROM sync_items' },
 		{ sql: 'DELETE FROM item_changes' },
 		{ sql: 'DELETE FROM note_resources' },
+		{ sql: 'DELETE FROM note_links' },
 	];
 
 	const syncItemTypes = BaseItem.syncItemTypes();

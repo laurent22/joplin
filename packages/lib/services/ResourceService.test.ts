@@ -4,11 +4,17 @@ import ResourceService from '../services/ResourceService';
 import shim from '../shim';
 import { resourceService, decryptionWorker, supportDir, encryptionService, loadEncryptionMasterKey, allSyncTargetItemsEncrypted, setupDatabaseAndSynchronizer, db, synchronizer, switchClient } from '../testing/test-utils';
 import Folder from '../models/Folder';
+import ItemChange from '../models/ItemChange';
 import Note from '../models/Note';
 import Resource from '../models/Resource';
 import SearchEngine from './search/SearchEngine';
 import { loadMasterKeysFromSettings, setupAndEnableEncryption } from './e2ee/utils';
 import Setting from '../models/Setting';
+
+const targetNoteIds = async (noteId: string) => {
+	const ids = await db().selectAllFields('SELECT target_note_id FROM note_links WHERE note_id = ?', [noteId], 'target_note_id');
+	return ids.sort();
+};
 
 describe('services/ResourceService', () => {
 
@@ -347,6 +353,74 @@ describe('services/ResourceService', () => {
 		// Also check that the resources are not deleted as orphan
 		await resourceService().deleteOrphanResources(0);
 		expect((await NoteResource.all()).length).toBe(1);
+	});
+
+	it('should index links between notes', async () => {
+		const folder = await Folder.save({ title: 'Moving' });
+		const resource = await shim.createResourceFromPath(`${supportDir}/photo.jpg`);
+		const budget = await Note.save({ title: 'Moving budget', parent_id: folder.id });
+		const missingNoteId = Note.generateUuid();
+		const checklist = await Note.save({
+			title: 'Moving checklist',
+			parent_id: folder.id,
+			body: `${Note.markdownTag(budget)} [Old quotes](:/${missingNoteId}) [Notebook](:/${folder.id}) ![](:/${resource.id})`,
+		});
+		const service = resourceService();
+		await service.indexNoteResources();
+		expect(await targetNoteIds(checklist.id)).toEqual([budget.id, missingNoteId].sort());
+
+		await Note.save({ id: checklist.id, body: Note.markdownTag(budget) });
+		await service.indexNoteResources();
+		expect(await targetNoteIds(checklist.id)).toEqual([budget.id]);
+
+		// Keep the link because it is still in the note
+		await Note.delete(budget.id);
+		await service.indexNoteResources();
+		expect(await targetNoteIds(checklist.id)).toEqual([budget.id]);
+
+		await Note.delete(checklist.id);
+		await service.indexNoteResources();
+		expect(await targetNoteIds(checklist.id)).toEqual([]);
+	});
+
+	it('should remove links to items that turn out not to be notes', async () => {
+		const resourceId = Note.generateUuid();
+		const folderId = Note.generateUuid();
+		const missingNoteId = Note.generateUuid();
+		const checklist = await Note.save({
+			title: 'Moving checklist',
+			body: `[Truck](:/${resourceId}) [Notebook](:/${folderId}) [Old quotes](:/${missingNoteId})`,
+		});
+		const service = resourceService();
+		await service.indexNoteResources();
+
+		// Simulate a file and notebook downloaded after the note
+		await shim.createResourceFromPath(`${supportDir}/photo.jpg`, { id: resourceId });
+		await Folder.save({ id: folderId, title: 'Moving' }, { isNew: true });
+		await service.indexNoteResources();
+		expect(await targetNoteIds(checklist.id)).toEqual([missingNoteId]);
+	});
+
+	it('should index links from locked notes', async () => {
+		const budget = await Note.save({ title: 'Moving budget' });
+		const lockedNote = await Note.save({
+			title: 'Moving checklist',
+			body: 'encrypted body',
+			is_locked: 1,
+			extracted_resource_ids: budget.id,
+		});
+		await resourceService().indexNoteResources();
+		expect(await targetNoteIds(lockedNote.id)).toEqual([budget.id]);
+	});
+
+	it('should index the links of existing notes that are no longer in item_changes', async () => {
+		const budget = await Note.save({ title: 'Moving budget' });
+		const checklist = await Note.save({ title: 'Moving checklist', body: Note.markdownTag(budget) });
+		await ItemChange.waitForAllSaved();
+		await ItemChange.deleteOldChanges(await ItemChange.lastChangeId(), 0);
+
+		await resourceService().indexNoteResources();
+		expect(await targetNoteIds(checklist.id)).toEqual([budget.id]);
 	});
 
 });
