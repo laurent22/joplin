@@ -2372,6 +2372,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/helper-plugin-utils@npm:^8.0.0":
+  version: 8.1.5
+  resolution: "@babel/helper-plugin-utils@npm:8.1.5"
+  peerDependencies:
+    "@babel/core": ^8.0.0
+  checksum: 10/5761d0b6fd75e385ceb79d074839a595774bb7ae3b9e4347a68ba70cc7271f11694c14ac8b6cb8b515a1a06bfab883ec4dfc45966632f5202c29ccfc736b2ab8
+  languageName: node
+  linkType: hard
+
 "@babel/helper-remap-async-to-generator@npm:^7.18.9, @babel/helper-remap-async-to-generator@npm:^7.27.1":
   version: 7.27.1
   resolution: "@babel/helper-remap-async-to-generator@npm:7.27.1"
@@ -3112,7 +3121,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-transform-export-namespace-from@npm:7.29.7, @babel/plugin-transform-export-namespace-from@npm:^7.24.7, @babel/plugin-transform-export-namespace-from@npm:^7.25.9, @babel/plugin-transform-export-namespace-from@npm:^7.27.1":
+"@babel/plugin-transform-export-namespace-from@npm:8.0.0":
+  version: 8.0.0
+  resolution: "@babel/plugin-transform-export-namespace-from@npm:8.0.0"
+  dependencies:
+    "@babel/helper-plugin-utils": "npm:^8.0.0"
+  peerDependencies:
+    "@babel/core": ^8.0.0
+  checksum: 10/4a091693926c3b814d397b1ccfa84683f3ebd54a7e95d8047665e91f5f7940160fec3969c6646852a4b08e52104cedcbba3392ed7bf0b3f5a9ec39210340af32
+  languageName: node
+  linkType: hard
+
+"@babel/plugin-transform-export-namespace-from@npm:^7.24.7, @babel/plugin-transform-export-namespace-from@npm:^7.25.9, @babel/plugin-transform-export-namespace-from@npm:^7.27.1":
   version: 7.29.7
   resolution: "@babel/plugin-transform-export-namespace-from@npm:7.29.7"
   dependencies:
@@ -9224,7 +9244,7 @@ __metadata:
   resolution: "@joplin/app-mobile@workspace:packages/app-mobile"
   dependencies:
     "@babel/core": "npm:7.29.0"
-    "@babel/plugin-transform-export-namespace-from": "npm:7.29.7"
+    "@babel/plugin-transform-export-namespace-from": "npm:8.0.0"
     "@babel/preset-env": "npm:7.25.3"
     "@babel/runtime": "npm:7.25.0"
     "@dr.pogodin/react-native-fs": "npm:2.39.2"

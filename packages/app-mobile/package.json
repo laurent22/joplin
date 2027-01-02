@@ -103,7 +103,7 @@
   },
   "devDependencies": {
     "@babel/core": "7.29.0",
-    "@babel/plugin-transform-export-namespace-from": "7.29.7",
+    "@babel/plugin-transform-export-namespace-from": "8.0.0",
     "@babel/preset-env": "7.25.3",
     "@babel/runtime": "7.25.0",
     "@joplin/tools": "~3.8",
