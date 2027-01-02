@@ -1,7 +1,8 @@
 import { findMatchingRoute, isValidOrigin, parseSubPath, splitItemPath, urlMatchesSchema } from './routeUtils';
 import { ItemAddressingType } from '../services/database/types';
 import { RouteType } from './types';
-import { expectThrow } from './testing/testUtils';
+import { expectHttpError, expectThrow } from './testing/testUtils';
+import { ErrorBadRequest } from './errors';
 
 describe('routeUtils', () => {
 
@@ -25,6 +26,14 @@ describe('routeUtils', () => {
 			expect(parsed.link).toBe(link);
 			expect(parsed.addressingType).toBe(addressingType);
 		}
+	});
+
+	test.each([
+		'login%C0%A7',
+		'%',
+		'root:/%C0%A7.md:/content',
+	])('should reject a path with invalid URL encoding: %j', async (path) => {
+		await expectHttpError(async () => parseSubPath('', path), ErrorBadRequest.httpCode);
 	});
 
 	it('should find a matching route', async () => {
