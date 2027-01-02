@@ -6,12 +6,8 @@ import decoratorExtension, { plainTextDecoratorExtension } from './extensions/ma
 import { classHighlighter } from '@lezer/highlight';
 import { syntaxHighlighting } from '@codemirror/language';
 import { EditorState, Prec, StateField } from '@codemirror/state';
-import { deleteMarkupBackward, markdown, markdownLanguage } from '@codemirror/lang-markdown';
-import { GFM as GitHubFlavoredMarkdownExtension } from '@lezer/markdown';
-import markdownMathExtension from './extensions/markdownMathExtension';
-import markdownHighlightExtension, { markdownInsertExtension } from './extensions/markdownHighlightExtension';
-import markdownFrontMatterExtension from './extensions/markdownFrontMatterExtension';
-import lookUpLanguage from './utils/markdown/codeBlockLanguages/lookUpLanguage';
+import { deleteMarkupBackward, markdownLanguage } from '@codemirror/lang-markdown';
+import { markdownLanguageExtension, markdownOpeningBrackets } from './markdownExtensions';
 import { html } from '@codemirror/lang-html';
 import { defaultKeymap, emacsStyleKeymap } from '@codemirror/commands';
 import { vim } from '@replit/codemirror-vim';
@@ -35,41 +31,17 @@ const closingFencedBlock = StateField.define<boolean>({
 
 const configFromSettings = (settings: EditorSettings, context: RenderedContentContext) => {
 	const languageExtension = (() => {
-		const openingBrackets = '`([{\'"‘“（《「『【〔〖〘〚'.split('');
-
 		const language = settings.language;
 		if (language === EditorLanguageType.Markdown) {
 			return [
-				markdown({
-					extensions: [
-						GitHubFlavoredMarkdownExtension,
-
-						// FrontMatter support (YAML blocks at start of document)
-						markdownFrontMatterExtension,
-
-						settings.markdownMarkEnabled ? markdownHighlightExtension : [],
-						settings.markdownInsertEnabled ? markdownInsertExtension : [],
-						// Don't highlight KaTeX if the user disabled it
-						settings.katexEnabled ? markdownMathExtension : [],
-					],
-					codeLanguages: lookUpLanguage,
-
-					...(settings.autocompleteMarkup ? {
-						// Most Markup completion is enabled by default
-						addKeymap: false, // However, we have our own keymap
-					} : {
-						addKeymap: false,
-						completeHTMLTags: false,
-						htmlTagLanguage: html({ matchClosingTags: false, autoCloseTags: false }),
-					}),
-				}),
+				markdownLanguageExtension(settings, false),
 				markdownLanguage.data.compute([closingFencedBlock], state => {
 					// Don't auto-complete `s when closing a code block.
 					// See https://github.com/laurent22/joplin/issues/12569.
 					if (state.field(closingFencedBlock)) {
-						return { closeBrackets: { brackets: openingBrackets.filter(b => b !== '`') } };
+						return { closeBrackets: { brackets: markdownOpeningBrackets.filter(b => b !== '`') } };
 					}
-					return { closeBrackets: { brackets: openingBrackets } };
+					return { closeBrackets: { brackets: markdownOpeningBrackets } };
 				}),
 				keymap.of(settings.autocompleteMarkup ? [
 					{ key: 'Enter', run: insertNewlineContinueMarkup },
@@ -123,12 +95,15 @@ const configFromSettings = (settings: EditorSettings, context: RenderedContentCo
 
 	// Only enable in-editor rendering for Markdown notes. In-editor rendering can result in
 	// confusing output in HTML notes (e.g. some, but not most, tags hidden).
-	if (settings.inlineRenderingEnabled && settings.language === EditorLanguageType.Markdown) {
-		extensions.push(renderingExtension(context, settings.tableEditingEnabled));
-	} else if (settings.tableEditingEnabled && settings.language === EditorLanguageType.Markdown) {
-		// Table editing can work independently of inline rendering so users
-		// who disable inline rendering can still use the interactive widget.
-		extensions.push(renderTables(context));
+	if (settings.language === EditorLanguageType.Markdown) {
+		if (settings.inlineRenderingEnabled) {
+			extensions.push(renderingExtension());
+		}
+		if (settings.tableEditingEnabled) {
+			// Table editing can work independently of inline rendering so users
+			// who disable inline rendering can still use the interactive widget.
+			extensions.push(renderTables(context));
+		}
 	}
 
 	if (settings.imageRenderingEnabled) {

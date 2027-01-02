@@ -51,7 +51,7 @@ const wrappedTeXParser = (nodeTag: string): ParseWrapper => {
 };
 
 // Markdown extension for recognizing inline code
-const inlineMathConfig: MarkdownConfig = {
+export const inlineMathConfig: MarkdownConfig = {
 	defineNodes: [
 		{
 			name: inlineMathTagName,

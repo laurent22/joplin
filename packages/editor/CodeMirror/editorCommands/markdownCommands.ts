@@ -7,6 +7,7 @@ import {
 	SelectionRange, EditorSelection, ChangeSpec, Line, TransactionSpec,
 } from '@codemirror/state';
 import { getIndentUnit, indentString, syntaxTree } from '@codemirror/language';
+import { showLinkEditor } from '../utils/handleLinkEditRequests';
 import intersectsSyntaxNode from '../utils/isInSyntaxNode';
 import toggleRegionFormatGlobally from '../utils/formatting/toggleRegionFormatGlobally';
 import { RegionSpec } from '../utils/formatting/RegionSpec';
@@ -116,6 +117,14 @@ export const toggleMath: Command = (view: EditorView): boolean => {
 
 	return true;
 };
+
+export const inlineFormattingBindings = [
+	['Mod-b', toggleBolded],
+	['Mod-i', toggleItalicized],
+	['Mod-$', toggleMath],
+	['Mod-`', toggleCode],
+	['Mod-k', showLinkEditor],
+] as const;
 
 export const toggleList = (listType: ListType): Command => {
 	enum ListAction {

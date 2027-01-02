@@ -19,10 +19,13 @@ const getUrlAtPosition = (pos: number, tree: Tree, state: EditorState): MatchedU
 	};
 
 	let iterator = tree.resolveStack(pos);
+	let fallbackUrl: MatchedUrl|null = null;
 
 	while (true) {
 		if (iterator.node.name === 'Link') {
-			const urlNode = iterator.node.getChild('URL');
+			// A URL can itself be the label. Only use the destination after ']'.
+			const close = iterator.node.getChildren('LinkMark')[1];
+			const urlNode = close && iterator.node.getChildren('URL').find(node => node.from >= close.to);
 			if (urlNode) {
 				return { type: MatchedUrlType.Link, url: nodeText(urlNode) };
 			}
@@ -37,7 +40,8 @@ const getUrlAtPosition = (pos: number, tree: Tree, state: EditorState): MatchedU
 				}
 			}
 		} else if (iterator.node.name === 'URL') {
-			return { type: MatchedUrlType.Link, url: nodeText(iterator.node) };
+			// An enclosing link takes priority over a URL in its label.
+			fallbackUrl ??= { type: MatchedUrlType.Link, url: nodeText(iterator.node) };
 		}
 
 		if (!iterator.next) {
@@ -47,7 +51,7 @@ const getUrlAtPosition = (pos: number, tree: Tree, state: EditorState): MatchedU
 		}
 	}
 
-	return null;
+	return fallbackUrl;
 };
 
 export default getUrlAtPosition;

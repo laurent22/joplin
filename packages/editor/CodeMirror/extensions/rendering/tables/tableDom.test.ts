@@ -1,0 +1,76 @@
+import { redo, undo } from '@codemirror/commands';
+import { cellEditor, cleanupEditors, createEditor, nextFrame, openCellByClick, simpleTable, type, withoutParseTimeout } from '../../../testing/tableTestUtils';
+import { applyStructuralEdit } from './tableEditing';
+
+describe('tableDom', () => {
+	afterEach(cleanupEditors);
+
+	test('should give identical tables distinct widgets so CodeMirror does not recycle their DOM', async () => {
+		const editor = await createEditor(`${simpleTable}\n\n${simpleTable}`);
+		const first = editor.lineBlockAt(0).widget!;
+		const second = editor.lineBlockAt(editor.state.doc.length).widget!;
+		// CodeMirror can recycle an equal widget's DOM when scrolling between tables.
+		expect(first.eq(second)).toBe(false);
+	});
+
+	test('should preserve horizontal scroll independently for each table through structural edits, undo and redo', async () => {
+		const editor = await createEditor(`${simpleTable}\n\n${simpleTable}`);
+		const tables = () => editor.dom.querySelectorAll<HTMLElement>('.cm-tw');
+		tables()[1].scrollLeft = 75;
+		const insert = () => applyStructuralEdit(editor, tables()[0], { row: 1, column: 0 }, 'insertRowBelow');
+		for (const [command, offset, rows] of [[insert, 120, 3], [undo, 60, 2], [redo, 0, 3]] as const) {
+			tables()[0].scrollLeft = offset;
+			withoutParseTimeout(() => command(editor));
+			expect(tables()[0].querySelectorAll('tr')).toHaveLength(rows);
+			expect(tables()[0].scrollLeft).toBe(offset);
+			expect(tables()[1].scrollLeft).toBe(75);
+		}
+	});
+
+	test('should preserve table state across preceding edits without transferring it to a pasted table', async () => {
+		const editor = await createEditor(`Intro\n\n${simpleTable}`);
+		const scrollOffsets = () => [...editor.dom.querySelectorAll<HTMLElement>('.cm-tw')].map(table => table.scrollLeft);
+		editor.dom.querySelector<HTMLElement>('.cm-tw')!.scrollLeft = 40;
+
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: 7, insert: 'New paragraph\n\n' } }));
+		expect(scrollOffsets()).toEqual([40]);
+
+		const tableStart = editor.state.doc.toString().indexOf(simpleTable);
+		withoutParseTimeout(() => editor.dispatch({ changes: { from: tableStart, insert: `${simpleTable}\n\n` } }));
+		expect(scrollOffsets()).toEqual([0, 40]);
+	});
+
+	test('should use the latest mounted height before resize callbacks for direct edits, undo and redo', async () => {
+		const editor = await createEditor(simpleTable);
+		const edit = () => editor.dispatch({ changes: { from: simpleTable.indexOf('x'), insert: 'more' }, userEvent: 'input.type' });
+		let height = 9000;
+		for (const command of [edit, undo, redo]) {
+			height += 100;
+			Object.defineProperty(editor.dom.querySelector('.cm-tw'), 'offsetHeight', { value: height, configurable: true });
+			const before = editor.state.doc.toString();
+			command(editor);
+			expect(editor.state.doc.toString()).not.toBe(before);
+			expect(editor.contentHeight).toBeGreaterThanOrEqual(height);
+		}
+	});
+
+	test.each(['before', 'after'])('should keep the table height through normalization and consecutive edits when clicked %s the first measurement', async timing => {
+		const editor = await createEditor(simpleTable);
+		// JSDOM has no layout. Simulate a tall table before opening the cell.
+		const table = editor.dom.querySelector('.cm-tw');
+		Object.defineProperty(table, 'offsetHeight', { value: 9000, configurable: true });
+		if (timing === 'after') {
+			await nextFrame();
+			// A lazy read of estimatedHeight must not mask a missing asynchronous measurement.
+			Object.defineProperty(table, 'offsetHeight', { value: 0, configurable: true });
+		}
+
+		openCellByClick(editor, 1, 0);
+		expect(editor.state.doc.toString()).toBe(simpleTable);
+		for (const text of ['a', 'longer']) {
+			type(cellEditor(editor)!, text);
+			expect(cellEditor(editor)!.hasFocus).toBe(true);
+			expect(editor.contentHeight).toBeGreaterThanOrEqual(9000);
+		}
+	});
+});

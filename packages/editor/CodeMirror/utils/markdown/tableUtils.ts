@@ -1,11 +1,11 @@
 // Pure utility functions for parsing and manipulating Markdown tables.
 // No CodeMirror dependencies — all operations work on plain strings.
 
-export interface TableCell {
+interface TableCell {
 	content: string;
 }
 
-export interface TableRow {
+interface TableRow {
 	cells: TableCell[];
 }
 
@@ -26,48 +26,168 @@ export interface Table {
 // Parsing
 // ---------------------------------------------------------------------------
 
-// Split a single table row line into cell contents.
-// Check if a pipe at position `i` in `text` is unescaped.
-// A pipe is escaped if preceded by an odd number of backslashes.
-const isUnescapedPipe = (text: string, i: number): boolean => {
-	if (text[i] !== '|') return false;
-	let backslashes = 0;
-	let j = i - 1;
-	while (j >= 0 && text[j] === '\\') {
-		backslashes++;
-		j--;
+// Mirrors Lezer's GFM row splitting so cells match the parsed table.
+const scanTableDelimiters = (line: string) => {
+	const delimiters: number[] = [];
+	let escaped = false;
+	for (let i = 0; i < line.length; i++) {
+		const ch = line[i];
+		if (ch === '|' && !escaped) delimiters.push(i);
+		escaped = !escaped && ch === '\\';
 	}
-	return backslashes % 2 === 0;
+	return delimiters;
 };
 
-// Handles leading/trailing pipes and trims whitespace from each cell.
-//
-// Example: "| foo | bar |" → ["foo", "bar"]
-const splitRow = (line: string): string[] => {
-	// Remove leading/trailing pipe and whitespace
-	let trimmed = line.trim();
-	if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
-	if (trimmed.length > 0 && isUnescapedPipe(trimmed, trimmed.length - 1)) {
-		trimmed = trimmed.slice(0, -1);
-	}
+// ---------------------------------------------------------------------------
+// Source ranges
+// ---------------------------------------------------------------------------
 
-	// Split on unescaped pipes only
-	const cells: string[] = [];
-	let current = '';
-	for (let i = 0; i < trimmed.length; i++) {
-		if (isUnescapedPipe(trimmed, i)) {
-			cells.push(current.trim());
-			current = '';
-		} else {
-			current += trimmed[i];
-		}
+// Offsets from the start of the table, so they stay valid when it moves.
+// `gap` is everything between two delimiters (or the line edge when there is no outer pipe).
+interface CellSourceRange {
+	gapFrom: number;
+	gapTo: number;
+	// `content` excludes edge spaces and tabs, which are layout.
+	// An all-padding gap has a collapsed content range just after its first padding character.
+	contentFrom: number;
+	contentTo: number;
+}
+
+interface RowSourceRange {
+	lineFrom: number;
+	lineTo: number;
+	// A ragged row has fewer cells than the table has columns. Missing cells have no range.
+	cells: CellSourceRange[];
+}
+
+export interface CellLocation {
+	row: number;
+	column: number;
+}
+
+export interface TextRange {
+	from: number;
+	to: number;
+}
+
+export interface TextEdit {
+	from: number;
+	to: number;
+	insert: string;
+}
+
+export interface TableSource {
+	// [from, to] is absolute. Positions in `rows` and `delimiter` are relative to `from`.
+	from: number;
+	to: number;
+	text: string;
+	// Row 0 is the header. The delimiter row is skipped.
+	rows: RowSourceRange[];
+	delimiter: RowSourceRange;
+	columnCount: number;
+}
+
+const isLayoutChar = (c: string) => c === ' ' || c === '\t';
+
+const makeCellRange = (line: string, gapFrom: number, gapTo: number, offset: number) => {
+	let contentFrom = gapFrom;
+	let contentTo = gapTo;
+	while (contentFrom < contentTo && isLayoutChar(line[contentFrom])) contentFrom++;
+	while (contentTo > contentFrom && isLayoutChar(line[contentTo - 1])) contentTo--;
+	if (contentFrom === contentTo) {
+		contentFrom = contentTo = gapTo > gapFrom ? gapFrom + 1 : gapFrom;
 	}
-	cells.push(current.trim());
+	return {
+		gapFrom: gapFrom + offset,
+		gapTo: gapTo + offset,
+		contentFrom: contentFrom + offset,
+		contentTo: contentTo + offset,
+	};
+};
+
+const splitRowSource = (line: string, offset: number, delimiters: number[]) => {
+	let start = 0;
+	while (start < line.length && isLayoutChar(line[start])) start++;
+	let end = line.length;
+	while (end > start && isLayoutChar(line[end - 1])) end--;
+
+	const lastPipe = delimiters[delimiters.length - 1];
+	// A lone pipe is a leading pipe, not a trailing one.
+	const hasTrailingPipe = lastPipe === end - 1 && lastPipe !== start;
+	const cells: CellSourceRange[] = [];
+	let gapFrom = 0;
+	for (const pipe of delimiters) {
+		if (pipe !== start) cells.push(makeCellRange(line, gapFrom, pipe, offset));
+		gapFrom = pipe + 1;
+	}
+	if (!hasTrailingPipe) cells.push(makeCellRange(line, gapFrom, line.length, offset));
 	return cells;
 };
 
+export const resolveTableSource = (text: string, from: number) => {
+	const rows: RowSourceRange[] = [];
+	let lineFrom = 0;
+	let delimiter: RowSourceRange | null = null;
+	let columnCount = 0;
+	const lines = text.split('\n');
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (line.trim().length === 0) return null;
+		const lineTo = lineFrom + line.length;
+		const delimiters = scanTableDelimiters(line);
+		// Matches getTableRange, so an open cell can't keep plain text below the table as a row.
+		if (i > 1 && !delimiters.length) return null;
+		const cells = splitRowSource(line, lineFrom, delimiters);
+		if (i === 1 && (!isDelimiterRow(line) || cells.length !== columnCount)) {
+			return null;
+		}
+		// The header and delimiter must agree, but body rows may add columns.
+		columnCount = Math.max(columnCount, cells.length);
+		const row = { lineFrom, lineTo, cells };
+		if (i === 1) delimiter = row;
+		else rows.push(row);
+		lineFrom = lineTo + 1;
+	}
+	return delimiter ? { from, to: from + text.length, text, rows, columnCount, delimiter } : null;
+};
+
+const clampCellTarget = (table: Table, row: number, column: number) => ({
+	row: Math.min(row, table.body.length),
+	column: Math.min(column, table.header.cells.length - 1),
+});
+
+// Return null before the first cell. Moving past the last cell targets the start
+// of the next row so the caller can append it or exit the table.
+export const adjacentCell = (cell: CellLocation, columnCount: number, direction: 1 | -1) => {
+	const index = cell.row * columnCount + cell.column + direction;
+	if (index < 0) return null;
+	return { row: Math.floor(index / columnCount), column: index % columnCount };
+};
+
+type DelimiterRow = 'ignore' | 'header';
+
+// A cursor on a separating pipe belongs to the preceding cell.
+export const cellAtOffset = (source: TableSource, offset: number, delimiterRow: DelimiterRow) => {
+	const containsPosition = (line: RowSourceRange) => offset >= line.lineFrom && offset <= line.lineTo;
+	const inDelimiter = containsPosition(source.delimiter);
+	if (inDelimiter && delimiterRow === 'ignore') return null;
+
+	const row = inDelimiter ? 0 : source.rows.findIndex(containsPosition);
+	if (row < 0) return null;
+	const { cells } = inDelimiter ? source.delimiter : source.rows[row];
+	const column = cells.findIndex(cell => offset <= cell.gapTo);
+	return { row, column: column < 0 ? cells.length - 1 : column };
+};
+
+export const cellAtPosition = (source: TableSource, pos: number, delimiterRow: DelimiterRow) =>
+	cellAtOffset(source, pos - source.from, delimiterRow);
+
+// Unescaped pipes would split the cell when written to the Markdown source.
+export const findPipeEscapes = (text: string) =>
+	scanTableDelimiters(text).map(from => ({ from, to: from, insert: '\\' }));
+
 // Parse a delimiter cell (e.g. "---", ":---", "---:", ":---:") into a ColumnAlignment.
-const parseAlignment = (cell: string): ColumnAlignment => {
+const parseAlignment = (cell: string) => {
 	const trimmed = cell.trim();
 	const left = trimmed.startsWith(':');
 	const right = trimmed.endsWith(':');
@@ -80,7 +200,7 @@ const parseAlignment = (cell: string): ColumnAlignment => {
 
 // Check whether a line looks like a table delimiter row.
 // A delimiter row contains only pipes, dashes, colons, and whitespace.
-const isDelimiterRow = (line: string): boolean => {
+const isDelimiterRow = (line: string) => {
 	const trimmed = line.trim();
 	// Must contain at least one dash
 	if (!trimmed.includes('-')) return false;
@@ -88,44 +208,21 @@ const isDelimiterRow = (line: string): boolean => {
 	return /^[|\-:\s]+$/.test(trimmed);
 };
 
-// Parse a Markdown table string into a structured Table object.
-// Returns null if the text is not a valid Markdown table.
-//
-// Expected format:
-//   | Header1 | Header2 |
-//   |---------|---------|
-//   | Cell1   | Cell2   |
-export const parseTable = (text: string): Table | null => {
-	const lines = text.split('\n').filter(line => line.trim().length > 0);
+export const cellContent = (source: TableSource, cell: CellSourceRange) =>
+	source.text.slice(cell.contentFrom, cell.contentTo);
 
-	if (lines.length < 2) return null;
+export const tableFromSource = (source: TableSource) => {
+	const { rows, columnCount, delimiter } = source;
 
-	const headerCells = splitRow(lines[0]);
-	if (headerCells.length === 0) return null;
-
-	// Second line must be the delimiter row
-	if (!isDelimiterRow(lines[1])) return null;
-
-	const delimiterCells = splitRow(lines[1]);
-	if (delimiterCells.length !== headerCells.length) return null;
-
-	const alignments = delimiterCells.map(parseAlignment);
-
-	const header: TableRow = {
-		cells: headerCells.map(content => ({ content })),
-	};
-
-	const body: TableRow[] = [];
-	for (let i = 2; i < lines.length; i++) {
-		const cells = splitRow(lines[i]);
-		// Pad or trim cells to match header column count
-		const normalizedCells: TableCell[] = [];
-		for (let j = 0; j < headerCells.length; j++) {
-			normalizedCells.push({ content: j < cells.length ? cells[j] : '' });
-		}
-		body.push({ cells: normalizedCells });
-	}
-
+	// Pad the rendered table to its widest row without changing the source until
+	// a cell is edited. Extra body cells get empty headers and default alignment.
+	const [header, ...body] = rows.map(row => {
+		const cells = row.cells.map(cell => ({ content: cellContent(source, cell) }));
+		while (cells.length < columnCount) cells.push({ content: '' });
+		return { cells };
+	});
+	const alignments = delimiter.cells.map(cell => parseAlignment(cellContent(source, cell)));
+	while (alignments.length < columnCount) alignments.push(ColumnAlignment.None);
 	return { header, alignments, body };
 };
 
@@ -135,42 +232,29 @@ export const parseTable = (text: string): Table | null => {
 
 // Compute the display width of each column based on the widest cell content.
 // Minimum width is 3 (for the delimiter "---").
-const computeColumnWidths = (table: Table): number[] => {
+const computeColumnWidths = (table: Table) => {
 	const colCount = table.header.cells.length;
 	const widths: number[] = new Array(colCount).fill(3);
 
 	for (let col = 0; col < colCount; col++) {
 		widths[col] = Math.max(widths[col], table.header.cells[col].content.length);
 		for (const row of table.body) {
-			if (col < row.cells.length) {
-				widths[col] = Math.max(widths[col], row.cells[col].content.length);
-			}
+			widths[col] = Math.max(widths[col], row.cells[col].content.length);
 		}
 	}
 
 	return widths;
 };
 
-// Pad a cell's content to the target width based on alignment.
-const padCell = (content: string, width: number, alignment: ColumnAlignment): string => {
-	const padAmount = width - content.length;
-	if (padAmount <= 0) return content;
-
-	switch (alignment) {
-	case ColumnAlignment.Right:
-		return `${' '.repeat(padAmount)}${content}`;
-	case ColumnAlignment.Center: {
-		const leftPad = Math.floor(padAmount / 2);
-		const rightPad = padAmount - leftPad;
-		return `${' '.repeat(leftPad)}${content}${' '.repeat(rightPad)}`;
-	}
-	default:
-		return `${content}${' '.repeat(padAmount)}`;
-	}
+// Includes the required space next to each pipe.
+const cellPadding = (length: number, width: number, alignment: ColumnAlignment) => {
+	const extra = width - length;
+	const left = alignment === ColumnAlignment.Right ? extra : alignment === ColumnAlignment.Center ? Math.floor(extra / 2) : 0;
+	return { left: 1 + left, right: 1 + extra - left };
 };
 
 // Build a delimiter string for a column, e.g. "---", ":---", "---:", ":---:"
-const buildDelimiter = (width: number, alignment: ColumnAlignment): string => {
+const buildDelimiter = (width: number, alignment: ColumnAlignment) => {
 	switch (alignment) {
 	case ColumnAlignment.Left:
 		return `:${'-'.repeat(width - 1)}`;
@@ -184,16 +268,22 @@ const buildDelimiter = (width: number, alignment: ColumnAlignment): string => {
 };
 
 // Serialize a row of cells into a Markdown table line.
-const serializeRow = (cells: TableCell[], widths: number[], alignments: ColumnAlignment[]): string => {
+const serializeRow = (cells: TableCell[], widths: number[], alignments: ColumnAlignment[]) => {
 	const parts = cells.map((cell, i) => {
-		return ` ${padCell(cell.content, widths[i], alignments[i])} `;
+		const { left, right } = cellPadding(cell.content.length, widths[i], alignments[i]);
+		return ' '.repeat(left) + cell.content + ' '.repeat(right);
 	});
+	return `|${parts.join('|')}|`;
+};
+
+const serializeDelimiter = (widths: number[], alignments: ColumnAlignment[]) => {
+	const parts = widths.map((width, i) => ` ${buildDelimiter(width, alignments[i])} `);
 	return `|${parts.join('|')}|`;
 };
 
 // Convert a Table object back into a Markdown table string.
 // Columns are padded to align pipes.
-export const serializeTable = (table: Table): string => {
+export const serializeTable = (table: Table) => {
 	const widths = computeColumnWidths(table);
 	const lines: string[] = [];
 
@@ -201,8 +291,7 @@ export const serializeTable = (table: Table): string => {
 	lines.push(serializeRow(table.header.cells, widths, table.alignments));
 
 	// Delimiter row
-	const delimiterParts = widths.map((w, i) => ` ${buildDelimiter(w, table.alignments[i])} `);
-	lines.push(`|${delimiterParts.join('|')}|`);
+	lines.push(serializeDelimiter(widths, table.alignments));
 
 	// Body rows
 	for (const row of table.body) {
@@ -212,38 +301,99 @@ export const serializeTable = (table: Table): string => {
 	return lines.join('\n');
 };
 
+// Preserve positions in the common prefix and suffix of a layout or cell text change.
+export const minimalTextChange = (current: string, expected: string) => {
+	if (current === expected) return undefined;
+
+	const limit = Math.min(current.length, expected.length);
+	let from = 0;
+	while (from < limit && current[from] === expected[from]) from++;
+
+	let to = current.length;
+	let end = expected.length;
+	while (to > from && end > from && current[to - 1] === expected[end - 1]) {
+		to--;
+		end--;
+	}
+	return { from, to, insert: expected.slice(from, end) };
+};
+
+// Use the original cell boundaries: deleting an outer cell or typing a backslash
+// next to a pipe can make the intermediate Markdown parse as a different table.
+// `active` is absolute. Emit only layout changes, in absolute coordinates after the content edit.
+export const normalizeAfterEdit = (source: TableSource, active: CellLocation & TextRange, content: string) => {
+	const table = tableFromSource(source);
+	const rows = [table.header, ...table.body];
+	const edited = rows[active.row].cells[active.column];
+	const contentDelta = content.length - (active.to - active.from);
+	edited.content = content;
+	const widths = computeColumnWidths(table);
+	const changes: TextEdit[] = [];
+	// pos walks source.text; shift maps it to absolute coordinates after the content edit.
+	let shift = source.from;
+	// Changes are applied together, so padding only shifts the returned activeFrom and tableTo, not later change positions.
+	let paddingDelta = 0;
+	let activeFrom = 0;
+
+	const layout = (from: number, to: number, insert: string) => {
+		const current = source.text.slice(from, to);
+		const change = minimalTextChange(current, insert);
+		if (!change) return;
+		const start = from + shift;
+		changes.push({ from: start + change.from, to: start + change.to, insert: change.insert });
+		paddingDelta += insert.length - (to - from);
+	};
+
+	for (const [row, line] of source.rows.entries()) {
+		let pos = line.lineFrom;
+		let gap = '|';
+		for (const [column, cell] of rows[row].cells.entries()) {
+			const { left, right } = cellPadding(cell.content.length, widths[column], table.alignments[column]);
+			gap += ' '.repeat(left);
+			// Missing cells contribute only layout until we reach the edited cell or line end.
+			const range = line.cells[column];
+			if (cell === edited) {
+				layout(pos, active.from - source.from, gap);
+				// contentDelta only affects positions after the edited content.
+				activeFrom = active.from + paddingDelta;
+				shift += contentDelta;
+				pos = active.to - source.from;
+				gap = '';
+			} else if (range) {
+				layout(pos, range.contentFrom, gap);
+				pos = range.contentTo;
+				gap = '';
+			}
+			gap += `${' '.repeat(right)}|`;
+		}
+		layout(pos, line.lineTo, gap);
+		if (row === 0) {
+			layout(source.delimiter.lineFrom, source.delimiter.lineTo, serializeDelimiter(widths, table.alignments));
+		}
+	}
+	return { changes, activeFrom, tableTo: source.to + contentDelta + paddingDelta };
+};
+
 // ---------------------------------------------------------------------------
 // Manipulation
 // ---------------------------------------------------------------------------
 
 // Create an empty row with the specified number of columns.
-const emptyRow = (colCount: number): TableRow => {
+const emptyRow = (colCount: number) => {
 	return { cells: new Array(colCount).fill(null).map(() => ({ content: '' })) };
 };
 
-const assertAfterIndex = (afterIndex: number, max: number): void => {
-	if (!Number.isInteger(afterIndex) || afterIndex < -1 || afterIndex > max) {
-		throw new RangeError(`afterIndex must be an integer between -1 and ${max}`);
-	}
-};
-
-// Insert a new empty row after the given index.
-// Use afterIndex = -1 to insert at the beginning of the body.
-export const addRow = (table: Table, afterIndex: number): Table => {
-	assertAfterIndex(afterIndex, table.body.length - 1);
+// Row indices are 0-based body indices.
+const addRow = (table: Table, insertAt: number) => {
 	const colCount = table.header.cells.length;
 	const newBody = [...table.body];
-	newBody.splice(afterIndex + 1, 0, emptyRow(colCount));
+	newBody.splice(insertAt, 0, emptyRow(colCount));
 
 	return { ...table, body: newBody };
 };
 
-// Insert a new empty column after the given index.
-// Use afterIndex = -1 to insert at the beginning.
-export const addColumn = (table: Table, afterIndex: number): Table => {
-	assertAfterIndex(afterIndex, table.header.cells.length - 1);
-	const insertAt = afterIndex + 1;
-	const emptyCell = (): TableCell => ({ content: '' });
+const addColumn = (table: Table, insertAt: number) => {
+	const emptyCell = () => ({ content: '' });
 
 	const newHeader: TableRow = {
 		cells: [...table.header.cells],
@@ -262,23 +412,14 @@ export const addColumn = (table: Table, afterIndex: number): Table => {
 	return { header: newHeader, alignments: newAlignments, body: newBody };
 };
 
-// Delete a row at the given index.
-// Returns null if the table would become invalid (no body rows is fine,
-// but we need at least a header).
-export const deleteRow = (table: Table, rowIndex: number): Table | null => {
-	if (rowIndex < 0 || rowIndex >= table.body.length) return null;
+const deleteRow = (table: Table, rowIndex: number) => {
+	if (rowIndex >= table.body.length) return null;
 
 	const newBody = table.body.filter((_, i) => i !== rowIndex);
 	return { ...table, body: newBody };
 };
 
-// Delete a column at the given index.
-// Returns null if the table would have zero columns.
-export const deleteColumn = (table: Table, colIndex: number): Table | null => {
-	const colCount = table.header.cells.length;
-	if (colCount <= 1) return null;
-	if (colIndex < 0 || colIndex >= colCount) return null;
-
+const deleteColumn = (table: Table, colIndex: number) => {
 	const newHeader: TableRow = {
 		cells: table.header.cells.filter((_, i) => i !== colIndex),
 	};
@@ -293,10 +434,9 @@ export const deleteColumn = (table: Table, colIndex: number): Table | null => {
 };
 
 // Swap two body rows. Row indices are 0-based body indices.
-export const swapRows = (table: Table, indexA: number, indexB: number): Table | null => {
+const swapRows = (table: Table, indexA: number, indexB: number) => {
 	if (indexA < 0 || indexA >= table.body.length) return null;
 	if (indexB < 0 || indexB >= table.body.length) return null;
-	if (indexA === indexB) return table;
 
 	const newBody = [...table.body];
 	[newBody[indexA], newBody[indexB]] = [newBody[indexB], newBody[indexA]];
@@ -305,13 +445,12 @@ export const swapRows = (table: Table, indexA: number, indexB: number): Table | 
 };
 
 // Swap two columns by index.
-export const swapColumns = (table: Table, indexA: number, indexB: number): Table | null => {
+const swapColumns = (table: Table, indexA: number, indexB: number) => {
 	const colCount = table.header.cells.length;
 	if (indexA < 0 || indexA >= colCount) return null;
 	if (indexB < 0 || indexB >= colCount) return null;
-	if (indexA === indexB) return table;
 
-	const swapInRow = (cells: TableCell[]): TableCell[] => {
+	const swapInRow = (cells: TableCell[]) => {
 		const newCells = [...cells];
 		[newCells[indexA], newCells[indexB]] = [newCells[indexB], newCells[indexA]];
 		return newCells;
@@ -325,23 +464,59 @@ export const swapColumns = (table: Table, indexA: number, indexB: number): Table
 	return { header: newHeader, alignments: newAlignments, body: newBody };
 };
 
-// ---------------------------------------------------------------------------
-// Table generation
-// ---------------------------------------------------------------------------
+export type TableAction =
+	| 'insertRowAbove' | 'insertRowBelow' | 'insertColumnLeft' | 'insertColumnRight'
+	| 'moveRowUp' | 'moveRowDown' | 'moveColumnLeft' | 'moveColumnRight'
+	| 'deleteRow' | 'deleteColumn';
 
-// Generate a new empty Markdown table with the specified dimensions.
-export const generateTable = (rows: number, columns: number): string => {
-	if (!Number.isInteger(columns) || columns <= 0) throw new RangeError('columns must be a positive integer');
-	if (!Number.isInteger(rows) || rows < 0) throw new RangeError('rows must be a non-negative integer');
-
-	const header: TableRow = {
-		cells: new Array(columns).fill(null).map(() => ({ content: '   ' })),
-	};
-	const alignments = new Array(columns).fill(ColumnAlignment.None);
-	const body: TableRow[] = [];
-	for (let i = 0; i < rows; i++) {
-		body.push(emptyRow(columns));
+// Locations include the header at row zero. The row helpers index only the body.
+// A null edit is inapplicable. Empty replacement text removes the entire table.
+export const editTable = (source: TableSource, { row, column }: CellLocation, action: TableAction) => {
+	const table = tableFromSource(source);
+	const bodyRow = row - 1;
+	switch (action) {
+	case 'insertRowAbove':
+	case 'insertRowBelow': {
+		const nextRow = action === 'insertRowAbove' ? row : row + 1;
+		if (nextRow === 0) return null;
+		return { text: serializeTable(addRow(table, nextRow - 1)), opensCell: true, target: { row: nextRow, column } };
 	}
+	case 'insertColumnLeft':
+	case 'insertColumnRight': {
+		const nextColumn = action === 'insertColumnLeft' ? column : column + 1;
+		return { text: serializeTable(addColumn(table, nextColumn)), opensCell: true, target: { row, column: nextColumn } };
+	}
+	case 'moveRowUp':
+	case 'moveRowDown': {
+		const delta = action === 'moveRowUp' ? -1 : 1;
+		const next = swapRows(table, bodyRow, bodyRow + delta);
+		return next && { text: serializeTable(next), opensCell: true, target: { row: row + delta, column } };
+	}
+	case 'moveColumnLeft':
+	case 'moveColumnRight': {
+		const nextColumn = column + (action === 'moveColumnLeft' ? -1 : 1);
+		const next = swapColumns(table, column, nextColumn);
+		return next && { text: serializeTable(next), opensCell: true, target: { row, column: nextColumn } };
+	}
+	case 'deleteRow':
+	case 'deleteColumn': {
+		const deletingRow = action === 'deleteRow';
+		if (deletingRow && row === 0) {
+			const [promoted, ...body] = table.body;
+			if (!promoted) return { text: '', opensCell: false, target: null };
+			return { text: serializeTable({ ...table, header: promoted, body }), opensCell: false, target: { row, column } };
+		}
+		if (!deletingRow && table.header.cells.length === 1) return { text: '', opensCell: false, target: null };
+		const next = deletingRow ? deleteRow(table, bodyRow) : deleteColumn(table, column);
+		return next && { text: serializeTable(next), opensCell: false, target: clampCellTarget(next, row, column) };
+	}
+	}
+};
+
+export const generateTable = (rows: number, columns: number) => {
+	const header = emptyRow(columns);
+	const alignments = new Array(columns).fill(ColumnAlignment.None);
+	const body = new Array(rows).fill(null).map(() => emptyRow(columns));
 
 	return serializeTable({ header, alignments, body });
 };
