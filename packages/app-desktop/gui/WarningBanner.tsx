@@ -99,6 +99,13 @@ const WarningBanner: React.FC<Props> = props => {
 		});
 	};
 
+	const onReencryptLockedNotes = () => {
+		props.dispatch({
+			type: 'DIALOG_OPEN',
+			name: 'noteLockReencrypt',
+		});
+	};
+
 	const onDismissNoteLockMigrationStatus = () => {
 		props.dispatch({
 			type: 'NOTE_LOCK_MIGRATION_STATUS_SET',
@@ -189,14 +196,16 @@ const WarningBanner: React.FC<Props> = props => {
 	} else if (props.noteLockBulkChangeRunning) {
 		msg = renderNotificationMessage(_('Applying note lock changes. Please wait…'));
 	} else if (props.noteLockMigrationStatus?.running) {
-		msg = renderNotificationMessage(_('Re-encrypting your locked notes with the synced key. Migration is in progress...'));
+		msg = renderNotificationMessage(_('Re-encrypting your locked notes. Migration is in progress...'));
 	} else if (props.noteLockMigrationStatus?.failed || props.noteLockMigrationStatus?.awaitingDecryption || props.noteLockMigrationStatus?.failedRevisions) {
+		// A re-encryption keeps the key, so the notes it did not reach stay readable and there is nothing to skip.
+		const reencrypt = props.noteLockMigrationStatus.reencrypt;
 		msg = renderNotificationMessage(
 			notMigratedMessage(props.noteLockMigrationStatus),
 			_('Retry'),
-			onMigrateLockedNotes,
-			_('Skip'),
-			() => void confirmAndSkipNoteLockKeyMigration(props.dispatch),
+			reencrypt ? onReencryptLockedNotes : onMigrateLockedNotes,
+			reencrypt ? _('Dismiss') : _('Skip'),
+			reencrypt ? onDismissNoteLockMigrationStatus : () => void confirmAndSkipNoteLockKeyMigration(props.dispatch),
 		);
 	} else if (props.noteLockMigrationStatus) {
 		msg = renderNotificationMessage(
