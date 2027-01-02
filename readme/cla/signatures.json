@@ -4799,6 +4799,14 @@
       "created_at": "2027-01-02T05:25:33Z",
       "repoId": 79162682,
       "pullRequestNo": 17523
+    },
+    {
+      "name": "i-stadnyk",
+      "id": 144546551,
+      "comment_id": 8313972624,
+      "created_at": "2027-01-02T18:41:45Z",
+      "repoId": 79162682,
+      "pullRequestNo": 17530
     }
   ]
 }
