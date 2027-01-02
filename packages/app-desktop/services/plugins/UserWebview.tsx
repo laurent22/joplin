@@ -31,6 +31,7 @@ export interface Props {
 	onSubmit?: ()=> void;
 	onDismiss?: ()=> void;
 	onReady?: ()=> void;
+	hidden?: boolean;
 }
 
 export interface UserWebviewRef {
@@ -122,7 +123,8 @@ function UserWebview(props: Props, ref: React.Ref<UserWebviewRef>) {
 	const style = useMemo(() => ({
 		'--content-width': `${contentSize.width}px`,
 		'--content-height': `${contentSize.height}px`,
-	} as React.CSSProperties), [contentSize.width, contentSize.height]);
+		display: props.hidden ? 'none' : undefined,
+	} as React.CSSProperties), [contentSize.width, contentSize.height, props.hidden]);
 
 	const src = useMemo(() => {
 		let isolate = Setting.value('featureFlag.plugins.isolatePluginWebViews');

@@ -181,15 +181,17 @@ export default class WebviewController extends ViewController {
 		return this.messageListener_(event.message);
 	}
 
-	public emitUpdate(event: EditorUpdateEvent) {
-		if (!this.updateListener_) return;
+	// Returns whether the update reached the plugin listener.
+	public emitUpdate(event: EditorUpdateEvent): boolean {
+		if (!this.updateListener_) return false;
 
 		if (this.containerType_ === ContainerType.Editor && (!this.active || !this.visible)) {
 			logger.info('emitMessage: Not emitting update because editor is disabled or hidden:', this.pluginId, this.handle, this.active, this.visible);
-			return;
+			return false;
 		}
 
 		this.updateListener_(event);
+		return true;
 	}
 
 	// Returns `false` if the text could not be inserted, because the editor does not support it, or
