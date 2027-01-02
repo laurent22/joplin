@@ -1,5 +1,5 @@
 import { ensureSyntaxTree } from '@codemirror/language';
-import { StateEffect } from '@codemirror/state';
+import { Prec, StateEffect } from '@codemirror/state';
 import { Decoration, DecorationSet, EditorView, ViewPlugin, ViewUpdate } from '@codemirror/view';
 
 const refreshIndent = StateEffect.define<void>();
@@ -208,4 +208,6 @@ const indentWrappedListItems = ViewPlugin.fromClass(class {
 	}
 }, { decorations: plugin => plugin.decorations });
 
-export default indentWrappedListItems;
+// Higher precedence keeps the first-token mark nested inside other marks
+// (for example inline code) instead of splitting them at the token boundary.
+export default Prec.high(indentWrappedListItems);
