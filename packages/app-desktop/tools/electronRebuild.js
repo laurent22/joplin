@@ -25,7 +25,7 @@ async function main() {
 	// wrong one. However it means it will have to be manually upgraded for each
 	// new Electron release. Some ABI map there:
 	// https://github.com/electron/node-abi/blob/main/abi_registry.json
-	const forceAbiArgs = '--force-abi 146';
+	const forceAbiArgs = '--force-abi 150';
 
 	if (isWindows() && isArm64()) {
 		// As for macOS arm64 below, keytar needs its own pass or
@@ -33,9 +33,6 @@ async function main() {
 		console.info(await execCommand(['yarn', 'run', 'electron-rebuild', forceAbiArgs, '--arch=arm64', '--only=keytar'].join(' ')));
 		console.info(await execCommand(['yarn', 'run', 'electron-rebuild', forceAbiArgs, '--arch=arm64'].join(' ')));
 	} else if (isWindows()) {
-		// Cannot run this in parallel, or the 64-bit version might end up
-		// with 32-bit files and vice-versa
-		console.info(await execCommand(['yarn', 'run', 'electron-rebuild', forceAbiArgs, '--arch ia32'].join(' ')));
 		console.info(await execCommand(['yarn', 'run', 'electron-rebuild', forceAbiArgs, '--arch x64'].join(' ')));
 	} else if (isArm64()) {
 		// Keytar needs it's own electron-rebuild or else it will not fetch the

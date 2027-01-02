@@ -397,6 +397,7 @@ conin
 sharedterm
 cipherneedle
 conout
+findtext
 reco
 simplewebauthn
 webauthn

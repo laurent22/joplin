@@ -411,6 +411,11 @@ export default class ElectronAppWrapper {
 							webPreferences: {
 								nodeIntegration: false,
 								preload: path.resolve(__dirname, './utils/window/secondaryWindowPreload.js'),
+								// With Electron 45, windows opened using `window.open('about:blank')` are automatically
+								// moved to a separate sandboxed process if the parent is not sandboxed. As of late 2026, Joplin
+								// uses nodeIntegration: true, which disables sandboxing.
+								// Disable sandboxing so that Joplin can access data in secondary windows:
+								sandbox: false,
 							},
 						},
 					};
