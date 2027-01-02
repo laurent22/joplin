@@ -117,9 +117,11 @@ const MarkdownEditor: React.FC<EditorProps> = props => {
 
 	const editorWebViewSetup = useWebViewSetup({
 		initialSelection: props.initialSelection,
+		initialMarkdownScroll: props.initialMarkdownScroll,
 		noteHash: props.noteHash,
 		globalSearch: props.globalSearch,
 		onEditorEvent: props.onEditorEvent,
+		onMarkdownScrollPosition: props.onMarkdownScrollPosition,
 		onAttachFile: props.onAttach,
 		editorOptions: {
 			parentElementOrClassName: 'CodeMirror',

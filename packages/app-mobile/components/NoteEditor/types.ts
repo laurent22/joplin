@@ -63,6 +63,7 @@ export interface EditorProps {
 	initialText: string;
 	initialSelection: SelectionRange;
 	initialScroll: number;
+	initialMarkdownScroll?: number;
 	editorSettings: EditorSettings;
 	globalSearch: string;
 	plugins: PluginStates;
@@ -70,6 +71,7 @@ export interface EditorProps {
 	onAttach: OnAttachCallback;
 	onLoadEnd?: ()=> void;
 	onEditorEvent: (event: EditorEvent)=> void;
+	onMarkdownScrollPosition?: (position: number)=> void;
 }
 
 export enum EditorType {

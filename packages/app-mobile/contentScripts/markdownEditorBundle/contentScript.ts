@@ -6,13 +6,15 @@ import readFileToBase64 from '../utils/readFileToBase64';
 import { EditorControl } from '@joplin/editor/types';
 import { EditorEventType } from '@joplin/editor/events';
 import InMemoryCache from '@joplin/renderer/InMemoryCache';
+import { EditorView } from '@codemirror/view';
+import CodeMirrorControl from '@joplin/editor/CodeMirror/CodeMirrorControl';
 
 export { default as setUpLogger } from '../utils/setUpLogger';
 
 interface ExtendedWindow extends ExportedWebViewGlobals, Window { }
 declare const window: ExtendedWindow;
 
-let mainEditor: EditorControl|null = null;
+let mainEditor: CodeMirrorControl|null = null;
 let allEditors: EditorControl[] = [];
 const messenger = new WebViewToRNMessenger<EditorProcessApi, MainProcessApi>('markdownEditor', {
 	get mainEditor() {
@@ -93,9 +95,13 @@ export const createEditorWithParent = ({
 };
 
 export const createMainEditor = (props: EditorProps) => {
+	let stopTrackingScroll = () => {};
 	const control = createEditorWithParent({
 		...props,
 		onEvent: (event) => {
+			if (event.kind === EditorEventType.Remove) {
+				stopTrackingScroll();
+			}
 			void messenger.remoteApi.onEditorEvent(event);
 		},
 	});
@@ -124,9 +130,47 @@ export const createMainEditor = (props: EditorProps) => {
 		}
 	});
 
+	const view = control.editor;
+	let lastPosition: number|undefined;
+	const onScroll = (event: Event) => {
+		const editorScrolled = event.target === view.scrollDOM;
+		view.requestMeasure({
+			key: onScroll,
+			read: () => {
+				const viewportTop = editorScrolled ? view.scrollDOM.getBoundingClientRect().top : 0;
+				const contentLeft = view.contentDOM.getBoundingClientRect().left;
+				return view.posAtCoords({ x: contentLeft + 1, y: Math.max(0, viewportTop) + 1 });
+			},
+			write: position => {
+				if (position !== null && position !== lastPosition) {
+					lastPosition = position;
+					void messenger.remoteApi.onMarkdownScrollPosition(position);
+				}
+			},
+		});
+	};
+	const onDocumentScroll = (event: Event) => {
+		if (event.target === document || event.target === document.scrollingElement) {
+			onScroll(event);
+		}
+	};
+	view.scrollDOM.addEventListener('scroll', onScroll);
+	document.addEventListener('scroll', onDocumentScroll, true);
+	stopTrackingScroll = () => {
+		view.scrollDOM.removeEventListener('scroll', onScroll);
+		document.removeEventListener('scroll', onDocumentScroll, true);
+	};
+
 	mainEditor = control;
 	return control;
 };
 
+export const restoreScrollPosition = (position: number) => {
+	if (!mainEditor) return;
+	const view = mainEditor.editor;
+	view.dispatch({ effects: EditorView.scrollIntoView(Math.min(position, view.state.doc.length), { y: 'start', yMargin: 0 }) });
+};
+
 window.createEditorWithParent = createEditorWithParent;
 window.createMainEditor = createMainEditor;
+window.restoreScrollPosition = restoreScrollPosition;

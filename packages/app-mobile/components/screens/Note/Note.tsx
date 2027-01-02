@@ -197,6 +197,7 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 	// This isn't in this.state because we don't want changing scroll to trigger
 	// a re-render.
 	private lastBodyScroll: number|undefined = undefined;
+	private lastMarkdownScroll: number|undefined = undefined;
 
 	private saveActionQueues_: Record<string, AsyncActionQueue>;
 	private doFocusUpdate_: boolean;
@@ -280,6 +281,7 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 				this.selection = { start: initialCursorLocation, end: initialCursorLocation };
 			}
 			this.lastBodyScroll = initialScroll;
+			this.lastMarkdownScroll = NotePositionService.instance().getMarkdownScrollPosition(props.noteId, defaultWindowId);
 		}
 
 		this.titleTextFieldRef = React.createRef();
@@ -1997,6 +1999,10 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 	};
 
 	private onMarkdownEditorScroll = () => {};
+	private onMarkdownScrollPosition = (position: number) => {
+		this.lastMarkdownScroll = position;
+		NotePositionService.instance().updateMarkdownScrollPosition(this.props.noteId, defaultWindowId, position);
+	};
 
 	public onBodyViewerCheckboxChange(newBody: string) {
 		void this.saveOneProperty('body', newBody);
@@ -2202,7 +2208,9 @@ class NoteScreenComponent extends BaseScreenComponent<ComponentProps, State> imp
 						// use mapsToLine (similar to what's done on desktop) to sync the Markdown editor scroll, but this
 						// will require refactoring.
 						initialScroll={this.props.editorType === EditorType.RichText ? this.lastBodyScroll : undefined}
+						initialMarkdownScroll={this.lastMarkdownScroll}
 						onScroll={this.props.editorType === EditorType.RichText ? this.onBodyViewerScroll : this.onMarkdownEditorScroll}
+						onMarkdownScrollPosition={this.onMarkdownScrollPosition}
 
 						mode={this.props.editorType}
 						refreshKey={this.refreshKey}

@@ -19,10 +19,12 @@ const logger = Logger.create('markdownEditor');
 interface Props {
 	editorOptions: EditorOptions;
 	initialSelection: SelectionRange|null;
+	initialMarkdownScroll?: number;
 	noteHash: string;
 	globalSearch: string;
 	pluginStates: PluginStates;
 	onEditorEvent: (event: EditorEvent)=> void;
+	onMarkdownScrollPosition?: (position: number)=> void;
 	onAttachFile: (mime: string, base64: string)=> void;
 
 	webviewRef: RefObject<WebViewControl>;
@@ -40,11 +42,20 @@ const defaultSearchState: SearchState = {
 type Result = SetUpResult<EditorProcessApi> & { hasPlugins: boolean };
 
 const useWebViewSetup = ({
-	editorOptions, pluginStates, initialSelection, noteHash, globalSearch, webviewRef, onEditorEvent, onAttachFile,
+	editorOptions, pluginStates, initialSelection, initialMarkdownScroll, noteHash, globalSearch, webviewRef, onEditorEvent, onMarkdownScrollPosition, onAttachFile,
 }: Props): Result => {
-	const setInitialSelectionJs = initialSelection ? `
+	const setInitialSelectionJs = initialSelection ? initialMarkdownScroll !== undefined && !noteHash ? `
+		const maxPosition = cm.editor.state.doc.length;
+		cm.editor.dispatch({ selection: {
+			anchor: Math.min(${initialSelection.start}, maxPosition),
+			head: Math.min(${initialSelection.end}, maxPosition),
+		} });
+	` : `
 		cm.select(${initialSelection.start}, ${initialSelection.end});
 		cm.execCommand('scrollSelectionIntoView');
+	` : '';
+	const restoreScrollJs = initialMarkdownScroll !== undefined && !noteHash ? `
+		markdownEditorBundle.restoreScrollPosition(${initialMarkdownScroll});
 	` : '';
 	const jumpToHashJs = noteHash ? `
 		cm.jumpToHash(${JSON.stringify(noteHash)});
@@ -76,6 +87,7 @@ const useWebViewSetup = ({
 				// Set the initial selection after jumping to the header -- the initial selection,
 				// if specified, should take precedence.
 				${setInitialSelectionJs}
+				${restoreScrollJs}
 				${setInitialSearchJs}
 
 				let scrollAllowed = false;
@@ -131,6 +143,8 @@ const useWebViewSetup = ({
 
 	const onEditorEventRef = useRef(onEditorEvent);
 	onEditorEventRef.current = onEditorEvent;
+	const onMarkdownScrollPositionRef = useRef(onMarkdownScrollPosition);
+	onMarkdownScrollPositionRef.current = onMarkdownScrollPosition;
 
 	const onAttachRef = useRef(onAttachFile);
 	onAttachRef.current = onAttachFile;
@@ -143,6 +157,9 @@ const useWebViewSetup = ({
 		const localApi: MainProcessApi = {
 			async onEditorEvent(event) {
 				onEditorEventRef.current(event);
+			},
+			async onMarkdownScrollPosition(position) {
+				onMarkdownScrollPositionRef.current?.(position);
 			},
 			async logMessage(message) {
 				logger.debug('CodeMirror:', message);

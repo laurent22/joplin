@@ -18,6 +18,7 @@ export interface EditorWithParentProps extends EditorProps {
 export interface ExportedWebViewGlobals {
 	createEditorWithParent: (options: EditorWithParentProps)=> EditorControl;
 	createMainEditor: (props: EditorProps)=> EditorControl;
+	restoreScrollPosition: (position: number)=> void;
 }
 
 export interface EditorProcessApi {
@@ -34,6 +35,7 @@ export interface SelectionRange {
 export interface MainProcessApi {
 	onLocalize(text: string): LocalizationResult;
 	onEditorEvent(event: EditorEvent): Promise<void>;
+	onMarkdownScrollPosition(position: number): Promise<void>;
 	onEditorAdded(): Promise<void>;
 	logMessage(message: string): Promise<void>;
 	onPasteFile(type: string, dataBase64: string): Promise<void>;

@@ -53,6 +53,7 @@ interface Props {
 	themeId: number;
 	initialText: string;
 	initialScroll: number;
+	initialMarkdownScroll?: number;
 	mode: EditorType;
 	markupLanguage: MarkupLanguage;
 	noteId: string;
@@ -69,6 +70,7 @@ interface Props {
 	editorInlineRendering: boolean;
 
 	onScroll: OnScroll;
+	onMarkdownScrollPosition?: (position: number)=> void;
 	onChange: OnChange;
 	onSearchVisibleChange: OnSearchVisibleChange;
 	onSelectionChange: OnSelectionChange;
@@ -489,9 +491,11 @@ function NoteEditor(props: Props) {
 					initialText={props.initialText}
 					initialSelection={props.initialSelection}
 					initialScroll={props.initialScroll}
+					initialMarkdownScroll={props.initialMarkdownScroll}
 					editorSettings={editorSettings}
 					globalSearch={props.globalSearch}
 					onEditorEvent={onEditorEvent}
+					onMarkdownScrollPosition={props.onMarkdownScrollPosition}
 					noteResources={props.noteResources}
 					plugins={props.plugins}
 					onAttach={onAttach}
