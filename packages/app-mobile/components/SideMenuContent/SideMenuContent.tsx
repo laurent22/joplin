@@ -28,6 +28,7 @@ import { ALL_NOTES_FILTER_ID } from '@joplin/lib/reserved-ids';
 import SidebarIcon from './SidebarIcon';
 import SideMenuItem, { ToggleState } from './SideMenuItem';
 import BottomPanelActions from './BottomPanelActions';
+import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
 import NavService from '@joplin/lib/services/NavService';
 import isNoteLockEnabled from '@joplin/lib/services/noteLock/isNoteLockEnabled';
 import { NoteLockPrompts } from '@joplin/lib/services/noteLock/noteLockPrompts';
@@ -271,15 +272,22 @@ const SideMenuContentComponent = (props: Props) => {
 		}
 
 		if (!(await reg.syncTarget().isAuthenticated())) {
-			if (reg.syncTarget().authRouteName()) {
+			const syncTargetClass = SyncTargetRegistry.classById(Setting.value('sync.target'));
+			const authRouteName = syncTargetClass.authRouteName();
+			if (authRouteName) {
 				props.dispatch({
 					type: 'NAV_GO',
-					routeName: reg.syncTarget().authRouteName(),
+					routeName: authRouteName,
 				});
 				return 'auth';
 			}
 
-			reg.logger().error('Not authenticated with sync target - please check your credentials.');
+			const error = new Error(_('Not authenticated with sync target - please check your credentials.'));
+			props.dispatch({
+				type: 'SYNC_REPORT_UPDATE',
+				report: { errors: [error] },
+			});
+			reg.logger().error(error);
 			return 'error';
 		}
 

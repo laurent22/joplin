@@ -3,10 +3,11 @@ import Setting from './models/Setting';
 import { _ } from './locale.js';
 import JoplinServerApi, { Session } from './JoplinServerApi';
 import { FileApi } from './file-api';
-import SyncTargetJoplinServer, { FileApiOptions } from './SyncTargetJoplinServer';
+import SyncTargetJoplinServer from './SyncTargetJoplinServer';
 import Logger from '@joplin/utils/Logger';
-import { getUserAgent } from './services/joplinCloudUtils';
+import { getUserAgent } from './services/joplinOAuthUtils';
 import shim from './shim';
+import { FileApiOptions } from './SyncTargetJoplinServerBase';
 
 export async function newFileApi(id: number, options: FileApiOptions) {
 	const apiOptions = {
@@ -79,11 +80,22 @@ export default class SyncTargetJoplinServerSAML extends SyncTargetJoplinServer {
 		// We check that the file API has been initialized at least once, otherwise the below check
 		// will always fail and it will be impossible to login.
 		if (this.lastFileApiOptions_) {
-			const check = await SyncTargetJoplinServer.checkConfig(null, null, await this.fileApi());
+			const check = await SyncTargetJoplinServer.checkConfig(
+				{ ...this.fileApiOptions_(), authorizedForPath: ()=>'*' },
+				SyncTargetJoplinServerSAML.id(),
+				await this.fileApi(),
+			);
 			return check.ok;
 		}
 
 		return true;
+	}
+
+	public static override authRouteName() {
+		if (super.authRouteName()) {
+			return 'JoplinServerSamlLogin';
+		}
+		return null; // e.g. due to invalid configuration
 	}
 
 	public static override requiresPassword() {
@@ -131,14 +143,20 @@ export default class SyncTargetJoplinServerSAML extends SyncTargetJoplinServer {
 		}
 	}
 
-	protected override async initFileApi() {
-		this.lastFileApiOptions_ = {
+	private fileApiOptions_() {
+		return {
 			path: () => Setting.value('sync.11.path'),
 			userContentPath: () => Setting.value('sync.11.userContentPath'),
 			username: () => '',
 			password: () => '',
 			apiKey: () => Setting.value('sync.11.apiKey'),
+			// Matches behavior prior to reworking Joplin Server's default auth system
+			authorizedForPath: () => '*',
 		};
+	}
+
+	protected override async initFileApi() {
+		this.lastFileApiOptions_ = this.fileApiOptions_();
 		return initFileApi(SyncTargetJoplinServerSAML.id(), this.logger(), this.lastFileApiOptions_);
 	}
 }

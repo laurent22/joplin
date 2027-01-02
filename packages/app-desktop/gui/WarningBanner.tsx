@@ -20,6 +20,9 @@ import { noteLockKeyConflictFromState } from '@joplin/lib/services/synchronizer/
 import { NoteLockMigrationStatus } from '@joplin/lib/reducer';
 import { confirmAndSkipNoteLockKeyMigration, notMigratedMessage, withSkippedCount } from '@joplin/lib/services/noteLock/NoteLockKeyMigration';
 import shouldShowMissingPasswordWarning from '@joplin/lib/components/shared/config/shouldShowMissingPasswordWarning';
+import { isJoplinOAuthSyncTarget, openSyncSettings } from '@joplin/lib/services/joplinOAuthUtils';
+import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
+import NavService from '@joplin/lib/services/NavService';
 import { connect } from 'react-redux';
 import { onAllowUnencryptedUploads, onKeepHeldBackChanges, plaintextUploadBannerMessage, PlaintextUploadHeldBackCauses } from '@joplin/lib/services/synchronizer/utils/plaintextUploadHeldBackItems';
 import { reg } from '@joplin/lib/registry';
@@ -50,7 +53,8 @@ interface Props {
 	syncTargetAppMinVersion: string;
 	mustFixPpk: boolean;
 	shouldSwitchToAppleSiliconVersion: boolean;
-	showInvalidJoplinCloudCredential: boolean;
+	showInvalidJoplinServerCredential: boolean;
+	syncTargetName: string;
 	showReEnableEncryptionBanner: boolean;
 	pluginSecurityNotice: PluginSecurityNotice;
 	pluginSecurityNoticeNeedsRestart: boolean;
@@ -106,11 +110,19 @@ const WarningBanner: React.FC<Props> = props => {
 		});
 	};
 
-	const onViewJoplinCloudLoginScreen = () => {
-		props.dispatch({
-			type: 'NAV_GO',
-			routeName: 'JoplinCloudLogin',
-		});
+	const onViewJoplinServerLoginScreen = () => {
+		const syncTarget = Setting.value('sync.target');
+		if (!isJoplinOAuthSyncTarget(syncTarget)) {
+			void shim.showErrorDialog(_('Error: Not connected to Joplin Cloud or Joplin Server'));
+			return;
+		}
+
+		const routeName = SyncTargetRegistry.classById(syncTarget).authRouteName();
+		if (routeName) {
+			void NavService.go(routeName);
+		} else {
+			void openSyncSettings();
+		}
 	};
 
 	const onDisableSync = () => {
@@ -331,11 +343,11 @@ const WarningBanner: React.FC<Props> = props => {
 			_('Download it now'),
 			onDownloadAppleSiliconVersion,
 		);
-	} else if (props.showInvalidJoplinCloudCredential) {
+	} else if (props.showInvalidJoplinServerCredential) {
 		msg = renderNotificationMessage(
-			_('Your Joplin Cloud credentials are invalid, please login.'),
-			_('Login to Joplin Cloud.'),
-			onViewJoplinCloudLoginScreen,
+			_('Your %s credentials are invalid, please log in.', props.syncTargetName),
+			_('Log in to %s.', props.syncTargetName),
+			onViewJoplinServerLoginScreen,
 			_('Disable synchronisation'),
 			onDisableSync,
 		);
@@ -399,7 +411,8 @@ const mapStateToProps = (state: AppState) => {
 		mustUpgradeAppMessage: state.mustUpgradeAppMessage,
 		mustFixPpk: state.mustFixPpk,
 		syncTargetAppMinVersion: state.mustUpgradeAppMinVersion,
-		showInvalidJoplinCloudCredential: state.settings['sync.target'] === 10 && state.mustAuthenticate,
+		showInvalidJoplinServerCredential: isJoplinOAuthSyncTarget(state.settings['sync.target']) && state.mustAuthenticate,
+		syncTargetName: SyncTargetRegistry.idToLabelOrEmpty(state.settings['sync.target']),
 		showReEnableEncryptionBanner: syncInfo.e2ee && state.mustResolveE2eeEnabledConflict,
 		shouldSwitchToAppleSiliconVersion: shim.isAppleSilicon() && shim.isMac() && process.arch !== 'arm64',
 		pluginSecurityNotice: state.settings['plugins.securityNotice'] ?? {},

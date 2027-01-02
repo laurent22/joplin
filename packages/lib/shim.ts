@@ -298,7 +298,7 @@ const shim = {
 	// Node requests can go wrong is so many different ways and with so
 	// many different error messages... This handler inspects the error
 	// and decides whether the request can safely be repeated or not.
-	fetchRequestCanBeRetried: (error: { code?: string; message?: string } | null) => {
+	fetchRequestCanBeRetried: (error: { code?: string | number; message?: string } | null) => {
 		if (!error) return false;
 
 		// Unfortunately the error 'Network request failed' doesn't have a type

@@ -6,7 +6,7 @@ import { Env } from './models/Setting';
 import Logger from '@joplin/utils/Logger';
 import personalizedUserContentBaseUrl from './services/joplinServer/personalizedUserContentBaseUrl';
 import { getHttpStatusMessage } from './net-utils';
-import { getApplicationInformation, getUserAgent } from './services/joplinCloudUtils';
+import { getApplicationInformation, getUserAgent } from './services/joplinOAuthUtils';
 import { stringify } from 'query-string';
 
 const logger = Logger.create('JoplinServerApi');
@@ -45,6 +45,11 @@ export interface Session {
 	user_id: string;
 }
 
+interface CachedSession {
+	data: Session;
+	baseUrl: string;
+	username: string;
+}
 
 class JoplinApiError extends JoplinError {
 	public retryAfterSeconds?: number;
@@ -52,7 +57,7 @@ class JoplinApiError extends JoplinError {
 
 export default class JoplinServerApi {
 	private options_: Options;
-	private session_: Session;
+	private session_: CachedSession|null = null;
 	private debugRequests_ = false;
 	private debugRequestsShowPasswords_ = false;
 
@@ -83,44 +88,72 @@ export default class JoplinServerApi {
 		return clientInfo;
 	}
 
+	public async clearSession() {
+		this.session_ = null;
+	}
+
+	private isForCurrentAccount_({ baseUrl, username }: Pick<CachedSession, 'baseUrl'|'username'>) {
+		return baseUrl === this.baseUrl() && username === this.options_.username();
+	}
+
 	private async session() {
 		const optionSession = this.options_.session();
 
 		if (optionSession) {
-			this.session_ = optionSession;
+			this.session_ = { data: optionSession, baseUrl: this.baseUrl(), username: this.options_.username() };
 			return optionSession;
 		}
 
-		if (this.session_) return this.session_;
+		// The base URL and username can change at any time.
+		// Avoid sending a session to the wrong server or using it for the wrong account.
+		if (this.session_ && this.isForCurrentAccount_(this.session_)) {
+			return this.session_.data;
+		}
+		this.session_ = null;
 
 		const clientInfo = await this.getClientInfo();
 
-		if (!this.options_.username() || !this.options_.password()) {
-			return null;
-		}
+		// This function isn't async to avoid race conditions. This is to help ensure that
+		// the session URL, username, and password are consistent.
+		const fetchSessionInfo = () => {
+			const username = this.options_.username();
+			if (!username || !this.options_.password()) {
+				return null;
+			}
 
-		try {
-			this.session_ = await this.exec_('POST', 'api/sessions', null, {
-				email: this.options_.username(),
+			const baseUrl = this.baseUrl();
+			const dataPromise: Promise<Session> = this.exec_('POST', 'api/sessions', null, {
+				email: username,
 				password: this.options_.password(),
 				apiKey: this.options_.apiKey(),
 				...clientInfo,
 			});
+			return { metadata: { username, baseUrl }, dataPromise };
+		};
 
-			return this.session_;
+		const request = fetchSessionInfo();
+		if (!request) return null;
+		try {
+			const session = { ...request.metadata, data: await request.dataPromise };
+			if (!this.isForCurrentAccount_(session)) {
+				throw new Error('The server URL or username changed while logging in');
+			}
+			this.session_ = session;
+
+			return session.data;
 		} catch (error) {
 			logger.error('Could not acquire session:', error.details, '\n', error);
 			throw error;
 		}
 	}
 
-	private async sessionId() {
+	public async sessionId() {
 		const session = await this.session();
 		return session ? session.id : '';
 	}
 
 	public get userId(): string {
-		return this.session_ ? this.session_.user_id : '';
+		return this.session_ ? this.session_.data.user_id : '';
 	}
 
 	public static connectionErrorMessage(error: Error | null) {

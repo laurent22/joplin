@@ -17,6 +17,8 @@ import { substrWithEllipsis } from '@joplin/lib/string-utils';
 import useAsyncEffect from '@joplin/lib/hooks/useAsyncEffect';
 import shim from '@joplin/lib/shim';
 import Logger from '@joplin/utils/Logger';
+import { isJoplinOAuthSyncTarget } from '@joplin/lib/services/joplinOAuthUtils';
+import SyncTargetRegistry from '@joplin/lib/SyncTargetRegistry';
 import { reg } from '@joplin/lib/registry';
 import { DialogContext } from '../DialogManager';
 import EncryptionService from '@joplin/lib/services/e2ee/EncryptionService';
@@ -41,7 +43,8 @@ interface Props {
 	syncTargetAppMinVersion?: string;
 	shareInvitations: ShareInvitation[];
 	processingShareInvitationResponse: boolean;
-	showInvalidJoplinCloudCredential: boolean;
+	showInvalidJoplinOAuthCredential: boolean;
+	syncTargetId: number;
 	showReEnableEncryptionBanner: boolean;
 	mustFixPpk: boolean;
 	noteLockBulkChangeRunning: boolean;
@@ -196,9 +199,20 @@ const WarningBannerComponent: React.FC<Props> = props => {
 			warningComps.push(renderWarningBox('noteLockMigration', _('The sync target uses a different note lock key to the one on your device. Press to migrate your locked notes.'), { screen: 'NoteLockMigration' }));
 		}
 	}
-	if (props.showInvalidJoplinCloudCredential) {
-		const target = { screen: 'JoplinCloudLogin' };
-		warningComps.push(renderWarningBox('syncLogin', _('Your Joplin Cloud credentials are invalid, please login.'), target));
+	if (props.showInvalidJoplinOAuthCredential) {
+		const syncTargetClass = SyncTargetRegistry.classById(props.syncTargetId);
+		const syncTargetLabel = SyncTargetRegistry.idToLabelOrEmpty(props.syncTargetId);
+
+		const authRouteName = syncTargetClass.authRouteName();
+		const target = authRouteName ? {
+			screen: authRouteName,
+		} : {
+			screen: 'Config',
+			screenProps: { sectionName: 'sync' },
+		};
+		warningComps.push(renderWarningBox(
+			'auth', _('Your %s credentials are invalid, please log in.', syncTargetLabel), target,
+		));
 	}
 	if (props.showReEnableEncryptionBanner) {
 		warningComps.push(
@@ -256,7 +270,7 @@ const WarningBannerComponent: React.FC<Props> = props => {
 
 const isSyncLoginRoute = (state: AppState) => {
 	const syncTargetId = state.settings['sync.target'];
-	const syncTarget = syncTargetId ? reg.syncTarget(syncTargetId) : null;
+	const syncTarget = syncTargetId ? SyncTargetRegistry.classById(syncTargetId) : null;
 	if (syncTarget) {
 		return state.route?.routeName === syncTarget.authRouteName();
 	}
@@ -288,7 +302,8 @@ export default connect((state: AppState) => {
 		syncTargetAppMinVersion: state.mustUpgradeAppMinVersion,
 		shareInvitations: state.shareService.shareInvitations,
 		processingShareInvitationResponse: state.shareService.processingShareInvitationResponse,
-		showInvalidJoplinCloudCredential: state.settings['sync.target'] === 10 && !isSyncLoginRoute(state) && state.mustAuthenticate,
+		showInvalidJoplinOAuthCredential: isJoplinOAuthSyncTarget(state.settings['sync.target']) && !isSyncLoginRoute(state) && state.mustAuthenticate,
+		syncTargetId: state.settings['sync.target'],
 		showReEnableEncryptionBanner: syncInfo.e2ee && state.mustResolveE2eeEnabledConflict,
 		mustFixPpk: state.mustFixPpk,
 		noteLockBulkChangeRunning: state.noteLockBulkChangeRunning,
