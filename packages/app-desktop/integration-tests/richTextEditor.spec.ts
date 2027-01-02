@@ -443,5 +443,49 @@ test.describe('richTextEditor', () => {
 		await expectClipboardToMatch('Cut this');
 		await expect(richTextEditor.body).not.toContainText('Cut this');
 	});
+
+	test('should not delete the first letter when auto-formatting bold or italic with Enter', async ({ mainWindow }) => {
+		const mainScreen = await new MainScreen(mainWindow).setup();
+		await mainScreen.createNewNote('Auto-format Markdown test');
+		const richTextEditor = await mainScreen.noteEditor.showRichTextEditor();
+
+		// Bold and italic should not match the unordered list block pattern.
+		await richTextEditor.typeText('**hello**');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('strong')).toHaveText('hello');
+		await expect(richTextEditor.body.locator('ul')).toHaveCount(0);
+
+		await richTextEditor.body.pressSequentially('*world*');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('em')).toHaveText('world');
+		await expect(richTextEditor.body.locator('ul')).toHaveCount(0);
+
+		// Text starting with "-" or "1." without a space should not start a list.
+		await richTextEditor.body.pressSequentially('-1');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('ul')).toHaveCount(0);
+		await expect(richTextEditor.body).toContainText('-1');
+
+		await richTextEditor.body.pressSequentially('1.5');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('ol')).toHaveCount(0);
+		await expect(richTextEditor.body).toContainText('1.5');
+
+		// List block patterns should still work when followed by a space.
+		await richTextEditor.body.pressSequentially('* item');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('ul').first().locator('li').first()).toHaveText('item');
+		await mainWindow.keyboard.press('Enter');
+
+		await richTextEditor.body.pressSequentially('- dash');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('ul li', { hasText: 'dash' })).toHaveCount(1);
+		await expect(richTextEditor.body.locator('ul li', { hasText: 'dash' })).toHaveText('dash');
+		await mainWindow.keyboard.press('Enter');
+
+		await richTextEditor.body.pressSequentially('1. first');
+		await mainWindow.keyboard.press('Enter');
+		await expect(richTextEditor.body.locator('ol li').first()).toHaveText('first');
+	});
 });
 

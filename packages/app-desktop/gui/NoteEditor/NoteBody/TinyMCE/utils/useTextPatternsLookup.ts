@@ -29,9 +29,9 @@ const useTextPatternsLookup = ({ enabled, enableMath }: TextPatternOptions) => {
 			{ start: '####', format: 'h4' },
 			{ start: '#####', format: 'h5' },
 			{ start: '######', format: 'h6' },
-			{ start: '1.', cmd: 'InsertOrderedList' },
-			{ start: '*', cmd: 'InsertUnorderedList' },
-			{ start: '-', cmd: 'InsertUnorderedList' },
+			{ start: '1. ', cmd: 'InsertOrderedList' },
+			{ start: '* ', cmd: 'InsertUnorderedList' },
+			{ start: '- ', cmd: 'InsertUnorderedList' },
 			// To more closely match Markdown, only do <hr/> replacements if the full line matches the pattern.
 			['---', '***', '___'].includes(ctx.text) && { start: ctx.text, replacement: '<hr/>' },
 		].filter(pattern => !!pattern);
