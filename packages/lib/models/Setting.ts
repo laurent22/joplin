@@ -1,3 +1,4 @@
+import { Mutex } from 'async-mutex';
 import shim from '../shim';
 import { _ } from '../locale';
 import eventManager, { EventName } from '../eventManager';
@@ -321,6 +322,7 @@ class Setting extends BaseModel {
 	private static keychainService_: KeychainService = null;
 	private static keys_: string[] = null;
 	private static cache_: CacheItem<unknown>[] = [];
+	private static readonly saveMutex_ = new Mutex();
 	private static saveTimeoutId_: ReturnType<typeof shim.setTimeout> = null;
 	private static changeEventTimeoutId_: ReturnType<typeof shim.setTimeout> = null;
 	private static customMetadata_: SettingItems = {};
@@ -1118,7 +1120,10 @@ class Setting extends BaseModel {
 	}
 
 	private static async getFileValuesAndDbUpdateQueries() {
-		const keys = this.keys();
+		// Registration exposes keys before their values load. Use the same snapshot
+		// for deletions and writes even if registration finishes during a keychain write.
+		const cache = this.cache_.map(item => ({ ...item }));
+		const keys = cache.map(item => item.key);
 
 		const valuesForFile: SettingValues = {};
 		for (const key of keys) {
@@ -1129,8 +1134,7 @@ class Setting extends BaseModel {
 		const queries = [];
 		queries.push(`DELETE FROM settings WHERE key IN ('${keys.join('\',\'')}')`);
 
-		for (let i = 0; i < this.cache_.length; i++) {
-			const s = { ...this.cache_[i] };
+		for (const s of cache) {
 			const valueAsString = this.valueToString(s.key, s.value);
 
 			if (this.isSecureKey(s.key)) {
@@ -1167,6 +1171,10 @@ class Setting extends BaseModel {
 	}
 
 	public static async saveAll() {
+		return this.saveMutex_.runExclusive(() => this.saveAllUnlocked());
+	}
+
+	private static async saveAllUnlocked() {
 		if (Setting.autoSaveEnabled && !this.saveTimeoutId_) return Promise.resolve();
 
 		logger.debug('Saving settings...');

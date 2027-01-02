@@ -89,6 +89,96 @@ describe('models/Setting', () => {
 		expect(Setting.value('myCustom')).toBe('123');
 	}));
 
+	const prepareStoredSetting = async (storage: SettingStorage) => {
+		const registerSetting = () => Setting.registerSetting('myCustom', {
+			public: true,
+			value: 'default',
+			type: Setting.TYPE_STRING,
+			storage,
+		});
+
+		await registerSetting();
+		Setting.setValue('myCustom', 'saved');
+		await Setting.saveAll();
+		await Setting.reset();
+		await Setting.load();
+		return registerSetting;
+	};
+
+	it.each([SettingStorage.Database, SettingStorage.File])('should preserve a setting while registration is loading it (storage: %d)', async storage => {
+		const registerSetting = await prepareStoredSetting(storage);
+		Setting.setValue('sync.target', 9);
+		await Promise.all([registerSetting(), Setting.saveAll()]);
+
+		await Setting.reset();
+		await Setting.load();
+		await registerSetting();
+		expect(Setting.value('myCustom')).toBe('saved');
+		expect(Setting.value('sync.target')).toBe(9);
+	});
+
+	it.each([
+		{ storage: SettingStorage.Database, registered: true, registerDuringSave: false },
+		{ storage: SettingStorage.Database, registered: true, registerDuringSave: true },
+		{ storage: SettingStorage.File, registered: false, registerDuringSave: true },
+	])('should save overlapping updates in order (%j)', async ({ storage, registered, registerDuringSave }) => {
+		const registerSetting = await prepareStoredSetting(storage);
+		Setting.setValue('encryption.masterPassword', 'test');
+		if (registered) await registerSetting();
+
+		let valueAfterFirstSave: unknown;
+		let startWrite!: ()=> void;
+		let finishWrite!: (success: boolean)=> void;
+		const writeStarted = new Promise<void>(resolve => { startWrite = resolve; });
+		const pendingWrite = new Promise<boolean>(resolve => { finishWrite = resolve; });
+		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockResolvedValue(true).mockImplementationOnce(() => {
+			startWrite();
+			return pendingWrite;
+		}).mockImplementationOnce(async () => {
+			// The first save has finished and the second hasn't written its values yet.
+			valueAfterFirstSave = storage === SettingStorage.File ? (await loadSettingsFromFile()).myCustom : (await Setting.loadOne('myCustom')).value;
+			return true;
+		});
+		try {
+			const firstSave = Setting.saveAll();
+			await writeStarted;
+			if (registerDuringSave) await registerSetting();
+			Setting.setValue('myCustom', 'new');
+			const secondSave = Setting.saveAll();
+			await new Promise<void>(resolve => setImmediate(resolve));
+			const writesBeforeRelease = setPassword.mock.calls.length;
+
+			finishWrite(true);
+			await Promise.all([firstSave, secondSave]);
+			expect(writesBeforeRelease).toBe(1);
+			expect(valueAfterFirstSave).toBe('saved');
+			await Setting.reset();
+			await Setting.load();
+			await registerSetting();
+			expect(Setting.value('myCustom')).toBe('new');
+		} finally {
+			finishWrite(true);
+			setPassword.mockRestore();
+		}
+	});
+
+	it('should preserve a stored setting registered during a keychain write', async () => {
+		const registerSetting = await prepareStoredSetting(SettingStorage.Database);
+		Setting.setValue('encryption.masterPassword', 'test');
+		const setPassword = jest.spyOn(Setting.keychainService(), 'setPassword').mockImplementationOnce(async () => {
+			await registerSetting();
+			return true;
+		});
+		try {
+			await Setting.saveAll();
+			expect(setPassword).toHaveBeenCalled();
+			expect(Setting.value('myCustom')).toBe('saved');
+			expect((await Setting.loadOne('myCustom')).value).toBe('saved');
+		} finally {
+			setPassword.mockRestore();
+		}
+	});
+
 	it.each([SettingStorage.Database, SettingStorage.File])('should not clear old custom settings if not registered immediately', (async (storage) => {
 		// In general the following should work:
 		//
