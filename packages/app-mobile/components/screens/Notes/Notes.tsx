@@ -5,22 +5,18 @@ import { connect } from 'react-redux';
 import NoteList from '../../NoteList';
 import Folder from '@joplin/lib/models/Folder';
 import Tag from '@joplin/lib/models/Tag';
-import Note, { PreviewsOrder } from '@joplin/lib/models/Note';
-import Setting from '@joplin/lib/models/Setting';
+import Note, { PreviewsOptions, PreviewsOrder } from '@joplin/lib/models/Note';
 import { themeStyle } from '../../global-style';
 import { FolderPickerOptions, ScreenHeader } from '../../ScreenHeader';
 import { _ } from '@joplin/lib/locale';
 import { BaseScreenComponent } from '../../base-screen';
 import { AppState } from '../../../utils/types';
-import { FolderEntity, NoteEntity, TagEntity } from '@joplin/lib/services/database/types';
+import { FolderEntity, TagEntity } from '@joplin/lib/services/database/types';
 import { getTrashFolderId, itemIsInTrash } from '@joplin/lib/services/trash';
 import AccessibleView from '../../accessibility/AccessibleView';
 import { Dispatch } from 'redux';
-import { DialogContext, DialogControl } from '../../DialogManager';
-import { useContext } from 'react';
-import { MenuChoice } from '../../DialogManager/types';
 import NewNoteButton from './NewNoteButton';
-import PerFolderSortOrderService from '@joplin/lib/services/sortOrder/PerFolderSortOrderService';
+import FilterDialog from './FilterDialog';
 import { ALL_NOTES_FILTER_ID } from '@joplin/lib/reserved-ids';
 
 interface Props {
@@ -46,22 +42,20 @@ interface Props {
 }
 
 interface State {
-
-}
-
-interface ComponentProps extends Props {
-	dialogManager: DialogControl;
+	filterDialogVisible: boolean;
 }
 
 type Styles = Record<string, ViewStyle|TextStyle>;
 
-class NotesScreenComponent extends BaseScreenComponent<ComponentProps, State> {
+class NotesScreenComponent extends BaseScreenComponent<Props, State> {
 	private onAppStateChangeSub_: NativeEventSubscription = null;
 	private styles_: Record<number, Styles> = {};
 	private folderPickerOptions_: FolderPickerOptions;
 
-	public constructor(props: ComponentProps) {
+	public constructor(props: Props) {
 		super(props);
+
+		this.state = { filterDialogVisible: false };
 	}
 
 	private onAppStateChange_ = async () => {
@@ -71,63 +65,12 @@ class NotesScreenComponent extends BaseScreenComponent<ComponentProps, State> {
 		await this.refreshNotes(newProps);
 	};
 
-	private sortButton_press = async () => {
-		type IdType = { name: string; value: string|boolean };
-		const buttons: MenuChoice<IdType>[] = [];
-		const sortNoteOptions = Setting.enumOptions('notes.sortOrder.field');
+	private sortButton_press = () => {
+		this.setState({ filterDialogVisible: true });
+	};
 
-		for (const field in sortNoteOptions) {
-			if (!sortNoteOptions.hasOwnProperty(field)) continue;
-			buttons.push({
-				text: sortNoteOptions[field],
-				iconChecked: 'fas fa-circle',
-				checked: Setting.value('notes.sortOrder.field') === field,
-				id: { name: 'notes.sortOrder.field', value: field },
-			});
-		}
-
-		buttons.push({
-			text: `[ ${Setting.settingMetadata('notes.sortOrder.reverse').label()} ]`,
-			checked: Setting.value('notes.sortOrder.reverse'),
-			id: { name: 'notes.sortOrder.reverse', value: !Setting.value('notes.sortOrder.reverse') },
-		});
-
-		buttons.push({
-			text: `[ ${Setting.settingMetadata('uncompletedTodosOnTop').label()} ]`,
-			checked: Setting.value('uncompletedTodosOnTop'),
-			id: { name: 'uncompletedTodosOnTop', value: !Setting.value('uncompletedTodosOnTop') },
-		});
-
-		buttons.push({
-			text: `[ ${Setting.settingMetadata('showCompletedTodos').label()} ]`,
-			checked: Setting.value('showCompletedTodos'),
-			id: { name: 'showCompletedTodos', value: !Setting.value('showCompletedTodos') },
-		});
-
-		const showPerFolderToggle = this.shouldShowPerFolderSortToggle();
-		const currentFolderId = this.getCurrentFolderIdForSort();
-
-		if (showPerFolderToggle) {
-			const isSet = PerFolderSortOrderService.isSet(currentFolderId);
-			buttons.push({
-				text: `[ ${_('Use own sort order')} ]`,
-				checked: isSet,
-				id: { name: 'perFolderSortOrder', value: !isSet },
-			});
-		}
-
-		const r = await this.props.dialogManager.showMenu(Setting.settingMetadata('notes.sortOrder.field').label(), buttons);
-		if (!r) return;
-
-		if (r.name === 'perFolderSortOrder') {
-			PerFolderSortOrderService.set(currentFolderId, r.value as boolean);
-		} else if (r.name === 'notes.sortOrder.field' || r.name === 'notes.sortOrder.reverse') {
-			Setting.setValue(r.name, r.value);
-			// Update the appropriate sort order storage based on whether per-folder sort is enabled
-			PerFolderSortOrderService.onSortOrderChange(currentFolderId);
-		} else {
-			Setting.setValue(r.name, r.value);
-		}
+	private filterDialog_dismiss = () => {
+		this.setState({ filterDialogVisible: false });
 	};
 
 	// Show "use own sort order" toggle for folders and the All Notes smart filter,
@@ -188,6 +131,21 @@ class NotesScreenComponent extends BaseScreenComponent<ComponentProps, State> {
 		}
 	}
 
+	private async loadNotes(props: Props, options: PreviewsOptions) {
+		if (props.notesParentType === 'Folder') {
+			return Note.previews(props.selectedFolderId, options);
+		} else if (props.notesParentType === 'Tag') {
+			return Tag.notes(props.selectedTagId, options);
+		} else if (props.notesParentType === 'SmartFilter') {
+			return Note.previews(null, options);
+		}
+		return [];
+	}
+
+	private filterDialog_loadNotes = (showCompletedTodos: boolean) => {
+		return this.loadNotes(this.props, { fields: ['id', 'is_todo'], showCompletedTodos });
+	};
+
 	public async refreshNotes(props: Props|null = null) {
 		if (props === null) props = this.props;
 
@@ -210,14 +168,7 @@ class NotesScreenComponent extends BaseScreenComponent<ComponentProps, State> {
 		// For now, search refresh is handled by the search screen.
 		if (props.notesParentType === 'Search') return;
 
-		let notes: NoteEntity[] = [];
-		if (props.notesParentType === 'Folder') {
-			notes = await Note.previews(props.selectedFolderId, options);
-		} else if (props.notesParentType === 'Tag') {
-			notes = await Tag.notes(props.selectedTagId, options);
-		} else if (props.notesParentType === 'SmartFilter') {
-			notes = await Note.previews(null, options);
-		}
+		const notes = await this.loadNotes(props, options);
 
 		this.props.dispatch({
 			type: 'NOTE_UPDATE_ALL',
@@ -325,15 +276,18 @@ class NotesScreenComponent extends BaseScreenComponent<ComponentProps, State> {
 				/>
 				<NoteList />
 				{actionButtonComp}
+				<FilterDialog
+					themeId={this.props.themeId}
+					visible={this.state.filterDialogVisible}
+					folderId={this.getCurrentFolderIdForSort()}
+					showOwnSortOrder={this.shouldShowPerFolderSortToggle()}
+					loadNotes={this.filterDialog_loadNotes}
+					onDismiss={this.filterDialog_dismiss}
+				/>
 			</AccessibleView>
 		);
 	}
 }
-
-const NotesScreenWrapper: React.FC<Props> = props => {
-	const dialogManager = useContext(DialogContext);
-	return <NotesScreenComponent {...props} dialogManager={dialogManager}/>;
-};
 
 const NotesScreen = connect((state: AppState) => {
 	return {
@@ -353,6 +307,6 @@ const NotesScreen = connect((state: AppState) => {
 		noteSelectionEnabled: state.noteSelectionEnabled,
 		notesOrder: stateUtils.notesOrder(state.settings),
 	};
-})(NotesScreenWrapper);
+})(NotesScreenComponent);
 
 export default NotesScreen;

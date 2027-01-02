@@ -18,6 +18,7 @@ interface NoteListProps {
 	themeId: number;
 	dispatch: Dispatch;
 	notesSource: string;
+	noteTypeFilter: string;
 	items: NoteEntity[];
 	folders: FolderEntity[];
 	noteSelectionEnabled?: boolean;
@@ -78,18 +79,27 @@ class NoteListComponent extends Component<NoteListProps> {
 
 	public UNSAFE_componentWillReceiveProps(newProps: NoteListProps) {
 		// Make sure scroll position is reset when switching from one folder to another or to a tag list.
-		if (this.rootRef_ && newProps.notesSource !== this.props.notesSource) {
+		if (this.rootRef_ && (newProps.notesSource !== this.props.notesSource || newProps.noteTypeFilter !== this.props.noteTypeFilter)) {
 			this.rootRef_.scrollToOffset({ offset: 0, animated: false });
 		}
 	}
 
+	private filteredItems() {
+		const { items, noteTypeFilter } = this.props;
+		if (noteTypeFilter === 'note') return items.filter(item => !item.is_todo);
+		if (noteTypeFilter === 'todo') return items.filter(item => !!item.is_todo);
+		return items;
+	}
+
 	public render() {
+		const items = this.filteredItems();
+
 		// `enableEmptySections` is to fix this warning: https://github.com/FaridSafi/react-native-gifted-listview/issues/39
 
-		if (this.props.items.length) {
+		if (items.length) {
 			return <FlatList
 				ref={ref => { this.rootRef_ = ref; }}
-				data={this.props.items}
+				data={items}
 				renderItem={({ item, index }) => <NoteItem note={item} index={index} />}
 				keyExtractor={item => item.id}
 			/>;
@@ -117,6 +127,7 @@ const NoteList = connect((state: AppState) => {
 		items: state.notes,
 		folders: state.folders,
 		notesSource: state.notesSource,
+		noteTypeFilter: state.settings['notes.typeFilter'],
 		themeId: state.settings.theme,
 		noteSelectionEnabled: state.noteSelectionEnabled,
 		selectedFolderId: state.selectedFolderId,

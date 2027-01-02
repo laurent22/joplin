@@ -68,6 +68,10 @@ export default class PerFolderSortOrderService {
 		return undefined;
 	}
 
+	public static getShared() {
+		return { field: this.sharedSortOrder.field, reverse: this.sharedSortOrder.reverse };
+	}
+
 	public static set(folderId?: string, own?: boolean) {
 		let targetId = folderId;
 		const selectedId = this.getSelectedFolderId();
