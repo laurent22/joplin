@@ -115,7 +115,14 @@ class ImageWidget extends WidgetType {
 		container.addEventListener('mousedown', (e) => {
 			if (e.button !== 0) return;
 			e.preventDefault();
-			const pos = Math.min(view.posAtDOM(container), view.state.doc.length);
+			// Read data-source-from rather than view.posAtDOM(container), since the block
+			// widget is anchored at nodeLine.to + 1 (the line below the image markup).
+			const rawSourceFrom = container.dataset.sourceFrom;
+			const parsedSourceFrom = rawSourceFrom !== undefined && rawSourceFrom !== '' ? Number(rawSourceFrom) : NaN;
+			const rawPos = Number.isFinite(parsedSourceFrom) && parsedSourceFrom >= 0
+				? parsedSourceFrom
+				: view.posAtDOM(container);
+			const pos = Math.min(Math.max(0, rawPos), view.state.doc.length);
 			view.dispatch({
 				selection: { anchor: view.state.doc.lineAt(pos).from },
 				scrollIntoView: false,

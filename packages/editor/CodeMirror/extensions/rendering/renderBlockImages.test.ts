@@ -29,6 +29,12 @@ const getImageUrls = (editor: EditorView) => {
 	return [...findImages(editor)].map(image => image.getAttribute('src'));
 };
 
+const dispatchMouseDown = (target: Element, button = 0) => {
+	const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true, button });
+	target.dispatchEvent(event);
+	return event;
+};
+
 describe('renderBlockImages', () => {
 	beforeEach(() => {
 		testing__resetImageRefreshCounterCache();
@@ -158,5 +164,108 @@ describe('renderBlockImages', () => {
 		expect(images).toHaveLength(1);
 		expect(images[0].ariaLabel).toBe('test');
 		expect(images[0].style.width).toBe('250px');
+	});
+
+	test.each([
+		{
+			name: 'markdown image followed by another line',
+			doc: 'Before\n![alt](:/0123456789abcdef0123456789abcdef)\nAfter',
+			tags: ['Image'],
+			expectedLineNumber: 2,
+			clickChildImg: true,
+		},
+		{
+			name: 'markdown image followed only by trailing newline',
+			doc: '![alt](:/0123456789abcdef0123456789abcdef)\n',
+			tags: ['Image'],
+			expectedLineNumber: 1,
+			clickChildImg: false,
+		},
+		{
+			name: 'markdown image on the last line without trailing newline',
+			doc: 'Before\n![alt](:/0123456789abcdef0123456789abcdef)',
+			tags: ['Image'],
+			expectedLineNumber: 2,
+			clickChildImg: true,
+		},
+		{
+			name: 'HTML img tag followed by another line',
+			doc: 'Before\n<img src=":/0123456789abcdef0123456789abcdef" alt="html" />\nAfter',
+			tags: ['HTMLTag'],
+			expectedLineNumber: 2,
+			clickChildImg: true,
+		},
+	])('should move cursor to the image line on left-click: $name', async ({ doc, tags, expectedLineNumber, clickChildImg }) => {
+		const editor = await createEditor(doc, tags);
+		const images = findImages(editor);
+		expect(images).toHaveLength(1);
+
+		const target = clickChildImg ? images[0] : images[0].parentElement;
+		const event = dispatchMouseDown(target);
+
+		expect(event.defaultPrevented).toBe(true);
+		const expectedLine = editor.state.doc.line(expectedLineNumber);
+		expect(editor.state.selection.main.head).toBe(expectedLine.from);
+	});
+
+	test('should not move cursor on non-primary mouse button click', async () => {
+		const editor = await createEditor('Before\n![alt](:/0123456789abcdef0123456789abcdef)\nAfter');
+		const images = findImages(editor);
+		expect(images).toHaveLength(1);
+
+		const event = dispatchMouseDown(images[0], 2);
+
+		expect(event.defaultPrevented).toBe(false);
+		expect(editor.state.selection.main.head).toBe(0);
+	});
+
+	test('should move cursor to updated image line after edits above the image', async () => {
+		const editor = await createEditor('Before\n![alt](:/0123456789abcdef0123456789abcdef)\nAfter');
+
+		editor.dispatch({
+			changes: { from: 0, insert: 'Added line 1\nAdded line 2\n' },
+			selection: { anchor: 0 },
+		});
+		await allowImageUrlsToBeFetched();
+
+		const images = findImages(editor);
+		expect(images).toHaveLength(1);
+
+		dispatchMouseDown(images[0]);
+
+		const expectedLine = editor.state.doc.line(4);
+		expect(editor.state.selection.main.head).toBe(expectedLine.from);
+
+		editor.dispatch({
+			changes: { from: 0, to: editor.state.doc.line(2).to + 1, insert: '' },
+			selection: { anchor: 0 },
+		});
+		await allowImageUrlsToBeFetched();
+
+		dispatchMouseDown(findImages(editor)[0]);
+		expect(editor.state.selection.main.head).toBe(editor.state.doc.line(2).from);
+	});
+
+	test('should move cursor to each image line when multiple images are adjacent', async () => {
+		const editor = await createEditor(
+			'![first](:/a123456789abcdef0123456789abcdef)\n![second](:/b123456789abcdef0123456789abcde2)\nAfter',
+		);
+		const images = findImages(editor);
+		expect(images).toHaveLength(2);
+
+		dispatchMouseDown(images[0]);
+		expect(editor.state.selection.main.head).toBe(editor.state.doc.line(1).from);
+
+		dispatchMouseDown(images[1]);
+		expect(editor.state.selection.main.head).toBe(editor.state.doc.line(2).from);
+	});
+
+	test('should fall back safely if data-source-from is missing', async () => {
+		const editor = await createEditor('Before\n![alt](:/0123456789abcdef0123456789abcdef)\nAfter');
+		const images = findImages(editor);
+		delete images[0].parentElement.dataset.sourceFrom;
+
+		dispatchMouseDown(images[0]);
+		expect(editor.state.selection.main.head).toBe(editor.state.doc.line(3).from);
 	});
 });
